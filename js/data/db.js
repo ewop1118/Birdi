@@ -11,7 +11,7 @@
 
    Saved keys (prefix "birdi:v1:"): team, theme, muted, playClock, reduceMotion, suggest, crt,
    textSize, seenHelp, seenTutorial, mode, set, sport, days, live3:<set>:<sport>, seen:<set>,
-   stats, badges, best, bests, counts, misses, plus, lbShow, pid, gamelog. */
+   stats, badges, best, bests, counts, misses, plus, lbShow, pid, gamelog, ownerKey. */
 window.B = window.B || {};
 {
   const S = B.store;
@@ -30,6 +30,7 @@ window.B = window.B || {};
     crt: !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches),   // scanlines off for reduced-motion users
     textSize: "m", seenHelp: false, seenTutorial: false, mode: "daily", set: "", sport: "football",
     lbShow: true,          // put my team name on the online daily leaderboard
+    ownerKey: "",          // the owner code, saved only on the owner's own device (unlocks Settings → Player stats)
   };
   const settings = {
     get: (k) => S.get(k, DEFAULTS[k]),

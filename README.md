@@ -120,7 +120,7 @@ Out of the box it only shows dailies finished **on this device**, because GitHub
      with check (date between (now() at time zone 'America/New_York')::date - 1
                           and (now() at time zone 'America/New_York')::date + 1);
    ```
-   For **Settings → Player stats** (how many people played, with charts), also run this once:
+   For **Player stats** (owner only: how many people played, with charts), also run this once. Replace `YOUR-OWNER-CODE` with your owner code **in Supabase only**; never put it in this repo:
    ```sql
    create table public.games (
      date    date    not null,
@@ -132,13 +132,18 @@ Out of the box it only shows dailies finished **on this device**, because GitHub
      created_at timestamptz not null default now()
    );
    alter table public.games enable row level security;
-   grant select, insert on public.games to anon;
-   create policy "read games" on public.games for select to anon using (true);
+   grant insert on public.games to anon;   -- players can add a row but never read the table
    create policy "add today's game" on public.games for insert to anon
      with check (date between (now() at time zone 'America/New_York')::date - 1
                           and (now() at time zone 'America/New_York')::date + 1);
+   -- the only way to read it: this function, which checks the owner code
+   create function public.games_since(since date, pass text)
+     returns setof public.games language sql stable security definer set search_path = public
+     as $$ select * from public.games where pass = 'YOUR-OWNER-CODE' and date >= since order by date limit 20000 $$;
+   revoke all on function public.games_since(date, text) from public;
+   grant execute on function public.games_since(date, text) to anon;
    ```
-   Each finished game adds one anonymous row (date, random device id, subject, sport, mode, points). Until this is connected, Player stats shows only the games played on the device you're using.
+   Each finished game adds one anonymous row (date, random device id, subject, sport, mode, points). The Player stats page is hidden from players: open `#/players` and enter the owner code once on your own device (Settings then shows a Player stats button there). The site stores only a SHA-256 of the code; the database checks the code itself. Until Supabase is connected, the page shows only the games played on the device you're using.
 3. Go to **Project Settings → API Keys**. Copy the **Project URL** and the **publishable** key (older projects call it the `anon` `public` key). This key is meant to be public; the rules above are what protect the table.
 4. Paste both into the top of `js/data/leaderboard.js`:
    ```js

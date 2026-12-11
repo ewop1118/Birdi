@@ -88,8 +88,9 @@ window.B = window.B || {};
     }
   }
 
-  /* Player stats (Settings → Player stats). Every finished game, daily or practice, adds one anonymous
-     row to the "games" table: date, random device id, subject, sport, mode, points. No names. */
+  /* Player stats (owner only). Every finished game, daily or practice, adds one anonymous row to the
+     "games" table: date, random device id, subject, sport, mode, points. No names. Players can only
+     add rows; reading them goes through the games_since() database function, which checks the owner code. */
   const GAMES = "games";
   async function logGame(e) {
     if (!online) return false;
@@ -99,12 +100,12 @@ window.B = window.B || {};
     } catch { return false; }
   }
   // Rows since a date: { online, error, rows: [{ date, player, set_id, sport, mode, points }] }. Local = this device.
-  async function activity(since) {
+  async function activity(since, code = "") {
     const me = B.db.account.playerId();
     const local = B.db.games.log().filter((e) => e.d >= since).map((e) => ({ date: e.d, player: me, set_id: e.set, sport: e.sport, mode: e.mode, points: e.pts || 0 }));
     if (!online) return { online: false, rows: local };
     try {
-      const res = await fetch(`${cfg.url.replace(/\/+$/, "")}/rest/v1/${GAMES}?select=date,player,set_id,sport,mode,points&date=gte.${encodeURIComponent(since)}&limit=20000`, { headers: headers() });
+      const res = await fetch(`${cfg.url.replace(/\/+$/, "")}/rest/v1/rpc/games_since`, { method: "POST", headers: headers(), body: JSON.stringify({ since, pass: code }) });
       if (!res.ok) throw new Error("HTTP " + res.status);
       return { online: true, rows: await res.json() };
     } catch {

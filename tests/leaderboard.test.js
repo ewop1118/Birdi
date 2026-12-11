@@ -14,7 +14,7 @@ function onlineB(seed, serverRows = []) {
   const ctx = vm.createContext({});
   // run leaderboard.js in the same sandbox as B by reaching it through a shared window object
   const win = { B, BIRDI_LEADERBOARD: { url: "https://x.supabase.co/", key: "sb_publishable_test" } };
-  win.fetch = async (url, opt = {}) => { calls.push({ url, ...opt }); return opt.method === "POST" ? { ok: true, status: 201 } : { ok: true, status: 200, json: async () => serverRows }; };
+  win.fetch = async (url, opt = {}) => { calls.push({ url, ...opt }); return opt.method === "POST" && !url.includes("/rpc/") ? { ok: true, status: 201 } : { ok: true, status: 200, json: async () => serverRows }; };
   vm.runInContext(fs.readFileSync(path.join(ROOT, "js/data/leaderboard.js"), "utf8").replace(/^window\.B = window\.B \|\| \{\};/m, ""), Object.assign(ctx, { window: win, B, fetch: win.fetch }));
   return { B, calls };
 }
@@ -106,9 +106,10 @@ function onlineB(seed, serverRows = []) {
     assert.strictEqual(calls[0].url, "https://x.supabase.co/rest/v1/games");
     assert.strictEqual(Object.keys(body).sort().join(), "date,mode,player,points,set_id,sport");
     assert.ok(!calls[0].body.includes("Owls") && !calls[0].body.includes("Reno"));
-    const a = await B.lb.activity("2026-12-01");
+    const a = await B.lb.activity("2026-12-01", "code-123");
     assert.strictEqual(a.rows.length, 1);
-    assert.match(calls[1].url, /games\?select=.*date=gte\.2026-12-01/);
+    assert.strictEqual(calls[1].url, "https://x.supabase.co/rest/v1/rpc/games_since");
+    assert.strictEqual(calls[1].body, JSON.stringify({ since: "2026-12-01", pass: "code-123" }));
   });
   done();
 })();

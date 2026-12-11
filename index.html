@@ -26,10 +26,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/base.css?v=20261229">
-<link rel="stylesheet" href="styles/themes.css?v=20261229">
-<link rel="stylesheet" href="styles/landing.css?v=20261229">
-<link rel="stylesheet" href="styles/pages.css?v=20261229">
+<link rel="stylesheet" href="styles/base.css?v=20261230">
+<link rel="stylesheet" href="styles/themes.css?v=20261230">
+<link rel="stylesheet" href="styles/landing.css?v=20261230">
+<link rel="stylesheet" href="styles/pages.css?v=20261230">
 </head>
 <body data-skin="retro" class="crt">
 <a class="skip" href="#main">Skip to content</a>
@@ -362,7 +362,7 @@
   <section class="screen" id="scrPlayers" aria-labelledby="plTitle" hidden>
     <div class="wrap">
       <h1 class="h1" id="plTitle">Player stats</h1>
-      <p class="lead">How many people are playing birdi, over the last 14 days.</p>
+      <p class="lead">How many people are playing birdi, over the last 14 days. Only you can see this page.</p>
       <div id="plBody"></div>
     </div>
   </section>
@@ -425,7 +425,7 @@
         <div class="row">
           <button type="button" class="btn" id="setEdit">Edit team</button>
           <button type="button" class="btn" id="setTut">Show the tutorial again</button>
-          <a class="btn" href="#/players">Player stats</a>
+          <a class="btn" href="#/players" id="setPlayers" hidden>Player stats</a>
           <a class="btn" href="#/admin">Answer log</a>
           <button type="button" class="btn danger" id="setReset">Reset all data</button>
         </div>
@@ -510,26 +510,26 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="js/utils/dom.js?v=20261229"></script>
-<script src="js/utils/store.js?v=20261229"></script>
-<script src="js/utils/time.js?v=20261229"></script>
-<script src="js/data/db.js?v=20261229"></script>
-<script src="js/data/leaderboard.js?v=20261229"></script>
-<script src="js/components/audio.js?v=20261229"></script>
-<script src="js/data/themes.js?v=20261229"></script>
-<script src="js/core/config.js?v=20261229"></script>
-<script src="js/core/match.js?v=20261229"></script>
-<script src="js/core/odds.js?v=20261229"></script>
-<script src="js/core/seed.js?v=20261229"></script>
-<script src="js/data/questions.js?v=20261229"></script>
-<script src="js/core/game.js?v=20261229"></script>
-<script src="js/core/field.js?v=20261229"></script>
-<script src="js/core/badges.js?v=20261229"></script>
-<script src="js/core/career.js?v=20261229"></script>
-<script src="js/core/missions.js?v=20261229"></script>
-<script src="js/data/skins.js?v=20261229"></script>
-<script src="js/components/stage.js?v=20261229"></script>
-<script src="js/components/hero.js?v=20261229"></script>
-<script src="js/pages/app.js?v=20261229"></script>
+<script src="js/utils/dom.js?v=20261230"></script>
+<script src="js/utils/store.js?v=20261230"></script>
+<script src="js/utils/time.js?v=20261230"></script>
+<script src="js/data/db.js?v=20261230"></script>
+<script src="js/data/leaderboard.js?v=20261230"></script>
+<script src="js/components/audio.js?v=20261230"></script>
+<script src="js/data/themes.js?v=20261230"></script>
+<script src="js/core/config.js?v=20261230"></script>
+<script src="js/core/match.js?v=20261230"></script>
+<script src="js/core/odds.js?v=20261230"></script>
+<script src="js/core/seed.js?v=20261230"></script>
+<script src="js/data/questions.js?v=20261230"></script>
+<script src="js/core/game.js?v=20261230"></script>
+<script src="js/core/field.js?v=20261230"></script>
+<script src="js/core/badges.js?v=20261230"></script>
+<script src="js/core/career.js?v=20261230"></script>
+<script src="js/core/missions.js?v=20261230"></script>
+<script src="js/data/skins.js?v=20261230"></script>
+<script src="js/components/stage.js?v=20261230"></script>
+<script src="js/components/hero.js?v=20261230"></script>
+<script src="js/pages/app.js?v=20261230"></script>
 </body>
 </html>

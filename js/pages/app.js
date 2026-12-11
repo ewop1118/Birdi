@@ -1053,6 +1053,7 @@
   /* ---------- Settings ---------- */
   const themeLabel = (id, t) => `${t.name}${t.plus && !db.premium.has("themes") ? " (Plus)" : ""}`;
   function renderSettings() {
+    $("#setPlayers").hidden = !isOwner();   // owner only
     $("#themeSel").innerHTML = `<option value="auto">Auto (seasonal)</option>` + Object.entries(B.themes.list).map(([id, t]) => `<option value="${id}">${esc(themeLabel(id, t))}</option>`).join("");
     $("#themeSel").value = B.themes.pref;
     themeHint();
@@ -1285,11 +1286,35 @@
     const max = Math.max(1, ...pairs.map((p) => p[1]));
     return `<ul class="hbars">${pairs.map(([name, v]) => `<li data-tip="${esc(`${name}: ${v} ${unit}`)}"><span class="hn">${name}</span><span class="ht"><span class="hf" style="width:${(v / max) * 100}%"></span></span><b>${v}</b></li>`).join("")}</ul>`;
   }
+  // Owner only. The code is never stored in the site: only its SHA-256. Once entered it is saved on this
+  // device (settings ownerKey) and sent to the database, which checks it again before returning any rows.
+  const OWNER_HASH = "6a5dc69bd1cbbb290a2a8c907eedf37658fa5d38074dadeb2111eef4763225a7";
+  async function sha256(t) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  const isOwner = () => !!cfg.get("ownerKey");
+  function ownerGate() {
+    $("#plBody").innerHTML = `<form class="px card setcard plgate" id="plGate" autocomplete="off">
+        <p>This page is only for the owner of this birdi site.</p>
+        <label for="plCode">Owner code</label>
+        <input type="password" id="plCode" autocomplete="off">
+        <p class="row"><button class="btn go" type="submit">Unlock</button></p>
+        <p class="msg" id="plMsg" role="status" aria-live="polite"></p>
+      </form>`;
+    $("#plGate").onsubmit = async (e) => {
+      e.preventDefault();
+      const code = $("#plCode").value.trim();
+      if (code && window.crypto && crypto.subtle && (await sha256(code)) === OWNER_HASH) { cfg.set("ownerKey", code); renderPlayers(); }
+      else { $("#plMsg").className = "msg bad"; $("#plMsg").textContent = "That code isn't right."; }
+    };
+  }
   async function renderPlayers() {
     const days = lastDays(14), today = days[days.length - 1];
-    $("#plBody").innerHTML = '<p class="muted">Loading…</p>';
     show("scrPlayers");
-    const { online, error, rows } = await B.lb.activity(days[0]);
+    if (!isOwner()) return ownerGate();
+    $("#plBody").innerHTML = '<p class="muted">Loading…</p>';
+    const { online, error, rows } = await B.lb.activity(days[0], cfg.get("ownerKey"));
     if (current !== "scrPlayers") return;
     const players = (list) => new Set(list.map((r) => r.player)).size;
     const todayRows = rows.filter((r) => r.date === today);
@@ -1310,8 +1335,10 @@
       <div class="px card plcard"><h2 class="h3">Games by sport · 14 days</h2>${rowChart(count("sport", (k) => SPORTS[k] && `${SPORTS[k].emoji} ${esc(SPORTS[k].name)}`), "games")}</div>
       <div class="px card plcard"><h2 class="h3">Top subjects · 14 days</h2>${rowChart(count("set_id", (k) => B.data.info(k) && esc(setName(k))).slice(0, 8), "games")}</div>
       <div class="px card plcard"><h2 class="h3">Daily vs practice · 14 days</h2>${rowChart(count("mode", (k) => ({ daily: "Daily", practice: "Practice" })[k]), "games")}</div>
+      <p class="row"><button class="btn" type="button" id="plLock">Lock this page on this device</button></p>
       <details class="pltable"><summary>Show as a table</summary><div class="tscroll"><table class="stable"><thead><tr><th>Day</th><th>Players</th><th>Games</th></tr></thead><tbody>${days.slice().reverse().map((d) => { const l = rows.filter((r) => r.date === d); return `<tr><td>${esc(shortDay(d))}</td><td>${players(l)}</td><td>${l.length}</td></tr>`; }).join("")}</tbody></table></div></details>`;
   }
+  $("#plBody").addEventListener("click", (e) => { if (e.target.id === "plLock") { cfg.set("ownerKey", ""); toast("Player stats locked on this device."); renderPlayers(); } });
   // one shared tooltip for every chart on the page
   {
     const tip = document.createElement("div");
