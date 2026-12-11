@@ -551,3 +551,11 @@ Version **1.7.0**, cache stamp `?v=20261224` (flame trail, personal records, toa
 - **New tools:** `npm run add -- <file.txt>` (adds questions from a short text format), `npm run dupes` (duplicate/near-duplicate finder). `npm run validate` now also rejects prompts copied between classes and warns below 150 questions or 15 answers.
 
 Version **1.8.0**, cache stamp `?v=20261226`.
+
+## 1.8.1: one overall leaderboard
+- The leaderboard is now a single table of every team, ranked by **total points for the day** across all five sports and every subject (General Knowledge and School Subjects together). The champion cards, subject picker and sport tabs are gone.
+- Each daily is worth its answers by rarity (Common 10, Solid 20, Rare 40, Legendary 80) plus 50 for a win, so different sports add up fairly. Ties: less total time, then more Rare+ answers.
+- Existing scores are combined, not wiped: points on this device come from the answers saved with each daily, and online rows saved before the new `points` column are estimated (40 per Rare+ answer, 50 for a win). The README has a one-line SQL upgrade for an existing Supabase table.
+- The results screen shows today's total and overall place.
+
+Version **1.8.1**, cache stamp `?v=20261227`.

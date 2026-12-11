@@ -92,7 +92,11 @@ The version shows in the footer of every page and at the bottom of Settings (`v1
 
 ### Daily leaderboard (`#/leaderboard`)
 
-Shows who did best today in each subject and sport ("Today's champions"), plus full standings. Only Daily games count, because everyone gets the same prompts. Ranking: the game's result (points, runs, goals, strokes to par), then the faster time, then more Rare+ answers. It resets at midnight Eastern with the daily. The results screen shows your place ("3rd of 41 today in Biology · Soccer").
+One overall table for the day: every team, ranked by its **total points** across all five sports and every subject (General Knowledge and School Subjects together). There are no sport or subject tabs. Only Daily games count, because everyone gets the same prompts. It resets at midnight Eastern with the daily, and the results screen shows your total and place ("140 points today · 3rd of 41 today").
+
+Sports keep score in different units (points, runs, goals, strokes to par), so each daily is worth the same kind of points everywhere: its answers by rarity (Common 10, Solid 20, Rare 40, Legendary 80, the same as career XP) plus 50 for a win. A team's total adds up all its dailies that day. Ties go to less total time, then more Rare+ answers.
+
+Scores saved before the overall board still count. On a device, a game's points come from the answers stored with each finished daily. Online rows saved before the `points` column existed are estimated from what they hold (40 per Rare+ answer, plus 50 for a win), so nothing is dropped.
 
 Out of the box it only shows dailies finished **on this device**, because GitHub Pages can't store anything. To make it a real leaderboard across every player, connect a free Supabase database (about 5 minutes, no credit card):
 
@@ -112,6 +116,7 @@ Out of the box it only shows dailies finished **on this device**, because GitHub
      time    int     not null check (time between 0 and 36000),
      rare    int     not null check (rare between 0 and 50),
      win     boolean not null default false,
+     points  int     check (points between 0 and 5000),
      created_at timestamptz not null default now(),
      primary key (date, set_id, sport, player)
    );
@@ -122,6 +127,11 @@ Out of the box it only shows dailies finished **on this device**, because GitHub
    create policy "add today's score" on public.daily_scores for insert to anon
      with check (date between (now() at time zone 'America/New_York')::date - 1
                           and (now() at time zone 'America/New_York')::date + 1);
+   ```
+   Already set up a table before the overall leaderboard? Run this once instead; older rows keep working:
+
+   ```sql
+   alter table public.daily_scores add column if not exists points int check (points between 0 and 5000);
    ```
 3. Go to **Project Settings → API Keys**. Copy the **Project URL** and the **publishable** key (older projects call it the `anon` `public` key). This key is meant to be public; the rules above are what protect the table.
 4. Paste both into the top of `js/data/leaderboard.js`:

@@ -1028,77 +1028,55 @@
   }
 
   /* ---------- Today's leaderboard ----------
+     One overall table: every team's dailies today, all sports and subjects added together.
      Data comes from B.lb (js/data/leaderboard.js): online when a Supabase project is connected,
      otherwise this device's own dailies. */
-  let lbData = null, lbView = { set: "", sport: "" };
+  let lbData = null;
   const lbTeam = (r) => `${esc(r.name)}${r.me ? ' <i class="you">You</i>' : ""}`;
-  const lbScore = (r) => `${esc(r.score)} <small>${esc(r.unit)}</small>`;
-  async function renderLeaderboard(want) {
+  async function renderLeaderboard() {
     const date = T.dateKey();
     $("#lbDate").textContent = `Daily · ${new Date(date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" })}`;
-    $("#lbSub").textContent = `Who did best in each subject and sport today. Resets at midnight Eastern (in ${T.fmtCountdown(T.msToMidnight())}).`;
+    $("#lbSub").textContent = `Every daily you finish today adds to your team's total, across all five sports and every subject. Resets at midnight Eastern (in ${T.fmtCountdown(T.msToMidnight())}).`;
     $("#lbBody").innerHTML = '<p class="muted lbload">Loading today\'s scores…</p>';
     show("scrBoard");
     const data = await B.lb.today(date);
     if (current !== "scrBoard") return;
     lbData = data;
-    if (want && B.data.info(want)) lbView.set = want;
     drawLeaderboard();
   }
   function drawLeaderboard() {
     const { rows, online, error } = lbData;
+    const list = B.lb.totals(rows);
     const status = !online ? "Showing dailies finished on this device. The online leaderboard isn't connected yet."
       : error ? "Couldn't reach the online leaderboard. Showing dailies finished on this device."
-      : `Live: ${rows.length} daily game${rows.length === 1 ? "" : "s"} finished by birdi players today.`;
-    if (!rows.length) {
+      : `Live: ${list.length} team${list.length === 1 ? "" : "s"} and ${rows.length} daily game${rows.length === 1 ? "" : "s"} today.`;
+    if (!list.length) {
       $("#lbBody").innerHTML = `<p class="lbstatus">${esc(status)}</p><div class="px card center lbempty"><p><b>No dailies finished yet today.</b> Play one and grab the top spot!</p><p class="row center"><a class="btn big go" href="#/daily">Play today's daily</a></p></div>`;
       return;
     }
-    // subjects with scores today; yours first, then the busiest
-    const count = {};
-    for (const r of rows) count[r.set_id] = (count[r.set_id] || 0) + 1;
-    const sets = Object.keys(count).filter((id) => B.data.info(id)).sort((a, b) => (b === set) - (a === set) || count[b] - count[a] || setName(a).localeCompare(setName(b)));
-    if (!sets.includes(lbView.set)) lbView.set = sets.includes(set) ? set : sets[0];
-    const champs = B.lb.champions(rows);
-    const champHTML = sets.map((id) => `<div class="px card champ"><h3 class="h3">${esc(setName(id))}</h3><ul>${IDS.map((sp) => {
-      const r = champs[id][sp];
-      return `<li><span class="cs">${SPORTS[sp].emoji} ${esc(SPORTS[sp].name)}</span>${r ? `<span class="ct">${lbTeam(r)}</span><span class="cv">${lbScore(r)}</span>` : '<span class="ct muted">No one yet</span><span class="cv"></span>'}</li>`;
-    }).join("")}</ul></div>`).join("");
-    const played = IDS.filter((sp) => champs[lbView.set][sp]);
-    if (!played.includes(lbView.sport)) lbView.sport = played.includes(sport) ? sport : played[0];
+    const top = list.slice(0, 50), mine = list.findIndex((r) => r.me);
+    const row = (r, i) => `<tr class="${r.me ? "me" : ""}"><td class="rk">${i + 1}</td><td>${lbTeam(r)}</td><td>${r.points.toLocaleString("en-US")} <small>PTS</small></td><td>${r.games}</td></tr>`;
     $("#lbBody").innerHTML = `<p class="lbstatus">${esc(status)}</p>
-      <h2 class="h2">Today's champions</h2><div class="champs">${champHTML}</div>
-      <div class="px card lbstand"><h2 class="h2">Standings</h2>
-        <div class="lbctl"><label for="lbSet">Subject</label><select id="lbSet">${sets.map((id) => `<option value="${esc(id)}"${id === lbView.set ? " selected" : ""}>${esc(setName(id))} (${count[id]})</option>`).join("")}</select></div>
-        <div class="lbsports" role="radiogroup" aria-label="Sport">${IDS.map((sp) => `<label><input type="radio" name="lbsp" value="${sp}"${sp === lbView.sport ? " checked" : ""}${played.includes(sp) ? "" : " disabled"}><span>${SPORTS[sp].emoji} ${esc(SPORTS[sp].name)}</span></label>`).join("")}</div>
-        <div id="lbTable"></div>
+      <div class="px card lbstand"><h2 class="h2">Overall standings</h2>
+        <div class="tscroll"><table class="stable lbt"><caption class="sr">Today's overall standings</caption>
+        <thead><tr><th>#</th><th>Team</th><th>Total</th><th title="Daily games finished today">Games</th></tr></thead>
+        <tbody>${top.map(row).join("")}${mine >= 50 ? `<tr class="gap"><td colspan="4">…</td></tr>${row(list[mine], mine)}` : ""}</tbody></table></div>
+        <p class="muted">${list.length} team${list.length === 1 ? "" : "s"} · each daily scores its answers (Common 10, Solid 20, Rare 40, Legendary 80) plus 50 for a win. Ties go to less total time, then more Rare+ answers.</p>
       </div>`;
-    drawStandings();
   }
-  function drawStandings() {
-    const list = B.lb.standings(lbData.rows, lbView.set, lbView.sport);
-    const top = list.slice(0, 25), mine = list.findIndex((r) => r.me);
-    const row = (r, i) => `<tr class="${r.me ? "me" : ""}"><td class="rk">${i + 1}</td><td>${lbTeam(r)}</td><td>${lbScore(r)}</td><td>${T.fmtTime(r.time)}</td><td>${r.rare}</td></tr>`;
-    $("#lbTable").innerHTML = list.length ? `<div class="tscroll"><table class="stable lbt"><caption class="sr">${esc(setName(lbView.set))} ${esc(SPORTS[lbView.sport].name)} standings</caption>
-      <thead><tr><th>#</th><th>Team</th><th>Score</th><th>Time</th><th title="Rare or Legendary answers">Rare+</th></tr></thead>
-      <tbody>${top.map(row).join("")}${mine >= 25 ? `<tr class="gap"><td colspan="5">…</td></tr>${row(list[mine], mine)}` : ""}</tbody></table></div>
-      <p class="muted">${list.length} team${list.length === 1 ? "" : "s"} · ranked by score, then time, then Rare+ answers.</p>` : '<p class="muted">No one has played this one yet today.</p>';
-  }
-  $("#lbBody").addEventListener("change", (e) => {
-    if (e.target.id === "lbSet") { lbView.set = e.target.value; lbView.sport = ""; drawLeaderboard(); }
-    else if (e.target.name === "lbsp") { lbView.sport = e.target.value; drawStandings(); }
-  });
-  // Results screen: "3rd of 41 today in General Knowledge · Football"
+  // Results screen: "3rd of 41 today overall"
   function boardLine(g) {
     const el = $("#rBoard");
     el.hidden = g.mode !== "daily";
     if (g.mode !== "daily") return;
-    const link = `<a href="#/leaderboard/${encodeURIComponent(g.set)}">See today's leaderboard</a>`;
+    const link = '<a href="#/leaderboard">See today\'s leaderboard</a>';
     el.innerHTML = link;
     Promise.resolve(g.lbSent).then(() => B.lb.today(g.date)).then((d) => {
-      if (lastResult !== g || !d.online || d.error) return;
-      const list = B.lb.standings(d.rows, g.set, g.sport), i = list.findIndex((r) => r.me);
-      if (i >= 0) el.innerHTML = `<b>${ordinal(i + 1)} of ${list.length}</b> today in ${esc(setName(g.set))} · ${esc(SPORTS[g.sport].name)}. ${link}`;
+      if (lastResult !== g) return;
+      const list = B.lb.totals(d.rows), i = list.findIndex((r) => r.me);
+      if (i < 0) return;
+      const where = d.online && !d.error ? ` · ${ordinal(i + 1)} of ${list.length} today` : "";
+      el.innerHTML = `<b>${list[i].points.toLocaleString("en-US")} points today</b>${where}. ${link}`;
     }).catch(() => {});
   }
   const ordinal = (n) => { const sfx = ["th", "st", "nd", "rd"], v = n % 100; return n + (sfx[(v - 20) % 10] || sfx[v] || sfx[0]); };
@@ -1178,7 +1156,7 @@
       case "settings": return renderSettings();
       case "how": case "help": return renderHelp();
       case "admin": return renderAdmin();
-      case "leaderboard": case "board": return renderLeaderboard(b);
+      case "leaderboard": case "board": return renderLeaderboard();
       case "vs": {
         const c = vsParse(b);
         if (!c) { toast("That challenge link didn't work. Ask for a fresh one!"); return nav("/", true); }

@@ -121,25 +121,7 @@ body[data-ts="xl"] main, body[data-ts="xl"] .overlay { zoom: 1.25; }
 /* Today's leaderboard */
 .lbstatus { margin: 0 0 14px; padding: 8px 12px; border-left: 4px solid var(--accent); background: var(--lo); }
 .lbempty p { margin: 6px 0; }
-.champs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-bottom: 18px; }
-.champ { margin: 0; }
-.champ ul { margin: 6px 0 0; padding: 0; list-style: none; }
-.champ li { display: grid; grid-template-columns: 7.5em 1fr auto; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 2px solid var(--lo); }
-.champ li:last-child { border-bottom: 0; }
-.champ .cs { color: var(--muted); font-size: 14px; white-space: nowrap; }
-.champ .ct { font-weight: 800; overflow-wrap: anywhere; }
-.champ .cv, .lbt td:nth-child(3) { font: 11px "Press Start 2P", monospace; color: var(--led); white-space: nowrap; }
-.champ .cv small, .lbt small { font-size: 8px; color: var(--muted); }
 .you { display: inline-block; margin-left: 4px; padding: 1px 5px; background: var(--accent); color: var(--accent-ink); font: 8px/1.5 "Press Start 2P", monospace; font-style: normal; vertical-align: middle; }
-.lbctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 10px; }
-.lbctl select { flex: 1 1 220px; min-height: 46px; padding: 8px; border: 3px solid var(--edge); background: var(--field); color: var(--ink); font-size: 18px; }
-.lbsports { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.lbsports label { position: relative; }
-.lbsports input { position: absolute; opacity: 0; }
-.lbsports span { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 6px 10px; background: var(--panel2); border: 2px solid var(--edge); cursor: pointer; font-weight: 800; }
-.lbsports input:checked + span { background: var(--accent); color: var(--accent-ink); }
-.lbsports input:disabled + span { opacity: .45; cursor: not-allowed; }
-.lbsports input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
 .lbt .rk { width: 2.5em; font-weight: 900; }
 .lbt tr.me td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .lbt tr.gap td { text-align: center; color: var(--muted); }

@@ -1,4 +1,4 @@
-/* Daily leaderboard: ranking, champions, clean names, local mode, and the online requests. */
+/* Daily leaderboard: overall totals, clean names, local mode, and the online requests. */
 const assert = require("assert");
 const vm = require("vm"), fs = require("fs"), path = require("path");
 const { browser, suite, ROOT } = require("./helpers.js");
@@ -20,22 +20,44 @@ function onlineB(seed, serverRows = []) {
 }
 
 (async () => {
-  await t("ranking: higher rank, then faster, then more rare", () => {
+  await t("a game's points: answers by rarity plus a win bonus, the same in every sport", () => {
     const B = browser(FILES);
-    const rows = [{ name: "a", rank: 3, time: 50, rare: 0 }, { name: "b", rank: 7, time: 200, rare: 0 }, { name: "c", rank: 7, time: 100, rare: 0 }, { name: "d", rank: 7, time: 100, rare: 2 }];
-    assert.deepStrictEqual([...rows].sort(B.lb.sortRows).map((r) => r.name), ["d", "c", "b", "a"]);
+    assert.strictEqual(B.lb.pointsOf(["broad", "medium", "niche", "legend", "inc"], false), 150);
+    assert.strictEqual(B.lb.pointsOf(["broad", "niche", "legend"], true), 180);
+    assert.strictEqual(B.lb.pointsOf([], false), 0);
   });
-  await t("champions: best per subject and sport", () => {
+  await t("totals: one line per team, every sport and subject added together", () => {
     const B = browser(FILES);
     const rows = [
-      { set_id: "general", sport: "golf", name: "x", rank: 15, time: 9, rare: 0 },
-      { set_id: "general", sport: "golf", name: "y", rank: 17, time: 99, rare: 0 },
-      { set_id: "biology", sport: "golf", name: "z", rank: 1, time: 9, rare: 0 },
+      { set_id: "general", sport: "golf", player: "p1", name: "Owls", points: 100, time: 60, rare: 1, win: true },
+      { set_id: "biology", sport: "football", player: "p1", name: "Owls", points: 150, time: 90, rare: 2, win: false },
+      { set_id: "general", sport: "soccer", player: "p2", name: "Rockets", points: 200, time: 30, rare: 3, win: true },
+      { set_id: "chemistry", sport: "golf", player: "p3", name: "Comets", points: 250, time: 200, rare: 0, win: false, me: true },
     ];
-    const c = B.lb.champions(rows);
-    assert.strictEqual(c.general.golf.name, "y");
-    assert.strictEqual(c.biology.golf.name, "z");
-    assert.strictEqual(B.lb.standings(rows, "general", "golf").length, 2);
+    const list = B.lb.totals(rows);
+    assert.strictEqual(JSON.stringify(list.map((r) => [r.name, r.points, r.games])), JSON.stringify([["Owls", 250, 2], ["Comets", 250, 1], ["Rockets", 200, 1]]), "Owls tie Comets on points but took less time");
+    assert.strictEqual(list[0].time, 150);
+    assert.strictEqual(list[0].wins, 1);
+    assert.ok(list[1].me && !list[0].me);
+  });
+  await t("totals: ties go to less time, then more Rare+ answers", () => {
+    const B = browser(FILES);
+    const rows = [
+      { player: "a", name: "a", points: 90, time: 50, rare: 0 },
+      { player: "b", name: "b", points: 90, time: 40, rare: 0 },
+      { player: "c", name: "c", points: 90, time: 40, rare: 2 },
+      { player: "d", name: "d", points: 120, time: 999, rare: 0 },
+    ];
+    assert.strictEqual(B.lb.totals(rows).map((r) => r.name).join(), "d,c,b,a");
+  });
+  await t("totals: older rows without points still count (estimated, not dropped)", () => {
+    const B = browser(FILES);
+    assert.strictEqual(B.lb.rowPoints({ rare: 2, win: true }), 130);
+    assert.strictEqual(B.lb.rowPoints({ rare: 0, win: false, points: null }), 0);
+    assert.strictEqual(B.lb.rowPoints({ rare: 5, win: true, points: 70 }), 70);
+    const list = B.lb.totals([{ player: "x", name: "Old", rare: 1, win: false }, { player: "x", name: "Old", points: 60, rare: 0 }]);
+    assert.strictEqual(list.length, 1);
+    assert.strictEqual(list[0].points, 100);
   });
   await t("team names are cleaned", () => {
     const B = browser(FILES);
@@ -56,6 +78,7 @@ function onlineB(seed, serverRows = []) {
     assert.strictEqual(d.rows.length, 1);
     const r = d.rows[0];
     assert.strictEqual(r.name, "Owls"); assert.strictEqual(r.rank, 7); assert.strictEqual(r.rare, 2); assert.strictEqual(r.score, "7"); assert.ok(r.me);
+    assert.strictEqual(r.points, 180, "points come from the saved answers, so dailies saved before this change count too");
     assert.strictEqual((await B.lb.today("2026-12-11")).rows.length, 0);
   });
   await t("online: submit posts one row with the public key, never city", async () => {
@@ -69,7 +92,7 @@ function onlineB(seed, serverRows = []) {
     assert.ok(!c.headers.Authorization, "publishable keys go only in apikey");
     assert.match(c.headers.Prefer, /ignore-duplicates/);
     assert.strictEqual(body.length, 1);
-    assert.deepStrictEqual(Object.keys(body[0]).sort(), ["date", "name", "player", "rank", "rare", "score", "set_id", "sport", "time", "unit", "win"]);
+    assert.deepStrictEqual(Object.keys(body[0]).sort(), ["date", "name", "player", "points", "rank", "rare", "score", "set_id", "sport", "time", "unit", "win"]);
     assert.ok(!JSON.stringify(body).includes("Reno"));
   });
   await t("online: practice games and opted-out players are not sent", async () => {
@@ -86,7 +109,19 @@ function onlineB(seed, serverRows = []) {
     assert.strictEqual(d.rows.filter((r) => r.me).length, 1);
     assert.match(calls[0].url, /date=eq\.2026-12-10/);
     assert.strictEqual(calls.filter((c) => c.method === "POST").length, 1, "missing result re-sent");
-    assert.strictEqual(B.lb.standings(d.rows, "general", "football")[0].name, "Owls");
+    const list = B.lb.totals(d.rows);
+    assert.strictEqual(list.map((r) => r.name).join(), "Owls,Rockets");
+    assert.strictEqual(list[1].points, 0, "a legacy row with no points and no Rare+ or win scores 0, but still shows");
+  });
+  await t("local mode: every daily finished today on this device adds up in one line", async () => {
+    const two = JSON.stringify({ "2026-12-10": {
+      "general:football": { score: 7, unit: "PTS", win: true, time: 90, game: { result: { rank: 7, chain: ["broad", "niche", "legend"] } } },
+      "biology:golf": { score: "+1", unit: "TO PAR", win: false, time: 120, game: { result: { rank: 14, chain: ["medium", "medium", "inc"] } } },
+    } });
+    const B = browser(FILES, { "birdi:v1:team": TEAM, "birdi:v1:days": two });
+    const list = B.lb.totals((await B.lb.today("2026-12-10")).rows);
+    assert.strictEqual(list.length, 1);
+    assert.strictEqual(JSON.stringify([list[0].name, list[0].points, list[0].games, list[0].time]), JSON.stringify(["Owls", 220, 2, 210]));
   });
   done();
 })();

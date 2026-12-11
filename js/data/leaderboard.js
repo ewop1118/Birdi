@@ -1,9 +1,13 @@
 /* Birdi · data/leaderboard.js
-   Today's daily leaderboard: who did best in each subject and sport.
+   Today's leaderboard: one overall table of every team, ranked by total points.
 
    Only Daily games count: everyone gets the same prompts that day, so scores are comparable.
-   Ranking within a subject + sport: the game's result.rank (higher is better in every sport),
-   then the faster time, then more Rare/Legendary answers. It resets at midnight Eastern with the daily.
+   Each finished daily is stored as one row (subject + sport), as before. A team's total adds up
+   all its rows for the day, across every sport and every subject (General Knowledge and School
+   Subjects together). Sports keep score in different units (points, runs, goals, strokes to
+   par), so a game is worth the same thing everywhere: its answers by rarity (Common 10, Solid 20,
+   Rare 40, Legendary 80, as in career XP) plus 50 for a win. Ties: less total time, then more
+   Rare/Legendary answers. It resets at midnight Eastern with the daily.
 
    Two modes:
    - Local (works with no setup): shows the dailies finished on this device.
@@ -19,7 +23,14 @@ window.B = window.B || {};
   const cfg = window.BIRDI_LEADERBOARD || { url: SUPABASE_URL, key: SUPABASE_KEY };   // tests can override
   const online = !!(cfg.url && cfg.key);
   const TABLE = "daily_scores";
-  const COLS = "set_id,sport,player,name,rank,score,unit,time,rare,win";
+  const COLS = "set_id,sport,player,name,rank,score,unit,time,rare,win,points";
+
+  // What one finished daily adds to a team's total (see the top of the file).
+  const PER = { broad: 10, medium: 20, niche: 40, legend: 80 }, WIN = 50;
+  const pointsOf = (chain, win) => (chain || []).reduce((n, t) => n + (PER[t] || 0), 0) + (win ? WIN : 0);
+  // Rows saved online before points existed have none: estimate from what they do carry
+  // (Rare+ answers and the win), so older scores still count toward the totals.
+  const rowPoints = (r) => (Number.isFinite(Number(r.points)) && r.points !== null && r.points !== "" ? Number(r.points) : (Number(r.rare) || 0) * PER.niche + (r.win ? WIN : 0));
 
   // Team names are chosen by players, so keep them short, plain and clean. Words in ANYWHERE are
   // blocked inside other words too; WHOLE words only on their own, so "Canal Kings" or "Essex" are fine.
@@ -33,7 +44,7 @@ window.B = window.B || {};
     return s && !bad ? s : "Mystery Team";
   }
   const rareOf = (chain) => (chain || []).filter((t) => t === "niche" || t === "legend").length;
-  const sortRows = (a, b) => (b.rank - a.rank) || (a.time - b.time) || (b.rare - a.rare);
+  const sortTotals = (a, b) => (b.points - a.points) || (a.time - b.time) || (b.rare - a.rare);
 
   // This device's finished dailies for a date, in leaderboard shape.
   function localRows(date) {
@@ -43,7 +54,7 @@ window.B = window.B || {};
     return Object.entries(B.db.daily.on(date)).map(([k, r]) => {
       const [set_id, sport] = k.split(":");
       const res = (r.game && r.game.result) || {};
-      return { date, set_id, sport, player: me, name: cleanName(t.team), rank: Number(res.rank) || 0, score: String(r.score), unit: String(r.unit || ""), time: Number(r.time) || 0, rare: rareOf(res.chain), win: !!r.win, me: true };
+      return { date, set_id, sport, player: me, name: cleanName(t.team), rank: Number(res.rank) || 0, score: String(r.score), unit: String(r.unit || ""), time: Number(r.time) || 0, rare: rareOf(res.chain), win: !!r.win, points: pointsOf(res.chain, r.win), me: true };
     });
   }
 
@@ -87,16 +98,21 @@ window.B = window.B || {};
     }
   }
 
-  const standings = (rows, set, sport) => rows.filter((r) => r.set_id === set && r.sport === sport).sort(sortRows);
-  // best row per subject and sport: { set: { sport: row } }
-  function champions(rows) {
-    const out = {};
-    for (const r of [...rows].sort(sortRows)) {
-      out[r.set_id] = out[r.set_id] || {};
-      if (!out[r.set_id][r.sport]) out[r.set_id][r.sport] = r;
+  /* One line per team for the day: every subject and sport added together, best first.
+     { player, name, points, games, wins, time, rare, me } */
+  function totals(rows) {
+    const by = new Map();
+    for (const r of rows) {
+      const key = r.player || r.name;
+      const t = by.get(key) || { player: r.player, name: r.name, points: 0, games: 0, wins: 0, time: 0, rare: 0, me: false };
+      t.points += rowPoints(r); t.games += 1; t.wins += r.win ? 1 : 0;
+      t.time += Number(r.time) || 0; t.rare += Number(r.rare) || 0;
+      t.me = t.me || !!r.me;
+      if (r.me || !t.name) t.name = r.name;
+      by.set(key, t);
     }
-    return out;
+    return [...by.values()].sort(sortTotals);
   }
 
-  B.lb = { online, today, submit, standings, champions, cleanName, sortRows, localRows };
+  B.lb = { online, today, submit, totals, pointsOf, rowPoints, cleanName, sortTotals, localRows };
 }
