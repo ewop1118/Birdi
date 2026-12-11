@@ -1,0 +1,7354 @@
+{
+ "id": "art-history",
+ "name": "Art History",
+ "category": "Arts",
+ "categoryId": "arts",
+ "questions": [
+  {
+   "id": "art-history:art-movement",
+   "prompt": "Name an art movement or style.",
+   "topic": "Movements",
+   "answers": [
+    {
+     "main": "Impressionism",
+     "p": 0.13
+    },
+    {
+     "main": "Cubism",
+     "p": 0.12
+    },
+    {
+     "main": "Surrealism",
+     "p": 0.1
+    },
+    {
+     "main": "Renaissance",
+     "p": 0.086
+    },
+    {
+     "main": "Baroque",
+     "p": 0.074
+    },
+    {
+     "main": "Pop Art",
+     "p": 0.063
+    },
+    {
+     "main": "Expressionism",
+     "p": 0.054
+    },
+    {
+     "main": "Abstract Expressionism",
+     "p": 0.032
+    },
+    {
+     "main": "Realism",
+     "p": 0.029
+    },
+    {
+     "main": "Romanticism",
+     "p": 0.026
+    },
+    {
+     "main": "Dada",
+     "aliases": [
+      "Dadaism"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Art Nouveau",
+     "p": 0.02
+    },
+    {
+     "main": "Art Deco",
+     "p": 0.018
+    },
+    {
+     "main": "Minimalism",
+     "p": 0.016
+    },
+    {
+     "main": "Post-Impressionism",
+     "p": 0.014
+    },
+    {
+     "main": "Fauvism",
+     "p": 0.013
+    },
+    {
+     "main": "Futurism",
+     "p": 0.011
+    },
+    {
+     "main": "Rococo",
+     "p": 0.01
+    },
+    {
+     "main": "Neoclassicism",
+     "p": 0.0016
+    },
+    {
+     "main": "Pointillism",
+     "p": 0.0014
+    },
+    {
+     "main": "Mannerism",
+     "p": 0.0012
+    },
+    {
+     "main": "Gothic art",
+     "aliases": [
+      "Gothic"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Bauhaus",
+     "p": 0.00093
+    },
+    {
+     "main": "Harlem Renaissance",
+     "p": 0.00081
+    },
+    {
+     "main": "Op Art",
+     "p": 0.0007
+    },
+    {
+     "main": "Conceptual art",
+     "p": 0.00061
+    },
+    {
+     "main": "Constructivism",
+     "p": 0.00053
+    },
+    {
+     "main": "De Stijl",
+     "p": 0.00046
+    },
+    {
+     "main": "Pre-Raphaelites",
+     "aliases": [
+      "Pre-Raphaelite Brotherhood"
+     ],
+     "p": 0.0004
+    },
+    {
+     "main": "Photorealism",
+     "p": 0.00035
+    },
+    {
+     "main": "Street art",
+     "p": 0.0003
+    },
+    {
+     "main": "Suprematism",
+     "p": 0.00026
+    },
+    {
+     "main": "Hudson River School",
+     "p": 0.00023
+    }
+   ]
+  },
+  {
+   "id": "art-history:impressionist",
+   "prompt": "Name an Impressionist painter.",
+   "topic": "Movements",
+   "answers": [
+    {
+     "main": "Claude Monet",
+     "aliases": [
+      "Monet"
+     ],
+     "p": 0.24
+    },
+    {
+     "main": "Pierre-Auguste Renoir",
+     "aliases": [
+      "Renoir"
+     ],
+     "p": 0.2
+    },
+    {
+     "main": "Edgar Degas",
+     "aliases": [
+      "Degas"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Édouard Manet",
+     "aliases": [
+      "Edouard Manet",
+      "Manet"
+     ],
+     "p": 0.056
+    },
+    {
+     "main": "Camille Pissarro",
+     "aliases": [
+      "Pissarro"
+     ],
+     "p": 0.05
+    },
+    {
+     "main": "Mary Cassatt",
+     "aliases": [
+      "Cassatt"
+     ],
+     "p": 0.045
+    },
+    {
+     "main": "Berthe Morisot",
+     "aliases": [
+      "Morisot"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Alfred Sisley",
+     "aliases": [
+      "Sisley"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Gustave Caillebotte",
+     "aliases": [
+      "Caillebotte"
+     ],
+     "p": 0.0028
+    },
+    {
+     "main": "Frédéric Bazille",
+     "aliases": [
+      "Frederic Bazille",
+      "Bazille"
+     ],
+     "p": 0.0025
+    },
+    {
+     "main": "Childe Hassam",
+     "aliases": [
+      "Hassam"
+     ],
+     "p": 0.0021
+    },
+    {
+     "main": "Armand Guillaumin",
+     "aliases": [
+      "Guillaumin"
+     ],
+     "p": 0.0019
+    },
+    {
+     "main": "Eva Gonzalès",
+     "aliases": [
+      "Eva Gonzales"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Marie Bracquemond",
+     "p": 0.0014
+    }
+   ],
+   "people": true,
+   "decoys": [
+    "Vincent van Gogh",
+    "Paul Cézanne"
+   ]
+  },
+  {
+   "id": "art-history:post-impressionist",
+   "prompt": "Name a Post-Impressionist artist.",
+   "topic": "Movements",
+   "answers": [
+    {
+     "main": "Vincent van Gogh",
+     "aliases": [
+      "Van Gogh"
+     ],
+     "p": 0.25
+    },
+    {
+     "main": "Paul Cézanne",
+     "aliases": [
+      "Paul Cezanne",
+      "Cezanne"
+     ],
+     "p": 0.21
+    },
+    {
+     "main": "Paul Gauguin",
+     "aliases": [
+      "Gauguin"
+     ],
+     "p": 0.18
+    },
+    {
+     "main": "Georges Seurat",
+     "aliases": [
+      "Seurat"
+     ],
+     "p": 0.059
+    },
+    {
+     "main": "Henri de Toulouse-Lautrec",
+     "aliases": [
+      "Toulouse-Lautrec"
+     ],
+     "p": 0.052
+    },
+    {
+     "main": "Paul Signac",
+     "aliases": [
+      "Signac"
+     ],
+     "p": 0.047
+    },
+    {
+     "main": "Henri Rousseau",
+     "aliases": [
+      "Rousseau"
+     ],
+     "p": 0.042
+    },
+    {
+     "main": "Pierre Bonnard",
+     "aliases": [
+      "Bonnard"
+     ],
+     "p": 0.0029
+    },
+    {
+     "main": "Émile Bernard",
+     "aliases": [
+      "Emile Bernard"
+     ],
+     "p": 0.0026
+    },
+    {
+     "main": "Édouard Vuillard",
+     "aliases": [
+      "Edouard Vuillard",
+      "Vuillard"
+     ],
+     "p": 0.0022
+    },
+    {
+     "main": "Odilon Redon",
+     "aliases": [
+      "Redon"
+     ],
+     "p": 0.0019
+    },
+    {
+     "main": "Maurice Denis",
+     "p": 0.0017
+    },
+    {
+     "main": "Paul Sérusier",
+     "aliases": [
+      "Paul Serusier"
+     ],
+     "p": 0.0015
+    }
+   ],
+   "people": true,
+   "decoys": [
+    "Claude Monet",
+    "Pierre-Auguste Renoir"
+   ]
+  },
+  {
+   "id": "art-history:renaissance-artist",
+   "prompt": "Name an artist of the Renaissance.",
+   "topic": "Renaissance",
+   "answers": [
+    {
+     "main": "Leonardo da Vinci",
+     "aliases": [
+      "da Vinci",
+      "Leonardo"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Michelangelo",
+     "aliases": [
+      "Michelangelo Buonarroti"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Raphael",
+     "p": 0.11
+    },
+    {
+     "main": "Sandro Botticelli",
+     "aliases": [
+      "Botticelli"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "Donatello",
+     "p": 0.082
+    },
+    {
+     "main": "Titian",
+     "p": 0.071
+    },
+    {
+     "main": "Jan van Eyck",
+     "aliases": [
+      "van Eyck"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Albrecht Dürer",
+     "aliases": [
+      "Albrecht Durer",
+      "Durer"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Giotto",
+     "aliases": [
+      "Giotto di Bondone"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Masaccio",
+     "p": 0.025
+    },
+    {
+     "main": "Filippo Brunelleschi",
+     "aliases": [
+      "Brunelleschi"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Fra Angelico",
+     "p": 0.02
+    },
+    {
+     "main": "Hieronymus Bosch",
+     "aliases": [
+      "Bosch"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Pieter Bruegel the Elder",
+     "aliases": [
+      "Bruegel",
+      "Brueghel"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Hans Holbein the Younger",
+     "aliases": [
+      "Holbein"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Lorenzo Ghiberti",
+     "aliases": [
+      "Ghiberti"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Piero della Francesca",
+     "p": 0.0014
+    },
+    {
+     "main": "Andrea Mantegna",
+     "aliases": [
+      "Mantegna"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Giorgione",
+     "p": 0.001
+    },
+    {
+     "main": "Tintoretto",
+     "p": 0.0009
+    },
+    {
+     "main": "Paolo Veronese",
+     "aliases": [
+      "Veronese"
+     ],
+     "p": 0.00078
+    },
+    {
+     "main": "Andrea del Verrocchio",
+     "aliases": [
+      "Verrocchio"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Correggio",
+     "p": 0.00059
+    },
+    {
+     "main": "Sofonisba Anguissola",
+     "aliases": [
+      "Anguissola"
+     ],
+     "p": 0.00052
+    },
+    {
+     "main": "Filippo Lippi",
+     "p": 0.00045
+    },
+    {
+     "main": "Rogier van der Weyden",
+     "p": 0.00039
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:baroque-artist",
+   "prompt": "Name a Baroque artist.",
+   "topic": "Baroque",
+   "answers": [
+    {
+     "main": "Caravaggio",
+     "p": 0.17
+    },
+    {
+     "main": "Rembrandt",
+     "aliases": [
+      "Rembrandt van Rijn"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Gian Lorenzo Bernini",
+     "aliases": [
+      "Bernini"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Peter Paul Rubens",
+     "aliases": [
+      "Rubens"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Johannes Vermeer",
+     "aliases": [
+      "Vermeer"
+     ],
+     "p": 0.092
+    },
+    {
+     "main": "Diego Velázquez",
+     "aliases": [
+      "Diego Velazquez",
+      "Velazquez"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Artemisia Gentileschi",
+     "aliases": [
+      "Gentileschi"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Anthony van Dyck",
+     "aliases": [
+      "Van Dyck"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Frans Hals",
+     "aliases": [
+      "Hals"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Nicolas Poussin",
+     "aliases": [
+      "Poussin"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Georges de La Tour",
+     "p": 0.022
+    },
+    {
+     "main": "Bartolomé Esteban Murillo",
+     "aliases": [
+      "Murillo"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Francisco de Zurbarán",
+     "aliases": [
+      "Zurbaran"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Annibale Carracci",
+     "aliases": [
+      "Carracci"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Judith Leyster",
+     "aliases": [
+      "Leyster"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Jan Steen",
+     "p": 0.0013
+    },
+    {
+     "main": "Claude Lorrain",
+     "p": 0.0012
+    },
+    {
+     "main": "Francesco Borromini",
+     "aliases": [
+      "Borromini"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Guido Reni",
+     "p": 0.00087
+    },
+    {
+     "main": "Jusepe de Ribera",
+     "aliases": [
+      "Ribera"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Clara Peeters",
+     "p": 0.00066
+    },
+    {
+     "main": "Rachel Ruysch",
+     "p": 0.00057
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:eighteenth-nineteenth",
+   "prompt": "Name an artist of the Rococo, Neoclassical or Romantic era.",
+   "topic": "1700s and 1800s",
+   "answers": [
+    {
+     "main": "Francisco Goya",
+     "aliases": [
+      "Goya"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Jacques-Louis David",
+     "p": 0.14
+    },
+    {
+     "main": "Eugène Delacroix",
+     "aliases": [
+      "Eugene Delacroix",
+      "Delacroix"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "J. M. W. Turner",
+     "aliases": [
+      "Turner",
+      "JMW Turner"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Caspar David Friedrich",
+     "aliases": [
+      "Friedrich"
+     ],
+     "p": 0.092
+    },
+    {
+     "main": "John Constable",
+     "aliases": [
+      "Constable"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Théodore Géricault",
+     "aliases": [
+      "Theodore Gericault",
+      "Gericault"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Jean-Auguste-Dominique Ingres",
+     "aliases": [
+      "Ingres"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Jean-Honoré Fragonard",
+     "aliases": [
+      "Jean-Honore Fragonard",
+      "Fragonard"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Antoine Watteau",
+     "aliases": [
+      "Watteau"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "François Boucher",
+     "aliases": [
+      "Francois Boucher",
+      "Boucher"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Antonio Canova",
+     "aliases": [
+      "Canova"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Thomas Gainsborough",
+     "aliases": [
+      "Gainsborough"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Joshua Reynolds",
+     "aliases": [
+      "Sir Joshua Reynolds"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "William Blake",
+     "aliases": [
+      "Blake"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Élisabeth Vigée Le Brun",
+     "aliases": [
+      "Elisabeth Vigee Le Brun",
+      "Vigee Le Brun"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Angelica Kauffman",
+     "aliases": [
+      "Kauffman"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Thomas Cole",
+     "p": 0.001
+    },
+    {
+     "main": "Jean-Baptiste-Siméon Chardin",
+     "aliases": [
+      "Chardin"
+     ],
+     "p": 0.00087
+    },
+    {
+     "main": "Giovanni Battista Tiepolo",
+     "aliases": [
+      "Tiepolo"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Canaletto",
+     "p": 0.00066
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:modern-european",
+   "prompt": "Name a modern European artist of the 1900s.",
+   "topic": "Modern Art",
+   "answers": [
+    {
+     "main": "Pablo Picasso",
+     "aliases": [
+      "Picasso"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Henri Matisse",
+     "aliases": [
+      "Matisse"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Salvador Dalí",
+     "aliases": [
+      "Salvador Dali",
+      "Dali"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Wassily Kandinsky",
+     "aliases": [
+      "Kandinsky"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "Piet Mondrian",
+     "aliases": [
+      "Mondrian"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Gustav Klimt",
+     "aliases": [
+      "Klimt"
+     ],
+     "p": 0.071
+    },
+    {
+     "main": "Edvard Munch",
+     "aliases": [
+      "Munch"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Marc Chagall",
+     "aliases": [
+      "Chagall"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Paul Klee",
+     "aliases": [
+      "Klee"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Georges Braque",
+     "aliases": [
+      "Braque"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Joan Miró",
+     "aliases": [
+      "Joan Miro",
+      "Miro"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "René Magritte",
+     "aliases": [
+      "Rene Magritte",
+      "Magritte"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Egon Schiele",
+     "aliases": [
+      "Schiele"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Kazimir Malevich",
+     "aliases": [
+      "Malevich"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Amedeo Modigliani",
+     "aliases": [
+      "Modigliani"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Marcel Duchamp",
+     "aliases": [
+      "Duchamp"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Fernand Léger",
+     "aliases": [
+      "Fernand Leger",
+      "Leger"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Constantin Brâncuși",
+     "aliases": [
+      "Constantin Brancusi",
+      "Brancusi"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Francis Bacon",
+     "p": 0.001
+    },
+    {
+     "main": "Lucian Freud",
+     "p": 0.0009
+    },
+    {
+     "main": "Umberto Boccioni",
+     "aliases": [
+      "Boccioni"
+     ],
+     "p": 0.00078
+    },
+    {
+     "main": "Alberto Giacometti",
+     "aliases": [
+      "Giacometti"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Franz Marc",
+     "p": 0.00059
+    },
+    {
+     "main": "Sonia Delaunay",
+     "p": 0.00052
+    },
+    {
+     "main": "Hilma af Klint",
+     "p": 0.00045
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:surrealist-dada",
+   "prompt": "Name a Surrealist or Dada artist.",
+   "topic": "Modern Art",
+   "answers": [
+    {
+     "main": "Salvador Dalí",
+     "aliases": [
+      "Salvador Dali",
+      "Dali"
+     ],
+     "p": 0.19
+    },
+    {
+     "main": "René Magritte",
+     "aliases": [
+      "Rene Magritte",
+      "Magritte"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Marcel Duchamp",
+     "aliases": [
+      "Duchamp"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Max Ernst",
+     "aliases": [
+      "Ernst"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Joan Miró",
+     "aliases": [
+      "Joan Miro",
+      "Miro"
+     ],
+     "p": 0.045
+    },
+    {
+     "main": "Man Ray",
+     "p": 0.04
+    },
+    {
+     "main": "Frida Kahlo",
+     "aliases": [
+      "Frida"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Giorgio de Chirico",
+     "aliases": [
+      "de Chirico"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "André Breton",
+     "aliases": [
+      "Andre Breton",
+      "Breton"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Yves Tanguy",
+     "aliases": [
+      "Tanguy"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Leonora Carrington",
+     "aliases": [
+      "Carrington"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Meret Oppenheim",
+     "aliases": [
+      "Oppenheim"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Jean Arp",
+     "aliases": [
+      "Hans Arp",
+      "Arp"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Hannah Höch",
+     "aliases": [
+      "Hannah Hoch"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Dorothea Tanning",
+     "aliases": [
+      "Tanning"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Remedios Varo",
+     "aliases": [
+      "Varo"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Kurt Schwitters",
+     "aliases": [
+      "Schwitters"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Francis Picabia",
+     "aliases": [
+      "Picabia"
+     ],
+     "p": 0.00098
+    },
+    {
+     "main": "Paul Delvaux",
+     "aliases": [
+      "Delvaux"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "Tristan Tzara",
+     "aliases": [
+      "Tzara"
+     ],
+     "p": 0.00074
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:abex-pop",
+   "prompt": "Name an Abstract Expressionist or Pop artist.",
+   "topic": "Modern Art",
+   "answers": [
+    {
+     "main": "Andy Warhol",
+     "aliases": [
+      "Warhol"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Jackson Pollock",
+     "aliases": [
+      "Pollock"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Roy Lichtenstein",
+     "aliases": [
+      "Lichtenstein"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Mark Rothko",
+     "aliases": [
+      "Rothko"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Willem de Kooning",
+     "aliases": [
+      "de Kooning"
+     ],
+     "p": 0.092
+    },
+    {
+     "main": "Jasper Johns",
+     "p": 0.04
+    },
+    {
+     "main": "Robert Rauschenberg",
+     "aliases": [
+      "Rauschenberg"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Helen Frankenthaler",
+     "aliases": [
+      "Frankenthaler"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Lee Krasner",
+     "aliases": [
+      "Krasner"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Franz Kline",
+     "aliases": [
+      "Kline"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Claes Oldenburg",
+     "aliases": [
+      "Oldenburg"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Barnett Newman",
+     "p": 0.02
+    },
+    {
+     "main": "Robert Motherwell",
+     "aliases": [
+      "Motherwell"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Joan Mitchell",
+     "p": 0.0018
+    },
+    {
+     "main": "Clyfford Still",
+     "p": 0.0015
+    },
+    {
+     "main": "James Rosenquist",
+     "aliases": [
+      "Rosenquist"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Tom Wesselmann",
+     "aliases": [
+      "Wesselmann"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Richard Hamilton",
+     "p": 0.001
+    },
+    {
+     "main": "Elaine de Kooning",
+     "p": 0.00087
+    },
+    {
+     "main": "Wayne Thiebaud",
+     "aliases": [
+      "Thiebaud"
+     ],
+     "p": 0.00076
+    },
+    {
+     "main": "Marisol",
+     "aliases": [
+      "Marisol Escobar"
+     ],
+     "p": 0.00066
+    },
+    {
+     "main": "Ed Ruscha",
+     "aliases": [
+      "Ruscha"
+     ],
+     "p": 0.00057
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:american-artist",
+   "prompt": "Name an American artist.",
+   "topic": "Artists",
+   "answers": [
+    {
+     "main": "Andy Warhol",
+     "aliases": [
+      "Warhol"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Georgia O'Keeffe",
+     "aliases": [
+      "O'Keeffe"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Jackson Pollock",
+     "aliases": [
+      "Pollock"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Norman Rockwell",
+     "aliases": [
+      "Rockwell"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Edward Hopper",
+     "aliases": [
+      "Hopper"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Grant Wood",
+     "p": 0.07
+    },
+    {
+     "main": "Jean-Michel Basquiat",
+     "aliases": [
+      "Basquiat"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Keith Haring",
+     "aliases": [
+      "Haring"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Roy Lichtenstein",
+     "aliases": [
+      "Lichtenstein"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Mark Rothko",
+     "aliases": [
+      "Rothko"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Winslow Homer",
+     "p": 0.022
+    },
+    {
+     "main": "John Singer Sargent",
+     "aliases": [
+      "Sargent"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "James McNeill Whistler",
+     "aliases": [
+      "Whistler"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Mary Cassatt",
+     "aliases": [
+      "Cassatt"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Jacob Lawrence",
+     "p": 0.014
+    },
+    {
+     "main": "Thomas Cole",
+     "p": 0.0018
+    },
+    {
+     "main": "Frederic Edwin Church",
+     "aliases": [
+      "Frederic Church"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Albert Bierstadt",
+     "aliases": [
+      "Bierstadt"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Andrew Wyeth",
+     "aliases": [
+      "Wyeth"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Gilbert Stuart",
+     "p": 0.001
+    },
+    {
+     "main": "Jasper Johns",
+     "p": 0.00088
+    },
+    {
+     "main": "Robert Rauschenberg",
+     "p": 0.00077
+    },
+    {
+     "main": "Alexander Calder",
+     "aliases": [
+      "Calder"
+     ],
+     "p": 0.00067
+    },
+    {
+     "main": "Kara Walker",
+     "p": 0.00058
+    },
+    {
+     "main": "Faith Ringgold",
+     "p": 0.00051
+    },
+    {
+     "main": "Bob Ross",
+     "p": 0.00044
+    },
+    {
+     "main": "Kehinde Wiley",
+     "p": 0.00038
+    },
+    {
+     "main": "Amy Sherald",
+     "p": 0.00033
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:latin-american-artist",
+   "prompt": "Name a Latin American artist.",
+   "topic": "Artists",
+   "answers": [
+    {
+     "main": "Frida Kahlo",
+     "aliases": [
+      "Frida",
+      "Kahlo"
+     ],
+     "p": 0.19
+    },
+    {
+     "main": "Diego Rivera",
+     "aliases": [
+      "Rivera"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Fernando Botero",
+     "aliases": [
+      "Botero"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "José Clemente Orozco",
+     "aliases": [
+      "Jose Clemente Orozco",
+      "Orozco"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "David Alfaro Siqueiros",
+     "aliases": [
+      "Siqueiros"
+     ],
+     "p": 0.045
+    },
+    {
+     "main": "Rufino Tamayo",
+     "aliases": [
+      "Tamayo"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "Wifredo Lam",
+     "aliases": [
+      "Lam"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Remedios Varo",
+     "aliases": [
+      "Varo"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Leonora Carrington",
+     "p": 0.028
+    },
+    {
+     "main": "Tarsila do Amaral",
+     "aliases": [
+      "Tarsila"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Joaquín Torres-García",
+     "aliases": [
+      "Joaquin Torres-Garcia",
+      "Torres-Garcia"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Roberto Matta",
+     "aliases": [
+      "Matta"
+     ],
+     "p": 0.0023
+    },
+    {
+     "main": "Oswaldo Guayasamín",
+     "aliases": [
+      "Oswaldo Guayasamin",
+      "Guayasamin"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Francisco Toledo",
+     "p": 0.0017
+    },
+    {
+     "main": "Lygia Clark",
+     "p": 0.0015
+    },
+    {
+     "main": "Hélio Oiticica",
+     "aliases": [
+      "Helio Oiticica"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Doris Salcedo",
+     "p": 0.0011
+    },
+    {
+     "main": "Gabriel Orozco",
+     "p": 0.00098
+    },
+    {
+     "main": "Beatriz Milhazes",
+     "p": 0.00085
+    },
+    {
+     "main": "Ana Mendieta",
+     "p": 0.00074
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:woman-artist",
+   "prompt": "Name a woman artist.",
+   "topic": "Artists",
+   "answers": [
+    {
+     "main": "Frida Kahlo",
+     "aliases": [
+      "Frida",
+      "Kahlo"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Georgia O'Keeffe",
+     "aliases": [
+      "O'Keeffe"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Mary Cassatt",
+     "aliases": [
+      "Cassatt"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Yayoi Kusama",
+     "aliases": [
+      "Kusama"
+     ],
+     "p": 0.093
+    },
+    {
+     "main": "Artemisia Gentileschi",
+     "aliases": [
+      "Gentileschi"
+     ],
+     "p": 0.08
+    },
+    {
+     "main": "Berthe Morisot",
+     "aliases": [
+      "Morisot"
+     ],
+     "p": 0.069
+    },
+    {
+     "main": "Louise Bourgeois",
+     "aliases": [
+      "Bourgeois"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Cindy Sherman",
+     "p": 0.031
+    },
+    {
+     "main": "Kara Walker",
+     "p": 0.028
+    },
+    {
+     "main": "Faith Ringgold",
+     "p": 0.025
+    },
+    {
+     "main": "Lee Krasner",
+     "p": 0.022
+    },
+    {
+     "main": "Helen Frankenthaler",
+     "p": 0.02
+    },
+    {
+     "main": "Élisabeth Vigée Le Brun",
+     "aliases": [
+      "Elisabeth Vigee Le Brun",
+      "Vigee Le Brun"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Augusta Savage",
+     "p": 0.015
+    },
+    {
+     "main": "Barbara Hepworth",
+     "p": 0.014
+    },
+    {
+     "main": "Judy Chicago",
+     "p": 0.012
+    },
+    {
+     "main": "Marina Abramović",
+     "aliases": [
+      "Marina Abramovic"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Agnes Martin",
+     "p": 0.0015
+    },
+    {
+     "main": "Hilma af Klint",
+     "p": 0.0013
+    },
+    {
+     "main": "Tamara de Lempicka",
+     "aliases": [
+      "de Lempicka"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Sofonisba Anguissola",
+     "p": 0.001
+    },
+    {
+     "main": "Rosa Bonheur",
+     "p": 0.00087
+    },
+    {
+     "main": "Edmonia Lewis",
+     "p": 0.00076
+    },
+    {
+     "main": "Amy Sherald",
+     "p": 0.00066
+    },
+    {
+     "main": "Alma Thomas",
+     "p": 0.00057
+    },
+    {
+     "main": "Maya Lin",
+     "p": 0.0005
+    },
+    {
+     "main": "Dorothea Lange",
+     "p": 0.00043
+    },
+    {
+     "main": "Annie Leibovitz",
+     "p": 0.00038
+    },
+    {
+     "main": "Camille Claudel",
+     "p": 0.00033
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:african-american-artist",
+   "prompt": "Name an African American artist.",
+   "topic": "Artists",
+   "answers": [
+    {
+     "main": "Jean-Michel Basquiat",
+     "aliases": [
+      "Basquiat"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Jacob Lawrence",
+     "p": 0.13
+    },
+    {
+     "main": "Kehinde Wiley",
+     "p": 0.11
+    },
+    {
+     "main": "Kara Walker",
+     "p": 0.094
+    },
+    {
+     "main": "Faith Ringgold",
+     "p": 0.081
+    },
+    {
+     "main": "Amy Sherald",
+     "p": 0.07
+    },
+    {
+     "main": "Augusta Savage",
+     "p": 0.035
+    },
+    {
+     "main": "Romare Bearden",
+     "aliases": [
+      "Bearden"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Aaron Douglas",
+     "p": 0.028
+    },
+    {
+     "main": "Gordon Parks",
+     "p": 0.025
+    },
+    {
+     "main": "Kerry James Marshall",
+     "p": 0.022
+    },
+    {
+     "main": "Henry Ossawa Tanner",
+     "aliases": [
+      "Henry O. Tanner"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Edmonia Lewis",
+     "p": 0.018
+    },
+    {
+     "main": "Elizabeth Catlett",
+     "aliases": [
+      "Catlett"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Alma Thomas",
+     "p": 0.014
+    },
+    {
+     "main": "Horace Pippin",
+     "p": 0.0018
+    },
+    {
+     "main": "Lois Mailou Jones",
+     "p": 0.0015
+    },
+    {
+     "main": "James Van Der Zee",
+     "p": 0.0013
+    },
+    {
+     "main": "Beauford Delaney",
+     "p": 0.0012
+    },
+    {
+     "main": "Archibald Motley",
+     "p": 0.001
+    },
+    {
+     "main": "Charles White",
+     "p": 0.00088
+    },
+    {
+     "main": "Mickalene Thomas",
+     "p": 0.00077
+    },
+    {
+     "main": "Bisa Butler",
+     "p": 0.00067
+    },
+    {
+     "main": "Carrie Mae Weems",
+     "p": 0.00058
+    },
+    {
+     "main": "Robert S. Duncanson",
+     "aliases": [
+      "Robert Duncanson"
+     ],
+     "p": 0.00051
+    },
+    {
+     "main": "Betye Saar",
+     "p": 0.00044
+    },
+    {
+     "main": "Sam Gilliam",
+     "p": 0.00038
+    },
+    {
+     "main": "Mark Bradford",
+     "p": 0.00033
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:sculptor",
+   "prompt": "Name a sculptor.",
+   "topic": "Sculpture",
+   "answers": [
+    {
+     "main": "Michelangelo",
+     "p": 0.14
+    },
+    {
+     "main": "Auguste Rodin",
+     "aliases": [
+      "Rodin"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Donatello",
+     "p": 0.1
+    },
+    {
+     "main": "Gian Lorenzo Bernini",
+     "aliases": [
+      "Bernini"
+     ],
+     "p": 0.088
+    },
+    {
+     "main": "Alexander Calder",
+     "aliases": [
+      "Calder"
+     ],
+     "p": 0.076
+    },
+    {
+     "main": "Henry Moore",
+     "p": 0.065
+    },
+    {
+     "main": "Constantin Brâncuși",
+     "aliases": [
+      "Constantin Brancusi",
+      "Brancusi"
+     ],
+     "p": 0.056
+    },
+    {
+     "main": "Louise Bourgeois",
+     "aliases": [
+      "Bourgeois"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Antonio Canova",
+     "aliases": [
+      "Canova"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Alberto Giacometti",
+     "aliases": [
+      "Giacometti"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Barbara Hepworth",
+     "aliases": [
+      "Hepworth"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Jeff Koons",
+     "aliases": [
+      "Koons"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Anish Kapoor",
+     "aliases": [
+      "Kapoor"
+     ],
+     "p": 0.019
+    },
+    {
+     "main": "Phidias",
+     "aliases": [
+      "Pheidias"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Praxiteles",
+     "p": 0.015
+    },
+    {
+     "main": "Camille Claudel",
+     "p": 0.013
+    },
+    {
+     "main": "Augusta Savage",
+     "p": 0.0017
+    },
+    {
+     "main": "Edmonia Lewis",
+     "p": 0.0014
+    },
+    {
+     "main": "Augustus Saint-Gaudens",
+     "aliases": [
+      "Saint-Gaudens"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Daniel Chester French",
+     "p": 0.0011
+    },
+    {
+     "main": "Gutzon Borglum",
+     "aliases": [
+      "Borglum"
+     ],
+     "p": 0.00095
+    },
+    {
+     "main": "Richard Serra",
+     "p": 0.00083
+    },
+    {
+     "main": "Isamu Noguchi",
+     "aliases": [
+      "Noguchi"
+     ],
+     "p": 0.00072
+    },
+    {
+     "main": "Donald Judd",
+     "p": 0.00063
+    },
+    {
+     "main": "Myron",
+     "p": 0.00054
+    },
+    {
+     "main": "Polykleitos",
+     "aliases": [
+      "Polyclitus"
+     ],
+     "p": 0.00047
+    },
+    {
+     "main": "Lysippos",
+     "aliases": [
+      "Lysippus"
+     ],
+     "p": 0.00041
+    },
+    {
+     "main": "Ron Mueck",
+     "p": 0.00036
+    },
+    {
+     "main": "Duane Hanson",
+     "p": 0.00031
+    },
+    {
+     "main": "Niki de Saint Phalle",
+     "p": 0.00027
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:famous-sculpture",
+   "prompt": "Name a famous sculpture or statue.",
+   "topic": "Sculpture",
+   "answers": [
+    {
+     "main": "David",
+     "aliases": [
+      "Michelangelo's David",
+      "Statue of David"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "The Thinker",
+     "aliases": [
+      "Thinker"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Venus de Milo",
+     "p": 0.1
+    },
+    {
+     "main": "Statue of Liberty",
+     "p": 0.088
+    },
+    {
+     "main": "Pietà",
+     "aliases": [
+      "Pieta"
+     ],
+     "p": 0.076
+    },
+    {
+     "main": "Winged Victory of Samothrace",
+     "aliases": [
+      "Nike of Samothrace",
+      "Winged Victory"
+     ],
+     "p": 0.065
+    },
+    {
+     "main": "Christ the Redeemer",
+     "p": 0.056
+    },
+    {
+     "main": "Great Sphinx of Giza",
+     "aliases": [
+      "Sphinx",
+      "Great Sphinx"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Mount Rushmore",
+     "p": 0.03
+    },
+    {
+     "main": "Discobolus",
+     "aliases": [
+      "Discus Thrower"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "The Kiss",
+     "aliases": [
+      "Rodin's The Kiss"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Moai",
+     "aliases": [
+      "Easter Island statues"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Terracotta Army",
+     "aliases": [
+      "Terracotta Warriors"
+     ],
+     "p": 0.019
+    },
+    {
+     "main": "Bust of Nefertiti",
+     "aliases": [
+      "Nefertiti Bust"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Cloud Gate",
+     "aliases": [
+      "The Bean"
+     ],
+     "p": 0.015
+    },
+    {
+     "main": "Balloon Dog",
+     "p": 0.013
+    },
+    {
+     "main": "Laocoön and His Sons",
+     "aliases": [
+      "Laocoon",
+      "Laocoon and His Sons"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Ecstasy of Saint Teresa",
+     "p": 0.0014
+    },
+    {
+     "main": "Apollo and Daphne",
+     "p": 0.0013
+    },
+    {
+     "main": "Bird in Space",
+     "p": 0.0011
+    },
+    {
+     "main": "Maman",
+     "p": 0.00095
+    },
+    {
+     "main": "Little Dancer Aged Fourteen",
+     "aliases": [
+      "Little Dancer"
+     ],
+     "p": 0.00083
+    },
+    {
+     "main": "The Burghers of Calais",
+     "aliases": [
+      "Burghers of Calais"
+     ],
+     "p": 0.00072
+    },
+    {
+     "main": "Fountain",
+     "p": 0.00063
+    },
+    {
+     "main": "Perseus with the Head of Medusa",
+     "p": 0.00054
+    },
+    {
+     "main": "Charging Bull",
+     "p": 0.00047
+    },
+    {
+     "main": "Angel of the North",
+     "p": 0.00041
+    },
+    {
+     "main": "Statue of Zeus at Olympia",
+     "p": 0.00036
+    },
+    {
+     "main": "Augustus of Prima Porta",
+     "p": 0.00031
+    },
+    {
+     "main": "Spoonbridge and Cherry",
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "art-history:famous-painting",
+   "prompt": "Name a famous painting.",
+   "topic": "Famous Works",
+   "answers": [
+    {
+     "main": "Mona Lisa",
+     "aliases": [
+      "La Gioconda"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "The Starry Night",
+     "aliases": [
+      "Starry Night"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "The Last Supper",
+     "aliases": [
+      "Last Supper"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "The Scream",
+     "aliases": [
+      "Scream"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Girl with a Pearl Earring",
+     "p": 0.074
+    },
+    {
+     "main": "The Persistence of Memory",
+     "aliases": [
+      "Persistence of Memory",
+      "Melting clocks"
+     ],
+     "p": 0.063
+    },
+    {
+     "main": "American Gothic",
+     "p": 0.054
+    },
+    {
+     "main": "The Birth of Venus",
+     "aliases": [
+      "Birth of Venus"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Guernica",
+     "p": 0.029
+    },
+    {
+     "main": "Water Lilies",
+     "p": 0.026
+    },
+    {
+     "main": "The Night Watch",
+     "aliases": [
+      "Night Watch"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "The Kiss",
+     "aliases": [
+      "Klimt's The Kiss"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Nighthawks",
+     "p": 0.018
+    },
+    {
+     "main": "The Great Wave off Kanagawa",
+     "aliases": [
+      "The Great Wave",
+      "Great Wave"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Sunflowers",
+     "p": 0.014
+    },
+    {
+     "main": "A Sunday Afternoon on the Island of La Grande Jatte",
+     "aliases": [
+      "A Sunday on La Grande Jatte",
+      "La Grande Jatte"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Las Meninas",
+     "p": 0.011
+    },
+    {
+     "main": "Liberty Leading the People",
+     "p": 0.01
+    },
+    {
+     "main": "The Garden of Earthly Delights",
+     "aliases": [
+      "Garden of Earthly Delights"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Whistler's Mother",
+     "p": 0.0014
+    },
+    {
+     "main": "Impression, Sunrise",
+     "aliases": [
+      "Impression Sunrise"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "The Creation of Adam",
+     "aliases": [
+      "Creation of Adam"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "The School of Athens",
+     "aliases": [
+      "School of Athens"
+     ],
+     "p": 0.00093
+    },
+    {
+     "main": "The Raft of the Medusa",
+     "aliases": [
+      "Raft of the Medusa"
+     ],
+     "p": 0.00081
+    },
+    {
+     "main": "The Arnolfini Portrait",
+     "aliases": [
+      "Arnolfini Portrait"
+     ],
+     "p": 0.0007
+    },
+    {
+     "main": "Washington Crossing the Delaware",
+     "p": 0.00061
+    },
+    {
+     "main": "Luncheon of the Boating Party",
+     "p": 0.00053
+    },
+    {
+     "main": "Christina's World",
+     "p": 0.00046
+    },
+    {
+     "main": "The Son of Man",
+     "aliases": [
+      "Son of Man"
+     ],
+     "p": 0.0004
+    },
+    {
+     "main": "Wanderer above the Sea of Fog",
+     "p": 0.00035
+    },
+    {
+     "main": "The Third of May 1808",
+     "aliases": [
+      "Third of May"
+     ],
+     "p": 0.0003
+    },
+    {
+     "main": "Olympia",
+     "p": 0.00026
+    },
+    {
+     "main": "Campbell's Soup Cans",
+     "p": 0.00023
+    }
+   ]
+  },
+  {
+   "id": "art-history:leonardo-michelangelo-work",
+   "prompt": "Name a work by Leonardo da Vinci or Michelangelo.",
+   "topic": "Famous Works",
+   "answers": [
+    {
+     "main": "Mona Lisa",
+     "aliases": [
+      "La Gioconda"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "The Last Supper",
+     "aliases": [
+      "Last Supper"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "David",
+     "aliases": [
+      "Statue of David"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Sistine Chapel ceiling",
+     "aliases": [
+      "Sistine Chapel"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "The Creation of Adam",
+     "aliases": [
+      "Creation of Adam"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Pietà",
+     "aliases": [
+      "Pieta"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Vitruvian Man",
+     "p": 0.035
+    },
+    {
+     "main": "The Last Judgment",
+     "aliases": [
+      "Last Judgment"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Moses",
+     "p": 0.028
+    },
+    {
+     "main": "Lady with an Ermine",
+     "p": 0.025
+    },
+    {
+     "main": "Salvator Mundi",
+     "p": 0.022
+    },
+    {
+     "main": "Annunciation",
+     "p": 0.02
+    },
+    {
+     "main": "Virgin of the Rocks",
+     "p": 0.017
+    },
+    {
+     "main": "Ginevra de' Benci",
+     "aliases": [
+      "Ginevra de Benci"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "St. Peter's Basilica dome",
+     "aliases": [
+      "Dome of St. Peter's"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Bacchus",
+     "p": 0.0015
+    },
+    {
+     "main": "Dying Slave",
+     "p": 0.0013
+    },
+    {
+     "main": "Doni Tondo",
+     "p": 0.0011
+    },
+    {
+     "main": "The Baptism of Christ",
+     "aliases": [
+      "Baptism of Christ"
+     ],
+     "p": 0.00098
+    },
+    {
+     "main": "Medici Chapel",
+     "p": 0.00085
+    },
+    {
+     "main": "Laurentian Library",
+     "p": 0.00074
+    },
+    {
+     "main": "Adoration of the Magi",
+     "p": 0.00065
+    },
+    {
+     "main": "The Virgin and Child with Saint Anne",
+     "aliases": [
+      "Virgin and Child with St Anne"
+     ],
+     "p": 0.00056
+    },
+    {
+     "main": "Battle of Cascina",
+     "p": 0.00049
+    }
+   ],
+   "decoys": [
+    "The Birth of Venus",
+    "The School of Athens"
+   ]
+  },
+  {
+   "id": "art-history:van-gogh-picasso-work",
+   "prompt": "Name a work by Vincent van Gogh or Pablo Picasso.",
+   "topic": "Famous Works",
+   "answers": [
+    {
+     "main": "The Starry Night",
+     "aliases": [
+      "Starry Night"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Sunflowers",
+     "p": 0.14
+    },
+    {
+     "main": "Guernica",
+     "p": 0.12
+    },
+    {
+     "main": "Les Demoiselles d'Avignon",
+     "p": 0.11
+    },
+    {
+     "main": "The Old Guitarist",
+     "aliases": [
+      "Old Guitarist"
+     ],
+     "p": 0.092
+    },
+    {
+     "main": "Café Terrace at Night",
+     "aliases": [
+      "Cafe Terrace at Night"
+     ],
+     "p": 0.04
+    },
+    {
+     "main": "The Bedroom",
+     "aliases": [
+      "Bedroom in Arles"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Self-Portrait with Bandaged Ear",
+     "p": 0.032
+    },
+    {
+     "main": "The Potato Eaters",
+     "aliases": [
+      "Potato Eaters"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Irises",
+     "p": 0.025
+    },
+    {
+     "main": "Wheatfield with Crows",
+     "p": 0.022
+    },
+    {
+     "main": "Almond Blossoms",
+     "p": 0.02
+    },
+    {
+     "main": "The Weeping Woman",
+     "aliases": [
+      "Weeping Woman"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Girl before a Mirror",
+     "p": 0.0018
+    },
+    {
+     "main": "The Night Café",
+     "aliases": [
+      "Night Cafe"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Starry Night Over the Rhône",
+     "aliases": [
+      "Starry Night Over the Rhone"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Three Musicians",
+     "p": 0.0012
+    },
+    {
+     "main": "The Dream",
+     "p": 0.001
+    },
+    {
+     "main": "Portrait of Dr. Gachet",
+     "aliases": [
+      "Dr. Gachet"
+     ],
+     "p": 0.00087
+    },
+    {
+     "main": "Boy with a Pipe",
+     "p": 0.00076
+    },
+    {
+     "main": "Le Rêve",
+     "p": 0.00066
+    },
+    {
+     "main": "La Vie",
+     "p": 0.00057
+    }
+   ],
+   "decoys": [
+    "The Scream",
+    "Water Lilies"
+   ]
+  },
+  {
+   "id": "art-history:ancient-artwork",
+   "prompt": "Name a famous artwork or artifact from ancient times.",
+   "topic": "Ancient Art",
+   "answers": [
+    {
+     "main": "Venus of Willendorf",
+     "p": 0.15
+    },
+    {
+     "main": "Lascaux cave paintings",
+     "aliases": [
+      "Lascaux"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Bust of Nefertiti",
+     "aliases": [
+      "Nefertiti Bust"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Terracotta Army",
+     "aliases": [
+      "Terracotta Warriors"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Mask of Tutankhamun",
+     "aliases": [
+      "Tutankhamun's mask",
+      "King Tut's mask"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Venus de Milo",
+     "p": 0.07
+    },
+    {
+     "main": "Winged Victory of Samothrace",
+     "aliases": [
+      "Winged Victory"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Discobolus",
+     "aliases": [
+      "Discus Thrower"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Laocoön and His Sons",
+     "aliases": [
+      "Laocoon"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Parthenon sculptures",
+     "aliases": [
+      "Elgin Marbles",
+      "Parthenon frieze"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Ishtar Gate",
+     "p": 0.022
+    },
+    {
+     "main": "Standard of Ur",
+     "p": 0.02
+    },
+    {
+     "main": "Rosetta Stone",
+     "p": 0.018
+    },
+    {
+     "main": "Stele of Hammurabi",
+     "aliases": [
+      "Code of Hammurabi"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Narmer Palette",
+     "p": 0.014
+    },
+    {
+     "main": "Augustus of Prima Porta",
+     "p": 0.0018
+    },
+    {
+     "main": "Ara Pacis",
+     "p": 0.0015
+    },
+    {
+     "main": "Olmec colossal heads",
+     "aliases": [
+      "Olmec heads"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Great Sphinx of Giza",
+     "aliases": [
+      "Great Sphinx"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Dying Gaul",
+     "p": 0.001
+    },
+    {
+     "main": "Riace bronzes",
+     "p": 0.00088
+    },
+    {
+     "main": "Chauvet Cave paintings",
+     "aliases": [
+      "Chauvet Cave"
+     ],
+     "p": 0.00077
+    },
+    {
+     "main": "Lamassu",
+     "p": 0.00067
+    },
+    {
+     "main": "Kritios Boy",
+     "p": 0.00058
+    },
+    {
+     "main": "Peplos Kore",
+     "p": 0.00051
+    },
+    {
+     "main": "Nok terracottas",
+     "p": 0.00044
+    },
+    {
+     "main": "Head of an Akkadian ruler",
+     "p": 0.00038
+    }
+   ]
+  },
+  {
+   "id": "art-history:architect",
+   "prompt": "Name a famous architect.",
+   "topic": "Architecture",
+   "answers": [
+    {
+     "main": "Frank Lloyd Wright",
+     "p": 0.15
+    },
+    {
+     "main": "Zaha Hadid",
+     "aliases": [
+      "Hadid"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Frank Gehry",
+     "aliases": [
+      "Gehry"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "I. M. Pei",
+     "aliases": [
+      "IM Pei",
+      "Pei"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Le Corbusier",
+     "p": 0.081
+    },
+    {
+     "main": "Antoni Gaudí",
+     "aliases": [
+      "Antoni Gaudi",
+      "Gaudi"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Ludwig Mies van der Rohe",
+     "aliases": [
+      "Mies van der Rohe",
+      "Mies"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Filippo Brunelleschi",
+     "aliases": [
+      "Brunelleschi"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Christopher Wren",
+     "aliases": [
+      "Sir Christopher Wren"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Andrea Palladio",
+     "aliases": [
+      "Palladio"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Gian Lorenzo Bernini",
+     "aliases": [
+      "Bernini"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Norman Foster",
+     "p": 0.02
+    },
+    {
+     "main": "Renzo Piano",
+     "p": 0.018
+    },
+    {
+     "main": "Louis Sullivan",
+     "p": 0.016
+    },
+    {
+     "main": "Walter Gropius",
+     "aliases": [
+      "Gropius"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Oscar Niemeyer",
+     "aliases": [
+      "Niemeyer"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Tadao Ando",
+     "aliases": [
+      "Ando"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Rem Koolhaas",
+     "aliases": [
+      "Koolhaas"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Santiago Calatrava",
+     "aliases": [
+      "Calatrava"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Eero Saarinen",
+     "aliases": [
+      "Saarinen"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Maya Lin",
+     "p": 0.00088
+    },
+    {
+     "main": "Imhotep",
+     "p": 0.00077
+    },
+    {
+     "main": "Mimar Sinan",
+     "aliases": [
+      "Sinan"
+     ],
+     "p": 0.00067
+    },
+    {
+     "main": "Julia Morgan",
+     "p": 0.00058
+    },
+    {
+     "main": "Bjarke Ingels",
+     "p": 0.00051
+    },
+    {
+     "main": "Philip Johnson",
+     "p": 0.00044
+    },
+    {
+     "main": "Thomas Jefferson",
+     "p": 0.00038
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:architectural-style",
+   "prompt": "Name an architectural style.",
+   "topic": "Architecture",
+   "answers": [
+    {
+     "main": "Gothic",
+     "p": 0.14
+    },
+    {
+     "main": "Baroque",
+     "p": 0.12
+    },
+    {
+     "main": "Romanesque",
+     "p": 0.1
+    },
+    {
+     "main": "Art Deco",
+     "p": 0.088
+    },
+    {
+     "main": "Modernism",
+     "aliases": [
+      "Modern"
+     ],
+     "p": 0.076
+    },
+    {
+     "main": "Brutalism",
+     "p": 0.065
+    },
+    {
+     "main": "Neoclassical",
+     "aliases": [
+      "Neoclassicism"
+     ],
+     "p": 0.056
+    },
+    {
+     "main": "Victorian",
+     "p": 0.033
+    },
+    {
+     "main": "Renaissance",
+     "p": 0.03
+    },
+    {
+     "main": "Byzantine",
+     "p": 0.026
+    },
+    {
+     "main": "Bauhaus",
+     "p": 0.023
+    },
+    {
+     "main": "Art Nouveau",
+     "p": 0.021
+    },
+    {
+     "main": "Classical",
+     "p": 0.019
+    },
+    {
+     "main": "Colonial",
+     "p": 0.016
+    },
+    {
+     "main": "Craftsman",
+     "p": 0.015
+    },
+    {
+     "main": "Postmodern",
+     "aliases": [
+      "Postmodernism"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Rococo",
+     "p": 0.0017
+    },
+    {
+     "main": "Tudor",
+     "p": 0.0014
+    },
+    {
+     "main": "Georgian",
+     "p": 0.0013
+    },
+    {
+     "main": "Prairie style",
+     "aliases": [
+      "Prairie School"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "International Style",
+     "p": 0.00095
+    },
+    {
+     "main": "Mission Revival",
+     "p": 0.00083
+    },
+    {
+     "main": "Deconstructivism",
+     "p": 0.00072
+    },
+    {
+     "main": "Islamic architecture",
+     "p": 0.00063
+    },
+    {
+     "main": "Beaux-Arts",
+     "p": 0.00054
+    },
+    {
+     "main": "Palladian",
+     "p": 0.00047
+    },
+    {
+     "main": "Federal",
+     "p": 0.00041
+    },
+    {
+     "main": "Gothic Revival",
+     "p": 0.00036
+    },
+    {
+     "main": "Mughal architecture",
+     "p": 0.00031
+    },
+    {
+     "main": "Greek Revival",
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "art-history:classical-architecture",
+   "prompt": "Name a feature of classical Greek or Roman architecture.",
+   "topic": "Architecture",
+   "answers": [
+    {
+     "main": "Column",
+     "aliases": [
+      "Columns"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Dome",
+     "p": 0.13
+    },
+    {
+     "main": "Arch",
+     "p": 0.11
+    },
+    {
+     "main": "Pediment",
+     "p": 0.093
+    },
+    {
+     "main": "Frieze",
+     "p": 0.08
+    },
+    {
+     "main": "Capital",
+     "p": 0.069
+    },
+    {
+     "main": "Doric order",
+     "aliases": [
+      "Doric"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Ionic order",
+     "aliases": [
+      "Ionic"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Corinthian order",
+     "aliases": [
+      "Corinthian"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Entablature",
+     "p": 0.025
+    },
+    {
+     "main": "Portico",
+     "p": 0.022
+    },
+    {
+     "main": "Colonnade",
+     "p": 0.02
+    },
+    {
+     "main": "Cornice",
+     "p": 0.017
+    },
+    {
+     "main": "Architrave",
+     "p": 0.015
+    },
+    {
+     "main": "Vault",
+     "aliases": [
+      "Barrel vault"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Rotunda",
+     "p": 0.012
+    },
+    {
+     "main": "Caryatid",
+     "p": 0.0017
+    },
+    {
+     "main": "Metope",
+     "p": 0.0015
+    },
+    {
+     "main": "Triglyph",
+     "p": 0.0013
+    },
+    {
+     "main": "Fluting",
+     "p": 0.0012
+    },
+    {
+     "main": "Keystone",
+     "p": 0.001
+    },
+    {
+     "main": "Plinth",
+     "p": 0.00087
+    },
+    {
+     "main": "Stylobate",
+     "p": 0.00076
+    },
+    {
+     "main": "Atrium",
+     "p": 0.00066
+    },
+    {
+     "main": "Oculus",
+     "p": 0.00057
+    },
+    {
+     "main": "Pilaster",
+     "p": 0.0005
+    },
+    {
+     "main": "Volute",
+     "p": 0.00043
+    },
+    {
+     "main": "Acanthus leaves",
+     "aliases": [
+      "Acanthus"
+     ],
+     "p": 0.00038
+    },
+    {
+     "main": "Tuscan order",
+     "aliases": [
+      "Tuscan"
+     ],
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "art-history:gothic-cathedral",
+   "prompt": "Name a feature of a Gothic cathedral.",
+   "topic": "Architecture",
+   "answers": [
+    {
+     "main": "Stained glass",
+     "aliases": [
+      "Stained glass windows"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Flying buttress",
+     "aliases": [
+      "Flying buttresses"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Gargoyle",
+     "aliases": [
+      "Gargoyles"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Rose window",
+     "p": 0.094
+    },
+    {
+     "main": "Pointed arch",
+     "aliases": [
+      "Pointed arches"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Spire",
+     "p": 0.07
+    },
+    {
+     "main": "Ribbed vault",
+     "aliases": [
+      "Rib vault"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Nave",
+     "p": 0.032
+    },
+    {
+     "main": "Altar",
+     "p": 0.028
+    },
+    {
+     "main": "Bell tower",
+     "p": 0.025
+    },
+    {
+     "main": "Apse",
+     "p": 0.022
+    },
+    {
+     "main": "Transept",
+     "p": 0.02
+    },
+    {
+     "main": "Choir",
+     "p": 0.018
+    },
+    {
+     "main": "Crypt",
+     "p": 0.016
+    },
+    {
+     "main": "Clerestory",
+     "p": 0.014
+    },
+    {
+     "main": "Portal",
+     "p": 0.0018
+    },
+    {
+     "main": "Tympanum",
+     "p": 0.0015
+    },
+    {
+     "main": "Pinnacle",
+     "p": 0.0013
+    },
+    {
+     "main": "Triforium",
+     "p": 0.0012
+    },
+    {
+     "main": "Ambulatory",
+     "p": 0.001
+    },
+    {
+     "main": "Chapel",
+     "p": 0.00088
+    },
+    {
+     "main": "Tracery",
+     "p": 0.00077
+    },
+    {
+     "main": "Grotesque",
+     "p": 0.00067
+    },
+    {
+     "main": "Lancet window",
+     "p": 0.00058
+    },
+    {
+     "main": "Buttress",
+     "p": 0.00051
+    },
+    {
+     "main": "Pulpit",
+     "p": 0.00044
+    },
+    {
+     "main": "Narthex",
+     "p": 0.00038
+    },
+    {
+     "main": "Chevet",
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "art-history:church-mosque",
+   "prompt": "Name a famous cathedral, church, mosque or temple.",
+   "topic": "Architecture",
+   "answers": [
+    {
+     "main": "Notre-Dame de Paris",
+     "aliases": [
+      "Notre Dame",
+      "Notre-Dame"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "St. Peter's Basilica",
+     "aliases": [
+      "Saint Peter's Basilica",
+      "St Peter's"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Sistine Chapel",
+     "p": 0.1
+    },
+    {
+     "main": "Hagia Sophia",
+     "p": 0.088
+    },
+    {
+     "main": "Sagrada Família",
+     "aliases": [
+      "Sagrada Familia"
+     ],
+     "p": 0.076
+    },
+    {
+     "main": "Westminster Abbey",
+     "p": 0.065
+    },
+    {
+     "main": "Taj Mahal",
+     "p": 0.056
+    },
+    {
+     "main": "Blue Mosque",
+     "aliases": [
+      "Sultan Ahmed Mosque"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "St. Paul's Cathedral",
+     "aliases": [
+      "St Paul's Cathedral"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Dome of the Rock",
+     "p": 0.026
+    },
+    {
+     "main": "Angkor Wat",
+     "p": 0.023
+    },
+    {
+     "main": "Parthenon",
+     "p": 0.021
+    },
+    {
+     "main": "Chartres Cathedral",
+     "aliases": [
+      "Chartres"
+     ],
+     "p": 0.019
+    },
+    {
+     "main": "Cologne Cathedral",
+     "p": 0.016
+    },
+    {
+     "main": "St. Basil's Cathedral",
+     "aliases": [
+      "Saint Basil's Cathedral"
+     ],
+     "p": 0.015
+    },
+    {
+     "main": "Florence Cathedral",
+     "aliases": [
+      "Duomo",
+      "Santa Maria del Fiore"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Pantheon",
+     "p": 0.0017
+    },
+    {
+     "main": "Great Mosque of Córdoba",
+     "aliases": [
+      "Mezquita",
+      "Great Mosque of Cordoba"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Milan Cathedral",
+     "p": 0.0013
+    },
+    {
+     "main": "Temple of Heaven",
+     "p": 0.0011
+    },
+    {
+     "main": "Borobudur",
+     "p": 0.00095
+    },
+    {
+     "main": "Golden Temple",
+     "aliases": [
+      "Harmandir Sahib"
+     ],
+     "p": 0.00083
+    },
+    {
+     "main": "Washington National Cathedral",
+     "p": 0.00072
+    },
+    {
+     "main": "Sheikh Zayed Grand Mosque",
+     "p": 0.00063
+    },
+    {
+     "main": "Great Mosque of Djenné",
+     "aliases": [
+      "Great Mosque of Djenne"
+     ],
+     "p": 0.00054
+    },
+    {
+     "main": "Hagia Irene",
+     "p": 0.00047
+    },
+    {
+     "main": "Sainte-Chapelle",
+     "p": 0.00041
+    },
+    {
+     "main": "Kinkaku-ji",
+     "aliases": [
+      "Golden Pavilion"
+     ],
+     "p": 0.00036
+    },
+    {
+     "main": "Shwedagon Pagoda",
+     "p": 0.00031
+    },
+    {
+     "main": "Lalibela churches",
+     "aliases": [
+      "Rock-hewn churches of Lalibela"
+     ],
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "art-history:museum",
+   "prompt": "Name a museum famous for its art collection.",
+   "topic": "Museums",
+   "answers": [
+    {
+     "main": "Louvre",
+     "aliases": [
+      "The Louvre",
+      "Musée du Louvre"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Metropolitan Museum of Art",
+     "aliases": [
+      "The Met",
+      "Met"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Museum of Modern Art",
+     "aliases": [
+      "MoMA"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "British Museum",
+     "p": 0.093
+    },
+    {
+     "main": "Smithsonian",
+     "aliases": [
+      "Smithsonian American Art Museum"
+     ],
+     "p": 0.08
+    },
+    {
+     "main": "Uffizi Gallery",
+     "aliases": [
+      "Uffizi"
+     ],
+     "p": 0.069
+    },
+    {
+     "main": "Prado Museum",
+     "aliases": [
+      "Prado",
+      "Museo del Prado"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Guggenheim Museum",
+     "aliases": [
+      "Guggenheim"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Vatican Museums",
+     "p": 0.028
+    },
+    {
+     "main": "Rijksmuseum",
+     "p": 0.025
+    },
+    {
+     "main": "Tate Modern",
+     "aliases": [
+      "Tate"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Musée d'Orsay",
+     "aliases": [
+      "Musee d'Orsay",
+      "Orsay"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Art Institute of Chicago",
+     "p": 0.017
+    },
+    {
+     "main": "Hermitage Museum",
+     "aliases": [
+      "Hermitage",
+      "State Hermitage"
+     ],
+     "p": 0.015
+    },
+    {
+     "main": "National Gallery",
+     "aliases": [
+      "National Gallery London"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Getty Center",
+     "aliases": [
+      "Getty Museum",
+      "The Getty"
+     ],
+     "p": 0.012
+    },
+    {
+     "main": "Van Gogh Museum",
+     "p": 0.0017
+    },
+    {
+     "main": "Centre Pompidou",
+     "aliases": [
+      "Pompidou Centre",
+      "Pompidou"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "National Gallery of Art",
+     "p": 0.0013
+    },
+    {
+     "main": "Whitney Museum",
+     "aliases": [
+      "Whitney"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Louvre Abu Dhabi",
+     "p": 0.001
+    },
+    {
+     "main": "Acropolis Museum",
+     "p": 0.00087
+    },
+    {
+     "main": "Egyptian Museum",
+     "p": 0.00076
+    },
+    {
+     "main": "National Palace Museum",
+     "p": 0.00066
+    },
+    {
+     "main": "Frida Kahlo Museum",
+     "aliases": [
+      "Casa Azul",
+      "Blue House"
+     ],
+     "p": 0.00057
+    },
+    {
+     "main": "The Broad",
+     "aliases": [
+      "Broad Museum"
+     ],
+     "p": 0.0005
+    },
+    {
+     "main": "Museo Nacional de Antropología",
+     "aliases": [
+      "National Museum of Anthropology"
+     ],
+     "p": 0.00043
+    },
+    {
+     "main": "Reina Sofía",
+     "aliases": [
+      "Reina Sofia"
+     ],
+     "p": 0.00038
+    },
+    {
+     "main": "Musée de l'Orangerie",
+     "aliases": [
+      "Orangerie"
+     ],
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "art-history:art-element-principle",
+   "prompt": "Name an element or principle of art and design.",
+   "topic": "Art Basics",
+   "answers": [
+    {
+     "main": "Color",
+     "p": 0.15
+    },
+    {
+     "main": "Line",
+     "p": 0.13
+    },
+    {
+     "main": "Shape",
+     "p": 0.11
+    },
+    {
+     "main": "Texture",
+     "p": 0.094
+    },
+    {
+     "main": "Form",
+     "p": 0.081
+    },
+    {
+     "main": "Space",
+     "p": 0.07
+    },
+    {
+     "main": "Value",
+     "p": 0.035
+    },
+    {
+     "main": "Balance",
+     "p": 0.032
+    },
+    {
+     "main": "Contrast",
+     "p": 0.028
+    },
+    {
+     "main": "Emphasis",
+     "p": 0.025
+    },
+    {
+     "main": "Pattern",
+     "p": 0.022
+    },
+    {
+     "main": "Movement",
+     "p": 0.02
+    },
+    {
+     "main": "Rhythm",
+     "p": 0.018
+    },
+    {
+     "main": "Unity",
+     "p": 0.016
+    },
+    {
+     "main": "Proportion",
+     "p": 0.014
+    },
+    {
+     "main": "Harmony",
+     "p": 0.0018
+    },
+    {
+     "main": "Variety",
+     "p": 0.0015
+    },
+    {
+     "main": "Scale",
+     "p": 0.0013
+    },
+    {
+     "main": "Repetition",
+     "p": 0.0012
+    },
+    {
+     "main": "Symmetry",
+     "p": 0.001
+    },
+    {
+     "main": "Perspective",
+     "p": 0.00088
+    },
+    {
+     "main": "Composition",
+     "p": 0.00077
+    },
+    {
+     "main": "Focal point",
+     "p": 0.00067
+    },
+    {
+     "main": "Negative space",
+     "p": 0.00058
+    },
+    {
+     "main": "Hierarchy",
+     "p": 0.00051
+    },
+    {
+     "main": "Alignment",
+     "p": 0.00044
+    },
+    {
+     "main": "Gradation",
+     "p": 0.00038
+    },
+    {
+     "main": "Asymmetry",
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "art-history:color-term",
+   "prompt": "Name a term from color theory.",
+   "topic": "Art Basics",
+   "answers": [
+    {
+     "main": "Primary colors",
+     "aliases": [
+      "Primary"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Secondary colors",
+     "aliases": [
+      "Secondary"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Complementary colors",
+     "aliases": [
+      "Complementary"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Warm colors",
+     "aliases": [
+      "Warm"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "Cool colors",
+     "aliases": [
+      "Cool"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Hue",
+     "p": 0.071
+    },
+    {
+     "main": "Tint",
+     "p": 0.036
+    },
+    {
+     "main": "Shade",
+     "p": 0.032
+    },
+    {
+     "main": "Tertiary colors",
+     "aliases": [
+      "Tertiary"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Color wheel",
+     "p": 0.025
+    },
+    {
+     "main": "Saturation",
+     "p": 0.023
+    },
+    {
+     "main": "Value",
+     "p": 0.02
+    },
+    {
+     "main": "Analogous colors",
+     "aliases": [
+      "Analogous"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Monochromatic",
+     "p": 0.016
+    },
+    {
+     "main": "Tone",
+     "p": 0.0018
+    },
+    {
+     "main": "Neutral colors",
+     "aliases": [
+      "Neutrals"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Triadic",
+     "aliases": [
+      "Triad"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Intensity",
+     "p": 0.0012
+    },
+    {
+     "main": "Chroma",
+     "p": 0.001
+    },
+    {
+     "main": "Split-complementary",
+     "p": 0.0009
+    },
+    {
+     "main": "Tetradic",
+     "aliases": [
+      "Double complementary"
+     ],
+     "p": 0.00078
+    },
+    {
+     "main": "Additive color",
+     "aliases": [
+      "RGB"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Subtractive color",
+     "aliases": [
+      "CMYK"
+     ],
+     "p": 0.00059
+    },
+    {
+     "main": "Color temperature",
+     "p": 0.00052
+    },
+    {
+     "main": "Simultaneous contrast",
+     "p": 0.00045
+    },
+    {
+     "main": "Afterimage",
+     "p": 0.00039
+    }
+   ]
+  },
+  {
+   "id": "art-history:art-medium",
+   "prompt": "Name an art medium or material.",
+   "topic": "Art Basics",
+   "answers": [
+    {
+     "main": "Paint",
+     "p": 0.13
+    },
+    {
+     "main": "Pencil",
+     "aliases": [
+      "Graphite"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Oil paint",
+     "aliases": [
+      "Oils"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Watercolor",
+     "aliases": [
+      "Watercolour"
+     ],
+     "p": 0.086
+    },
+    {
+     "main": "Acrylic paint",
+     "aliases": [
+      "Acrylics"
+     ],
+     "p": 0.074
+    },
+    {
+     "main": "Charcoal",
+     "p": 0.063
+    },
+    {
+     "main": "Clay",
+     "p": 0.054
+    },
+    {
+     "main": "Crayon",
+     "aliases": [
+      "Crayons"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Marker",
+     "aliases": [
+      "Markers"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Pastel",
+     "aliases": [
+      "Pastels",
+      "Oil pastels",
+      "Chalk pastels"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Ink",
+     "p": 0.023
+    },
+    {
+     "main": "Colored pencils",
+     "aliases": [
+      "Colored pencil"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Chalk",
+     "p": 0.018
+    },
+    {
+     "main": "Marble",
+     "p": 0.016
+    },
+    {
+     "main": "Bronze",
+     "p": 0.014
+    },
+    {
+     "main": "Tempera",
+     "p": 0.013
+    },
+    {
+     "main": "Gouache",
+     "p": 0.011
+    },
+    {
+     "main": "Spray paint",
+     "p": 0.01
+    },
+    {
+     "main": "Wood",
+     "p": 0.0016
+    },
+    {
+     "main": "Glass",
+     "p": 0.0014
+    },
+    {
+     "main": "Plaster",
+     "p": 0.0012
+    },
+    {
+     "main": "Collage",
+     "p": 0.0011
+    },
+    {
+     "main": "Fresco",
+     "p": 0.00093
+    },
+    {
+     "main": "Encaustic",
+     "p": 0.00081
+    },
+    {
+     "main": "Conte crayon",
+     "aliases": [
+      "Conté"
+     ],
+     "p": 0.0007
+    },
+    {
+     "main": "Digital",
+     "p": 0.00061
+    },
+    {
+     "main": "Silverpoint",
+     "p": 0.00053
+    },
+    {
+     "main": "Egg tempera",
+     "p": 0.00046
+    },
+    {
+     "main": "Papier-mâché",
+     "aliases": [
+      "Paper mache"
+     ],
+     "p": 0.0004
+    },
+    {
+     "main": "Found objects",
+     "p": 0.00035
+    },
+    {
+     "main": "Textiles",
+     "aliases": [
+      "Fabric"
+     ],
+     "p": 0.0003
+    },
+    {
+     "main": "Wax",
+     "p": 0.00026
+    }
+   ]
+  },
+  {
+   "id": "art-history:art-supply",
+   "prompt": "Name a tool or supply an artist uses.",
+   "topic": "Art Basics",
+   "answers": [
+    {
+     "main": "Paintbrush",
+     "aliases": [
+      "Brush"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Canvas",
+     "p": 0.12
+    },
+    {
+     "main": "Easel",
+     "p": 0.1
+    },
+    {
+     "main": "Palette",
+     "p": 0.086
+    },
+    {
+     "main": "Pencil",
+     "p": 0.074
+    },
+    {
+     "main": "Eraser",
+     "p": 0.063
+    },
+    {
+     "main": "Sketchbook",
+     "p": 0.054
+    },
+    {
+     "main": "Paint",
+     "p": 0.032
+    },
+    {
+     "main": "Palette knife",
+     "p": 0.029
+    },
+    {
+     "main": "Charcoal",
+     "p": 0.026
+    },
+    {
+     "main": "Ruler",
+     "p": 0.023
+    },
+    {
+     "main": "Paper",
+     "p": 0.02
+    },
+    {
+     "main": "Smock",
+     "aliases": [
+      "Apron"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Blending stump",
+     "aliases": [
+      "Tortillon"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Kneaded eraser",
+     "p": 0.014
+    },
+    {
+     "main": "Gesso",
+     "p": 0.013
+    },
+    {
+     "main": "Fixative",
+     "p": 0.011
+    },
+    {
+     "main": "Turpentine",
+     "aliases": [
+      "Mineral spirits"
+     ],
+     "p": 0.01
+    },
+    {
+     "main": "Linseed oil",
+     "p": 0.0016
+    },
+    {
+     "main": "Masking tape",
+     "p": 0.0014
+    },
+    {
+     "main": "Stylus",
+     "p": 0.0012
+    },
+    {
+     "main": "Drawing tablet",
+     "aliases": [
+      "Tablet"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Brayer",
+     "p": 0.00093
+    },
+    {
+     "main": "Burnisher",
+     "p": 0.00081
+    },
+    {
+     "main": "Craft knife",
+     "aliases": [
+      "X-Acto knife"
+     ],
+     "p": 0.0007
+    },
+    {
+     "main": "Mahl stick",
+     "aliases": [
+      "Maulstick"
+     ],
+     "p": 0.00061
+    },
+    {
+     "main": "Compass",
+     "p": 0.00053
+    },
+    {
+     "main": "Light box",
+     "p": 0.00046
+    },
+    {
+     "main": "Spray bottle",
+     "p": 0.0004
+    },
+    {
+     "main": "Sponge",
+     "p": 0.00035
+    },
+    {
+     "main": "Pottery wheel",
+     "p": 0.0003
+    },
+    {
+     "main": "Kiln",
+     "p": 0.00026
+    }
+   ]
+  },
+  {
+   "id": "art-history:printmaking",
+   "prompt": "Name a method artists use to make prints.",
+   "topic": "Techniques",
+   "answers": [
+    {
+     "main": "Screen printing",
+     "aliases": [
+      "Silkscreen",
+      "Serigraphy"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Woodcut",
+     "p": 0.14
+    },
+    {
+     "main": "Etching",
+     "p": 0.12
+    },
+    {
+     "main": "Lithography",
+     "p": 0.11
+    },
+    {
+     "main": "Linocut",
+     "aliases": [
+      "Linoleum block printing"
+     ],
+     "p": 0.092
+    },
+    {
+     "main": "Engraving",
+     "p": 0.04
+    },
+    {
+     "main": "Monotype",
+     "aliases": [
+      "Monoprint"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Relief printing",
+     "aliases": [
+      "Relief print"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Intaglio",
+     "p": 0.028
+    },
+    {
+     "main": "Block printing",
+     "p": 0.025
+    },
+    {
+     "main": "Aquatint",
+     "p": 0.022
+    },
+    {
+     "main": "Drypoint",
+     "p": 0.02
+    },
+    {
+     "main": "Mezzotint",
+     "p": 0.002
+    },
+    {
+     "main": "Stencil",
+     "p": 0.0018
+    },
+    {
+     "main": "Collagraph",
+     "p": 0.0015
+    },
+    {
+     "main": "Giclée",
+     "aliases": [
+      "Giclee"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Wood engraving",
+     "p": 0.0012
+    },
+    {
+     "main": "Letterpress",
+     "p": 0.001
+    },
+    {
+     "main": "Photogravure",
+     "p": 0.00087
+    },
+    {
+     "main": "Risograph",
+     "p": 0.00076
+    },
+    {
+     "main": "Chine-collé",
+     "aliases": [
+      "Chine colle"
+     ],
+     "p": 0.00066
+    },
+    {
+     "main": "Cyanotype",
+     "p": 0.00057
+    }
+   ]
+  },
+  {
+   "id": "art-history:painting-genre",
+   "prompt": "Name a genre or subject of painting.",
+   "topic": "Techniques",
+   "answers": [
+    {
+     "main": "Portrait",
+     "p": 0.16
+    },
+    {
+     "main": "Landscape",
+     "p": 0.14
+    },
+    {
+     "main": "Still life",
+     "p": 0.12
+    },
+    {
+     "main": "Self-portrait",
+     "p": 0.1
+    },
+    {
+     "main": "Abstract",
+     "p": 0.09
+    },
+    {
+     "main": "Seascape",
+     "aliases": [
+      "Marine painting"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Cityscape",
+     "p": 0.035
+    },
+    {
+     "main": "History painting",
+     "p": 0.031
+    },
+    {
+     "main": "Genre painting",
+     "p": 0.028
+    },
+    {
+     "main": "Religious painting",
+     "aliases": [
+      "Religious art"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Nude",
+     "p": 0.022
+    },
+    {
+     "main": "Allegory",
+     "p": 0.02
+    },
+    {
+     "main": "Vanitas",
+     "p": 0.017
+    },
+    {
+     "main": "Trompe-l'œil",
+     "aliases": [
+      "Trompe l'oeil"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Miniature",
+     "p": 0.0017
+    },
+    {
+     "main": "Caricature",
+     "p": 0.0015
+    },
+    {
+     "main": "Botanical illustration",
+     "p": 0.0013
+    },
+    {
+     "main": "Animal painting",
+     "p": 0.0011
+    },
+    {
+     "main": "Interior",
+     "p": 0.00098
+    },
+    {
+     "main": "Mythological painting",
+     "p": 0.00085
+    },
+    {
+     "main": "Capriccio",
+     "p": 0.00074
+    },
+    {
+     "main": "Veduta",
+     "p": 0.00065
+    },
+    {
+     "main": "Conversation piece",
+     "p": 0.00056
+    }
+   ]
+  },
+  {
+   "id": "art-history:art-form",
+   "prompt": "Name a form of visual art.",
+   "topic": "Art Basics",
+   "answers": [
+    {
+     "main": "Painting",
+     "p": 0.13
+    },
+    {
+     "main": "Drawing",
+     "p": 0.11
+    },
+    {
+     "main": "Sculpture",
+     "p": 0.099
+    },
+    {
+     "main": "Photography",
+     "p": 0.085
+    },
+    {
+     "main": "Printmaking",
+     "p": 0.073
+    },
+    {
+     "main": "Ceramics",
+     "aliases": [
+      "Pottery"
+     ],
+     "p": 0.063
+    },
+    {
+     "main": "Collage",
+     "p": 0.054
+    },
+    {
+     "main": "Mosaic",
+     "p": 0.032
+    },
+    {
+     "main": "Architecture",
+     "p": 0.028
+    },
+    {
+     "main": "Graffiti",
+     "p": 0.025
+    },
+    {
+     "main": "Animation",
+     "p": 0.023
+    },
+    {
+     "main": "Mural",
+     "p": 0.02
+    },
+    {
+     "main": "Calligraphy",
+     "p": 0.018
+    },
+    {
+     "main": "Film",
+     "p": 0.016
+    },
+    {
+     "main": "Digital art",
+     "p": 0.014
+    },
+    {
+     "main": "Installation art",
+     "p": 0.013
+    },
+    {
+     "main": "Performance art",
+     "p": 0.011
+    },
+    {
+     "main": "Textile art",
+     "p": 0.01
+    },
+    {
+     "main": "Stained glass",
+     "p": 0.0089
+    },
+    {
+     "main": "Fresco",
+     "p": 0.0016
+    },
+    {
+     "main": "Origami",
+     "p": 0.0014
+    },
+    {
+     "main": "Tapestry",
+     "p": 0.0012
+    },
+    {
+     "main": "Glassblowing",
+     "p": 0.0011
+    },
+    {
+     "main": "Jewelry making",
+     "p": 0.00092
+    },
+    {
+     "main": "Woodcarving",
+     "p": 0.0008
+    },
+    {
+     "main": "Embroidery",
+     "p": 0.00069
+    },
+    {
+     "main": "Video art",
+     "p": 0.0006
+    },
+    {
+     "main": "Land art",
+     "aliases": [
+      "Earth art"
+     ],
+     "p": 0.00052
+    },
+    {
+     "main": "Assemblage",
+     "p": 0.00046
+    },
+    {
+     "main": "Quilting",
+     "p": 0.0004
+    },
+    {
+     "main": "Metalwork",
+     "p": 0.00035
+    },
+    {
+     "main": "Batik",
+     "p": 0.0003
+    },
+    {
+     "main": "Illustration",
+     "p": 0.00026
+    },
+    {
+     "main": "Comics",
+     "aliases": [
+      "Comic art"
+     ],
+     "p": 0.00023
+    }
+   ]
+  },
+  {
+   "id": "art-history:ceramics",
+   "prompt": "Name a material, tool or technique used in ceramics.",
+   "topic": "Techniques",
+   "answers": [
+    {
+     "main": "Clay",
+     "p": 0.14
+    },
+    {
+     "main": "Kiln",
+     "p": 0.12
+    },
+    {
+     "main": "Pottery wheel",
+     "aliases": [
+      "Potter's wheel",
+      "Wheel"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Glaze",
+     "p": 0.088
+    },
+    {
+     "main": "Porcelain",
+     "p": 0.076
+    },
+    {
+     "main": "Coil",
+     "aliases": [
+      "Coil building"
+     ],
+     "p": 0.065
+    },
+    {
+     "main": "Slab",
+     "aliases": [
+      "Slab building"
+     ],
+     "p": 0.056
+    },
+    {
+     "main": "Pinch pot",
+     "p": 0.033
+    },
+    {
+     "main": "Slip",
+     "p": 0.03
+    },
+    {
+     "main": "Stoneware",
+     "p": 0.026
+    },
+    {
+     "main": "Earthenware",
+     "p": 0.023
+    },
+    {
+     "main": "Terracotta",
+     "p": 0.021
+    },
+    {
+     "main": "Bisque",
+     "aliases": [
+      "Bisqueware"
+     ],
+     "p": 0.019
+    },
+    {
+     "main": "Firing",
+     "p": 0.016
+    },
+    {
+     "main": "Raku",
+     "p": 0.015
+    },
+    {
+     "main": "Wedging",
+     "p": 0.013
+    },
+    {
+     "main": "Underglaze",
+     "p": 0.0017
+    },
+    {
+     "main": "Greenware",
+     "p": 0.0014
+    },
+    {
+     "main": "Throwing",
+     "p": 0.0013
+    },
+    {
+     "main": "Trimming tool",
+     "aliases": [
+      "Loop tool"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Sgraffito",
+     "p": 0.00095
+    },
+    {
+     "main": "Score and slip",
+     "aliases": [
+      "Scoring"
+     ],
+     "p": 0.00083
+    },
+    {
+     "main": "Leather-hard",
+     "p": 0.00072
+    },
+    {
+     "main": "Kiln wash",
+     "p": 0.00063
+    },
+    {
+     "main": "Bat",
+     "p": 0.00054
+    },
+    {
+     "main": "Rib",
+     "p": 0.00047
+    },
+    {
+     "main": "Grog",
+     "p": 0.00041
+    },
+    {
+     "main": "Engobe",
+     "p": 0.00036
+    },
+    {
+     "main": "Burnishing",
+     "p": 0.00031
+    },
+    {
+     "main": "Celadon",
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "art-history:japanese-art",
+   "prompt": "Name a Japanese art form or artist.",
+   "topic": "World Art",
+   "answers": [
+    {
+     "main": "Origami",
+     "p": 0.16
+    },
+    {
+     "main": "Anime",
+     "p": 0.14
+    },
+    {
+     "main": "Manga",
+     "p": 0.12
+    },
+    {
+     "main": "Ukiyo-e",
+     "p": 0.1
+    },
+    {
+     "main": "Katsushika Hokusai",
+     "aliases": [
+      "Hokusai"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Bonsai",
+     "p": 0.039
+    },
+    {
+     "main": "Calligraphy",
+     "aliases": [
+      "Shodo"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Ikebana",
+     "p": 0.031
+    },
+    {
+     "main": "Yayoi Kusama",
+     "aliases": [
+      "Kusama"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Kintsugi",
+     "p": 0.025
+    },
+    {
+     "main": "Utagawa Hiroshige",
+     "aliases": [
+      "Hiroshige",
+      "Ando Hiroshige"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Kabuki",
+     "p": 0.02
+    },
+    {
+     "main": "Noh",
+     "p": 0.017
+    },
+    {
+     "main": "Takashi Murakami",
+     "aliases": [
+      "Murakami"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Sumi-e",
+     "aliases": [
+      "Ink wash painting"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Raku",
+     "p": 0.0015
+    },
+    {
+     "main": "Kitagawa Utamaro",
+     "aliases": [
+      "Utamaro"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Sesshū Tōyō",
+     "aliases": [
+      "Sesshu"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Hayao Miyazaki",
+     "aliases": [
+      "Miyazaki"
+     ],
+     "p": 0.00098
+    },
+    {
+     "main": "Byōbu",
+     "aliases": [
+      "Byobu",
+      "Folding screen"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "Netsuke",
+     "p": 0.00074
+    },
+    {
+     "main": "Woodblock printing",
+     "aliases": [
+      "Woodblock prints"
+     ],
+     "p": 0.00065
+    },
+    {
+     "main": "Rock garden",
+     "aliases": [
+      "Zen garden"
+     ],
+     "p": 0.00056
+    },
+    {
+     "main": "Hanga",
+     "p": 0.00049
+    }
+   ],
+   "decoys": [
+    "Haiku",
+    "Sushi"
+   ]
+  },
+  {
+   "id": "art-history:chinese-art",
+   "prompt": "Name a Chinese art form, artwork or artist.",
+   "topic": "World Art",
+   "answers": [
+    {
+     "main": "Calligraphy",
+     "p": 0.15
+    },
+    {
+     "main": "Porcelain",
+     "aliases": [
+      "Ming vase",
+      "Blue-and-white porcelain"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Terracotta Army",
+     "aliases": [
+      "Terracotta Warriors"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Ink wash painting",
+     "aliases": [
+      "Ink painting"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Jade carving",
+     "aliases": [
+      "Jade"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Paper cutting",
+     "p": 0.07
+    },
+    {
+     "main": "Silk painting",
+     "p": 0.036
+    },
+    {
+     "main": "Landscape painting",
+     "aliases": [
+      "Shan shui"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Lacquerware",
+     "aliases": [
+      "Lacquer"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Ai Weiwei",
+     "p": 0.025
+    },
+    {
+     "main": "Cloisonné",
+     "aliases": [
+      "Cloisonne"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Bronze vessels",
+     "aliases": [
+      "Ding"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Along the River During the Qingming Festival",
+     "aliases": [
+      "Qingming scroll"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Seal carving",
+     "aliases": [
+      "Chinese seals"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Tang sancai",
+     "aliases": [
+      "Sancai"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Mogao Caves",
+     "aliases": [
+      "Dunhuang caves"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Leshan Giant Buddha",
+     "p": 0.0015
+    },
+    {
+     "main": "Qi Baishi",
+     "p": 0.0013
+    },
+    {
+     "main": "Xu Beihong",
+     "p": 0.0012
+    },
+    {
+     "main": "Fan Kuan",
+     "p": 0.001
+    },
+    {
+     "main": "Wang Xizhi",
+     "p": 0.00088
+    },
+    {
+     "main": "Gu Kaizhi",
+     "p": 0.00077
+    },
+    {
+     "main": "Zhang Zeduan",
+     "p": 0.00067
+    },
+    {
+     "main": "Bi disc",
+     "p": 0.00058
+    },
+    {
+     "main": "Fan painting",
+     "p": 0.00051
+    },
+    {
+     "main": "Shadow puppetry",
+     "p": 0.00044
+    },
+    {
+     "main": "Paper lanterns",
+     "aliases": [
+      "Lanterns"
+     ],
+     "p": 0.00038
+    }
+   ]
+  },
+  {
+   "id": "art-history:islamic-art",
+   "prompt": "Name a famous building or feature of Islamic art and architecture.",
+   "topic": "World Art",
+   "answers": [
+    {
+     "main": "Taj Mahal",
+     "p": 0.15
+    },
+    {
+     "main": "Alhambra",
+     "p": 0.13
+    },
+    {
+     "main": "Dome of the Rock",
+     "p": 0.11
+    },
+    {
+     "main": "Blue Mosque",
+     "aliases": [
+      "Sultan Ahmed Mosque"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Calligraphy",
+     "aliases": [
+      "Arabic calligraphy"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Minaret",
+     "p": 0.07
+    },
+    {
+     "main": "Mosaic",
+     "p": 0.035
+    },
+    {
+     "main": "Arabesque",
+     "p": 0.032
+    },
+    {
+     "main": "Hagia Sophia",
+     "p": 0.028
+    },
+    {
+     "main": "Great Mosque of Córdoba",
+     "aliases": [
+      "Mezquita",
+      "Great Mosque of Cordoba"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Persian carpet",
+     "aliases": [
+      "Persian rug",
+      "Carpets"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Dome",
+     "p": 0.02
+    },
+    {
+     "main": "Mihrab",
+     "p": 0.018
+    },
+    {
+     "main": "Muqarnas",
+     "p": 0.016
+    },
+    {
+     "main": "Geometric patterns",
+     "p": 0.014
+    },
+    {
+     "main": "Tilework",
+     "aliases": [
+      "Zellige"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Courtyard",
+     "p": 0.0015
+    },
+    {
+     "main": "Shah Mosque",
+     "aliases": [
+      "Imam Mosque"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Süleymaniye Mosque",
+     "aliases": [
+      "Suleymaniye Mosque"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Great Mosque of Samarra",
+     "aliases": [
+      "Malwiya"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Qutb Minar",
+     "p": 0.00088
+    },
+    {
+     "main": "Badshahi Mosque",
+     "p": 0.00077
+    },
+    {
+     "main": "Sheikh Zayed Grand Mosque",
+     "p": 0.00067
+    },
+    {
+     "main": "Great Mosque of Djenné",
+     "aliases": [
+      "Great Mosque of Djenne"
+     ],
+     "p": 0.00058
+    },
+    {
+     "main": "Persian miniature",
+     "aliases": [
+      "Miniature painting"
+     ],
+     "p": 0.00051
+    },
+    {
+     "main": "Iwan",
+     "p": 0.00044
+    },
+    {
+     "main": "Horseshoe arch",
+     "p": 0.00038
+    },
+    {
+     "main": "Mashrabiya",
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "art-history:photographer",
+   "prompt": "Name a famous photographer.",
+   "topic": "Photography",
+   "answers": [
+    {
+     "main": "Ansel Adams",
+     "p": 0.15
+    },
+    {
+     "main": "Dorothea Lange",
+     "p": 0.13
+    },
+    {
+     "main": "Annie Leibovitz",
+     "aliases": [
+      "Leibovitz"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Henri Cartier-Bresson",
+     "aliases": [
+      "Cartier-Bresson"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Diane Arbus",
+     "aliases": [
+      "Arbus"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Cindy Sherman",
+     "p": 0.07
+    },
+    {
+     "main": "Robert Capa",
+     "aliases": [
+      "Capa"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Richard Avedon",
+     "aliases": [
+      "Avedon"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Alfred Stieglitz",
+     "aliases": [
+      "Stieglitz"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Man Ray",
+     "p": 0.025
+    },
+    {
+     "main": "Gordon Parks",
+     "p": 0.022
+    },
+    {
+     "main": "Steve McCurry",
+     "aliases": [
+      "McCurry"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Walker Evans",
+     "p": 0.018
+    },
+    {
+     "main": "Edward Weston",
+     "p": 0.016
+    },
+    {
+     "main": "Robert Mapplethorpe",
+     "aliases": [
+      "Mapplethorpe"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Vivian Maier",
+     "p": 0.0018
+    },
+    {
+     "main": "Irving Penn",
+     "p": 0.0015
+    },
+    {
+     "main": "Margaret Bourke-White",
+     "p": 0.0013
+    },
+    {
+     "main": "Sebastião Salgado",
+     "aliases": [
+      "Sebastiao Salgado",
+      "Salgado"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Eadweard Muybridge",
+     "aliases": [
+      "Muybridge"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Julia Margaret Cameron",
+     "p": 0.00088
+    },
+    {
+     "main": "Imogen Cunningham",
+     "p": 0.00077
+    },
+    {
+     "main": "Lewis Hine",
+     "p": 0.00067
+    },
+    {
+     "main": "Mathew Brady",
+     "p": 0.00058
+    },
+    {
+     "main": "Louis Daguerre",
+     "aliases": [
+      "Daguerre"
+     ],
+     "p": 0.00051
+    },
+    {
+     "main": "Nan Goldin",
+     "p": 0.00044
+    },
+    {
+     "main": "Carrie Mae Weems",
+     "p": 0.00038
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:contemporary-artist",
+   "prompt": "Name a contemporary or street artist.",
+   "topic": "Contemporary",
+   "answers": [
+    {
+     "main": "Banksy",
+     "p": 0.15
+    },
+    {
+     "main": "Jean-Michel Basquiat",
+     "aliases": [
+      "Basquiat"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Keith Haring",
+     "aliases": [
+      "Haring"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Yayoi Kusama",
+     "aliases": [
+      "Kusama"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Ai Weiwei",
+     "p": 0.081
+    },
+    {
+     "main": "Jeff Koons",
+     "aliases": [
+      "Koons"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Damien Hirst",
+     "aliases": [
+      "Hirst"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "KAWS",
+     "aliases": [
+      "Brian Donnelly"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Shepard Fairey",
+     "aliases": [
+      "Obey"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Takashi Murakami",
+     "aliases": [
+      "Murakami"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Kehinde Wiley",
+     "p": 0.022
+    },
+    {
+     "main": "David Hockney",
+     "aliases": [
+      "Hockney"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Kara Walker",
+     "p": 0.018
+    },
+    {
+     "main": "Marina Abramović",
+     "aliases": [
+      "Marina Abramovic"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "JR",
+     "p": 0.014
+    },
+    {
+     "main": "Anish Kapoor",
+     "p": 0.0018
+    },
+    {
+     "main": "Olafur Eliasson",
+     "p": 0.0015
+    },
+    {
+     "main": "Gerhard Richter",
+     "aliases": [
+      "Richter"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Amy Sherald",
+     "p": 0.0012
+    },
+    {
+     "main": "Kerry James Marshall",
+     "p": 0.001
+    },
+    {
+     "main": "Jenny Holzer",
+     "p": 0.00088
+    },
+    {
+     "main": "Barbara Kruger",
+     "p": 0.00077
+    },
+    {
+     "main": "Cindy Sherman",
+     "p": 0.00067
+    },
+    {
+     "main": "Invader",
+     "aliases": [
+      "Space Invader"
+     ],
+     "p": 0.00058
+    },
+    {
+     "main": "Os Gemeos",
+     "p": 0.00051
+    },
+    {
+     "main": "Julie Mehretu",
+     "p": 0.00044
+    },
+    {
+     "main": "El Anatsui",
+     "p": 0.00038
+    },
+    {
+     "main": "Mark Bradford",
+     "p": 0.00033
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:illustrator-cartoonist",
+   "prompt": "Name a famous cartoonist or illustrator.",
+   "topic": "Illustration",
+   "answers": [
+    {
+     "main": "Charles Schulz",
+     "aliases": [
+      "Charles M. Schulz",
+      "Schulz"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Dr. Seuss",
+     "aliases": [
+      "Theodor Geisel"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Walt Disney",
+     "aliases": [
+      "Disney"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Stan Lee",
+     "p": 0.088
+    },
+    {
+     "main": "Jack Kirby",
+     "aliases": [
+      "Kirby"
+     ],
+     "p": 0.076
+    },
+    {
+     "main": "Bill Watterson",
+     "aliases": [
+      "Watterson"
+     ],
+     "p": 0.065
+    },
+    {
+     "main": "Jim Davis",
+     "p": 0.056
+    },
+    {
+     "main": "Matt Groening",
+     "aliases": [
+      "Groening"
+     ],
+     "p": 0.033
+    },
+    {
+     "main": "Osamu Tezuka",
+     "aliases": [
+      "Tezuka"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Hayao Miyazaki",
+     "aliases": [
+      "Miyazaki"
+     ],
+     "p": 0.026
+    },
+    {
+     "main": "Maurice Sendak",
+     "aliases": [
+      "Sendak"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Beatrix Potter",
+     "p": 0.021
+    },
+    {
+     "main": "Norman Rockwell",
+     "p": 0.019
+    },
+    {
+     "main": "Eric Carle",
+     "p": 0.016
+    },
+    {
+     "main": "Shel Silverstein",
+     "p": 0.015
+    },
+    {
+     "main": "Akira Toriyama",
+     "aliases": [
+      "Toriyama"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Hergé",
+     "aliases": [
+      "Herge"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Gary Larson",
+     "p": 0.0014
+    },
+    {
+     "main": "Quentin Blake",
+     "p": 0.0013
+    },
+    {
+     "main": "Chuck Jones",
+     "p": 0.0011
+    },
+    {
+     "main": "Art Spiegelman",
+     "aliases": [
+      "Spiegelman"
+     ],
+     "p": 0.00095
+    },
+    {
+     "main": "Eiichiro Oda",
+     "aliases": [
+      "Oda"
+     ],
+     "p": 0.00083
+    },
+    {
+     "main": "Tove Jansson",
+     "p": 0.00072
+    },
+    {
+     "main": "Steve Ditko",
+     "aliases": [
+      "Ditko"
+     ],
+     "p": 0.00063
+    },
+    {
+     "main": "Bob Kane",
+     "p": 0.00054
+    },
+    {
+     "main": "Mo Willems",
+     "p": 0.00047
+    },
+    {
+     "main": "Jeff Kinney",
+     "p": 0.00041
+    },
+    {
+     "main": "Dav Pilkey",
+     "p": 0.00036
+    },
+    {
+     "main": "Chris Van Allsburg",
+     "p": 0.00031
+    },
+    {
+     "main": "Raina Telgemeier",
+     "p": 0.00027
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:animation-studio",
+   "prompt": "Name an animation studio.",
+   "topic": "Illustration",
+   "answers": [
+    {
+     "main": "Pixar",
+     "aliases": [
+      "Pixar Animation Studios"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Walt Disney Animation Studios",
+     "aliases": [
+      "Disney",
+      "Disney Animation"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "DreamWorks Animation",
+     "aliases": [
+      "DreamWorks"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Studio Ghibli",
+     "aliases": [
+      "Ghibli"
+     ],
+     "p": 0.096
+    },
+    {
+     "main": "Illumination",
+     "aliases": [
+      "Illumination Entertainment"
+     ],
+     "p": 0.082
+    },
+    {
+     "main": "Sony Pictures Animation",
+     "p": 0.071
+    },
+    {
+     "main": "Warner Bros. Animation",
+     "aliases": [
+      "Warner Bros Animation"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Nickelodeon Animation Studio",
+     "aliases": [
+      "Nickelodeon"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Cartoon Network Studios",
+     "aliases": [
+      "Cartoon Network"
+     ],
+     "p": 0.029
+    },
+    {
+     "main": "Aardman Animations",
+     "aliases": [
+      "Aardman"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Laika",
+     "p": 0.023
+    },
+    {
+     "main": "Blue Sky Studios",
+     "aliases": [
+      "Blue Sky"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Toei Animation",
+     "aliases": [
+      "Toei"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Hanna-Barbera",
+     "p": 0.016
+    },
+    {
+     "main": "Kyoto Animation",
+     "aliases": [
+      "KyoAni"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "MAPPA",
+     "p": 0.0016
+    },
+    {
+     "main": "Ufotable",
+     "p": 0.0014
+    },
+    {
+     "main": "Studio Trigger",
+     "aliases": [
+      "Trigger"
+     ],
+     "p": 0.0012
+    },
+    {
+     "main": "Cartoon Saloon",
+     "p": 0.001
+    },
+    {
+     "main": "Fleischer Studios",
+     "aliases": [
+      "Fleischer"
+     ],
+     "p": 0.0009
+    },
+    {
+     "main": "Madhouse",
+     "p": 0.00078
+    },
+    {
+     "main": "Bones",
+     "aliases": [
+      "Studio Bones"
+     ],
+     "p": 0.00068
+    },
+    {
+     "main": "Wit Studio",
+     "p": 0.00059
+    },
+    {
+     "main": "Sunrise",
+     "p": 0.00052
+    },
+    {
+     "main": "Production I.G",
+     "aliases": [
+      "Production IG"
+     ],
+     "p": 0.00045
+    }
+   ]
+  },
+  {
+   "id": "art-history:fashion-designer",
+   "prompt": "Name a famous fashion designer.",
+   "topic": "Design",
+   "answers": [
+    {
+     "main": "Coco Chanel",
+     "aliases": [
+      "Chanel"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Christian Dior",
+     "aliases": [
+      "Dior"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Gianni Versace",
+     "aliases": [
+      "Versace"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Ralph Lauren",
+     "p": 0.088
+    },
+    {
+     "main": "Calvin Klein",
+     "p": 0.076
+    },
+    {
+     "main": "Giorgio Armani",
+     "aliases": [
+      "Armani"
+     ],
+     "p": 0.065
+    },
+    {
+     "main": "Yves Saint Laurent",
+     "aliases": [
+      "YSL"
+     ],
+     "p": 0.056
+    },
+    {
+     "main": "Louis Vuitton",
+     "p": 0.033
+    },
+    {
+     "main": "Tommy Hilfiger",
+     "p": 0.03
+    },
+    {
+     "main": "Vera Wang",
+     "p": 0.026
+    },
+    {
+     "main": "Alexander McQueen",
+     "aliases": [
+      "McQueen"
+     ],
+     "p": 0.023
+    },
+    {
+     "main": "Karl Lagerfeld",
+     "aliases": [
+      "Lagerfeld"
+     ],
+     "p": 0.021
+    },
+    {
+     "main": "Donatella Versace",
+     "p": 0.019
+    },
+    {
+     "main": "Marc Jacobs",
+     "p": 0.016
+    },
+    {
+     "main": "Virgil Abloh",
+     "aliases": [
+      "Abloh"
+     ],
+     "p": 0.015
+    },
+    {
+     "main": "Michael Kors",
+     "p": 0.013
+    },
+    {
+     "main": "Tom Ford",
+     "p": 0.0017
+    },
+    {
+     "main": "Valentino Garavani",
+     "aliases": [
+      "Valentino"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Hubert de Givenchy",
+     "aliases": [
+      "Givenchy"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Miuccia Prada",
+     "aliases": [
+      "Prada"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Guccio Gucci",
+     "aliases": [
+      "Gucci"
+     ],
+     "p": 0.00095
+    },
+    {
+     "main": "Stella McCartney",
+     "p": 0.00083
+    },
+    {
+     "main": "Vivienne Westwood",
+     "aliases": [
+      "Westwood"
+     ],
+     "p": 0.00072
+    },
+    {
+     "main": "Oscar de la Renta",
+     "p": 0.00063
+    },
+    {
+     "main": "Diane von Fürstenberg",
+     "aliases": [
+      "Diane von Furstenberg"
+     ],
+     "p": 0.00054
+    },
+    {
+     "main": "Christian Louboutin",
+     "aliases": [
+      "Louboutin"
+     ],
+     "p": 0.00047
+    },
+    {
+     "main": "Elsa Schiaparelli",
+     "aliases": [
+      "Schiaparelli"
+     ],
+     "p": 0.00041
+    },
+    {
+     "main": "Issey Miyake",
+     "p": 0.00036
+    },
+    {
+     "main": "Rei Kawakubo",
+     "p": 0.00031
+    },
+    {
+     "main": "Cristóbal Balenciaga",
+     "aliases": [
+      "Cristobal Balenciaga",
+      "Balenciaga"
+     ],
+     "p": 0.00027
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:art-job",
+   "prompt": "Name a job in art or design.",
+   "topic": "Design",
+   "answers": [
+    {
+     "main": "Painter",
+     "p": 0.13
+    },
+    {
+     "main": "Graphic designer",
+     "p": 0.12
+    },
+    {
+     "main": "Photographer",
+     "p": 0.1
+    },
+    {
+     "main": "Illustrator",
+     "p": 0.086
+    },
+    {
+     "main": "Animator",
+     "p": 0.074
+    },
+    {
+     "main": "Architect",
+     "p": 0.063
+    },
+    {
+     "main": "Sculptor",
+     "p": 0.054
+    },
+    {
+     "main": "Tattoo artist",
+     "p": 0.032
+    },
+    {
+     "main": "Art teacher",
+     "p": 0.029
+    },
+    {
+     "main": "Fashion designer",
+     "p": 0.026
+    },
+    {
+     "main": "Interior designer",
+     "p": 0.023
+    },
+    {
+     "main": "Curator",
+     "p": 0.02
+    },
+    {
+     "main": "Cartoonist",
+     "p": 0.018
+    },
+    {
+     "main": "Muralist",
+     "p": 0.016
+    },
+    {
+     "main": "Potter",
+     "aliases": [
+      "Ceramicist"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Art director",
+     "p": 0.013
+    },
+    {
+     "main": "Game artist",
+     "aliases": [
+      "Video game artist"
+     ],
+     "p": 0.011
+    },
+    {
+     "main": "Concept artist",
+     "p": 0.01
+    },
+    {
+     "main": "Industrial designer",
+     "p": 0.0016
+    },
+    {
+     "main": "Printmaker",
+     "p": 0.0014
+    },
+    {
+     "main": "Jeweler",
+     "p": 0.0012
+    },
+    {
+     "main": "Art conservator",
+     "aliases": [
+      "Conservator"
+     ],
+     "p": 0.0011
+    },
+    {
+     "main": "Comic book artist",
+     "p": 0.00093
+    },
+    {
+     "main": "Storyboard artist",
+     "p": 0.00081
+    },
+    {
+     "main": "Set designer",
+     "p": 0.0007
+    },
+    {
+     "main": "Art historian",
+     "p": 0.00061
+    },
+    {
+     "main": "Gallerist",
+     "aliases": [
+      "Gallery owner"
+     ],
+     "p": 0.00053
+    },
+    {
+     "main": "Art critic",
+     "p": 0.00046
+    },
+    {
+     "main": "Art therapist",
+     "p": 0.0004
+    },
+    {
+     "main": "Calligrapher",
+     "p": 0.00035
+    },
+    {
+     "main": "Glassblower",
+     "p": 0.0003
+    },
+    {
+     "main": "Courtroom sketch artist",
+     "p": 0.00026
+    },
+    {
+     "main": "Medical illustrator",
+     "p": 0.00023
+    }
+   ]
+  },
+  {
+   "id": "art-history:pigment",
+   "prompt": "Name a paint color or pigment.",
+   "topic": "Art Basics",
+   "answers": [
+    {
+     "main": "Ultramarine",
+     "aliases": [
+      "Ultramarine blue"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Titanium white",
+     "p": 0.12
+    },
+    {
+     "main": "Burnt sienna",
+     "p": 0.1
+    },
+    {
+     "main": "Cadmium red",
+     "p": 0.087
+    },
+    {
+     "main": "Yellow ochre",
+     "aliases": [
+      "Yellow ocher"
+     ],
+     "p": 0.075
+    },
+    {
+     "main": "Cerulean blue",
+     "aliases": [
+      "Cerulean"
+     ],
+     "p": 0.064
+    },
+    {
+     "main": "Burnt umber",
+     "p": 0.055
+    },
+    {
+     "main": "Prussian blue",
+     "p": 0.033
+    },
+    {
+     "main": "Ivory black",
+     "p": 0.029
+    },
+    {
+     "main": "Alizarin crimson",
+     "p": 0.026
+    },
+    {
+     "main": "Cobalt blue",
+     "p": 0.023
+    },
+    {
+     "main": "Raw umber",
+     "p": 0.021
+    },
+    {
+     "main": "Raw sienna",
+     "p": 0.018
+    },
+    {
+     "main": "Viridian",
+     "p": 0.016
+    },
+    {
+     "main": "Vermilion",
+     "aliases": [
+      "Vermillion"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Phthalo blue",
+     "aliases": [
+      "Phthalocyanine blue"
+     ],
+     "p": 0.013
+    },
+    {
+     "main": "Cadmium yellow",
+     "p": 0.011
+    },
+    {
+     "main": "Payne's gray",
+     "aliases": [
+      "Payne's grey"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Sap green",
+     "p": 0.0014
+    },
+    {
+     "main": "Indigo",
+     "p": 0.0012
+    },
+    {
+     "main": "Lamp black",
+     "p": 0.0011
+    },
+    {
+     "main": "Naples yellow",
+     "p": 0.00094
+    },
+    {
+     "main": "Lead white",
+     "p": 0.00081
+    },
+    {
+     "main": "Zinc white",
+     "p": 0.00071
+    },
+    {
+     "main": "Carmine",
+     "p": 0.00062
+    },
+    {
+     "main": "Rose madder",
+     "p": 0.00054
+    },
+    {
+     "main": "Hooker's green",
+     "p": 0.00047
+    },
+    {
+     "main": "Tyrian purple",
+     "p": 0.00041
+    },
+    {
+     "main": "Indian yellow",
+     "p": 0.00035
+    },
+    {
+     "main": "Mars black",
+     "p": 0.00031
+    },
+    {
+     "main": "Phthalo green",
+     "p": 0.00027
+    }
+   ]
+  },
+  {
+   "id": "art-history:dutch-flemish",
+   "prompt": "Name a Dutch or Flemish artist.",
+   "topic": "Artists",
+   "answers": [
+    {
+     "main": "Vincent van Gogh",
+     "aliases": [
+      "Van Gogh"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Rembrandt",
+     "aliases": [
+      "Rembrandt van Rijn"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Johannes Vermeer",
+     "aliases": [
+      "Vermeer"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Peter Paul Rubens",
+     "aliases": [
+      "Rubens"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Hieronymus Bosch",
+     "aliases": [
+      "Bosch"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Piet Mondrian",
+     "aliases": [
+      "Mondrian"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "M. C. Escher",
+     "aliases": [
+      "MC Escher",
+      "Escher"
+     ],
+     "p": 0.035
+    },
+    {
+     "main": "Pieter Bruegel the Elder",
+     "aliases": [
+      "Bruegel",
+      "Brueghel"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Jan van Eyck",
+     "aliases": [
+      "van Eyck"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Anthony van Dyck",
+     "aliases": [
+      "Van Dyck"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Frans Hals",
+     "aliases": [
+      "Hals"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Jan Steen",
+     "p": 0.02
+    },
+    {
+     "main": "Judith Leyster",
+     "aliases": [
+      "Leyster"
+     ],
+     "p": 0.017
+    },
+    {
+     "main": "Rogier van der Weyden",
+     "p": 0.002
+    },
+    {
+     "main": "Hans Memling",
+     "aliases": [
+      "Memling"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Pieter de Hooch",
+     "aliases": [
+      "de Hooch"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Jacob van Ruisdael",
+     "aliases": [
+      "Ruisdael"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Rachel Ruysch",
+     "p": 0.0011
+    },
+    {
+     "main": "Clara Peeters",
+     "p": 0.00098
+    },
+    {
+     "main": "Carel Fabritius",
+     "aliases": [
+      "Fabritius"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "Gerard ter Borch",
+     "aliases": [
+      "ter Borch"
+     ],
+     "p": 0.00074
+    },
+    {
+     "main": "Aelbert Cuyp",
+     "aliases": [
+      "Cuyp"
+     ],
+     "p": 0.00065
+    },
+    {
+     "main": "Karel Appel",
+     "p": 0.00056
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:spanish-artist",
+   "prompt": "Name a Spanish artist.",
+   "topic": "Artists",
+   "answers": [
+    {
+     "main": "Pablo Picasso",
+     "aliases": [
+      "Picasso"
+     ],
+     "p": 0.2
+    },
+    {
+     "main": "Salvador Dalí",
+     "aliases": [
+      "Salvador Dali",
+      "Dali"
+     ],
+     "p": 0.17
+    },
+    {
+     "main": "Francisco Goya",
+     "aliases": [
+      "Goya"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Diego Velázquez",
+     "aliases": [
+      "Diego Velazquez",
+      "Velazquez"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Joan Miró",
+     "aliases": [
+      "Joan Miro",
+      "Miro"
+     ],
+     "p": 0.048
+    },
+    {
+     "main": "El Greco",
+     "p": 0.043
+    },
+    {
+     "main": "Antoni Gaudí",
+     "aliases": [
+      "Antoni Gaudi",
+      "Gaudi"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "Bartolomé Esteban Murillo",
+     "aliases": [
+      "Murillo"
+     ],
+     "p": 0.034
+    },
+    {
+     "main": "Francisco de Zurbarán",
+     "aliases": [
+      "Zurbaran"
+     ],
+     "p": 0.03
+    },
+    {
+     "main": "Juan Gris",
+     "aliases": [
+      "Gris"
+     ],
+     "p": 0.0024
+    },
+    {
+     "main": "Joaquín Sorolla",
+     "aliases": [
+      "Joaquin Sorolla",
+      "Sorolla"
+     ],
+     "p": 0.0021
+    },
+    {
+     "main": "Jusepe de Ribera",
+     "aliases": [
+      "Ribera"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Eduardo Chillida",
+     "aliases": [
+      "Chillida"
+     ],
+     "p": 0.0016
+    },
+    {
+     "main": "Antoni Tàpies",
+     "aliases": [
+      "Antoni Tapies",
+      "Tapies"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Remedios Varo",
+     "p": 0.0012
+    },
+    {
+     "main": "María Blanchard",
+     "aliases": [
+      "Maria Blanchard"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Julio González",
+     "aliases": [
+      "Julio Gonzalez"
+     ],
+     "p": 0.0009
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:french-artist",
+   "prompt": "Name a French artist.",
+   "topic": "Artists",
+   "answers": [
+    {
+     "main": "Claude Monet",
+     "aliases": [
+      "Monet"
+     ],
+     "p": 0.15
+    },
+    {
+     "main": "Pierre-Auguste Renoir",
+     "aliases": [
+      "Renoir"
+     ],
+     "p": 0.13
+    },
+    {
+     "main": "Edgar Degas",
+     "aliases": [
+      "Degas"
+     ],
+     "p": 0.11
+    },
+    {
+     "main": "Henri Matisse",
+     "aliases": [
+      "Matisse"
+     ],
+     "p": 0.094
+    },
+    {
+     "main": "Paul Cézanne",
+     "aliases": [
+      "Paul Cezanne",
+      "Cezanne"
+     ],
+     "p": 0.081
+    },
+    {
+     "main": "Édouard Manet",
+     "aliases": [
+      "Edouard Manet",
+      "Manet"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Auguste Rodin",
+     "aliases": [
+      "Rodin"
+     ],
+     "p": 0.036
+    },
+    {
+     "main": "Paul Gauguin",
+     "aliases": [
+      "Gauguin"
+     ],
+     "p": 0.032
+    },
+    {
+     "main": "Georges Seurat",
+     "aliases": [
+      "Seurat"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Henri de Toulouse-Lautrec",
+     "aliases": [
+      "Toulouse-Lautrec"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Eugène Delacroix",
+     "aliases": [
+      "Eugene Delacroix",
+      "Delacroix"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Jacques-Louis David",
+     "p": 0.02
+    },
+    {
+     "main": "Gustave Courbet",
+     "aliases": [
+      "Courbet"
+     ],
+     "p": 0.018
+    },
+    {
+     "main": "Jean-François Millet",
+     "aliases": [
+      "Jean-Francois Millet",
+      "Millet"
+     ],
+     "p": 0.016
+    },
+    {
+     "main": "Jean-Auguste-Dominique Ingres",
+     "aliases": [
+      "Ingres"
+     ],
+     "p": 0.014
+    },
+    {
+     "main": "Nicolas Poussin",
+     "aliases": [
+      "Poussin"
+     ],
+     "p": 0.0018
+    },
+    {
+     "main": "Georges Braque",
+     "aliases": [
+      "Braque"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Marcel Duchamp",
+     "aliases": [
+      "Duchamp"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Camille Claudel",
+     "p": 0.0012
+    },
+    {
+     "main": "Rosa Bonheur",
+     "p": 0.001
+    },
+    {
+     "main": "Berthe Morisot",
+     "p": 0.00088
+    },
+    {
+     "main": "Henri Rousseau",
+     "p": 0.00077
+    },
+    {
+     "main": "Honoré Daumier",
+     "aliases": [
+      "Honore Daumier",
+      "Daumier"
+     ],
+     "p": 0.00067
+    },
+    {
+     "main": "Jean-Baptiste-Camille Corot",
+     "aliases": [
+      "Corot"
+     ],
+     "p": 0.00058
+    },
+    {
+     "main": "Théodore Géricault",
+     "aliases": [
+      "Theodore Gericault",
+      "Gericault"
+     ],
+     "p": 0.00051
+    },
+    {
+     "main": "Antoine Watteau",
+     "aliases": [
+      "Watteau"
+     ],
+     "p": 0.00044
+    },
+    {
+     "main": "Jean-Honoré Fragonard",
+     "aliases": [
+      "Fragonard"
+     ],
+     "p": 0.00038
+    }
+   ],
+   "people": true
+  },
+  {
+   "id": "art-history:painting-technique",
+   "prompt": "Name a technique used in drawing or painting.",
+   "topic": "Techniques",
+   "answers": [
+    {
+     "main": "Shading",
+     "p": 0.15
+    },
+    {
+     "main": "Hatching",
+     "p": 0.13
+    },
+    {
+     "main": "Cross-hatching",
+     "p": 0.11
+    },
+    {
+     "main": "Blending",
+     "p": 0.094
+    },
+    {
+     "main": "Stippling",
+     "p": 0.081
+    },
+    {
+     "main": "Perspective",
+     "aliases": [
+      "Linear perspective"
+     ],
+     "p": 0.07
+    },
+    {
+     "main": "Chiaroscuro",
+     "p": 0.035
+    },
+    {
+     "main": "Sfumato",
+     "p": 0.032
+    },
+    {
+     "main": "Impasto",
+     "p": 0.028
+    },
+    {
+     "main": "Glazing",
+     "p": 0.025
+    },
+    {
+     "main": "Wash",
+     "p": 0.022
+    },
+    {
+     "main": "Contour drawing",
+     "p": 0.02
+    },
+    {
+     "main": "Gesture drawing",
+     "p": 0.018
+    },
+    {
+     "main": "Wet-on-wet",
+     "p": 0.016
+    },
+    {
+     "main": "Dry brush",
+     "p": 0.014
+    },
+    {
+     "main": "Scumbling",
+     "p": 0.0018
+    },
+    {
+     "main": "Underpainting",
+     "p": 0.0015
+    },
+    {
+     "main": "Foreshortening",
+     "p": 0.0013
+    },
+    {
+     "main": "Blind contour",
+     "p": 0.0012
+    },
+    {
+     "main": "Atmospheric perspective",
+     "aliases": [
+      "Aerial perspective"
+     ],
+     "p": 0.001
+    },
+    {
+     "main": "Pointillism",
+     "p": 0.00088
+    },
+    {
+     "main": "Sgraffito",
+     "p": 0.00077
+    },
+    {
+     "main": "Tenebrism",
+     "p": 0.00067
+    },
+    {
+     "main": "Grisaille",
+     "p": 0.00058
+    },
+    {
+     "main": "Alla prima",
+     "p": 0.00051
+    },
+    {
+     "main": "Smudging",
+     "p": 0.00044
+    },
+    {
+     "main": "Trompe-l'œil",
+     "aliases": [
+      "Trompe l'oeil"
+     ],
+     "p": 0.00038
+    },
+    {
+     "main": "Vanishing point",
+     "p": 0.00033
+    }
+   ]
+  },
+  {
+   "id": "art-history:african-art",
+   "prompt": "Name an African art form or tradition.",
+   "topic": "World Art",
+   "answers": [
+    {
+     "main": "Masks",
+     "aliases": [
+      "African masks"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Kente cloth",
+     "aliases": [
+      "Kente"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Benin Bronzes",
+     "p": 0.12
+    },
+    {
+     "main": "Beadwork",
+     "p": 0.1
+    },
+    {
+     "main": "Wood carving",
+     "p": 0.09
+    },
+    {
+     "main": "Mudcloth",
+     "aliases": [
+      "Bogolanfini"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Rock art",
+     "p": 0.035
+    },
+    {
+     "main": "Basket weaving",
+     "p": 0.031
+    },
+    {
+     "main": "Nok terracottas",
+     "aliases": [
+      "Nok sculptures"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Ife heads",
+     "aliases": [
+      "Ife bronzes"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Adinkra symbols",
+     "aliases": [
+      "Adinkra"
+     ],
+     "p": 0.022
+    },
+    {
+     "main": "Ndebele house painting",
+     "aliases": [
+      "Ndebele painting"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Kuba cloth",
+     "p": 0.017
+    },
+    {
+     "main": "Akan goldweights",
+     "aliases": [
+      "Goldweights"
+     ],
+     "p": 0.002
+    },
+    {
+     "main": "Ivory carving",
+     "p": 0.0017
+    },
+    {
+     "main": "Nkisi figures",
+     "aliases": [
+      "Nkisi"
+     ],
+     "p": 0.0015
+    },
+    {
+     "main": "Makonde carvings",
+     "aliases": [
+      "Makonde"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Tingatinga",
+     "p": 0.0011
+    },
+    {
+     "main": "Ethiopian icons",
+     "p": 0.00098
+    },
+    {
+     "main": "Zimbabwe Bird",
+     "aliases": [
+      "Great Zimbabwe birds"
+     ],
+     "p": 0.00085
+    },
+    {
+     "main": "Lost-wax casting",
+     "aliases": [
+      "Lost wax"
+     ],
+     "p": 0.00074
+    },
+    {
+     "main": "Sande masks",
+     "p": 0.00065
+    },
+    {
+     "main": "Chiwara headdress",
+     "aliases": [
+      "Chiwara"
+     ],
+     "p": 0.00056
+    }
+   ]
+  },
+  {
+   "id": "art-history:indigenous-art",
+   "prompt": "Name a Native American or Indigenous art form.",
+   "topic": "World Art",
+   "answers": [
+    {
+     "main": "Totem pole",
+     "aliases": [
+      "Totem poles"
+     ],
+     "p": 0.16
+    },
+    {
+     "main": "Dreamcatcher",
+     "aliases": [
+      "Dream catcher"
+     ],
+     "p": 0.14
+    },
+    {
+     "main": "Beadwork",
+     "p": 0.12
+    },
+    {
+     "main": "Pottery",
+     "aliases": [
+      "Pueblo pottery"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Navajo weaving",
+     "aliases": [
+      "Navajo rugs"
+     ],
+     "p": 0.09
+    },
+    {
+     "main": "Basket weaving",
+     "aliases": [
+      "Baskets"
+     ],
+     "p": 0.039
+    },
+    {
+     "main": "Sand painting",
+     "p": 0.035
+    },
+    {
+     "main": "Petroglyphs",
+     "aliases": [
+      "Rock carvings"
+     ],
+     "p": 0.031
+    },
+    {
+     "main": "Quillwork",
+     "aliases": [
+      "Porcupine quillwork"
+     ],
+     "p": 0.028
+    },
+    {
+     "main": "Kachina dolls",
+     "aliases": [
+      "Katsina dolls"
+     ],
+     "p": 0.025
+    },
+    {
+     "main": "Wampum",
+     "p": 0.022
+    },
+    {
+     "main": "Dot painting",
+     "aliases": [
+      "Aboriginal dot painting"
+     ],
+     "p": 0.02
+    },
+    {
+     "main": "Ledger art",
+     "p": 0.017
+    },
+    {
+     "main": "Star quilt",
+     "p": 0.002
+    },
+    {
+     "main": "Birchbark biting",
+     "aliases": [
+      "Birchbark art"
+     ],
+     "p": 0.0017
+    },
+    {
+     "main": "Button blanket",
+     "p": 0.0015
+    },
+    {
+     "main": "Chilkat weaving",
+     "aliases": [
+      "Chilkat blanket"
+     ],
+     "p": 0.0013
+    },
+    {
+     "main": "Parfleche",
+     "p": 0.0011
+    },
+    {
+     "main": "Winter count",
+     "p": 0.00098
+    },
+    {
+     "main": "Haida art",
+     "p": 0.00085
+    },
+    {
+     "main": "Māori carving",
+     "aliases": [
+      "Maori carving",
+      "Whakairo"
+     ],
+     "p": 0.00074
+    },
+    {
+     "main": "Mola",
+     "aliases": [
+      "Molas"
+     ],
+     "p": 0.00065
+    },
+    {
+     "main": "Inuit sculpture",
+     "aliases": [
+      "Soapstone carving"
+     ],
+     "p": 0.00056
+    }
+   ]
+  }
+ ],
+ "decoys": [
+  "Photosynthesis",
+  "Derivative",
+  "Sonnet",
+  "Treaty of Versailles",
+  "Mitochondria",
+  "Pythagorean theorem",
+  "Magna Carta",
+  "Haiku",
+  "Symphony",
+  "Napoleon",
+  "Shakespeare",
+  "Beethoven"
+ ]
+}

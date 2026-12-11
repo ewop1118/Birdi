@@ -483,3 +483,16 @@ Version **1.5.0**, cache stamp `?v=20261221` (daily missions, weekly W-L, World 
 - These are checked again after XP is added, so a level-up game counts right away.
 - **Basketball callouts:** "SLAM DUNK!" and "FROM DOWNTOWN!" banners on dunks and threes. The game-winner still gets "GAME!".
 - Checked: an eagle golf game unlocked Eagle Eye; tests and lint pass; basketball games play to the end with no errors.
+
+## New class: Art History
+- A new class under Arts (which had only Drawing): 49 questions and 1,291 accepted answers.
+  - Movements: Renaissance, Baroque, Rococo to Romantic, Impressionist, Post-Impressionist, modern European, Surrealist and Dada, Abstract Expressionist and Pop.
+  - Artists by place: American, Latin American, African American, women artists, Dutch and Flemish, Spanish, French.
+  - Works: famous paintings and sculptures; works by Leonardo, Michelangelo, Van Gogh and Picasso; ancient art.
+  - Architecture: architects, styles, classical features, Gothic cathedral features, famous churches, mosques and temples, museums.
+  - Art basics: elements and principles, color theory, media, supplies, prints, genres, techniques, ceramics, pigments.
+  - World art: Japanese, Chinese, Islamic, African, Indigenous.
+  - Also photographers, contemporary and street artists, cartoonists, animation studios, fashion designers, and art jobs.
+- Decoys catch mix-ups: Van Gogh and Cézanne for Impressionists (they're Post-Impressionists), The Birth of Venus for Leonardo or Michelangelo works, and The Scream for Van Gogh or Picasso works.
+- Two prompts were reworded so they don't exactly repeat the Drawing class (museums, printmaking).
+- Checked: tests pass, validate gives no errors (22 files, 1,136 questions), and an Art History football practice game plays to a touchdown with no errors.
