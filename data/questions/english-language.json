@@ -7715,6 +7715,12304 @@
     "Integrity",
     "Forthright"
    ]
+  },
+  {
+   "id": "english-language:word-that-means-angry",
+   "prompt": "Name a word that means \"angry.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Furious",
+     "p": 0.16
+    },
+    {
+     "main": "Mad",
+     "p": 0.13
+    },
+    {
+     "main": "Irate",
+     "p": 0.12
+    },
+    {
+     "main": "Livid",
+     "p": 0.1
+    },
+    {
+     "main": "Enraged",
+     "p": 0.086
+    },
+    {
+     "main": "Outraged",
+     "p": 0.074
+    },
+    {
+     "main": "Incensed",
+     "p": 0.038
+    },
+    {
+     "main": "Fuming",
+     "p": 0.033
+    },
+    {
+     "main": "Seething",
+     "p": 0.03
+    },
+    {
+     "main": "Indignant",
+     "p": 0.026
+    },
+    {
+     "main": "Infuriated",
+     "p": 0.024
+    },
+    {
+     "main": "Irritated",
+     "p": 0.021
+    },
+    {
+     "main": "Irascible",
+     "p": 0.0019
+    },
+    {
+     "main": "Choleric",
+     "p": 0.0016
+    },
+    {
+     "main": "Wrathful",
+     "p": 0.0014
+    },
+    {
+     "main": "Apoplectic",
+     "p": 0.0012
+    },
+    {
+     "main": "Vexed",
+     "p": 0.0011
+    },
+    {
+     "main": "Exasperated",
+     "p": 0.00094
+    },
+    {
+     "main": "Cross",
+     "p": 0.00081
+    },
+    {
+     "main": "Irked",
+     "p": 0.00071
+    },
+    {
+     "main": "Splenetic",
+     "p": 0.00062
+    },
+    {
+     "main": "Ireful",
+     "p": 0.00054
+    },
+    {
+     "main": "Riled",
+     "p": 0.00047
+    },
+    {
+     "main": "Peeved",
+     "p": 0.00041
+    },
+    {
+     "main": "Up in arms",
+     "p": 0.00035
+    },
+    {
+     "main": "Hot under the collar",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Elated",
+    "Serene",
+    "Content"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-sad",
+   "prompt": "Name a word that means \"sad.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Unhappy",
+     "p": 0.16
+    },
+    {
+     "main": "Depressed",
+     "p": 0.13
+    },
+    {
+     "main": "Gloomy",
+     "p": 0.12
+    },
+    {
+     "main": "Miserable",
+     "p": 0.1
+    },
+    {
+     "main": "Heartbroken",
+     "p": 0.086
+    },
+    {
+     "main": "Sorrowful",
+     "p": 0.074
+    },
+    {
+     "main": "Melancholy",
+     "p": 0.038
+    },
+    {
+     "main": "Downcast",
+     "p": 0.033
+    },
+    {
+     "main": "Dejected",
+     "p": 0.03
+    },
+    {
+     "main": "Glum",
+     "p": 0.026
+    },
+    {
+     "main": "Mournful",
+     "p": 0.024
+    },
+    {
+     "main": "Blue",
+     "p": 0.021
+    },
+    {
+     "main": "Morose",
+     "p": 0.0019
+    },
+    {
+     "main": "Despondent",
+     "p": 0.0016
+    },
+    {
+     "main": "Forlorn",
+     "p": 0.0014
+    },
+    {
+     "main": "Doleful",
+     "p": 0.0012
+    },
+    {
+     "main": "Crestfallen",
+     "p": 0.0011
+    },
+    {
+     "main": "Woeful",
+     "p": 0.00094
+    },
+    {
+     "main": "Lugubrious",
+     "p": 0.00081
+    },
+    {
+     "main": "Disconsolate",
+     "p": 0.00071
+    },
+    {
+     "main": "Desolate",
+     "p": 0.00062
+    },
+    {
+     "main": "Disheartened",
+     "p": 0.00054
+    },
+    {
+     "main": "Dispirited",
+     "p": 0.00047
+    },
+    {
+     "main": "Woebegone",
+     "p": 0.00041
+    },
+    {
+     "main": "Low",
+     "p": 0.00035
+    },
+    {
+     "main": "Down in the dumps",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Ecstatic",
+    "Jubilant",
+    "Cheerful"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-brave-or-cowardly",
+   "prompt": "Name a word that means \"brave\" or \"cowardly.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Courageous",
+     "p": 0.16
+    },
+    {
+     "main": "Fearless",
+     "p": 0.13
+    },
+    {
+     "main": "Bold",
+     "p": 0.12
+    },
+    {
+     "main": "Heroic",
+     "p": 0.1
+    },
+    {
+     "main": "Cowardly",
+     "p": 0.086
+    },
+    {
+     "main": "Timid",
+     "p": 0.074
+    },
+    {
+     "main": "Valiant",
+     "p": 0.038
+    },
+    {
+     "main": "Intrepid",
+     "p": 0.033
+    },
+    {
+     "main": "Daring",
+     "p": 0.03
+    },
+    {
+     "main": "Gallant",
+     "p": 0.026
+    },
+    {
+     "main": "Fearful",
+     "p": 0.024
+    },
+    {
+     "main": "Spineless",
+     "p": 0.021
+    },
+    {
+     "main": "Dauntless",
+     "p": 0.0019
+    },
+    {
+     "main": "Audacious",
+     "p": 0.0016
+    },
+    {
+     "main": "Plucky",
+     "p": 0.0014
+    },
+    {
+     "main": "Valorous",
+     "p": 0.0012
+    },
+    {
+     "main": "Undaunted",
+     "p": 0.0011
+    },
+    {
+     "main": "Doughty",
+     "p": 0.00094
+    },
+    {
+     "main": "Craven",
+     "p": 0.00081
+    },
+    {
+     "main": "Pusillanimous",
+     "p": 0.00071
+    },
+    {
+     "main": "Timorous",
+     "p": 0.00062
+    },
+    {
+     "main": "Lily-livered",
+     "p": 0.00054
+    },
+    {
+     "main": "Chicken",
+     "p": 0.00047
+    },
+    {
+     "main": "Yellow",
+     "p": 0.00041
+    },
+    {
+     "main": "Faint-hearted",
+     "p": 0.00035
+    },
+    {
+     "main": "Gutsy",
+     "p": 0.00031
+    },
+    {
+     "main": "Lionhearted",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Indolent",
+    "Garrulous",
+    "Opulent"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-smart-or-foolish",
+   "prompt": "Name a word that means \"smart\" or \"foolish.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Intelligent",
+     "p": 0.16
+    },
+    {
+     "main": "Clever",
+     "p": 0.13
+    },
+    {
+     "main": "Wise",
+     "p": 0.12
+    },
+    {
+     "main": "Brilliant",
+     "p": 0.099
+    },
+    {
+     "main": "Foolish",
+     "p": 0.086
+    },
+    {
+     "main": "Stupid",
+     "p": 0.074
+    },
+    {
+     "main": "Astute",
+     "p": 0.038
+    },
+    {
+     "main": "Shrewd",
+     "p": 0.033
+    },
+    {
+     "main": "Sharp",
+     "p": 0.03
+    },
+    {
+     "main": "Witty",
+     "p": 0.026
+    },
+    {
+     "main": "Silly",
+     "p": 0.024
+    },
+    {
+     "main": "Ignorant",
+     "p": 0.021
+    },
+    {
+     "main": "Sagacious",
+     "p": 0.0019
+    },
+    {
+     "main": "Erudite",
+     "p": 0.0016
+    },
+    {
+     "main": "Perspicacious",
+     "p": 0.0014
+    },
+    {
+     "main": "Sapient",
+     "p": 0.0012
+    },
+    {
+     "main": "Learned",
+     "p": 0.0011
+    },
+    {
+     "main": "Judicious",
+     "p": 0.00094
+    },
+    {
+     "main": "Obtuse",
+     "p": 0.00081
+    },
+    {
+     "main": "Fatuous",
+     "p": 0.00071
+    },
+    {
+     "main": "Inane",
+     "p": 0.00062
+    },
+    {
+     "main": "Asinine",
+     "p": 0.00054
+    },
+    {
+     "main": "Vacuous",
+     "p": 0.00047
+    },
+    {
+     "main": "Imprudent",
+     "p": 0.00041
+    },
+    {
+     "main": "Dim-witted",
+     "p": 0.00035
+    },
+    {
+     "main": "Dense",
+     "p": 0.00031
+    },
+    {
+     "main": "Witless",
+     "p": 0.00027
+    },
+    {
+     "main": "Idiotic",
+     "p": 0.00023
+    },
+    {
+     "main": "Brainy",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Affluent",
+    "Diminutive",
+    "Verbose"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-rich-or-poor",
+   "prompt": "Name a word that means \"rich\" or \"poor.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Wealthy",
+     "p": 0.16
+    },
+    {
+     "main": "Affluent",
+     "p": 0.13
+    },
+    {
+     "main": "Prosperous",
+     "p": 0.12
+    },
+    {
+     "main": "Poor",
+     "p": 0.1
+    },
+    {
+     "main": "Broke",
+     "p": 0.086
+    },
+    {
+     "main": "Needy",
+     "p": 0.074
+    },
+    {
+     "main": "Opulent",
+     "p": 0.038
+    },
+    {
+     "main": "Well-to-do",
+     "p": 0.033
+    },
+    {
+     "main": "Loaded",
+     "p": 0.03
+    },
+    {
+     "main": "Impoverished",
+     "p": 0.026
+    },
+    {
+     "main": "Destitute",
+     "p": 0.024
+    },
+    {
+     "main": "Penniless",
+     "p": 0.021
+    },
+    {
+     "main": "Moneyed",
+     "p": 0.0019
+    },
+    {
+     "main": "Flush",
+     "p": 0.0016
+    },
+    {
+     "main": "Well-heeled",
+     "p": 0.0014
+    },
+    {
+     "main": "Plutocratic",
+     "p": 0.0012
+    },
+    {
+     "main": "Indigent",
+     "p": 0.0011
+    },
+    {
+     "main": "Impecunious",
+     "p": 0.00094
+    },
+    {
+     "main": "Penurious",
+     "p": 0.00081
+    },
+    {
+     "main": "Insolvent",
+     "p": 0.00071
+    },
+    {
+     "main": "Bankrupt",
+     "p": 0.00062
+    },
+    {
+     "main": "Strapped",
+     "p": 0.00054
+    },
+    {
+     "main": "Hard up",
+     "p": 0.00047
+    },
+    {
+     "main": "Down and out",
+     "p": 0.00041
+    },
+    {
+     "main": "Luxurious",
+     "p": 0.00035
+    },
+    {
+     "main": "Lavish",
+     "p": 0.00031
+    },
+    {
+     "main": "Sumptuous",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Gregarious",
+    "Diligent",
+    "Lethargic"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-big-or-small",
+   "prompt": "Name a word that means \"big\" or \"small.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Huge",
+     "p": 0.16
+    },
+    {
+     "main": "Enormous",
+     "p": 0.13
+    },
+    {
+     "main": "Giant",
+     "p": 0.12
+    },
+    {
+     "main": "Tiny",
+     "p": 0.1
+    },
+    {
+     "main": "Little",
+     "p": 0.086
+    },
+    {
+     "main": "Miniature",
+     "p": 0.074
+    },
+    {
+     "main": "Colossal",
+     "p": 0.038
+    },
+    {
+     "main": "Massive",
+     "p": 0.033
+    },
+    {
+     "main": "Immense",
+     "p": 0.03
+    },
+    {
+     "main": "Vast",
+     "p": 0.026
+    },
+    {
+     "main": "Minuscule",
+     "p": 0.024
+    },
+    {
+     "main": "Petite",
+     "p": 0.021
+    },
+    {
+     "main": "Gargantuan",
+     "p": 0.0019
+    },
+    {
+     "main": "Mammoth",
+     "p": 0.0016
+    },
+    {
+     "main": "Titanic",
+     "p": 0.0014
+    },
+    {
+     "main": "Behemoth",
+     "p": 0.0012
+    },
+    {
+     "main": "Monumental",
+     "p": 0.0011
+    },
+    {
+     "main": "Gigantic",
+     "p": 0.00094
+    },
+    {
+     "main": "Diminutive",
+     "p": 0.00081
+    },
+    {
+     "main": "Minute",
+     "p": 0.00071
+    },
+    {
+     "main": "Infinitesimal",
+     "p": 0.00062
+    },
+    {
+     "main": "Microscopic",
+     "p": 0.00054
+    },
+    {
+     "main": "Lilliputian",
+     "p": 0.00047
+    },
+    {
+     "main": "Wee",
+     "p": 0.00041
+    },
+    {
+     "main": "Compact",
+     "p": 0.00035
+    },
+    {
+     "main": "Teeny",
+     "p": 0.00031
+    },
+    {
+     "main": "Humongous",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Loquacious",
+    "Morose",
+    "Mendacious"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-honest-or-dishonest",
+   "prompt": "Name a word that means \"honest\" or \"dishonest.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Truthful",
+     "p": 0.16
+    },
+    {
+     "main": "Sincere",
+     "p": 0.13
+    },
+    {
+     "main": "Frank",
+     "p": 0.12
+    },
+    {
+     "main": "Lying",
+     "p": 0.1
+    },
+    {
+     "main": "Deceitful",
+     "p": 0.086
+    },
+    {
+     "main": "Fake",
+     "p": 0.074
+    },
+    {
+     "main": "Candid",
+     "p": 0.038
+    },
+    {
+     "main": "Forthright",
+     "p": 0.033
+    },
+    {
+     "main": "Genuine",
+     "p": 0.03
+    },
+    {
+     "main": "Straightforward",
+     "p": 0.026
+    },
+    {
+     "main": "Hypocritical",
+     "p": 0.024
+    },
+    {
+     "main": "Insincere",
+     "p": 0.021
+    },
+    {
+     "main": "Earnest",
+     "p": 0.0019
+    },
+    {
+     "main": "Ingenuous",
+     "p": 0.0016
+    },
+    {
+     "main": "Scrupulous",
+     "p": 0.0014
+    },
+    {
+     "main": "Upright",
+     "p": 0.0012
+    },
+    {
+     "main": "Aboveboard",
+     "p": 0.0011
+    },
+    {
+     "main": "Veracious",
+     "p": 0.00094
+    },
+    {
+     "main": "Mendacious",
+     "p": 0.00081
+    },
+    {
+     "main": "Disingenuous",
+     "p": 0.00071
+    },
+    {
+     "main": "Duplicitous",
+     "p": 0.00062
+    },
+    {
+     "main": "Two-faced",
+     "p": 0.00054
+    },
+    {
+     "main": "Fraudulent",
+     "p": 0.00047
+    },
+    {
+     "main": "Devious",
+     "p": 0.00041
+    },
+    {
+     "main": "Shifty",
+     "p": 0.00035
+    },
+    {
+     "main": "Crooked",
+     "p": 0.00031
+    },
+    {
+     "main": "Untruthful",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Benevolent",
+    "Gargantuan",
+    "Arid"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-proud-or-humble",
+   "prompt": "Name a word that means \"proud\" or \"humble.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Arrogant",
+     "p": 0.16
+    },
+    {
+     "main": "Conceited",
+     "p": 0.13
+    },
+    {
+     "main": "Vain",
+     "p": 0.12
+    },
+    {
+     "main": "Cocky",
+     "p": 0.1
+    },
+    {
+     "main": "Humble",
+     "p": 0.086
+    },
+    {
+     "main": "Modest",
+     "p": 0.074
+    },
+    {
+     "main": "Haughty",
+     "p": 0.038
+    },
+    {
+     "main": "Pompous",
+     "p": 0.033
+    },
+    {
+     "main": "Smug",
+     "p": 0.03
+    },
+    {
+     "main": "Egotistical",
+     "p": 0.026
+    },
+    {
+     "main": "Meek",
+     "p": 0.024
+    },
+    {
+     "main": "Unassuming",
+     "p": 0.021
+    },
+    {
+     "main": "Supercilious",
+     "p": 0.0019
+    },
+    {
+     "main": "Condescending",
+     "p": 0.0016
+    },
+    {
+     "main": "Imperious",
+     "p": 0.0014
+    },
+    {
+     "main": "Overbearing",
+     "p": 0.0012
+    },
+    {
+     "main": "Snobbish",
+     "p": 0.0011
+    },
+    {
+     "main": "Hubristic",
+     "p": 0.00094
+    },
+    {
+     "main": "Self-important",
+     "p": 0.00081
+    },
+    {
+     "main": "Bumptious",
+     "p": 0.00071
+    },
+    {
+     "main": "Self-effacing",
+     "p": 0.00062
+    },
+    {
+     "main": "Demure",
+     "p": 0.00054
+    },
+    {
+     "main": "Deferential",
+     "p": 0.00047
+    },
+    {
+     "main": "Diffident",
+     "p": 0.00041
+    },
+    {
+     "main": "Unpretentious",
+     "p": 0.00035
+    },
+    {
+     "main": "Lowly",
+     "p": 0.00031
+    },
+    {
+     "main": "Self-deprecating",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Arid",
+    "Frugal",
+    "Vigilant"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-generous-or-stingy",
+   "prompt": "Name a word that means \"generous\" or \"stingy.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Giving",
+     "p": 0.16
+    },
+    {
+     "main": "Charitable",
+     "p": 0.13
+    },
+    {
+     "main": "Generous",
+     "p": 0.12
+    },
+    {
+     "main": "Stingy",
+     "p": 0.1
+    },
+    {
+     "main": "Cheap",
+     "p": 0.086
+    },
+    {
+     "main": "Greedy",
+     "p": 0.074
+    },
+    {
+     "main": "Magnanimous",
+     "p": 0.038
+    },
+    {
+     "main": "Unselfish",
+     "p": 0.033
+    },
+    {
+     "main": "Philanthropic",
+     "p": 0.03
+    },
+    {
+     "main": "Miserly",
+     "p": 0.026
+    },
+    {
+     "main": "Tightfisted",
+     "p": 0.024
+    },
+    {
+     "main": "Selfish",
+     "p": 0.021
+    },
+    {
+     "main": "Munificent",
+     "p": 0.0019
+    },
+    {
+     "main": "Bountiful",
+     "p": 0.0016
+    },
+    {
+     "main": "Liberal",
+     "p": 0.0014
+    },
+    {
+     "main": "Openhanded",
+     "p": 0.0012
+    },
+    {
+     "main": "Altruistic",
+     "p": 0.0011
+    },
+    {
+     "main": "Lavish",
+     "p": 0.00094
+    },
+    {
+     "main": "Big-hearted",
+     "p": 0.00081
+    },
+    {
+     "main": "Parsimonious",
+     "p": 0.00071
+    },
+    {
+     "main": "Penny-pinching",
+     "p": 0.00062
+    },
+    {
+     "main": "Avaricious",
+     "p": 0.00054
+    },
+    {
+     "main": "Covetous",
+     "p": 0.00047
+    },
+    {
+     "main": "Grasping",
+     "p": 0.00041
+    },
+    {
+     "main": "Ungenerous",
+     "p": 0.00035
+    },
+    {
+     "main": "Mean",
+     "p": 0.00031
+    },
+    {
+     "main": "Close-fisted",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Valiant",
+    "Arduous",
+    "Placid"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-calm-or-anxious",
+   "prompt": "Name a word that means \"calm\" or \"anxious.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Peaceful",
+     "p": 0.16
+    },
+    {
+     "main": "Relaxed",
+     "p": 0.13
+    },
+    {
+     "main": "Tranquil",
+     "p": 0.12
+    },
+    {
+     "main": "Nervous",
+     "p": 0.1
+    },
+    {
+     "main": "Worried",
+     "p": 0.086
+    },
+    {
+     "main": "Anxious",
+     "p": 0.074
+    },
+    {
+     "main": "Serene",
+     "p": 0.038
+    },
+    {
+     "main": "Composed",
+     "p": 0.033
+    },
+    {
+     "main": "Placid",
+     "p": 0.03
+    },
+    {
+     "main": "Agitated",
+     "p": 0.026
+    },
+    {
+     "main": "Jittery",
+     "p": 0.024
+    },
+    {
+     "main": "Frantic",
+     "p": 0.021
+    },
+    {
+     "main": "Unflappable",
+     "p": 0.0019
+    },
+    {
+     "main": "Imperturbable",
+     "p": 0.0016
+    },
+    {
+     "main": "Equanimous",
+     "p": 0.0014
+    },
+    {
+     "main": "Collected",
+     "p": 0.0012
+    },
+    {
+     "main": "Halcyon",
+     "p": 0.0011
+    },
+    {
+     "main": "Untroubled",
+     "p": 0.00094
+    },
+    {
+     "main": "Frazzled",
+     "p": 0.00081
+    },
+    {
+     "main": "Overwrought",
+     "p": 0.00071
+    },
+    {
+     "main": "Flustered",
+     "p": 0.00062
+    },
+    {
+     "main": "Frenzied",
+     "p": 0.00054
+    },
+    {
+     "main": "On edge",
+     "p": 0.00047
+    },
+    {
+     "main": "Restless",
+     "p": 0.00041
+    },
+    {
+     "main": "Uneasy",
+     "p": 0.00035
+    },
+    {
+     "main": "Apprehensive",
+     "p": 0.00031
+    },
+    {
+     "main": "Distraught",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Opulent",
+    "Candid",
+    "Obtuse"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-boring-or-interesting",
+   "prompt": "Name a word that means \"boring\" or \"interesting.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Dull",
+     "p": 0.16
+    },
+    {
+     "main": "Tedious",
+     "p": 0.13
+    },
+    {
+     "main": "Monotonous",
+     "p": 0.12
+    },
+    {
+     "main": "Fascinating",
+     "p": 0.1
+    },
+    {
+     "main": "Exciting",
+     "p": 0.086
+    },
+    {
+     "main": "Captivating",
+     "p": 0.074
+    },
+    {
+     "main": "Mundane",
+     "p": 0.038
+    },
+    {
+     "main": "Humdrum",
+     "p": 0.033
+    },
+    {
+     "main": "Dreary",
+     "p": 0.03
+    },
+    {
+     "main": "Riveting",
+     "p": 0.026
+    },
+    {
+     "main": "Gripping",
+     "p": 0.024
+    },
+    {
+     "main": "Intriguing",
+     "p": 0.021
+    },
+    {
+     "main": "Insipid",
+     "p": 0.0019
+    },
+    {
+     "main": "Banal",
+     "p": 0.0016
+    },
+    {
+     "main": "Vapid",
+     "p": 0.0014
+    },
+    {
+     "main": "Prosaic",
+     "p": 0.0012
+    },
+    {
+     "main": "Tiresome",
+     "p": 0.0011
+    },
+    {
+     "main": "Uneventful",
+     "p": 0.00094
+    },
+    {
+     "main": "Lackluster",
+     "p": 0.00081
+    },
+    {
+     "main": "Wearisome",
+     "p": 0.00071
+    },
+    {
+     "main": "Engrossing",
+     "p": 0.00062
+    },
+    {
+     "main": "Compelling",
+     "p": 0.00054
+    },
+    {
+     "main": "Absorbing",
+     "p": 0.00047
+    },
+    {
+     "main": "Scintillating",
+     "p": 0.00041
+    },
+    {
+     "main": "Enthralling",
+     "p": 0.00035
+    },
+    {
+     "main": "Spellbinding",
+     "p": 0.00031
+    },
+    {
+     "main": "Thrilling",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Mendacious",
+    "Intrepid",
+    "Destitute"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-old-or-new",
+   "prompt": "Name a word that means \"old\" or \"new.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ancient",
+     "p": 0.16
+    },
+    {
+     "main": "Old-fashioned",
+     "p": 0.13
+    },
+    {
+     "main": "Outdated",
+     "p": 0.12
+    },
+    {
+     "main": "Modern",
+     "p": 0.1
+    },
+    {
+     "main": "Brand-new",
+     "p": 0.086
+    },
+    {
+     "main": "Recent",
+     "p": 0.074
+    },
+    {
+     "main": "Antiquated",
+     "p": 0.038
+    },
+    {
+     "main": "Obsolete",
+     "p": 0.033
+    },
+    {
+     "main": "Archaic",
+     "p": 0.03
+    },
+    {
+     "main": "Vintage",
+     "p": 0.026
+    },
+    {
+     "main": "Contemporary",
+     "p": 0.024
+    },
+    {
+     "main": "Novel",
+     "p": 0.021
+    },
+    {
+     "main": "Antique",
+     "p": 0.0019
+    },
+    {
+     "main": "Outmoded",
+     "p": 0.0016
+    },
+    {
+     "main": "Timeworn",
+     "p": 0.0014
+    },
+    {
+     "main": "Venerable",
+     "p": 0.0012
+    },
+    {
+     "main": "Primeval",
+     "p": 0.0011
+    },
+    {
+     "main": "Passé",
+     "p": 0.00094
+    },
+    {
+     "main": "Superannuated",
+     "p": 0.00081
+    },
+    {
+     "main": "Hoary",
+     "p": 0.00071
+    },
+    {
+     "main": "Innovative",
+     "p": 0.00062
+    },
+    {
+     "main": "Cutting-edge",
+     "p": 0.00054
+    },
+    {
+     "main": "State-of-the-art",
+     "p": 0.00047
+    },
+    {
+     "main": "Newfangled",
+     "p": 0.00041
+    },
+    {
+     "main": "Up-to-date",
+     "p": 0.00035
+    },
+    {
+     "main": "Fresh",
+     "p": 0.00031
+    },
+    {
+     "main": "Nascent",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Garrulous",
+    "Benevolent",
+    "Serene"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-fast-or-slow",
+   "prompt": "Name a word that means \"fast\" or \"slow.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Quick",
+     "p": 0.16
+    },
+    {
+     "main": "Rapid",
+     "p": 0.13
+    },
+    {
+     "main": "Speedy",
+     "p": 0.12
+    },
+    {
+     "main": "Swift",
+     "p": 0.1
+    },
+    {
+     "main": "Slow",
+     "p": 0.086
+    },
+    {
+     "main": "Sluggish",
+     "p": 0.074
+    },
+    {
+     "main": "Brisk",
+     "p": 0.038
+    },
+    {
+     "main": "Hasty",
+     "p": 0.033
+    },
+    {
+     "main": "Fleet",
+     "p": 0.03
+    },
+    {
+     "main": "Nimble",
+     "p": 0.026
+    },
+    {
+     "main": "Leisurely",
+     "p": 0.024
+    },
+    {
+     "main": "Plodding",
+     "p": 0.021
+    },
+    {
+     "main": "Expeditious",
+     "p": 0.0019
+    },
+    {
+     "main": "Hurried",
+     "p": 0.0016
+    },
+    {
+     "main": "Breakneck",
+     "p": 0.0014
+    },
+    {
+     "main": "Lightning",
+     "p": 0.0012
+    },
+    {
+     "main": "Meteoric",
+     "p": 0.0011
+    },
+    {
+     "main": "Accelerated",
+     "p": 0.00094
+    },
+    {
+     "main": "Dilatory",
+     "p": 0.00081
+    },
+    {
+     "main": "Unhurried",
+     "p": 0.00071
+    },
+    {
+     "main": "Glacial",
+     "p": 0.00062
+    },
+    {
+     "main": "Poky",
+     "p": 0.00054
+    },
+    {
+     "main": "Crawling",
+     "p": 0.00047
+    },
+    {
+     "main": "Snail-like",
+     "p": 0.00041
+    },
+    {
+     "main": "Ponderous",
+     "p": 0.00035
+    },
+    {
+     "main": "Lumbering",
+     "p": 0.00031
+    },
+    {
+     "main": "Tardy",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Candid",
+    "Opulent",
+    "Parsimonious"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-beautiful-or-ugly",
+   "prompt": "Name a word that means \"beautiful\" or \"ugly.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Pretty",
+     "p": 0.16
+    },
+    {
+     "main": "Gorgeous",
+     "p": 0.13
+    },
+    {
+     "main": "Lovely",
+     "p": 0.12
+    },
+    {
+     "main": "Stunning",
+     "p": 0.1
+    },
+    {
+     "main": "Ugly",
+     "p": 0.086
+    },
+    {
+     "main": "Hideous",
+     "p": 0.074
+    },
+    {
+     "main": "Exquisite",
+     "p": 0.038
+    },
+    {
+     "main": "Radiant",
+     "p": 0.033
+    },
+    {
+     "main": "Attractive",
+     "p": 0.03
+    },
+    {
+     "main": "Elegant",
+     "p": 0.026
+    },
+    {
+     "main": "Grotesque",
+     "p": 0.024
+    },
+    {
+     "main": "Unsightly",
+     "p": 0.021
+    },
+    {
+     "main": "Ravishing",
+     "p": 0.0019
+    },
+    {
+     "main": "Comely",
+     "p": 0.0016
+    },
+    {
+     "main": "Pulchritudinous",
+     "p": 0.0014
+    },
+    {
+     "main": "Fetching",
+     "p": 0.0012
+    },
+    {
+     "main": "Resplendent",
+     "p": 0.0011
+    },
+    {
+     "main": "Beauteous",
+     "p": 0.00094
+    },
+    {
+     "main": "Alluring",
+     "p": 0.00081
+    },
+    {
+     "main": "Repulsive",
+     "p": 0.00071
+    },
+    {
+     "main": "Homely",
+     "p": 0.00062
+    },
+    {
+     "main": "Revolting",
+     "p": 0.00054
+    },
+    {
+     "main": "Ghastly",
+     "p": 0.00047
+    },
+    {
+     "main": "Monstrous",
+     "p": 0.00041
+    },
+    {
+     "main": "Unattractive",
+     "p": 0.00035
+    },
+    {
+     "main": "Unlovely",
+     "p": 0.00031
+    },
+    {
+     "main": "Repugnant",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Laconic",
+    "Indolent",
+    "Astute"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-difficult-or-easy",
+   "prompt": "Name a word that means \"difficult\" or \"easy.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Hard",
+     "p": 0.16
+    },
+    {
+     "main": "Tough",
+     "p": 0.13
+    },
+    {
+     "main": "Challenging",
+     "p": 0.12
+    },
+    {
+     "main": "Simple",
+     "p": 0.1
+    },
+    {
+     "main": "Effortless",
+     "p": 0.086
+    },
+    {
+     "main": "Easy",
+     "p": 0.074
+    },
+    {
+     "main": "Arduous",
+     "p": 0.038
+    },
+    {
+     "main": "Grueling",
+     "p": 0.033
+    },
+    {
+     "main": "Strenuous",
+     "p": 0.03
+    },
+    {
+     "main": "Demanding",
+     "p": 0.026
+    },
+    {
+     "main": "Straightforward",
+     "p": 0.024
+    },
+    {
+     "main": "Painless",
+     "p": 0.021
+    },
+    {
+     "main": "Onerous",
+     "p": 0.0019
+    },
+    {
+     "main": "Formidable",
+     "p": 0.0016
+    },
+    {
+     "main": "Laborious",
+     "p": 0.0014
+    },
+    {
+     "main": "Taxing",
+     "p": 0.0012
+    },
+    {
+     "main": "Herculean",
+     "p": 0.0011
+    },
+    {
+     "main": "Backbreaking",
+     "p": 0.00094
+    },
+    {
+     "main": "Exacting",
+     "p": 0.00081
+    },
+    {
+     "main": "Toilsome",
+     "p": 0.00071
+    },
+    {
+     "main": "Facile",
+     "p": 0.00062
+    },
+    {
+     "main": "Elementary",
+     "p": 0.00054
+    },
+    {
+     "main": "Uncomplicated",
+     "p": 0.00047
+    },
+    {
+     "main": "Undemanding",
+     "p": 0.00041
+    },
+    {
+     "main": "Cushy",
+     "p": 0.00035
+    },
+    {
+     "main": "Manageable",
+     "p": 0.00031
+    },
+    {
+     "main": "A piece of cake",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Morose",
+    "Opulent",
+    "Taciturn"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-important-or-unimportant",
+   "prompt": "Name a word that means \"important\" or \"unimportant.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Significant",
+     "p": 0.16
+    },
+    {
+     "main": "Crucial",
+     "p": 0.13
+    },
+    {
+     "main": "Essential",
+     "p": 0.12
+    },
+    {
+     "main": "Vital",
+     "p": 0.1
+    },
+    {
+     "main": "Trivial",
+     "p": 0.086
+    },
+    {
+     "main": "Minor",
+     "p": 0.074
+    },
+    {
+     "main": "Paramount",
+     "p": 0.038
+    },
+    {
+     "main": "Pivotal",
+     "p": 0.033
+    },
+    {
+     "main": "Critical",
+     "p": 0.03
+    },
+    {
+     "main": "Momentous",
+     "p": 0.026
+    },
+    {
+     "main": "Insignificant",
+     "p": 0.024
+    },
+    {
+     "main": "Negligible",
+     "p": 0.021
+    },
+    {
+     "main": "Consequential",
+     "p": 0.0019
+    },
+    {
+     "main": "Weighty",
+     "p": 0.0016
+    },
+    {
+     "main": "Key",
+     "p": 0.0014
+    },
+    {
+     "main": "Fundamental",
+     "p": 0.0012
+    },
+    {
+     "main": "Indispensable",
+     "p": 0.0011
+    },
+    {
+     "main": "Seminal",
+     "p": 0.00094
+    },
+    {
+     "main": "Inconsequential",
+     "p": 0.00081
+    },
+    {
+     "main": "Petty",
+     "p": 0.00071
+    },
+    {
+     "main": "Paltry",
+     "p": 0.00062
+    },
+    {
+     "main": "Frivolous",
+     "p": 0.00054
+    },
+    {
+     "main": "Peripheral",
+     "p": 0.00047
+    },
+    {
+     "main": "Trifling",
+     "p": 0.00041
+    },
+    {
+     "main": "Immaterial",
+     "p": 0.00035
+    },
+    {
+     "main": "Marginal",
+     "p": 0.00031
+    },
+    {
+     "main": "Irrelevant",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Gregarious",
+    "Haughty",
+    "Serene"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-agree-or-to",
+   "prompt": "Name a word that means \"to agree\" or \"to disagree.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Concur",
+     "p": 0.16
+    },
+    {
+     "main": "Consent",
+     "p": 0.13
+    },
+    {
+     "main": "Assent",
+     "p": 0.12
+    },
+    {
+     "main": "Dissent",
+     "p": 0.1
+    },
+    {
+     "main": "Object",
+     "p": 0.086
+    },
+    {
+     "main": "Differ",
+     "p": 0.074
+    },
+    {
+     "main": "Acquiesce",
+     "p": 0.038
+    },
+    {
+     "main": "Accede",
+     "p": 0.033
+    },
+    {
+     "main": "Endorse",
+     "p": 0.03
+    },
+    {
+     "main": "Approve",
+     "p": 0.026
+    },
+    {
+     "main": "Contradict",
+     "p": 0.024
+    },
+    {
+     "main": "Oppose",
+     "p": 0.021
+    },
+    {
+     "main": "Comply",
+     "p": 0.0019
+    },
+    {
+     "main": "Accord",
+     "p": 0.0016
+    },
+    {
+     "main": "Coincide",
+     "p": 0.0014
+    },
+    {
+     "main": "Harmonize",
+     "p": 0.0012
+    },
+    {
+     "main": "Go along",
+     "p": 0.0011
+    },
+    {
+     "main": "See eye to eye",
+     "p": 0.00094
+    },
+    {
+     "main": "Contest",
+     "p": 0.00081
+    },
+    {
+     "main": "Protest",
+     "p": 0.00071
+    },
+    {
+     "main": "Challenge",
+     "p": 0.00062
+    },
+    {
+     "main": "Demur",
+     "p": 0.00054
+    },
+    {
+     "main": "Take issue",
+     "p": 0.00047
+    },
+    {
+     "main": "Dispute",
+     "p": 0.00041
+    },
+    {
+     "main": "Disapprove",
+     "p": 0.00035
+    },
+    {
+     "main": "Refute",
+     "p": 0.00031
+    },
+    {
+     "main": "Gainsay",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Embezzle",
+    "Saunter",
+    "Devour"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-hidden-or-obvious",
+   "prompt": "Name a word that means \"hidden\" or \"obvious.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Secret",
+     "p": 0.16
+    },
+    {
+     "main": "Concealed",
+     "p": 0.13
+    },
+    {
+     "main": "Covert",
+     "p": 0.12
+    },
+    {
+     "main": "Obvious",
+     "p": 0.1
+    },
+    {
+     "main": "Evident",
+     "p": 0.086
+    },
+    {
+     "main": "Apparent",
+     "p": 0.074
+    },
+    {
+     "main": "Clandestine",
+     "p": 0.038
+    },
+    {
+     "main": "Veiled",
+     "p": 0.033
+    },
+    {
+     "main": "Latent",
+     "p": 0.03
+    },
+    {
+     "main": "Overt",
+     "p": 0.026
+    },
+    {
+     "main": "Conspicuous",
+     "p": 0.024
+    },
+    {
+     "main": "Blatant",
+     "p": 0.021
+    },
+    {
+     "main": "Surreptitious",
+     "p": 0.0019
+    },
+    {
+     "main": "Furtive",
+     "p": 0.0016
+    },
+    {
+     "main": "Cryptic",
+     "p": 0.0014
+    },
+    {
+     "main": "Undercover",
+     "p": 0.0012
+    },
+    {
+     "main": "Camouflaged",
+     "p": 0.0011
+    },
+    {
+     "main": "Hush-hush",
+     "p": 0.00094
+    },
+    {
+     "main": "Ulterior",
+     "p": 0.00081
+    },
+    {
+     "main": "Manifest",
+     "p": 0.00071
+    },
+    {
+     "main": "Patent",
+     "p": 0.00062
+    },
+    {
+     "main": "Flagrant",
+     "p": 0.00054
+    },
+    {
+     "main": "Palpable",
+     "p": 0.00047
+    },
+    {
+     "main": "Glaring",
+     "p": 0.00041
+    },
+    {
+     "main": "Unmistakable",
+     "p": 0.00035
+    },
+    {
+     "main": "Transparent",
+     "p": 0.00031
+    },
+    {
+     "main": "Plain as day",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Opulent",
+    "Pusillanimous",
+    "Arid"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-tired-or-energetic",
+   "prompt": "Name a word that means \"tired\" or \"energetic.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Exhausted",
+     "p": 0.16
+    },
+    {
+     "main": "Sleepy",
+     "p": 0.13
+    },
+    {
+     "main": "Weary",
+     "p": 0.12
+    },
+    {
+     "main": "Energetic",
+     "p": 0.1
+    },
+    {
+     "main": "Lively",
+     "p": 0.086
+    },
+    {
+     "main": "Peppy",
+     "p": 0.074
+    },
+    {
+     "main": "Fatigued",
+     "p": 0.038
+    },
+    {
+     "main": "Drained",
+     "p": 0.033
+    },
+    {
+     "main": "Worn out",
+     "p": 0.03
+    },
+    {
+     "main": "Vigorous",
+     "p": 0.026
+    },
+    {
+     "main": "Spirited",
+     "p": 0.024
+    },
+    {
+     "main": "Animated",
+     "p": 0.021
+    },
+    {
+     "main": "Enervated",
+     "p": 0.0019
+    },
+    {
+     "main": "Spent",
+     "p": 0.0016
+    },
+    {
+     "main": "Drowsy",
+     "p": 0.0014
+    },
+    {
+     "main": "Bone-tired",
+     "p": 0.0012
+    },
+    {
+     "main": "Burned out",
+     "p": 0.0011
+    },
+    {
+     "main": "Run-down",
+     "p": 0.00094
+    },
+    {
+     "main": "Jaded",
+     "p": 0.00081
+    },
+    {
+     "main": "Vivacious",
+     "p": 0.00071
+    },
+    {
+     "main": "Sprightly",
+     "p": 0.00062
+    },
+    {
+     "main": "Dynamic",
+     "p": 0.00054
+    },
+    {
+     "main": "Bubbly",
+     "p": 0.00047
+    },
+    {
+     "main": "Zippy",
+     "p": 0.00041
+    },
+    {
+     "main": "Ebullient",
+     "p": 0.00035
+    },
+    {
+     "main": "Exuberant",
+     "p": 0.00031
+    },
+    {
+     "main": "Full of beans",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Parsimonious",
+    "Clandestine",
+    "Mendacious"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-help-or-to",
+   "prompt": "Name a word that means \"to help\" or \"to hinder.\"",
+   "topic": "Vocabulary",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Assist",
+     "p": 0.16
+    },
+    {
+     "main": "Aid",
+     "p": 0.13
+    },
+    {
+     "main": "Support",
+     "p": 0.12
+    },
+    {
+     "main": "Hinder",
+     "p": 0.1
+    },
+    {
+     "main": "Block",
+     "p": 0.086
+    },
+    {
+     "main": "Obstruct",
+     "p": 0.074
+    },
+    {
+     "main": "Facilitate",
+     "p": 0.038
+    },
+    {
+     "main": "Foster",
+     "p": 0.033
+    },
+    {
+     "main": "Bolster",
+     "p": 0.03
+    },
+    {
+     "main": "Impede",
+     "p": 0.026
+    },
+    {
+     "main": "Hamper",
+     "p": 0.024
+    },
+    {
+     "main": "Thwart",
+     "p": 0.021
+    },
+    {
+     "main": "Abet",
+     "p": 0.0019
+    },
+    {
+     "main": "Expedite",
+     "p": 0.0016
+    },
+    {
+     "main": "Enable",
+     "p": 0.0014
+    },
+    {
+     "main": "Promote",
+     "p": 0.0012
+    },
+    {
+     "main": "Further",
+     "p": 0.0011
+    },
+    {
+     "main": "Advance",
+     "p": 0.00094
+    },
+    {
+     "main": "Succor",
+     "p": 0.00081
+    },
+    {
+     "main": "Stymie",
+     "p": 0.00071
+    },
+    {
+     "main": "Inhibit",
+     "p": 0.00062
+    },
+    {
+     "main": "Encumber",
+     "p": 0.00054
+    },
+    {
+     "main": "Foil",
+     "p": 0.00047
+    },
+    {
+     "main": "Frustrate",
+     "p": 0.00041
+    },
+    {
+     "main": "Handicap",
+     "p": 0.00035
+    },
+    {
+     "main": "Hold back",
+     "p": 0.00031
+    },
+    {
+     "main": "Stonewall",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Saunter",
+    "Pilfer",
+    "Devour"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-increase-or-to",
+   "prompt": "Name a word that means \"to increase\" or \"to decrease.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Grow",
+     "p": 0.16
+    },
+    {
+     "main": "Expand",
+     "p": 0.13
+    },
+    {
+     "main": "Raise",
+     "p": 0.12
+    },
+    {
+     "main": "Reduce",
+     "p": 0.1
+    },
+    {
+     "main": "Lower",
+     "p": 0.086
+    },
+    {
+     "main": "Shrink",
+     "p": 0.074
+    },
+    {
+     "main": "Augment",
+     "p": 0.038
+    },
+    {
+     "main": "Amplify",
+     "p": 0.033
+    },
+    {
+     "main": "Escalate",
+     "p": 0.03
+    },
+    {
+     "main": "Diminish",
+     "p": 0.026
+    },
+    {
+     "main": "Dwindle",
+     "p": 0.024
+    },
+    {
+     "main": "Lessen",
+     "p": 0.021
+    },
+    {
+     "main": "Magnify",
+     "p": 0.0019
+    },
+    {
+     "main": "Proliferate",
+     "p": 0.0016
+    },
+    {
+     "main": "Burgeon",
+     "p": 0.0014
+    },
+    {
+     "main": "Intensify",
+     "p": 0.0012
+    },
+    {
+     "main": "Multiply",
+     "p": 0.0011
+    },
+    {
+     "main": "Enlarge",
+     "p": 0.00094
+    },
+    {
+     "main": "Swell",
+     "p": 0.00081
+    },
+    {
+     "main": "Wane",
+     "p": 0.00071
+    },
+    {
+     "main": "Abate",
+     "p": 0.00062
+    },
+    {
+     "main": "Curtail",
+     "p": 0.00054
+    },
+    {
+     "main": "Contract",
+     "p": 0.00047
+    },
+    {
+     "main": "Subside",
+     "p": 0.00041
+    },
+    {
+     "main": "Ebb",
+     "p": 0.00035
+    },
+    {
+     "main": "Decline",
+     "p": 0.00031
+    },
+    {
+     "main": "Taper",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Concur",
+    "Pilfer",
+    "Saunter"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-begin-or-to",
+   "prompt": "Name a word that means \"to begin\" or \"to end.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Start",
+     "p": 0.16
+    },
+    {
+     "main": "Commence",
+     "p": 0.13
+    },
+    {
+     "main": "Launch",
+     "p": 0.12
+    },
+    {
+     "main": "Finish",
+     "p": 0.1
+    },
+    {
+     "main": "Conclude",
+     "p": 0.086
+    },
+    {
+     "main": "Stop",
+     "p": 0.074
+    },
+    {
+     "main": "Initiate",
+     "p": 0.038
+    },
+    {
+     "main": "Embark",
+     "p": 0.033
+    },
+    {
+     "main": "Inaugurate",
+     "p": 0.03
+    },
+    {
+     "main": "Terminate",
+     "p": 0.026
+    },
+    {
+     "main": "Cease",
+     "p": 0.024
+    },
+    {
+     "main": "Complete",
+     "p": 0.021
+    },
+    {
+     "main": "Instigate",
+     "p": 0.0019
+    },
+    {
+     "main": "Originate",
+     "p": 0.0016
+    },
+    {
+     "main": "Institute",
+     "p": 0.0014
+    },
+    {
+     "main": "Kick off",
+     "p": 0.0012
+    },
+    {
+     "main": "Set in motion",
+     "p": 0.0011
+    },
+    {
+     "main": "Undertake",
+     "p": 0.00094
+    },
+    {
+     "main": "Culminate",
+     "p": 0.00081
+    },
+    {
+     "main": "Finalize",
+     "p": 0.00071
+    },
+    {
+     "main": "Halt",
+     "p": 0.00062
+    },
+    {
+     "main": "Adjourn",
+     "p": 0.00054
+    },
+    {
+     "main": "Discontinue",
+     "p": 0.00047
+    },
+    {
+     "main": "Wrap up",
+     "p": 0.00041
+    },
+    {
+     "main": "Close",
+     "p": 0.00035
+    },
+    {
+     "main": "Desist",
+     "p": 0.00031
+    },
+    {
+     "main": "Wind up",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Pilfer",
+    "Gawk",
+    "Chortle"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-forgive-or-to",
+   "prompt": "Name a word that means \"to forgive\" or \"to punish.\"",
+   "topic": "Vocabulary",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Pardon",
+     "p": 0.16
+    },
+    {
+     "main": "Excuse",
+     "p": 0.13
+    },
+    {
+     "main": "Absolve",
+     "p": 0.12
+    },
+    {
+     "main": "Punish",
+     "p": 0.1
+    },
+    {
+     "main": "Penalize",
+     "p": 0.086
+    },
+    {
+     "main": "Discipline",
+     "p": 0.074
+    },
+    {
+     "main": "Exonerate",
+     "p": 0.038
+    },
+    {
+     "main": "Acquit",
+     "p": 0.033
+    },
+    {
+     "main": "Condone",
+     "p": 0.03
+    },
+    {
+     "main": "Overlook",
+     "p": 0.026
+    },
+    {
+     "main": "Sentence",
+     "p": 0.024
+    },
+    {
+     "main": "Sanction",
+     "p": 0.021
+    },
+    {
+     "main": "Remit",
+     "p": 0.0019
+    },
+    {
+     "main": "Exculpate",
+     "p": 0.0016
+    },
+    {
+     "main": "Vindicate",
+     "p": 0.0014
+    },
+    {
+     "main": "Let off",
+     "p": 0.0012
+    },
+    {
+     "main": "Grant amnesty",
+     "p": 0.0011
+    },
+    {
+     "main": "Show clemency",
+     "p": 0.00094
+    },
+    {
+     "main": "Chastise",
+     "p": 0.00081
+    },
+    {
+     "main": "Chasten",
+     "p": 0.00071
+    },
+    {
+     "main": "Castigate",
+     "p": 0.00062
+    },
+    {
+     "main": "Reprimand",
+     "p": 0.00054
+    },
+    {
+     "main": "Fine",
+     "p": 0.00047
+    },
+    {
+     "main": "Ground",
+     "p": 0.00041
+    },
+    {
+     "main": "Avenge",
+     "p": 0.00035
+    },
+    {
+     "main": "Retaliate",
+     "p": 0.00031
+    },
+    {
+     "main": "Correct",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Saunter",
+    "Devour",
+    "Augment"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-reveal-or-to",
+   "prompt": "Name a word that means \"to reveal\" or \"to conceal.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Show",
+     "p": 0.16
+    },
+    {
+     "main": "Expose",
+     "p": 0.13
+    },
+    {
+     "main": "Disclose",
+     "p": 0.12
+    },
+    {
+     "main": "Hide",
+     "p": 0.1
+    },
+    {
+     "main": "Cover",
+     "p": 0.086
+    },
+    {
+     "main": "Conceal",
+     "p": 0.074
+    },
+    {
+     "main": "Divulge",
+     "p": 0.038
+    },
+    {
+     "main": "Unveil",
+     "p": 0.033
+    },
+    {
+     "main": "Uncover",
+     "p": 0.03
+    },
+    {
+     "main": "Mask",
+     "p": 0.026
+    },
+    {
+     "main": "Disguise",
+     "p": 0.024
+    },
+    {
+     "main": "Obscure",
+     "p": 0.021
+    },
+    {
+     "main": "Display",
+     "p": 0.0019
+    },
+    {
+     "main": "Exhibit",
+     "p": 0.0016
+    },
+    {
+     "main": "Manifest",
+     "p": 0.0014
+    },
+    {
+     "main": "Flaunt",
+     "p": 0.0012
+    },
+    {
+     "main": "Leak",
+     "p": 0.0011
+    },
+    {
+     "main": "Air",
+     "p": 0.00094
+    },
+    {
+     "main": "Shroud",
+     "p": 0.00081
+    },
+    {
+     "main": "Cloak",
+     "p": 0.00071
+    },
+    {
+     "main": "Veil",
+     "p": 0.00062
+    },
+    {
+     "main": "Camouflage",
+     "p": 0.00054
+    },
+    {
+     "main": "Suppress",
+     "p": 0.00047
+    },
+    {
+     "main": "Bury",
+     "p": 0.00041
+    },
+    {
+     "main": "Stash",
+     "p": 0.00035
+    },
+    {
+     "main": "Secrete",
+     "p": 0.00031
+    },
+    {
+     "main": "Whitewash",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Saunter",
+    "Augment",
+    "Pilfer"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-loyal-or-disloyal",
+   "prompt": "Name a word that means \"loyal\" or \"disloyal.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Faithful",
+     "p": 0.16
+    },
+    {
+     "main": "Devoted",
+     "p": 0.13
+    },
+    {
+     "main": "Dedicated",
+     "p": 0.12
+    },
+    {
+     "main": "Disloyal",
+     "p": 0.1
+    },
+    {
+     "main": "Treacherous",
+     "p": 0.086
+    },
+    {
+     "main": "Unfaithful",
+     "p": 0.074
+    },
+    {
+     "main": "Steadfast",
+     "p": 0.038
+    },
+    {
+     "main": "Staunch",
+     "p": 0.033
+    },
+    {
+     "main": "Trustworthy",
+     "p": 0.03
+    },
+    {
+     "main": "Traitorous",
+     "p": 0.026
+    },
+    {
+     "main": "Fickle",
+     "p": 0.024
+    },
+    {
+     "main": "Two-timing",
+     "p": 0.021
+    },
+    {
+     "main": "Allegiant",
+     "p": 0.0019
+    },
+    {
+     "main": "Constant",
+     "p": 0.0016
+    },
+    {
+     "main": "True",
+     "p": 0.0014
+    },
+    {
+     "main": "Unwavering",
+     "p": 0.0012
+    },
+    {
+     "main": "Dependable",
+     "p": 0.0011
+    },
+    {
+     "main": "True-blue",
+     "p": 0.00094
+    },
+    {
+     "main": "Perfidious",
+     "p": 0.00081
+    },
+    {
+     "main": "Faithless",
+     "p": 0.00071
+    },
+    {
+     "main": "Mutinous",
+     "p": 0.00062
+    },
+    {
+     "main": "Seditious",
+     "p": 0.00054
+    },
+    {
+     "main": "Backstabbing",
+     "p": 0.00047
+    },
+    {
+     "main": "Turncoat",
+     "p": 0.00041
+    },
+    {
+     "main": "Renegade",
+     "p": 0.00035
+    },
+    {
+     "main": "Recreant",
+     "p": 0.00031
+    },
+    {
+     "main": "Inconstant",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Opulent",
+    "Frigid",
+    "Squalid"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-friendly-or-hostile",
+   "prompt": "Name a word that means \"friendly\" or \"hostile.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Kind",
+     "p": 0.16
+    },
+    {
+     "main": "Warm",
+     "p": 0.13
+    },
+    {
+     "main": "Sociable",
+     "p": 0.12
+    },
+    {
+     "main": "Hostile",
+     "p": 0.1
+    },
+    {
+     "main": "Unfriendly",
+     "p": 0.086
+    },
+    {
+     "main": "Cold",
+     "p": 0.074
+    },
+    {
+     "main": "Amiable",
+     "p": 0.038
+    },
+    {
+     "main": "Affable",
+     "p": 0.033
+    },
+    {
+     "main": "Cordial",
+     "p": 0.03
+    },
+    {
+     "main": "Antagonistic",
+     "p": 0.026
+    },
+    {
+     "main": "Aloof",
+     "p": 0.024
+    },
+    {
+     "main": "Frosty",
+     "p": 0.021
+    },
+    {
+     "main": "Genial",
+     "p": 0.0019
+    },
+    {
+     "main": "Gregarious",
+     "p": 0.0016
+    },
+    {
+     "main": "Congenial",
+     "p": 0.0014
+    },
+    {
+     "main": "Convivial",
+     "p": 0.0012
+    },
+    {
+     "main": "Amicable",
+     "p": 0.0011
+    },
+    {
+     "main": "Neighborly",
+     "p": 0.00094
+    },
+    {
+     "main": "Outgoing",
+     "p": 0.00081
+    },
+    {
+     "main": "Belligerent",
+     "p": 0.00071
+    },
+    {
+     "main": "Inimical",
+     "p": 0.00062
+    },
+    {
+     "main": "Adversarial",
+     "p": 0.00054
+    },
+    {
+     "main": "Standoffish",
+     "p": 0.00047
+    },
+    {
+     "main": "Combative",
+     "p": 0.00041
+    },
+    {
+     "main": "Bellicose",
+     "p": 0.00035
+    },
+    {
+     "main": "Icy",
+     "p": 0.00031
+    },
+    {
+     "main": "Malevolent",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Arid",
+    "Opulent",
+    "Torpid"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-careful-or-careless",
+   "prompt": "Name a word that means \"careful\" or \"careless.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Cautious",
+     "p": 0.16
+    },
+    {
+     "main": "Thorough",
+     "p": 0.13
+    },
+    {
+     "main": "Precise",
+     "p": 0.12
+    },
+    {
+     "main": "Careless",
+     "p": 0.1
+    },
+    {
+     "main": "Reckless",
+     "p": 0.086
+    },
+    {
+     "main": "Sloppy",
+     "p": 0.074
+    },
+    {
+     "main": "Meticulous",
+     "p": 0.038
+    },
+    {
+     "main": "Prudent",
+     "p": 0.033
+    },
+    {
+     "main": "Vigilant",
+     "p": 0.03
+    },
+    {
+     "main": "Negligent",
+     "p": 0.026
+    },
+    {
+     "main": "Hasty",
+     "p": 0.024
+    },
+    {
+     "main": "Rash",
+     "p": 0.021
+    },
+    {
+     "main": "Circumspect",
+     "p": 0.0019
+    },
+    {
+     "main": "Scrupulous",
+     "p": 0.0016
+    },
+    {
+     "main": "Wary",
+     "p": 0.0014
+    },
+    {
+     "main": "Painstaking",
+     "p": 0.0012
+    },
+    {
+     "main": "Fastidious",
+     "p": 0.0011
+    },
+    {
+     "main": "Punctilious",
+     "p": 0.00094
+    },
+    {
+     "main": "Heedful",
+     "p": 0.00081
+    },
+    {
+     "main": "Heedless",
+     "p": 0.00071
+    },
+    {
+     "main": "Slapdash",
+     "p": 0.00062
+    },
+    {
+     "main": "Haphazard",
+     "p": 0.00054
+    },
+    {
+     "main": "Cavalier",
+     "p": 0.00047
+    },
+    {
+     "main": "Remiss",
+     "p": 0.00041
+    },
+    {
+     "main": "Lax",
+     "p": 0.00035
+    },
+    {
+     "main": "Slipshod",
+     "p": 0.00031
+    },
+    {
+     "main": "Inattentive",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Opulent",
+    "Frigid",
+    "Garrulous"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-funny-or-serious",
+   "prompt": "Name a word that means \"funny\" or \"serious.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Hilarious",
+     "p": 0.16
+    },
+    {
+     "main": "Humorous",
+     "p": 0.13
+    },
+    {
+     "main": "Comical",
+     "p": 0.12
+    },
+    {
+     "main": "Serious",
+     "p": 0.1
+    },
+    {
+     "main": "Solemn",
+     "p": 0.086
+    },
+    {
+     "main": "Grave",
+     "p": 0.074
+    },
+    {
+     "main": "Witty",
+     "p": 0.038
+    },
+    {
+     "main": "Amusing",
+     "p": 0.033
+    },
+    {
+     "main": "Droll",
+     "p": 0.03
+    },
+    {
+     "main": "Earnest",
+     "p": 0.026
+    },
+    {
+     "main": "Stern",
+     "p": 0.024
+    },
+    {
+     "main": "Sober",
+     "p": 0.021
+    },
+    {
+     "main": "Facetious",
+     "p": 0.0019
+    },
+    {
+     "main": "Jocular",
+     "p": 0.0016
+    },
+    {
+     "main": "Waggish",
+     "p": 0.0014
+    },
+    {
+     "main": "Sidesplitting",
+     "p": 0.0012
+    },
+    {
+     "main": "Zany",
+     "p": 0.0011
+    },
+    {
+     "main": "Farcical",
+     "p": 0.00094
+    },
+    {
+     "main": "Uproarious",
+     "p": 0.00081
+    },
+    {
+     "main": "Ludicrous",
+     "p": 0.00071
+    },
+    {
+     "main": "Staid",
+     "p": 0.00062
+    },
+    {
+     "main": "Austere",
+     "p": 0.00054
+    },
+    {
+     "main": "Dour",
+     "p": 0.00047
+    },
+    {
+     "main": "Grim",
+     "p": 0.00041
+    },
+    {
+     "main": "Straight-faced",
+     "p": 0.00035
+    },
+    {
+     "main": "Unsmiling",
+     "p": 0.00031
+    },
+    {
+     "main": "Po-faced",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Arid",
+    "Squalid",
+    "Opulent"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-complain",
+   "prompt": "Name a word that means \"to complain.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Whine",
+     "p": 0.16
+    },
+    {
+     "main": "Grumble",
+     "p": 0.13
+    },
+    {
+     "main": "Gripe",
+     "p": 0.12
+    },
+    {
+     "main": "Moan",
+     "p": 0.1
+    },
+    {
+     "main": "Protest",
+     "p": 0.086
+    },
+    {
+     "main": "Nag",
+     "p": 0.074
+    },
+    {
+     "main": "Lament",
+     "p": 0.038
+    },
+    {
+     "main": "Bemoan",
+     "p": 0.033
+    },
+    {
+     "main": "Grouse",
+     "p": 0.03
+    },
+    {
+     "main": "Carp",
+     "p": 0.026
+    },
+    {
+     "main": "Bellyache",
+     "p": 0.024
+    },
+    {
+     "main": "Object",
+     "p": 0.021
+    },
+    {
+     "main": "Kvetch",
+     "p": 0.0019
+    },
+    {
+     "main": "Bewail",
+     "p": 0.0016
+    },
+    {
+     "main": "Deplore",
+     "p": 0.0014
+    },
+    {
+     "main": "Rail",
+     "p": 0.0012
+    },
+    {
+     "main": "Fuss",
+     "p": 0.0011
+    },
+    {
+     "main": "Whimper",
+     "p": 0.00094
+    },
+    {
+     "main": "Beef",
+     "p": 0.00081
+    },
+    {
+     "main": "Squawk",
+     "p": 0.00071
+    },
+    {
+     "main": "Kick up a fuss",
+     "p": 0.00062
+    },
+    {
+     "main": "Find fault",
+     "p": 0.00054
+    },
+    {
+     "main": "Air grievances",
+     "p": 0.00047
+    },
+    {
+     "main": "Remonstrate",
+     "p": 0.00041
+    },
+    {
+     "main": "Inveigh",
+     "p": 0.00035
+    },
+    {
+     "main": "Whinge",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Saunter",
+    "Devour",
+    "Pilfer"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-strange-or-normal",
+   "prompt": "Name a word that means \"strange\" or \"normal.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Weird",
+     "p": 0.16
+    },
+    {
+     "main": "Odd",
+     "p": 0.13
+    },
+    {
+     "main": "Bizarre",
+     "p": 0.12
+    },
+    {
+     "main": "Normal",
+     "p": 0.1
+    },
+    {
+     "main": "Ordinary",
+     "p": 0.086
+    },
+    {
+     "main": "Typical",
+     "p": 0.074
+    },
+    {
+     "main": "Peculiar",
+     "p": 0.038
+    },
+    {
+     "main": "Eccentric",
+     "p": 0.033
+    },
+    {
+     "main": "Unusual",
+     "p": 0.03
+    },
+    {
+     "main": "Conventional",
+     "p": 0.026
+    },
+    {
+     "main": "Standard",
+     "p": 0.024
+    },
+    {
+     "main": "Regular",
+     "p": 0.021
+    },
+    {
+     "main": "Outlandish",
+     "p": 0.0019
+    },
+    {
+     "main": "Quirky",
+     "p": 0.0016
+    },
+    {
+     "main": "Anomalous",
+     "p": 0.0014
+    },
+    {
+     "main": "Idiosyncratic",
+     "p": 0.0012
+    },
+    {
+     "main": "Unconventional",
+     "p": 0.0011
+    },
+    {
+     "main": "Aberrant",
+     "p": 0.00094
+    },
+    {
+     "main": "Uncanny",
+     "p": 0.00081
+    },
+    {
+     "main": "Offbeat",
+     "p": 0.00071
+    },
+    {
+     "main": "Freakish",
+     "p": 0.00062
+    },
+    {
+     "main": "Commonplace",
+     "p": 0.00054
+    },
+    {
+     "main": "Routine",
+     "p": 0.00047
+    },
+    {
+     "main": "Usual",
+     "p": 0.00041
+    },
+    {
+     "main": "Orthodox",
+     "p": 0.00035
+    },
+    {
+     "main": "Run-of-the-mill",
+     "p": 0.00031
+    },
+    {
+     "main": "Everyday",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Opulent",
+    "Frigid",
+    "Torpid"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-dirty-or-clean",
+   "prompt": "Name a word that means \"dirty\" or \"clean.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Filthy",
+     "p": 0.16
+    },
+    {
+     "main": "Grimy",
+     "p": 0.13
+    },
+    {
+     "main": "Messy",
+     "p": 0.12
+    },
+    {
+     "main": "Spotless",
+     "p": 0.1
+    },
+    {
+     "main": "Clean",
+     "p": 0.086
+    },
+    {
+     "main": "Tidy",
+     "p": 0.074
+    },
+    {
+     "main": "Squalid",
+     "p": 0.038
+    },
+    {
+     "main": "Soiled",
+     "p": 0.033
+    },
+    {
+     "main": "Grubby",
+     "p": 0.03
+    },
+    {
+     "main": "Immaculate",
+     "p": 0.026
+    },
+    {
+     "main": "Pristine",
+     "p": 0.024
+    },
+    {
+     "main": "Sanitary",
+     "p": 0.021
+    },
+    {
+     "main": "Sordid",
+     "p": 0.0019
+    },
+    {
+     "main": "Contaminated",
+     "p": 0.0016
+    },
+    {
+     "main": "Polluted",
+     "p": 0.0014
+    },
+    {
+     "main": "Befouled",
+     "p": 0.0012
+    },
+    {
+     "main": "Muddy",
+     "p": 0.0011
+    },
+    {
+     "main": "Unwashed",
+     "p": 0.00094
+    },
+    {
+     "main": "Mucky",
+     "p": 0.00081
+    },
+    {
+     "main": "Grungy",
+     "p": 0.00071
+    },
+    {
+     "main": "Hygienic",
+     "p": 0.00062
+    },
+    {
+     "main": "Unblemished",
+     "p": 0.00054
+    },
+    {
+     "main": "Sterile",
+     "p": 0.00047
+    },
+    {
+     "main": "Pure",
+     "p": 0.00041
+    },
+    {
+     "main": "Scrubbed",
+     "p": 0.00035
+    },
+    {
+     "main": "Sparkling",
+     "p": 0.00031
+    },
+    {
+     "main": "Antiseptic",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Opulent",
+    "Garrulous",
+    "Taciturn"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-many-or-few",
+   "prompt": "Name a word that means \"many\" or \"few.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Numerous",
+     "p": 0.16
+    },
+    {
+     "main": "Countless",
+     "p": 0.13
+    },
+    {
+     "main": "Plenty",
+     "p": 0.12
+    },
+    {
+     "main": "Scarce",
+     "p": 0.1
+    },
+    {
+     "main": "Sparse",
+     "p": 0.086
+    },
+    {
+     "main": "Rare",
+     "p": 0.074
+    },
+    {
+     "main": "Myriad",
+     "p": 0.038
+    },
+    {
+     "main": "Abundant",
+     "p": 0.033
+    },
+    {
+     "main": "Copious",
+     "p": 0.03
+    },
+    {
+     "main": "Scant",
+     "p": 0.026
+    },
+    {
+     "main": "Meager",
+     "p": 0.024
+    },
+    {
+     "main": "Limited",
+     "p": 0.021
+    },
+    {
+     "main": "Innumerable",
+     "p": 0.0019
+    },
+    {
+     "main": "Multitudinous",
+     "p": 0.0016
+    },
+    {
+     "main": "Plentiful",
+     "p": 0.0014
+    },
+    {
+     "main": "Legion",
+     "p": 0.0012
+    },
+    {
+     "main": "Manifold",
+     "p": 0.0011
+    },
+    {
+     "main": "Profuse",
+     "p": 0.00094
+    },
+    {
+     "main": "Umpteen",
+     "p": 0.00081
+    },
+    {
+     "main": "Teeming",
+     "p": 0.00071
+    },
+    {
+     "main": "Infrequent",
+     "p": 0.00062
+    },
+    {
+     "main": "Insufficient",
+     "p": 0.00054
+    },
+    {
+     "main": "Inadequate",
+     "p": 0.00047
+    },
+    {
+     "main": "Scanty",
+     "p": 0.00041
+    },
+    {
+     "main": "Few and far between",
+     "p": 0.00035
+    },
+    {
+     "main": "Thin on the ground",
+     "p": 0.00031
+    },
+    {
+     "main": "Sporadic",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Opulent",
+    "Squalid",
+    "Frigid"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-love-or-to",
+   "prompt": "Name a word that means \"to love\" or \"to hate.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Adore",
+     "p": 0.16
+    },
+    {
+     "main": "Cherish",
+     "p": 0.13
+    },
+    {
+     "main": "Treasure",
+     "p": 0.12
+    },
+    {
+     "main": "Hate",
+     "p": 0.1
+    },
+    {
+     "main": "Despise",
+     "p": 0.086
+    },
+    {
+     "main": "Detest",
+     "p": 0.074
+    },
+    {
+     "main": "Revere",
+     "p": 0.038
+    },
+    {
+     "main": "Idolize",
+     "p": 0.033
+    },
+    {
+     "main": "Worship",
+     "p": 0.03
+    },
+    {
+     "main": "Loathe",
+     "p": 0.026
+    },
+    {
+     "main": "Abhor",
+     "p": 0.024
+    },
+    {
+     "main": "Resent",
+     "p": 0.021
+    },
+    {
+     "main": "Dote on",
+     "p": 0.0019
+    },
+    {
+     "main": "Admire",
+     "p": 0.0016
+    },
+    {
+     "main": "Esteem",
+     "p": 0.0014
+    },
+    {
+     "main": "Fancy",
+     "p": 0.0012
+    },
+    {
+     "main": "Prize",
+     "p": 0.0011
+    },
+    {
+     "main": "Venerate",
+     "p": 0.00094
+    },
+    {
+     "main": "Be fond of",
+     "p": 0.00081
+    },
+    {
+     "main": "Abominate",
+     "p": 0.00071
+    },
+    {
+     "main": "Execrate",
+     "p": 0.00062
+    },
+    {
+     "main": "Disdain",
+     "p": 0.00054
+    },
+    {
+     "main": "Scorn",
+     "p": 0.00047
+    },
+    {
+     "main": "Deplore",
+     "p": 0.00041
+    },
+    {
+     "main": "Can't stand",
+     "p": 0.00035
+    },
+    {
+     "main": "Shun",
+     "p": 0.00031
+    },
+    {
+     "main": "Spurn",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Saunter",
+    "Pilfer",
+    "Gawk"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-steal",
+   "prompt": "Name a word that means \"to steal.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Rob",
+     "p": 0.16
+    },
+    {
+     "main": "Take",
+     "p": 0.13
+    },
+    {
+     "main": "Swipe",
+     "p": 0.12
+    },
+    {
+     "main": "Shoplift",
+     "p": 0.1
+    },
+    {
+     "main": "Burglarize",
+     "p": 0.086
+    },
+    {
+     "main": "Snatch",
+     "p": 0.074
+    },
+    {
+     "main": "Pilfer",
+     "p": 0.038
+    },
+    {
+     "main": "Embezzle",
+     "p": 0.033
+    },
+    {
+     "main": "Filch",
+     "p": 0.03
+    },
+    {
+     "main": "Pinch",
+     "p": 0.026
+    },
+    {
+     "main": "Loot",
+     "p": 0.024
+    },
+    {
+     "main": "Plunder",
+     "p": 0.021
+    },
+    {
+     "main": "Purloin",
+     "p": 0.0019
+    },
+    {
+     "main": "Pillage",
+     "p": 0.0016
+    },
+    {
+     "main": "Poach",
+     "p": 0.0014
+    },
+    {
+     "main": "Misappropriate",
+     "p": 0.0012
+    },
+    {
+     "main": "Lift",
+     "p": 0.0011
+    },
+    {
+     "main": "Abscond with",
+     "p": 0.00094
+    },
+    {
+     "main": "Heist",
+     "p": 0.00081
+    },
+    {
+     "main": "Appropriate",
+     "p": 0.00071
+    },
+    {
+     "main": "Nick",
+     "p": 0.00062
+    },
+    {
+     "main": "Pocket",
+     "p": 0.00054
+    },
+    {
+     "main": "Rustle",
+     "p": 0.00047
+    },
+    {
+     "main": "Hijack",
+     "p": 0.00041
+    },
+    {
+     "main": "Ransack",
+     "p": 0.00035
+    },
+    {
+     "main": "Make off with",
+     "p": 0.00031
+    },
+    {
+     "main": "Peculate",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Saunter",
+    "Devour",
+    "Gawk"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-walk",
+   "prompt": "Name a word that means \"to walk.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Stroll",
+     "p": 0.16
+    },
+    {
+     "main": "March",
+     "p": 0.13
+    },
+    {
+     "main": "Hike",
+     "p": 0.12
+    },
+    {
+     "main": "Wander",
+     "p": 0.1
+    },
+    {
+     "main": "Stride",
+     "p": 0.086
+    },
+    {
+     "main": "Tiptoe",
+     "p": 0.074
+    },
+    {
+     "main": "Saunter",
+     "p": 0.038
+    },
+    {
+     "main": "Amble",
+     "p": 0.033
+    },
+    {
+     "main": "Trudge",
+     "p": 0.03
+    },
+    {
+     "main": "Plod",
+     "p": 0.026
+    },
+    {
+     "main": "Stagger",
+     "p": 0.024
+    },
+    {
+     "main": "Strut",
+     "p": 0.021
+    },
+    {
+     "main": "Meander",
+     "p": 0.0019
+    },
+    {
+     "main": "Ramble",
+     "p": 0.0016
+    },
+    {
+     "main": "Trek",
+     "p": 0.0014
+    },
+    {
+     "main": "Lumber",
+     "p": 0.0012
+    },
+    {
+     "main": "Shuffle",
+     "p": 0.0011
+    },
+    {
+     "main": "Sashay",
+     "p": 0.00094
+    },
+    {
+     "main": "Traipse",
+     "p": 0.00081
+    },
+    {
+     "main": "Perambulate",
+     "p": 0.00071
+    },
+    {
+     "main": "Promenade",
+     "p": 0.00062
+    },
+    {
+     "main": "Mosey",
+     "p": 0.00054
+    },
+    {
+     "main": "Toddle",
+     "p": 0.00047
+    },
+    {
+     "main": "Pace",
+     "p": 0.00041
+    },
+    {
+     "main": "Limp",
+     "p": 0.00035
+    },
+    {
+     "main": "Tread",
+     "p": 0.00031
+    },
+    {
+     "main": "Ambulate",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Pilfer",
+    "Devour",
+    "Chortle"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-look",
+   "prompt": "Name a word that means \"to look.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Stare",
+     "p": 0.16
+    },
+    {
+     "main": "Glance",
+     "p": 0.13
+    },
+    {
+     "main": "Peek",
+     "p": 0.12
+    },
+    {
+     "main": "Watch",
+     "p": 0.1
+    },
+    {
+     "main": "See",
+     "p": 0.086
+    },
+    {
+     "main": "Gaze",
+     "p": 0.074
+    },
+    {
+     "main": "Peer",
+     "p": 0.038
+    },
+    {
+     "main": "Glimpse",
+     "p": 0.033
+    },
+    {
+     "main": "Observe",
+     "p": 0.03
+    },
+    {
+     "main": "Inspect",
+     "p": 0.026
+    },
+    {
+     "main": "Gawk",
+     "p": 0.024
+    },
+    {
+     "main": "Squint",
+     "p": 0.021
+    },
+    {
+     "main": "Scrutinize",
+     "p": 0.0019
+    },
+    {
+     "main": "Survey",
+     "p": 0.0016
+    },
+    {
+     "main": "Ogle",
+     "p": 0.0014
+    },
+    {
+     "main": "Gape",
+     "p": 0.0012
+    },
+    {
+     "main": "Scan",
+     "p": 0.0011
+    },
+    {
+     "main": "Examine",
+     "p": 0.00094
+    },
+    {
+     "main": "Behold",
+     "p": 0.00081
+    },
+    {
+     "main": "Regard",
+     "p": 0.00071
+    },
+    {
+     "main": "Leer",
+     "p": 0.00062
+    },
+    {
+     "main": "Eye",
+     "p": 0.00054
+    },
+    {
+     "main": "Peruse",
+     "p": 0.00047
+    },
+    {
+     "main": "Rubberneck",
+     "p": 0.00041
+    },
+    {
+     "main": "Goggle",
+     "p": 0.00035
+    },
+    {
+     "main": "Contemplate",
+     "p": 0.00031
+    },
+    {
+     "main": "Espy",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Pilfer",
+    "Saunter",
+    "Chortle"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-eat",
+   "prompt": "Name a word that means \"to eat.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Devour",
+     "p": 0.16
+    },
+    {
+     "main": "Munch",
+     "p": 0.13
+    },
+    {
+     "main": "Nibble",
+     "p": 0.12
+    },
+    {
+     "main": "Chew",
+     "p": 0.1
+    },
+    {
+     "main": "Snack",
+     "p": 0.086
+    },
+    {
+     "main": "Gobble",
+     "p": 0.074
+    },
+    {
+     "main": "Consume",
+     "p": 0.038
+    },
+    {
+     "main": "Feast",
+     "p": 0.033
+    },
+    {
+     "main": "Dine",
+     "p": 0.03
+    },
+    {
+     "main": "Gorge",
+     "p": 0.026
+    },
+    {
+     "main": "Wolf",
+     "p": 0.024
+    },
+    {
+     "main": "Graze",
+     "p": 0.021
+    },
+    {
+     "main": "Ingest",
+     "p": 0.0019
+    },
+    {
+     "main": "Scarf",
+     "p": 0.0016
+    },
+    {
+     "main": "Chomp",
+     "p": 0.0014
+    },
+    {
+     "main": "Savor",
+     "p": 0.0012
+    },
+    {
+     "main": "Masticate",
+     "p": 0.0011
+    },
+    {
+     "main": "Partake",
+     "p": 0.00094
+    },
+    {
+     "main": "Sup",
+     "p": 0.00081
+    },
+    {
+     "main": "Binge",
+     "p": 0.00071
+    },
+    {
+     "main": "Nosh",
+     "p": 0.00062
+    },
+    {
+     "main": "Snarf",
+     "p": 0.00054
+    },
+    {
+     "main": "Inhale",
+     "p": 0.00047
+    },
+    {
+     "main": "Pig out",
+     "p": 0.00041
+    },
+    {
+     "main": "Polish off",
+     "p": 0.00035
+    },
+    {
+     "main": "Break bread",
+     "p": 0.00031
+    },
+    {
+     "main": "Ruminate",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Pilfer",
+    "Saunter",
+    "Gawk"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-to-laugh",
+   "prompt": "Name a word that means \"to laugh.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Giggle",
+     "p": 0.16
+    },
+    {
+     "main": "Chuckle",
+     "p": 0.13
+    },
+    {
+     "main": "Cackle",
+     "p": 0.12
+    },
+    {
+     "main": "Snicker",
+     "p": 0.1
+    },
+    {
+     "main": "Howl",
+     "p": 0.086
+    },
+    {
+     "main": "Roar",
+     "p": 0.074
+    },
+    {
+     "main": "Chortle",
+     "p": 0.038
+    },
+    {
+     "main": "Guffaw",
+     "p": 0.033
+    },
+    {
+     "main": "Titter",
+     "p": 0.03
+    },
+    {
+     "main": "Snigger",
+     "p": 0.026
+    },
+    {
+     "main": "Crack up",
+     "p": 0.024
+    },
+    {
+     "main": "Hoot",
+     "p": 0.021
+    },
+    {
+     "main": "Burst out laughing",
+     "p": 0.0019
+    },
+    {
+     "main": "Be in stitches",
+     "p": 0.0016
+    },
+    {
+     "main": "Split one's sides",
+     "p": 0.0014
+    },
+    {
+     "main": "Crow",
+     "p": 0.0012
+    },
+    {
+     "main": "Tee-hee",
+     "p": 0.0011
+    },
+    {
+     "main": "Belly laugh",
+     "p": 0.00094
+    },
+    {
+     "main": "Convulse",
+     "p": 0.00081
+    },
+    {
+     "main": "LOL",
+     "p": 0.00071
+    },
+    {
+     "main": "Die laughing",
+     "p": 0.00062
+    },
+    {
+     "main": "Fall about",
+     "p": 0.00054
+    },
+    {
+     "main": "Twitter",
+     "p": 0.00047
+    },
+    {
+     "main": "Whoop",
+     "p": 0.00041
+    },
+    {
+     "main": "Shriek",
+     "p": 0.00035
+    },
+    {
+     "main": "Simper",
+     "p": 0.00031
+    },
+    {
+     "main": "Smirk",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Sob",
+    "Weep",
+    "Wail"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-wet-or-dry",
+   "prompt": "Name a word that means \"wet\" or \"dry.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Damp",
+     "p": 0.16
+    },
+    {
+     "main": "Soaked",
+     "p": 0.13
+    },
+    {
+     "main": "Moist",
+     "p": 0.12
+    },
+    {
+     "main": "Dry",
+     "p": 0.1
+    },
+    {
+     "main": "Parched",
+     "p": 0.086
+    },
+    {
+     "main": "Arid",
+     "p": 0.074
+    },
+    {
+     "main": "Soggy",
+     "p": 0.038
+    },
+    {
+     "main": "Drenched",
+     "p": 0.033
+    },
+    {
+     "main": "Saturated",
+     "p": 0.03
+    },
+    {
+     "main": "Dehydrated",
+     "p": 0.026
+    },
+    {
+     "main": "Desiccated",
+     "p": 0.024
+    },
+    {
+     "main": "Bone-dry",
+     "p": 0.021
+    },
+    {
+     "main": "Sodden",
+     "p": 0.0019
+    },
+    {
+     "main": "Waterlogged",
+     "p": 0.0016
+    },
+    {
+     "main": "Humid",
+     "p": 0.0014
+    },
+    {
+     "main": "Dank",
+     "p": 0.0012
+    },
+    {
+     "main": "Dripping",
+     "p": 0.0011
+    },
+    {
+     "main": "Sopping",
+     "p": 0.00094
+    },
+    {
+     "main": "Muggy",
+     "p": 0.00081
+    },
+    {
+     "main": "Clammy",
+     "p": 0.00071
+    },
+    {
+     "main": "Soused",
+     "p": 0.00062
+    },
+    {
+     "main": "Sere",
+     "p": 0.00054
+    },
+    {
+     "main": "Withered",
+     "p": 0.00047
+    },
+    {
+     "main": "Thirsty",
+     "p": 0.00041
+    },
+    {
+     "main": "Barren",
+     "p": 0.00035
+    },
+    {
+     "main": "Droughty",
+     "p": 0.00031
+    },
+    {
+     "main": "Dried out",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Opulent",
+    "Garrulous",
+    "Haughty"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-hot-or-cold",
+   "prompt": "Name a word that means \"hot\" or \"cold.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Boiling",
+     "p": 0.16
+    },
+    {
+     "main": "Scorching",
+     "p": 0.13
+    },
+    {
+     "main": "Warm",
+     "p": 0.12
+    },
+    {
+     "main": "Freezing",
+     "p": 0.1
+    },
+    {
+     "main": "Chilly",
+     "p": 0.086
+    },
+    {
+     "main": "Icy",
+     "p": 0.074
+    },
+    {
+     "main": "Sweltering",
+     "p": 0.038
+    },
+    {
+     "main": "Blistering",
+     "p": 0.033
+    },
+    {
+     "main": "Sultry",
+     "p": 0.03
+    },
+    {
+     "main": "Frigid",
+     "p": 0.026
+    },
+    {
+     "main": "Frosty",
+     "p": 0.024
+    },
+    {
+     "main": "Arctic",
+     "p": 0.021
+    },
+    {
+     "main": "Torrid",
+     "p": 0.0019
+    },
+    {
+     "main": "Searing",
+     "p": 0.0016
+    },
+    {
+     "main": "Sizzling",
+     "p": 0.0014
+    },
+    {
+     "main": "Baking",
+     "p": 0.0012
+    },
+    {
+     "main": "Roasting",
+     "p": 0.0011
+    },
+    {
+     "main": "Tropical",
+     "p": 0.00094
+    },
+    {
+     "main": "Glacial",
+     "p": 0.00081
+    },
+    {
+     "main": "Gelid",
+     "p": 0.00071
+    },
+    {
+     "main": "Wintry",
+     "p": 0.00062
+    },
+    {
+     "main": "Nippy",
+     "p": 0.00054
+    },
+    {
+     "main": "Bitter",
+     "p": 0.00047
+    },
+    {
+     "main": "Raw",
+     "p": 0.00041
+    },
+    {
+     "main": "Polar",
+     "p": 0.00035
+    },
+    {
+     "main": "Tepid",
+     "p": 0.00031
+    },
+    {
+     "main": "Lukewarm",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Garrulous",
+    "Opulent",
+    "Taciturn"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-loud-or-quiet",
+   "prompt": "Name a word that means \"loud\" or \"quiet.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Noisy",
+     "p": 0.16
+    },
+    {
+     "main": "Deafening",
+     "p": 0.13
+    },
+    {
+     "main": "Booming",
+     "p": 0.12
+    },
+    {
+     "main": "Silent",
+     "p": 0.1
+    },
+    {
+     "main": "Hushed",
+     "p": 0.086
+    },
+    {
+     "main": "Soft",
+     "p": 0.074
+    },
+    {
+     "main": "Thunderous",
+     "p": 0.038
+    },
+    {
+     "main": "Blaring",
+     "p": 0.033
+    },
+    {
+     "main": "Raucous",
+     "p": 0.03
+    },
+    {
+     "main": "Muted",
+     "p": 0.026
+    },
+    {
+     "main": "Muffled",
+     "p": 0.024
+    },
+    {
+     "main": "Inaudible",
+     "p": 0.021
+    },
+    {
+     "main": "Cacophonous",
+     "p": 0.0019
+    },
+    {
+     "main": "Boisterous",
+     "p": 0.0016
+    },
+    {
+     "main": "Clamorous",
+     "p": 0.0014
+    },
+    {
+     "main": "Strident",
+     "p": 0.0012
+    },
+    {
+     "main": "Piercing",
+     "p": 0.0011
+    },
+    {
+     "main": "Earsplitting",
+     "p": 0.00094
+    },
+    {
+     "main": "Rowdy",
+     "p": 0.00081
+    },
+    {
+     "main": "Vociferous",
+     "p": 0.00071
+    },
+    {
+     "main": "Stentorian",
+     "p": 0.00062
+    },
+    {
+     "main": "Noiseless",
+     "p": 0.00054
+    },
+    {
+     "main": "Still",
+     "p": 0.00047
+    },
+    {
+     "main": "Faint",
+     "p": 0.00041
+    },
+    {
+     "main": "Soundless",
+     "p": 0.00035
+    },
+    {
+     "main": "Whispered",
+     "p": 0.00031
+    },
+    {
+     "main": "Low",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Opulent",
+    "Arid",
+    "Haughty"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-strong-or-weak",
+   "prompt": "Name a word that means \"strong\" or \"weak.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Powerful",
+     "p": 0.16
+    },
+    {
+     "main": "Mighty",
+     "p": 0.13
+    },
+    {
+     "main": "Tough",
+     "p": 0.12
+    },
+    {
+     "main": "Weak",
+     "p": 0.1
+    },
+    {
+     "main": "Feeble",
+     "p": 0.086
+    },
+    {
+     "main": "Fragile",
+     "p": 0.074
+    },
+    {
+     "main": "Robust",
+     "p": 0.038
+    },
+    {
+     "main": "Sturdy",
+     "p": 0.033
+    },
+    {
+     "main": "Muscular",
+     "p": 0.03
+    },
+    {
+     "main": "Frail",
+     "p": 0.026
+    },
+    {
+     "main": "Flimsy",
+     "p": 0.024
+    },
+    {
+     "main": "Puny",
+     "p": 0.021
+    },
+    {
+     "main": "Potent",
+     "p": 0.0019
+    },
+    {
+     "main": "Brawny",
+     "p": 0.0016
+    },
+    {
+     "main": "Strapping",
+     "p": 0.0014
+    },
+    {
+     "main": "Hardy",
+     "p": 0.0012
+    },
+    {
+     "main": "Burly",
+     "p": 0.0011
+    },
+    {
+     "main": "Indomitable",
+     "p": 0.00094
+    },
+    {
+     "main": "Rugged",
+     "p": 0.00081
+    },
+    {
+     "main": "Infirm",
+     "p": 0.00071
+    },
+    {
+     "main": "Debilitated",
+     "p": 0.00062
+    },
+    {
+     "main": "Delicate",
+     "p": 0.00054
+    },
+    {
+     "main": "Impotent",
+     "p": 0.00047
+    },
+    {
+     "main": "Vulnerable",
+     "p": 0.00041
+    },
+    {
+     "main": "Wimpy",
+     "p": 0.00035
+    },
+    {
+     "main": "Enfeebled",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Garrulous",
+    "Opulent",
+    "Squalid"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-nonsense",
+   "prompt": "Name a word that means \"nonsense.\"",
+   "topic": "Vocabulary",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Gibberish",
+     "p": 0.16
+    },
+    {
+     "main": "Rubbish",
+     "p": 0.13
+    },
+    {
+     "main": "Garbage",
+     "p": 0.12
+    },
+    {
+     "main": "Baloney",
+     "p": 0.1
+    },
+    {
+     "main": "Hogwash",
+     "p": 0.086
+    },
+    {
+     "main": "Drivel",
+     "p": 0.074
+    },
+    {
+     "main": "Balderdash",
+     "p": 0.038
+    },
+    {
+     "main": "Claptrap",
+     "p": 0.033
+    },
+    {
+     "main": "Twaddle",
+     "p": 0.03
+    },
+    {
+     "main": "Poppycock",
+     "p": 0.026
+    },
+    {
+     "main": "Malarkey",
+     "p": 0.024
+    },
+    {
+     "main": "Bunk",
+     "p": 0.021
+    },
+    {
+     "main": "Prattle",
+     "p": 0.0019
+    },
+    {
+     "main": "Babble",
+     "p": 0.0016
+    },
+    {
+     "main": "Blather",
+     "p": 0.0014
+    },
+    {
+     "main": "Gobbledygook",
+     "p": 0.0012
+    },
+    {
+     "main": "Mumbo jumbo",
+     "p": 0.0011
+    },
+    {
+     "main": "Piffle",
+     "p": 0.00094
+    },
+    {
+     "main": "Codswallop",
+     "p": 0.00081
+    },
+    {
+     "main": "Hooey",
+     "p": 0.00071
+    },
+    {
+     "main": "Tommyrot",
+     "p": 0.00062
+    },
+    {
+     "main": "Flapdoodle",
+     "p": 0.00054
+    },
+    {
+     "main": "Hokum",
+     "p": 0.00047
+    },
+    {
+     "main": "Bilge",
+     "p": 0.00041
+    },
+    {
+     "main": "Tripe",
+     "p": 0.00035
+    },
+    {
+     "main": "Jabberwocky",
+     "p": 0.00031
+    },
+    {
+     "main": "Bosh",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Eloquence",
+    "Rhetoric",
+    "Logic"
+   ]
+  },
+  {
+   "id": "english-language:word-that-means-an-argument-or-a",
+   "prompt": "Name a word that means \"an argument\" or \"a fight.\"",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Quarrel",
+     "p": 0.16
+    },
+    {
+     "main": "Fight",
+     "p": 0.13
+    },
+    {
+     "main": "Feud",
+     "p": 0.12
+    },
+    {
+     "main": "Brawl",
+     "p": 0.1
+    },
+    {
+     "main": "Dispute",
+     "p": 0.086
+    },
+    {
+     "main": "Squabble",
+     "p": 0.074
+    },
+    {
+     "main": "Altercation",
+     "p": 0.038
+    },
+    {
+     "main": "Spat",
+     "p": 0.033
+    },
+    {
+     "main": "Row",
+     "p": 0.03
+    },
+    {
+     "main": "Scuffle",
+     "p": 0.026
+    },
+    {
+     "main": "Skirmish",
+     "p": 0.024
+    },
+    {
+     "main": "Tiff",
+     "p": 0.021
+    },
+    {
+     "main": "Fracas",
+     "p": 0.0019
+    },
+    {
+     "main": "Melee",
+     "p": 0.0016
+    },
+    {
+     "main": "Wrangle",
+     "p": 0.0014
+    },
+    {
+     "main": "Imbroglio",
+     "p": 0.0012
+    },
+    {
+     "main": "Donnybrook",
+     "p": 0.0011
+    },
+    {
+     "main": "Fray",
+     "p": 0.00094
+    },
+    {
+     "main": "Bust-up",
+     "p": 0.00081
+    },
+    {
+     "main": "Set-to",
+     "p": 0.00071
+    },
+    {
+     "main": "Scrap",
+     "p": 0.00062
+    },
+    {
+     "main": "Clash",
+     "p": 0.00054
+    },
+    {
+     "main": "Contretemps",
+     "p": 0.00047
+    },
+    {
+     "main": "Ruckus",
+     "p": 0.00041
+    },
+    {
+     "main": "Free-for-all",
+     "p": 0.00035
+    },
+    {
+     "main": "Fisticuffs",
+     "p": 0.00031
+    },
+    {
+     "main": "Run-in",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Truce",
+    "Accord",
+    "Harmony"
+   ]
+  },
+  {
+   "id": "english-language:word-to-use-instead-of-said",
+   "prompt": "Name a word to use instead of \"said.\"",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Replied",
+     "p": 0.16
+    },
+    {
+     "main": "Asked",
+     "p": 0.13
+    },
+    {
+     "main": "Shouted",
+     "p": 0.12
+    },
+    {
+     "main": "Whispered",
+     "p": 0.099
+    },
+    {
+     "main": "Exclaimed",
+     "p": 0.086
+    },
+    {
+     "main": "Answered",
+     "p": 0.074
+    },
+    {
+     "main": "Muttered",
+     "p": 0.038
+    },
+    {
+     "main": "Declared",
+     "p": 0.033
+    },
+    {
+     "main": "Announced",
+     "p": 0.03
+    },
+    {
+     "main": "Murmured",
+     "p": 0.026
+    },
+    {
+     "main": "Responded",
+     "p": 0.024
+    },
+    {
+     "main": "Yelled",
+     "p": 0.021
+    },
+    {
+     "main": "Remarked",
+     "p": 0.0019
+    },
+    {
+     "main": "Retorted",
+     "p": 0.0016
+    },
+    {
+     "main": "Mumbled",
+     "p": 0.0014
+    },
+    {
+     "main": "Inquired",
+     "p": 0.0012
+    },
+    {
+     "main": "Stammered",
+     "p": 0.0011
+    },
+    {
+     "main": "Bellowed",
+     "p": 0.00094
+    },
+    {
+     "main": "Sighed",
+     "p": 0.00081
+    },
+    {
+     "main": "Snapped",
+     "p": 0.00071
+    },
+    {
+     "main": "Hissed",
+     "p": 0.00062
+    },
+    {
+     "main": "Shrieked",
+     "p": 0.00054
+    },
+    {
+     "main": "Stuttered",
+     "p": 0.00047
+    },
+    {
+     "main": "Blurted",
+     "p": 0.00041
+    },
+    {
+     "main": "Quipped",
+     "p": 0.00035
+    },
+    {
+     "main": "Drawled",
+     "p": 0.00031
+    },
+    {
+     "main": "Gasped",
+     "p": 0.00027
+    },
+    {
+     "main": "Admitted",
+     "p": 0.00023
+    },
+    {
+     "main": "Pleaded",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Ran",
+    "Jumped",
+    "Slept"
+   ]
+  },
+  {
+   "id": "english-language:famous-essay",
+   "prompt": "Name a famous essay.",
+   "topic": "Genres of Nonfiction",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "A Modest Proposal",
+     "p": 0.16
+    },
+    {
+     "main": "Self-Reliance",
+     "p": 0.13
+    },
+    {
+     "main": "Civil Disobedience",
+     "p": 0.12
+    },
+    {
+     "main": "Shooting an Elephant",
+     "p": 0.1
+    },
+    {
+     "main": "Politics and the English Language",
+     "p": 0.086
+    },
+    {
+     "main": "Letter from Birmingham Jail",
+     "p": 0.074
+    },
+    {
+     "main": "Once More to the Lake",
+     "p": 0.038
+    },
+    {
+     "main": "Notes of a Native Son",
+     "p": 0.033
+    },
+    {
+     "main": "The Death of the Moth",
+     "p": 0.03
+    },
+    {
+     "main": "Mother Tongue",
+     "p": 0.026
+    },
+    {
+     "main": "Me Talk Pretty One Day",
+     "p": 0.024
+    },
+    {
+     "main": "On Keeping a Notebook",
+     "p": 0.021
+    },
+    {
+     "main": "Nature",
+     "p": 0.0019
+    },
+    {
+     "main": "The American Scholar",
+     "p": 0.0016
+    },
+    {
+     "main": "Of Studies",
+     "p": 0.0014
+    },
+    {
+     "main": "Goodbye to All That",
+     "p": 0.0012
+    },
+    {
+     "main": "Fenimore Cooper's Literary Offenses",
+     "p": 0.0011
+    },
+    {
+     "main": "A Room of One's Own",
+     "p": 0.00094
+    },
+    {
+     "main": "Professions for Women",
+     "p": 0.00081
+    },
+    {
+     "main": "Stranger in the Village",
+     "p": 0.00071
+    },
+    {
+     "main": "Learning to Read and Write",
+     "p": 0.00062
+    },
+    {
+     "main": "Why I Write",
+     "p": 0.00054
+    },
+    {
+     "main": "The Fourth State of Matter",
+     "p": 0.00047
+    },
+    {
+     "main": "Salvation",
+     "p": 0.00041
+    },
+    {
+     "main": "Total Eclipse",
+     "p": 0.00035
+    },
+    {
+     "main": "Consider the Lobster",
+     "p": 0.00031
+    },
+    {
+     "main": "The Case for Reparations",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "The Great Gatsby",
+    "The Raven"
+   ]
+  },
+  {
+   "id": "english-language:famous-memoir-or-autobiography",
+   "prompt": "Name a famous memoir or autobiography.",
+   "topic": "Genres of Nonfiction",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "I Know Why the Caged Bird Sings",
+     "p": 0.16
+    },
+    {
+     "main": "Night",
+     "p": 0.13
+    },
+    {
+     "main": "The Diary of a Young Girl",
+     "p": 0.12
+    },
+    {
+     "main": "Educated",
+     "p": 0.1
+    },
+    {
+     "main": "Becoming",
+     "p": 0.086
+    },
+    {
+     "main": "Narrative of the Life of Frederick Douglass",
+     "p": 0.074
+    },
+    {
+     "main": "The Glass Castle",
+     "p": 0.038
+    },
+    {
+     "main": "Angela's Ashes",
+     "p": 0.033
+    },
+    {
+     "main": "Born a Crime",
+     "p": 0.03
+    },
+    {
+     "main": "Between the World and Me",
+     "p": 0.026
+    },
+    {
+     "main": "The Autobiography of Malcolm X",
+     "p": 0.024
+    },
+    {
+     "main": "Long Walk to Freedom",
+     "p": 0.021
+    },
+    {
+     "main": "Persepolis",
+     "p": 0.0019
+    },
+    {
+     "main": "Maus",
+     "p": 0.0016
+    },
+    {
+     "main": "Walden",
+     "p": 0.0014
+    },
+    {
+     "main": "Hillbilly Elegy",
+     "p": 0.0012
+    },
+    {
+     "main": "Wild",
+     "p": 0.0011
+    },
+    {
+     "main": "Crying in H Mart",
+     "p": 0.00094
+    },
+    {
+     "main": "The Year of Magical Thinking",
+     "p": 0.00081
+    },
+    {
+     "main": "Kitchen Confidential",
+     "p": 0.00071
+    },
+    {
+     "main": "Just Kids",
+     "p": 0.00062
+    },
+    {
+     "main": "Speak, Memory",
+     "p": 0.00054
+    },
+    {
+     "main": "Up from Slavery",
+     "p": 0.00047
+    },
+    {
+     "main": "Black Boy",
+     "p": 0.00041
+    },
+    {
+     "main": "The Woman Warrior",
+     "p": 0.00035
+    },
+    {
+     "main": "Hunger of Memory",
+     "p": 0.00031
+    },
+    {
+     "main": "I Am Malala",
+     "p": 0.00027
+    },
+    {
+     "main": "Incidents in the Life of a Slave Girl",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Pride and Prejudice",
+    "1984",
+    "Moby-Dick"
+   ]
+  },
+  {
+   "id": "english-language:famous-newspaper-columnist-or-essayist-of-the",
+   "prompt": "Name a famous newspaper columnist or essayist of the press.",
+   "topic": "Genres of Nonfiction",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "H.L. Mencken",
+     "p": 0.16
+    },
+    {
+     "main": "Walter Lippmann",
+     "p": 0.13
+    },
+    {
+     "main": "Molly Ivins",
+     "p": 0.12
+    },
+    {
+     "main": "Maureen Dowd",
+     "p": 0.099
+    },
+    {
+     "main": "Thomas Friedman",
+     "p": 0.086
+    },
+    {
+     "main": "Paul Krugman",
+     "p": 0.074
+    },
+    {
+     "main": "Dave Barry",
+     "p": 0.038
+    },
+    {
+     "main": "Erma Bombeck",
+     "p": 0.033
+    },
+    {
+     "main": "Art Buchwald",
+     "p": 0.03
+    },
+    {
+     "main": "William F. Buckley Jr.",
+     "p": 0.026
+    },
+    {
+     "main": "Peggy Noonan",
+     "p": 0.024
+    },
+    {
+     "main": "David Brooks",
+     "p": 0.021
+    },
+    {
+     "main": "Mike Royko",
+     "p": 0.0019
+    },
+    {
+     "main": "Nellie Bly",
+     "p": 0.0016
+    },
+    {
+     "main": "Ida Tarbell",
+     "p": 0.0014
+    },
+    {
+     "main": "Ann Landers",
+     "p": 0.0012
+    },
+    {
+     "main": "Dear Abby",
+     "p": 0.0011
+    },
+    {
+     "main": "Leonard Pitts Jr.",
+     "p": 0.00094
+    },
+    {
+     "main": "Charles Krauthammer",
+     "p": 0.00081
+    },
+    {
+     "main": "George Will",
+     "p": 0.00071
+    },
+    {
+     "main": "Nicholas Kristof",
+     "p": 0.00062
+    },
+    {
+     "main": "Anna Quindlen",
+     "p": 0.00054
+    },
+    {
+     "main": "Russell Baker",
+     "p": 0.00047
+    },
+    {
+     "main": "Jimmy Breslin",
+     "p": 0.00041
+    },
+    {
+     "main": "Ellen Goodman",
+     "p": 0.00035
+    },
+    {
+     "main": "Clarence Page",
+     "p": 0.00031
+    },
+    {
+     "main": "Gail Collins",
+     "p": 0.00027
+    },
+    {
+     "main": "Frank Bruni",
+     "p": 0.00023
+    },
+    {
+     "main": "Ta-Nehisi Coates",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Stephen King",
+    "J.K. Rowling",
+    "William Shakespeare"
+   ]
+  },
+  {
+   "id": "english-language:famous-speech-given-outside-the-united-states",
+   "prompt": "Name a famous speech given outside the United States.",
+   "topic": "Historical Rhetoric",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "We Shall Fight on the Beaches",
+     "p": 0.16
+    },
+    {
+     "main": "Blood, Toil, Tears and Sweat",
+     "p": 0.13
+    },
+    {
+     "main": "I Am Prepared to Die",
+     "p": 0.12
+    },
+    {
+     "main": "Pericles' Funeral Oration",
+     "p": 0.1
+    },
+    {
+     "main": "Quit India",
+     "p": 0.086
+    },
+    {
+     "main": "Tryst with Destiny",
+     "p": 0.074
+    },
+    {
+     "main": "Elizabeth I's Speech to the Troops at Tilbury",
+     "p": 0.038
+    },
+    {
+     "main": "Malala's UN speech",
+     "p": 0.033
+    },
+    {
+     "main": "Freedom or Death",
+     "p": 0.03
+    },
+    {
+     "main": "The Lady's Not for Turning",
+     "p": 0.026
+    },
+    {
+     "main": "Socrates' Apology",
+     "p": 0.024
+    },
+    {
+     "main": "Cicero's Catiline Orations",
+     "p": 0.021
+    },
+    {
+     "main": "Appeal of 18 June",
+     "p": 0.0019
+    },
+    {
+     "main": "Here I Stand",
+     "p": 0.0016
+    },
+    {
+     "main": "How Dare You",
+     "p": 0.0014
+    },
+    {
+     "main": "Lumumba's Independence Day speech",
+     "p": 0.0012
+    },
+    {
+     "main": "Their Finest Hour",
+     "p": 0.0011
+    },
+    {
+     "main": "The Iron Curtain speech",
+     "p": 0.00094
+    },
+    {
+     "main": "Wind of Change",
+     "p": 0.00081
+    },
+    {
+     "main": "Sermon on the Mount",
+     "p": 0.00071
+    },
+    {
+     "main": "Never Give In",
+     "p": 0.00062
+    },
+    {
+     "main": "Emperor Hirohito's surrender broadcast",
+     "p": 0.00054
+    },
+    {
+     "main": "Haile Selassie's League of Nations speech",
+     "p": 0.00047
+    },
+    {
+     "main": "Severn Cullis-Suzuki's Earth Summit speech",
+     "p": 0.00041
+    },
+    {
+     "main": "Mandela's release speech",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "I Have a Dream",
+    "Gettysburg Address",
+    "Ask Not"
+   ]
+  },
+  {
+   "id": "english-language:part-of-the-toulmin-model-or-a",
+   "prompt": "Name a part of the Toulmin model or a type of claim.",
+   "topic": "Argument",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Claim",
+     "p": 0.16
+    },
+    {
+     "main": "Data",
+     "p": 0.13
+    },
+    {
+     "main": "Warrant",
+     "p": 0.12
+    },
+    {
+     "main": "Backing",
+     "p": 0.1
+    },
+    {
+     "main": "Qualifier",
+     "p": 0.086
+    },
+    {
+     "main": "Rebuttal",
+     "p": 0.074
+    },
+    {
+     "main": "Grounds",
+     "p": 0.038
+    },
+    {
+     "main": "Reservation",
+     "p": 0.033
+    },
+    {
+     "main": "Claim of fact",
+     "p": 0.03
+    },
+    {
+     "main": "Claim of value",
+     "p": 0.027
+    },
+    {
+     "main": "Claim of policy",
+     "p": 0.024
+    },
+    {
+     "main": "Counterclaim",
+     "p": 0.021
+    },
+    {
+     "main": "Claim of definition",
+     "p": 0.0019
+    },
+    {
+     "main": "Claim of cause",
+     "p": 0.0016
+    },
+    {
+     "main": "Stephen Toulmin",
+     "p": 0.0014
+    },
+    {
+     "main": "Evidence",
+     "p": 0.0012
+    },
+    {
+     "main": "Reasons",
+     "p": 0.0011
+    },
+    {
+     "main": "Assumption",
+     "p": 0.00094
+    },
+    {
+     "main": "Conditions of rebuttal",
+     "p": 0.00082
+    },
+    {
+     "main": "Modal qualifier",
+     "p": 0.00071
+    },
+    {
+     "main": "Implicit warrant",
+     "p": 0.00062
+    },
+    {
+     "main": "Explicit warrant",
+     "p": 0.00054
+    },
+    {
+     "main": "Exceptions",
+     "p": 0.00047
+    },
+    {
+     "main": "Concession",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Exposition",
+    "Rising action",
+    "Climax"
+   ]
+  },
+  {
+   "id": "english-language:part-of-a-classical-oration",
+   "prompt": "Name a part of a classical oration.",
+   "topic": "Argument",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Introduction",
+     "p": 0.16
+    },
+    {
+     "main": "Narration",
+     "p": 0.13
+    },
+    {
+     "main": "Confirmation",
+     "p": 0.12
+    },
+    {
+     "main": "Refutation",
+     "p": 0.1
+    },
+    {
+     "main": "Conclusion",
+     "p": 0.086
+    },
+    {
+     "main": "Exordium",
+     "p": 0.074
+    },
+    {
+     "main": "Narratio",
+     "p": 0.038
+    },
+    {
+     "main": "Confirmatio",
+     "p": 0.033
+    },
+    {
+     "main": "Refutatio",
+     "p": 0.03
+    },
+    {
+     "main": "Peroratio",
+     "p": 0.027
+    },
+    {
+     "main": "Partitio",
+     "p": 0.024
+    },
+    {
+     "main": "Statement of facts",
+     "p": 0.021
+    },
+    {
+     "main": "Division",
+     "p": 0.0019
+    },
+    {
+     "main": "Proof",
+     "p": 0.0016
+    },
+    {
+     "main": "Digression",
+     "p": 0.0014
+    },
+    {
+     "main": "Proposition",
+     "p": 0.0012
+    },
+    {
+     "main": "Peroration",
+     "p": 0.0011
+    },
+    {
+     "main": "Confutatio",
+     "p": 0.00094
+    },
+    {
+     "main": "Propositio",
+     "p": 0.00082
+    },
+    {
+     "main": "Exhortation",
+     "p": 0.00071
+    },
+    {
+     "main": "Digressio",
+     "p": 0.00062
+    },
+    {
+     "main": "Background",
+     "p": 0.00054
+    },
+    {
+     "main": "Lines of argument",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Prologue",
+    "Chorus",
+    "Epilogue"
+   ]
+  },
+  {
+   "id": "english-language:famous-rhetorician-or-one-of-the-five",
+   "prompt": "Name a famous rhetorician or one of the five canons of rhetoric.",
+   "topic": "Rhetoric",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Aristotle",
+     "p": 0.16
+    },
+    {
+     "main": "Cicero",
+     "p": 0.13
+    },
+    {
+     "main": "Quintilian",
+     "p": 0.12
+    },
+    {
+     "main": "Invention",
+     "p": 0.1
+    },
+    {
+     "main": "Arrangement",
+     "p": 0.086
+    },
+    {
+     "main": "Style",
+     "p": 0.074
+    },
+    {
+     "main": "Memory",
+     "p": 0.038
+    },
+    {
+     "main": "Delivery",
+     "p": 0.033
+    },
+    {
+     "main": "Isocrates",
+     "p": 0.03
+    },
+    {
+     "main": "Gorgias",
+     "p": 0.026
+    },
+    {
+     "main": "Kenneth Burke",
+     "p": 0.024
+    },
+    {
+     "main": "Plato",
+     "p": 0.021
+    },
+    {
+     "main": "Protagoras",
+     "p": 0.0019
+    },
+    {
+     "main": "Stephen Toulmin",
+     "p": 0.0016
+    },
+    {
+     "main": "Carl Rogers",
+     "p": 0.0014
+    },
+    {
+     "main": "Lloyd Bitzer",
+     "p": 0.0012
+    },
+    {
+     "main": "Wayne Booth",
+     "p": 0.0011
+    },
+    {
+     "main": "I.A. Richards",
+     "p": 0.00094
+    },
+    {
+     "main": "Chaim Perelman",
+     "p": 0.00081
+    },
+    {
+     "main": "Richard Weaver",
+     "p": 0.00071
+    },
+    {
+     "main": "Augustine of Hippo",
+     "p": 0.00062
+    },
+    {
+     "main": "Hugh Blair",
+     "p": 0.00054
+    },
+    {
+     "main": "George Campbell",
+     "p": 0.00047
+    },
+    {
+     "main": "Aspasia",
+     "p": 0.00041
+    },
+    {
+     "main": "Demosthenes",
+     "p": 0.00035
+    },
+    {
+     "main": "Erasmus",
+     "p": 0.00031
+    },
+    {
+     "main": "Ramus",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Euclid",
+    "Pythagoras",
+    "Archimedes"
+   ]
+  },
+  {
+   "id": "english-language:type-of-imagery-or-sensory-detail",
+   "prompt": "Name a type of imagery or sensory detail.",
+   "topic": "Rhetoric",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Visual imagery",
+     "p": 0.16
+    },
+    {
+     "main": "Auditory imagery",
+     "p": 0.13
+    },
+    {
+     "main": "Olfactory imagery",
+     "p": 0.12
+    },
+    {
+     "main": "Gustatory imagery",
+     "p": 0.1
+    },
+    {
+     "main": "Tactile imagery",
+     "p": 0.086
+    },
+    {
+     "main": "Kinesthetic imagery",
+     "p": 0.074
+    },
+    {
+     "main": "Sight",
+     "p": 0.038
+    },
+    {
+     "main": "Sound",
+     "p": 0.033
+    },
+    {
+     "main": "Smell",
+     "p": 0.03
+    },
+    {
+     "main": "Taste",
+     "p": 0.027
+    },
+    {
+     "main": "Touch",
+     "p": 0.024
+    },
+    {
+     "main": "Movement",
+     "p": 0.021
+    },
+    {
+     "main": "Organic imagery",
+     "p": 0.0019
+    },
+    {
+     "main": "Thermal imagery",
+     "p": 0.0016
+    },
+    {
+     "main": "Synesthesia",
+     "p": 0.0014
+    },
+    {
+     "main": "Concrete detail",
+     "p": 0.0012
+    },
+    {
+     "main": "Sensory language",
+     "p": 0.0011
+    },
+    {
+     "main": "Vivid description",
+     "p": 0.00094
+    },
+    {
+     "main": "Color imagery",
+     "p": 0.00082
+    },
+    {
+     "main": "Texture",
+     "p": 0.00071
+    },
+    {
+     "main": "Temperature",
+     "p": 0.00062
+    },
+    {
+     "main": "Internal sensation",
+     "p": 0.00054
+    },
+    {
+     "main": "Motion",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Logos",
+    "Syllogism",
+    "Thesis"
+   ]
+  },
+  {
+   "id": "english-language:commonly-misspelled-english-word",
+   "prompt": "Name a commonly misspelled English word.",
+   "topic": "Mechanics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Necessary",
+     "p": 0.16
+    },
+    {
+     "main": "Definitely",
+     "p": 0.13
+    },
+    {
+     "main": "Separate",
+     "p": 0.12
+    },
+    {
+     "main": "Accommodate",
+     "p": 0.099
+    },
+    {
+     "main": "Receive",
+     "p": 0.086
+    },
+    {
+     "main": "Embarrass",
+     "p": 0.074
+    },
+    {
+     "main": "Occurrence",
+     "p": 0.038
+    },
+    {
+     "main": "Rhythm",
+     "p": 0.033
+    },
+    {
+     "main": "Conscience",
+     "p": 0.03
+    },
+    {
+     "main": "Millennium",
+     "p": 0.026
+    },
+    {
+     "main": "Privilege",
+     "p": 0.024
+    },
+    {
+     "main": "Recommend",
+     "p": 0.021
+    },
+    {
+     "main": "Liaison",
+     "p": 0.0019
+    },
+    {
+     "main": "Maintenance",
+     "p": 0.0016
+    },
+    {
+     "main": "Weird",
+     "p": 0.0014
+    },
+    {
+     "main": "Beginning",
+     "p": 0.0012
+    },
+    {
+     "main": "Calendar",
+     "p": 0.0011
+    },
+    {
+     "main": "February",
+     "p": 0.00094
+    },
+    {
+     "main": "Wednesday",
+     "p": 0.00081
+    },
+    {
+     "main": "Restaurant",
+     "p": 0.00071
+    },
+    {
+     "main": "Government",
+     "p": 0.00062
+    },
+    {
+     "main": "Mischievous",
+     "p": 0.00054
+    },
+    {
+     "main": "Pronunciation",
+     "p": 0.00047
+    },
+    {
+     "main": "Questionnaire",
+     "p": 0.00041
+    },
+    {
+     "main": "Conscientious",
+     "p": 0.00035
+    },
+    {
+     "main": "Bureaucracy",
+     "p": 0.00031
+    },
+    {
+     "main": "Entrepreneur",
+     "p": 0.00027
+    },
+    {
+     "main": "Fluorescent",
+     "p": 0.00023
+    },
+    {
+     "main": "Harass",
+     "p": 0.0002
+    },
+    {
+     "main": "Occasion",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Cat",
+    "Dog",
+    "Run"
+   ]
+  },
+  {
+   "id": "english-language:type-of-noun",
+   "prompt": "Name a type of noun.",
+   "topic": "Grammar",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Proper noun",
+     "p": 0.16
+    },
+    {
+     "main": "Common noun",
+     "p": 0.13
+    },
+    {
+     "main": "Abstract noun",
+     "p": 0.12
+    },
+    {
+     "main": "Concrete noun",
+     "p": 0.1
+    },
+    {
+     "main": "Collective noun",
+     "p": 0.086
+    },
+    {
+     "main": "Compound noun",
+     "p": 0.074
+    },
+    {
+     "main": "Countable noun",
+     "p": 0.038
+    },
+    {
+     "main": "Uncountable noun",
+     "p": 0.033
+    },
+    {
+     "main": "Possessive noun",
+     "p": 0.03
+    },
+    {
+     "main": "Plural noun",
+     "p": 0.027
+    },
+    {
+     "main": "Singular noun",
+     "p": 0.024
+    },
+    {
+     "main": "Mass noun",
+     "p": 0.021
+    },
+    {
+     "main": "Gerund",
+     "p": 0.0019
+    },
+    {
+     "main": "Noun phrase",
+     "p": 0.0016
+    },
+    {
+     "main": "Noun clause",
+     "p": 0.0014
+    },
+    {
+     "main": "Appositive",
+     "p": 0.0012
+    },
+    {
+     "main": "Verbal noun",
+     "p": 0.0011
+    },
+    {
+     "main": "Attributive noun",
+     "p": 0.00094
+    },
+    {
+     "main": "Material noun",
+     "p": 0.00082
+    },
+    {
+     "main": "Irregular plural",
+     "p": 0.00071
+    },
+    {
+     "main": "Gender-specific noun",
+     "p": 0.00062
+    },
+    {
+     "main": "Compound plural",
+     "p": 0.00054
+    },
+    {
+     "main": "Count noun",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Adverb",
+    "Conjunction",
+    "Preposition"
+   ]
+  },
+  {
+   "id": "english-language:type-of-pronoun-or-an-example-of",
+   "prompt": "Name a type of pronoun or an example of one.",
+   "topic": "Grammar",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Personal pronoun",
+     "p": 0.16
+    },
+    {
+     "main": "Possessive pronoun",
+     "p": 0.13
+    },
+    {
+     "main": "Reflexive pronoun",
+     "p": 0.12
+    },
+    {
+     "main": "Relative pronoun",
+     "p": 0.099
+    },
+    {
+     "main": "Demonstrative pronoun",
+     "p": 0.086
+    },
+    {
+     "main": "Indefinite pronoun",
+     "p": 0.074
+    },
+    {
+     "main": "Interrogative pronoun",
+     "p": 0.038
+    },
+    {
+     "main": "Intensive pronoun",
+     "p": 0.033
+    },
+    {
+     "main": "Reciprocal pronoun",
+     "p": 0.03
+    },
+    {
+     "main": "Subject pronoun",
+     "p": 0.026
+    },
+    {
+     "main": "Object pronoun",
+     "p": 0.024
+    },
+    {
+     "main": "Gender-neutral pronoun",
+     "p": 0.021
+    },
+    {
+     "main": "Who",
+     "p": 0.0019
+    },
+    {
+     "main": "Whom",
+     "p": 0.0016
+    },
+    {
+     "main": "Whose",
+     "p": 0.0014
+    },
+    {
+     "main": "Which",
+     "p": 0.0012
+    },
+    {
+     "main": "That",
+     "p": 0.0011
+    },
+    {
+     "main": "Myself",
+     "p": 0.00094
+    },
+    {
+     "main": "Themselves",
+     "p": 0.00081
+    },
+    {
+     "main": "Each other",
+     "p": 0.00071
+    },
+    {
+     "main": "One another",
+     "p": 0.00062
+    },
+    {
+     "main": "Everyone",
+     "p": 0.00054
+    },
+    {
+     "main": "Somebody",
+     "p": 0.00047
+    },
+    {
+     "main": "Nobody",
+     "p": 0.00041
+    },
+    {
+     "main": "This",
+     "p": 0.00035
+    },
+    {
+     "main": "Those",
+     "p": 0.00031
+    },
+    {
+     "main": "They",
+     "p": 0.00027
+    },
+    {
+     "main": "Them",
+     "p": 0.00023
+    },
+    {
+     "main": "Ours",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Quickly",
+    "Beneath",
+    "Although"
+   ]
+  },
+  {
+   "id": "english-language:type-of-verb",
+   "prompt": "Name a type of verb.",
+   "topic": "Grammar",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Action verb",
+     "p": 0.16
+    },
+    {
+     "main": "Linking verb",
+     "p": 0.13
+    },
+    {
+     "main": "Helping verb",
+     "p": 0.12
+    },
+    {
+     "main": "Transitive verb",
+     "p": 0.1
+    },
+    {
+     "main": "Intransitive verb",
+     "p": 0.086
+    },
+    {
+     "main": "Modal verb",
+     "p": 0.074
+    },
+    {
+     "main": "Auxiliary verb",
+     "p": 0.038
+    },
+    {
+     "main": "Regular verb",
+     "p": 0.033
+    },
+    {
+     "main": "Irregular verb",
+     "p": 0.03
+    },
+    {
+     "main": "Phrasal verb",
+     "p": 0.026
+    },
+    {
+     "main": "Infinitive",
+     "p": 0.024
+    },
+    {
+     "main": "Participle",
+     "p": 0.021
+    },
+    {
+     "main": "Gerund",
+     "p": 0.0019
+    },
+    {
+     "main": "Stative verb",
+     "p": 0.0016
+    },
+    {
+     "main": "Dynamic verb",
+     "p": 0.0014
+    },
+    {
+     "main": "Ditransitive verb",
+     "p": 0.0012
+    },
+    {
+     "main": "Causative verb",
+     "p": 0.0011
+    },
+    {
+     "main": "Finite verb",
+     "p": 0.00094
+    },
+    {
+     "main": "Nonfinite verb",
+     "p": 0.00081
+    },
+    {
+     "main": "Reflexive verb",
+     "p": 0.00071
+    },
+    {
+     "main": "Copula",
+     "p": 0.00062
+    },
+    {
+     "main": "Light verb",
+     "p": 0.00054
+    },
+    {
+     "main": "Main verb",
+     "p": 0.00047
+    },
+    {
+     "main": "Compound verb",
+     "p": 0.00041
+    },
+    {
+     "main": "Defective verb",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Adjective",
+    "Article",
+    "Interjection"
+   ]
+  },
+  {
+   "id": "english-language:irregular-english-verb",
+   "prompt": "Name an irregular English verb.",
+   "topic": "Grammar",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Go",
+     "p": 0.16
+    },
+    {
+     "main": "Be",
+     "p": 0.13
+    },
+    {
+     "main": "Have",
+     "p": 0.12
+    },
+    {
+     "main": "Do",
+     "p": 0.099
+    },
+    {
+     "main": "Say",
+     "p": 0.086
+    },
+    {
+     "main": "See",
+     "p": 0.074
+    },
+    {
+     "main": "Take",
+     "p": 0.038
+    },
+    {
+     "main": "Come",
+     "p": 0.033
+    },
+    {
+     "main": "Eat",
+     "p": 0.03
+    },
+    {
+     "main": "Run",
+     "p": 0.026
+    },
+    {
+     "main": "Swim",
+     "p": 0.024
+    },
+    {
+     "main": "Sing",
+     "p": 0.021
+    },
+    {
+     "main": "Begin",
+     "p": 0.0019
+    },
+    {
+     "main": "Break",
+     "p": 0.0016
+    },
+    {
+     "main": "Bring",
+     "p": 0.0014
+    },
+    {
+     "main": "Buy",
+     "p": 0.0012
+    },
+    {
+     "main": "Catch",
+     "p": 0.0011
+    },
+    {
+     "main": "Choose",
+     "p": 0.00094
+    },
+    {
+     "main": "Drink",
+     "p": 0.00081
+    },
+    {
+     "main": "Drive",
+     "p": 0.00071
+    },
+    {
+     "main": "Fly",
+     "p": 0.00062
+    },
+    {
+     "main": "Forget",
+     "p": 0.00054
+    },
+    {
+     "main": "Write",
+     "p": 0.00047
+    },
+    {
+     "main": "Speak",
+     "p": 0.00041
+    },
+    {
+     "main": "Think",
+     "p": 0.00035
+    },
+    {
+     "main": "Teach",
+     "p": 0.00031
+    },
+    {
+     "main": "Freeze",
+     "p": 0.00027
+    },
+    {
+     "main": "Steal",
+     "p": 0.00023
+    },
+    {
+     "main": "Sleep",
+     "p": 0.0002
+    },
+    {
+     "main": "Ride",
+     "p": 0.00018
+    },
+    {
+     "main": "Wear",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Walk",
+    "Jump",
+    "Talk"
+   ]
+  },
+  {
+   "id": "english-language:english-preposition",
+   "prompt": "Name an English preposition.",
+   "topic": "Grammar",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "In",
+     "p": 0.16
+    },
+    {
+     "main": "On",
+     "p": 0.13
+    },
+    {
+     "main": "At",
+     "p": 0.12
+    },
+    {
+     "main": "Under",
+     "p": 0.099
+    },
+    {
+     "main": "Over",
+     "p": 0.086
+    },
+    {
+     "main": "Between",
+     "p": 0.074
+    },
+    {
+     "main": "Among",
+     "p": 0.038
+    },
+    {
+     "main": "Through",
+     "p": 0.033
+    },
+    {
+     "main": "Behind",
+     "p": 0.03
+    },
+    {
+     "main": "Beside",
+     "p": 0.026
+    },
+    {
+     "main": "Above",
+     "p": 0.024
+    },
+    {
+     "main": "Below",
+     "p": 0.021
+    },
+    {
+     "main": "Across",
+     "p": 0.0019
+    },
+    {
+     "main": "Against",
+     "p": 0.0016
+    },
+    {
+     "main": "Along",
+     "p": 0.0014
+    },
+    {
+     "main": "Around",
+     "p": 0.0012
+    },
+    {
+     "main": "Before",
+     "p": 0.0011
+    },
+    {
+     "main": "After",
+     "p": 0.00094
+    },
+    {
+     "main": "During",
+     "p": 0.00081
+    },
+    {
+     "main": "Despite",
+     "p": 0.00071
+    },
+    {
+     "main": "Toward",
+     "p": 0.00062
+    },
+    {
+     "main": "Within",
+     "p": 0.00054
+    },
+    {
+     "main": "Without",
+     "p": 0.00047
+    },
+    {
+     "main": "Beneath",
+     "p": 0.00041
+    },
+    {
+     "main": "Beyond",
+     "p": 0.00035
+    },
+    {
+     "main": "Inside",
+     "p": 0.00031
+    },
+    {
+     "main": "Upon",
+     "p": 0.00027
+    },
+    {
+     "main": "Except",
+     "p": 0.00023
+    },
+    {
+     "main": "Via",
+     "p": 0.0002
+    },
+    {
+     "main": "Amid",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Quickly",
+    "Because",
+    "Happy"
+   ]
+  },
+  {
+   "id": "english-language:english-word-that-comes-from-greek-or",
+   "prompt": "Name an English word that comes from Greek or Roman mythology.",
+   "topic": "History of English",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Narcissism",
+     "p": 0.16
+    },
+    {
+     "main": "Echo",
+     "p": 0.13
+    },
+    {
+     "main": "Panic",
+     "p": 0.12
+    },
+    {
+     "main": "Herculean",
+     "p": 0.099
+    },
+    {
+     "main": "Odyssey",
+     "p": 0.086
+    },
+    {
+     "main": "Nemesis",
+     "p": 0.074
+    },
+    {
+     "main": "Tantalize",
+     "p": 0.038
+    },
+    {
+     "main": "Atlas",
+     "p": 0.033
+    },
+    {
+     "main": "Titanic",
+     "p": 0.03
+    },
+    {
+     "main": "Mentor",
+     "p": 0.026
+    },
+    {
+     "main": "Chaos",
+     "p": 0.024
+    },
+    {
+     "main": "Cereal",
+     "p": 0.021
+    },
+    {
+     "main": "Hypnosis",
+     "p": 0.0019
+    },
+    {
+     "main": "Siren",
+     "p": 0.0016
+    },
+    {
+     "main": "Nectar",
+     "p": 0.0014
+    },
+    {
+     "main": "Achilles' heel",
+     "p": 0.0012
+    },
+    {
+     "main": "Pandora's box",
+     "p": 0.0011
+    },
+    {
+     "main": "Trojan horse",
+     "p": 0.00094
+    },
+    {
+     "main": "Martial",
+     "p": 0.00081
+    },
+    {
+     "main": "Jovial",
+     "p": 0.00071
+    },
+    {
+     "main": "Mercurial",
+     "p": 0.00062
+    },
+    {
+     "main": "Saturnine",
+     "p": 0.00054
+    },
+    {
+     "main": "Psyche",
+     "p": 0.00047
+    },
+    {
+     "main": "Volcano",
+     "p": 0.00041
+    },
+    {
+     "main": "Erotic",
+     "p": 0.00035
+    },
+    {
+     "main": "Museum",
+     "p": 0.00031
+    },
+    {
+     "main": "Music",
+     "p": 0.00027
+    },
+    {
+     "main": "Iridescent",
+     "p": 0.00023
+    },
+    {
+     "main": "Fury",
+     "p": 0.0002
+    },
+    {
+     "main": "Aphrodisiac",
+     "p": 0.00018
+    },
+    {
+     "main": "Lethargy",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Sandwich",
+    "Boycott",
+    "Cardigan"
+   ]
+  },
+  {
+   "id": "english-language:english-word-named-after-a-real-person",
+   "prompt": "Name an English word named after a real person.",
+   "topic": "History of English",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Sandwich",
+     "p": 0.16
+    },
+    {
+     "main": "Boycott",
+     "p": 0.13
+    },
+    {
+     "main": "Cardigan",
+     "p": 0.12
+    },
+    {
+     "main": "Diesel",
+     "p": 0.099
+    },
+    {
+     "main": "Braille",
+     "p": 0.086
+    },
+    {
+     "main": "Guillotine",
+     "p": 0.074
+    },
+    {
+     "main": "Saxophone",
+     "p": 0.038
+    },
+    {
+     "main": "Leotard",
+     "p": 0.033
+    },
+    {
+     "main": "Nicotine",
+     "p": 0.03
+    },
+    {
+     "main": "Silhouette",
+     "p": 0.026
+    },
+    {
+     "main": "Maverick",
+     "p": 0.024
+    },
+    {
+     "main": "Pasteurize",
+     "p": 0.021
+    },
+    {
+     "main": "Machiavellian",
+     "p": 0.0019
+    },
+    {
+     "main": "Mesmerize",
+     "p": 0.0016
+    },
+    {
+     "main": "Shrapnel",
+     "p": 0.0014
+    },
+    {
+     "main": "Sideburns",
+     "p": 0.0012
+    },
+    {
+     "main": "Bloomers",
+     "p": 0.0011
+    },
+    {
+     "main": "Watt",
+     "p": 0.00094
+    },
+    {
+     "main": "Volt",
+     "p": 0.00081
+    },
+    {
+     "main": "Galvanize",
+     "p": 0.00071
+    },
+    {
+     "main": "Bowdlerize",
+     "p": 0.00062
+    },
+    {
+     "main": "Chauvinism",
+     "p": 0.00054
+    },
+    {
+     "main": "Ferris wheel",
+     "p": 0.00047
+    },
+    {
+     "main": "Teddy bear",
+     "p": 0.00041
+    },
+    {
+     "main": "Jacuzzi",
+     "p": 0.00035
+    },
+    {
+     "main": "Zeppelin",
+     "p": 0.00031
+    },
+    {
+     "main": "Decibel",
+     "p": 0.00027
+    },
+    {
+     "main": "Leninism",
+     "p": 0.00023
+    },
+    {
+     "main": "Fahrenheit",
+     "p": 0.0002
+    },
+    {
+     "main": "Celsius",
+     "p": 0.00018
+    },
+    {
+     "main": "Draconian",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Echo",
+    "Panic",
+    "Narcissism"
+   ]
+  },
+  {
+   "id": "english-language:portmanteau-word",
+   "prompt": "Name a portmanteau word.",
+   "topic": "History of English",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Brunch",
+     "p": 0.16
+    },
+    {
+     "main": "Smog",
+     "p": 0.13
+    },
+    {
+     "main": "Motel",
+     "p": 0.12
+    },
+    {
+     "main": "Emoticon",
+     "p": 0.099
+    },
+    {
+     "main": "Podcast",
+     "p": 0.086
+    },
+    {
+     "main": "Sitcom",
+     "p": 0.074
+    },
+    {
+     "main": "Blog",
+     "p": 0.038
+    },
+    {
+     "main": "Spork",
+     "p": 0.033
+    },
+    {
+     "main": "Brexit",
+     "p": 0.03
+    },
+    {
+     "main": "Frenemy",
+     "p": 0.026
+    },
+    {
+     "main": "Infomercial",
+     "p": 0.024
+    },
+    {
+     "main": "Workaholic",
+     "p": 0.021
+    },
+    {
+     "main": "Chortle",
+     "p": 0.0019
+    },
+    {
+     "main": "Webinar",
+     "p": 0.0016
+    },
+    {
+     "main": "Hangry",
+     "p": 0.0014
+    },
+    {
+     "main": "Glamping",
+     "p": 0.0012
+    },
+    {
+     "main": "Spanglish",
+     "p": 0.0011
+    },
+    {
+     "main": "Bromance",
+     "p": 0.00094
+    },
+    {
+     "main": "Mockumentary",
+     "p": 0.00081
+    },
+    {
+     "main": "Staycation",
+     "p": 0.00071
+    },
+    {
+     "main": "Cosplay",
+     "p": 0.00062
+    },
+    {
+     "main": "Televangelist",
+     "p": 0.00054
+    },
+    {
+     "main": "Liger",
+     "p": 0.00047
+    },
+    {
+     "main": "Labradoodle",
+     "p": 0.00041
+    },
+    {
+     "main": "Netizen",
+     "p": 0.00035
+    },
+    {
+     "main": "Pixel",
+     "p": 0.00031
+    },
+    {
+     "main": "Modem",
+     "p": 0.00027
+    },
+    {
+     "main": "Edutainment",
+     "p": 0.00023
+    },
+    {
+     "main": "Jeggings",
+     "p": 0.0002
+    },
+    {
+     "main": "Skort",
+     "p": 0.00018
+    },
+    {
+     "main": "Chillax",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Sunflower",
+    "Notebook",
+    "Baseball"
+   ]
+  },
+  {
+   "id": "english-language:word-that-began-as-an-acronym",
+   "prompt": "Name a word that began as an acronym.",
+   "topic": "History of English",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Scuba",
+     "p": 0.16
+    },
+    {
+     "main": "Laser",
+     "p": 0.13
+    },
+    {
+     "main": "Radar",
+     "p": 0.12
+    },
+    {
+     "main": "Sonar",
+     "p": 0.1
+    },
+    {
+     "main": "NASA",
+     "p": 0.086
+    },
+    {
+     "main": "NATO",
+     "p": 0.074
+    },
+    {
+     "main": "Taser",
+     "p": 0.038
+    },
+    {
+     "main": "AIDS",
+     "p": 0.033
+    },
+    {
+     "main": "GIF",
+     "p": 0.03
+    },
+    {
+     "main": "PIN",
+     "p": 0.026
+    },
+    {
+     "main": "ASAP",
+     "p": 0.024
+    },
+    {
+     "main": "FAQ",
+     "p": 0.021
+    },
+    {
+     "main": "Snafu",
+     "p": 0.0019
+    },
+    {
+     "main": "AWOL",
+     "p": 0.0016
+    },
+    {
+     "main": "ZIP code",
+     "p": 0.0014
+    },
+    {
+     "main": "UNESCO",
+     "p": 0.0012
+    },
+    {
+     "main": "UNICEF",
+     "p": 0.0011
+    },
+    {
+     "main": "OPEC",
+     "p": 0.00094
+    },
+    {
+     "main": "Captcha",
+     "p": 0.00081
+    },
+    {
+     "main": "Gestapo",
+     "p": 0.00071
+    },
+    {
+     "main": "Amtrak",
+     "p": 0.00062
+    },
+    {
+     "main": "NIMBY",
+     "p": 0.00054
+    },
+    {
+     "main": "YOLO",
+     "p": 0.00047
+    },
+    {
+     "main": "FOMO",
+     "p": 0.00041
+    },
+    {
+     "main": "Fubar",
+     "p": 0.00035
+    },
+    {
+     "main": "SWAT",
+     "p": 0.00031
+    },
+    {
+     "main": "LOL",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Brunch",
+    "Smog",
+    "Motel"
+   ]
+  },
+  {
+   "id": "english-language:example-of-onomatopoeia",
+   "prompt": "Name an example of onomatopoeia.",
+   "topic": "Rhetoric",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Buzz",
+     "p": 0.16
+    },
+    {
+     "main": "Bang",
+     "p": 0.13
+    },
+    {
+     "main": "Boom",
+     "p": 0.12
+    },
+    {
+     "main": "Sizzle",
+     "p": 0.099
+    },
+    {
+     "main": "Hiss",
+     "p": 0.086
+    },
+    {
+     "main": "Splash",
+     "p": 0.074
+    },
+    {
+     "main": "Crash",
+     "p": 0.038
+    },
+    {
+     "main": "Meow",
+     "p": 0.033
+    },
+    {
+     "main": "Woof",
+     "p": 0.03
+    },
+    {
+     "main": "Moo",
+     "p": 0.026
+    },
+    {
+     "main": "Pop",
+     "p": 0.024
+    },
+    {
+     "main": "Click",
+     "p": 0.021
+    },
+    {
+     "main": "Tick-tock",
+     "p": 0.0019
+    },
+    {
+     "main": "Zoom",
+     "p": 0.0016
+    },
+    {
+     "main": "Whoosh",
+     "p": 0.0014
+    },
+    {
+     "main": "Thud",
+     "p": 0.0012
+    },
+    {
+     "main": "Drip",
+     "p": 0.0011
+    },
+    {
+     "main": "Crackle",
+     "p": 0.00094
+    },
+    {
+     "main": "Murmur",
+     "p": 0.00081
+    },
+    {
+     "main": "Cuckoo",
+     "p": 0.00071
+    },
+    {
+     "main": "Achoo",
+     "p": 0.00062
+    },
+    {
+     "main": "Honk",
+     "p": 0.00054
+    },
+    {
+     "main": "Vroom",
+     "p": 0.00047
+    },
+    {
+     "main": "Gurgle",
+     "p": 0.00041
+    },
+    {
+     "main": "Clang",
+     "p": 0.00035
+    },
+    {
+     "main": "Thump",
+     "p": 0.00031
+    },
+    {
+     "main": "Ding-dong",
+     "p": 0.00027
+    },
+    {
+     "main": "Oink",
+     "p": 0.00023
+    },
+    {
+     "main": "Plop",
+     "p": 0.0002
+    },
+    {
+     "main": "Squeak",
+     "p": 0.00018
+    },
+    {
+     "main": "Rattle",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Run",
+    "Blue",
+    "Happy"
+   ]
+  },
+  {
+   "id": "english-language:example-of-an-oxymoron",
+   "prompt": "Name an example of an oxymoron.",
+   "topic": "Rhetoric",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Jumbo shrimp",
+     "p": 0.16
+    },
+    {
+     "main": "Deafening silence",
+     "p": 0.13
+    },
+    {
+     "main": "Bittersweet",
+     "p": 0.12
+    },
+    {
+     "main": "Act naturally",
+     "p": 0.099
+    },
+    {
+     "main": "Original copy",
+     "p": 0.086
+    },
+    {
+     "main": "Open secret",
+     "p": 0.074
+    },
+    {
+     "main": "Pretty ugly",
+     "p": 0.038
+    },
+    {
+     "main": "Living dead",
+     "p": 0.033
+    },
+    {
+     "main": "Seriously funny",
+     "p": 0.03
+    },
+    {
+     "main": "Clearly confused",
+     "p": 0.026
+    },
+    {
+     "main": "Awfully good",
+     "p": 0.024
+    },
+    {
+     "main": "Small crowd",
+     "p": 0.021
+    },
+    {
+     "main": "Old news",
+     "p": 0.0019
+    },
+    {
+     "main": "Alone together",
+     "p": 0.0016
+    },
+    {
+     "main": "Minor crisis",
+     "p": 0.0014
+    },
+    {
+     "main": "Virtual reality",
+     "p": 0.0012
+    },
+    {
+     "main": "Sweet sorrow",
+     "p": 0.0011
+    },
+    {
+     "main": "Cruel kindness",
+     "p": 0.00094
+    },
+    {
+     "main": "Definite maybe",
+     "p": 0.00081
+    },
+    {
+     "main": "Organized chaos",
+     "p": 0.00071
+    },
+    {
+     "main": "Same difference",
+     "p": 0.00062
+    },
+    {
+     "main": "Found missing",
+     "p": 0.00054
+    },
+    {
+     "main": "Freezer burn",
+     "p": 0.00047
+    },
+    {
+     "main": "Civil war",
+     "p": 0.00041
+    },
+    {
+     "main": "Working vacation",
+     "p": 0.00035
+    },
+    {
+     "main": "Only choice",
+     "p": 0.00031
+    },
+    {
+     "main": "Random order",
+     "p": 0.00027
+    },
+    {
+     "main": "Exact estimate",
+     "p": 0.00023
+    },
+    {
+     "main": "Unbiased opinion",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Happy birthday",
+    "Red apple",
+    "Fast car"
+   ]
+  },
+  {
+   "id": "english-language:palindrome",
+   "prompt": "Name a palindrome.",
+   "topic": "Vocabulary",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Racecar",
+     "p": 0.16
+    },
+    {
+     "main": "Level",
+     "p": 0.13
+    },
+    {
+     "main": "Madam",
+     "p": 0.12
+    },
+    {
+     "main": "Kayak",
+     "p": 0.099
+    },
+    {
+     "main": "Radar",
+     "p": 0.086
+    },
+    {
+     "main": "Civic",
+     "p": 0.074
+    },
+    {
+     "main": "Noon",
+     "p": 0.038
+    },
+    {
+     "main": "Refer",
+     "p": 0.033
+    },
+    {
+     "main": "Rotor",
+     "p": 0.03
+    },
+    {
+     "main": "Mom",
+     "p": 0.026
+    },
+    {
+     "main": "Dad",
+     "p": 0.024
+    },
+    {
+     "main": "Wow",
+     "p": 0.021
+    },
+    {
+     "main": "Stats",
+     "p": 0.0019
+    },
+    {
+     "main": "Tenet",
+     "p": 0.0016
+    },
+    {
+     "main": "Deed",
+     "p": 0.0014
+    },
+    {
+     "main": "Peep",
+     "p": 0.0012
+    },
+    {
+     "main": "Pop",
+     "p": 0.0011
+    },
+    {
+     "main": "Redder",
+     "p": 0.00094
+    },
+    {
+     "main": "Rotator",
+     "p": 0.00081
+    },
+    {
+     "main": "Solos",
+     "p": 0.00071
+    },
+    {
+     "main": "Sagas",
+     "p": 0.00062
+    },
+    {
+     "main": "Reviver",
+     "p": 0.00054
+    },
+    {
+     "main": "Repaper",
+     "p": 0.00047
+    },
+    {
+     "main": "Malayalam",
+     "p": 0.00041
+    },
+    {
+     "main": "Hannah",
+     "p": 0.00035
+    },
+    {
+     "main": "Bob",
+     "p": 0.00031
+    },
+    {
+     "main": "A man, a plan, a canal: Panama",
+     "p": 0.00027
+    },
+    {
+     "main": "Never odd or even",
+     "p": 0.00023
+    },
+    {
+     "main": "Step on no pets",
+     "p": 0.0002
+    },
+    {
+     "main": "Was it a car or a cat I saw?",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Banana",
+    "Apple",
+    "Table"
+   ]
+  },
+  {
+   "id": "english-language:collective-noun-for-a-group-of-animals",
+   "prompt": "Name a collective noun for a group of animals.",
+   "topic": "Vocabulary",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Pride",
+     "p": 0.16
+    },
+    {
+     "main": "Flock",
+     "p": 0.13
+    },
+    {
+     "main": "Herd",
+     "p": 0.12
+    },
+    {
+     "main": "Pack",
+     "p": 0.099
+    },
+    {
+     "main": "School",
+     "p": 0.086
+    },
+    {
+     "main": "Swarm",
+     "p": 0.074
+    },
+    {
+     "main": "Murder",
+     "p": 0.038
+    },
+    {
+     "main": "Gaggle",
+     "p": 0.033
+    },
+    {
+     "main": "Pod",
+     "p": 0.03
+    },
+    {
+     "main": "Colony",
+     "p": 0.026
+    },
+    {
+     "main": "Troop",
+     "p": 0.024
+    },
+    {
+     "main": "Litter",
+     "p": 0.021
+    },
+    {
+     "main": "Parliament",
+     "p": 0.0019
+    },
+    {
+     "main": "Flamboyance",
+     "p": 0.0016
+    },
+    {
+     "main": "Crash",
+     "p": 0.0014
+    },
+    {
+     "main": "Business",
+     "p": 0.0012
+    },
+    {
+     "main": "Tower",
+     "p": 0.0011
+    },
+    {
+     "main": "Bloat",
+     "p": 0.00094
+    },
+    {
+     "main": "Exaltation",
+     "p": 0.00081
+    },
+    {
+     "main": "Murmuration",
+     "p": 0.00071
+    },
+    {
+     "main": "Bevy",
+     "p": 0.00062
+    },
+    {
+     "main": "Clowder",
+     "p": 0.00054
+    },
+    {
+     "main": "Skulk",
+     "p": 0.00047
+    },
+    {
+     "main": "Shrewdness",
+     "p": 0.00041
+    },
+    {
+     "main": "Unkindness",
+     "p": 0.00035
+    },
+    {
+     "main": "Congregation",
+     "p": 0.00031
+    },
+    {
+     "main": "Drove",
+     "p": 0.00027
+    },
+    {
+     "main": "Brood",
+     "p": 0.00023
+    },
+    {
+     "main": "Kindle",
+     "p": 0.0002
+    },
+    {
+     "main": "Romp",
+     "p": 0.00018
+    },
+    {
+     "main": "Gam",
+     "p": 0.00015
+    },
+    {
+     "main": "Covey",
+     "p": 0.00013
+    }
+   ],
+   "decoys": [
+    "Bunch",
+    "Group",
+    "Crowd"
+   ]
+  },
+  {
+   "id": "english-language:word-with-a-silent-letter",
+   "prompt": "Name a word with a silent letter.",
+   "topic": "Mechanics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Knight",
+     "p": 0.16
+    },
+    {
+     "main": "Knife",
+     "p": 0.13
+    },
+    {
+     "main": "Know",
+     "p": 0.12
+    },
+    {
+     "main": "Write",
+     "p": 0.099
+    },
+    {
+     "main": "Gnome",
+     "p": 0.086
+    },
+    {
+     "main": "Honest",
+     "p": 0.074
+    },
+    {
+     "main": "Hour",
+     "p": 0.038
+    },
+    {
+     "main": "Lamb",
+     "p": 0.033
+    },
+    {
+     "main": "Comb",
+     "p": 0.03
+    },
+    {
+     "main": "Thumb",
+     "p": 0.026
+    },
+    {
+     "main": "Island",
+     "p": 0.024
+    },
+    {
+     "main": "Listen",
+     "p": 0.021
+    },
+    {
+     "main": "Psychology",
+     "p": 0.0019
+    },
+    {
+     "main": "Wrist",
+     "p": 0.0016
+    },
+    {
+     "main": "Debt",
+     "p": 0.0014
+    },
+    {
+     "main": "Castle",
+     "p": 0.0012
+    },
+    {
+     "main": "Salmon",
+     "p": 0.0011
+    },
+    {
+     "main": "Receipt",
+     "p": 0.00094
+    },
+    {
+     "main": "Ballet",
+     "p": 0.00081
+    },
+    {
+     "main": "Plumber",
+     "p": 0.00071
+    },
+    {
+     "main": "Autumn",
+     "p": 0.00062
+    },
+    {
+     "main": "Column",
+     "p": 0.00054
+    },
+    {
+     "main": "Hymn",
+     "p": 0.00047
+    },
+    {
+     "main": "Subtle",
+     "p": 0.00041
+    },
+    {
+     "main": "Doubt",
+     "p": 0.00035
+    },
+    {
+     "main": "Wednesday",
+     "p": 0.00031
+    },
+    {
+     "main": "Knee",
+     "p": 0.00027
+    },
+    {
+     "main": "Ghost",
+     "p": 0.00023
+    },
+    {
+     "main": "Whistle",
+     "p": 0.0002
+    },
+    {
+     "main": "Sword",
+     "p": 0.00018
+    },
+    {
+     "main": "Pneumonia",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Cat",
+    "Dog",
+    "Sun"
+   ]
+  },
+  {
+   "id": "english-language:english-contraction",
+   "prompt": "Name an English contraction.",
+   "topic": "Mechanics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Can't",
+     "p": 0.16
+    },
+    {
+     "main": "Won't",
+     "p": 0.13
+    },
+    {
+     "main": "Don't",
+     "p": 0.12
+    },
+    {
+     "main": "Isn't",
+     "p": 0.099
+    },
+    {
+     "main": "It's",
+     "p": 0.086
+    },
+    {
+     "main": "I'm",
+     "p": 0.074
+    },
+    {
+     "main": "You're",
+     "p": 0.038
+    },
+    {
+     "main": "They're",
+     "p": 0.033
+    },
+    {
+     "main": "We've",
+     "p": 0.03
+    },
+    {
+     "main": "Shouldn't",
+     "p": 0.026
+    },
+    {
+     "main": "Couldn't",
+     "p": 0.024
+    },
+    {
+     "main": "Wouldn't",
+     "p": 0.021
+    },
+    {
+     "main": "I'll",
+     "p": 0.0019
+    },
+    {
+     "main": "She'd",
+     "p": 0.0016
+    },
+    {
+     "main": "Let's",
+     "p": 0.0014
+    },
+    {
+     "main": "Ain't",
+     "p": 0.0012
+    },
+    {
+     "main": "Y'all",
+     "p": 0.0011
+    },
+    {
+     "main": "O'clock",
+     "p": 0.00094
+    },
+    {
+     "main": "Aren't",
+     "p": 0.00081
+    },
+    {
+     "main": "Hasn't",
+     "p": 0.00071
+    },
+    {
+     "main": "Haven't",
+     "p": 0.00062
+    },
+    {
+     "main": "Mustn't",
+     "p": 0.00054
+    },
+    {
+     "main": "Needn't",
+     "p": 0.00047
+    },
+    {
+     "main": "Who's",
+     "p": 0.00041
+    },
+    {
+     "main": "That's",
+     "p": 0.00035
+    },
+    {
+     "main": "Didn't",
+     "p": 0.00031
+    },
+    {
+     "main": "Wasn't",
+     "p": 0.00027
+    },
+    {
+     "main": "Weren't",
+     "p": 0.00023
+    },
+    {
+     "main": "He's",
+     "p": 0.0002
+    },
+    {
+     "main": "We're",
+     "p": 0.00018
+    },
+    {
+     "main": "Doesn't",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Gonna",
+    "Wanna",
+    "Gotta"
+   ]
+  },
+  {
+   "id": "english-language:abbreviation-used-in-writing",
+   "prompt": "Name an abbreviation used in writing.",
+   "topic": "Mechanics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "e.g.",
+     "p": 0.16
+    },
+    {
+     "main": "i.e.",
+     "p": 0.13
+    },
+    {
+     "main": "etc.",
+     "p": 0.12
+    },
+    {
+     "main": "P.S.",
+     "p": 0.099
+    },
+    {
+     "main": "Dr.",
+     "p": 0.086
+    },
+    {
+     "main": "Mr.",
+     "p": 0.074
+    },
+    {
+     "main": "Mrs.",
+     "p": 0.038
+    },
+    {
+     "main": "Ms.",
+     "p": 0.033
+    },
+    {
+     "main": "Jr.",
+     "p": 0.03
+    },
+    {
+     "main": "a.m.",
+     "p": 0.026
+    },
+    {
+     "main": "p.m.",
+     "p": 0.024
+    },
+    {
+     "main": "vs.",
+     "p": 0.021
+    },
+    {
+     "main": "et al.",
+     "p": 0.0019
+    },
+    {
+     "main": "ibid.",
+     "p": 0.0016
+    },
+    {
+     "main": "cf.",
+     "p": 0.0014
+    },
+    {
+     "main": "viz.",
+     "p": 0.0012
+    },
+    {
+     "main": "N.B.",
+     "p": 0.0011
+    },
+    {
+     "main": "approx.",
+     "p": 0.00094
+    },
+    {
+     "main": "misc.",
+     "p": 0.00081
+    },
+    {
+     "main": "dept.",
+     "p": 0.00071
+    },
+    {
+     "main": "est.",
+     "p": 0.00062
+    },
+    {
+     "main": "RSVP",
+     "p": 0.00054
+    },
+    {
+     "main": "Sr.",
+     "p": 0.00047
+    },
+    {
+     "main": "St.",
+     "p": 0.00041
+    },
+    {
+     "main": "Ave.",
+     "p": 0.00035
+    },
+    {
+     "main": "Prof.",
+     "p": 0.00031
+    },
+    {
+     "main": "Corp.",
+     "p": 0.00027
+    },
+    {
+     "main": "Inc.",
+     "p": 0.00023
+    },
+    {
+     "main": "ca.",
+     "p": 0.0002
+    },
+    {
+     "main": "op. cit.",
+     "p": 0.00018
+    },
+    {
+     "main": "No.",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "LOL",
+    "OMG",
+    "BRB"
+   ]
+  },
+  {
+   "id": "english-language:latin-phrase-used-in-english",
+   "prompt": "Name a Latin phrase used in English.",
+   "topic": "History of English",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Carpe diem",
+     "p": 0.16
+    },
+    {
+     "main": "Status quo",
+     "p": 0.13
+    },
+    {
+     "main": "Vice versa",
+     "p": 0.12
+    },
+    {
+     "main": "Et cetera",
+     "p": 0.099
+    },
+    {
+     "main": "Per se",
+     "p": 0.086
+    },
+    {
+     "main": "Ad hoc",
+     "p": 0.074
+    },
+    {
+     "main": "Bona fide",
+     "p": 0.038
+    },
+    {
+     "main": "De facto",
+     "p": 0.033
+    },
+    {
+     "main": "Quid pro quo",
+     "p": 0.03
+    },
+    {
+     "main": "Alma mater",
+     "p": 0.026
+    },
+    {
+     "main": "Mea culpa",
+     "p": 0.024
+    },
+    {
+     "main": "Pro bono",
+     "p": 0.021
+    },
+    {
+     "main": "Ad nauseam",
+     "p": 0.0019
+    },
+    {
+     "main": "Persona non grata",
+     "p": 0.0016
+    },
+    {
+     "main": "Terra firma",
+     "p": 0.0014
+    },
+    {
+     "main": "Alter ego",
+     "p": 0.0012
+    },
+    {
+     "main": "Magnum opus",
+     "p": 0.0011
+    },
+    {
+     "main": "In situ",
+     "p": 0.00094
+    },
+    {
+     "main": "Verbatim",
+     "p": 0.00081
+    },
+    {
+     "main": "Curriculum vitae",
+     "p": 0.00071
+    },
+    {
+     "main": "Ex post facto",
+     "p": 0.00062
+    },
+    {
+     "main": "Habeas corpus",
+     "p": 0.00054
+    },
+    {
+     "main": "Sine qua non",
+     "p": 0.00047
+    },
+    {
+     "main": "Tabula rasa",
+     "p": 0.00041
+    },
+    {
+     "main": "Caveat emptor",
+     "p": 0.00035
+    },
+    {
+     "main": "E pluribus unum",
+     "p": 0.00031
+    },
+    {
+     "main": "Veni, vidi, vici",
+     "p": 0.00027
+    },
+    {
+     "main": "Ad infinitum",
+     "p": 0.00023
+    },
+    {
+     "main": "In memoriam",
+     "p": 0.0002
+    },
+    {
+     "main": "Non sequitur",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Déjà vu",
+    "Faux pas",
+    "Rendezvous"
+   ]
+  },
+  {
+   "id": "english-language:french-phrase-used-in-english",
+   "prompt": "Name a French phrase used in English.",
+   "topic": "History of English",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Déjà vu",
+     "p": 0.16
+    },
+    {
+     "main": "Faux pas",
+     "p": 0.13
+    },
+    {
+     "main": "Rendezvous",
+     "p": 0.12
+    },
+    {
+     "main": "Bon appétit",
+     "p": 0.099
+    },
+    {
+     "main": "Coup d'état",
+     "p": 0.086
+    },
+    {
+     "main": "C'est la vie",
+     "p": 0.074
+    },
+    {
+     "main": "Joie de vivre",
+     "p": 0.038
+    },
+    {
+     "main": "Avant-garde",
+     "p": 0.033
+    },
+    {
+     "main": "Je ne sais quoi",
+     "p": 0.03
+    },
+    {
+     "main": "Laissez-faire",
+     "p": 0.026
+    },
+    {
+     "main": "Raison d'être",
+     "p": 0.024
+    },
+    {
+     "main": "À la carte",
+     "p": 0.021
+    },
+    {
+     "main": "Tête-à-tête",
+     "p": 0.0019
+    },
+    {
+     "main": "Femme fatale",
+     "p": 0.0016
+    },
+    {
+     "main": "Nouveau riche",
+     "p": 0.0014
+    },
+    {
+     "main": "Carte blanche",
+     "p": 0.0012
+    },
+    {
+     "main": "Double entendre",
+     "p": 0.0011
+    },
+    {
+     "main": "Esprit de corps",
+     "p": 0.00094
+    },
+    {
+     "main": "Fait accompli",
+     "p": 0.00081
+    },
+    {
+     "main": "Savoir-faire",
+     "p": 0.00071
+    },
+    {
+     "main": "Cul-de-sac",
+     "p": 0.00062
+    },
+    {
+     "main": "Haute couture",
+     "p": 0.00054
+    },
+    {
+     "main": "Crème de la crème",
+     "p": 0.00047
+    },
+    {
+     "main": "Bon voyage",
+     "p": 0.00041
+    },
+    {
+     "main": "Film noir",
+     "p": 0.00035
+    },
+    {
+     "main": "Hors d'oeuvre",
+     "p": 0.00031
+    },
+    {
+     "main": "Pièce de résistance",
+     "p": 0.00027
+    },
+    {
+     "main": "Vis-à-vis",
+     "p": 0.00023
+    },
+    {
+     "main": "Enfant terrible",
+     "p": 0.0002
+    },
+    {
+     "main": "Objet d'art",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Carpe diem",
+    "Status quo",
+    "Bona fide"
+   ]
+  },
+  {
+   "id": "english-language:event-or-milestone-in-the-history-of",
+   "prompt": "Name an event or milestone in the history of the English language.",
+   "topic": "History of English",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Norman Conquest",
+     "p": 0.16
+    },
+    {
+     "main": "Great Vowel Shift",
+     "p": 0.13
+    },
+    {
+     "main": "Old English",
+     "p": 0.12
+    },
+    {
+     "main": "Middle English",
+     "p": 0.1
+    },
+    {
+     "main": "Beowulf",
+     "p": 0.086
+    },
+    {
+     "main": "The Canterbury Tales",
+     "p": 0.074
+    },
+    {
+     "main": "Anglo-Saxon settlement",
+     "p": 0.038
+    },
+    {
+     "main": "Viking invasions",
+     "p": 0.033
+    },
+    {
+     "main": "Printing press",
+     "p": 0.03
+    },
+    {
+     "main": "King James Bible",
+     "p": 0.026
+    },
+    {
+     "main": "Samuel Johnson's Dictionary",
+     "p": 0.024
+    },
+    {
+     "main": "Oxford English Dictionary",
+     "p": 0.021
+    },
+    {
+     "main": "William Caxton",
+     "p": 0.0019
+    },
+    {
+     "main": "Geoffrey Chaucer",
+     "p": 0.0016
+    },
+    {
+     "main": "Early Modern English",
+     "p": 0.0014
+    },
+    {
+     "main": "Shakespeare's coinages",
+     "p": 0.0012
+    },
+    {
+     "main": "Webster's Dictionary",
+     "p": 0.0011
+    },
+    {
+     "main": "Runes",
+     "p": 0.00094
+    },
+    {
+     "main": "Thorn letter",
+     "p": 0.00081
+    },
+    {
+     "main": "Wycliffe Bible",
+     "p": 0.00071
+    },
+    {
+     "main": "Old Norse influence",
+     "p": 0.00062
+    },
+    {
+     "main": "Danelaw",
+     "p": 0.00054
+    },
+    {
+     "main": "Latin borrowings in the Renaissance",
+     "p": 0.00047
+    },
+    {
+     "main": "Inkhorn controversy",
+     "p": 0.00041
+    },
+    {
+     "main": "British Empire spread",
+     "p": 0.00035
+    },
+    {
+     "main": "American English",
+     "p": 0.00031
+    },
+    {
+     "main": "Internet English",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "French Revolution",
+    "Fall of Rome",
+    "Moon landing"
+   ]
+  },
+  {
+   "id": "english-language:word-first-recorded-in-shakespeares-works",
+   "prompt": "Name a word first recorded in Shakespeare's works.",
+   "topic": "History of English",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Eyeball",
+     "p": 0.16
+    },
+    {
+     "main": "Swagger",
+     "p": 0.13
+    },
+    {
+     "main": "Bedroom",
+     "p": 0.12
+    },
+    {
+     "main": "Lonely",
+     "p": 0.099
+    },
+    {
+     "main": "Fashionable",
+     "p": 0.086
+    },
+    {
+     "main": "Assassination",
+     "p": 0.074
+    },
+    {
+     "main": "Addiction",
+     "p": 0.038
+    },
+    {
+     "main": "Bedazzled",
+     "p": 0.033
+    },
+    {
+     "main": "Gossip",
+     "p": 0.03
+    },
+    {
+     "main": "Majestic",
+     "p": 0.026
+    },
+    {
+     "main": "Uncomfortable",
+     "p": 0.024
+    },
+    {
+     "main": "Dwindle",
+     "p": 0.021
+    },
+    {
+     "main": "Obscene",
+     "p": 0.0019
+    },
+    {
+     "main": "Fixture",
+     "p": 0.0016
+    },
+    {
+     "main": "Generous",
+     "p": 0.0014
+    },
+    {
+     "main": "Gloomy",
+     "p": 0.0012
+    },
+    {
+     "main": "Laughable",
+     "p": 0.0011
+    },
+    {
+     "main": "Lackluster",
+     "p": 0.00094
+    },
+    {
+     "main": "Bandit",
+     "p": 0.00081
+    },
+    {
+     "main": "Critic",
+     "p": 0.00071
+    },
+    {
+     "main": "Eventful",
+     "p": 0.00062
+    },
+    {
+     "main": "Hot-blooded",
+     "p": 0.00054
+    },
+    {
+     "main": "Puke",
+     "p": 0.00047
+    },
+    {
+     "main": "Zany",
+     "p": 0.00041
+    },
+    {
+     "main": "Mountaineer",
+     "p": 0.00035
+    },
+    {
+     "main": "Unreal",
+     "p": 0.00031
+    },
+    {
+     "main": "Manager",
+     "p": 0.00027
+    },
+    {
+     "main": "Moonbeam",
+     "p": 0.00023
+    },
+    {
+     "main": "Rant",
+     "p": 0.0002
+    },
+    {
+     "main": "Skim milk",
+     "p": 0.00018
+    },
+    {
+     "main": "Torture",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Television",
+    "Internet",
+    "Selfie"
+   ]
+  },
+  {
+   "id": "english-language:term-for-a-variety-or-register-of",
+   "prompt": "Name a term for a variety or register of English.",
+   "topic": "History of English",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Dialect",
+     "p": 0.16
+    },
+    {
+     "main": "Accent",
+     "p": 0.13
+    },
+    {
+     "main": "Slang",
+     "p": 0.12
+    },
+    {
+     "main": "Jargon",
+     "p": 0.1
+    },
+    {
+     "main": "Standard English",
+     "p": 0.086
+    },
+    {
+     "main": "Vernacular",
+     "p": 0.074
+    },
+    {
+     "main": "Idiolect",
+     "p": 0.038
+    },
+    {
+     "main": "Register",
+     "p": 0.033
+    },
+    {
+     "main": "Pidgin",
+     "p": 0.03
+    },
+    {
+     "main": "Creole",
+     "p": 0.026
+    },
+    {
+     "main": "Lingua franca",
+     "p": 0.024
+    },
+    {
+     "main": "Code-switching",
+     "p": 0.021
+    },
+    {
+     "main": "Received Pronunciation",
+     "p": 0.0019
+    },
+    {
+     "main": "African American Vernacular English",
+     "p": 0.0016
+    },
+    {
+     "main": "Southern American English",
+     "p": 0.0014
+    },
+    {
+     "main": "Appalachian English",
+     "p": 0.0012
+    },
+    {
+     "main": "Cockney",
+     "p": 0.0011
+    },
+    {
+     "main": "Scots",
+     "p": 0.00094
+    },
+    {
+     "main": "Hiberno-English",
+     "p": 0.00081
+    },
+    {
+     "main": "Singlish",
+     "p": 0.00071
+    },
+    {
+     "main": "Australian English",
+     "p": 0.00062
+    },
+    {
+     "main": "Indian English",
+     "p": 0.00054
+    },
+    {
+     "main": "Patois",
+     "p": 0.00047
+    },
+    {
+     "main": "Argot",
+     "p": 0.00041
+    },
+    {
+     "main": "Cant",
+     "p": 0.00035
+    },
+    {
+     "main": "Colloquial English",
+     "p": 0.00031
+    },
+    {
+     "main": "General American",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Esperanto",
+    "Latin",
+    "Sanskrit"
+   ]
+  },
+  {
+   "id": "english-language:british-english-word-that-differs-from-american",
+   "prompt": "Name a British English word that differs from American English.",
+   "topic": "History of English",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Lorry",
+     "p": 0.16
+    },
+    {
+     "main": "Flat",
+     "p": 0.13
+    },
+    {
+     "main": "Biscuit",
+     "p": 0.12
+    },
+    {
+     "main": "Lift",
+     "p": 0.099
+    },
+    {
+     "main": "Queue",
+     "p": 0.086
+    },
+    {
+     "main": "Petrol",
+     "p": 0.074
+    },
+    {
+     "main": "Crisps",
+     "p": 0.038
+    },
+    {
+     "main": "Boot",
+     "p": 0.033
+    },
+    {
+     "main": "Bonnet",
+     "p": 0.03
+    },
+    {
+     "main": "Holiday",
+     "p": 0.026
+    },
+    {
+     "main": "Rubbish",
+     "p": 0.024
+    },
+    {
+     "main": "Trousers",
+     "p": 0.021
+    },
+    {
+     "main": "Jumper",
+     "p": 0.0019
+    },
+    {
+     "main": "Nappy",
+     "p": 0.0016
+    },
+    {
+     "main": "Torch",
+     "p": 0.0014
+    },
+    {
+     "main": "Mobile",
+     "p": 0.0012
+    },
+    {
+     "main": "Autumn",
+     "p": 0.0011
+    },
+    {
+     "main": "Pram",
+     "p": 0.00094
+    },
+    {
+     "main": "Motorway",
+     "p": 0.00081
+    },
+    {
+     "main": "Aubergine",
+     "p": 0.00071
+    },
+    {
+     "main": "Courgette",
+     "p": 0.00062
+    },
+    {
+     "main": "Sweets",
+     "p": 0.00054
+    },
+    {
+     "main": "Chemist",
+     "p": 0.00047
+    },
+    {
+     "main": "Postcode",
+     "p": 0.00041
+    },
+    {
+     "main": "Dustbin",
+     "p": 0.00035
+    },
+    {
+     "main": "Fortnight",
+     "p": 0.00031
+    },
+    {
+     "main": "Loo",
+     "p": 0.00027
+    },
+    {
+     "main": "Cheers",
+     "p": 0.00023
+    },
+    {
+     "main": "Trainers",
+     "p": 0.0002
+    },
+    {
+     "main": "Football",
+     "p": 0.00018
+    },
+    {
+     "main": "Car park",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Truck",
+    "Apartment",
+    "Elevator"
+   ]
+  },
+  {
+   "id": "english-language:stage-of-the-writing-process",
+   "prompt": "Name a stage of the writing process.",
+   "topic": "Composition",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Brainstorming",
+     "p": 0.16
+    },
+    {
+     "main": "Outlining",
+     "p": 0.13
+    },
+    {
+     "main": "Drafting",
+     "p": 0.12
+    },
+    {
+     "main": "Revising",
+     "p": 0.1
+    },
+    {
+     "main": "Editing",
+     "p": 0.086
+    },
+    {
+     "main": "Proofreading",
+     "p": 0.074
+    },
+    {
+     "main": "Prewriting",
+     "p": 0.038
+    },
+    {
+     "main": "Freewriting",
+     "p": 0.033
+    },
+    {
+     "main": "Research",
+     "p": 0.03
+    },
+    {
+     "main": "Peer review",
+     "p": 0.026
+    },
+    {
+     "main": "Publishing",
+     "p": 0.024
+    },
+    {
+     "main": "Planning",
+     "p": 0.021
+    },
+    {
+     "main": "Clustering",
+     "p": 0.0019
+    },
+    {
+     "main": "Mind mapping",
+     "p": 0.0016
+    },
+    {
+     "main": "Conferencing",
+     "p": 0.0014
+    },
+    {
+     "main": "Rough draft",
+     "p": 0.0012
+    },
+    {
+     "main": "Final draft",
+     "p": 0.0011
+    },
+    {
+     "main": "Thesis development",
+     "p": 0.00094
+    },
+    {
+     "main": "Reverse outlining",
+     "p": 0.00081
+    },
+    {
+     "main": "Reading aloud",
+     "p": 0.00071
+    },
+    {
+     "main": "Feedback",
+     "p": 0.00062
+    },
+    {
+     "main": "Rewriting",
+     "p": 0.00054
+    },
+    {
+     "main": "Polishing",
+     "p": 0.00047
+    },
+    {
+     "main": "Submitting",
+     "p": 0.00041
+    },
+    {
+     "main": "Reflection",
+     "p": 0.00035
+    },
+    {
+     "main": "Gathering evidence",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Plagiarizing",
+    "Skimming",
+    "Copying"
+   ]
+  },
+  {
+   "id": "english-language:strategy-for-writing-a-strong-conclusion",
+   "prompt": "Name a strategy for writing a strong conclusion.",
+   "topic": "Composition",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Restate the thesis",
+     "p": 0.16
+    },
+    {
+     "main": "Call to action",
+     "p": 0.13
+    },
+    {
+     "main": "Answer \"so what?\"",
+     "p": 0.12
+    },
+    {
+     "main": "Summarize main points",
+     "p": 0.1
+    },
+    {
+     "main": "Return to the opening",
+     "p": 0.086
+    },
+    {
+     "main": "End with a question",
+     "p": 0.074
+    },
+    {
+     "main": "Broader implications",
+     "p": 0.038
+    },
+    {
+     "main": "Look to the future",
+     "p": 0.033
+    },
+    {
+     "main": "Final quotation",
+     "p": 0.03
+    },
+    {
+     "main": "Circle back to an anecdote",
+     "p": 0.027
+    },
+    {
+     "main": "Offer a solution",
+     "p": 0.024
+    },
+    {
+     "main": "Echo the title",
+     "p": 0.021
+    },
+    {
+     "main": "Warning of consequences",
+     "p": 0.0019
+    },
+    {
+     "main": "Personal reflection",
+     "p": 0.0016
+    },
+    {
+     "main": "Vivid image",
+     "p": 0.0014
+    },
+    {
+     "main": "Prediction",
+     "p": 0.0012
+    },
+    {
+     "main": "Recommendation",
+     "p": 0.0011
+    },
+    {
+     "main": "Connect to a larger issue",
+     "p": 0.00094
+    },
+    {
+     "main": "Leave a lasting impression",
+     "p": 0.00082
+    },
+    {
+     "main": "Avoid new evidence",
+     "p": 0.00071
+    },
+    {
+     "main": "Clincher sentence",
+     "p": 0.00062
+    },
+    {
+     "main": "Synthesis rather than summary",
+     "p": 0.00054
+    },
+    {
+     "main": "Ironic twist",
+     "p": 0.00047
+    },
+    {
+     "main": "Memorable final line",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Hook",
+    "Thesis statement",
+    "Topic sentence"
+   ]
+  },
+  {
+   "id": "english-language:way-statistics-can-mislead-readers",
+   "prompt": "Name a way statistics can mislead readers.",
+   "topic": "Argument",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Cherry-picking",
+     "p": 0.16
+    },
+    {
+     "main": "Small sample size",
+     "p": 0.13
+    },
+    {
+     "main": "Correlation mistaken for causation",
+     "p": 0.12
+    },
+    {
+     "main": "Misleading graph",
+     "p": 0.1
+    },
+    {
+     "main": "Truncated axis",
+     "p": 0.086
+    },
+    {
+     "main": "Biased sample",
+     "p": 0.074
+    },
+    {
+     "main": "Survivorship bias",
+     "p": 0.038
+    },
+    {
+     "main": "Selection bias",
+     "p": 0.033
+    },
+    {
+     "main": "Average hiding spread",
+     "p": 0.03
+    },
+    {
+     "main": "Percentages without a base",
+     "p": 0.026
+    },
+    {
+     "main": "Simpson's paradox",
+     "p": 0.024
+    },
+    {
+     "main": "Leading survey questions",
+     "p": 0.021
+    },
+    {
+     "main": "Mean versus median",
+     "p": 0.0019
+    },
+    {
+     "main": "Relative versus absolute risk",
+     "p": 0.0016
+    },
+    {
+     "main": "Base rate neglect",
+     "p": 0.0014
+    },
+    {
+     "main": "Data dredging",
+     "p": 0.0012
+    },
+    {
+     "main": "P-hacking",
+     "p": 0.0011
+    },
+    {
+     "main": "Outliers",
+     "p": 0.00094
+    },
+    {
+     "main": "Cumulative charts",
+     "p": 0.00081
+    },
+    {
+     "main": "Dual axes",
+     "p": 0.00071
+    },
+    {
+     "main": "Omitted variable",
+     "p": 0.00062
+    },
+    {
+     "main": "Extrapolation",
+     "p": 0.00054
+    },
+    {
+     "main": "Precision bias",
+     "p": 0.00047
+    },
+    {
+     "main": "Unrepresentative baseline",
+     "p": 0.00041
+    },
+    {
+     "main": "Self-reported data",
+     "p": 0.00035
+    },
+    {
+     "main": "Margin of error ignored",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Peer review",
+    "Random sampling",
+    "Replication"
+   ]
+  },
+  {
+   "id": "english-language:term-from-media-literacy",
+   "prompt": "Name a term from media literacy.",
+   "topic": "Argument",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Misinformation",
+     "p": 0.16
+    },
+    {
+     "main": "Disinformation",
+     "p": 0.13
+    },
+    {
+     "main": "Fake news",
+     "p": 0.12
+    },
+    {
+     "main": "Clickbait",
+     "p": 0.1
+    },
+    {
+     "main": "Deepfake",
+     "p": 0.086
+    },
+    {
+     "main": "Fact-checking",
+     "p": 0.074
+    },
+    {
+     "main": "Propaganda",
+     "p": 0.038
+    },
+    {
+     "main": "Echo chamber",
+     "p": 0.033
+    },
+    {
+     "main": "Filter bubble",
+     "p": 0.03
+    },
+    {
+     "main": "Bias",
+     "p": 0.026
+    },
+    {
+     "main": "Sponsored content",
+     "p": 0.024
+    },
+    {
+     "main": "Lateral reading",
+     "p": 0.021
+    },
+    {
+     "main": "Malinformation",
+     "p": 0.0019
+    },
+    {
+     "main": "Native advertising",
+     "p": 0.0016
+    },
+    {
+     "main": "Astroturfing",
+     "p": 0.0014
+    },
+    {
+     "main": "Bots",
+     "p": 0.0012
+    },
+    {
+     "main": "Source credibility",
+     "p": 0.0011
+    },
+    {
+     "main": "Satire",
+     "p": 0.00094
+    },
+    {
+     "main": "Hoax",
+     "p": 0.00081
+    },
+    {
+     "main": "Doctored photo",
+     "p": 0.00071
+    },
+    {
+     "main": "Out-of-context quote",
+     "p": 0.00062
+    },
+    {
+     "main": "Algorithm",
+     "p": 0.00054
+    },
+    {
+     "main": "SIFT method",
+     "p": 0.00047
+    },
+    {
+     "main": "Primary source",
+     "p": 0.00041
+    },
+    {
+     "main": "Headline framing",
+     "p": 0.00035
+    },
+    {
+     "main": "Reverse image search",
+     "p": 0.00031
+    },
+    {
+     "main": "Conspiracy theory",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Thesis statement",
+    "Iambic pentameter",
+    "Sonnet"
+   ]
+  },
+  {
+   "id": "english-language:cognitive-bias-that-affects-reasoning",
+   "prompt": "Name a cognitive bias that affects reasoning.",
+   "topic": "Argument",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Confirmation bias",
+     "p": 0.16
+    },
+    {
+     "main": "Anchoring",
+     "p": 0.13
+    },
+    {
+     "main": "Availability heuristic",
+     "p": 0.12
+    },
+    {
+     "main": "Hindsight bias",
+     "p": 0.1
+    },
+    {
+     "main": "Dunning-Kruger effect",
+     "p": 0.086
+    },
+    {
+     "main": "Groupthink",
+     "p": 0.074
+    },
+    {
+     "main": "Halo effect",
+     "p": 0.038
+    },
+    {
+     "main": "Framing effect",
+     "p": 0.033
+    },
+    {
+     "main": "Sunk cost fallacy",
+     "p": 0.03
+    },
+    {
+     "main": "Self-serving bias",
+     "p": 0.026
+    },
+    {
+     "main": "Status quo bias",
+     "p": 0.024
+    },
+    {
+     "main": "Negativity bias",
+     "p": 0.021
+    },
+    {
+     "main": "Optimism bias",
+     "p": 0.0019
+    },
+    {
+     "main": "Fundamental attribution error",
+     "p": 0.0016
+    },
+    {
+     "main": "In-group bias",
+     "p": 0.0014
+    },
+    {
+     "main": "Recency bias",
+     "p": 0.0012
+    },
+    {
+     "main": "Bandwagon effect",
+     "p": 0.0011
+    },
+    {
+     "main": "Backfire effect",
+     "p": 0.00094
+    },
+    {
+     "main": "Belief perseverance",
+     "p": 0.00081
+    },
+    {
+     "main": "Overconfidence",
+     "p": 0.00071
+    },
+    {
+     "main": "Illusory correlation",
+     "p": 0.00062
+    },
+    {
+     "main": "Gambler's fallacy",
+     "p": 0.00054
+    },
+    {
+     "main": "Mere exposure effect",
+     "p": 0.00047
+    },
+    {
+     "main": "Choice-supportive bias",
+     "p": 0.00041
+    },
+    {
+     "main": "Projection bias",
+     "p": 0.00035
+    },
+    {
+     "main": "Authority bias",
+     "p": 0.00031
+    },
+    {
+     "main": "Spotlight effect",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Photosynthesis",
+    "Thesis",
+    "Iambic pentameter"
+   ]
+  },
+  {
+   "id": "english-language:famous-letter-open-letter-or-pamphlet",
+   "prompt": "Name a famous letter, open letter, or pamphlet.",
+   "topic": "Historical Rhetoric",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Common Sense",
+     "p": 0.16
+    },
+    {
+     "main": "J'accuse",
+     "p": 0.13
+    },
+    {
+     "main": "The American Crisis",
+     "aliases": [
+      "The Crisis"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Yes, Virginia, There Is a Santa Claus",
+     "p": 0.1
+    },
+    {
+     "main": "The Federalist Papers",
+     "p": 0.086
+    },
+    {
+     "main": "Ninety-five Theses",
+     "p": 0.074
+    },
+    {
+     "main": "Remember the Ladies",
+     "p": 0.038
+    },
+    {
+     "main": "Letters from an American Farmer",
+     "p": 0.033
+    },
+    {
+     "main": "A Vindication of the Rights of Woman",
+     "p": 0.03
+    },
+    {
+     "main": "Areopagitica",
+     "p": 0.026
+    },
+    {
+     "main": "The Communist Manifesto",
+     "p": 0.024
+    },
+    {
+     "main": "Einstein–Szilárd letter",
+     "p": 0.021
+    },
+    {
+     "main": "Letter to Mrs. Bixby",
+     "p": 0.0019
+    },
+    {
+     "main": "Letter to Horace Greeley",
+     "p": 0.0016
+    },
+    {
+     "main": "Letter to the Touro Synagogue",
+     "p": 0.0014
+    },
+    {
+     "main": "What Is Enlightenment?",
+     "p": 0.0012
+    },
+    {
+     "main": "Letter to a Hindu",
+     "p": 0.0011
+    },
+    {
+     "main": "Letter from a Region in My Mind",
+     "p": 0.00094
+    },
+    {
+     "main": "Epistle to the Romans",
+     "p": 0.00081
+    },
+    {
+     "main": "Letters of Abelard and Heloise",
+     "p": 0.00071
+    },
+    {
+     "main": "Lord Chesterfield's letters",
+     "p": 0.00062
+    },
+    {
+     "main": "Rilke's Letters to a Young Poet",
+     "p": 0.00054
+    },
+    {
+     "main": "Letter to His Son",
+     "p": 0.00047
+    },
+    {
+     "main": "Dear Theo",
+     "p": 0.00041
+    },
+    {
+     "main": "Silence Dogood letters",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Hamlet",
+    "The Iliad",
+    "Beowulf"
+   ]
+  },
+  {
+   "id": "english-language:element-of-effective-speech-delivery",
+   "prompt": "Name an element of effective speech delivery.",
+   "topic": "Speaking",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Eye contact",
+     "p": 0.16
+    },
+    {
+     "main": "Gestures",
+     "p": 0.13
+    },
+    {
+     "main": "Pace",
+     "p": 0.12
+    },
+    {
+     "main": "Volume",
+     "p": 0.1
+    },
+    {
+     "main": "Posture",
+     "p": 0.086
+    },
+    {
+     "main": "Pauses",
+     "p": 0.074
+    },
+    {
+     "main": "Pitch",
+     "p": 0.038
+    },
+    {
+     "main": "Tone",
+     "p": 0.033
+    },
+    {
+     "main": "Enunciation",
+     "p": 0.03
+    },
+    {
+     "main": "Inflection",
+     "p": 0.026
+    },
+    {
+     "main": "Emphasis",
+     "p": 0.024
+    },
+    {
+     "main": "Projection",
+     "p": 0.021
+    },
+    {
+     "main": "Facial expressions",
+     "p": 0.0019
+    },
+    {
+     "main": "Articulation",
+     "p": 0.0016
+    },
+    {
+     "main": "Avoiding filler words",
+     "p": 0.0014
+    },
+    {
+     "main": "Rhythm",
+     "p": 0.0012
+    },
+    {
+     "main": "Visual aids",
+     "p": 0.0011
+    },
+    {
+     "main": "Movement",
+     "p": 0.00094
+    },
+    {
+     "main": "Breath control",
+     "p": 0.00081
+    },
+    {
+     "main": "Confidence",
+     "p": 0.00071
+    },
+    {
+     "main": "Audience engagement",
+     "p": 0.00062
+    },
+    {
+     "main": "Vocal variety",
+     "p": 0.00054
+    },
+    {
+     "main": "Timing",
+     "p": 0.00047
+    },
+    {
+     "main": "Rehearsal",
+     "p": 0.00041
+    },
+    {
+     "main": "Stage presence",
+     "p": 0.00035
+    },
+    {
+     "main": "Appearance",
+     "p": 0.00031
+    },
+    {
+     "main": "Clarity",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Footnotes",
+    "Works cited",
+    "Thesis statement"
+   ]
+  },
+  {
+   "id": "english-language:type-of-speech",
+   "prompt": "Name a type of speech.",
+   "topic": "Speaking",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Informative speech",
+     "p": 0.16
+    },
+    {
+     "main": "Persuasive speech",
+     "p": 0.13
+    },
+    {
+     "main": "Eulogy",
+     "p": 0.12
+    },
+    {
+     "main": "Toast",
+     "p": 0.1
+    },
+    {
+     "main": "Commencement address",
+     "p": 0.086
+    },
+    {
+     "main": "Inaugural address",
+     "p": 0.074
+    },
+    {
+     "main": "Demonstrative speech",
+     "p": 0.038
+    },
+    {
+     "main": "Ceremonial speech",
+     "p": 0.033
+    },
+    {
+     "main": "Epideictic speech",
+     "p": 0.03
+    },
+    {
+     "main": "Keynote address",
+     "p": 0.026
+    },
+    {
+     "main": "Acceptance speech",
+     "p": 0.024
+    },
+    {
+     "main": "Impromptu speech",
+     "p": 0.021
+    },
+    {
+     "main": "Extemporaneous speech",
+     "p": 0.0019
+    },
+    {
+     "main": "Manuscript speech",
+     "p": 0.0016
+    },
+    {
+     "main": "Memorized speech",
+     "p": 0.0014
+    },
+    {
+     "main": "Sermon",
+     "p": 0.0012
+    },
+    {
+     "main": "Farewell address",
+     "p": 0.0011
+    },
+    {
+     "main": "State of the Union",
+     "p": 0.00094
+    },
+    {
+     "main": "TED talk",
+     "p": 0.00081
+    },
+    {
+     "main": "Elevator pitch",
+     "p": 0.00071
+    },
+    {
+     "main": "Commemorative speech",
+     "p": 0.00062
+    },
+    {
+     "main": "Deliberative speech",
+     "p": 0.00054
+    },
+    {
+     "main": "Forensic speech",
+     "p": 0.00047
+    },
+    {
+     "main": "Filibuster",
+     "p": 0.00041
+    },
+    {
+     "main": "Stump speech",
+     "p": 0.00035
+    },
+    {
+     "main": "Valedictory address",
+     "p": 0.00031
+    },
+    {
+     "main": "Lecture",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Haiku",
+    "Sonnet",
+    "Limerick"
+   ]
+  },
+  {
+   "id": "english-language:part-of-a-news-article",
+   "prompt": "Name a part of a news article.",
+   "topic": "Journalism",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Headline",
+     "p": 0.16
+    },
+    {
+     "main": "Byline",
+     "p": 0.13
+    },
+    {
+     "main": "Lede",
+     "p": 0.12
+    },
+    {
+     "main": "Dateline",
+     "p": 0.1
+    },
+    {
+     "main": "Quotes",
+     "p": 0.086
+    },
+    {
+     "main": "Inverted pyramid",
+     "p": 0.074
+    },
+    {
+     "main": "Nut graf",
+     "p": 0.038
+    },
+    {
+     "main": "Kicker",
+     "p": 0.033
+    },
+    {
+     "main": "Caption",
+     "p": 0.03
+    },
+    {
+     "main": "Subhead",
+     "p": 0.027
+    },
+    {
+     "main": "Attribution",
+     "p": 0.024
+    },
+    {
+     "main": "Five Ws",
+     "p": 0.021
+    },
+    {
+     "main": "Pull quote",
+     "p": 0.0019
+    },
+    {
+     "main": "Sidebar",
+     "p": 0.0016
+    },
+    {
+     "main": "Deck",
+     "aliases": [
+      "Dek"
+     ],
+     "p": 0.0014
+    },
+    {
+     "main": "Jump",
+     "p": 0.0012
+    },
+    {
+     "main": "Lead paragraph",
+     "p": 0.0011
+    },
+    {
+     "main": "Body",
+     "p": 0.00094
+    },
+    {
+     "main": "Background",
+     "p": 0.00082
+    },
+    {
+     "main": "Photo credit",
+     "p": 0.00071
+    },
+    {
+     "main": "Correction",
+     "p": 0.00062
+    },
+    {
+     "main": "Teaser",
+     "p": 0.00054
+    },
+    {
+     "main": "Breaking news banner",
+     "p": 0.00047
+    },
+    {
+     "main": "Source list",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Thesis statement",
+    "Works cited",
+    "Abstract"
+   ]
+  },
+  {
+   "id": "english-language:part-of-a-formal-letter-or-email",
+   "prompt": "Name a part of a formal letter or email.",
+   "topic": "Composition",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Greeting",
+     "p": 0.16
+    },
+    {
+     "main": "Salutation",
+     "p": 0.13
+    },
+    {
+     "main": "Body",
+     "p": 0.12
+    },
+    {
+     "main": "Closing",
+     "p": 0.1
+    },
+    {
+     "main": "Signature",
+     "p": 0.086
+    },
+    {
+     "main": "Subject line",
+     "p": 0.074
+    },
+    {
+     "main": "Heading",
+     "p": 0.038
+    },
+    {
+     "main": "Inside address",
+     "p": 0.033
+    },
+    {
+     "main": "Date",
+     "p": 0.03
+    },
+    {
+     "main": "Letterhead",
+     "p": 0.026
+    },
+    {
+     "main": "Enclosure",
+     "p": 0.024
+    },
+    {
+     "main": "Attachment",
+     "p": 0.021
+    },
+    {
+     "main": "CC",
+     "p": 0.0019
+    },
+    {
+     "main": "BCC",
+     "p": 0.0016
+    },
+    {
+     "main": "Sign-off",
+     "p": 0.0014
+    },
+    {
+     "main": "Postscript",
+     "p": 0.0012
+    },
+    {
+     "main": "Reference line",
+     "p": 0.0011
+    },
+    {
+     "main": "Return address",
+     "p": 0.00094
+    },
+    {
+     "main": "Complimentary close",
+     "p": 0.00081
+    },
+    {
+     "main": "Typed name",
+     "p": 0.00071
+    },
+    {
+     "main": "Title",
+     "p": 0.00062
+    },
+    {
+     "main": "Opening paragraph",
+     "p": 0.00054
+    },
+    {
+     "main": "Call to action",
+     "p": 0.00047
+    },
+    {
+     "main": "Contact information",
+     "p": 0.00041
+    },
+    {
+     "main": "Reply-to",
+     "p": 0.00035
+    },
+    {
+     "main": "Email footer",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Byline",
+    "Dateline",
+    "Lede"
+   ]
+  },
+  {
+   "id": "english-language:formal-or-friendly-way-to-sign-off",
+   "prompt": "Name a formal or friendly way to sign off a letter or email.",
+   "topic": "Composition",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Sincerely",
+     "p": 0.16
+    },
+    {
+     "main": "Best regards",
+     "p": 0.13
+    },
+    {
+     "main": "Regards",
+     "p": 0.12
+    },
+    {
+     "main": "Thank you",
+     "p": 0.1
+    },
+    {
+     "main": "Best",
+     "p": 0.086
+    },
+    {
+     "main": "Love",
+     "p": 0.074
+    },
+    {
+     "main": "Respectfully",
+     "p": 0.038
+    },
+    {
+     "main": "Yours truly",
+     "p": 0.033
+    },
+    {
+     "main": "Cordially",
+     "p": 0.03
+    },
+    {
+     "main": "Kind regards",
+     "p": 0.026
+    },
+    {
+     "main": "Warm regards",
+     "p": 0.024
+    },
+    {
+     "main": "Cheers",
+     "p": 0.021
+    },
+    {
+     "main": "Yours faithfully",
+     "p": 0.0019
+    },
+    {
+     "main": "All the best",
+     "p": 0.0016
+    },
+    {
+     "main": "Take care",
+     "p": 0.0014
+    },
+    {
+     "main": "With gratitude",
+     "p": 0.0012
+    },
+    {
+     "main": "Talk soon",
+     "p": 0.0011
+    },
+    {
+     "main": "With appreciation",
+     "p": 0.00094
+    },
+    {
+     "main": "Many thanks",
+     "p": 0.00081
+    },
+    {
+     "main": "Yours sincerely",
+     "p": 0.00071
+    },
+    {
+     "main": "Warmly",
+     "p": 0.00062
+    },
+    {
+     "main": "Fondly",
+     "p": 0.00054
+    },
+    {
+     "main": "Thanks in advance",
+     "p": 0.00047
+    },
+    {
+     "main": "Peace",
+     "p": 0.00041
+    },
+    {
+     "main": "Hugs",
+     "p": 0.00035
+    },
+    {
+     "main": "Best wishes",
+     "p": 0.00031
+    },
+    {
+     "main": "Until next time",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Dear Sir",
+    "To whom it may concern",
+    "Hello"
+   ]
+  },
+  {
+   "id": "english-language:task-verb-used-in-essay-prompts",
+   "prompt": "Name a task verb used in essay prompts.",
+   "topic": "Composition",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Analyze",
+     "p": 0.16
+    },
+    {
+     "main": "Evaluate",
+     "p": 0.13
+    },
+    {
+     "main": "Argue",
+     "p": 0.12
+    },
+    {
+     "main": "Explain",
+     "p": 0.1
+    },
+    {
+     "main": "Describe",
+     "p": 0.086
+    },
+    {
+     "main": "Compare",
+     "p": 0.074
+    },
+    {
+     "main": "Contrast",
+     "p": 0.038
+    },
+    {
+     "main": "Synthesize",
+     "p": 0.033
+    },
+    {
+     "main": "Defend",
+     "p": 0.03
+    },
+    {
+     "main": "Challenge",
+     "p": 0.026
+    },
+    {
+     "main": "Qualify",
+     "p": 0.024
+    },
+    {
+     "main": "Assess",
+     "p": 0.021
+    },
+    {
+     "main": "Discuss",
+     "p": 0.0019
+    },
+    {
+     "main": "Examine",
+     "p": 0.0016
+    },
+    {
+     "main": "Justify",
+     "p": 0.0014
+    },
+    {
+     "main": "Support",
+     "p": 0.0012
+    },
+    {
+     "main": "Refute",
+     "p": 0.0011
+    },
+    {
+     "main": "Interpret",
+     "p": 0.00094
+    },
+    {
+     "main": "Identify",
+     "p": 0.00081
+    },
+    {
+     "main": "Summarize",
+     "p": 0.00071
+    },
+    {
+     "main": "Illustrate",
+     "p": 0.00062
+    },
+    {
+     "main": "Trace",
+     "p": 0.00054
+    },
+    {
+     "main": "Outline",
+     "p": 0.00047
+    },
+    {
+     "main": "Critique",
+     "p": 0.00041
+    },
+    {
+     "main": "Define",
+     "p": 0.00035
+    },
+    {
+     "main": "Classify",
+     "p": 0.00031
+    },
+    {
+     "main": "Propose",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Memorize",
+    "Copy",
+    "Doodle"
+   ]
+  },
+  {
+   "id": "english-language:type-of-adjective",
+   "prompt": "Name a type of adjective.",
+   "topic": "Grammar",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Descriptive adjective",
+     "p": 0.16
+    },
+    {
+     "main": "Comparative adjective",
+     "p": 0.13
+    },
+    {
+     "main": "Superlative adjective",
+     "p": 0.12
+    },
+    {
+     "main": "Proper adjective",
+     "p": 0.1
+    },
+    {
+     "main": "Possessive adjective",
+     "p": 0.086
+    },
+    {
+     "main": "Demonstrative adjective",
+     "p": 0.074
+    },
+    {
+     "main": "Quantitative adjective",
+     "p": 0.038
+    },
+    {
+     "main": "Interrogative adjective",
+     "p": 0.033
+    },
+    {
+     "main": "Compound adjective",
+     "p": 0.03
+    },
+    {
+     "main": "Article",
+     "p": 0.027
+    },
+    {
+     "main": "Predicate adjective",
+     "p": 0.024
+    },
+    {
+     "main": "Attributive adjective",
+     "p": 0.021
+    },
+    {
+     "main": "Coordinate adjectives",
+     "p": 0.0019
+    },
+    {
+     "main": "Cumulative adjectives",
+     "p": 0.0016
+    },
+    {
+     "main": "Participial adjective",
+     "p": 0.0014
+    },
+    {
+     "main": "Distributive adjective",
+     "p": 0.0012
+    },
+    {
+     "main": "Indefinite adjective",
+     "p": 0.0011
+    },
+    {
+     "main": "Numeral adjective",
+     "p": 0.00094
+    },
+    {
+     "main": "Gradable adjective",
+     "p": 0.00082
+    },
+    {
+     "main": "Absolute adjective",
+     "p": 0.00071
+    },
+    {
+     "main": "Limiting adjective",
+     "p": 0.00062
+    },
+    {
+     "main": "Nominal adjective",
+     "p": 0.00054
+    },
+    {
+     "main": "Emphasizing adjective",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Adverb",
+    "Pronoun",
+    "Conjunction"
+   ]
+  },
+  {
+   "id": "english-language:compound-word",
+   "prompt": "Name a compound word.",
+   "topic": "Vocabulary",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Sunflower",
+     "p": 0.16
+    },
+    {
+     "main": "Basketball",
+     "p": 0.13
+    },
+    {
+     "main": "Notebook",
+     "p": 0.12
+    },
+    {
+     "main": "Toothbrush",
+     "p": 0.099
+    },
+    {
+     "main": "Rainbow",
+     "p": 0.086
+    },
+    {
+     "main": "Butterfly",
+     "p": 0.074
+    },
+    {
+     "main": "Football",
+     "p": 0.038
+    },
+    {
+     "main": "Cupcake",
+     "p": 0.033
+    },
+    {
+     "main": "Fireplace",
+     "p": 0.03
+    },
+    {
+     "main": "Snowman",
+     "p": 0.026
+    },
+    {
+     "main": "Bedroom",
+     "p": 0.024
+    },
+    {
+     "main": "Pancake",
+     "p": 0.021
+    },
+    {
+     "main": "Airplane",
+     "p": 0.0019
+    },
+    {
+     "main": "Doghouse",
+     "p": 0.0016
+    },
+    {
+     "main": "Grandmother",
+     "p": 0.0014
+    },
+    {
+     "main": "Moonlight",
+     "p": 0.0012
+    },
+    {
+     "main": "Popcorn",
+     "p": 0.0011
+    },
+    {
+     "main": "Skateboard",
+     "p": 0.00094
+    },
+    {
+     "main": "Waterfall",
+     "p": 0.00081
+    },
+    {
+     "main": "Earthquake",
+     "p": 0.00071
+    },
+    {
+     "main": "Lighthouse",
+     "p": 0.00062
+    },
+    {
+     "main": "Starfish",
+     "p": 0.00054
+    },
+    {
+     "main": "Bookcase",
+     "p": 0.00047
+    },
+    {
+     "main": "Sidewalk",
+     "p": 0.00041
+    },
+    {
+     "main": "Homework",
+     "p": 0.00035
+    },
+    {
+     "main": "Keyboard",
+     "p": 0.00031
+    },
+    {
+     "main": "Backpack",
+     "p": 0.00027
+    },
+    {
+     "main": "Headache",
+     "p": 0.00023
+    },
+    {
+     "main": "Seashell",
+     "p": 0.0002
+    },
+    {
+     "main": "Watermelon",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Brunch",
+    "Smog",
+    "Motel"
+   ]
+  },
+  {
+   "id": "english-language:homograph-a-word-spelled-the-same-as",
+   "prompt": "Name a homograph, a word spelled the same as another with a different meaning.",
+   "topic": "Vocabulary",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bat",
+     "p": 0.16
+    },
+    {
+     "main": "Bank",
+     "p": 0.13
+    },
+    {
+     "main": "Bark",
+     "p": 0.12
+    },
+    {
+     "main": "Lead",
+     "p": 0.099
+    },
+    {
+     "main": "Tear",
+     "p": 0.086
+    },
+    {
+     "main": "Wind",
+     "p": 0.074
+    },
+    {
+     "main": "Bow",
+     "p": 0.038
+    },
+    {
+     "main": "Close",
+     "p": 0.033
+    },
+    {
+     "main": "Minute",
+     "p": 0.03
+    },
+    {
+     "main": "Object",
+     "p": 0.026
+    },
+    {
+     "main": "Present",
+     "p": 0.024
+    },
+    {
+     "main": "Record",
+     "p": 0.021
+    },
+    {
+     "main": "Row",
+     "p": 0.0019
+    },
+    {
+     "main": "Wound",
+     "p": 0.0016
+    },
+    {
+     "main": "Desert",
+     "p": 0.0014
+    },
+    {
+     "main": "Content",
+     "p": 0.0012
+    },
+    {
+     "main": "Refuse",
+     "p": 0.0011
+    },
+    {
+     "main": "Live",
+     "p": 0.00094
+    },
+    {
+     "main": "Bass",
+     "p": 0.00081
+    },
+    {
+     "main": "Dove",
+     "p": 0.00071
+    },
+    {
+     "main": "Sow",
+     "p": 0.00062
+    },
+    {
+     "main": "Produce",
+     "p": 0.00054
+    },
+    {
+     "main": "Polish",
+     "p": 0.00047
+    },
+    {
+     "main": "Invalid",
+     "p": 0.00041
+    },
+    {
+     "main": "Entrance",
+     "p": 0.00035
+    },
+    {
+     "main": "Moped",
+     "p": 0.00031
+    },
+    {
+     "main": "Console",
+     "p": 0.00027
+    },
+    {
+     "main": "Address",
+     "p": 0.00023
+    },
+    {
+     "main": "Conduct",
+     "p": 0.0002
+    },
+    {
+     "main": "Subject",
+     "p": 0.00018
+    }
+   ],
+   "decoys": [
+    "Racecar",
+    "Kayak",
+    "Level"
+   ]
+  },
+  {
+   "id": "english-language:common-euphemism",
+   "prompt": "Name a common euphemism.",
+   "topic": "Rhetoric",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Passed away",
+     "p": 0.16
+    },
+    {
+     "main": "Let go",
+     "p": 0.13
+    },
+    {
+     "main": "Downsizing",
+     "p": 0.12
+    },
+    {
+     "main": "Collateral damage",
+     "p": 0.1
+    },
+    {
+     "main": "Restroom",
+     "p": 0.086
+    },
+    {
+     "main": "Pre-owned",
+     "p": 0.074
+    },
+    {
+     "main": "Senior citizen",
+     "p": 0.038
+    },
+    {
+     "main": "Between jobs",
+     "p": 0.033
+    },
+    {
+     "main": "Correctional facility",
+     "p": 0.03
+    },
+    {
+     "main": "Put to sleep",
+     "p": 0.026
+    },
+    {
+     "main": "Under the weather",
+     "p": 0.024
+    },
+    {
+     "main": "Friendly fire",
+     "p": 0.021
+    },
+    {
+     "main": "Enhanced interrogation",
+     "p": 0.0019
+    },
+    {
+     "main": "Economically disadvantaged",
+     "p": 0.0016
+    },
+    {
+     "main": "Ethnic cleansing",
+     "p": 0.0014
+    },
+    {
+     "main": "Sanitation worker",
+     "p": 0.0012
+    },
+    {
+     "main": "Big-boned",
+     "p": 0.0011
+    },
+    {
+     "main": "Powder my nose",
+     "p": 0.00094
+    },
+    {
+     "main": "Negative growth",
+     "p": 0.00081
+    },
+    {
+     "main": "Revenue enhancement",
+     "p": 0.00071
+    },
+    {
+     "main": "Rightsizing",
+     "p": 0.00062
+    },
+    {
+     "main": "Golden years",
+     "p": 0.00054
+    },
+    {
+     "main": "Vertically challenged",
+     "p": 0.00047
+    },
+    {
+     "main": "Wardrobe malfunction",
+     "p": 0.00041
+    },
+    {
+     "main": "Little white lie",
+     "p": 0.00035
+    },
+    {
+     "main": "Expecting",
+     "p": 0.00031
+    },
+    {
+     "main": "Departed",
+     "p": 0.00027
+    },
+    {
+     "main": "Bathroom tissue",
+     "p": 0.00023
+    }
+   ],
+   "decoys": [
+    "Kicked the bucket",
+    "Croaked",
+    "Fired"
+   ]
+  },
+  {
+   "id": "english-language:kind-of-word-game-or-wordplay",
+   "prompt": "Name a kind of word game or wordplay.",
+   "topic": "Rhetoric",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pun",
+     "p": 0.16
+    },
+    {
+     "main": "Anagram",
+     "p": 0.13
+    },
+    {
+     "main": "Palindrome",
+     "p": 0.12
+    },
+    {
+     "main": "Crossword",
+     "p": 0.099
+    },
+    {
+     "main": "Tongue twister",
+     "p": 0.086
+    },
+    {
+     "main": "Riddle",
+     "p": 0.074
+    },
+    {
+     "main": "Spoonerism",
+     "p": 0.038
+    },
+    {
+     "main": "Malapropism",
+     "p": 0.033
+    },
+    {
+     "main": "Rebus",
+     "p": 0.03
+    },
+    {
+     "main": "Acrostic",
+     "p": 0.026
+    },
+    {
+     "main": "Pangram",
+     "p": 0.024
+    },
+    {
+     "main": "Limerick",
+     "p": 0.021
+    },
+    {
+     "main": "Lipogram",
+     "p": 0.0019
+    },
+    {
+     "main": "Mad Libs",
+     "p": 0.0016
+    },
+    {
+     "main": "Pig Latin",
+     "p": 0.0014
+    },
+    {
+     "main": "Cryptogram",
+     "p": 0.0012
+    },
+    {
+     "main": "Word ladder",
+     "p": 0.0011
+    },
+    {
+     "main": "Hangman",
+     "p": 0.00094
+    },
+    {
+     "main": "Scrabble",
+     "p": 0.00081
+    },
+    {
+     "main": "Boggle",
+     "p": 0.00071
+    },
+    {
+     "main": "Wordle",
+     "p": 0.00062
+    },
+    {
+     "main": "Knock-knock joke",
+     "p": 0.00054
+    },
+    {
+     "main": "Double entendre",
+     "p": 0.00047
+    },
+    {
+     "main": "Mondegreen",
+     "p": 0.00041
+    },
+    {
+     "main": "Charades",
+     "p": 0.00035
+    },
+    {
+     "main": "Word search",
+     "p": 0.00031
+    },
+    {
+     "main": "Hink pink",
+     "p": 0.00027
+    },
+    {
+     "main": "Tom Swifty",
+     "p": 0.00023
+    },
+    {
+     "main": "Ghost",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "Sudoku",
+    "Chess",
+    "Checkers"
+   ]
+  },
+  {
+   "id": "english-language:dictionary-style-guide-or-language-reference-work",
+   "prompt": "Name a dictionary, style guide, or language reference work.",
+   "topic": "Rhetoric",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Oxford English Dictionary",
+     "p": 0.16
+    },
+    {
+     "main": "Merriam-Webster",
+     "p": 0.13
+    },
+    {
+     "main": "Roget's Thesaurus",
+     "p": 0.12
+    },
+    {
+     "main": "The Elements of Style",
+     "p": 0.1
+    },
+    {
+     "main": "Chicago Manual of Style",
+     "p": 0.086
+    },
+    {
+     "main": "AP Stylebook",
+     "p": 0.074
+    },
+    {
+     "main": "MLA Handbook",
+     "p": 0.038
+    },
+    {
+     "main": "Samuel Johnson's Dictionary",
+     "p": 0.033
+    },
+    {
+     "main": "Urban Dictionary",
+     "p": 0.03
+    },
+    {
+     "main": "Fowler's Modern English Usage",
+     "p": 0.026
+    },
+    {
+     "main": "American Heritage Dictionary",
+     "p": 0.024
+    },
+    {
+     "main": "Purdue OWL",
+     "p": 0.021
+    },
+    {
+     "main": "Webster's 1828 Dictionary",
+     "p": 0.0019
+    },
+    {
+     "main": "Wiktionary",
+     "p": 0.0016
+    },
+    {
+     "main": "Collins Dictionary",
+     "p": 0.0014
+    },
+    {
+     "main": "Cambridge Dictionary",
+     "p": 0.0012
+    },
+    {
+     "main": "Dictionary.com",
+     "p": 0.0011
+    },
+    {
+     "main": "Garner's Modern English Usage",
+     "p": 0.00094
+    },
+    {
+     "main": "APA Publication Manual",
+     "p": 0.00081
+    },
+    {
+     "main": "Encyclopaedia Britannica",
+     "p": 0.00071
+    },
+    {
+     "main": "Grammarly",
+     "p": 0.00062
+    },
+    {
+     "main": "Eats, Shoots & Leaves",
+     "p": 0.00054
+    },
+    {
+     "main": "On Writing Well",
+     "p": 0.00047
+    },
+    {
+     "main": "Bird by Bird",
+     "p": 0.00041
+    },
+    {
+     "main": "The Sense of Style",
+     "p": 0.00035
+    },
+    {
+     "main": "Dreyer's English",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "The Odyssey",
+    "War and Peace",
+    "Hamlet"
+   ]
+  },
+  {
+   "id": "english-language:rule-or-tip-for-clear-writing",
+   "prompt": "Name a rule or tip for clear writing.",
+   "topic": "Rhetoric",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Omit needless words",
+     "p": 0.16
+    },
+    {
+     "main": "Use active voice",
+     "p": 0.13
+    },
+    {
+     "main": "Avoid jargon",
+     "p": 0.12
+    },
+    {
+     "main": "Be specific",
+     "p": 0.1
+    },
+    {
+     "main": "Vary sentence length",
+     "p": 0.086
+    },
+    {
+     "main": "Show, don't tell",
+     "p": 0.074
+    },
+    {
+     "main": "Use strong verbs",
+     "p": 0.038
+    },
+    {
+     "main": "Avoid clichés",
+     "p": 0.033
+    },
+    {
+     "main": "Know your audience",
+     "p": 0.03
+    },
+    {
+     "main": "Avoid redundancy",
+     "p": 0.026
+    },
+    {
+     "main": "Keep paragraphs focused",
+     "p": 0.024
+    },
+    {
+     "main": "Use parallel structure",
+     "p": 0.021
+    },
+    {
+     "main": "Avoid nominalizations",
+     "p": 0.0019
+    },
+    {
+     "main": "Read it aloud",
+     "p": 0.0016
+    },
+    {
+     "main": "Cut adverbs",
+     "p": 0.0014
+    },
+    {
+     "main": "Never use a long word where a short one will do",
+     "p": 0.0012
+    },
+    {
+     "main": "Prefer concrete words",
+     "p": 0.0011
+    },
+    {
+     "main": "Put the main idea first",
+     "p": 0.00094
+    },
+    {
+     "main": "Avoid double negatives",
+     "p": 0.00081
+    },
+    {
+     "main": "Define terms",
+     "p": 0.00071
+    },
+    {
+     "main": "Use transitions",
+     "p": 0.00062
+    },
+    {
+     "main": "Revise ruthlessly",
+     "p": 0.00054
+    },
+    {
+     "main": "Write short sentences",
+     "p": 0.00047
+    },
+    {
+     "main": "Avoid hedging",
+     "p": 0.00041
+    },
+    {
+     "main": "Cut filler",
+     "p": 0.00035
+    },
+    {
+     "main": "One idea per paragraph",
+     "p": 0.00031
+    },
+    {
+     "main": "Orwell's six rules",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Iambic pentameter",
+    "Photosynthesis",
+    "Sonnet"
+   ]
+  },
+  {
+   "id": "english-language:term-about-using-sources-ethically-or-quoting",
+   "prompt": "Name a term about using sources ethically or quoting them well.",
+   "topic": "Research",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Plagiarism",
+     "p": 0.16
+    },
+    {
+     "main": "Paraphrase",
+     "p": 0.13
+    },
+    {
+     "main": "Quotation",
+     "p": 0.12
+    },
+    {
+     "main": "Summary",
+     "p": 0.1
+    },
+    {
+     "main": "Citation",
+     "p": 0.086
+    },
+    {
+     "main": "Signal phrase",
+     "p": 0.074
+    },
+    {
+     "main": "Attribution",
+     "p": 0.038
+    },
+    {
+     "main": "Common knowledge",
+     "p": 0.033
+    },
+    {
+     "main": "Fair use",
+     "p": 0.03
+    },
+    {
+     "main": "Copyright",
+     "p": 0.026
+    },
+    {
+     "main": "In-text citation",
+     "p": 0.024
+    },
+    {
+     "main": "Block quote",
+     "p": 0.021
+    },
+    {
+     "main": "Patchwriting",
+     "p": 0.0019
+    },
+    {
+     "main": "Self-plagiarism",
+     "p": 0.0016
+    },
+    {
+     "main": "Creative Commons",
+     "p": 0.0014
+    },
+    {
+     "main": "Ellipsis",
+     "p": 0.0012
+    },
+    {
+     "main": "Brackets",
+     "p": 0.0011
+    },
+    {
+     "main": "Sic",
+     "p": 0.00094
+    },
+    {
+     "main": "Embedded quote",
+     "p": 0.00081
+    },
+    {
+     "main": "Works cited",
+     "p": 0.00071
+    },
+    {
+     "main": "Academic integrity",
+     "p": 0.00062
+    },
+    {
+     "main": "Quotation marks",
+     "p": 0.00054
+    },
+    {
+     "main": "Public domain",
+     "p": 0.00047
+    },
+    {
+     "main": "Permission",
+     "p": 0.00041
+    },
+    {
+     "main": "Source integration",
+     "p": 0.00035
+    },
+    {
+     "main": "Synthesis",
+     "p": 0.00031
+    },
+    {
+     "main": "Annotated bibliography",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Thesis",
+    "Hook",
+    "Rebuttal"
+   ]
+  },
+  {
+   "id": "english-language:term-from-competitive-debate",
+   "prompt": "Name a term from competitive debate.",
+   "topic": "Speaking",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Resolution",
+     "p": 0.16
+    },
+    {
+     "main": "Affirmative",
+     "p": 0.13
+    },
+    {
+     "main": "Negative",
+     "p": 0.12
+    },
+    {
+     "main": "Rebuttal",
+     "p": 0.1
+    },
+    {
+     "main": "Cross-examination",
+     "p": 0.086
+    },
+    {
+     "main": "Constructive speech",
+     "p": 0.074
+    },
+    {
+     "main": "Burden of proof",
+     "p": 0.038
+    },
+    {
+     "main": "Lincoln-Douglas debate",
+     "p": 0.033
+    },
+    {
+     "main": "Policy debate",
+     "p": 0.03
+    },
+    {
+     "main": "Public Forum",
+     "p": 0.026
+    },
+    {
+     "main": "Contention",
+     "p": 0.024
+    },
+    {
+     "main": "Point of information",
+     "p": 0.021
+    },
+    {
+     "main": "Flowing",
+     "p": 0.0019
+    },
+    {
+     "main": "Spreading",
+     "p": 0.0016
+    },
+    {
+     "main": "Impact",
+     "p": 0.0014
+    },
+    {
+     "main": "Value criterion",
+     "p": 0.0012
+    },
+    {
+     "main": "Judge",
+     "p": 0.0011
+    },
+    {
+     "main": "Ballot",
+     "p": 0.00094
+    },
+    {
+     "main": "Oxford-style debate",
+     "p": 0.00081
+    },
+    {
+     "main": "Parliamentary debate",
+     "p": 0.00071
+    },
+    {
+     "main": "Prep time",
+     "p": 0.00062
+    },
+    {
+     "main": "Case",
+     "p": 0.00054
+    },
+    {
+     "main": "Counterplan",
+     "p": 0.00047
+    },
+    {
+     "main": "Kritik",
+     "p": 0.00041
+    },
+    {
+     "main": "Topicality",
+     "p": 0.00035
+    },
+    {
+     "main": "Extemporaneous speaking",
+     "p": 0.00031
+    },
+    {
+     "main": "World Schools",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "Sonnet",
+    "Haiku",
+    "Couplet"
+   ]
+  },
+  {
+   "id": "english-language:famous-pen-name",
+   "prompt": "Name a famous pen name.",
+   "topic": "Authors of Nonfiction",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mark Twain",
+     "p": 0.16
+    },
+    {
+     "main": "George Orwell",
+     "p": 0.13
+    },
+    {
+     "main": "Lewis Carroll",
+     "p": 0.12
+    },
+    {
+     "main": "Dr. Seuss",
+     "p": 0.1
+    },
+    {
+     "main": "George Eliot",
+     "p": 0.086
+    },
+    {
+     "main": "Voltaire",
+     "p": 0.074
+    },
+    {
+     "main": "O. Henry",
+     "p": 0.038
+    },
+    {
+     "main": "Lemony Snicket",
+     "p": 0.033
+    },
+    {
+     "main": "Currer Bell",
+     "p": 0.03
+    },
+    {
+     "main": "Robert Galbraith",
+     "p": 0.026
+    },
+    {
+     "main": "Richard Bachman",
+     "p": 0.024
+    },
+    {
+     "main": "Publius",
+     "p": 0.021
+    },
+    {
+     "main": "Silence Dogood",
+     "p": 0.0019
+    },
+    {
+     "main": "Molière",
+     "p": 0.0016
+    },
+    {
+     "main": "Stendhal",
+     "p": 0.0014
+    },
+    {
+     "main": "Saki",
+     "p": 0.0012
+    },
+    {
+     "main": "Ellis Bell",
+     "p": 0.0011
+    },
+    {
+     "main": "Acton Bell",
+     "p": 0.00094
+    },
+    {
+     "main": "J.D. Robb",
+     "p": 0.00081
+    },
+    {
+     "main": "Pablo Neruda",
+     "p": 0.00071
+    },
+    {
+     "main": "bell hooks",
+     "p": 0.00062
+    },
+    {
+     "main": "Boz",
+     "p": 0.00054
+    },
+    {
+     "main": "Isak Dinesen",
+     "p": 0.00047
+    },
+    {
+     "main": "Novalis",
+     "p": 0.00041
+    },
+    {
+     "main": "Ayn Rand",
+     "p": 0.00035
+    },
+    {
+     "main": "Maya Angelou",
+     "p": 0.00031
+    },
+    {
+     "main": "Banksy",
+     "p": 0.00027
+    }
+   ],
+   "decoys": [
+    "William Shakespeare",
+    "Jane Austen",
+    "Charles Dickens"
+   ]
+  },
+  {
+   "id": "english-language:english-word-whose-meaning-has-changed-over",
+   "prompt": "Name an English word whose meaning has changed over time.",
+   "topic": "History of English",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Awful",
+     "p": 0.16
+    },
+    {
+     "main": "Nice",
+     "p": 0.13
+    },
+    {
+     "main": "Silly",
+     "p": 0.12
+    },
+    {
+     "main": "Literally",
+     "p": 0.099
+    },
+    {
+     "main": "Gay",
+     "p": 0.086
+    },
+    {
+     "main": "Decimate",
+     "p": 0.074
+    },
+    {
+     "main": "Terrific",
+     "p": 0.038
+    },
+    {
+     "main": "Egregious",
+     "p": 0.033
+    },
+    {
+     "main": "Girl",
+     "p": 0.03
+    },
+    {
+     "main": "Meat",
+     "p": 0.026
+    },
+    {
+     "main": "Bully",
+     "p": 0.024
+    },
+    {
+     "main": "Broadcast",
+     "p": 0.021
+    },
+    {
+     "main": "Clue",
+     "p": 0.0019
+    },
+    {
+     "main": "Fantastic",
+     "p": 0.0016
+    },
+    {
+     "main": "Naughty",
+     "p": 0.0014
+    },
+    {
+     "main": "Artificial",
+     "p": 0.0012
+    },
+    {
+     "main": "Pretty",
+     "p": 0.0011
+    },
+    {
+     "main": "Cute",
+     "p": 0.00094
+    },
+    {
+     "main": "Villain",
+     "p": 0.00081
+    },
+    {
+     "main": "Manufacture",
+     "p": 0.00071
+    },
+    {
+     "main": "Computer",
+     "p": 0.00062
+    },
+    {
+     "main": "Tweet",
+     "p": 0.00054
+    },
+    {
+     "main": "Cloud",
+     "p": 0.00047
+    },
+    {
+     "main": "Viral",
+     "p": 0.00041
+    },
+    {
+     "main": "Mouse",
+     "p": 0.00035
+    },
+    {
+     "main": "Awesome",
+     "p": 0.00031
+    },
+    {
+     "main": "Sophisticated",
+     "p": 0.00027
+    },
+    {
+     "main": "Sly",
+     "p": 0.00023
+    },
+    {
+     "main": "Hussy",
+     "p": 0.0002
+    },
+    {
+     "main": "Spam",
+     "p": 0.00018
+    },
+    {
+     "main": "Troll",
+     "p": 0.00015
+    }
+   ],
+   "decoys": [
+    "Table",
+    "Chair",
+    "Water"
+   ]
+  },
+  {
+   "id": "english-language:internet-abbreviation-or-slang-acronym",
+   "prompt": "Name an internet abbreviation or slang acronym.",
+   "topic": "History of English",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "LOL",
+     "p": 0.15
+    },
+    {
+     "main": "OMG",
+     "p": 0.13
+    },
+    {
+     "main": "BRB",
+     "p": 0.11
+    },
+    {
+     "main": "IDK",
+     "p": 0.097
+    },
+    {
+     "main": "BTW",
+     "p": 0.084
+    },
+    {
+     "main": "TBH",
+     "p": 0.072
+    },
+    {
+     "main": "SMH",
+     "p": 0.037
+    },
+    {
+     "main": "IMO",
+     "p": 0.033
+    },
+    {
+     "main": "FOMO",
+     "p": 0.029
+    },
+    {
+     "main": "TL",
+     "p": 0.026
+    },
+    {
+     "main": "DR",
+     "p": 0.023
+    },
+    {
+     "main": "FYI",
+     "p": 0.021
+    },
+    {
+     "main": "ROFL",
+     "p": 0.018
+    },
+    {
+     "main": "NGL",
+     "p": 0.0018
+    },
+    {
+     "main": "ICYMI",
+     "p": 0.0016
+    },
+    {
+     "main": "TTYL",
+     "p": 0.0014
+    },
+    {
+     "main": "DM",
+     "p": 0.0012
+    },
+    {
+     "main": "AFK",
+     "p": 0.0011
+    },
+    {
+     "main": "GOAT",
+     "p": 0.00092
+    },
+    {
+     "main": "IRL",
+     "p": 0.0008
+    },
+    {
+     "main": "JK",
+     "p": 0.00069
+    },
+    {
+     "main": "IMHO",
+     "p": 0.0006
+    },
+    {
+     "main": "TFW",
+     "p": 0.00052
+    },
+    {
+     "main": "FTW",
+     "p": 0.00046
+    },
+    {
+     "main": "ELI5",
+     "p": 0.0004
+    },
+    {
+     "main": "NSFW",
+     "p": 0.00035
+    },
+    {
+     "main": "OP",
+     "p": 0.0003
+    },
+    {
+     "main": "YOLO",
+     "p": 0.00026
+    },
+    {
+     "main": "BFF",
+     "p": 0.00023
+    },
+    {
+     "main": "AMA",
+     "p": 0.0002
+    }
+   ],
+   "decoys": [
+    "i.e.",
+    "e.g.",
+    "etc."
+   ]
   }
  ],
  "decoys": [
