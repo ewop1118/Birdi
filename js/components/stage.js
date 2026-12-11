@@ -473,6 +473,7 @@ window.B = window.B || {};
   function wave(fromX) { crowd.wave = fromX; kick(); }
   // BIG: this play is Legendary (shake, roar, fireworks). Rare plays use the "niche" moves without those.
   let BIG = false;
+  let FIRE = false;   // set by the page when the player has 3+ right answers in a row
   const tierColor = (t) => (BIG && t === "niche" ? "#ffe14d" : ({ broad: "#9be37b", medium: "#ffd84a", niche: "#ff86d4", inc: "#ff7a6b" })[t] || "#fff");
 
   // Ball flight along an arc. h = peak height in px. spin rotates the sprite.
@@ -1121,6 +1122,11 @@ window.B = window.B || {};
         drawSprite(sprImg(BALLS[SPORT] || "football"), hx, by);
       }
     }
+    // on fire (3+ right in a row): the ball in flight sheds a flame trail
+    if (FIRE && !RM && ball && ball.vis && Math.random() < 0.7) {
+      const fy = ball.y - (ball.h || 0);
+      parts.push({ x: ball.x + (Math.random() * 4 - 2), y: fy + (Math.random() * 4 - 2), vx: (Math.random() - 0.5) * 0.4, vy: -0.25 - Math.random() * 0.3, grav: -0.01, life: 12 + Math.random() * 10, max: 22, c: ["#ffd84a", "#ff9f1c", "#ff4d4d"][Math.floor(Math.random() * 3)], screen: false, size: 2 });
+    }
     if (ball && ball.vis) drawSprite(sprImg(ball.spr), ball.x, ball.y - (ball.h || 0), { rot: ball.rot || 0 });
     for (const p of parts) if (!p.screen) { g.fillStyle = p.c; g.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size); }
     for (const p of pops) if (!p.screen) { const im = textImg(p.text, p.color); g.globalAlpha = Math.min(1, (900 - p.t) / 300); g.drawImage(im, Math.round(p.x - im.width / 2), Math.round(p.y - p.t / 40)); g.globalAlpha = 1; }
@@ -1173,6 +1179,7 @@ window.B = window.B || {};
 
   B.stage = {
     snapshot,
+    fire(on) { FIRE = !!on; },
     init(canvas) {
       cv = canvas; cv.width = W; cv.height = H;
       g = cv.getContext("2d", { alpha: false });

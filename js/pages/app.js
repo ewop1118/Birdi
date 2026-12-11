@@ -450,6 +450,7 @@
     sk.hidden = run < 2;
     sk.textContent = `${run} in a row`;
     sk.classList.toggle("hot", run >= 4);
+    B.stage.fire(run >= 3);
     $("#pBonus").hidden = !isBonusPlay();
     $("#pText").textContent = p.prompt;
     $("#pRule").innerHTML = ruleHTML(G.sp.rule);
@@ -637,6 +638,7 @@
     const bonus = isBonusPlay();
     const { r, play, prev } = G.submit(a, raw, how);
     if (bonus) play.bonus = true;
+    B.stage.fire(runOf(G.plays) >= 3);   // the flame trail starts on the 3rd right answer in a row
     logAnswer(prompt, raw, a, how);
     if (G.sport === "baseball" && r.banner === "GRAND SLAM") play.slam = true;
     if (G.over) { syncClock(); t0 = null; G.result.time = Math.round(G.elapsed); }

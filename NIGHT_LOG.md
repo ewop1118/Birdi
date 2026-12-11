@@ -525,3 +525,4 @@ Version **1.6.0**, cache stamp `?v=20261222` (9 new trophies, streak XP, basketb
 - **Wording:** the small print under the comparison chart now says "simulated games … (not real players)".
 
 Version **1.6.1**, cache stamp `?v=20261223` (bonus play, Play now, golf calls).
+- **On fire:** from the 3rd right answer in a row, the ball in flight sheds a pixel flame trail (yellow, orange, red) in every sport until the next miss. It's off with reduced motion. Checked in a phone screenshot on the 4th straight answer in baseball; no errors.
