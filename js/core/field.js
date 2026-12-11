@@ -268,7 +268,7 @@ window.B = window.B || {};
       html: svg(g.sport, f.bins, you, t),
       you: spec.unit(g.s),
       common: spec.labels[top] === "PU" ? "picked up" : spec.labels[top],
-      note: `Compared with ${N.toLocaleString()} simulated ${g.mode === "daily" ? "players of today's daily" : "practice games"}, played with the same rules.`,
+      note: `Compared with ${N.toLocaleString()} simulated ${g.mode === "daily" ? "games of today's daily" : "practice games"} (not real players), played with the same rules.`,
     };
   }
 
