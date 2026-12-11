@@ -132,13 +132,16 @@
       if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
     }
   }
+  // At most 3 toasts on screen; the rest wait their turn, so a big finish never buries the results.
+  const toastQ = [];
   function toast(html, cls = "") {
+    if ($("#toasts").children.length >= 3) { toastQ.push([html, cls]); return; }
     const d = document.createElement("div");
     d.className = "toast px " + cls;
     d.innerHTML = html;
     $("#toasts").appendChild(d);
     setTimeout(() => d.classList.add("out"), 3600);
-    setTimeout(() => d.remove(), 4000);
+    setTimeout(() => { d.remove(); if (toastQ.length) toast(...toastQ.shift()); }, 4000);
   }
   const iconFor = (sp) => B.stage.sprURL(sp === "golf" ? "flag" : SPORTS[sp].icon, {}, sp === "golf" ? 3 : 5);
   const trophyURL = (tier, locked) => B.stage.sprURL("trophy", { y: locked ? "#5b5f6e" : { gold: "#ffd84a", silver: "#d9dde6", bronze: "#d08a4a" }[tier], w: locked ? "#7a7f90" : "#ffffff" }, 4);
@@ -717,6 +720,7 @@
     const fresh = B.badges.record(g);
     g.prevBest = saveBest(g);
     g.missions = B.missions.check(g, { dailies: Object.keys(db.daily.on(T.dateKey())).length });
+    g.records = updateRecords(g);
     g.xp = B.career.award(g, { best: !!g.prevBest, missions: g.missions });
     const c = challenge;
     g.vsWon = !!c && g.mode === "daily" && c.set === g.set && c.sport === g.sport && c.date === g.date && g.result.rank > c.rank;
@@ -764,6 +768,20 @@
     if (!TEAM) return;
     const ms = B.missions.list(), n = ms.filter((m) => m.done).length;
     box.innerHTML = `<p class="ms-h">Today's missions <span>${n}/${ms.length}</span></p><ul>${ms.map((m) => `<li class="${m.done ? "done" : ""}"><i aria-hidden="true">${m.done ? "✔" : "◇"}</i><span>${esc(m.text)}</span><b>+${m.xp} XP</b></li>`).join("")}</ul><p class="muted ms-f">New missions at midnight Eastern.</p>`;
+  }
+
+  /* ---------- Personal records ---------- */
+  const RECORDS = { run: "Longest answer run", pts: "Biggest single play", rare: "Most Rare+ in a game" };
+  function updateRecords(g) {
+    const old = db.stats.records(), now = {
+      run: bestRun(g.plays),
+      pts: Math.max(0, ...g.plays.map((p) => p.pts || 0)),
+      rare: g.plays.filter((p) => p.tier === "niche" || p.tier === "legend").length,
+    };
+    const broken = Object.keys(RECORDS).filter((k) => now[k] > (old[k] || 0));
+    if (broken.length) db.stats.saveRecords({ ...old, ...Object.fromEntries(broken.map((k) => [k, now[k]])) });
+    // a first game sets records quietly; only beating a real previous mark gets a callout
+    return broken.filter((k) => old[k]).map((k) => ({ k, label: RECORDS[k], val: now[k], was: old[k] }));
   }
 
   /* ---------- Career XP ---------- */
@@ -822,6 +840,7 @@
     if (g.prevBest) pb.innerHTML = `New personal best! <small>Old ${esc(sp.name)} best: ${esc(g.prevBest.score)} ${esc(g.prevBest.unit)}</small>`;
     if (g.prevBest && !revisit) setTimeout(() => B.sfx.play("badge"), 900);
     xpCard(g, revisit);
+    if (!revisit && g.records && g.records.length) setTimeout(() => toast(`<span><b>New record!</b> ${g.records.map((x) => `${esc(x.label)}: ${x.val} (was ${x.was})`).join(" · ")}</span>`, "gold"), 1800);
     if (!revisit) (g.missions || []).forEach((m, i) => setTimeout(() => toast(`<span><b>Mission complete</b> ${esc(m.text)} · +${m.xp} XP</span>`, "gold"), 2400 + i * 600));
     const c = challenge, vs = $("#rVs");
     const isVs = !!c && g.mode === "daily" && c.set === g.set && c.sport === g.sport && c.date === g.date;
@@ -967,6 +986,7 @@
     for (let i = 0, k = T.dateKey(); i < 7; i++, k = T.addDays(k, -1)) recent.push([k, Object.keys(db.daily.on(k)).length]);
     $("#stBody").innerHTML = `
       <div class="ledboard sttiles">${tiles.map(([l, v]) => `<div class="lb"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("")}</div>
+      ${(() => { const rec = db.stats.records(); return Object.keys(RECORDS).some((k) => rec[k]) ? `<div class="px card"><h2 class="h3">Personal records</h2><div class="ledboard sttiles">${Object.entries(RECORDS).map(([k, l]) => `<div class="lb"><span>${esc(l)}</span><b>${rec[k] ? esc(k === "pts" ? `${rec[k]} pts` : rec[k]) : "—"}</b></div>`).join("")}</div></div>` : ""; })()}
       <div class="px card"><h2 class="h3">Your answers</h2><div class="tierbar">${tierBar}</div>
         <p class="legend"><span class="t-broad"><i class="lsw t-bg-broad" aria-hidden="true"></i>Common ${s.ans.broad}</span> <span class="t-medium"><i class="lsw t-bg-medium" aria-hidden="true"></i>Solid ${s.ans.medium}</span> <span class="t-niche"><i class="lsw t-bg-niche" aria-hidden="true"></i>Rare ${s.ans.niche}</span> <span class="t-legend"><i class="lsw t-bg-legend" aria-hidden="true"></i>Legendary ${s.ans.legend || 0}</span> <span class="t-inc"><i class="lsw t-bg-inc" aria-hidden="true"></i>Misses ${s.ans.inc}</span></p></div>
       <div class="px card"><h2 class="h3">Last 7 days of dailies</h2><ol class="week">${recent.reverse().map(([k, n]) => `<li class="${n ? "on" : ""}" title="${esc(k)}"><b>${n || "·"}</b><span>${weekday(k)}</span><span class="wd">${Number(k.slice(8))}</span></li>`).join("")}</ol><p class="muted">Dailies finished per day (any subject). New dailies at midnight Eastern.</p></div>

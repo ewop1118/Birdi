@@ -77,6 +77,9 @@ window.B = window.B || {};
     // best result per sport: { score, unit, rank }
     bests: () => S.get("bests", {}),
     saveBests: (b) => persist("bests", b),
+    // personal records: { run, pts, rare } (longest answer run, biggest single play, most Rare+ in a game)
+    records: () => S.get("records", {}),
+    saveRecords: (r) => persist("records", r),
     // career XP total (a number); null until the first award, so older saves can be backfilled
     xp: () => S.get("xp", null),
     saveXp: (n) => persist("xp", n),

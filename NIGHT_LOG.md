@@ -526,3 +526,6 @@ Version **1.6.0**, cache stamp `?v=20261222` (9 new trophies, streak XP, basketb
 
 Version **1.6.1**, cache stamp `?v=20261223` (bonus play, Play now, golf calls).
 - **On fire:** from the 3rd right answer in a row, the ball in flight sheds a pixel flame trail (yellow, orange, red) in every sport until the next miss. It's off with reduced motion. Checked in a phone screenshot on the 4th straight answer in baseball; no errors.
+- **Personal records:** longest answer run, biggest single play (points) and most Rare+ answers in a game. Beating one shows "New record! Longest answer run: 3 (was 1)". A first game sets them quietly. The Stats page has a "Personal records" card. They're stored under a new `records` key through B.db.
+- **Toast queue:** at most 3 pop-ups show at once; the rest wait their turn. A big finish (trophies, new title, record, unlock, missions) now arrives as a short stream instead of 7 boxes covering the phone screen.
+- Checked in a phone browser: 3 toasts first, the next 3 about 4 seconds later; the records card shows on Stats; no errors.
