@@ -972,7 +972,9 @@
 
   function soundUI() {
     $("#muteTl").textContent = B.sfx.muted ? "Sound off" : "Sound on";
-    $("#muteIc").textContent = B.sfx.muted ? "✕" : "♫";
+    // a struck-through note when muted (a bare ✕ next to Menu read like a close button on phones)
+    $("#muteIc").textContent = "♫";
+    $("#muteIc").classList.toggle("off", B.sfx.muted);
     $("#optSound").checked = !B.sfx.muted;
   }
 

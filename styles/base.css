@@ -392,3 +392,7 @@ body.crt::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-e
 @media (max-width: 480px) { .pmeta:has(.pstreak:not([hidden])) .pnum { display: none; } }
 /* streak-at-risk nudge on the home screen */
 #greetSub.risk { color: var(--gold, #ffd23a); font-weight: 700; }
+/* muted: the note gets a slash instead of turning into an ✕ */
+#muteIc { position: relative; display: inline-block; }
+#muteIc.off { opacity: .75; }
+#muteIc.off::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 2px; background: currentColor; transform: rotate(-45deg); }
