@@ -903,7 +903,10 @@ window.B = window.B || {};
       await flyBall("golfball", x0, 91, s.done === "holed" ? 293 : x1, s.done === "holed" ? 92 : 91, h, 500 + (x1 - x0) * 4, false);
       if (s.done === "holed") {
         ball.vis = false;
-        banner("IN THE CUP!", "#ffd84a", 2000); cheer(2200, "roar"); confetti(80); fireworks(2); B.sfx.play("win");
+        // name the score like a golf broadcast; par or worse keeps the plain call
+        const d = s.strokes - (s.par || 5);
+        const call = s.strokes === 1 ? "HOLE IN ONE!" : d <= -3 ? "ALBATROSS!" : d === -2 ? "EAGLE!" : d === -1 ? "BIRDIE!" : "IN THE CUP!";
+        banner(call, "#ffd84a", 2000); cheer(2200, "roar"); confetti(80); fireworks(d < 0 ? 3 : 2); B.sfx.play("win");
         p.run = true; await tween(p, { x: 280 }, 600, "inout"); p.run = false;
         await celebrate(p);
         return;
