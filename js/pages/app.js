@@ -703,6 +703,15 @@
     pb.hidden = !g.prevBest;
     if (g.prevBest) pb.innerHTML = `New personal best! <small>Old ${esc(sp.name)} best: ${esc(g.prevBest.score)} ${esc(g.prevBest.unit)}</small>`;
     if (g.prevBest && !revisit) setTimeout(() => B.sfx.play("badge"), 900);
+    // Day recap once every sport's daily in this subject is done
+    const day = g.mode === "daily" && g.date === T.dateKey() ? todays(g.set) : {};
+    const allDone = IDS.every((id) => day[id]);
+    $("#rDay").hidden = !allDone;
+    if (allDone) {
+      const wins = IDS.filter((id) => day[id].win).length;
+      $("#rDay").innerHTML = `<h2 class="h2">🏆 All ${NWORD(IDS.length).toLowerCase()} dailies done</h2><p class="muted">${esc(setName(g.set))} · ${wins} of ${IDS.length} won today</p>
+        <ul class="dayrows">${IDS.map((id) => `<li class="${day[id].win ? "w" : ""}"><span>${SPORTS[id].emoji} ${esc(SPORTS[id].name)}</span><b>${esc(day[id].score)} ${esc(day[id].unit)}</b><small>${esc(day[id].title || "")}</small></li>`).join("")}</ul>`;
+    }
     $("#rHead").classList.toggle("win", !!r.win);
     $("#rStats").innerHTML = r.stats.map(([l, v]) => `<div><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join("");
     $("#rChart").innerHTML = chartHTML(g);
@@ -749,7 +758,13 @@
     history.replaceState(null, "", "#/results");
     show("scrResults");
     if (r.win && !revisit) B.stage.cheer(800);
-    fresh.forEach((b, i) => setTimeout(() => { toast(`<img src="${trophyURL(b.tier)}" alt="" width="28" height="28"><span><b>Trophy unlocked</b> ${esc(b.name)}</span>`, "gold"); B.sfx.play("badge"); }, 400 + i * 700));
+    // At most 2 trophy toasts: a big unlock day folds the rest into one, so phones keep the results visible.
+    const shown = fresh.length > 2 ? fresh.slice(0, 1) : fresh;
+    shown.forEach((b, i) => setTimeout(() => { toast(`<img src="${trophyURL(b.tier)}" alt="" width="28" height="28"><span><b>Trophy unlocked</b> ${esc(b.name)}</span>`, "gold"); B.sfx.play("badge"); }, 400 + i * 700));
+    if (fresh.length > 2) {
+      const rest = fresh.slice(1);
+      setTimeout(() => toast(`<img src="${trophyURL(rest[0].tier)}" alt="" width="28" height="28"><span><b>+${rest.length} more trophies</b> ${rest.map((b) => esc(b.name)).join(", ")}</span>`, "gold"), 1100);
+    }
   }
 
   // Scoreboard-style count-up for numeric scores ("+2" or "E" in golf just appear).
