@@ -5154,10 +5154,10 @@
     },
     {
      "main": "Kinetic energy",
-     "p": 0.15,
      "aliases": [
       "KE"
-     ]
+     ],
+     "p": 0.15
     },
     {
      "main": "Momentum",
@@ -5165,17 +5165,17 @@
     },
     {
      "main": "Vertical velocity",
-     "p": 0.05,
      "aliases": [
       "vy"
-     ]
+     ],
+     "p": 0.05
     },
     {
      "main": "Derivative of position",
-     "p": 0.044,
      "aliases": [
       "dx/dt"
-     ]
+     ],
+     "p": 0.044
     },
     {
      "main": "Instantaneous velocity",
@@ -5208,6 +5208,34 @@
     {
      "main": "Tangent slope of x(t)",
      "p": 0.0011
+    },
+    {
+     "main": "Vertical component of velocity",
+     "p": 0.15
+    },
+    {
+     "main": "Velocity of a mass on a spring at amplitude",
+     "p": 0.15
+    },
+    {
+     "main": "Kinetic energy of the bob",
+     "p": 0.04
+    },
+    {
+     "main": "Angular speed at the turning point",
+     "p": 0.04
+    },
+    {
+     "main": "Rate of change of displacement",
+     "p": 0.008
+    },
+    {
+     "main": "Vertical momentum",
+     "p": 0.008
+    },
+    {
+     "main": "Velocity of a swing at its highest point",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -5881,6 +5909,9680 @@
     "Gas cloud",
     "Water stream",
     "Rubber band"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:symbol-or-quantity-that-appears-in-the",
+   "prompt": "Name a symbol or quantity that appears in the kinematic equations for constant acceleration.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Initial velocity",
+     "p": 0.16
+    },
+    {
+     "main": "Final velocity",
+     "p": 0.14
+    },
+    {
+     "main": "Acceleration",
+     "p": 0.12
+    },
+    {
+     "main": "Time",
+     "p": 0.1
+    },
+    {
+     "main": "Displacement",
+     "p": 0.088
+    },
+    {
+     "main": "Position",
+     "p": 0.076
+    },
+    {
+     "main": "Initial position",
+     "p": 0.039
+    },
+    {
+     "main": "Average velocity",
+     "p": 0.034
+    },
+    {
+     "main": "Change in velocity",
+     "p": 0.031
+    },
+    {
+     "main": "Elapsed time",
+     "p": 0.027
+    },
+    {
+     "main": "Gravitational acceleration",
+     "p": 0.024
+    },
+    {
+     "main": "Delta x",
+     "p": 0.0019
+    },
+    {
+     "main": "v naught",
+     "p": 0.0017
+    },
+    {
+     "main": "x naught",
+     "p": 0.0015
+    },
+    {
+     "main": "Jerk is zero",
+     "p": 0.0013
+    },
+    {
+     "main": "Vertical displacement",
+     "p": 0.0011
+    },
+    {
+     "main": "Horizontal displacement",
+     "p": 0.00096
+    },
+    {
+     "main": "Range",
+     "p": 0.00084
+    },
+    {
+     "main": "Maximum height",
+     "p": 0.00073
+    },
+    {
+     "main": "Hang time",
+     "p": 0.00063
+    }
+   ],
+   "decoys": [
+    "Mass",
+    "Force",
+    "Charge"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:kind-of-motion-that-has-nonconstant-acceleration",
+   "prompt": "Name a kind of motion that has nonconstant acceleration.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Simple harmonic motion",
+     "p": 0.17
+    },
+    {
+     "main": "Falling with air resistance",
+     "p": 0.15
+    },
+    {
+     "main": "Circular motion",
+     "p": 0.13
+    },
+    {
+     "main": "Pendulum swing",
+     "p": 0.11
+    },
+    {
+     "main": "Rocket launch",
+     "p": 0.094
+    },
+    {
+     "main": "Car braking smoothly",
+     "p": 0.041
+    },
+    {
+     "main": "Damped oscillation",
+     "p": 0.037
+    },
+    {
+     "main": "Bungee jump",
+     "p": 0.033
+    },
+    {
+     "main": "Skydiver",
+     "p": 0.029
+    },
+    {
+     "main": "Orbit in an ellipse",
+     "p": 0.026
+    },
+    {
+     "main": "Mass on a spring",
+     "p": 0.023
+    },
+    {
+     "main": "Motion with linear drag",
+     "p": 0.0021
+    },
+    {
+     "main": "Motion with quadratic drag",
+     "p": 0.0018
+    },
+    {
+     "main": "Accelerating rocket losing mass",
+     "p": 0.0016
+    },
+    {
+     "main": "Roller coaster on a curved track",
+     "p": 0.0014
+    },
+    {
+     "main": "Cycloid",
+     "p": 0.0012
+    },
+    {
+     "main": "Driven oscillator",
+     "p": 0.001
+    },
+    {
+     "main": "Chain sliding off a table",
+     "p": 0.00089
+    },
+    {
+     "main": "Ball rolling in a bowl",
+     "p": 0.00078
+    },
+    {
+     "main": "Comet near the Sun",
+     "p": 0.00068
+    },
+    {
+     "main": "Elevator starting and stopping",
+     "p": 0.00059
+    }
+   ],
+   "decoys": [
+    "Free fall in a vacuum",
+    "Constant velocity",
+    "Projectile without air resistance"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:variable-that-time-could-be-written-as",
+   "prompt": "Name a variable that time could be written as a function of, or a variable written as a function of time in a motion problem.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Position",
+     "p": 0.17
+    },
+    {
+     "main": "Velocity",
+     "p": 0.15
+    },
+    {
+     "main": "Acceleration",
+     "p": 0.13
+    },
+    {
+     "main": "Angle",
+     "p": 0.11
+    },
+    {
+     "main": "Height",
+     "p": 0.094
+    },
+    {
+     "main": "Angular velocity",
+     "p": 0.041
+    },
+    {
+     "main": "Speed",
+     "p": 0.037
+    },
+    {
+     "main": "Momentum",
+     "p": 0.033
+    },
+    {
+     "main": "Kinetic energy",
+     "p": 0.029
+    },
+    {
+     "main": "Force",
+     "p": 0.026
+    },
+    {
+     "main": "Displacement",
+     "p": 0.023
+    },
+    {
+     "main": "Angular acceleration",
+     "p": 0.0021
+    },
+    {
+     "main": "Jerk",
+     "p": 0.0018
+    },
+    {
+     "main": "Power",
+     "p": 0.0016
+    },
+    {
+     "main": "Mass of a rocket",
+     "p": 0.0014
+    },
+    {
+     "main": "Spring extension",
+     "p": 0.0012
+    },
+    {
+     "main": "Arc length",
+     "p": 0.001
+    },
+    {
+     "main": "Phase",
+     "p": 0.00089
+    },
+    {
+     "main": "Radius of an orbit",
+     "p": 0.00078
+    },
+    {
+     "main": "Potential energy",
+     "p": 0.00068
+    },
+    {
+     "main": "Torque",
+     "p": 0.00059
+    }
+   ],
+   "decoys": [
+    "Mass of a block",
+    "Spring constant",
+    "Gravitational constant"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:reason-you-would-use-calculus-instead-of",
+   "prompt": "Name a reason you would use calculus instead of the constant-acceleration equations.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Acceleration changes",
+     "p": 0.18
+    },
+    {
+     "main": "Force depends on time",
+     "p": 0.15
+    },
+    {
+     "main": "Force depends on velocity",
+     "p": 0.13
+    },
+    {
+     "main": "Force depends on position",
+     "p": 0.11
+    },
+    {
+     "main": "Variable mass",
+     "p": 0.097
+    },
+    {
+     "main": "Drag force",
+     "p": 0.042
+    },
+    {
+     "main": "Spring force",
+     "p": 0.038
+    },
+    {
+     "main": "Need instantaneous rate",
+     "p": 0.034
+    },
+    {
+     "main": "Need area under a curve",
+     "p": 0.03
+    },
+    {
+     "main": "Position given as a function",
+     "p": 0.027
+    },
+    {
+     "main": "Separable differential equation",
+     "p": 0.0021
+    },
+    {
+     "main": "Rocket problem",
+     "p": 0.0018
+    },
+    {
+     "main": "Gravity varying with distance",
+     "p": 0.0016
+    },
+    {
+     "main": "Nonuniform density",
+     "p": 0.0014
+    },
+    {
+     "main": "Time-varying torque",
+     "p": 0.0012
+    },
+    {
+     "main": "Impulse from a varying force",
+     "p": 0.0011
+    },
+    {
+     "main": "Work by a variable force",
+     "p": 0.00092
+    },
+    {
+     "main": "Exponential approach to terminal velocity",
+     "p": 0.0008
+    },
+    {
+     "main": "Jerk is not zero",
+     "p": 0.0007
+    },
+    {
+     "main": "Sinusoidal motion",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Constant acceleration",
+    "Uniform motion",
+    "Zero net force"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:contact-force",
+   "prompt": "Name a contact force.",
+   "topic": "Dynamics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Friction",
+     "p": 0.15
+    },
+    {
+     "main": "Normal force",
+     "p": 0.13
+    },
+    {
+     "main": "Tension",
+     "p": 0.11
+    },
+    {
+     "main": "Applied force",
+     "p": 0.098
+    },
+    {
+     "main": "Spring force",
+     "p": 0.084
+    },
+    {
+     "main": "Air resistance",
+     "p": 0.072
+    },
+    {
+     "main": "Drag",
+     "p": 0.037
+    },
+    {
+     "main": "Buoyant force",
+     "p": 0.033
+    },
+    {
+     "main": "Kinetic friction",
+     "p": 0.029
+    },
+    {
+     "main": "Static friction",
+     "p": 0.026
+    },
+    {
+     "main": "Thrust",
+     "p": 0.023
+    },
+    {
+     "main": "Push",
+     "p": 0.021
+    },
+    {
+     "main": "Pull",
+     "p": 0.018
+    },
+    {
+     "main": "Rolling friction",
+     "p": 0.0018
+    },
+    {
+     "main": "Lift",
+     "p": 0.0016
+    },
+    {
+     "main": "Viscous force",
+     "p": 0.0014
+    },
+    {
+     "main": "Compression force",
+     "p": 0.0012
+    },
+    {
+     "main": "Shear force",
+     "p": 0.0011
+    },
+    {
+     "main": "Restoring force",
+     "p": 0.00092
+    },
+    {
+     "main": "Surface tension",
+     "p": 0.0008
+    },
+    {
+     "main": "Hinge force",
+     "p": 0.00069
+    },
+    {
+     "main": "Pivot force",
+     "p": 0.0006
+    },
+    {
+     "main": "Contact torque",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Gravity",
+    "Magnetic force",
+    "Electric force"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:force-that-can-act-at-a-distance",
+   "prompt": "Name a force that can act at a distance without contact.",
+   "topic": "Dynamics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Gravity",
+     "p": 0.17
+    },
+    {
+     "main": "Magnetic force",
+     "p": 0.15
+    },
+    {
+     "main": "Electric force",
+     "p": 0.13
+    },
+    {
+     "main": "Electromagnetic force",
+     "p": 0.11
+    },
+    {
+     "main": "Weight",
+     "p": 0.094
+    },
+    {
+     "main": "Gravitational force",
+     "p": 0.041
+    },
+    {
+     "main": "Electrostatic force",
+     "p": 0.037
+    },
+    {
+     "main": "Coulomb force",
+     "p": 0.033
+    },
+    {
+     "main": "Strong nuclear force",
+     "p": 0.029
+    },
+    {
+     "main": "Weak nuclear force",
+     "p": 0.026
+    },
+    {
+     "main": "Lorentz force",
+     "p": 0.023
+    },
+    {
+     "main": "Tidal force",
+     "p": 0.0021
+    },
+    {
+     "main": "Van der Waals force",
+     "p": 0.0018
+    },
+    {
+     "main": "Centripetal gravity of the Sun",
+     "p": 0.0016
+    },
+    {
+     "main": "Dipole force",
+     "p": 0.0014
+    },
+    {
+     "main": "Diamagnetic levitation",
+     "p": 0.0012
+    },
+    {
+     "main": "Magnetic repulsion",
+     "p": 0.001
+    },
+    {
+     "main": "Electric attraction",
+     "p": 0.00089
+    },
+    {
+     "main": "Gravitational attraction between masses",
+     "p": 0.00078
+    }
+   ],
+   "decoys": [
+    "Friction",
+    "Tension",
+    "Normal force"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:step-in-drawing-or-using-a-free",
+   "prompt": "Name a step in drawing or using a free-body diagram.",
+   "topic": "Dynamics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Isolate the object",
+     "p": 0.16
+    },
+    {
+     "main": "Draw the forces",
+     "p": 0.13
+    },
+    {
+     "main": "Choose axes",
+     "p": 0.12
+    },
+    {
+     "main": "Label forces",
+     "p": 0.1
+    },
+    {
+     "main": "Apply Newton's second law",
+     "p": 0.086
+    },
+    {
+     "main": "Sum the forces",
+     "p": 0.074
+    },
+    {
+     "main": "Represent the object as a dot",
+     "p": 0.038
+    },
+    {
+     "main": "Draw arrows from the center",
+     "p": 0.033
+    },
+    {
+     "main": "Tilt axes along the incline",
+     "p": 0.03
+    },
+    {
+     "main": "Break forces into components",
+     "p": 0.027
+    },
+    {
+     "main": "Include only external forces",
+     "p": 0.024
+    },
+    {
+     "main": "Check directions",
+     "p": 0.021
+    },
+    {
+     "main": "Leave out internal forces",
+     "p": 0.0019
+    },
+    {
+     "main": "Do not draw net force as a separate arrow",
+     "p": 0.0016
+    },
+    {
+     "main": "Use sine and cosine for components",
+     "p": 0.0014
+    },
+    {
+     "main": "Choose positive direction",
+     "p": 0.0012
+    },
+    {
+     "main": "Count unknowns",
+     "p": 0.0011
+    },
+    {
+     "main": "Write one equation per axis",
+     "p": 0.00094
+    },
+    {
+     "main": "Check units",
+     "p": 0.00082
+    },
+    {
+     "main": "Draw to scale",
+     "p": 0.00071
+    },
+    {
+     "main": "Separate diagrams for each object",
+     "p": 0.00062
+    },
+    {
+     "main": "Third law pairs act on different objects",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Draw the velocity",
+    "Draw the acceleration as a force",
+    "Draw ma as a force"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-that-is-the-same-for-two",
+   "prompt": "Name a quantity that is the same for two blocks connected by a taut string.",
+   "topic": "Dynamics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Acceleration magnitude",
+     "p": 0.21
+    },
+    {
+     "main": "Speed",
+     "p": 0.18
+    },
+    {
+     "main": "Tension",
+     "p": 0.15
+    },
+    {
+     "main": "Velocity magnitude",
+     "p": 0.13
+    },
+    {
+     "main": "Distance traveled",
+     "p": 0.05
+    },
+    {
+     "main": "Displacement magnitude",
+     "p": 0.044
+    },
+    {
+     "main": "Time of motion",
+     "p": 0.039
+    },
+    {
+     "main": "Magnitude of jerk",
+     "p": 0.035
+    },
+    {
+     "main": "Tension with a massless string",
+     "p": 0.0025
+    },
+    {
+     "main": "Tension with a massless pulley",
+     "p": 0.0022
+    },
+    {
+     "main": "Angular speed of a frictionless pulley rim times radius",
+     "p": 0.0019
+    },
+    {
+     "main": "Rate of change of speed",
+     "p": 0.0016
+    },
+    {
+     "main": "Kinetic energy ratio",
+     "p": 0.0014
+    },
+    {
+     "main": "Starting time",
+     "p": 0.0012
+    },
+    {
+     "main": "Direction along the string",
+     "p": 0.0011
+    }
+   ],
+   "decoys": [
+    "Mass",
+    "Weight",
+    "Normal force"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:feature-of-motion-with-quadratic-drag-f",
+   "prompt": "Name a feature of motion with quadratic drag (F = cv²).",
+   "topic": "Dynamics",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Terminal velocity",
+     "p": 0.2
+    },
+    {
+     "main": "Drag depends on speed squared",
+     "p": 0.17
+    },
+    {
+     "main": "High Reynolds number",
+     "p": 0.15
+    },
+    {
+     "main": "Air resistance at high speed",
+     "p": 0.13
+    },
+    {
+     "main": "Terminal speed equals square root of mg over c",
+     "p": 0.048
+    },
+    {
+     "main": "Nonlinear differential equation",
+     "p": 0.043
+    },
+    {
+     "main": "Drag coefficient",
+     "p": 0.038
+    },
+    {
+     "main": "Cross-sectional area",
+     "p": 0.034
+    },
+    {
+     "main": "Air density",
+     "p": 0.03
+    },
+    {
+     "main": "Hyperbolic tangent velocity",
+     "p": 0.0024
+    },
+    {
+     "main": "Skydiver",
+     "p": 0.0021
+    },
+    {
+     "main": "Baseball pitch",
+     "p": 0.0018
+    },
+    {
+     "main": "Separation of variables",
+     "p": 0.0016
+    },
+    {
+     "main": "Faster approach than linear drag at high speeds",
+     "p": 0.0014
+    },
+    {
+     "main": "Turbulent flow",
+     "p": 0.0012
+    },
+    {
+     "main": "One-half rho C A",
+     "p": 0.001
+    },
+    {
+     "main": "Velocity-dependent damping",
+     "p": 0.0009
+    },
+    {
+     "main": "Tangent-integral solution",
+     "p": 0.00078
+    },
+    {
+     "main": "Dimpled golf ball",
+     "p": 0.00068
+    }
+   ],
+   "decoys": [
+    "Exponential decay with time constant m/b",
+    "Stokes' law",
+    "Constant acceleration"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:situation-involving-an-accelerating-elevator-or-an",
+   "prompt": "Name a situation involving an accelerating elevator or an apparent weight.",
+   "topic": "Dynamics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Elevator going up",
+     "p": 0.16
+    },
+    {
+     "main": "Elevator going down",
+     "p": 0.14
+    },
+    {
+     "main": "Scale reading",
+     "p": 0.12
+    },
+    {
+     "main": "Feeling heavier",
+     "p": 0.1
+    },
+    {
+     "main": "Feeling lighter",
+     "p": 0.088
+    },
+    {
+     "main": "Free fall",
+     "p": 0.076
+    },
+    {
+     "main": "Normal force changes",
+     "p": 0.039
+    },
+    {
+     "main": "Weightlessness",
+     "p": 0.034
+    },
+    {
+     "main": "Astronaut in orbit",
+     "p": 0.031
+    },
+    {
+     "main": "Roller coaster hill",
+     "p": 0.027
+    },
+    {
+     "main": "Drop tower ride",
+     "p": 0.024
+    },
+    {
+     "main": "Apparent weight equals m times g plus a",
+     "p": 0.0019
+    },
+    {
+     "main": "Elevator cable snaps",
+     "p": 0.0017
+    },
+    {
+     "main": "Scale in a falling elevator",
+     "p": 0.0015
+    },
+    {
+     "main": "Vomit comet",
+     "p": 0.0013
+    },
+    {
+     "main": "Bathroom scale on an incline",
+     "p": 0.0011
+    },
+    {
+     "main": "Top of a loop",
+     "p": 0.00096
+    },
+    {
+     "main": "Bottom of a loop",
+     "p": 0.00084
+    },
+    {
+     "main": "Fighter pilot g-forces",
+     "p": 0.00073
+    },
+    {
+     "main": "Rocket liftoff",
+     "p": 0.00063
+    },
+    {
+     "main": "Elevator decelerating while rising",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Mass changes",
+    "Gravity turns off",
+    "Inertia disappears"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:example-of-uniform-circular-motion-or-what",
+   "prompt": "Name an example of uniform circular motion or what keeps an object in it.",
+   "topic": "Dynamics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Centripetal force",
+     "p": 0.16
+    },
+    {
+     "main": "Tension in a string",
+     "p": 0.13
+    },
+    {
+     "main": "Gravity on a satellite",
+     "p": 0.12
+    },
+    {
+     "main": "Friction on a turning car",
+     "p": 0.1
+    },
+    {
+     "main": "Ball on a string",
+     "p": 0.086
+    },
+    {
+     "main": "Merry-go-round",
+     "p": 0.074
+    },
+    {
+     "main": "Normal force on a banked curve",
+     "p": 0.038
+    },
+    {
+     "main": "Washing machine spin",
+     "p": 0.033
+    },
+    {
+     "main": "Car on a roundabout",
+     "p": 0.03
+    },
+    {
+     "main": "Moon orbiting Earth",
+     "p": 0.027
+    },
+    {
+     "main": "Centripetal acceleration",
+     "p": 0.024
+    },
+    {
+     "main": "Rotor ride",
+     "p": 0.021
+    },
+    {
+     "main": "Conical pendulum",
+     "p": 0.0019
+    },
+    {
+     "main": "Electron in a magnetic field",
+     "p": 0.0016
+    },
+    {
+     "main": "Centrifuge",
+     "p": 0.0014
+    },
+    {
+     "main": "Ferris wheel at constant speed",
+     "p": 0.0012
+    },
+    {
+     "main": "Hammer throw",
+     "p": 0.0011
+    },
+    {
+     "main": "Vertical circle at the top",
+     "p": 0.00094
+    },
+    {
+     "main": "Clock hand tip",
+     "p": 0.00082
+    },
+    {
+     "main": "Record on a turntable",
+     "p": 0.00071
+    },
+    {
+     "main": "Geostationary satellite",
+     "p": 0.00062
+    },
+    {
+     "main": "Ultracentrifuge",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Centrifugal force pushes outward",
+    "Straight line motion",
+    "Projectile"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:force-that-can-supply-the-centripetal-force",
+   "prompt": "Name a force that can supply the centripetal force.",
+   "topic": "Dynamics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Tension",
+     "p": 0.18
+    },
+    {
+     "main": "Gravity",
+     "p": 0.15
+    },
+    {
+     "main": "Friction",
+     "p": 0.13
+    },
+    {
+     "main": "Normal force",
+     "p": 0.11
+    },
+    {
+     "main": "Magnetic force",
+     "p": 0.097
+    },
+    {
+     "main": "Electric force",
+     "p": 0.042
+    },
+    {
+     "main": "Static friction",
+     "p": 0.038
+    },
+    {
+     "main": "Horizontal component of the normal force",
+     "p": 0.034
+    },
+    {
+     "main": "Spring force",
+     "p": 0.03
+    },
+    {
+     "main": "Lift on a banking plane",
+     "p": 0.027
+    },
+    {
+     "main": "Coulomb force on an electron",
+     "p": 0.0021
+    },
+    {
+     "main": "Component of tension in a conical pendulum",
+     "p": 0.0018
+    },
+    {
+     "main": "Gravitational force from the Sun",
+     "p": 0.0016
+    },
+    {
+     "main": "Rail force on a train",
+     "p": 0.0014
+    },
+    {
+     "main": "Track force on a roller coaster",
+     "p": 0.0012
+    },
+    {
+     "main": "Strong force in a nucleus",
+     "p": 0.0011
+    },
+    {
+     "main": "Lorentz force",
+     "p": 0.00092
+    },
+    {
+     "main": "Wall of a rotor ride",
+     "p": 0.0008
+    },
+    {
+     "main": "Air pressure on a curve ball",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Centrifugal force",
+    "Inertia",
+    "Velocity"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-a-banked-curve",
+   "prompt": "Name a fact about a banked curve.",
+   "topic": "Dynamics",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Normal force has a horizontal component",
+     "p": 0.18
+    },
+    {
+     "main": "No friction needed at the design speed",
+     "p": 0.15
+    },
+    {
+     "main": "Angle of the bank",
+     "p": 0.13
+    },
+    {
+     "main": "tan theta equals v squared over rg",
+     "p": 0.11
+    },
+    {
+     "main": "Race tracks are banked",
+     "p": 0.097
+    },
+    {
+     "main": "Friction helps above or below design speed",
+     "p": 0.042
+    },
+    {
+     "main": "Maximum speed with friction",
+     "p": 0.038
+    },
+    {
+     "main": "Minimum speed with friction",
+     "p": 0.034
+    },
+    {
+     "main": "Highway off-ramps",
+     "p": 0.03
+    },
+    {
+     "main": "Velodrome",
+     "p": 0.027
+    },
+    {
+     "main": "Airplane banking",
+     "p": 0.0021
+    },
+    {
+     "main": "Bobsled track",
+     "p": 0.0018
+    },
+    {
+     "main": "Cyclist leaning",
+     "p": 0.0016
+    },
+    {
+     "main": "NASCAR banking",
+     "p": 0.0014
+    },
+    {
+     "main": "Normal force greater than mg",
+     "p": 0.0012
+    },
+    {
+     "main": "Superelevation",
+     "p": 0.0011
+    },
+    {
+     "main": "Indianapolis Motor Speedway",
+     "p": 0.00092
+    },
+    {
+     "main": "Daytona banking",
+     "p": 0.0008
+    },
+    {
+     "main": "Static friction direction can flip",
+     "p": 0.0007
+    },
+    {
+     "main": "Radius of the curve",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Normal force equals mg",
+    "Friction always points outward",
+    "Centrifugal force"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:equation-or-law-used-in-a-newtons",
+   "prompt": "Name an equation or law used in a Newton's laws problem.",
+   "topic": "Dynamics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "F equals ma",
+     "p": 0.16
+    },
+    {
+     "main": "Sum of forces equals zero",
+     "p": 0.14
+    },
+    {
+     "main": "Newton's third law",
+     "p": 0.12
+    },
+    {
+     "main": "Weight equals mg",
+     "p": 0.1
+    },
+    {
+     "main": "Friction equals mu times N",
+     "p": 0.088
+    },
+    {
+     "main": "Hooke's law",
+     "p": 0.076
+    },
+    {
+     "main": "Net force",
+     "p": 0.039
+    },
+    {
+     "main": "Newton's first law",
+     "p": 0.034
+    },
+    {
+     "main": "Centripetal force mv squared over r",
+     "p": 0.031
+    },
+    {
+     "main": "Tension equations",
+     "p": 0.027
+    },
+    {
+     "main": "Equilibrium conditions",
+     "p": 0.024
+    },
+    {
+     "main": "Sum of torques equals I alpha",
+     "p": 0.0019
+    },
+    {
+     "main": "F equals dp dt",
+     "p": 0.0017
+    },
+    {
+     "main": "Law of universal gravitation",
+     "p": 0.0015
+    },
+    {
+     "main": "Drag equation",
+     "p": 0.0013
+    },
+    {
+     "main": "Static friction inequality",
+     "p": 0.0011
+    },
+    {
+     "main": "Components of weight on an incline",
+     "p": 0.00096
+    },
+    {
+     "main": "Atwood acceleration",
+     "p": 0.00084
+    },
+    {
+     "main": "Constraint equation",
+     "p": 0.00073
+    },
+    {
+     "main": "Pulley relation",
+     "p": 0.00063
+    },
+    {
+     "main": "Sum of forces in y",
+     "p": 0.00055
+    },
+    {
+     "main": "Sum of forces in x",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "E equals mc squared",
+    "Ohm's law",
+    "Ideal gas law"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:form-of-mechanical-energy-or-energy-that",
+   "prompt": "Name a form of mechanical energy or energy that can be stored mechanically.",
+   "topic": "Work and Energy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Kinetic energy",
+     "p": 0.18
+    },
+    {
+     "main": "Gravitational potential energy",
+     "p": 0.15
+    },
+    {
+     "main": "Elastic potential energy",
+     "p": 0.13
+    },
+    {
+     "main": "Spring potential energy",
+     "p": 0.11
+    },
+    {
+     "main": "Rotational kinetic energy",
+     "p": 0.097
+    },
+    {
+     "main": "Potential energy",
+     "p": 0.042
+    },
+    {
+     "main": "Translational kinetic energy",
+     "p": 0.038
+    },
+    {
+     "main": "Mechanical energy",
+     "p": 0.034
+    },
+    {
+     "main": "Flywheel storage",
+     "p": 0.03
+    },
+    {
+     "main": "Pumped hydro",
+     "p": 0.027
+    },
+    {
+     "main": "Compressed air",
+     "p": 0.0021
+    },
+    {
+     "main": "Torsional energy",
+     "p": 0.0018
+    },
+    {
+     "main": "Strain energy",
+     "p": 0.0016
+    },
+    {
+     "main": "Wound clock spring",
+     "p": 0.0014
+    },
+    {
+     "main": "Raised weight",
+     "p": 0.0012
+    },
+    {
+     "main": "Rubber band energy",
+     "p": 0.0011
+    },
+    {
+     "main": "Bow drawn back",
+     "p": 0.00092
+    },
+    {
+     "main": "Gravitational binding energy",
+     "p": 0.0008
+    },
+    {
+     "main": "Orbital energy",
+     "p": 0.0007
+    },
+    {
+     "main": "Vibrational energy",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Thermal energy",
+    "Chemical energy",
+    "Nuclear energy"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:situation-where-work-is-done-but-no",
+   "prompt": "Name a situation where work is done but no kinetic energy changes.",
+   "topic": "Work and Energy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Lifting at constant speed",
+     "p": 0.18
+    },
+    {
+     "main": "Lowering at constant speed",
+     "p": 0.15
+    },
+    {
+     "main": "Pushing a box at constant velocity",
+     "p": 0.13
+    },
+    {
+     "main": "Compressing a spring slowly",
+     "p": 0.11
+    },
+    {
+     "main": "Elevator at constant speed",
+     "p": 0.097
+    },
+    {
+     "main": "Friction balancing a push",
+     "p": 0.042
+    },
+    {
+     "main": "Climbing stairs steadily",
+     "p": 0.038
+    },
+    {
+     "main": "Terminal velocity fall",
+     "p": 0.034
+    },
+    {
+     "main": "Towing a car at constant speed",
+     "p": 0.03
+    },
+    {
+     "main": "Raising a flag",
+     "p": 0.027
+    },
+    {
+     "main": "Quasistatic process",
+     "p": 0.0021
+    },
+    {
+     "main": "Work by gravity balanced by drag",
+     "p": 0.0018
+    },
+    {
+     "main": "Net work equals zero",
+     "p": 0.0016
+    },
+    {
+     "main": "Work stored as potential energy",
+     "p": 0.0014
+    },
+    {
+     "main": "Work dissipated as heat",
+     "p": 0.0012
+    },
+    {
+     "main": "Pulling a sled at constant speed",
+     "p": 0.0011
+    },
+    {
+     "main": "Pumping water up",
+     "p": 0.00092
+    },
+    {
+     "main": "Turning a crank against friction",
+     "p": 0.0008
+    },
+    {
+     "main": "Escalator ride",
+     "p": 0.0007
+    },
+    {
+     "main": "Conveyor belt at steady speed",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Dropping a ball",
+    "Braking a car",
+    "Accelerating a rocket"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-on-a-graph-whose-area-gives",
+   "prompt": "Name a quantity on a graph whose area gives work.",
+   "topic": "Work and Energy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Force versus position",
+     "p": 0.18
+    },
+    {
+     "main": "Force versus displacement",
+     "p": 0.16
+    },
+    {
+     "main": "Pressure versus volume",
+     "p": 0.13
+    },
+    {
+     "main": "Torque versus angle",
+     "p": 0.12
+    },
+    {
+     "main": "Power versus time",
+     "p": 0.1
+    },
+    {
+     "main": "Spring force versus stretch",
+     "p": 0.044
+    },
+    {
+     "main": "Force versus x",
+     "p": 0.039
+    },
+    {
+     "main": "Tension versus extension",
+     "p": 0.035
+    },
+    {
+     "main": "Stress-strain curve",
+     "p": 0.031
+    },
+    {
+     "main": "Hysteresis loop",
+     "p": 0.0022
+    },
+    {
+     "main": "PV diagram area",
+     "p": 0.0019
+    },
+    {
+     "main": "Variable force graph",
+     "p": 0.0017
+    },
+    {
+     "main": "Force versus distance curve",
+     "p": 0.0014
+    },
+    {
+     "main": "Net force versus position",
+     "p": 0.0013
+    },
+    {
+     "main": "Torque versus angular displacement",
+     "p": 0.0011
+    },
+    {
+     "main": "Applied force versus compression",
+     "p": 0.00095
+    },
+    {
+     "main": "Integral of F dx",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Velocity versus time",
+    "Acceleration versus time",
+    "Force versus time"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:machine-or-tool-that-trades-force-for",
+   "prompt": "Name a machine or tool that trades force for distance.",
+   "topic": "Work and Energy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Lever",
+     "p": 0.16
+    },
+    {
+     "main": "Pulley",
+     "p": 0.13
+    },
+    {
+     "main": "Ramp",
+     "p": 0.12
+    },
+    {
+     "main": "Inclined plane",
+     "p": 0.1
+    },
+    {
+     "main": "Screw",
+     "p": 0.086
+    },
+    {
+     "main": "Wedge",
+     "p": 0.074
+    },
+    {
+     "main": "Wheel and axle",
+     "p": 0.038
+    },
+    {
+     "main": "Block and tackle",
+     "p": 0.033
+    },
+    {
+     "main": "Gear",
+     "p": 0.03
+    },
+    {
+     "main": "Crowbar",
+     "p": 0.026
+    },
+    {
+     "main": "Hydraulic jack",
+     "p": 0.024
+    },
+    {
+     "main": "Car jack",
+     "p": 0.021
+    },
+    {
+     "main": "Bicycle gears",
+     "p": 0.0019
+    },
+    {
+     "main": "Scissors",
+     "p": 0.0016
+    },
+    {
+     "main": "Wrench",
+     "p": 0.0014
+    },
+    {
+     "main": "Nutcracker",
+     "p": 0.0012
+    },
+    {
+     "main": "Wheelbarrow",
+     "p": 0.0011
+    },
+    {
+     "main": "Winch",
+     "p": 0.00094
+    },
+    {
+     "main": "Capstan",
+     "p": 0.00081
+    },
+    {
+     "main": "Screwdriver",
+     "p": 0.00071
+    },
+    {
+     "main": "Pliers",
+     "p": 0.00062
+    },
+    {
+     "main": "Can opener",
+     "p": 0.00054
+    },
+    {
+     "main": "Ax",
+     "p": 0.00047
+    },
+    {
+     "main": "Doorknob",
+     "p": 0.00041
+    },
+    {
+     "main": "Steering wheel",
+     "p": 0.00035
+    },
+    {
+     "main": "Archimedes screw",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Battery",
+    "Motor",
+    "Spring scale"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:way-mechanical-energy-is-lost-or-turned",
+   "prompt": "Name a way mechanical energy is lost or turned into other forms.",
+   "topic": "Work and Energy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Friction",
+     "p": 0.16
+    },
+    {
+     "main": "Air resistance",
+     "p": 0.13
+    },
+    {
+     "main": "Heat",
+     "p": 0.12
+    },
+    {
+     "main": "Sound",
+     "p": 0.1
+    },
+    {
+     "main": "Inelastic collision",
+     "p": 0.086
+    },
+    {
+     "main": "Drag",
+     "p": 0.074
+    },
+    {
+     "main": "Deformation",
+     "p": 0.038
+    },
+    {
+     "main": "Thermal energy",
+     "p": 0.033
+    },
+    {
+     "main": "Damping",
+     "p": 0.03
+    },
+    {
+     "main": "Rolling resistance",
+     "p": 0.027
+    },
+    {
+     "main": "Vibration",
+     "p": 0.024
+    },
+    {
+     "main": "Light from sparks",
+     "p": 0.021
+    },
+    {
+     "main": "Viscous dissipation",
+     "p": 0.0019
+    },
+    {
+     "main": "Hysteresis in rubber",
+     "p": 0.0016
+    },
+    {
+     "main": "Eddy currents",
+     "p": 0.0014
+    },
+    {
+     "main": "Internal friction",
+     "p": 0.0012
+    },
+    {
+     "main": "Plastic deformation",
+     "p": 0.0011
+    },
+    {
+     "main": "Turbulence",
+     "p": 0.00094
+    },
+    {
+     "main": "Electrical work in a generator",
+     "p": 0.00082
+    },
+    {
+     "main": "Wear",
+     "p": 0.00071
+    },
+    {
+     "main": "Shock absorber",
+     "p": 0.00062
+    },
+    {
+     "main": "Brake pads heating",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Gravity",
+    "Normal force",
+    "Conservative force"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:situation-where-gravitational-potential-energy-changes",
+   "prompt": "Name a situation where gravitational potential energy changes.",
+   "topic": "Work and Energy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Lifting a box",
+     "p": 0.16
+    },
+    {
+     "main": "Falling rock",
+     "p": 0.13
+    },
+    {
+     "main": "Roller coaster",
+     "p": 0.12
+    },
+    {
+     "main": "Climbing stairs",
+     "p": 0.1
+    },
+    {
+     "main": "Skiing downhill",
+     "p": 0.086
+    },
+    {
+     "main": "Water over a dam",
+     "p": 0.074
+    },
+    {
+     "main": "Pendulum swing",
+     "p": 0.038
+    },
+    {
+     "main": "Elevator",
+     "p": 0.033
+    },
+    {
+     "main": "Pole vault",
+     "p": 0.03
+    },
+    {
+     "main": "Ball thrown upward",
+     "p": 0.027
+    },
+    {
+     "main": "Rocket launch",
+     "p": 0.024
+    },
+    {
+     "main": "Hiker climbing a mountain",
+     "p": 0.021
+    },
+    {
+     "main": "Satellite changing orbit",
+     "p": 0.0019
+    },
+    {
+     "main": "Pumped hydro storage",
+     "p": 0.0016
+    },
+    {
+     "main": "Comet approaching the Sun",
+     "p": 0.0014
+    },
+    {
+     "main": "Falling meteor",
+     "p": 0.0012
+    },
+    {
+     "main": "Bungee jump",
+     "p": 0.0011
+    },
+    {
+     "main": "Waterfall",
+     "p": 0.00094
+    },
+    {
+     "main": "Hydroelectric dam",
+     "p": 0.00082
+    },
+    {
+     "main": "Ski lift",
+     "p": 0.00071
+    },
+    {
+     "main": "Escape from Earth",
+     "p": 0.00062
+    },
+    {
+     "main": "Diving board jump",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Sliding on level ice",
+    "Satellite in a circular orbit",
+    "Car on a flat road"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:object-whose-center-of-mass-is-outside",
+   "prompt": "Name an object whose center of mass is outside the object.",
+   "topic": "Systems of Particles",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ring",
+     "p": 0.16
+    },
+    {
+     "main": "Donut",
+     "p": 0.13
+    },
+    {
+     "main": "Boomerang",
+     "p": 0.12
+    },
+    {
+     "main": "Horseshoe",
+     "p": 0.1
+    },
+    {
+     "main": "Hollow sphere",
+     "p": 0.086
+    },
+    {
+     "main": "Coffee mug",
+     "p": 0.074
+    },
+    {
+     "main": "Hula hoop",
+     "p": 0.038
+    },
+    {
+     "main": "Bowl",
+     "p": 0.033
+    },
+    {
+     "main": "L-shaped bracket",
+     "p": 0.03
+    },
+    {
+     "main": "Banana",
+     "p": 0.027
+    },
+    {
+     "main": "High jumper doing a Fosbury flop",
+     "p": 0.024
+    },
+    {
+     "main": "Tire",
+     "p": 0.021
+    },
+    {
+     "main": "Washer",
+     "p": 0.0019
+    },
+    {
+     "main": "Crescent",
+     "p": 0.0016
+    },
+    {
+     "main": "C-clamp",
+     "p": 0.0014
+    },
+    {
+     "main": "Bent wire",
+     "p": 0.0012
+    },
+    {
+     "main": "Cup",
+     "p": 0.0011
+    },
+    {
+     "main": "Hollow pipe",
+     "p": 0.00094
+    },
+    {
+     "main": "Picture frame",
+     "p": 0.00082
+    },
+    {
+     "main": "Paper clip",
+     "p": 0.00071
+    },
+    {
+     "main": "Arch",
+     "p": 0.00062
+    },
+    {
+     "main": "Croissant",
+     "p": 0.00054
+    },
+    {
+     "main": "Bagel",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Solid sphere",
+    "Solid cube",
+    "Brick"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-an-explosion-or-a-separation",
+   "prompt": "Name a fact about an explosion or a separation from rest.",
+   "topic": "Systems of Particles",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Total momentum stays zero",
+     "p": 0.18
+    },
+    {
+     "main": "Pieces fly in opposite directions",
+     "p": 0.16
+    },
+    {
+     "main": "Kinetic energy increases",
+     "p": 0.13
+    },
+    {
+     "main": "Center of mass stays put",
+     "p": 0.12
+    },
+    {
+     "main": "Momentum is conserved",
+     "p": 0.1
+    },
+    {
+     "main": "Lighter piece moves faster",
+     "p": 0.044
+    },
+    {
+     "main": "Chemical energy turns into kinetic",
+     "p": 0.039
+    },
+    {
+     "main": "Recoil",
+     "p": 0.035
+    },
+    {
+     "main": "Center of mass follows original path",
+     "p": 0.031
+    },
+    {
+     "main": "Gun recoil",
+     "p": 0.0022
+    },
+    {
+     "main": "Astronaut throwing a wrench",
+     "p": 0.0019
+    },
+    {
+     "main": "Skaters pushing apart",
+     "p": 0.0017
+    },
+    {
+     "main": "Spring between two carts",
+     "p": 0.0014
+    },
+    {
+     "main": "Firework shell",
+     "p": 0.0013
+    },
+    {
+     "main": "Radioactive decay recoil",
+     "p": 0.0011
+    },
+    {
+     "main": "Mass ratio equals inverse velocity ratio",
+     "p": 0.00095
+    },
+    {
+     "main": "Internal forces only",
+     "p": 0.00082
+    },
+    {
+     "main": "Momentum vectors add to zero",
+     "p": 0.00072
+    },
+    {
+     "main": "Cannon on wheels",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Kinetic energy is conserved",
+    "Momentum increases",
+    "Center of mass accelerates"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-used-to-describe-the-center-of",
+   "prompt": "Name a quantity used to describe the center of mass of a continuous object.",
+   "topic": "Systems of Particles",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Linear mass density",
+     "p": 0.18
+    },
+    {
+     "main": "Integral of x dm",
+     "p": 0.15
+    },
+    {
+     "main": "Total mass",
+     "p": 0.13
+    },
+    {
+     "main": "Density",
+     "p": 0.11
+    },
+    {
+     "main": "Area density",
+     "p": 0.097
+    },
+    {
+     "main": "Lambda",
+     "p": 0.042
+    },
+    {
+     "main": "Sigma",
+     "p": 0.038
+    },
+    {
+     "main": "Volume density",
+     "p": 0.034
+    },
+    {
+     "main": "dm",
+     "p": 0.03
+    },
+    {
+     "main": "Position vector",
+     "p": 0.027
+    },
+    {
+     "main": "Rho of r",
+     "p": 0.0021
+    },
+    {
+     "main": "Nonuniform rod",
+     "p": 0.0018
+    },
+    {
+     "main": "Symmetry axis",
+     "p": 0.0016
+    },
+    {
+     "main": "Divide by total mass",
+     "p": 0.0014
+    },
+    {
+     "main": "Coordinate system",
+     "p": 0.0012
+    },
+    {
+     "main": "Triangle centroid",
+     "p": 0.0011
+    },
+    {
+     "main": "Semicircle center of mass",
+     "p": 0.00092
+    },
+    {
+     "main": "Cone center of mass",
+     "p": 0.0008
+    },
+    {
+     "main": "Mass element",
+     "p": 0.0007
+    },
+    {
+     "main": "Moment of mass",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Moment of inertia",
+    "Torque",
+    "Angular momentum"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:type-of-collision-or-a-term-used",
+   "prompt": "Name a type of collision or a term used to classify one.",
+   "topic": "Momentum",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Elastic collision",
+     "p": 0.16
+    },
+    {
+     "main": "Inelastic collision",
+     "p": 0.14
+    },
+    {
+     "main": "Perfectly inelastic collision",
+     "p": 0.12
+    },
+    {
+     "main": "Head-on collision",
+     "p": 0.1
+    },
+    {
+     "main": "Glancing collision",
+     "p": 0.088
+    },
+    {
+     "main": "Explosion",
+     "p": 0.076
+    },
+    {
+     "main": "Coefficient of restitution",
+     "p": 0.039
+    },
+    {
+     "main": "Totally inelastic",
+     "p": 0.034
+    },
+    {
+     "main": "One-dimensional collision",
+     "p": 0.031
+    },
+    {
+     "main": "Two-dimensional collision",
+     "p": 0.027
+    },
+    {
+     "main": "Superelastic collision",
+     "p": 0.024
+    },
+    {
+     "main": "Oblique collision",
+     "p": 0.0019
+    },
+    {
+     "main": "Sticky collision",
+     "p": 0.0017
+    },
+    {
+     "main": "Partially elastic collision",
+     "p": 0.0015
+    },
+    {
+     "main": "Central collision",
+     "p": 0.0013
+    },
+    {
+     "main": "Billiard ball collision",
+     "p": 0.0011
+    },
+    {
+     "main": "Ballistic pendulum",
+     "p": 0.00096
+    },
+    {
+     "main": "Rebound",
+     "p": 0.00084
+    },
+    {
+     "main": "Bounce",
+     "p": 0.00073
+    },
+    {
+     "main": "Gravitational slingshot",
+     "p": 0.00063
+    },
+    {
+     "main": "Center of mass frame collision",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Static collision",
+    "Frictional collision",
+    "Potential collision"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:device-or-design-that-increases-collision-time",
+   "prompt": "Name a device or design that increases collision time to reduce force.",
+   "topic": "Momentum",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Airbag",
+     "p": 0.16
+    },
+    {
+     "main": "Helmet",
+     "p": 0.13
+    },
+    {
+     "main": "Seat belt",
+     "p": 0.12
+    },
+    {
+     "main": "Crumple zone",
+     "p": 0.1
+    },
+    {
+     "main": "Padding",
+     "p": 0.086
+    },
+    {
+     "main": "Bending your knees",
+     "p": 0.074
+    },
+    {
+     "main": "Crash mat",
+     "p": 0.038
+    },
+    {
+     "main": "Bubble wrap",
+     "p": 0.033
+    },
+    {
+     "main": "Foam packaging",
+     "p": 0.03
+    },
+    {
+     "main": "Catching a ball with soft hands",
+     "p": 0.027
+    },
+    {
+     "main": "Bungee cord",
+     "p": 0.024
+    },
+    {
+     "main": "Shock absorber",
+     "p": 0.021
+    },
+    {
+     "main": "Highway crash barrels",
+     "p": 0.0019
+    },
+    {
+     "main": "Gym floor",
+     "p": 0.0016
+    },
+    {
+     "main": "Running shoe cushioning",
+     "p": 0.0014
+    },
+    {
+     "main": "Boxing gloves",
+     "p": 0.0012
+    },
+    {
+     "main": "Car bumper",
+     "p": 0.0011
+    },
+    {
+     "main": "Safety net",
+     "p": 0.00094
+    },
+    {
+     "main": "Hay bales at a race track",
+     "p": 0.00082
+    },
+    {
+     "main": "Egg drop container",
+     "p": 0.00071
+    },
+    {
+     "main": "Parachute landing roll",
+     "p": 0.00062
+    },
+    {
+     "main": "Elevator buffer",
+     "p": 0.00054
+    },
+    {
+     "main": "Martial arts break fall",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Steel plate",
+    "Concrete floor",
+    "Rigid bumper"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-conserved-in-a-perfectly-elastic-collision",
+   "prompt": "Name a quantity conserved in a perfectly elastic collision.",
+   "topic": "Momentum",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Momentum",
+     "p": 0.18
+    },
+    {
+     "main": "Kinetic energy",
+     "p": 0.16
+    },
+    {
+     "main": "Total energy",
+     "p": 0.14
+    },
+    {
+     "main": "Mass",
+     "p": 0.12
+    },
+    {
+     "main": "Linear momentum",
+     "p": 0.1
+    },
+    {
+     "main": "Total mechanical energy",
+     "p": 0.044
+    },
+    {
+     "main": "Velocity of the center of mass",
+     "p": 0.039
+    },
+    {
+     "main": "Relative speed of approach and separation",
+     "p": 0.035
+    },
+    {
+     "main": "Momentum in each direction",
+     "p": 0.031
+    },
+    {
+     "main": "Coefficient of restitution equals one",
+     "p": 0.0022
+    },
+    {
+     "main": "Angular momentum",
+     "p": 0.0019
+    },
+    {
+     "main": "Charge",
+     "p": 0.0017
+    },
+    {
+     "main": "Number of particles",
+     "p": 0.0014
+    },
+    {
+     "main": "Sum of masses",
+     "p": 0.0013
+    },
+    {
+     "main": "Center of mass momentum",
+     "p": 0.0011
+    },
+    {
+     "main": "Total momentum vector",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Speed of each object",
+    "Velocity of each object",
+    "Direction of each object"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-in-rotation-and-its-matching-linear",
+   "prompt": "Name a quantity in rotation and its matching linear quantity.",
+   "topic": "Rotation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Angular velocity",
+     "p": 0.16
+    },
+    {
+     "main": "Angular acceleration",
+     "p": 0.14
+    },
+    {
+     "main": "Torque",
+     "p": 0.12
+    },
+    {
+     "main": "Moment of inertia",
+     "p": 0.1
+    },
+    {
+     "main": "Angular momentum",
+     "p": 0.088
+    },
+    {
+     "main": "Angle",
+     "p": 0.076
+    },
+    {
+     "main": "Rotational kinetic energy",
+     "p": 0.039
+    },
+    {
+     "main": "Angular displacement",
+     "p": 0.034
+    },
+    {
+     "main": "Angular speed",
+     "p": 0.031
+    },
+    {
+     "main": "Omega",
+     "p": 0.027
+    },
+    {
+     "main": "Alpha",
+     "p": 0.024
+    },
+    {
+     "main": "Theta and x",
+     "p": 0.0019
+    },
+    {
+     "main": "Torque and force",
+     "p": 0.0017
+    },
+    {
+     "main": "I and m",
+     "p": 0.0015
+    },
+    {
+     "main": "L and p",
+     "p": 0.0013
+    },
+    {
+     "main": "Rotational power",
+     "p": 0.0011
+    },
+    {
+     "main": "Angular impulse",
+     "p": 0.00096
+    },
+    {
+     "main": "Rotational work",
+     "p": 0.00084
+    },
+    {
+     "main": "Tau equals I alpha",
+     "p": 0.00073
+    },
+    {
+     "main": "Arc length",
+     "p": 0.00063
+    },
+    {
+     "main": "Tangential velocity",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Mass and charge",
+    "Temperature",
+    "Pressure"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:everyday-object-that-uses-torque-to-work",
+   "prompt": "Name an everyday object that uses torque to work.",
+   "topic": "Rotation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Wrench",
+     "p": 0.15
+    },
+    {
+     "main": "Door",
+     "p": 0.13
+    },
+    {
+     "main": "Seesaw",
+     "p": 0.11
+    },
+    {
+     "main": "Screwdriver",
+     "p": 0.097
+    },
+    {
+     "main": "Bicycle pedal",
+     "p": 0.084
+    },
+    {
+     "main": "Steering wheel",
+     "p": 0.072
+    },
+    {
+     "main": "Doorknob",
+     "p": 0.037
+    },
+    {
+     "main": "Bottle cap",
+     "p": 0.033
+    },
+    {
+     "main": "Crowbar",
+     "p": 0.029
+    },
+    {
+     "main": "Lever",
+     "p": 0.026
+    },
+    {
+     "main": "Faucet handle",
+     "p": 0.023
+    },
+    {
+     "main": "Lug wrench",
+     "p": 0.021
+    },
+    {
+     "main": "Socket wrench",
+     "p": 0.018
+    },
+    {
+     "main": "Torque wrench",
+     "p": 0.0018
+    },
+    {
+     "main": "Windlass",
+     "p": 0.0016
+    },
+    {
+     "main": "Crank",
+     "p": 0.0014
+    },
+    {
+     "main": "Capstan",
+     "p": 0.0012
+    },
+    {
+     "main": "Hand drill",
+     "p": 0.0011
+    },
+    {
+     "main": "Winch",
+     "p": 0.00092
+    },
+    {
+     "main": "Pipe wrench",
+     "p": 0.0008
+    },
+    {
+     "main": "Pepper grinder",
+     "p": 0.00069
+    },
+    {
+     "main": "Wind-up toy",
+     "p": 0.0006
+    },
+    {
+     "main": "Manual can opener",
+     "p": 0.00053
+    },
+    {
+     "main": "Rolling pin",
+     "p": 0.00046
+    },
+    {
+     "main": "Corkscrew",
+     "p": 0.0004
+    },
+    {
+     "main": "Nutcracker",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Hammer nail",
+    "Spring scale",
+    "Thermometer"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:condition-for-static-equilibrium-of-a-rigid",
+   "prompt": "Name a condition for static equilibrium of a rigid body.",
+   "topic": "Rotation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Net force is zero",
+     "p": 0.18
+    },
+    {
+     "main": "Net torque is zero",
+     "p": 0.16
+    },
+    {
+     "main": "No acceleration",
+     "p": 0.13
+    },
+    {
+     "main": "No angular acceleration",
+     "p": 0.12
+    },
+    {
+     "main": "Balanced forces",
+     "p": 0.1
+    },
+    {
+     "main": "Sum of x forces is zero",
+     "p": 0.044
+    },
+    {
+     "main": "Sum of y forces is zero",
+     "p": 0.039
+    },
+    {
+     "main": "Torques about any point sum to zero",
+     "p": 0.035
+    },
+    {
+     "main": "Center of mass over the base",
+     "p": 0.031
+    },
+    {
+     "main": "Translational equilibrium",
+     "p": 0.0022
+    },
+    {
+     "main": "Rotational equilibrium",
+     "p": 0.0019
+    },
+    {
+     "main": "Pick a pivot to eliminate unknowns",
+     "p": 0.0017
+    },
+    {
+     "main": "Clockwise torques equal counterclockwise torques",
+     "p": 0.0014
+    },
+    {
+     "main": "Stable equilibrium",
+     "p": 0.0013
+    },
+    {
+     "main": "Free-body diagram with points of application",
+     "p": 0.0011
+    },
+    {
+     "main": "Hinge force components",
+     "p": 0.00095
+    },
+    {
+     "main": "Leaning ladder condition",
+     "p": 0.00082
+    },
+    {
+     "main": "Tipping point",
+     "p": 0.00072
+    },
+    {
+     "main": "Support forces",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Constant speed in a circle",
+    "Net force equals ma",
+    "Kinetic energy is zero"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-rolling-without-slipping",
+   "prompt": "Name a fact about rolling without slipping.",
+   "topic": "Rotation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "v equals r omega",
+     "p": 0.18
+    },
+    {
+     "main": "Contact point is at rest",
+     "p": 0.16
+    },
+    {
+     "main": "Static friction acts",
+     "p": 0.13
+    },
+    {
+     "main": "No energy lost to friction",
+     "p": 0.12
+    },
+    {
+     "main": "a equals r alpha",
+     "p": 0.1
+    },
+    {
+     "main": "Total kinetic energy splits between translation and rotation",
+     "p": 0.044
+    },
+    {
+     "main": "Hollow objects roll slower",
+     "p": 0.039
+    },
+    {
+     "main": "Top moves at twice the center speed",
+     "p": 0.035
+    },
+    {
+     "main": "Friction does no work",
+     "p": 0.031
+    },
+    {
+     "main": "Rotation about the contact point",
+     "p": 0.0022
+    },
+    {
+     "main": "Instantaneous axis of rotation",
+     "p": 0.0019
+    },
+    {
+     "main": "Solid sphere wins the race",
+     "p": 0.0017
+    },
+    {
+     "main": "Mass and radius cancel",
+     "p": 0.0014
+    },
+    {
+     "main": "Shape factor",
+     "p": 0.0013
+    },
+    {
+     "main": "Cycloid path of a point on the rim",
+     "p": 0.0011
+    },
+    {
+     "main": "Rolling resistance",
+     "p": 0.00095
+    },
+    {
+     "main": "Slipping when friction is too small",
+     "p": 0.00082
+    },
+    {
+     "main": "Bowling ball eventually rolls",
+     "p": 0.00072
+    },
+    {
+     "main": "Kinetic energy one-half I omega squared plus one-half m v squared",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Kinetic friction acts",
+    "Bottom point moves fastest",
+    "Mass decides the winner"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:device-that-stores-energy-as-rotational-kinetic",
+   "prompt": "Name a device that stores energy as rotational kinetic energy.",
+   "topic": "Rotation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Flywheel",
+     "p": 0.16
+    },
+    {
+     "main": "Spinning top",
+     "p": 0.13
+    },
+    {
+     "main": "Gyroscope",
+     "p": 0.12
+    },
+    {
+     "main": "Yo-yo",
+     "p": 0.1
+    },
+    {
+     "main": "Potter's wheel",
+     "p": 0.086
+    },
+    {
+     "main": "Fidget spinner",
+     "p": 0.074
+    },
+    {
+     "main": "Turbine",
+     "p": 0.038
+    },
+    {
+     "main": "Engine flywheel",
+     "p": 0.033
+    },
+    {
+     "main": "Record turntable",
+     "p": 0.03
+    },
+    {
+     "main": "Merry-go-round",
+     "p": 0.027
+    },
+    {
+     "main": "Wheel",
+     "p": 0.024
+    },
+    {
+     "main": "Pull-back toy car",
+     "p": 0.021
+    },
+    {
+     "main": "Flywheel energy storage",
+     "p": 0.0019
+    },
+    {
+     "main": "Kinetic energy recovery system",
+     "p": 0.0016
+    },
+    {
+     "main": "Spinning hard drive",
+     "p": 0.0014
+    },
+    {
+     "main": "Centrifuge rotor",
+     "p": 0.0012
+    },
+    {
+     "main": "Reaction wheel",
+     "p": 0.0011
+    },
+    {
+     "main": "Gyrobus",
+     "p": 0.00094
+    },
+    {
+     "main": "Ceiling fan",
+     "p": 0.00082
+    },
+    {
+     "main": "Spinning wheel",
+     "p": 0.00071
+    },
+    {
+     "main": "Washing machine drum",
+     "p": 0.00062
+    },
+    {
+     "main": "Grindstone",
+     "p": 0.00054
+    },
+    {
+     "main": "Bicycle wheel",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Battery",
+    "Capacitor",
+    "Spring"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-needed-to-find-escape-speed",
+   "prompt": "Name a quantity needed to find escape speed.",
+   "topic": "Gravitation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mass of the planet",
+     "p": 0.18
+    },
+    {
+     "main": "Radius of the planet",
+     "p": 0.16
+    },
+    {
+     "main": "Gravitational constant",
+     "p": 0.13
+    },
+    {
+     "main": "Distance from the center",
+     "p": 0.12
+    },
+    {
+     "main": "Kinetic energy equals potential energy",
+     "p": 0.1
+    },
+    {
+     "main": "Total energy equals zero",
+     "p": 0.044
+    },
+    {
+     "main": "Potential energy minus GMm over r",
+     "p": 0.039
+    },
+    {
+     "main": "Square root of 2GM over r",
+     "p": 0.035
+    },
+    {
+     "main": "Altitude",
+     "p": 0.031
+    },
+    {
+     "main": "Planet density",
+     "p": 0.0022
+    },
+    {
+     "main": "Surface gravity",
+     "p": 0.0019
+    },
+    {
+     "main": "Square root of 2gR",
+     "p": 0.0017
+    },
+    {
+     "main": "Orbital speed times square root of 2",
+     "p": 0.0014
+    },
+    {
+     "main": "Black hole radius",
+     "p": 0.0013
+    },
+    {
+     "main": "Schwarzschild radius",
+     "p": 0.0011
+    },
+    {
+     "main": "Binding energy",
+     "p": 0.00095
+    },
+    {
+     "main": "Mass of the Sun",
+     "p": 0.00082
+    },
+    {
+     "main": "Starting distance",
+     "p": 0.00072
+    },
+    {
+     "main": "Height above surface",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Mass of the rocket",
+    "Direction of launch",
+    "Air temperature"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:object-that-orbits-something-else",
+   "prompt": "Name an object that orbits something else.",
+   "topic": "Gravitation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Moon",
+     "p": 0.16
+    },
+    {
+     "main": "Earth",
+     "p": 0.13
+    },
+    {
+     "main": "International Space Station",
+     "aliases": [
+      "ISS"
+     ],
+     "p": 0.12
+    },
+    {
+     "main": "Satellite",
+     "p": 0.1
+    },
+    {
+     "main": "Planet",
+     "p": 0.086
+    },
+    {
+     "main": "Comet",
+     "p": 0.074
+    },
+    {
+     "main": "GPS satellite",
+     "p": 0.038
+    },
+    {
+     "main": "Hubble Space Telescope",
+     "p": 0.033
+    },
+    {
+     "main": "Asteroid",
+     "p": 0.03
+    },
+    {
+     "main": "Mars",
+     "p": 0.026
+    },
+    {
+     "main": "Halley's Comet",
+     "p": 0.024
+    },
+    {
+     "main": "Space junk",
+     "p": 0.021
+    },
+    {
+     "main": "Europa",
+     "p": 0.0019
+    },
+    {
+     "main": "Titan",
+     "p": 0.0016
+    },
+    {
+     "main": "Phobos",
+     "p": 0.0014
+    },
+    {
+     "main": "Io",
+     "p": 0.0012
+    },
+    {
+     "main": "Pluto",
+     "p": 0.0011
+    },
+    {
+     "main": "Charon",
+     "p": 0.00094
+    },
+    {
+     "main": "Electron in a Bohr atom",
+     "p": 0.00081
+    },
+    {
+     "main": "Binary star",
+     "p": 0.00071
+    },
+    {
+     "main": "Geostationary satellite",
+     "p": 0.00062
+    },
+    {
+     "main": "James Webb Space Telescope",
+     "p": 0.00054
+    },
+    {
+     "main": "Ganymede",
+     "p": 0.00047
+    },
+    {
+     "main": "Voyager past the Sun",
+     "p": 0.00041
+    },
+    {
+     "main": "Exoplanet",
+     "p": 0.00035
+    },
+    {
+     "main": "Starlink satellite",
+     "p": 0.00031
+    }
+   ],
+   "decoys": [
+    "Sun at center",
+    "Lightning",
+    "Meteor shower"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-a-geostationary-or-geosynchronous-orbit",
+   "prompt": "Name a fact about a geostationary or geosynchronous orbit.",
+   "topic": "Gravitation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Period of 24 hours",
+     "p": 0.18
+    },
+    {
+     "main": "Stays above one spot",
+     "p": 0.15
+    },
+    {
+     "main": "Over the equator",
+     "p": 0.13
+    },
+    {
+     "main": "Used for communication satellites",
+     "p": 0.11
+    },
+    {
+     "main": "About 36,000 km up",
+     "p": 0.097
+    },
+    {
+     "main": "Moves eastward",
+     "p": 0.042
+    },
+    {
+     "main": "Same angular velocity as Earth",
+     "p": 0.038
+    },
+    {
+     "main": "Weather satellites",
+     "p": 0.034
+    },
+    {
+     "main": "Clarke belt",
+     "p": 0.03
+    },
+    {
+     "main": "About 42,000 km from Earth's center",
+     "p": 0.027
+    },
+    {
+     "main": "Arthur C. Clarke",
+     "p": 0.0021
+    },
+    {
+     "main": "Sidereal day of 23 hours 56 minutes",
+     "p": 0.0018
+    },
+    {
+     "main": "TV satellite dishes point at it",
+     "p": 0.0016
+    },
+    {
+     "main": "Higher than GPS satellites",
+     "p": 0.0014
+    },
+    {
+     "main": "Orbital speed about 3 km/s",
+     "p": 0.0012
+    },
+    {
+     "main": "Graveyard orbit",
+     "p": 0.0011
+    },
+    {
+     "main": "Station keeping",
+     "p": 0.00092
+    },
+    {
+     "main": "Kepler's third law gives its radius",
+     "p": 0.0008
+    },
+    {
+     "main": "Satellite TV",
+     "p": 0.0007
+    },
+    {
+     "main": "Signal delay",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Polar orbit",
+    "Low Earth orbit",
+    "Passes over the poles"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:real-world-example-of-simple-harmonic-motion",
+   "prompt": "Name a real-world example of simple harmonic motion or something close to it.",
+   "topic": "Oscillations",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Pendulum",
+     "p": 0.16
+    },
+    {
+     "main": "Mass on a spring",
+     "p": 0.13
+    },
+    {
+     "main": "Swing",
+     "p": 0.12
+    },
+    {
+     "main": "Guitar string",
+     "p": 0.1
+    },
+    {
+     "main": "Tuning fork",
+     "p": 0.086
+    },
+    {
+     "main": "Grandfather clock",
+     "p": 0.074
+    },
+    {
+     "main": "Bungee bounce",
+     "p": 0.038
+    },
+    {
+     "main": "Car suspension",
+     "p": 0.033
+    },
+    {
+     "main": "Diving board",
+     "p": 0.03
+    },
+    {
+     "main": "Metronome",
+     "p": 0.027
+    },
+    {
+     "main": "Pogo stick",
+     "p": 0.024
+    },
+    {
+     "main": "Trampoline",
+     "p": 0.021
+    },
+    {
+     "main": "Quartz crystal",
+     "p": 0.0019
+    },
+    {
+     "main": "Atom in a lattice",
+     "p": 0.0016
+    },
+    {
+     "main": "Molecule vibrating",
+     "p": 0.0014
+    },
+    {
+     "main": "Buoy bobbing",
+     "p": 0.0012
+    },
+    {
+     "main": "Skyscraper sway",
+     "p": 0.0011
+    },
+    {
+     "main": "Tidal oscillation",
+     "p": 0.00094
+    },
+    {
+     "main": "Balance wheel in a watch",
+     "p": 0.00082
+    },
+    {
+     "main": "Seismograph mass",
+     "p": 0.00071
+    },
+    {
+     "main": "Hanging chandelier",
+     "p": 0.00062
+    },
+    {
+     "main": "Bridge vibration",
+     "p": 0.00054
+    },
+    {
+     "main": "Vocal cords",
+     "p": 0.00047
+    },
+    {
+     "main": "Eardrum",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Ball rolling downhill",
+    "Falling rock",
+    "Car on a highway"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:term-from-damped-or-driven-oscillations",
+   "prompt": "Name a term from damped or driven oscillations.",
+   "topic": "Oscillations",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Damping",
+     "p": 0.17
+    },
+    {
+     "main": "Resonance",
+     "p": 0.15
+    },
+    {
+     "main": "Amplitude decay",
+     "p": 0.13
+    },
+    {
+     "main": "Driving frequency",
+     "p": 0.11
+    },
+    {
+     "main": "Natural frequency",
+     "p": 0.094
+    },
+    {
+     "main": "Underdamped",
+     "p": 0.041
+    },
+    {
+     "main": "Overdamped",
+     "p": 0.037
+    },
+    {
+     "main": "Critically damped",
+     "p": 0.033
+    },
+    {
+     "main": "Damping constant",
+     "p": 0.029
+    },
+    {
+     "main": "Quality factor",
+     "p": 0.026
+    },
+    {
+     "main": "Forced oscillation",
+     "p": 0.023
+    },
+    {
+     "main": "Exponential envelope",
+     "p": 0.0021
+    },
+    {
+     "main": "Phase lag",
+     "p": 0.0018
+    },
+    {
+     "main": "Resonance curve",
+     "p": 0.0016
+    },
+    {
+     "main": "Steady state",
+     "p": 0.0014
+    },
+    {
+     "main": "Transient",
+     "p": 0.0012
+    },
+    {
+     "main": "Shock absorber",
+     "p": 0.001
+    },
+    {
+     "main": "Tacoma Narrows Bridge",
+     "p": 0.00089
+    },
+    {
+     "main": "Beats",
+     "p": 0.00078
+    },
+    {
+     "main": "Energy decay time",
+     "p": 0.00068
+    },
+    {
+     "main": "Half-width of the resonance peak",
+     "p": 0.00059
+    },
+    {
+     "main": "Damped angular frequency",
+     "p": 0.00051
+    },
+    {
+     "main": "Logarithmic decrement",
+     "p": 0.00044
+    }
+   ],
+   "decoys": [
+    "Escape speed",
+    "Center of mass",
+    "Impulse"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-that-changes-the-period-of-a",
+   "prompt": "Name a quantity that changes the period of a pendulum or a mass-spring system.",
+   "topic": "Oscillations",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Length of the pendulum",
+     "p": 0.18
+    },
+    {
+     "main": "Mass on the spring",
+     "p": 0.15
+    },
+    {
+     "main": "Spring constant",
+     "p": 0.13
+    },
+    {
+     "main": "Gravitational acceleration",
+     "p": 0.11
+    },
+    {
+     "main": "Going to the Moon",
+     "p": 0.097
+    },
+    {
+     "main": "Moment of inertia",
+     "p": 0.042
+    },
+    {
+     "main": "Distance from pivot to center of mass",
+     "p": 0.038
+    },
+    {
+     "main": "Stiffer spring",
+     "p": 0.034
+    },
+    {
+     "main": "Heavier mass",
+     "p": 0.03
+    },
+    {
+     "main": "Large amplitude",
+     "p": 0.027
+    },
+    {
+     "main": "Accelerating elevator",
+     "p": 0.0021
+    },
+    {
+     "main": "Altitude",
+     "p": 0.0018
+    },
+    {
+     "main": "Latitude",
+     "p": 0.0016
+    },
+    {
+     "main": "Temperature changing the length",
+     "p": 0.0014
+    },
+    {
+     "main": "Adding springs in series",
+     "p": 0.0012
+    },
+    {
+     "main": "Adding springs in parallel",
+     "p": 0.0011
+    },
+    {
+     "main": "Damping",
+     "p": 0.00092
+    },
+    {
+     "main": "Torsion constant",
+     "p": 0.0008
+    },
+    {
+     "main": "Buoyancy in water",
+     "p": 0.0007
+    },
+    {
+     "main": "Mass of the spring",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Mass of a simple pendulum bob",
+    "Small amplitude",
+    "Color of the bob"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:function-or-graph-that-describes-simple-harmonic",
+   "prompt": "Name a function or graph that describes simple harmonic motion.",
+   "topic": "Oscillations",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Sine",
+     "p": 0.16
+    },
+    {
+     "main": "Cosine",
+     "p": 0.14
+    },
+    {
+     "main": "Sinusoid",
+     "p": 0.12
+    },
+    {
+     "main": "Position versus time",
+     "p": 0.1
+    },
+    {
+     "main": "Velocity versus time",
+     "p": 0.088
+    },
+    {
+     "main": "Acceleration versus time",
+     "p": 0.076
+    },
+    {
+     "main": "x equals A cos omega t plus phi",
+     "p": 0.039
+    },
+    {
+     "main": "Phase constant",
+     "p": 0.034
+    },
+    {
+     "main": "Amplitude",
+     "p": 0.031
+    },
+    {
+     "main": "Angular frequency",
+     "p": 0.027
+    },
+    {
+     "main": "Period",
+     "p": 0.024
+    },
+    {
+     "main": "Phasor",
+     "p": 0.0019
+    },
+    {
+     "main": "Reference circle",
+     "p": 0.0017
+    },
+    {
+     "main": "Energy versus position parabola",
+     "p": 0.0015
+    },
+    {
+     "main": "Phase space ellipse",
+     "p": 0.0013
+    },
+    {
+     "main": "Euler's formula",
+     "p": 0.0011
+    },
+    {
+     "main": "Complex exponential",
+     "p": 0.00096
+    },
+    {
+     "main": "Acceleration proportional to negative x",
+     "p": 0.00084
+    },
+    {
+     "main": "Lissajous figure",
+     "p": 0.00073
+    },
+    {
+     "main": "Uniform circular motion projection",
+     "p": 0.00063
+    },
+    {
+     "main": "Potential energy well",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Exponential growth",
+    "Straight line",
+    "Logarithm"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:law-or-equation-of-gravitation",
+   "prompt": "Name a law or equation of gravitation.",
+   "topic": "Gravitation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Newton's law of universal gravitation",
+     "p": 0.16
+    },
+    {
+     "main": "F equals GMm over r squared",
+     "p": 0.14
+    },
+    {
+     "main": "Kepler's first law",
+     "p": 0.12
+    },
+    {
+     "main": "Kepler's second law",
+     "p": 0.1
+    },
+    {
+     "main": "Kepler's third law",
+     "p": 0.088
+    },
+    {
+     "main": "Weight equals mg",
+     "p": 0.076
+    },
+    {
+     "main": "Inverse-square law",
+     "p": 0.039
+    },
+    {
+     "main": "Gravitational potential energy minus GMm over r",
+     "p": 0.034
+    },
+    {
+     "main": "g equals GM over r squared",
+     "p": 0.031
+    },
+    {
+     "main": "Orbital speed square root of GM over r",
+     "p": 0.027
+    },
+    {
+     "main": "Escape speed",
+     "p": 0.024
+    },
+    {
+     "main": "Gauss's law for gravity",
+     "p": 0.0019
+    },
+    {
+     "main": "Shell theorem",
+     "p": 0.0017
+    },
+    {
+     "main": "Vis-viva equation",
+     "p": 0.0015
+    },
+    {
+     "main": "T squared equals 4 pi squared r cubed over GM",
+     "p": 0.0013
+    },
+    {
+     "main": "Einstein field equations",
+     "p": 0.0011
+    },
+    {
+     "main": "Poisson's equation for gravity",
+     "p": 0.00096
+    },
+    {
+     "main": "Binding energy of an orbit",
+     "p": 0.00084
+    },
+    {
+     "main": "Kepler's equal areas",
+     "p": 0.00073
+    },
+    {
+     "main": "Roche limit",
+     "p": 0.00063
+    },
+    {
+     "main": "Hill sphere",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Coulomb's law",
+    "Ohm's law",
+    "Hooke's law"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:famous-experiment-or-discovery-in-the-history",
+   "prompt": "Name a famous experiment or discovery in the history of gravitation.",
+   "topic": "Gravitation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Cavendish experiment",
+     "p": 0.18
+    },
+    {
+     "main": "Newton's apple",
+     "p": 0.15
+    },
+    {
+     "main": "Galileo's Leaning Tower of Pisa drop",
+     "p": 0.13
+    },
+    {
+     "main": "Kepler's laws",
+     "p": 0.11
+    },
+    {
+     "main": "Discovery of Neptune",
+     "p": 0.096
+    },
+    {
+     "main": "Torsion balance",
+     "p": 0.042
+    },
+    {
+     "main": "Eddington eclipse expedition",
+     "p": 0.038
+    },
+    {
+     "main": "Apollo 15 hammer and feather",
+     "p": 0.034
+    },
+    {
+     "main": "Halley's Comet return",
+     "p": 0.03
+    },
+    {
+     "main": "Gravitational waves detected by LIGO",
+     "p": 0.027
+    },
+    {
+     "main": "Eötvös experiment",
+     "p": 0.0021
+    },
+    {
+     "main": "Mercury's perihelion precession",
+     "p": 0.0018
+    },
+    {
+     "main": "Pound-Rebka experiment",
+     "p": 0.0016
+    },
+    {
+     "main": "Gravity Probe B",
+     "p": 0.0014
+    },
+    {
+     "main": "Tycho Brahe's observations",
+     "p": 0.0012
+    },
+    {
+     "main": "Le Verrier's prediction",
+     "p": 0.0011
+    },
+    {
+     "main": "Lunar laser ranging",
+     "p": 0.00092
+    },
+    {
+     "main": "Pendulum gravity surveys",
+     "p": 0.0008
+    },
+    {
+     "main": "Maskelyne's mountain experiment",
+     "p": 0.00069
+    },
+    {
+     "main": "Inclined plane experiments",
+     "p": 0.0006
+    },
+    {
+     "main": "Weighing the Earth",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Michelson-Morley experiment",
+    "Millikan oil drop",
+    "Double-slit experiment"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-the-gravitational-field-inside-or",
+   "prompt": "Name a fact about the gravitational field inside or around a spherical shell or planet.",
+   "topic": "Gravitation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Zero inside a hollow shell",
+     "p": 0.18
+    },
+    {
+     "main": "Acts as if mass is at the center",
+     "p": 0.15
+    },
+    {
+     "main": "Weaker farther away",
+     "p": 0.13
+    },
+    {
+     "main": "Strongest at the surface",
+     "p": 0.11
+    },
+    {
+     "main": "Inverse square outside",
+     "p": 0.097
+    },
+    {
+     "main": "Shell theorem",
+     "p": 0.042
+    },
+    {
+     "main": "Increases linearly inside a uniform sphere",
+     "p": 0.038
+    },
+    {
+     "main": "Gauss's law for gravity",
+     "p": 0.034
+    },
+    {
+     "main": "Tunnel through the Earth",
+     "p": 0.03
+    },
+    {
+     "main": "Point mass approximation",
+     "p": 0.027
+    },
+    {
+     "main": "Simple harmonic motion through a tunnel",
+     "p": 0.0021
+    },
+    {
+     "main": "Field proportional to r inside",
+     "p": 0.0018
+    },
+    {
+     "main": "Enclosed mass only matters",
+     "p": 0.0016
+    },
+    {
+     "main": "Potential is constant inside a shell",
+     "p": 0.0014
+    },
+    {
+     "main": "Field is continuous at the surface",
+     "p": 0.0012
+    },
+    {
+     "main": "Uniform density assumption",
+     "p": 0.0011
+    },
+    {
+     "main": "Newton proved it with calculus",
+     "p": 0.00092
+    },
+    {
+     "main": "Mass outside cancels",
+     "p": 0.0008
+    },
+    {
+     "main": "Gravitational flux",
+     "p": 0.0007
+    },
+    {
+     "main": "84-minute tunnel trip",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Field is infinite at the center",
+    "Field is the same everywhere",
+    "Field is zero outside"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:formula-for-angular-momentum",
+   "prompt": "Name a formula for angular momentum.",
+   "topic": "Angular Momentum",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "L equals I omega",
+     "p": 0.18
+    },
+    {
+     "main": "L equals r cross p",
+     "p": 0.16
+    },
+    {
+     "main": "L equals mvr",
+     "p": 0.13
+    },
+    {
+     "main": "Angular momentum of a point mass",
+     "p": 0.12
+    },
+    {
+     "main": "Torque equals dL dt",
+     "p": 0.1
+    },
+    {
+     "main": "L equals r m v sin theta",
+     "p": 0.044
+    },
+    {
+     "main": "Cross product",
+     "p": 0.039
+    },
+    {
+     "main": "Moment arm times momentum",
+     "p": 0.035
+    },
+    {
+     "main": "Angular impulse equals change in L",
+     "p": 0.031
+    },
+    {
+     "main": "L equals m r squared omega",
+     "p": 0.0022
+    },
+    {
+     "main": "Spin plus orbital angular momentum",
+     "p": 0.0019
+    },
+    {
+     "main": "Planck's constant over 2 pi",
+     "p": 0.0017
+    },
+    {
+     "main": "Bohr quantization",
+     "p": 0.0014
+    },
+    {
+     "main": "L of a satellite",
+     "p": 0.0013
+    },
+    {
+     "main": "Areal velocity times 2m",
+     "p": 0.0011
+    },
+    {
+     "main": "Vector perpendicular to the plane",
+     "p": 0.00095
+    },
+    {
+     "main": "Right-hand rule",
+     "p": 0.00082
+    },
+    {
+     "main": "L equals sum of r cross p",
+     "p": 0.00072
+    },
+    {
+     "main": "Iw for a rigid body",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "F equals ma",
+    "p equals mv",
+    "K equals one-half mv squared"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:example-of-gyroscopic-or-precession-effects",
+   "prompt": "Name an example of gyroscopic or precession effects.",
+   "topic": "Angular Momentum",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Spinning top",
+     "p": 0.18
+    },
+    {
+     "main": "Gyroscope",
+     "p": 0.15
+    },
+    {
+     "main": "Bicycle staying upright",
+     "p": 0.13
+    },
+    {
+     "main": "Precession",
+     "p": 0.11
+    },
+    {
+     "main": "Earth's axis precession",
+     "p": 0.096
+    },
+    {
+     "main": "Spinning bicycle wheel on a string",
+     "p": 0.042
+    },
+    {
+     "main": "Frisbee stability",
+     "p": 0.038
+    },
+    {
+     "main": "Football spiral",
+     "p": 0.034
+    },
+    {
+     "main": "Rifle bullet spin",
+     "p": 0.03
+    },
+    {
+     "main": "Gyrocompass",
+     "p": 0.027
+    },
+    {
+     "main": "Precession of the equinoxes",
+     "p": 0.0021
+    },
+    {
+     "main": "Nutation",
+     "p": 0.0018
+    },
+    {
+     "main": "Hubble reaction wheels",
+     "p": 0.0016
+    },
+    {
+     "main": "Control moment gyroscope",
+     "p": 0.0014
+    },
+    {
+     "main": "Motorcycle countersteering",
+     "p": 0.0012
+    },
+    {
+     "main": "Tippe top",
+     "p": 0.0011
+    },
+    {
+     "main": "Gyroscopic stabilizer on ships",
+     "p": 0.00092
+    },
+    {
+     "main": "Larmor precession",
+     "p": 0.0008
+    },
+    {
+     "main": "Fidget spinner resistance",
+     "p": 0.00069
+    },
+    {
+     "main": "Helicopter rotor",
+     "p": 0.0006
+    },
+    {
+     "main": "Segway",
+     "p": 0.00053
+    },
+    {
+     "main": "Torque-free precession",
+     "p": 0.00046
+    },
+    {
+     "main": "Euler's disk",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Pendulum",
+    "Spring",
+    "Projectile"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:situation-with-a-collision-involving-rotation",
+   "prompt": "Name a situation with a collision involving rotation.",
+   "topic": "Angular Momentum",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bullet hits a rod",
+     "p": 0.18
+    },
+    {
+     "main": "Clay hits a spinning disk",
+     "p": 0.16
+    },
+    {
+     "main": "Ball hits a door",
+     "p": 0.13
+    },
+    {
+     "main": "Person jumps onto a merry-go-round",
+     "p": 0.12
+    },
+    {
+     "main": "Ballistic pendulum with a rod",
+     "p": 0.1
+    },
+    {
+     "main": "Angular momentum conserved about the pivot",
+     "p": 0.044
+    },
+    {
+     "main": "Linear momentum not conserved due to pivot force",
+     "p": 0.039
+    },
+    {
+     "main": "Sticky collision with a rod",
+     "p": 0.035
+    },
+    {
+     "main": "Puck hits a stick on ice",
+     "p": 0.031
+    },
+    {
+     "main": "Center of percussion",
+     "p": 0.0022
+    },
+    {
+     "main": "Sweet spot of a bat",
+     "p": 0.0019
+    },
+    {
+     "main": "Meteor hitting a rotating planet",
+     "p": 0.0017
+    },
+    {
+     "main": "Kinetic energy lost",
+     "p": 0.0014
+    },
+    {
+     "main": "Combined moment of inertia",
+     "p": 0.0013
+    },
+    {
+     "main": "Free rod on frictionless ice",
+     "p": 0.0011
+    },
+    {
+     "main": "Bowling pin hit",
+     "p": 0.00095
+    },
+    {
+     "main": "Golf club impact",
+     "p": 0.00082
+    },
+    {
+     "main": "Asteroid spin change",
+     "p": 0.00072
+    },
+    {
+     "main": "Lever impact",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Two carts collide on a track",
+    "Head-on billiard ball collision",
+    "Elastic spring collision"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:potential-energy-function-or-curve-studied-in",
+   "prompt": "Name a potential energy function or curve studied in mechanics.",
+   "topic": "Work and Energy",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "mgh",
+     "p": 0.18
+    },
+    {
+     "main": "One-half k x squared",
+     "p": 0.15
+    },
+    {
+     "main": "Minus GMm over r",
+     "p": 0.13
+    },
+    {
+     "main": "Potential energy well",
+     "p": 0.11
+    },
+    {
+     "main": "Potential energy curve",
+     "p": 0.097
+    },
+    {
+     "main": "Turning points",
+     "p": 0.042
+    },
+    {
+     "main": "Stable equilibrium at a minimum",
+     "p": 0.038
+    },
+    {
+     "main": "Unstable equilibrium at a maximum",
+     "p": 0.034
+    },
+    {
+     "main": "Force equals negative slope",
+     "p": 0.03
+    },
+    {
+     "main": "Effective potential",
+     "p": 0.027
+    },
+    {
+     "main": "Lennard-Jones potential",
+     "p": 0.0021
+    },
+    {
+     "main": "Morse potential",
+     "p": 0.0018
+    },
+    {
+     "main": "Harmonic approximation",
+     "p": 0.0016
+    },
+    {
+     "main": "Double-well potential",
+     "p": 0.0014
+    },
+    {
+     "main": "Centrifugal barrier",
+     "p": 0.0012
+    },
+    {
+     "main": "Electric potential energy kq q over r",
+     "p": 0.0011
+    },
+    {
+     "main": "Bound state",
+     "p": 0.00092
+    },
+    {
+     "main": "Unbound motion",
+     "p": 0.0008
+    },
+    {
+     "main": "Neutral equilibrium",
+     "p": 0.0007
+    },
+    {
+     "main": "Pendulum potential minus cosine",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Kinetic energy curve",
+    "Velocity curve",
+    "Momentum curve"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:unit-of-energy-or-work",
+   "prompt": "Name a unit of energy or work.",
+   "topic": "Work and Energy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Joule",
+     "p": 0.16
+    },
+    {
+     "main": "Calorie",
+     "p": 0.13
+    },
+    {
+     "main": "Kilowatt-hour",
+     "p": 0.12
+    },
+    {
+     "main": "Electronvolt",
+     "aliases": [
+      "eV"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "Newton-meter",
+     "p": 0.086
+    },
+    {
+     "main": "Food Calorie",
+     "p": 0.074
+    },
+    {
+     "main": "Kilocalorie",
+     "p": 0.038
+    },
+    {
+     "main": "British thermal unit",
+     "aliases": [
+      "BTU"
+     ],
+     "p": 0.034
+    },
+    {
+     "main": "Erg",
+     "p": 0.03
+    },
+    {
+     "main": "Foot-pound",
+     "p": 0.027
+    },
+    {
+     "main": "Kilojoule",
+     "p": 0.024
+    },
+    {
+     "main": "Megajoule",
+     "p": 0.021
+    },
+    {
+     "main": "Therm",
+     "p": 0.0019
+    },
+    {
+     "main": "Watt-second",
+     "p": 0.0016
+    },
+    {
+     "main": "Hartree",
+     "p": 0.0014
+    },
+    {
+     "main": "Rydberg",
+     "p": 0.0012
+    },
+    {
+     "main": "Tons of TNT",
+     "p": 0.0011
+    },
+    {
+     "main": "Barrel of oil equivalent",
+     "p": 0.00094
+    },
+    {
+     "main": "Quad",
+     "p": 0.00082
+    },
+    {
+     "main": "Gigawatt-hour",
+     "p": 0.00071
+    },
+    {
+     "main": "Kilogram-meter squared per second squared",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Watt",
+    "Newton",
+    "Pascal"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:unit-of-power",
+   "prompt": "Name a unit of power.",
+   "topic": "Work and Energy",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Watt",
+     "p": 0.18
+    },
+    {
+     "main": "Kilowatt",
+     "p": 0.15
+    },
+    {
+     "main": "Horsepower",
+     "p": 0.13
+    },
+    {
+     "main": "Megawatt",
+     "p": 0.11
+    },
+    {
+     "main": "Joules per second",
+     "p": 0.097
+    },
+    {
+     "main": "Gigawatt",
+     "p": 0.042
+    },
+    {
+     "main": "Milliwatt",
+     "p": 0.038
+    },
+    {
+     "main": "Foot-pound per second",
+     "p": 0.034
+    },
+    {
+     "main": "BTU per hour",
+     "p": 0.03
+    },
+    {
+     "main": "Terawatt",
+     "p": 0.027
+    },
+    {
+     "main": "Metric horsepower",
+     "p": 0.0021
+    },
+    {
+     "main": "Erg per second",
+     "p": 0.0018
+    },
+    {
+     "main": "Volt-ampere",
+     "p": 0.0016
+    },
+    {
+     "main": "Ton of refrigeration",
+     "p": 0.0014
+    },
+    {
+     "main": "Calories per second",
+     "p": 0.0012
+    },
+    {
+     "main": "Newton-meters per second",
+     "p": 0.0011
+    },
+    {
+     "main": "Solar luminosity",
+     "p": 0.00092
+    },
+    {
+     "main": "Decibel-milliwatt",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Joule",
+    "Kilowatt-hour",
+    "Newton"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:sport-or-activity-where-impulse-or-momentum",
+   "prompt": "Name a sport or activity where impulse or momentum matters.",
+   "topic": "Momentum",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Football tackle",
+     "p": 0.16
+    },
+    {
+     "main": "Baseball batting",
+     "p": 0.13
+    },
+    {
+     "main": "Soccer kick",
+     "p": 0.12
+    },
+    {
+     "main": "Boxing punch",
+     "p": 0.1
+    },
+    {
+     "main": "Golf swing",
+     "p": 0.086
+    },
+    {
+     "main": "Car crash",
+     "p": 0.074
+    },
+    {
+     "main": "Hockey slapshot",
+     "p": 0.038
+    },
+    {
+     "main": "Tennis serve",
+     "p": 0.033
+    },
+    {
+     "main": "Pool billiards",
+     "p": 0.03
+    },
+    {
+     "main": "Bowling",
+     "p": 0.027
+    },
+    {
+     "main": "Karate chop",
+     "p": 0.024
+    },
+    {
+     "main": "Rugby scrum",
+     "p": 0.021
+    },
+    {
+     "main": "Follow-through on a swing",
+     "p": 0.0019
+    },
+    {
+     "main": "Catching an egg",
+     "p": 0.0016
+    },
+    {
+     "main": "Martial arts board breaking",
+     "p": 0.0014
+    },
+    {
+     "main": "Gymnastics landing",
+     "p": 0.0012
+    },
+    {
+     "main": "Cricket batting",
+     "p": 0.0011
+    },
+    {
+     "main": "Volleyball spike",
+     "p": 0.00094
+    },
+    {
+     "main": "Curling",
+     "p": 0.00082
+    },
+    {
+     "main": "Long jump landing",
+     "p": 0.00071
+    },
+    {
+     "main": "Skydiving landing",
+     "p": 0.00062
+    },
+    {
+     "main": "Rocket launch",
+     "p": 0.00054
+    },
+    {
+     "main": "Trampoline",
+     "p": 0.00047
+    },
+    {
+     "main": "Ice skaters pushing off",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Chess",
+    "Reading",
+    "Painting"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-on-a-graph-whose-area-gives-2",
+   "prompt": "Name a quantity on a graph whose area gives impulse or change in momentum.",
+   "topic": "Momentum",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Force versus time",
+     "p": 0.24
+    },
+    {
+     "main": "Net force versus time",
+     "p": 0.21
+    },
+    {
+     "main": "Thrust versus time",
+     "p": 0.18
+    },
+    {
+     "main": "Average force times time",
+     "p": 0.059
+    },
+    {
+     "main": "Integral of F dt",
+     "p": 0.052
+    },
+    {
+     "main": "Collision force curve",
+     "p": 0.047
+    },
+    {
+     "main": "Rocket thrust curve",
+     "p": 0.041
+    },
+    {
+     "main": "Torque versus time gives angular impulse",
+     "p": 0.0029
+    },
+    {
+     "main": "Force sensor data",
+     "p": 0.0026
+    },
+    {
+     "main": "Impact force spike",
+     "p": 0.0022
+    },
+    {
+     "main": "Mass times acceleration versus time",
+     "p": 0.0019
+    },
+    {
+     "main": "Dp",
+     "p": 0.0017
+    },
+    {
+     "main": "Area under F-t curve",
+     "p": 0.0015
+    },
+    {
+     "main": "Total impulse of a model rocket engine",
+     "p": 0.0013
+    },
+    {
+     "main": "Rate of momentum change",
+     "p": 0.0011
+    }
+   ],
+   "decoys": [
+    "Force versus position",
+    "Velocity versus time",
+    "Power versus time"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:object-whose-moment-of-inertia-is-often",
+   "prompt": "Name an object whose moment of inertia is often calculated.",
+   "topic": "Rotation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Solid sphere",
+     "p": 0.16
+    },
+    {
+     "main": "Hollow sphere",
+     "p": 0.13
+    },
+    {
+     "main": "Solid cylinder",
+     "p": 0.12
+    },
+    {
+     "main": "Hoop",
+     "p": 0.1
+    },
+    {
+     "main": "Rod",
+     "p": 0.086
+    },
+    {
+     "main": "Disk",
+     "p": 0.074
+    },
+    {
+     "main": "Rod about its end",
+     "p": 0.038
+    },
+    {
+     "main": "Rod about its center",
+     "p": 0.033
+    },
+    {
+     "main": "Thin ring",
+     "p": 0.03
+    },
+    {
+     "main": "Hollow cylinder",
+     "p": 0.027
+    },
+    {
+     "main": "Rectangular plate",
+     "p": 0.024
+    },
+    {
+     "main": "Point mass",
+     "p": 0.021
+    },
+    {
+     "main": "Thin spherical shell",
+     "p": 0.0019
+    },
+    {
+     "main": "Thick-walled cylinder",
+     "p": 0.0016
+    },
+    {
+     "main": "Cone",
+     "p": 0.0014
+    },
+    {
+     "main": "Annular disk",
+     "p": 0.0012
+    },
+    {
+     "main": "Square plate about its center",
+     "p": 0.0011
+    },
+    {
+     "main": "Cube",
+     "p": 0.00094
+    },
+    {
+     "main": "Pulley",
+     "p": 0.00082
+    },
+    {
+     "main": "Flywheel",
+     "p": 0.00071
+    },
+    {
+     "main": "Wheel with spokes",
+     "p": 0.00062
+    },
+    {
+     "main": "Dumbbell",
+     "p": 0.00054
+    },
+    {
+     "main": "Rotating door",
+     "p": 0.00047
+    },
+    {
+     "main": "Earth",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Electron",
+    "Photon",
+    "Light beam"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:factor-that-affects-how-hard-it-is",
+   "prompt": "Name a factor that affects how hard it is to spin an object.",
+   "topic": "Rotation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Mass",
+     "p": 0.16
+    },
+    {
+     "main": "Shape",
+     "p": 0.14
+    },
+    {
+     "main": "Moment of inertia",
+     "p": 0.12
+    },
+    {
+     "main": "Distance from the axis",
+     "p": 0.1
+    },
+    {
+     "main": "Where the mass is placed",
+     "p": 0.088
+    },
+    {
+     "main": "Axis of rotation",
+     "p": 0.076
+    },
+    {
+     "main": "Radius",
+     "p": 0.039
+    },
+    {
+     "main": "Torque applied",
+     "p": 0.034
+    },
+    {
+     "main": "Lever arm",
+     "p": 0.031
+    },
+    {
+     "main": "Friction at the axle",
+     "p": 0.027
+    },
+    {
+     "main": "Mass distribution",
+     "p": 0.024
+    },
+    {
+     "main": "Radius of gyration",
+     "p": 0.0019
+    },
+    {
+     "main": "Parallel axis distance",
+     "p": 0.0017
+    },
+    {
+     "main": "Hollow versus solid",
+     "p": 0.0015
+    },
+    {
+     "main": "Density distribution",
+     "p": 0.0013
+    },
+    {
+     "main": "Angle of the applied force",
+     "p": 0.0011
+    },
+    {
+     "main": "Rotational inertia tensor",
+     "p": 0.00096
+    },
+    {
+     "main": "Air resistance",
+     "p": 0.00084
+    },
+    {
+     "main": "Fluid drag",
+     "p": 0.00073
+    },
+    {
+     "main": "Rigid versus flexible",
+     "p": 0.00063
+    }
+   ],
+   "decoys": [
+    "Color",
+    "Temperature",
+    "Speed of light"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-that-is-the-same-for-all",
+   "prompt": "Name a quantity that is the same for all points on a rotating rigid body.",
+   "topic": "Rotation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Angular velocity",
+     "p": 0.18
+    },
+    {
+     "main": "Angular acceleration",
+     "p": 0.15
+    },
+    {
+     "main": "Angular displacement",
+     "p": 0.13
+    },
+    {
+     "main": "Period",
+     "p": 0.11
+    },
+    {
+     "main": "Frequency",
+     "p": 0.097
+    },
+    {
+     "main": "Rotation angle",
+     "p": 0.042
+    },
+    {
+     "main": "Revolutions per minute",
+     "aliases": [
+      "RPM"
+     ],
+     "p": 0.038
+    },
+    {
+     "main": "Angular speed",
+     "p": 0.034
+    },
+    {
+     "main": "Omega",
+     "p": 0.03
+    },
+    {
+     "main": "Alpha",
+     "p": 0.027
+    },
+    {
+     "main": "Number of rotations",
+     "p": 0.0021
+    },
+    {
+     "main": "Rotational period",
+     "p": 0.0018
+    },
+    {
+     "main": "Time for one revolution",
+     "p": 0.0016
+    },
+    {
+     "main": "Direction of the angular velocity vector",
+     "p": 0.0014
+    },
+    {
+     "main": "Axis of rotation",
+     "p": 0.0012
+    },
+    {
+     "main": "Theta as a function of time",
+     "p": 0.0011
+    },
+    {
+     "main": "Phase of rotation",
+     "p": 0.00092
+    }
+   ],
+   "decoys": [
+    "Linear speed",
+    "Tangential acceleration",
+    "Centripetal acceleration"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:situation-involving-torque-on-a-pulley-with",
+   "prompt": "Name a situation involving torque on a pulley with mass.",
+   "topic": "Rotation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Atwood machine with a massive pulley",
+     "p": 0.18
+    },
+    {
+     "main": "Different tensions on each side",
+     "p": 0.15
+    },
+    {
+     "main": "Hanging mass unwinding a string",
+     "p": 0.13
+    },
+    {
+     "main": "Well bucket",
+     "p": 0.11
+    },
+    {
+     "main": "Yo-yo",
+     "p": 0.097
+    },
+    {
+     "main": "Net torque equals I alpha",
+     "p": 0.042
+    },
+    {
+     "main": "Tension times radius",
+     "p": 0.038
+    },
+    {
+     "main": "String does not slip",
+     "p": 0.034
+    },
+    {
+     "main": "a equals alpha times r",
+     "p": 0.03
+    },
+    {
+     "main": "Effective mass",
+     "p": 0.027
+    },
+    {
+     "main": "Half M added to masses for a disk pulley",
+     "p": 0.0021
+    },
+    {
+     "main": "Energy method with rotational kinetic energy",
+     "p": 0.0018
+    },
+    {
+     "main": "Falling mass on a reel",
+     "p": 0.0016
+    },
+    {
+     "main": "Flywheel driven by a hanging weight",
+     "p": 0.0014
+    },
+    {
+     "main": "Bicycle chain on a gear",
+     "p": 0.0012
+    },
+    {
+     "main": "Window blind roller",
+     "p": 0.0011
+    },
+    {
+     "main": "Fishing reel",
+     "p": 0.00092
+    },
+    {
+     "main": "Windlass",
+     "p": 0.0008
+    },
+    {
+     "main": "Massive pulley with friction",
+     "p": 0.0007
+    },
+    {
+     "main": "Elevator counterweight sheave",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Massless pulley",
+    "Frictionless pulley with equal tensions",
+    "Pulley with zero radius"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:source-of-error-in-a-mechanics-lab",
+   "prompt": "Name a source of error in a mechanics lab.",
+   "topic": "Lab Skills",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Friction",
+     "p": 0.16
+    },
+    {
+     "main": "Air resistance",
+     "p": 0.13
+    },
+    {
+     "main": "Reaction time",
+     "p": 0.12
+    },
+    {
+     "main": "Measurement error",
+     "p": 0.1
+    },
+    {
+     "main": "Parallax",
+     "p": 0.086
+    },
+    {
+     "main": "Human error",
+     "p": 0.074
+    },
+    {
+     "main": "Sensor calibration",
+     "p": 0.038
+    },
+    {
+     "main": "Rounding",
+     "p": 0.033
+    },
+    {
+     "main": "Uneven track",
+     "p": 0.03
+    },
+    {
+     "main": "Mass of string",
+     "p": 0.027
+    },
+    {
+     "main": "Spring not ideal",
+     "p": 0.024
+    },
+    {
+     "main": "Stopwatch delay",
+     "p": 0.021
+    },
+    {
+     "main": "Systematic error",
+     "p": 0.0019
+    },
+    {
+     "main": "Random error",
+     "p": 0.0016
+    },
+    {
+     "main": "Zero offset",
+     "p": 0.0014
+    },
+    {
+     "main": "Instrument resolution",
+     "p": 0.0012
+    },
+    {
+     "main": "Wobbling cart",
+     "p": 0.0011
+    },
+    {
+     "main": "Rotational inertia of pulley",
+     "p": 0.00094
+    },
+    {
+     "main": "Energy lost to sound",
+     "p": 0.00082
+    },
+    {
+     "main": "Bending of the track",
+     "p": 0.00071
+    },
+    {
+     "main": "Data sampling rate",
+     "p": 0.00062
+    },
+    {
+     "main": "Inaccurate angle",
+     "p": 0.00054
+    },
+    {
+     "main": "Wind",
+     "p": 0.00047
+    },
+    {
+     "main": "Cart wheels slipping",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Gravity",
+    "Newton's laws",
+    "The speed of light"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:way-to-linearize-data-in-a-physics",
+   "prompt": "Name a way to linearize data in a physics lab.",
+   "topic": "Lab Skills",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Plot T squared versus L",
+     "p": 0.18
+    },
+    {
+     "main": "Plot y versus x squared",
+     "p": 0.15
+    },
+    {
+     "main": "Log-log plot",
+     "p": 0.13
+    },
+    {
+     "main": "Semi-log plot",
+     "p": 0.11
+    },
+    {
+     "main": "Plot 1 over x",
+     "p": 0.097
+    },
+    {
+     "main": "Square root",
+     "p": 0.042
+    },
+    {
+     "main": "Natural log",
+     "p": 0.038
+    },
+    {
+     "main": "Slope gives a constant",
+     "p": 0.034
+    },
+    {
+     "main": "Plot T squared versus mass",
+     "p": 0.03
+    },
+    {
+     "main": "Plot v squared versus distance",
+     "p": 0.027
+    },
+    {
+     "main": "Plot distance versus time squared",
+     "p": 0.0021
+    },
+    {
+     "main": "Plot force versus 1 over r squared",
+     "p": 0.0018
+    },
+    {
+     "main": "Power law exponent from slope",
+     "p": 0.0016
+    },
+    {
+     "main": "Exponential decay on semi-log axes",
+     "p": 0.0014
+    },
+    {
+     "main": "Plot period squared versus radius cubed",
+     "p": 0.0012
+    },
+    {
+     "main": "Plot ln v versus t",
+     "p": 0.0011
+    },
+    {
+     "main": "Residual plot",
+     "p": 0.00092
+    },
+    {
+     "main": "Least squares fit",
+     "p": 0.0008
+    },
+    {
+     "main": "Intercept tells offset",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Pie chart",
+    "Bar graph",
+    "Histogram"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:unit-used-to-measure-force-or-weight",
+   "prompt": "Name a unit used to measure force or weight.",
+   "topic": "Lab Skills",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Newton",
+     "p": 0.16
+    },
+    {
+     "main": "Pound",
+     "p": 0.14
+    },
+    {
+     "main": "Dyne",
+     "p": 0.12
+    },
+    {
+     "main": "Kilonewton",
+     "p": 0.1
+    },
+    {
+     "main": "Pound-force",
+     "p": 0.088
+    },
+    {
+     "main": "Ounce",
+     "p": 0.076
+    },
+    {
+     "main": "Kilogram-force",
+     "p": 0.039
+    },
+    {
+     "main": "Ton",
+     "p": 0.034
+    },
+    {
+     "main": "Kip",
+     "p": 0.031
+    },
+    {
+     "main": "Gram-force",
+     "p": 0.027
+    },
+    {
+     "main": "Meganewton",
+     "p": 0.024
+    },
+    {
+     "main": "Poundal",
+     "p": 0.0019
+    },
+    {
+     "main": "Sthene",
+     "p": 0.0017
+    },
+    {
+     "main": "Short ton-force",
+     "p": 0.0015
+    },
+    {
+     "main": "Kilopond",
+     "p": 0.0013
+    },
+    {
+     "main": "Millinewton",
+     "p": 0.0011
+    },
+    {
+     "main": "Kilogram meter per second squared",
+     "p": 0.00096
+    },
+    {
+     "main": "Troy ounce",
+     "p": 0.00084
+    },
+    {
+     "main": "Long ton",
+     "p": 0.00073
+    }
+   ],
+   "decoys": [
+    "Joule",
+    "Watt",
+    "Pascal"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fictitious-pseudo-force-or-apparent-effect-in",
+   "prompt": "Name a fictitious (pseudo) force or apparent effect in a noninertial frame.",
+   "topic": "Dynamics",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Centrifugal force",
+     "p": 0.18
+    },
+    {
+     "main": "Coriolis effect",
+     "p": 0.15
+    },
+    {
+     "main": "Feeling pushed back in an accelerating car",
+     "p": 0.13
+    },
+    {
+     "main": "Euler force",
+     "p": 0.11
+    },
+    {
+     "main": "Inertial force",
+     "p": 0.097
+    },
+    {
+     "main": "Hurricanes rotating",
+     "p": 0.042
+    },
+    {
+     "main": "Foucault pendulum",
+     "p": 0.038
+    },
+    {
+     "main": "Feeling thrown outward on a turn",
+     "p": 0.034
+    },
+    {
+     "main": "Apparent weight in an elevator",
+     "p": 0.03
+    },
+    {
+     "main": "Artificial gravity",
+     "p": 0.027
+    },
+    {
+     "main": "Trade winds",
+     "p": 0.0021
+    },
+    {
+     "main": "Rotating space station gravity",
+     "p": 0.0018
+    },
+    {
+     "main": "Coffee sloshing when braking",
+     "p": 0.0016
+    },
+    {
+     "main": "Leaning bus passengers",
+     "p": 0.0014
+    },
+    {
+     "main": "Water rising in a spinning bucket",
+     "p": 0.0012
+    },
+    {
+     "main": "Long-range artillery correction",
+     "p": 0.0011
+    },
+    {
+     "main": "Draining sinks myth",
+     "p": 0.00092
+    },
+    {
+     "main": "Tidal bulge explanation",
+     "p": 0.0008
+    },
+    {
+     "main": "Rotor ride sticking",
+     "p": 0.0007
+    },
+    {
+     "main": "Jet streams deflected",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Gravity",
+    "Normal force",
+    "Tension"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:factor-that-affects-the-size-of-a",
+   "prompt": "Name a factor that affects the size of a friction force.",
+   "topic": "Dynamics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Normal force",
+     "p": 0.18
+    },
+    {
+     "main": "Coefficient of friction",
+     "p": 0.15
+    },
+    {
+     "main": "Surface roughness",
+     "p": 0.13
+    },
+    {
+     "main": "Weight",
+     "p": 0.11
+    },
+    {
+     "main": "Materials in contact",
+     "p": 0.097
+    },
+    {
+     "main": "Static versus kinetic",
+     "p": 0.042
+    },
+    {
+     "main": "Lubrication",
+     "p": 0.038
+    },
+    {
+     "main": "Angle of an incline",
+     "p": 0.034
+    },
+    {
+     "main": "Surface type",
+     "p": 0.03
+    },
+    {
+     "main": "Applied force for static friction",
+     "p": 0.027
+    },
+    {
+     "main": "Temperature",
+     "p": 0.0021
+    },
+    {
+     "main": "Wet versus dry",
+     "p": 0.0018
+    },
+    {
+     "main": "Rolling versus sliding",
+     "p": 0.0016
+    },
+    {
+     "main": "Cold welding",
+     "p": 0.0014
+    },
+    {
+     "main": "Adhesion",
+     "p": 0.0012
+    },
+    {
+     "main": "Contact area for soft materials",
+     "p": 0.0011
+    },
+    {
+     "main": "Speed for fluid friction",
+     "p": 0.00092
+    },
+    {
+     "main": "Tire tread",
+     "p": 0.0008
+    },
+    {
+     "main": "Surface contamination",
+     "p": 0.0007
+    },
+    {
+     "main": "Vacuum",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Contact area for rigid objects",
+    "Speed for dry sliding",
+    "Color"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:material-pair-with-a-high-or-low",
+   "prompt": "Name a material pair with a high or low coefficient of friction.",
+   "topic": "Dynamics",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Rubber on concrete",
+     "p": 0.16
+    },
+    {
+     "main": "Ice on ice",
+     "p": 0.14
+    },
+    {
+     "main": "Teflon on steel",
+     "p": 0.12
+    },
+    {
+     "main": "Wood on wood",
+     "p": 0.1
+    },
+    {
+     "main": "Steel on steel",
+     "p": 0.088
+    },
+    {
+     "main": "Ice skate on ice",
+     "p": 0.076
+    },
+    {
+     "main": "Rubber on wet asphalt",
+     "p": 0.039
+    },
+    {
+     "main": "Glass on glass",
+     "p": 0.034
+    },
+    {
+     "main": "Leather on wood",
+     "p": 0.031
+    },
+    {
+     "main": "Steel on ice",
+     "p": 0.027
+    },
+    {
+     "main": "Tire on snow",
+     "p": 0.024
+    },
+    {
+     "main": "Graphite on graphite",
+     "p": 0.0019
+    },
+    {
+     "main": "Aluminum on aluminum",
+     "p": 0.0017
+    },
+    {
+     "main": "Copper on steel",
+     "p": 0.0015
+    },
+    {
+     "main": "Brake pad on rotor",
+     "p": 0.0013
+    },
+    {
+     "main": "Ski wax on snow",
+     "p": 0.0011
+    },
+    {
+     "main": "Sandpaper on wood",
+     "p": 0.00096
+    },
+    {
+     "main": "Climbing shoe on granite",
+     "p": 0.00084
+    },
+    {
+     "main": "Lubricated steel",
+     "p": 0.00073
+    },
+    {
+     "main": "Diamond on diamond",
+     "p": 0.00063
+    },
+    {
+     "main": "Velcro",
+     "p": 0.00055
+    },
+    {
+     "main": "Gecko feet on glass",
+     "p": 0.00048
+    },
+    {
+     "main": "Nylon on nylon",
+     "p": 0.00042
+    }
+   ],
+   "decoys": [
+    "Air on air",
+    "Light on glass",
+    "Vacuum on vacuum"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:force-or-quantity-that-is-perpendicular-to",
+   "prompt": "Name a force or quantity that is perpendicular to the surface in a contact problem.",
+   "topic": "Dynamics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Normal force",
+     "p": 0.18
+    },
+    {
+     "main": "Pressure force",
+     "p": 0.16
+    },
+    {
+     "main": "Support force",
+     "p": 0.13
+    },
+    {
+     "main": "Perpendicular component of weight",
+     "p": 0.12
+    },
+    {
+     "main": "mg cos theta",
+     "p": 0.1
+    },
+    {
+     "main": "Contact force perpendicular part",
+     "p": 0.044
+    },
+    {
+     "main": "Buoyant force on a horizontal surface",
+     "p": 0.039
+    },
+    {
+     "main": "Reaction force of a table",
+     "p": 0.035
+    },
+    {
+     "main": "Wall push on a ladder",
+     "p": 0.031
+    },
+    {
+     "main": "Normal component of tension",
+     "p": 0.0022
+    },
+    {
+     "main": "Hertz contact force",
+     "p": 0.0019
+    },
+    {
+     "main": "Radial force on a curved track",
+     "p": 0.0017
+    },
+    {
+     "main": "Centripetal normal force in a loop",
+     "p": 0.0014
+    },
+    {
+     "main": "Ground reaction force",
+     "p": 0.0013
+    },
+    {
+     "main": "Seat force on a rider",
+     "p": 0.0011
+    },
+    {
+     "main": "Compression",
+     "p": 0.00095
+    },
+    {
+     "main": "Bearing force",
+     "p": 0.00083
+    },
+    {
+     "main": "Pressure times area",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Friction",
+    "Shear force",
+    "Drag along the surface"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-projectile-motion-without-air-resistance",
+   "prompt": "Name a fact about projectile motion without air resistance.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Parabola",
+     "p": 0.18
+    },
+    {
+     "main": "Horizontal velocity is constant",
+     "p": 0.15
+    },
+    {
+     "main": "Vertical acceleration is g",
+     "p": 0.13
+    },
+    {
+     "main": "Max range at 45 degrees",
+     "p": 0.11
+    },
+    {
+     "main": "Velocity is zero vertically at the top",
+     "p": 0.097
+    },
+    {
+     "main": "Complementary angles give the same range",
+     "p": 0.042
+    },
+    {
+     "main": "Time up equals time down",
+     "p": 0.038
+    },
+    {
+     "main": "Independent horizontal and vertical motion",
+     "p": 0.034
+    },
+    {
+     "main": "Acceleration is downward everywhere",
+     "p": 0.03
+    },
+    {
+     "main": "Symmetric path",
+     "p": 0.027
+    },
+    {
+     "main": "Range equals v squared sin 2 theta over g",
+     "p": 0.0021
+    },
+    {
+     "main": "Maximum height formula",
+     "p": 0.0018
+    },
+    {
+     "main": "Launch from a cliff",
+     "p": 0.0016
+    },
+    {
+     "main": "Monkey and hunter demo",
+     "p": 0.0014
+    },
+    {
+     "main": "Velocity tangent to the path",
+     "p": 0.0012
+    },
+    {
+     "main": "Speed lowest at the top",
+     "p": 0.0011
+    },
+    {
+     "main": "Hang time",
+     "p": 0.00092
+    },
+    {
+     "main": "Galileo's parabola",
+     "p": 0.0008
+    },
+    {
+     "main": "Ballistic trajectory",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Horizontal acceleration",
+    "Curved path from drag",
+    "Speed is constant"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:vector-quantity-in-mechanics",
+   "prompt": "Name a vector quantity in mechanics.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Velocity",
+     "p": 0.16
+    },
+    {
+     "main": "Acceleration",
+     "p": 0.13
+    },
+    {
+     "main": "Force",
+     "p": 0.12
+    },
+    {
+     "main": "Displacement",
+     "p": 0.1
+    },
+    {
+     "main": "Momentum",
+     "p": 0.086
+    },
+    {
+     "main": "Torque",
+     "p": 0.074
+    },
+    {
+     "main": "Weight",
+     "p": 0.038
+    },
+    {
+     "main": "Angular momentum",
+     "p": 0.033
+    },
+    {
+     "main": "Impulse",
+     "p": 0.03
+    },
+    {
+     "main": "Angular velocity",
+     "p": 0.027
+    },
+    {
+     "main": "Gravitational field",
+     "p": 0.024
+    },
+    {
+     "main": "Position",
+     "p": 0.021
+    },
+    {
+     "main": "Angular acceleration",
+     "p": 0.0019
+    },
+    {
+     "main": "Jerk",
+     "p": 0.0016
+    },
+    {
+     "main": "Normal force",
+     "p": 0.0014
+    },
+    {
+     "main": "Tension",
+     "p": 0.0012
+    },
+    {
+     "main": "Friction",
+     "p": 0.0011
+    },
+    {
+     "main": "Centripetal acceleration",
+     "p": 0.00094
+    },
+    {
+     "main": "Tangential acceleration",
+     "p": 0.00082
+    },
+    {
+     "main": "Moment arm vector",
+     "p": 0.00071
+    },
+    {
+     "main": "Relative velocity",
+     "p": 0.00062
+    },
+    {
+     "main": "Drag force",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Speed",
+    "Mass",
+    "Energy",
+    "Time"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:scalar-quantity-in-mechanics",
+   "prompt": "Name a scalar quantity in mechanics.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Mass",
+     "p": 0.16
+    },
+    {
+     "main": "Speed",
+     "p": 0.13
+    },
+    {
+     "main": "Time",
+     "p": 0.12
+    },
+    {
+     "main": "Energy",
+     "p": 0.1
+    },
+    {
+     "main": "Distance",
+     "p": 0.086
+    },
+    {
+     "main": "Work",
+     "p": 0.074
+    },
+    {
+     "main": "Power",
+     "p": 0.038
+    },
+    {
+     "main": "Kinetic energy",
+     "p": 0.033
+    },
+    {
+     "main": "Potential energy",
+     "p": 0.03
+    },
+    {
+     "main": "Density",
+     "p": 0.027
+    },
+    {
+     "main": "Temperature",
+     "p": 0.024
+    },
+    {
+     "main": "Volume",
+     "p": 0.021
+    },
+    {
+     "main": "Moment of inertia about an axis",
+     "p": 0.0019
+    },
+    {
+     "main": "Spring constant",
+     "p": 0.0016
+    },
+    {
+     "main": "Coefficient of friction",
+     "p": 0.0014
+    },
+    {
+     "main": "Period",
+     "p": 0.0012
+    },
+    {
+     "main": "Frequency",
+     "p": 0.0011
+    },
+    {
+     "main": "Pressure",
+     "p": 0.00094
+    },
+    {
+     "main": "Gravitational potential",
+     "p": 0.00082
+    },
+    {
+     "main": "Path length",
+     "p": 0.00071
+    },
+    {
+     "main": "Efficiency",
+     "p": 0.00062
+    },
+    {
+     "main": "Angle measure",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Velocity",
+    "Force",
+    "Displacement"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:amusement-park-ride-that-shows-a-mechanics",
+   "prompt": "Name an amusement park ride that shows a mechanics principle.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Roller coaster",
+     "p": 0.16
+    },
+    {
+     "main": "Ferris wheel",
+     "p": 0.13
+    },
+    {
+     "main": "Drop tower",
+     "p": 0.12
+    },
+    {
+     "main": "Carousel",
+     "p": 0.1
+    },
+    {
+     "main": "Bumper cars",
+     "p": 0.086
+    },
+    {
+     "main": "Swing ride",
+     "p": 0.074
+    },
+    {
+     "main": "Rotor",
+     "p": 0.038
+    },
+    {
+     "main": "Pendulum ride",
+     "p": 0.033
+    },
+    {
+     "main": "Loop-the-loop coaster",
+     "p": 0.03
+    },
+    {
+     "main": "Tilt-A-Whirl",
+     "p": 0.027
+    },
+    {
+     "main": "Teacups",
+     "p": 0.024
+    },
+    {
+     "main": "Free fall ride",
+     "p": 0.021
+    },
+    {
+     "main": "Gravitron",
+     "p": 0.0019
+    },
+    {
+     "main": "Zipper",
+     "p": 0.0016
+    },
+    {
+     "main": "Pirate ship ride",
+     "p": 0.0014
+    },
+    {
+     "main": "Slingshot ride",
+     "p": 0.0012
+    },
+    {
+     "main": "Launch coaster",
+     "p": 0.0011
+    },
+    {
+     "main": "Scrambler",
+     "p": 0.00094
+    },
+    {
+     "main": "Wave swinger",
+     "p": 0.00082
+    },
+    {
+     "main": "Log flume",
+     "p": 0.00071
+    },
+    {
+     "main": "Bungee trampoline",
+     "p": 0.00062
+    },
+    {
+     "main": "Giant swing",
+     "p": 0.00054
+    },
+    {
+     "main": "Water slide",
+     "p": 0.00047
+    },
+    {
+     "main": "Tower of Terror",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Haunted house",
+    "Ticket booth",
+    "Arcade"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:sport-where-rotation-or-spin-matters",
+   "prompt": "Name a sport where rotation or spin matters.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Figure skating",
+     "p": 0.16
+    },
+    {
+     "main": "Diving",
+     "p": 0.13
+    },
+    {
+     "main": "Gymnastics",
+     "p": 0.12
+    },
+    {
+     "main": "Baseball pitching",
+     "p": 0.1
+    },
+    {
+     "main": "Tennis",
+     "p": 0.086
+    },
+    {
+     "main": "Basketball",
+     "p": 0.074
+    },
+    {
+     "main": "Golf",
+     "p": 0.038
+    },
+    {
+     "main": "Soccer free kick",
+     "p": 0.033
+    },
+    {
+     "main": "Table tennis",
+     "p": 0.03
+    },
+    {
+     "main": "Bowling",
+     "p": 0.027
+    },
+    {
+     "main": "Discus throw",
+     "p": 0.024
+    },
+    {
+     "main": "Football spiral",
+     "p": 0.021
+    },
+    {
+     "main": "Hammer throw",
+     "p": 0.0019
+    },
+    {
+     "main": "Trampoline",
+     "p": 0.0016
+    },
+    {
+     "main": "Snowboarding",
+     "p": 0.0014
+    },
+    {
+     "main": "Skateboarding",
+     "p": 0.0012
+    },
+    {
+     "main": "Cricket spin bowling",
+     "p": 0.0011
+    },
+    {
+     "main": "Billiards English",
+     "p": 0.00094
+    },
+    {
+     "main": "Frisbee",
+     "p": 0.00082
+    },
+    {
+     "main": "Cheerleading tumbling",
+     "p": 0.00071
+    },
+    {
+     "main": "Pole vault",
+     "p": 0.00062
+    },
+    {
+     "main": "Ballet",
+     "p": 0.00054
+    },
+    {
+     "main": "Curling",
+     "p": 0.00047
+    },
+    {
+     "main": "Volleyball topspin",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Swimming laps",
+    "Weightlifting deadlift",
+    "Chess"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:vehicle-part-that-relies-on-a-principle",
+   "prompt": "Name a vehicle part that relies on a principle from mechanics.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Brakes",
+     "p": 0.16
+    },
+    {
+     "main": "Tires",
+     "p": 0.13
+    },
+    {
+     "main": "Seat belt",
+     "p": 0.12
+    },
+    {
+     "main": "Airbag",
+     "p": 0.1
+    },
+    {
+     "main": "Steering wheel",
+     "p": 0.086
+    },
+    {
+     "main": "Engine",
+     "p": 0.074
+    },
+    {
+     "main": "Shock absorber",
+     "p": 0.038
+    },
+    {
+     "main": "Crumple zone",
+     "p": 0.033
+    },
+    {
+     "main": "Gears",
+     "p": 0.03
+    },
+    {
+     "main": "Clutch",
+     "p": 0.026
+    },
+    {
+     "main": "Flywheel",
+     "p": 0.024
+    },
+    {
+     "main": "Suspension spring",
+     "p": 0.021
+    },
+    {
+     "main": "Differential",
+     "p": 0.0019
+    },
+    {
+     "main": "Anti-lock brakes",
+     "p": 0.0016
+    },
+    {
+     "main": "Torque converter",
+     "p": 0.0014
+    },
+    {
+     "main": "Drive shaft",
+     "p": 0.0012
+    },
+    {
+     "main": "Spoiler",
+     "p": 0.0011
+    },
+    {
+     "main": "Crankshaft",
+     "p": 0.00094
+    },
+    {
+     "main": "Camshaft",
+     "p": 0.00081
+    },
+    {
+     "main": "Power steering",
+     "p": 0.00071
+    },
+    {
+     "main": "Lug nuts",
+     "p": 0.00062
+    },
+    {
+     "main": "Axle",
+     "p": 0.00054
+    },
+    {
+     "main": "Transmission",
+     "p": 0.00047
+    },
+    {
+     "main": "Rearview mirror",
+     "p": 0.00041
+    },
+    {
+     "main": "Headrest",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Radio",
+    "Headlight color",
+    "Paint"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:structure-or-design-engineers-analyze-with-statics",
+   "prompt": "Name a structure or design engineers analyze with statics.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Bridge",
+     "p": 0.16
+    },
+    {
+     "main": "Building",
+     "p": 0.13
+    },
+    {
+     "main": "Crane",
+     "p": 0.12
+    },
+    {
+     "main": "Truss",
+     "p": 0.1
+    },
+    {
+     "main": "Beam",
+     "p": 0.086
+    },
+    {
+     "main": "Arch",
+     "p": 0.074
+    },
+    {
+     "main": "Cantilever",
+     "p": 0.038
+    },
+    {
+     "main": "Suspension bridge",
+     "p": 0.033
+    },
+    {
+     "main": "Dam",
+     "p": 0.03
+    },
+    {
+     "main": "Ladder",
+     "p": 0.026
+    },
+    {
+     "main": "Tower",
+     "p": 0.024
+    },
+    {
+     "main": "Roof",
+     "p": 0.021
+    },
+    {
+     "main": "Diving board",
+     "p": 0.0019
+    },
+    {
+     "main": "Balcony",
+     "p": 0.0016
+    },
+    {
+     "main": "Scaffold",
+     "p": 0.0014
+    },
+    {
+     "main": "Shelf bracket",
+     "p": 0.0012
+    },
+    {
+     "main": "Tent",
+     "p": 0.0011
+    },
+    {
+     "main": "Geodesic dome",
+     "p": 0.00094
+    },
+    {
+     "main": "Flying buttress",
+     "p": 0.00081
+    },
+    {
+     "main": "Hanging sign",
+     "p": 0.00071
+    },
+    {
+     "main": "Stadium roof",
+     "p": 0.00062
+    },
+    {
+     "main": "Drawbridge",
+     "p": 0.00054
+    },
+    {
+     "main": "Retaining wall",
+     "p": 0.00047
+    },
+    {
+     "main": "Mobile sculpture",
+     "p": 0.00041
+    },
+    {
+     "main": "Tightrope",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Rocket in flight",
+    "Spinning top",
+    "Falling stone"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:space-mission-or-spacecraft-technique-that-uses",
+   "prompt": "Name a space mission or spacecraft technique that uses mechanics.",
+   "topic": "Applications",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Gravity assist",
+     "p": 0.16
+    },
+    {
+     "main": "Orbital insertion",
+     "p": 0.13
+    },
+    {
+     "main": "Rocket staging",
+     "p": 0.12
+    },
+    {
+     "main": "Docking",
+     "p": 0.1
+    },
+    {
+     "main": "Hohmann transfer",
+     "p": 0.086
+    },
+    {
+     "main": "Reentry",
+     "p": 0.074
+    },
+    {
+     "main": "Slingshot around Jupiter",
+     "p": 0.038
+    },
+    {
+     "main": "Apollo lunar landing",
+     "p": 0.033
+    },
+    {
+     "main": "Voyager flyby",
+     "p": 0.03
+    },
+    {
+     "main": "Reaction wheels",
+     "p": 0.026
+    },
+    {
+     "main": "Delta-v budget",
+     "p": 0.024
+    },
+    {
+     "main": "Aerobraking",
+     "p": 0.021
+    },
+    {
+     "main": "Lagrange point orbit",
+     "p": 0.0019
+    },
+    {
+     "main": "Ion propulsion",
+     "p": 0.0016
+    },
+    {
+     "main": "Station keeping",
+     "p": 0.0014
+    },
+    {
+     "main": "Orbital rendezvous",
+     "p": 0.0012
+    },
+    {
+     "main": "Spin stabilization",
+     "p": 0.0011
+    },
+    {
+     "main": "Retrograde burn",
+     "p": 0.00094
+    },
+    {
+     "main": "Prograde burn",
+     "p": 0.00081
+    },
+    {
+     "main": "Parachute descent",
+     "p": 0.00071
+    },
+    {
+     "main": "Skycrane landing",
+     "p": 0.00062
+    },
+    {
+     "main": "Booster landing",
+     "p": 0.00054
+    },
+    {
+     "main": "Tether propulsion",
+     "p": 0.00047
+    },
+    {
+     "main": "Solar sail",
+     "p": 0.00041
+    },
+    {
+     "main": "Free return trajectory",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Radio telescope",
+    "Spectroscopy",
+    "Photosynthesis"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:sports-or-exercise-motion-analyzed-with-work",
+   "prompt": "Name a sports or exercise motion analyzed with work and energy.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Pole vault",
+     "p": 0.16
+    },
+    {
+     "main": "High jump",
+     "p": 0.13
+    },
+    {
+     "main": "Weightlifting",
+     "p": 0.12
+    },
+    {
+     "main": "Running uphill",
+     "p": 0.1
+    },
+    {
+     "main": "Trampoline jump",
+     "p": 0.086
+    },
+    {
+     "main": "Bungee jump",
+     "p": 0.074
+    },
+    {
+     "main": "Ski jump",
+     "p": 0.038
+    },
+    {
+     "main": "Skateboard half-pipe",
+     "p": 0.033
+    },
+    {
+     "main": "Push-ups",
+     "p": 0.03
+    },
+    {
+     "main": "Pull-ups",
+     "p": 0.027
+    },
+    {
+     "main": "Squat",
+     "p": 0.024
+    },
+    {
+     "main": "Diving off a platform",
+     "p": 0.021
+    },
+    {
+     "main": "Rock climbing",
+     "p": 0.0019
+    },
+    {
+     "main": "Bow and arrow",
+     "p": 0.0016
+    },
+    {
+     "main": "Javelin throw",
+     "p": 0.0014
+    },
+    {
+     "main": "Rowing stroke",
+     "p": 0.0012
+    },
+    {
+     "main": "Cycling up a hill",
+     "p": 0.0011
+    },
+    {
+     "main": "Shot put",
+     "p": 0.00094
+    },
+    {
+     "main": "Long jump",
+     "p": 0.00082
+    },
+    {
+     "main": "Swinging a golf club",
+     "p": 0.00071
+    },
+    {
+     "main": "Sprint start",
+     "p": 0.00062
+    },
+    {
+     "main": "Box jump",
+     "p": 0.00054
+    },
+    {
+     "main": "Kettlebell swing",
+     "p": 0.00047
+    },
+    {
+     "main": "Skiing downhill",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Reading",
+    "Meditation",
+    "Sleeping"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:book-paper-or-work-important-to-the",
+   "prompt": "Name a book, paper, or work important to the history of mechanics.",
+   "topic": "History of Physics",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Principia",
+     "p": 0.18
+    },
+    {
+     "main": "Two New Sciences",
+     "p": 0.15
+    },
+    {
+     "main": "Dialogue Concerning the Two Chief World Systems",
+     "p": 0.13
+    },
+    {
+     "main": "Astronomia Nova",
+     "p": 0.11
+    },
+    {
+     "main": "Physics by Aristotle",
+     "p": 0.097
+    },
+    {
+     "main": "Philosophiae Naturalis Principia Mathematica",
+     "p": 0.042
+    },
+    {
+     "main": "Harmonices Mundi",
+     "p": 0.038
+    },
+    {
+     "main": "Mécanique analytique",
+     "p": 0.034
+    },
+    {
+     "main": "Horologium Oscillatorium",
+     "p": 0.03
+    },
+    {
+     "main": "On the Revolutions of the Heavenly Spheres",
+     "p": 0.027
+    },
+    {
+     "main": "Mechanica by Euler",
+     "p": 0.0021
+    },
+    {
+     "main": "Traité de dynamique",
+     "p": 0.0018
+    },
+    {
+     "main": "Mécanique céleste",
+     "p": 0.0016
+    },
+    {
+     "main": "Sidereus Nuncius",
+     "p": 0.0014
+    },
+    {
+     "main": "Micrographia",
+     "p": 0.0012
+    },
+    {
+     "main": "On Floating Bodies",
+     "p": 0.0011
+    },
+    {
+     "main": "Feynman Lectures on Physics",
+     "p": 0.00092
+    },
+    {
+     "main": "The Science of Mechanics by Mach",
+     "p": 0.0008
+    },
+    {
+     "main": "Opticks",
+     "p": 0.0007
+    },
+    {
+     "main": "Lectures on Physics by Landau",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "On the Origin of Species",
+    "The Republic",
+    "Hamlet"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:old-idea-about-motion-that-was-later",
+   "prompt": "Name an old idea about motion that was later replaced.",
+   "topic": "History of Physics",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Heavier objects fall faster",
+     "p": 0.18
+    },
+    {
+     "main": "Objects need a force to keep moving",
+     "p": 0.15
+    },
+    {
+     "main": "Geocentric model",
+     "p": 0.13
+    },
+    {
+     "main": "Impetus theory",
+     "p": 0.11
+    },
+    {
+     "main": "Natural place",
+     "p": 0.097
+    },
+    {
+     "main": "Aristotelian physics",
+     "p": 0.042
+    },
+    {
+     "main": "Circular orbits",
+     "p": 0.038
+    },
+    {
+     "main": "Celestial spheres",
+     "p": 0.034
+    },
+    {
+     "main": "Epicycles",
+     "p": 0.03
+    },
+    {
+     "main": "Absolute space and time",
+     "p": 0.027
+    },
+    {
+     "main": "Vortex theory of Descartes",
+     "p": 0.0021
+    },
+    {
+     "main": "Caloric theory",
+     "p": 0.0018
+    },
+    {
+     "main": "Luminiferous aether",
+     "p": 0.0016
+    },
+    {
+     "main": "Vis viva dispute",
+     "p": 0.0014
+    },
+    {
+     "main": "Horror vacui",
+     "p": 0.0012
+    },
+    {
+     "main": "Antiperistasis",
+     "p": 0.0011
+    },
+    {
+     "main": "Ptolemaic system",
+     "p": 0.00092
+    },
+    {
+     "main": "Crystalline spheres",
+     "p": 0.0008
+    },
+    {
+     "main": "Natural motion versus violent motion",
+     "p": 0.0007
+    },
+    {
+     "main": "Perfect heavens",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Newton's laws",
+    "Conservation of momentum",
+    "Kepler's laws"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:unit-or-concept-named-after-a-scientist",
+   "prompt": "Name a unit or concept named after a scientist in mechanics.",
+   "topic": "History of Physics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Newton",
+     "p": 0.16
+    },
+    {
+     "main": "Joule",
+     "p": 0.13
+    },
+    {
+     "main": "Watt",
+     "p": 0.12
+    },
+    {
+     "main": "Hertz",
+     "p": 0.1
+    },
+    {
+     "main": "Pascal",
+     "p": 0.086
+    },
+    {
+     "main": "Kepler's laws",
+     "p": 0.074
+    },
+    {
+     "main": "Hooke's law",
+     "p": 0.038
+    },
+    {
+     "main": "Coriolis effect",
+     "p": 0.033
+    },
+    {
+     "main": "Bernoulli's principle",
+     "p": 0.03
+    },
+    {
+     "main": "Cavendish experiment",
+     "p": 0.026
+    },
+    {
+     "main": "Doppler effect",
+     "p": 0.024
+    },
+    {
+     "main": "Galilean transformation",
+     "p": 0.021
+    },
+    {
+     "main": "Lagrangian",
+     "p": 0.0019
+    },
+    {
+     "main": "Hamiltonian",
+     "p": 0.0016
+    },
+    {
+     "main": "Euler angles",
+     "p": 0.0014
+    },
+    {
+     "main": "Noether's theorem",
+     "p": 0.0012
+    },
+    {
+     "main": "Foucault pendulum",
+     "p": 0.0011
+    },
+    {
+     "main": "Huygens' principle",
+     "p": 0.00094
+    },
+    {
+     "main": "Atwood machine",
+     "p": 0.00081
+    },
+    {
+     "main": "Young's modulus",
+     "p": 0.00071
+    },
+    {
+     "main": "Poisson's ratio",
+     "p": 0.00062
+    },
+    {
+     "main": "Reynolds number",
+     "p": 0.00054
+    },
+    {
+     "main": "Mach number",
+     "p": 0.00047
+    },
+    {
+     "main": "Stokes' law",
+     "p": 0.00041
+    },
+    {
+     "main": "Navier-Stokes equations",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Meter",
+    "Kilogram",
+    "Second"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:derivative-or-integral-rule-used-often-in",
+   "prompt": "Name a derivative or integral rule used often in Physics C.",
+   "topic": "Math Tools",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Power rule",
+     "p": 0.18
+    },
+    {
+     "main": "Chain rule",
+     "p": 0.15
+    },
+    {
+     "main": "Product rule",
+     "p": 0.13
+    },
+    {
+     "main": "Fundamental theorem of calculus",
+     "p": 0.11
+    },
+    {
+     "main": "Derivative of sine is cosine",
+     "p": 0.096
+    },
+    {
+     "main": "Integral of 1 over x is ln x",
+     "p": 0.042
+    },
+    {
+     "main": "Derivative of e to the x",
+     "p": 0.038
+    },
+    {
+     "main": "Quotient rule",
+     "p": 0.034
+    },
+    {
+     "main": "Substitution",
+     "p": 0.03
+    },
+    {
+     "main": "Definite integral",
+     "p": 0.027
+    },
+    {
+     "main": "Separation of variables",
+     "p": 0.0021
+    },
+    {
+     "main": "Integration by parts",
+     "p": 0.0018
+    },
+    {
+     "main": "Derivative of cosine is minus sine",
+     "p": 0.0016
+    },
+    {
+     "main": "Integral of x to the n",
+     "p": 0.0014
+    },
+    {
+     "main": "Exponential decay solution",
+     "p": 0.0012
+    },
+    {
+     "main": "Implicit differentiation",
+     "p": 0.0011
+    },
+    {
+     "main": "Second derivative",
+     "p": 0.00092
+    },
+    {
+     "main": "Partial derivative",
+     "p": 0.0008
+    },
+    {
+     "main": "Gradient",
+     "p": 0.00069
+    },
+    {
+     "main": "Line integral",
+     "p": 0.0006
+    },
+    {
+     "main": "Taylor approximation",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Long division",
+    "Pythagorean triples",
+    "Prime factorization"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:vector-operation-used-in-mechanics",
+   "prompt": "Name a vector operation used in mechanics.",
+   "topic": "Math Tools",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Dot product",
+     "p": 0.16
+    },
+    {
+     "main": "Cross product",
+     "p": 0.14
+    },
+    {
+     "main": "Vector addition",
+     "p": 0.12
+    },
+    {
+     "main": "Components",
+     "p": 0.1
+    },
+    {
+     "main": "Magnitude",
+     "p": 0.088
+    },
+    {
+     "main": "Unit vector",
+     "p": 0.076
+    },
+    {
+     "main": "Right-hand rule",
+     "p": 0.039
+    },
+    {
+     "main": "Vector subtraction",
+     "p": 0.034
+    },
+    {
+     "main": "Scalar multiplication",
+     "p": 0.031
+    },
+    {
+     "main": "Resolving into x and y",
+     "p": 0.027
+    },
+    {
+     "main": "Head-to-tail method",
+     "p": 0.024
+    },
+    {
+     "main": "Projection",
+     "p": 0.0019
+    },
+    {
+     "main": "Angle between vectors",
+     "p": 0.0017
+    },
+    {
+     "main": "Determinant for cross product",
+     "p": 0.0015
+    },
+    {
+     "main": "i hat j hat k hat",
+     "p": 0.0013
+    },
+    {
+     "main": "Normalization",
+     "p": 0.0011
+    },
+    {
+     "main": "Parallelogram rule",
+     "p": 0.00096
+    },
+    {
+     "main": "Triple product",
+     "p": 0.00084
+    },
+    {
+     "main": "Gradient",
+     "p": 0.00073
+    },
+    {
+     "main": "Polar coordinates",
+     "p": 0.00063
+    },
+    {
+     "main": "Rotation of axes",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Long division",
+    "Factoring",
+    "Median"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:trig-function-or-identity-that-shows-up",
+   "prompt": "Name a trig function or identity that shows up in mechanics.",
+   "topic": "Math Tools",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Sine",
+     "p": 0.18
+    },
+    {
+     "main": "Cosine",
+     "p": 0.15
+    },
+    {
+     "main": "Tangent",
+     "p": 0.13
+    },
+    {
+     "main": "Pythagorean identity",
+     "p": 0.11
+    },
+    {
+     "main": "SOH CAH TOA",
+     "p": 0.097
+    },
+    {
+     "main": "Double angle formula",
+     "p": 0.042
+    },
+    {
+     "main": "Small angle approximation",
+     "p": 0.038
+    },
+    {
+     "main": "Inverse tangent",
+     "p": 0.034
+    },
+    {
+     "main": "Law of cosines",
+     "p": 0.03
+    },
+    {
+     "main": "Law of sines",
+     "p": 0.027
+    },
+    {
+     "main": "sin 2 theta for range",
+     "p": 0.0021
+    },
+    {
+     "main": "tan theta equals mu for an incline",
+     "p": 0.0018
+    },
+    {
+     "main": "Arcsine",
+     "p": 0.0016
+    },
+    {
+     "main": "Cosine of the angle in work",
+     "p": 0.0014
+    },
+    {
+     "main": "Sine of the angle in torque",
+     "p": 0.0012
+    },
+    {
+     "main": "Radians",
+     "p": 0.0011
+    },
+    {
+     "main": "Unit circle",
+     "p": 0.00092
+    },
+    {
+     "main": "Secant",
+     "p": 0.0008
+    },
+    {
+     "main": "Phase shift",
+     "p": 0.0007
+    },
+    {
+     "main": "Euler's formula",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Logarithm base 2",
+    "Prime numbers",
+    "Matrix inverse"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:approximation-physicists-commonly-make",
+   "prompt": "Name an approximation physicists commonly make.",
+   "topic": "Math Tools",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Small angle approximation",
+     "p": 0.18
+    },
+    {
+     "main": "Ignore air resistance",
+     "p": 0.15
+    },
+    {
+     "main": "Frictionless surface",
+     "p": 0.13
+    },
+    {
+     "main": "Massless string",
+     "p": 0.11
+    },
+    {
+     "main": "Point mass",
+     "p": 0.096
+    },
+    {
+     "main": "Uniform gravitational field",
+     "p": 0.042
+    },
+    {
+     "main": "Ideal spring",
+     "p": 0.038
+    },
+    {
+     "main": "Rigid body",
+     "p": 0.034
+    },
+    {
+     "main": "Massless pulley",
+     "p": 0.03
+    },
+    {
+     "main": "Earth is flat locally",
+     "p": 0.027
+    },
+    {
+     "main": "Binomial approximation",
+     "p": 0.0021
+    },
+    {
+     "main": "Taylor expansion",
+     "p": 0.0018
+    },
+    {
+     "main": "Spherical cow",
+     "p": 0.0016
+    },
+    {
+     "main": "Linear drag at low speed",
+     "p": 0.0014
+    },
+    {
+     "main": "Earth as an inertial frame",
+     "p": 0.0012
+    },
+    {
+     "main": "Elastic collision",
+     "p": 0.0011
+    },
+    {
+     "main": "Planet as a point",
+     "p": 0.00092
+    },
+    {
+     "main": "Constant density",
+     "p": 0.0008
+    },
+    {
+     "main": "Harmonic approximation near equilibrium",
+     "p": 0.00069
+    },
+    {
+     "main": "Thin rod",
+     "p": 0.0006
+    },
+    {
+     "main": "Infinitely long",
+     "p": 0.00053
+    },
+    {
+     "main": "Neglect rotation of the Earth",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Exact solution",
+    "Perfect measurement",
+    "No assumptions"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-in-circular-motion",
+   "prompt": "Name a quantity in circular motion.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Centripetal acceleration",
+     "p": 0.16
+    },
+    {
+     "main": "Angular velocity",
+     "p": 0.14
+    },
+    {
+     "main": "Period",
+     "p": 0.12
+    },
+    {
+     "main": "Frequency",
+     "p": 0.1
+    },
+    {
+     "main": "Radius",
+     "p": 0.088
+    },
+    {
+     "main": "Tangential speed",
+     "p": 0.076
+    },
+    {
+     "main": "Centripetal force",
+     "p": 0.039
+    },
+    {
+     "main": "Tangential acceleration",
+     "p": 0.034
+    },
+    {
+     "main": "Revolutions per minute",
+     "p": 0.031
+    },
+    {
+     "main": "Arc length",
+     "p": 0.027
+    },
+    {
+     "main": "Angular displacement",
+     "p": 0.024
+    },
+    {
+     "main": "Radian",
+     "p": 0.0019
+    },
+    {
+     "main": "v squared over r",
+     "p": 0.0017
+    },
+    {
+     "main": "omega squared r",
+     "p": 0.0015
+    },
+    {
+     "main": "Total acceleration",
+     "p": 0.0013
+    },
+    {
+     "main": "Angular acceleration",
+     "p": 0.0011
+    },
+    {
+     "main": "Normal acceleration",
+     "p": 0.00096
+    },
+    {
+     "main": "Radius of curvature",
+     "p": 0.00084
+    },
+    {
+     "main": "Revolution",
+     "p": 0.00073
+    },
+    {
+     "main": "Phase angle",
+     "p": 0.00063
+    },
+    {
+     "main": "Unit vectors r hat and theta hat",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Charge",
+    "Wavelength",
+    "Temperature"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-in-two-dimensional-motion-that-is",
+   "prompt": "Name a quantity in two-dimensional motion that is found from components.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Speed",
+     "p": 0.16
+    },
+    {
+     "main": "Direction of velocity",
+     "p": 0.14
+    },
+    {
+     "main": "Resultant displacement",
+     "p": 0.12
+    },
+    {
+     "main": "Magnitude of acceleration",
+     "p": 0.1
+    },
+    {
+     "main": "Net force",
+     "p": 0.088
+    },
+    {
+     "main": "Angle of launch",
+     "p": 0.076
+    },
+    {
+     "main": "Range",
+     "p": 0.039
+    },
+    {
+     "main": "Maximum height",
+     "p": 0.034
+    },
+    {
+     "main": "Resultant velocity",
+     "p": 0.031
+    },
+    {
+     "main": "Heading",
+     "p": 0.027
+    },
+    {
+     "main": "Relative velocity",
+     "p": 0.024
+    },
+    {
+     "main": "Impact speed",
+     "p": 0.0019
+    },
+    {
+     "main": "Landing angle",
+     "p": 0.0017
+    },
+    {
+     "main": "Total momentum",
+     "p": 0.0015
+    },
+    {
+     "main": "Resultant vector",
+     "p": 0.0013
+    },
+    {
+     "main": "Bearing",
+     "p": 0.0011
+    },
+    {
+     "main": "Ground speed of a plane",
+     "p": 0.00096
+    },
+    {
+     "main": "Velocity of a boat relative to shore",
+     "p": 0.00084
+    },
+    {
+     "main": "Net impulse",
+     "p": 0.00073
+    },
+    {
+     "main": "Direction of net force",
+     "p": 0.00063
+    },
+    {
+     "main": "Trajectory equation y of x",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Mass",
+    "Time",
+    "Temperature"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-a-position-versus-time-graph",
+   "prompt": "Name a fact about a position-versus-time graph.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Slope is velocity",
+     "p": 0.18
+    },
+    {
+     "main": "Straight line means constant velocity",
+     "p": 0.16
+    },
+    {
+     "main": "Curved line means acceleration",
+     "p": 0.14
+    },
+    {
+     "main": "Flat line means at rest",
+     "p": 0.12
+    },
+    {
+     "main": "Steeper means faster",
+     "p": 0.1
+    },
+    {
+     "main": "Concave up means positive acceleration",
+     "p": 0.044
+    },
+    {
+     "main": "Concave down means negative acceleration",
+     "p": 0.039
+    },
+    {
+     "main": "Tangent line gives instantaneous velocity",
+     "p": 0.035
+    },
+    {
+     "main": "Secant gives average velocity",
+     "p": 0.031
+    },
+    {
+     "main": "Inflection point means zero acceleration",
+     "p": 0.0022
+    },
+    {
+     "main": "Crossing zero means at origin",
+     "p": 0.0019
+    },
+    {
+     "main": "Parabola for constant acceleration",
+     "p": 0.0017
+    },
+    {
+     "main": "Sinusoid for oscillation",
+     "p": 0.0014
+    },
+    {
+     "main": "Area has no simple meaning",
+     "p": 0.0013
+    },
+    {
+     "main": "Vertex marks turning point",
+     "p": 0.0011
+    },
+    {
+     "main": "Negative slope means moving backward",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Area is displacement",
+    "Slope is acceleration",
+    "y-intercept is velocity"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-a-velocity-versus-time-graph",
+   "prompt": "Name a fact about a velocity-versus-time graph.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Slope is acceleration",
+     "p": 0.18
+    },
+    {
+     "main": "Area is displacement",
+     "p": 0.16
+    },
+    {
+     "main": "Flat line means constant velocity",
+     "p": 0.14
+    },
+    {
+     "main": "Crossing the axis means turning around",
+     "p": 0.12
+    },
+    {
+     "main": "Steeper means more acceleration",
+     "p": 0.1
+    },
+    {
+     "main": "Area above the axis is positive displacement",
+     "p": 0.044
+    },
+    {
+     "main": "Area below is negative displacement",
+     "p": 0.039
+    },
+    {
+     "main": "Total area gives distance",
+     "p": 0.035
+    },
+    {
+     "main": "Tangent slope gives instantaneous acceleration",
+     "p": 0.031
+    },
+    {
+     "main": "Straight line means constant acceleration",
+     "p": 0.0022
+    },
+    {
+     "main": "Curve means changing acceleration",
+     "p": 0.0019
+    },
+    {
+     "main": "Exponential approach for drag",
+     "p": 0.0017
+    },
+    {
+     "main": "Sinusoid for oscillation",
+     "p": 0.0014
+    },
+    {
+     "main": "Initial value is v naught",
+     "p": 0.0013
+    },
+    {
+     "main": "Integration gives position change",
+     "p": 0.0011
+    },
+    {
+     "main": "Max height when v equals zero",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Slope is velocity",
+    "Area is acceleration",
+    "Slope is position"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:type-of-problem-involving-an-incline",
+   "prompt": "Name a type of problem involving an incline.",
+   "topic": "Dynamics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Block sliding down",
+     "p": 0.18
+    },
+    {
+     "main": "Block pushed up",
+     "p": 0.15
+    },
+    {
+     "main": "Block at rest with friction",
+     "p": 0.13
+    },
+    {
+     "main": "Rolling down an incline",
+     "p": 0.11
+    },
+    {
+     "main": "Angle of repose",
+     "p": 0.097
+    },
+    {
+     "main": "Incline with pulley",
+     "p": 0.042
+    },
+    {
+     "main": "Two blocks on an incline",
+     "p": 0.038
+    },
+    {
+     "main": "Accelerating incline",
+     "p": 0.034
+    },
+    {
+     "main": "Incline with a spring",
+     "p": 0.03
+    },
+    {
+     "main": "Frictionless incline",
+     "p": 0.027
+    },
+    {
+     "main": "Moving wedge",
+     "p": 0.0021
+    },
+    {
+     "main": "Block on a block on an incline",
+     "p": 0.0018
+    },
+    {
+     "main": "Cart down a ramp lab",
+     "p": 0.0016
+    },
+    {
+     "main": "Ski slope",
+     "p": 0.0014
+    },
+    {
+     "main": "Loading ramp",
+     "p": 0.0012
+    },
+    {
+     "main": "Wheelchair ramp",
+     "p": 0.0011
+    },
+    {
+     "main": "Measuring mu by tilting",
+     "p": 0.00092
+    },
+    {
+     "main": "Incline with drag",
+     "p": 0.0008
+    },
+    {
+     "main": "Incline launch",
+     "p": 0.0007
+    },
+    {
+     "main": "Car parked on a hill",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Vertical circle",
+    "Satellite orbit",
+    "Free fall"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-or-term-in-newtons-third-law",
+   "prompt": "Name a quantity or term in Newton's third law.",
+   "topic": "Dynamics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Action",
+     "p": 0.18
+    },
+    {
+     "main": "Reaction",
+     "p": 0.15
+    },
+    {
+     "main": "Equal and opposite",
+     "p": 0.13
+    },
+    {
+     "main": "Force pair",
+     "p": 0.11
+    },
+    {
+     "main": "Interaction",
+     "p": 0.097
+    },
+    {
+     "main": "Action-reaction pair",
+     "p": 0.042
+    },
+    {
+     "main": "Acts on different objects",
+     "p": 0.038
+    },
+    {
+     "main": "Same type of force",
+     "p": 0.034
+    },
+    {
+     "main": "Same magnitude",
+     "p": 0.03
+    },
+    {
+     "main": "Opposite direction",
+     "p": 0.027
+    },
+    {
+     "main": "Rocket thrust",
+     "p": 0.0021
+    },
+    {
+     "main": "Recoil",
+     "p": 0.0018
+    },
+    {
+     "main": "Walking push on the ground",
+     "p": 0.0016
+    },
+    {
+     "main": "Swimmer pushing water",
+     "p": 0.0014
+    },
+    {
+     "main": "Earth pulls you and you pull Earth",
+     "p": 0.0012
+    },
+    {
+     "main": "Bird wing on air",
+     "p": 0.0011
+    },
+    {
+     "main": "Horse and cart paradox",
+     "p": 0.00092
+    },
+    {
+     "main": "Normal force pair",
+     "p": 0.0008
+    },
+    {
+     "main": "Gravitational pair",
+     "p": 0.0007
+    },
+    {
+     "main": "Contact pair",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Net force",
+    "Mass",
+    "Inertia"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:example-of-inertia-or-newtons-first-law",
+   "prompt": "Name an example of inertia or Newton's first law.",
+   "topic": "Dynamics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Seat belt",
+     "p": 0.18
+    },
+    {
+     "main": "Passengers lurch forward",
+     "p": 0.15
+    },
+    {
+     "main": "Tablecloth trick",
+     "p": 0.13
+    },
+    {
+     "main": "Object at rest stays at rest",
+     "p": 0.11
+    },
+    {
+     "main": "Coin on a card",
+     "p": 0.097
+    },
+    {
+     "main": "Headrest",
+     "p": 0.042
+    },
+    {
+     "main": "Hammer head tightening",
+     "p": 0.038
+    },
+    {
+     "main": "Spacecraft coasting",
+     "p": 0.034
+    },
+    {
+     "main": "Puck sliding on ice",
+     "p": 0.03
+    },
+    {
+     "main": "Ketchup bottle tap",
+     "p": 0.027
+    },
+    {
+     "main": "Voyager probe drifting",
+     "p": 0.0021
+    },
+    {
+     "main": "Drying a dog shaking",
+     "p": 0.0018
+    },
+    {
+     "main": "Shaking water off hands",
+     "p": 0.0016
+    },
+    {
+     "main": "Sharp turn spilling coffee",
+     "p": 0.0014
+    },
+    {
+     "main": "Loose cargo shifting",
+     "p": 0.0012
+    },
+    {
+     "main": "Egg spin test",
+     "p": 0.0011
+    },
+    {
+     "main": "Stack of coins knocked",
+     "p": 0.00092
+    },
+    {
+     "main": "Bus stopping suddenly",
+     "p": 0.0008
+    },
+    {
+     "main": "Rolling ball on smooth floor",
+     "p": 0.0007
+    },
+    {
+     "main": "Frisbee gliding",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Rocket thrust",
+    "Spring force",
+    "Friction stopping a car"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:system-where-momentum-is-not-conserved-and",
+   "prompt": "Name a system where momentum is not conserved and why.",
+   "topic": "Systems of Particles",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "External force acts",
+     "p": 0.18
+    },
+    {
+     "main": "Friction from the ground",
+     "p": 0.15
+    },
+    {
+     "main": "Gravity acts",
+     "p": 0.13
+    },
+    {
+     "main": "Wall pushes back",
+     "p": 0.11
+    },
+    {
+     "main": "Pivot force",
+     "p": 0.097
+    },
+    {
+     "main": "Ball bouncing off the floor",
+     "p": 0.042
+    },
+    {
+     "main": "Car braking",
+     "p": 0.038
+    },
+    {
+     "main": "Falling object",
+     "p": 0.034
+    },
+    {
+     "main": "Rocket on the launchpad",
+     "p": 0.03
+    },
+    {
+     "main": "Pendulum swing",
+     "p": 0.027
+    },
+    {
+     "main": "Collision with a fixed object",
+     "p": 0.0021
+    },
+    {
+     "main": "Air resistance on a projectile",
+     "p": 0.0018
+    },
+    {
+     "main": "Pivot in a rod collision",
+     "p": 0.0016
+    },
+    {
+     "main": "Person jumping off Earth system boundary choice",
+     "p": 0.0014
+    },
+    {
+     "main": "Net impulse not zero",
+     "p": 0.0012
+    },
+    {
+     "main": "Spring attached to a wall",
+     "p": 0.0011
+    },
+    {
+     "main": "Rope pulling a system",
+     "p": 0.00092
+    },
+    {
+     "main": "Normal force from a slope",
+     "p": 0.0008
+    },
+    {
+     "main": "Magnetic braking",
+     "p": 0.0007
+    },
+    {
+     "main": "Tidal friction",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Isolated system",
+    "Explosion in space",
+    "Collision on ice"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-the-center-of-mass-of",
+   "prompt": "Name a fact about the center of mass of a system.",
+   "topic": "Systems of Particles",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Weighted average of positions",
+     "p": 0.18
+    },
+    {
+     "main": "Moves as if all mass were there",
+     "p": 0.16
+    },
+    {
+     "main": "Only external forces change its motion",
+     "p": 0.13
+    },
+    {
+     "main": "Can be outside the object",
+     "p": 0.12
+    },
+    {
+     "main": "Balance point",
+     "p": 0.1
+    },
+    {
+     "main": "Center of gravity",
+     "p": 0.044
+    },
+    {
+     "main": "Stays still in an explosion from rest",
+     "p": 0.039
+    },
+    {
+     "main": "Follows a parabola after a split",
+     "p": 0.035
+    },
+    {
+     "main": "Total momentum is M times v cm",
+     "p": 0.031
+    },
+    {
+     "main": "Reduced mass",
+     "p": 0.0022
+    },
+    {
+     "main": "Two-body problem",
+     "p": 0.0019
+    },
+    {
+     "main": "Barycenter",
+     "p": 0.0017
+    },
+    {
+     "main": "Sun-Jupiter barycenter outside the Sun",
+     "p": 0.0014
+    },
+    {
+     "main": "Center of mass frame has zero momentum",
+     "p": 0.0013
+    },
+    {
+     "main": "Symmetry places it",
+     "p": 0.0011
+    },
+    {
+     "main": "Composite objects",
+     "p": 0.00095
+    },
+    {
+     "main": "Subtract a hole",
+     "p": 0.00082
+    },
+    {
+     "main": "Shifts when a person walks on a boat",
+     "p": 0.00072
+    },
+    {
+     "main": "Toppling when outside the base",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Always at the geometric center",
+    "Always inside the object",
+    "Changes in a closed system"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-that-has-units-of-radians-per",
+   "prompt": "Name a quantity that has units of radians per second or radians per second squared.",
+   "topic": "Rotation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Angular velocity",
+     "p": 0.18
+    },
+    {
+     "main": "Angular acceleration",
+     "p": 0.15
+    },
+    {
+     "main": "Angular frequency",
+     "p": 0.13
+    },
+    {
+     "main": "Angular speed",
+     "p": 0.11
+    },
+    {
+     "main": "Omega",
+     "p": 0.097
+    },
+    {
+     "main": "Alpha",
+     "p": 0.042
+    },
+    {
+     "main": "Spin rate",
+     "p": 0.038
+    },
+    {
+     "main": "Rotation rate",
+     "p": 0.034
+    },
+    {
+     "main": "Precession rate",
+     "p": 0.03
+    },
+    {
+     "main": "Rate of change of angle",
+     "p": 0.027
+    },
+    {
+     "main": "Angular velocity of Earth",
+     "p": 0.0021
+    },
+    {
+     "main": "Orbital angular velocity",
+     "p": 0.0018
+    },
+    {
+     "main": "Natural angular frequency",
+     "p": 0.0016
+    },
+    {
+     "main": "Damped angular frequency",
+     "p": 0.0014
+    },
+    {
+     "main": "Driving angular frequency",
+     "p": 0.0012
+    },
+    {
+     "main": "Larmor frequency",
+     "p": 0.0011
+    },
+    {
+     "main": "Mean motion",
+     "p": 0.00092
+    },
+    {
+     "main": "Nutation rate",
+     "p": 0.0008
+    },
+    {
+     "main": "Phase velocity of a phasor",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Linear velocity",
+    "Torque",
+    "Hertz frequency of light"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:sign-that-an-object-is-rotating-with",
+   "prompt": "Name a sign that an object is rotating with angular acceleration.",
+   "topic": "Rotation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Speeding up its spin",
+     "p": 0.18
+    },
+    {
+     "main": "Slowing its spin",
+     "p": 0.16
+    },
+    {
+     "main": "Net torque",
+     "p": 0.13
+    },
+    {
+     "main": "Tangential acceleration",
+     "p": 0.12
+    },
+    {
+     "main": "Changing RPM",
+     "p": 0.1
+    },
+    {
+     "main": "Spinning up a fan",
+     "p": 0.044
+    },
+    {
+     "main": "Braking a wheel",
+     "p": 0.039
+    },
+    {
+     "main": "Unbalanced torques",
+     "p": 0.035
+    },
+    {
+     "main": "Changing angular momentum",
+     "p": 0.031
+    },
+    {
+     "main": "Flywheel coming to rest",
+     "p": 0.0022
+    },
+    {
+     "main": "Turbine starting up",
+     "p": 0.0019
+    },
+    {
+     "main": "Engine revving",
+     "p": 0.0017
+    },
+    {
+     "main": "Reel unwinding faster",
+     "p": 0.0014
+    },
+    {
+     "main": "Yo-yo dropping",
+     "p": 0.0013
+    },
+    {
+     "main": "Car tire accelerating",
+     "p": 0.0011
+    },
+    {
+     "main": "Hard drive spinning up",
+     "p": 0.00095
+    },
+    {
+     "main": "Merry-go-round being pushed",
+     "p": 0.00082
+    },
+    {
+     "main": "Spinning skater slowing from friction",
+     "p": 0.00072
+    },
+    {
+     "main": "Washing machine starting",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Constant RPM",
+    "Zero torque",
+    "Uniform rotation"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-gravitational-potential-energy-far-from",
+   "prompt": "Name a fact about gravitational potential energy far from Earth.",
+   "topic": "Gravitation",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Minus GMm over r",
+     "p": 0.18
+    },
+    {
+     "main": "Zero at infinity",
+     "p": 0.16
+    },
+    {
+     "main": "Negative for bound orbits",
+     "p": 0.13
+    },
+    {
+     "main": "Increases toward zero as you go up",
+     "p": 0.12
+    },
+    {
+     "main": "Not mgh far away",
+     "p": 0.1
+    },
+    {
+     "main": "Total energy negative for orbits",
+     "p": 0.044
+    },
+    {
+     "main": "Binding energy",
+     "p": 0.039
+    },
+    {
+     "main": "Escape when total energy is zero",
+     "p": 0.035
+    },
+    {
+     "main": "Inverse r dependence",
+     "p": 0.031
+    },
+    {
+     "main": "Effective potential",
+     "p": 0.0022
+    },
+    {
+     "main": "mgh is a local approximation",
+     "p": 0.0019
+    },
+    {
+     "main": "Work done equals change in potential energy",
+     "p": 0.0017
+    },
+    {
+     "main": "Total orbital energy minus GMm over 2r",
+     "p": 0.0014
+    },
+    {
+     "main": "Kinetic energy equals half the magnitude of potential",
+     "p": 0.0013
+    },
+    {
+     "main": "Virial theorem",
+     "p": 0.0011
+    },
+    {
+     "main": "Hyperbolic trajectory for positive energy",
+     "p": 0.00095
+    },
+    {
+     "main": "Potential well",
+     "p": 0.00083
+    },
+    {
+     "main": "Gravitational potential per mass",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Always positive",
+    "Zero at the surface",
+    "Increases with r squared"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-orbital-motion-of-a-satellite",
+   "prompt": "Name a fact about orbital motion of a satellite in a circular orbit.",
+   "topic": "Gravitation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Gravity provides centripetal force",
+     "p": 0.18
+    },
+    {
+     "main": "Speed depends on radius",
+     "p": 0.15
+    },
+    {
+     "main": "Higher orbit is slower",
+     "p": 0.13
+    },
+    {
+     "main": "Period increases with radius",
+     "p": 0.11
+    },
+    {
+     "main": "Weightless feeling",
+     "p": 0.097
+    },
+    {
+     "main": "Speed equals square root of GM over r",
+     "p": 0.042
+    },
+    {
+     "main": "Independent of satellite mass",
+     "p": 0.038
+    },
+    {
+     "main": "Kinetic energy constant",
+     "p": 0.034
+    },
+    {
+     "main": "Kepler's third law",
+     "p": 0.03
+    },
+    {
+     "main": "Free fall around the Earth",
+     "p": 0.027
+    },
+    {
+     "main": "Total energy negative",
+     "p": 0.0021
+    },
+    {
+     "main": "Lower orbit to speed up",
+     "p": 0.0018
+    },
+    {
+     "main": "Orbital decay from drag",
+     "p": 0.0016
+    },
+    {
+     "main": "ISS orbit about 90 minutes",
+     "p": 0.0014
+    },
+    {
+     "main": "Moon period about 27 days",
+     "p": 0.0012
+    },
+    {
+     "main": "Angular momentum constant",
+     "p": 0.0011
+    },
+    {
+     "main": "Geostationary at 42,000 km from center",
+     "p": 0.00092
+    },
+    {
+     "main": "Low Earth orbit",
+     "p": 0.0008
+    },
+    {
+     "main": "Orbital velocity about 7.8 km/s",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Satellite needs a motor to stay up",
+    "Heavier satellites orbit faster",
+    "No gravity in space"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-that-is-at-its-maximum-at",
+   "prompt": "Name a quantity that is at its maximum at the equilibrium position in SHM.",
+   "topic": "Oscillations",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Speed",
+     "p": 0.22
+    },
+    {
+     "main": "Kinetic energy",
+     "p": 0.19
+    },
+    {
+     "main": "Momentum",
+     "p": 0.16
+    },
+    {
+     "main": "Velocity magnitude",
+     "p": 0.14
+    },
+    {
+     "main": "Linear momentum",
+     "p": 0.052
+    },
+    {
+     "main": "Angular speed of a pendulum",
+     "p": 0.046
+    },
+    {
+     "main": "Kinetic energy of a mass on a spring",
+     "p": 0.041
+    },
+    {
+     "main": "Rate of change of position",
+     "p": 0.0026
+    },
+    {
+     "main": "Power is zero there",
+     "p": 0.0023
+    },
+    {
+     "main": "Slope of x versus t",
+     "p": 0.002
+    },
+    {
+     "main": "Rate of change of displacement magnitude",
+     "p": 0.0017
+    },
+    {
+     "main": "Speed of a swing at bottom",
+     "p": 0.0015
+    },
+    {
+     "main": "Tension in a pendulum string",
+     "p": 0.0013
+    },
+    {
+     "main": "Normal force at the bottom of a swing",
+     "p": 0.0011
+    },
+    {
+     "main": "Centripetal acceleration of a pendulum bob",
+     "p": 0.008
+    },
+    {
+     "main": "Rotational kinetic energy of a physical pendulum",
+     "p": 0.008
+    }
+   ],
+   "decoys": [
+    "Acceleration",
+    "Potential energy",
+    "Restoring force"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-that-is-at-its-maximum-at-2",
+   "prompt": "Name a quantity that is at its maximum at the amplitude (turning point) in SHM.",
+   "topic": "Oscillations",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Potential energy",
+     "p": 0.21
+    },
+    {
+     "main": "Acceleration",
+     "p": 0.18
+    },
+    {
+     "main": "Restoring force",
+     "p": 0.15
+    },
+    {
+     "main": "Displacement",
+     "p": 0.13
+    },
+    {
+     "main": "Spring force",
+     "p": 0.05
+    },
+    {
+     "main": "Elastic potential energy",
+     "p": 0.044
+    },
+    {
+     "main": "Magnitude of acceleration",
+     "p": 0.039
+    },
+    {
+     "main": "Net force",
+     "p": 0.035
+    },
+    {
+     "main": "Gravitational potential energy of a pendulum",
+     "p": 0.0025
+    },
+    {
+     "main": "Height of a pendulum bob",
+     "p": 0.0022
+    },
+    {
+     "main": "Angular acceleration of a pendulum",
+     "p": 0.0019
+    },
+    {
+     "main": "Torque on a pendulum",
+     "p": 0.0016
+    },
+    {
+     "main": "Compression of the spring",
+     "p": 0.0014
+    },
+    {
+     "main": "Stretch of the spring",
+     "p": 0.0012
+    },
+    {
+     "main": "Rate of change of velocity",
+     "p": 0.0011
+    }
+   ],
+   "decoys": [
+    "Speed",
+    "Kinetic energy",
+    "Momentum"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-that-can-be-negative-in-a",
+   "prompt": "Name a quantity that can be negative in a mechanics problem.",
+   "topic": "Work and Energy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Work",
+     "p": 0.16
+    },
+    {
+     "main": "Displacement",
+     "p": 0.13
+    },
+    {
+     "main": "Velocity",
+     "p": 0.12
+    },
+    {
+     "main": "Acceleration",
+     "p": 0.1
+    },
+    {
+     "main": "Potential energy",
+     "p": 0.086
+    },
+    {
+     "main": "Momentum",
+     "p": 0.074
+    },
+    {
+     "main": "Gravitational potential energy",
+     "p": 0.038
+    },
+    {
+     "main": "Work by friction",
+     "p": 0.033
+    },
+    {
+     "main": "Impulse",
+     "p": 0.03
+    },
+    {
+     "main": "Torque",
+     "p": 0.027
+    },
+    {
+     "main": "Position",
+     "p": 0.024
+    },
+    {
+     "main": "Change in kinetic energy",
+     "p": 0.021
+    },
+    {
+     "main": "Angular velocity",
+     "p": 0.0019
+    },
+    {
+     "main": "Power",
+     "p": 0.0016
+    },
+    {
+     "main": "Total orbital energy",
+     "p": 0.0014
+    },
+    {
+     "main": "Net work",
+     "p": 0.0012
+    },
+    {
+     "main": "Phase angle",
+     "p": 0.0011
+    },
+    {
+     "main": "Coefficient in a damped motion",
+     "p": 0.00094
+    },
+    {
+     "main": "Charge",
+     "p": 0.00082
+    },
+    {
+     "main": "Angular momentum component",
+     "p": 0.00071
+    },
+    {
+     "main": "Height below reference",
+     "p": 0.00062
+    },
+    {
+     "main": "Jerk",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Kinetic energy",
+    "Mass",
+    "Speed"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:example-where-a-force-does-negative-work",
+   "prompt": "Name an example where a force does negative work.",
+   "topic": "Work and Energy",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Friction slowing a car",
+     "p": 0.18
+    },
+    {
+     "main": "Gravity on a ball thrown up",
+     "p": 0.16
+    },
+    {
+     "main": "Air resistance",
+     "p": 0.13
+    },
+    {
+     "main": "Brakes",
+     "p": 0.12
+    },
+    {
+     "main": "Catching a ball",
+     "p": 0.1
+    },
+    {
+     "main": "Spring compressed by a moving block",
+     "p": 0.044
+    },
+    {
+     "main": "Lowering a box",
+     "p": 0.039
+    },
+    {
+     "main": "Parachute drag",
+     "p": 0.035
+    },
+    {
+     "main": "Landing from a jump",
+     "p": 0.031
+    },
+    {
+     "main": "Normal force on a decelerating elevator floor",
+     "p": 0.0022
+    },
+    {
+     "main": "Tension slowing a descending mass",
+     "p": 0.0019
+    },
+    {
+     "main": "Magnetic braking",
+     "p": 0.0017
+    },
+    {
+     "main": "Shock absorber",
+     "p": 0.0014
+    },
+    {
+     "main": "Ground stopping a falling object",
+     "p": 0.0013
+    },
+    {
+     "main": "Water slowing a diver",
+     "p": 0.0011
+    },
+    {
+     "main": "Tidal friction on the Moon",
+     "p": 0.00095
+    },
+    {
+     "main": "Pulling back on a moving sled",
+     "p": 0.00083
+    },
+    {
+     "main": "Rocket retroburn",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Normal force on a box on a level floor",
+    "Centripetal force in circular motion",
+    "Magnetic force on a charge"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-a-ballistic-pendulum",
+   "prompt": "Name a fact about a ballistic pendulum.",
+   "topic": "Momentum",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Bullet embeds in a block",
+     "p": 0.18
+    },
+    {
+     "main": "Momentum conserved in the collision",
+     "p": 0.16
+    },
+    {
+     "main": "Energy conserved in the swing",
+     "p": 0.13
+    },
+    {
+     "main": "Measures bullet speed",
+     "p": 0.12
+    },
+    {
+     "main": "Perfectly inelastic collision",
+     "p": 0.1
+    },
+    {
+     "main": "Rises to a height h",
+     "p": 0.044
+    },
+    {
+     "main": "Kinetic energy lost in the collision",
+     "p": 0.039
+    },
+    {
+     "main": "Two-step problem",
+     "p": 0.035
+    },
+    {
+     "main": "Benjamin Robins",
+     "p": 0.031
+    },
+    {
+     "main": "v equals (m plus M) over m times square root of 2gh",
+     "p": 0.0022
+    },
+    {
+     "main": "Rod version uses angular momentum",
+     "p": 0.0019
+    },
+    {
+     "main": "Mechanical energy lost to heat and deformation",
+     "p": 0.0017
+    },
+    {
+     "main": "Pendulum string tension",
+     "p": 0.0014
+    },
+    {
+     "main": "Max angle",
+     "p": 0.0013
+    },
+    {
+     "main": "Sliding block variant",
+     "p": 0.0011
+    },
+    {
+     "main": "Spring variant",
+     "p": 0.00095
+    },
+    {
+     "main": "Historical gunnery tool",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Elastic collision",
+    "Energy conserved in the collision",
+    "Momentum lost"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:household-appliance-or-tool-that-spins",
+   "prompt": "Name a household appliance or tool that spins.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Washing machine",
+     "p": 0.16
+    },
+    {
+     "main": "Blender",
+     "p": 0.13
+    },
+    {
+     "main": "Ceiling fan",
+     "p": 0.12
+    },
+    {
+     "main": "Drill",
+     "p": 0.1
+    },
+    {
+     "main": "Dryer",
+     "p": 0.086
+    },
+    {
+     "main": "Salad spinner",
+     "p": 0.074
+    },
+    {
+     "main": "Food processor",
+     "p": 0.038
+    },
+    {
+     "main": "Electric mixer",
+     "p": 0.033
+    },
+    {
+     "main": "Microwave turntable",
+     "p": 0.03
+    },
+    {
+     "main": "Vacuum cleaner brush",
+     "p": 0.027
+    },
+    {
+     "main": "Lawn mower blade",
+     "p": 0.024
+    },
+    {
+     "main": "Box fan",
+     "p": 0.021
+    },
+    {
+     "main": "Garbage disposal",
+     "p": 0.0019
+    },
+    {
+     "main": "Circular saw",
+     "p": 0.0016
+    },
+    {
+     "main": "Angle grinder",
+     "p": 0.0014
+    },
+    {
+     "main": "Electric toothbrush",
+     "p": 0.0012
+    },
+    {
+     "main": "Pottery wheel",
+     "p": 0.0011
+    },
+    {
+     "main": "Coffee grinder",
+     "p": 0.00094
+    },
+    {
+     "main": "Lazy Susan",
+     "p": 0.00082
+    },
+    {
+     "main": "Record player",
+     "p": 0.00071
+    },
+    {
+     "main": "Hard drive",
+     "p": 0.00062
+    },
+    {
+     "main": "Paper shredder",
+     "p": 0.00054
+    },
+    {
+     "main": "Sewing machine wheel",
+     "p": 0.00047
+    },
+    {
+     "main": "Sander",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Toaster",
+    "Refrigerator",
+    "Lamp"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:musical-instrument-part-that-vibrates-or-oscillates",
+   "prompt": "Name a musical instrument part that vibrates or oscillates.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Guitar string",
+     "p": 0.16
+    },
+    {
+     "main": "Drumhead",
+     "p": 0.13
+    },
+    {
+     "main": "Piano string",
+     "p": 0.12
+    },
+    {
+     "main": "Violin string",
+     "p": 0.1
+    },
+    {
+     "main": "Reed",
+     "p": 0.086
+    },
+    {
+     "main": "Vocal cords",
+     "p": 0.074
+    },
+    {
+     "main": "Tuning fork",
+     "p": 0.038
+    },
+    {
+     "main": "Lips on a trumpet",
+     "p": 0.033
+    },
+    {
+     "main": "Air column",
+     "p": 0.03
+    },
+    {
+     "main": "Cymbal",
+     "p": 0.026
+    },
+    {
+     "main": "Xylophone bar",
+     "p": 0.024
+    },
+    {
+     "main": "Speaker cone",
+     "p": 0.021
+    },
+    {
+     "main": "Harp string",
+     "p": 0.0019
+    },
+    {
+     "main": "Glockenspiel bar",
+     "p": 0.0016
+    },
+    {
+     "main": "Marimba resonator",
+     "p": 0.0014
+    },
+    {
+     "main": "Triangle",
+     "p": 0.0012
+    },
+    {
+     "main": "Kalimba tine",
+     "p": 0.0011
+    },
+    {
+     "main": "Sitar string",
+     "p": 0.00094
+    },
+    {
+     "main": "Bagpipe drone reed",
+     "p": 0.00081
+    },
+    {
+     "main": "Oboe double reed",
+     "p": 0.00071
+    },
+    {
+     "main": "Organ pipe",
+     "p": 0.00062
+    },
+    {
+     "main": "Bell",
+     "p": 0.00054
+    },
+    {
+     "main": "Gong",
+     "p": 0.00047
+    },
+    {
+     "main": "Snare wires",
+     "p": 0.00041
+    },
+    {
+     "main": "Tabla skin",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Sheet music",
+    "Music stand",
+    "Guitar case"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:safety-rule-or-design-based-on-stopping",
+   "prompt": "Name a safety rule or design based on stopping distance or braking.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Following distance",
+     "p": 0.16
+    },
+    {
+     "main": "Speed limit",
+     "p": 0.14
+    },
+    {
+     "main": "Anti-lock brakes",
+     "p": 0.12
+    },
+    {
+     "main": "Slower in rain",
+     "p": 0.1
+    },
+    {
+     "main": "Three-second rule",
+     "p": 0.088
+    },
+    {
+     "main": "Crumple zone",
+     "p": 0.076
+    },
+    {
+     "main": "Reaction time",
+     "p": 0.039
+    },
+    {
+     "main": "Braking distance",
+     "p": 0.034
+    },
+    {
+     "main": "Wet roads reduce friction",
+     "p": 0.031
+    },
+    {
+     "main": "Runaway truck ramp",
+     "p": 0.027
+    },
+    {
+     "main": "Speed bumps",
+     "p": 0.024
+    },
+    {
+     "main": "Distance grows with speed squared",
+     "p": 0.0019
+    },
+    {
+     "main": "Black ice warning",
+     "p": 0.0017
+    },
+    {
+     "main": "School zone limit",
+     "p": 0.0015
+    },
+    {
+     "main": "Brake light",
+     "p": 0.0013
+    },
+    {
+     "main": "Emergency braking system",
+     "p": 0.0011
+    },
+    {
+     "main": "Tire tread depth",
+     "p": 0.00096
+    },
+    {
+     "main": "Skid marks analysis",
+     "p": 0.00084
+    },
+    {
+     "main": "Gravel arrester bed",
+     "p": 0.00073
+    },
+    {
+     "main": "Highway shoulder",
+     "p": 0.00063
+    },
+    {
+     "main": "Engine braking on hills",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Turn signal color",
+    "Radio volume",
+    "Seat color"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:quantity-needed-to-find-the-torque-from",
+   "prompt": "Name a quantity needed to find the torque from a force.",
+   "topic": "Rotation",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Force",
+     "p": 0.18
+    },
+    {
+     "main": "Lever arm",
+     "p": 0.15
+    },
+    {
+     "main": "Distance from the pivot",
+     "p": 0.13
+    },
+    {
+     "main": "Angle",
+     "p": 0.11
+    },
+    {
+     "main": "Moment arm",
+     "p": 0.097
+    },
+    {
+     "main": "Perpendicular distance",
+     "p": 0.042
+    },
+    {
+     "main": "Sine of the angle",
+     "p": 0.038
+    },
+    {
+     "main": "Position vector",
+     "p": 0.034
+    },
+    {
+     "main": "Pivot point",
+     "p": 0.03
+    },
+    {
+     "main": "Line of action",
+     "p": 0.027
+    },
+    {
+     "main": "Cross product",
+     "p": 0.0021
+    },
+    {
+     "main": "Perpendicular component of force",
+     "p": 0.0018
+    },
+    {
+     "main": "Right-hand rule",
+     "p": 0.0016
+    },
+    {
+     "main": "Axis of rotation",
+     "p": 0.0014
+    },
+    {
+     "main": "Point of application",
+     "p": 0.0012
+    },
+    {
+     "main": "r cross F",
+     "p": 0.0011
+    },
+    {
+     "main": "Direction of rotation",
+     "p": 0.00092
+    },
+    {
+     "main": "Counterclockwise positive convention",
+     "p": 0.0008
+    }
+   ],
+   "decoys": [
+    "Mass of the object alone",
+    "Temperature",
+    "Velocity"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:fact-about-rotational-kinetic-energy",
+   "prompt": "Name a fact about rotational kinetic energy.",
+   "topic": "Rotation",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "One-half I omega squared",
+     "p": 0.18
+    },
+    {
+     "main": "Depends on moment of inertia",
+     "p": 0.16
+    },
+    {
+     "main": "Depends on angular speed",
+     "p": 0.13
+    },
+    {
+     "main": "Part of total kinetic energy when rolling",
+     "p": 0.12
+    },
+    {
+     "main": "Measured in joules",
+     "p": 0.1
+    },
+    {
+     "main": "Stored in a flywheel",
+     "p": 0.044
+    },
+    {
+     "main": "Work by torque changes it",
+     "p": 0.039
+    },
+    {
+     "main": "Hollow objects store more at the same speed",
+     "p": 0.035
+    },
+    {
+     "main": "Doubles energy if omega up by root 2",
+     "p": 0.031
+    },
+    {
+     "main": "Work-energy theorem for rotation",
+     "p": 0.0022
+    },
+    {
+     "main": "Torque times angle",
+     "p": 0.0019
+    },
+    {
+     "main": "Parallel axis theorem changes I",
+     "p": 0.0017
+    },
+    {
+     "main": "Spinning Earth stores huge energy",
+     "p": 0.0014
+    },
+    {
+     "main": "Pulsar spin-down",
+     "p": 0.0013
+    },
+    {
+     "main": "Energy lost when spinning up a clutch",
+     "p": 0.0011
+    },
+    {
+     "main": "Rotational fraction for a sphere is two-sevenths",
+     "p": 0.00095
+    },
+    {
+     "main": "Rotational fraction for a hoop is one-half",
+     "p": 0.00083
+    },
+    {
+     "main": "Power equals torque times omega",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Mass times velocity",
+    "Zero for rolling objects",
+    "Measured in newtons"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:piece-of-sports-equipment-designed-using-mechanics",
+   "prompt": "Name a piece of sports equipment designed using mechanics.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Bicycle",
+     "p": 0.16
+    },
+    {
+     "main": "Tennis racket",
+     "p": 0.13
+    },
+    {
+     "main": "Golf club",
+     "p": 0.12
+    },
+    {
+     "main": "Baseball bat",
+     "p": 0.1
+    },
+    {
+     "main": "Running shoes",
+     "p": 0.086
+    },
+    {
+     "main": "Helmet",
+     "p": 0.074
+    },
+    {
+     "main": "Skis",
+     "p": 0.038
+    },
+    {
+     "main": "Skateboard",
+     "p": 0.033
+    },
+    {
+     "main": "Pole vault pole",
+     "p": 0.03
+    },
+    {
+     "main": "Bow",
+     "p": 0.027
+    },
+    {
+     "main": "Hockey stick",
+     "p": 0.024
+    },
+    {
+     "main": "Dimpled golf ball",
+     "p": 0.021
+    },
+    {
+     "main": "Carbon fiber frame",
+     "p": 0.0019
+    },
+    {
+     "main": "Trampoline springs",
+     "p": 0.0016
+    },
+    {
+     "main": "Diving board",
+     "p": 0.0014
+    },
+    {
+     "main": "Compound bow pulleys",
+     "p": 0.0012
+    },
+    {
+     "main": "Clipless pedals",
+     "p": 0.0011
+    },
+    {
+     "main": "Javelin center of mass",
+     "p": 0.00094
+    },
+    {
+     "main": "Shin guards",
+     "p": 0.00082
+    },
+    {
+     "main": "Ski bindings",
+     "p": 0.00071
+    },
+    {
+     "main": "Climbing rope",
+     "p": 0.00062
+    },
+    {
+     "main": "Bobsled runners",
+     "p": 0.00054
+    },
+    {
+     "main": "Racing wheelchair",
+     "p": 0.00047
+    },
+    {
+     "main": "Kayak paddle",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Scoreboard",
+    "Whistle",
+    "Jersey color"
+   ]
+  },
+  {
+   "id": "physics-c-mechanics:word-for-how-quickly-something-happens-or",
+   "prompt": "Name a word for how quickly something happens or changes.",
+   "topic": "Kinematics with Calculus",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Speed",
+     "p": 0.16
+    },
+    {
+     "main": "Velocity",
+     "p": 0.13
+    },
+    {
+     "main": "Acceleration",
+     "p": 0.12
+    },
+    {
+     "main": "Rate",
+     "p": 0.1
+    },
+    {
+     "main": "Frequency",
+     "p": 0.086
+    },
+    {
+     "main": "Power",
+     "p": 0.074
+    },
+    {
+     "main": "Angular velocity",
+     "p": 0.038
+    },
+    {
+     "main": "Jerk",
+     "p": 0.033
+    },
+    {
+     "main": "Flow rate",
+     "p": 0.03
+    },
+    {
+     "main": "RPM",
+     "p": 0.027
+    },
+    {
+     "main": "Angular acceleration",
+     "p": 0.024
+    },
+    {
+     "main": "Tempo",
+     "p": 0.021
+    },
+    {
+     "main": "Derivative",
+     "p": 0.0019
+    },
+    {
+     "main": "Rate of change",
+     "p": 0.0016
+    },
+    {
+     "main": "Slope",
+     "p": 0.0014
+    },
+    {
+     "main": "Pace",
+     "p": 0.0012
+    },
+    {
+     "main": "Cadence",
+     "p": 0.0011
+    },
+    {
+     "main": "Hertz",
+     "p": 0.00094
+    },
+    {
+     "main": "Mass flow rate",
+     "p": 0.00082
+    },
+    {
+     "main": "Snap",
+     "p": 0.00071
+    },
+    {
+     "main": "Strain rate",
+     "p": 0.00062
+    },
+    {
+     "main": "Decay rate",
+     "p": 0.00054
+    },
+    {
+     "main": "Time constant",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Mass",
+    "Length",
+    "Charge"
    ]
   }
  ],
