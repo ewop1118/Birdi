@@ -401,3 +401,15 @@ To get as many people playing as possible, nothing is locked. Neon Night and the
 - **Sound button:** with sound off, the header button used to show a bare "✕" next to Menu, which looks like a close button on phones. It now shows the music note with a slash through it. Checked in screenshots of both states.
 - **Day recap:** when you finish all 6 dailies in a subject, the results screen shows a recap card: every sport's score for the day, with wins outlined in gold, and "N of 6 won today".
 - **Trophy toasts:** unlocking many trophies at once used to stack up to 7 pop-ups over the whole phone screen. Now you get at most 2: the first trophy, then "+N more trophies" with their names. They are all still listed on the results screen and in the Trophy case.
+
+## Career levels (v1.4.0 work)
+- **Career XP:** every game earns XP. Each answer is worth Common 10, Solid 20, Rare 40, Legendary 80, and a miss 2 (you still tried). A win adds 50, a daily 25, and a new personal best 30.
+- **Levels and titles:** Rookie → Starter (LV 3) → Varsity (6) → All-Conference (10) → All-Star (15) → MVP (20) → Hall of Famer (30) → Legend (45) → GOAT (60). Each level needs 50 more XP than the one before (150, 200, 250…).
+- **Where it shows:**
+  - The home screen has a level bar showing the next title.
+  - The results screen shows "+N XP" with a breakdown. The bar fills, and on a level up it flips to the new level with "LEVEL UP!", a fanfare and a "New title" pop-up.
+  - The Stats page has Career and Career XP tiles.
+- **Returning players** aren't reset to zero. On their first game after this update, XP is backfilled once from their lifetime answers and wins. It's stored under a new `xp` key through B.db, and no old keys changed.
+- Checked:
+  - new `tests/career.test.js` (curve, game value, backfill without double counting);
+  - in a phone browser, a save with 3 games showed LV 2 (84/200). A practice game added 120 + 50 and leveled up to LV 3 Starter. No errors.

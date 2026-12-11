@@ -401,3 +401,17 @@ body.crt::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-e
 .dayrecap .dayrows li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 6px 10px; border: 2px solid rgba(255,255,255,.12); }
 .dayrecap .dayrows li.w { border-color: #ffd23a; }
 .dayrecap .dayrows small { grid-column: 1 / -1; opacity: .7; }
+/* career level: home bar and results XP box */
+.careerbar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; padding: 10px 14px; margin: 0 0 12px; color: #fff; text-decoration: none; }
+.careerbar b { font: 11px/1.4 "Press Start 2P", monospace; color: var(--accent, #ffd23a); }
+.careerbar small { grid-column: 1 / -1; opacity: .75; }
+.xpbar { display: block; height: 12px; background: rgba(0,0,0,.45); border: 2px solid rgba(255,255,255,.25); overflow: hidden; }
+.xpbar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, #3ddc84 0 8px, #2fbf6f 8px 10px); transition: width .9s cubic-bezier(.2,.8,.2,1); }
+.xpbox { margin: 12px auto 4px; max-width: 420px; text-align: left; }
+.xpbox .xphead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.xpbox .xphead b { font: 11px/1.4 "Press Start 2P", monospace; color: var(--accent, #ffd23a); }
+.xpbox .xphead em { margin-left: auto; font-style: normal; font-weight: 800; color: #3ddc84; }
+.xpbox .xplines { margin: 4px 0 0; font-size: .85em; opacity: .75; }
+.xpbox.up .xphead em { color: #ffd23a; animation: hotpulse .6s ease-in-out 3; }
+.xpbox.up .xpbar { border-color: #ffd23a; }
+@media (prefers-reduced-motion: reduce) { .xpbar i { transition: none; } .xpbox.up .xphead em { animation: none; } }

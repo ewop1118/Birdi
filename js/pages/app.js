@@ -146,6 +146,13 @@
     if (atRisk) $("#greetSub").textContent = `🔥 Play a daily today to keep your ${st.streak}-day streak!`;
     const next = IDS.find((id) => !day[id]);
     $("#playDailyTxt").textContent = ready && !next ? "Dailies done · Practice" : "Play today's daily";
+    // Career level bar
+    const L = B.career.level(B.career.total());
+    $("#homeCareer").hidden = !TEAM;
+    if (TEAM) {
+      const nt = B.career.nextTitle(L.lv);
+      $("#homeCareer").innerHTML = `<b>${esc(careerLine(L))}</b><span class="xpbar"><i style="width:${L.pct}%"></i></span><small>${L.into}/${L.need} XP${nt ? ` · ${esc(nt.title)} at LV ${nt.lv}` : ""}</small>`;
+    }
     // Stats board for returning players
     const bs = bests(), played = stats.games > 0;
     $("#homeStats").hidden = !played;
@@ -667,12 +674,38 @@
     }
     const fresh = B.badges.record(g);
     g.prevBest = saveBest(g);
+    g.xp = B.career.award(g, { best: !!g.prevBest });
     if (g.result.win) $("#board").classList.add("flash");
     if (nav !== navId) { busy = false; return; }
     await wait(B.stage.reduced ? 300 : 1100);
     if (nav !== navId) { busy = false; return; }
     busy = false;
     showResults(g, fresh);
+  }
+
+  /* ---------- Career XP ---------- */
+  const careerLine = (L) => `LV ${L.lv} · ${L.title}`;
+  // Results: XP gained, with the bar filling from where you were. A level up fills it, then flips to the new level.
+  function xpCard(g, revisit) {
+    const box = $("#rXp"), x = g.xp;
+    box.hidden = !x;
+    if (!x) return;
+    const fill = $("#rXpFill"), show = (L) => { $("#rXpLv").textContent = `LV ${L.lv}`; $("#rXpTitle").textContent = L.title; };
+    $("#rXpGain").textContent = `+${x.sum} XP`;
+    $("#rXpLines").textContent = x.lines.filter((l) => l[1]).map(([l, v]) => `${l} +${v}`).join(" · ");
+    box.classList.remove("up");
+    if (revisit || B.stage.reduced) { show(x.to); fill.style.transition = "none"; fill.style.width = `${x.to.pct}%`; if (x.up && !revisit) box.classList.add("up"); return; }
+    show(x.from); fill.style.transition = "none"; fill.style.width = `${x.from.pct}%`;
+    void fill.offsetWidth; fill.style.transition = "";
+    setTimeout(() => { fill.style.width = x.up ? "100%" : `${x.to.pct}%`; }, 500);
+    if (!x.up) return;
+    setTimeout(() => {
+      box.classList.add("up"); show(x.to);
+      fill.style.transition = "none"; fill.style.width = "0%"; void fill.offsetWidth; fill.style.transition = ""; fill.style.width = `${x.to.pct}%`;
+      $("#rXpGain").textContent = "LEVEL UP!";
+      B.sfx.play("win");
+      if (x.newTitle) toast(`<span><b>New title</b> ${esc(x.newTitle)}</span>`, "gold");
+    }, 1500);
   }
 
   /* ---------- Results ---------- */
@@ -703,6 +736,7 @@
     pb.hidden = !g.prevBest;
     if (g.prevBest) pb.innerHTML = `New personal best! <small>Old ${esc(sp.name)} best: ${esc(g.prevBest.score)} ${esc(g.prevBest.unit)}</small>`;
     if (g.prevBest && !revisit) setTimeout(() => B.sfx.play("badge"), 900);
+    xpCard(g, revisit);
     // Day recap once every sport's daily in this subject is done
     const day = g.mode === "daily" && g.date === T.dateKey() ? todays(g.set) : {};
     const allDone = IDS.every((id) => day[id]);
@@ -825,7 +859,8 @@
       $("#stBody").innerHTML = `<div class="px card empty"><p class="lead">No games yet. Your streaks, best scores and a subject-by-subject breakdown will show up here.</p><div class="row center"><a class="btn big go" href="#/daily">Play today's daily</a><a class="btn big" href="#/practice">Practice</a></div></div>`;
       return show("scrStats");
     }
-    const tiles = [["Current streak", `${st.streak} day${st.streak === 1 ? "" : "s"}`], ["Longest streak", `${st.longest} day${st.longest === 1 ? "" : "s"}`], ["Games", s.games], ["Wins", `${s.wins} (${pct(s.wins, s.games)})`], ["Answers", total], ["Valid", pct(valid, total)], ["Rare or better", pct(rare, total)], ["Legendary", s.ans.legend || 0]];
+    const CL = B.career.level(B.career.total());
+    const tiles = [["Career", careerLine(CL)], ["Career XP", B.career.total().toLocaleString()], ["Current streak", `${st.streak} day${st.streak === 1 ? "" : "s"}`], ["Longest streak", `${st.longest} day${st.longest === 1 ? "" : "s"}`], ["Games", s.games], ["Wins", `${s.wins} (${pct(s.wins, s.games)})`], ["Answers", total], ["Valid", pct(valid, total)], ["Rare or better", pct(rare, total)], ["Legendary", s.ans.legend || 0]];
     const sportRows = IDS.map((id) => `<tr><th scope="row">${SPORTS[id].emoji} ${esc(SPORTS[id].name)}</th><td>${s.sports[id] || 0}</td><td>${bs[id] ? `${esc(bs[id].score)} ${esc(bs[id].unit)}` : "—"}</td></tr>`).join("");
     const subj = Object.entries(s.subj).sort((x, y) => y[1].n - x[1].n);
     const subjRows = subj.map(([name, b]) => `<tr><th scope="row">${esc(name)}</th><td>${b.n}</td><td>${pct(b.valid, b.n)}</td><td>${b.niche}</td><td><span class="meter" aria-hidden="true"><i style="width:${b.n ? Math.round((b.valid / b.n) * 100) : 0}%"></i></span></td></tr>`).join("");
