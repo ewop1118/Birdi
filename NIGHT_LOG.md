@@ -536,3 +536,5 @@ Version **1.6.1**, cache stamp `?v=20261223` (bonus play, Play now, golf calls).
 - Decoys: Puerto Rico and D.C. for states; whale, dolphin and octopus for fish; lion and penguin for farm animals.
 - The whole project now has 1,202 questions in 23 class files.
 - Checked: tests pass (including self-match), validate gives no errors, and a lacrosse game plays through.
+
+Version **1.7.0**, cache stamp `?v=20261224` (flame trail, personal records, toast queue, mission tag, 100 General Knowledge questions).
