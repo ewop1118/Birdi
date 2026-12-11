@@ -3801,10 +3801,10 @@
    "answers": [
     {
      "main": "Electric field",
-     "p": 0.21,
      "aliases": [
       "E field"
-     ]
+     ],
+     "p": 0.21
     },
     {
      "main": "Net force on a charge",
@@ -3812,10 +3812,10 @@
     },
     {
      "main": "Enclosed charge",
-     "p": 0.15,
      "aliases": [
       "Charge enclosed"
-     ]
+     ],
+     "p": 0.15
     },
     {
      "main": "Electric flux through a Gaussian surface inside",
@@ -3827,10 +3827,10 @@
     },
     {
      "main": "Field from the shell",
-     "p": 0.044,
      "aliases": [
       "Shell field"
-     ]
+     ],
+     "p": 0.044
     },
     {
      "main": "Rate of change of potential",
@@ -3846,17 +3846,17 @@
     },
     {
      "main": "Work to move a charge inside",
-     "p": 0.013,
      "aliases": [
       "Work"
-     ]
+     ],
+     "p": 0.013
     },
     {
      "main": "Force on a test charge",
-     "p": 0.008,
      "aliases": [
       "Force"
-     ]
+     ],
+     "p": 0.008
     },
     {
      "main": "Field lines inside",
@@ -3869,6 +3869,34 @@
     {
      "main": "dV/dr inside",
      "p": 0.0012
+    },
+    {
+     "main": "Net electric field from the shell",
+     "p": 0.15
+    },
+    {
+     "main": "Electric force on a point charge inside",
+     "p": 0.15
+    },
+    {
+     "main": "Gradient of the potential",
+     "p": 0.04
+    },
+    {
+     "main": "Field strength",
+     "p": 0.04
+    },
+    {
+     "main": "Electric field magnitude",
+     "p": 0.008
+    },
+    {
+     "main": "Change in potential between two points inside",
+     "p": 0.008
+    },
+    {
+     "main": "Flux through a small closed surface inside",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -4491,15 +4519,15 @@
   },
   {
    "id": "physics-c-em:quantity-that-is-constant-everywhere-on-an",
-   "prompt": "Name a quantity that is constant everywhere on an equipotential surface.",
+   "prompt": "Name a fact about an equipotential surface or a quantity that is constant on it.",
    "topic": "Electric Potential",
    "answers": [
     {
      "main": "Electric potential",
-     "p": 0.26,
      "aliases": [
       "Potential"
-     ]
+     ],
+     "p": 0.26
     },
     {
      "main": "Voltage",
@@ -4511,10 +4539,10 @@
     },
     {
      "main": "No work moving along it",
-     "p": 0.062,
      "aliases": [
       "No work"
-     ]
+     ],
+     "p": 0.062
     },
     {
      "main": "Potential difference zero along it",
@@ -4538,10 +4566,10 @@
     },
     {
      "main": "Isopotential line",
-     "p": 0.002,
      "aliases": [
       "Equipotential line"
-     ]
+     ],
+     "p": 0.002
     },
     {
      "main": "Gradient is normal to the surface",
@@ -4550,6 +4578,46 @@
     {
      "main": "Charge moves freely without work",
      "p": 0.0015
+    },
+    {
+     "main": "Perpendicular to field lines",
+     "p": 0.15
+    },
+    {
+     "main": "Like contour lines on a map",
+     "p": 0.15
+    },
+    {
+     "main": "Never cross each other",
+     "p": 0.15
+    },
+    {
+     "main": "Spheres around a point charge",
+     "p": 0.04
+    },
+    {
+     "main": "Planes between parallel plates",
+     "p": 0.04
+    },
+    {
+     "main": "Closer together where the field is stronger",
+     "p": 0.04
+    },
+    {
+     "main": "Equal spacing in a uniform field",
+     "p": 0.008
+    },
+    {
+     "main": "Whole conductor volume is equipotential",
+     "p": 0.008
+    },
+    {
+     "main": "Electric potential energy per charge",
+     "p": 0.008
+    },
+    {
+     "main": "Grounded objects share one potential",
+     "p": 0.008
     }
    ],
    "decoys": [
@@ -5624,6 +5692,9391 @@
     "Clockwise is always positive torque",
     "Up is always negative",
     "Left-hand rule for all charges"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-electric-field-lines",
+   "prompt": "Name a fact about electric field lines.",
+   "topic": "Electric Fields",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Start on positive charges",
+     "p": 0.18
+    },
+    {
+     "main": "End on negative charges",
+     "p": 0.15
+    },
+    {
+     "main": "Never cross",
+     "p": 0.13
+    },
+    {
+     "main": "Closer lines mean stronger field",
+     "p": 0.11
+    },
+    {
+     "main": "Point away from positive",
+     "p": 0.097
+    },
+    {
+     "main": "Point toward negative",
+     "p": 0.042
+    },
+    {
+     "main": "Tangent gives field direction",
+     "p": 0.038
+    },
+    {
+     "main": "Perpendicular to conductor surfaces",
+     "p": 0.034
+    },
+    {
+     "main": "Number proportional to charge",
+     "p": 0.03
+    },
+    {
+     "main": "Parallel lines in a uniform field",
+     "p": 0.027
+    },
+    {
+     "main": "Perpendicular to equipotentials",
+     "p": 0.0021
+    },
+    {
+     "main": "Can go to infinity",
+     "p": 0.0018
+    },
+    {
+     "main": "Density proportional to field strength",
+     "p": 0.0016
+    },
+    {
+     "main": "Radial for a point charge",
+     "p": 0.0014
+    },
+    {
+     "main": "Curve for a dipole",
+     "p": 0.0012
+    },
+    {
+     "main": "No lines inside a conductor",
+     "p": 0.0011
+    },
+    {
+     "main": "Faraday introduced them",
+     "p": 0.00092
+    },
+    {
+     "main": "Show direction a positive test charge would move initially",
+     "p": 0.0008
+    },
+    {
+     "main": "Field lines are not paths",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Form closed loops always",
+    "Start on negative charges",
+    "Cross at strong points"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-point-charges-electric-field",
+   "prompt": "Name a fact about a point charge's electric field.",
+   "topic": "Electric Fields",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Inverse square law",
+     "p": 0.18
+    },
+    {
+     "main": "Points radially",
+     "p": 0.15
+    },
+    {
+     "main": "Points outward from positive",
+     "p": 0.13
+    },
+    {
+     "main": "Points inward to negative",
+     "p": 0.11
+    },
+    {
+     "main": "E equals kq over r squared",
+     "p": 0.097
+    },
+    {
+     "main": "Coulomb's law",
+     "p": 0.042
+    },
+    {
+     "main": "Spherical symmetry",
+     "p": 0.038
+    },
+    {
+     "main": "Stronger closer to the charge",
+     "p": 0.034
+    },
+    {
+     "main": "Proportional to charge",
+     "p": 0.03
+    },
+    {
+     "main": "Uses Coulomb's constant",
+     "p": 0.027
+    },
+    {
+     "main": "One over 4 pi epsilon naught",
+     "p": 0.0021
+    },
+    {
+     "main": "Gauss's law derivation",
+     "p": 0.0018
+    },
+    {
+     "main": "Field lines spread over area 4 pi r squared",
+     "p": 0.0016
+    },
+    {
+     "main": "Superposition for multiple charges",
+     "p": 0.0014
+    },
+    {
+     "main": "Infinite at the charge",
+     "p": 0.0012
+    },
+    {
+     "main": "Potential kq over r",
+     "p": 0.0011
+    },
+    {
+     "main": "Units of newtons per coulomb",
+     "p": 0.00092
+    },
+    {
+     "main": "Test charge definition",
+     "p": 0.0008
+    },
+    {
+     "main": "Vector field",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Constant everywhere",
+    "Proportional to distance",
+    "Zero near the charge"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-in-coulombs-law",
+   "prompt": "Name a quantity in Coulomb's law.",
+   "topic": "Electric Fields",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Charge",
+     "p": 0.17
+    },
+    {
+     "main": "Distance",
+     "p": 0.15
+    },
+    {
+     "main": "Coulomb's constant",
+     "p": 0.13
+    },
+    {
+     "main": "Force",
+     "p": 0.11
+    },
+    {
+     "main": "Electric force",
+     "p": 0.094
+    },
+    {
+     "main": "k",
+     "p": 0.041
+    },
+    {
+     "main": "r squared",
+     "p": 0.037
+    },
+    {
+     "main": "Permittivity of free space",
+     "p": 0.033
+    },
+    {
+     "main": "q1",
+     "p": 0.029
+    },
+    {
+     "main": "q2",
+     "p": 0.026
+    },
+    {
+     "main": "Inverse square",
+     "p": 0.023
+    },
+    {
+     "main": "Epsilon naught",
+     "p": 0.0021
+    },
+    {
+     "main": "8.99 times 10 to the 9",
+     "p": 0.0018
+    },
+    {
+     "main": "One over 4 pi epsilon naught",
+     "p": 0.0016
+    },
+    {
+     "main": "Unit vector r hat",
+     "p": 0.0014
+    },
+    {
+     "main": "Dielectric constant",
+     "p": 0.0012
+    },
+    {
+     "main": "Separation distance",
+     "p": 0.001
+    },
+    {
+     "main": "Product of charges",
+     "p": 0.00089
+    },
+    {
+     "main": "Newtons",
+     "p": 0.00078
+    },
+    {
+     "main": "Coulombs",
+     "p": 0.00068
+    }
+   ],
+   "decoys": [
+    "Mass",
+    "Gravitational constant",
+    "Velocity"
+   ]
+  },
+  {
+   "id": "physics-c-em:way-to-charge-an-object-or-move",
+   "prompt": "Name a way to charge an object or move charge.",
+   "topic": "Electric Fields",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Friction",
+     "p": 0.16
+    },
+    {
+     "main": "Conduction",
+     "p": 0.13
+    },
+    {
+     "main": "Induction",
+     "p": 0.12
+    },
+    {
+     "main": "Rubbing a balloon",
+     "p": 0.1
+    },
+    {
+     "main": "Static electricity",
+     "p": 0.086
+    },
+    {
+     "main": "Grounding",
+     "p": 0.074
+    },
+    {
+     "main": "Touching",
+     "p": 0.038
+    },
+    {
+     "main": "Polarization",
+     "p": 0.033
+    },
+    {
+     "main": "Battery",
+     "p": 0.03
+    },
+    {
+     "main": "Van de Graaff generator",
+     "p": 0.027
+    },
+    {
+     "main": "Triboelectric effect",
+     "p": 0.024
+    },
+    {
+     "main": "Charging by contact",
+     "p": 0.021
+    },
+    {
+     "main": "Photoelectric effect",
+     "p": 0.0019
+    },
+    {
+     "main": "Corona discharge",
+     "p": 0.0016
+    },
+    {
+     "main": "Electrophorus",
+     "p": 0.0014
+    },
+    {
+     "main": "Wimshurst machine",
+     "p": 0.0012
+    },
+    {
+     "main": "Lightning",
+     "p": 0.0011
+    },
+    {
+     "main": "Ion beam",
+     "p": 0.00094
+    },
+    {
+     "main": "Piezoelectric effect",
+     "p": 0.00082
+    },
+    {
+     "main": "Thermionic emission",
+     "p": 0.00071
+    },
+    {
+     "main": "Electrostatic induction with grounding",
+     "p": 0.00062
+    },
+    {
+     "main": "Kelvin water dropper",
+     "p": 0.00054
+    },
+    {
+     "main": "Sparks",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Heating a magnet",
+    "Cutting in half",
+    "Freezing"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-electric-charge",
+   "prompt": "Name a fact about electric charge.",
+   "topic": "Electric Fields",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Comes in positive and negative",
+     "p": 0.16
+    },
+    {
+     "main": "Like charges repel",
+     "p": 0.14
+    },
+    {
+     "main": "Opposite charges attract",
+     "p": 0.12
+    },
+    {
+     "main": "Conserved",
+     "p": 0.1
+    },
+    {
+     "main": "Quantized",
+     "p": 0.088
+    },
+    {
+     "main": "Measured in coulombs",
+     "p": 0.076
+    },
+    {
+     "main": "Electron has negative charge",
+     "p": 0.039
+    },
+    {
+     "main": "Proton has positive charge",
+     "p": 0.034
+    },
+    {
+     "main": "Elementary charge",
+     "p": 0.031
+    },
+    {
+     "main": "Neutral objects have equal charges",
+     "p": 0.027
+    },
+    {
+     "main": "Charge is invariant",
+     "p": 0.024
+    },
+    {
+     "main": "1.6 times 10 to the minus 19",
+     "p": 0.0019
+    },
+    {
+     "main": "Millikan measured it",
+     "p": 0.0017
+    },
+    {
+     "main": "Quarks have fractional charge",
+     "p": 0.0015
+    },
+    {
+     "main": "Charge density",
+     "p": 0.0013
+    },
+    {
+     "main": "Benjamin Franklin named positive and negative",
+     "p": 0.0011
+    },
+    {
+     "main": "Charge flows in conductors",
+     "p": 0.00096
+    },
+    {
+     "main": "Bound charge",
+     "p": 0.00084
+    },
+    {
+     "main": "Free charge",
+     "p": 0.00073
+    },
+    {
+     "main": "Charge on a capacitor",
+     "p": 0.00063
+    },
+    {
+     "main": "Net charge",
+     "p": 0.00055
+    }
+   ],
+   "decoys": [
+    "Charge has mass of one gram",
+    "Charge is a vector",
+    "Like charges attract"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-whose-electric-field-you-find-with",
+   "prompt": "Name a quantity whose electric field you find with a line integral or a sum of point charges.",
+   "topic": "Electric Fields",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Finite line of charge",
+     "p": 0.18
+    },
+    {
+     "main": "Ring of charge",
+     "p": 0.15
+    },
+    {
+     "main": "Arc of charge",
+     "p": 0.13
+    },
+    {
+     "main": "Dipole",
+     "p": 0.11
+    },
+    {
+     "main": "Two point charges",
+     "p": 0.097
+    },
+    {
+     "main": "Semicircle of charge",
+     "p": 0.042
+    },
+    {
+     "main": "Charged rod on the axis",
+     "p": 0.038
+    },
+    {
+     "main": "Square of point charges",
+     "p": 0.034
+    },
+    {
+     "main": "Triangle of charges",
+     "p": 0.03
+    },
+    {
+     "main": "Charged disk on the axis",
+     "p": 0.027
+    },
+    {
+     "main": "Nonuniform rod",
+     "p": 0.0021
+    },
+    {
+     "main": "Quadrupole",
+     "p": 0.0018
+    },
+    {
+     "main": "Annulus",
+     "p": 0.0016
+    },
+    {
+     "main": "Charged wire segment perpendicular bisector",
+     "p": 0.0014
+    },
+    {
+     "main": "Four charges at corners",
+     "p": 0.0012
+    },
+    {
+     "main": "Line with linear density lambda",
+     "p": 0.0011
+    },
+    {
+     "main": "Spiral of charge",
+     "p": 0.00092
+    },
+    {
+     "main": "Charged hemispherical shell",
+     "p": 0.0008
+    },
+    {
+     "main": "Rod bent into a quarter circle",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Infinite plane with Gauss's law",
+    "Solenoid",
+    "Infinite line with Ampère's law"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-electric-potential-energy",
+   "prompt": "Name a fact about electric potential energy.",
+   "topic": "Electric Potential",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "kq1q2 over r",
+     "p": 0.18
+    },
+    {
+     "main": "Scalar",
+     "p": 0.16
+    },
+    {
+     "main": "Zero at infinity",
+     "p": 0.13
+    },
+    {
+     "main": "Negative for opposite charges",
+     "p": 0.12
+    },
+    {
+     "main": "Positive for like charges",
+     "p": 0.1
+    },
+    {
+     "main": "Work done by the field equals negative change",
+     "p": 0.044
+    },
+    {
+     "main": "q times V",
+     "p": 0.039
+    },
+    {
+     "main": "Stored in a charge configuration",
+     "p": 0.035
+    },
+    {
+     "main": "Measured in joules",
+     "p": 0.031
+    },
+    {
+     "main": "Sum over all pairs",
+     "p": 0.0022
+    },
+    {
+     "main": "Energy to assemble charges",
+     "p": 0.0019
+    },
+    {
+     "main": "Electron-volt",
+     "p": 0.0017
+    },
+    {
+     "main": "Potential energy in a capacitor",
+     "p": 0.0014
+    },
+    {
+     "main": "Conservative field",
+     "p": 0.0013
+    },
+    {
+     "main": "Independent of path",
+     "p": 0.0011
+    },
+    {
+     "main": "Bonding energy",
+     "p": 0.00095
+    },
+    {
+     "main": "Lower when charges move along the field",
+     "p": 0.00083
+    },
+    {
+     "main": "Ionization energy",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Always positive",
+    "Vector quantity",
+    "Depends on path"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-measured-in-volts",
+   "prompt": "Name a quantity measured in volts.",
+   "topic": "Electric Potential",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Voltage",
+     "p": 0.18
+    },
+    {
+     "main": "Electric potential",
+     "p": 0.15
+    },
+    {
+     "main": "Potential difference",
+     "p": 0.13
+    },
+    {
+     "main": "EMF",
+     "p": 0.11
+    },
+    {
+     "main": "Battery voltage",
+     "p": 0.096
+    },
+    {
+     "main": "Terminal voltage",
+     "p": 0.042
+    },
+    {
+     "main": "Voltage drop",
+     "p": 0.038
+    },
+    {
+     "main": "Wall outlet voltage",
+     "p": 0.034
+    },
+    {
+     "main": "Induced EMF",
+     "p": 0.03
+    },
+    {
+     "main": "Back EMF",
+     "p": 0.027
+    },
+    {
+     "main": "Hall voltage",
+     "p": 0.0021
+    },
+    {
+     "main": "Breakdown voltage",
+     "p": 0.0018
+    },
+    {
+     "main": "Threshold voltage",
+     "p": 0.0016
+    },
+    {
+     "main": "Stopping potential",
+     "p": 0.0014
+    },
+    {
+     "main": "Thermal voltage",
+     "p": 0.0012
+    },
+    {
+     "main": "Contact potential",
+     "p": 0.0011
+    },
+    {
+     "main": "Membrane potential",
+     "p": 0.00092
+    },
+    {
+     "main": "Peak voltage",
+     "p": 0.0008
+    },
+    {
+     "main": "RMS voltage",
+     "p": 0.00069
+    },
+    {
+     "main": "Line voltage",
+     "p": 0.0006
+    },
+    {
+     "main": "Bias voltage",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Current",
+    "Charge",
+    "Resistance"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-potential-near-a-point-charge",
+   "prompt": "Name a fact about potential near a point charge or sphere.",
+   "topic": "Electric Potential",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "V equals kq over r",
+     "p": 0.18
+    },
+    {
+     "main": "Scalar",
+     "p": 0.16
+    },
+    {
+     "main": "Falls off as 1 over r",
+     "p": 0.13
+    },
+    {
+     "main": "Positive near positive charge",
+     "p": 0.12
+    },
+    {
+     "main": "Zero at infinity",
+     "p": 0.1
+    },
+    {
+     "main": "Equipotentials are spheres",
+     "p": 0.044
+    },
+    {
+     "main": "Constant inside a conducting sphere",
+     "p": 0.039
+    },
+    {
+     "main": "Superposition adds algebraically",
+     "p": 0.035
+    },
+    {
+     "main": "Same outside as a point charge",
+     "p": 0.031
+    },
+    {
+     "main": "Potential at the surface kQ over R",
+     "p": 0.0022
+    },
+    {
+     "main": "Potential inside a solid charged sphere",
+     "p": 0.0019
+    },
+    {
+     "main": "Continuous at the surface",
+     "p": 0.0017
+    },
+    {
+     "main": "Field is negative gradient",
+     "p": 0.0014
+    },
+    {
+     "main": "Max at the center of an insulating sphere",
+     "p": 0.0013
+    },
+    {
+     "main": "No vector components",
+     "p": 0.0011
+    },
+    {
+     "main": "Work to bring a charge from infinity",
+     "p": 0.00095
+    },
+    {
+     "main": "Sign tells sign of the charge",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Falls off as 1 over r squared",
+    "Always zero at the surface",
+    "A vector"
+   ]
+  },
+  {
+   "id": "physics-c-em:place-capacitors-are-used",
+   "prompt": "Name a place capacitors are used.",
+   "topic": "Capacitance",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Camera flash",
+     "p": 0.16
+    },
+    {
+     "main": "Defibrillator",
+     "p": 0.13
+    },
+    {
+     "main": "Computer memory",
+     "p": 0.12
+    },
+    {
+     "main": "Touchscreen",
+     "p": 0.1
+    },
+    {
+     "main": "Power supply",
+     "p": 0.086
+    },
+    {
+     "main": "Radio tuner",
+     "p": 0.074
+    },
+    {
+     "main": "Keyboard keys",
+     "p": 0.038
+    },
+    {
+     "main": "Camera",
+     "p": 0.033
+    },
+    {
+     "main": "Audio crossover",
+     "p": 0.03
+    },
+    {
+     "main": "Microphone",
+     "p": 0.027
+    },
+    {
+     "main": "Timing circuit",
+     "p": 0.024
+    },
+    {
+     "main": "Surge protector",
+     "p": 0.021
+    },
+    {
+     "main": "Ceiling fan motor start",
+     "p": 0.0019
+    },
+    {
+     "main": "Flash memory",
+     "p": 0.0016
+    },
+    {
+     "main": "DRAM",
+     "p": 0.0014
+    },
+    {
+     "main": "Supercapacitor bus",
+     "p": 0.0012
+    },
+    {
+     "main": "Electric car regenerative braking",
+     "p": 0.0011
+    },
+    {
+     "main": "Power factor correction",
+     "p": 0.00094
+    },
+    {
+     "main": "Pacemaker",
+     "p": 0.00082
+    },
+    {
+     "main": "Strobe light",
+     "p": 0.00071
+    },
+    {
+     "main": "Electroscope",
+     "p": 0.00062
+    },
+    {
+     "main": "Capacitive sensor",
+     "p": 0.00054
+    },
+    {
+     "main": "Particle accelerator",
+     "p": 0.00047
+    },
+    {
+     "main": "Taser",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Light bulb filament",
+    "Speaker magnet",
+    "Copper wire"
+   ]
+  },
+  {
+   "id": "physics-c-em:part-or-material-in-a-capacitor",
+   "prompt": "Name a part or material in a capacitor.",
+   "topic": "Capacitance",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Plates",
+     "p": 0.16
+    },
+    {
+     "main": "Dielectric",
+     "p": 0.13
+    },
+    {
+     "main": "Conductor",
+     "p": 0.12
+    },
+    {
+     "main": "Insulator",
+     "p": 0.1
+    },
+    {
+     "main": "Terminals",
+     "p": 0.086
+    },
+    {
+     "main": "Electrolyte",
+     "p": 0.074
+    },
+    {
+     "main": "Aluminum foil",
+     "p": 0.038
+    },
+    {
+     "main": "Ceramic",
+     "p": 0.033
+    },
+    {
+     "main": "Mica",
+     "p": 0.03
+    },
+    {
+     "main": "Paper",
+     "p": 0.027
+    },
+    {
+     "main": "Plastic film",
+     "p": 0.024
+    },
+    {
+     "main": "Oxide layer",
+     "p": 0.021
+    },
+    {
+     "main": "Tantalum",
+     "p": 0.0019
+    },
+    {
+     "main": "Polypropylene",
+     "p": 0.0016
+    },
+    {
+     "main": "Glass",
+     "p": 0.0014
+    },
+    {
+     "main": "Air gap",
+     "p": 0.0012
+    },
+    {
+     "main": "Vacuum",
+     "p": 0.0011
+    },
+    {
+     "main": "Leyden jar",
+     "p": 0.00094
+    },
+    {
+     "main": "Electrode",
+     "p": 0.00082
+    },
+    {
+     "main": "Separator",
+     "p": 0.00071
+    },
+    {
+     "main": "Can",
+     "p": 0.00062
+    },
+    {
+     "main": "Mylar",
+     "p": 0.00054
+    },
+    {
+     "main": "Barium titanate",
+     "p": 0.00047
+    },
+    {
+     "main": "Porous carbon",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Coil of wire",
+    "Magnet",
+    "Filament"
+   ]
+  },
+  {
+   "id": "physics-c-em:type-of-capacitor",
+   "prompt": "Name a type of capacitor.",
+   "topic": "Capacitance",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Parallel-plate capacitor",
+     "p": 0.17
+    },
+    {
+     "main": "Cylindrical capacitor",
+     "p": 0.15
+    },
+    {
+     "main": "Spherical capacitor",
+     "p": 0.13
+    },
+    {
+     "main": "Electrolytic capacitor",
+     "p": 0.11
+    },
+    {
+     "main": "Ceramic capacitor",
+     "p": 0.094
+    },
+    {
+     "main": "Supercapacitor",
+     "p": 0.041
+    },
+    {
+     "main": "Variable capacitor",
+     "p": 0.037
+    },
+    {
+     "main": "Film capacitor",
+     "p": 0.033
+    },
+    {
+     "main": "Tantalum capacitor",
+     "p": 0.029
+    },
+    {
+     "main": "Leyden jar",
+     "p": 0.026
+    },
+    {
+     "main": "Mica capacitor",
+     "p": 0.023
+    },
+    {
+     "main": "Trimmer capacitor",
+     "p": 0.0021
+    },
+    {
+     "main": "Paper capacitor",
+     "p": 0.0018
+    },
+    {
+     "main": "Air capacitor",
+     "p": 0.0016
+    },
+    {
+     "main": "Ultracapacitor",
+     "p": 0.0014
+    },
+    {
+     "main": "Coaxial capacitor",
+     "p": 0.0012
+    },
+    {
+     "main": "Vacuum capacitor",
+     "p": 0.001
+    },
+    {
+     "main": "Double-layer capacitor",
+     "p": 0.00089
+    },
+    {
+     "main": "Polymer capacitor",
+     "p": 0.00078
+    },
+    {
+     "main": "Decoupling capacitor",
+     "p": 0.00068
+    },
+    {
+     "main": "Isolated sphere capacitor",
+     "p": 0.00059
+    },
+    {
+     "main": "MOS capacitor",
+     "p": 0.00051
+    },
+    {
+     "main": "Varactor",
+     "p": 0.00044
+    }
+   ],
+   "decoys": [
+    "Resistor",
+    "Inductor",
+    "Diode"
+   ]
+  },
+  {
+   "id": "physics-c-em:factor-that-affects-the-resistance-of-a",
+   "prompt": "Name a factor that affects the resistance of a wire.",
+   "topic": "Current and Resistance",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Length",
+     "p": 0.16
+    },
+    {
+     "main": "Cross-sectional area",
+     "p": 0.14
+    },
+    {
+     "main": "Material",
+     "p": 0.12
+    },
+    {
+     "main": "Temperature",
+     "p": 0.1
+    },
+    {
+     "main": "Resistivity",
+     "p": 0.088
+    },
+    {
+     "main": "Thickness",
+     "p": 0.076
+    },
+    {
+     "main": "Diameter",
+     "p": 0.039
+    },
+    {
+     "main": "Gauge",
+     "p": 0.034
+    },
+    {
+     "main": "Purity",
+     "p": 0.031
+    },
+    {
+     "main": "Type of metal",
+     "p": 0.027
+    },
+    {
+     "main": "Longer wire more resistance",
+     "p": 0.024
+    },
+    {
+     "main": "Temperature coefficient",
+     "p": 0.0019
+    },
+    {
+     "main": "Superconductivity",
+     "p": 0.0017
+    },
+    {
+     "main": "Strain",
+     "p": 0.0015
+    },
+    {
+     "main": "Impurities",
+     "p": 0.0013
+    },
+    {
+     "main": "Skin effect",
+     "p": 0.0011
+    },
+    {
+     "main": "Grain boundaries",
+     "p": 0.00096
+    },
+    {
+     "main": "Magnetic field",
+     "p": 0.00084
+    },
+    {
+     "main": "Annealing",
+     "p": 0.00073
+    },
+    {
+     "main": "Doping",
+     "p": 0.00063
+    },
+    {
+     "main": "Crystal defects",
+     "p": 0.00055
+    },
+    {
+     "main": "Frequency",
+     "p": 0.00048
+    }
+   ],
+   "decoys": [
+    "Color",
+    "Voltage applied",
+    "Shape of the outlet"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-drift-velocity-or-how-current",
+   "prompt": "Name a fact about drift velocity or how current flows in a conductor.",
+   "topic": "Current and Resistance",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Electrons move slowly",
+     "p": 0.18
+    },
+    {
+     "main": "Current density",
+     "p": 0.15
+    },
+    {
+     "main": "Charge carriers",
+     "p": 0.13
+    },
+    {
+     "main": "Signal travels fast",
+     "p": 0.11
+    },
+    {
+     "main": "Opposite to conventional current",
+     "p": 0.096
+    },
+    {
+     "main": "I equals nqAv",
+     "p": 0.042
+    },
+    {
+     "main": "Collisions with lattice ions",
+     "p": 0.038
+    },
+    {
+     "main": "Free electrons",
+     "p": 0.034
+    },
+    {
+     "main": "Number density",
+     "p": 0.03
+    },
+    {
+     "main": "Electron drift",
+     "p": 0.027
+    },
+    {
+     "main": "Millimeters per second",
+     "p": 0.0021
+    },
+    {
+     "main": "Mean free time",
+     "p": 0.0018
+    },
+    {
+     "main": "Random thermal motion",
+     "p": 0.0016
+    },
+    {
+     "main": "Ohm's law microscopic form",
+     "p": 0.0014
+    },
+    {
+     "main": "J equals sigma E",
+     "p": 0.0012
+    },
+    {
+     "main": "Conductivity",
+     "p": 0.0011
+    },
+    {
+     "main": "Mobility",
+     "p": 0.00092
+    },
+    {
+     "main": "Drude model",
+     "p": 0.0008
+    },
+    {
+     "main": "Holes in semiconductors",
+     "p": 0.00069
+    },
+    {
+     "main": "Ions in electrolytes",
+     "p": 0.0006
+    },
+    {
+     "main": "Fermi speed",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Electrons move at light speed",
+    "Protons carry current in wires",
+    "Current is used up"
+   ]
+  },
+  {
+   "id": "physics-c-em:type-of-material-by-how-it-conducts",
+   "prompt": "Name a type of material by how it conducts electricity.",
+   "topic": "Current and Resistance",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Conductor",
+     "p": 0.18
+    },
+    {
+     "main": "Insulator",
+     "p": 0.15
+    },
+    {
+     "main": "Semiconductor",
+     "p": 0.13
+    },
+    {
+     "main": "Superconductor",
+     "p": 0.11
+    },
+    {
+     "main": "Metal",
+     "p": 0.096
+    },
+    {
+     "main": "Ohmic material",
+     "p": 0.042
+    },
+    {
+     "main": "Non-ohmic material",
+     "p": 0.038
+    },
+    {
+     "main": "Electrolyte",
+     "p": 0.034
+    },
+    {
+     "main": "Plasma",
+     "p": 0.03
+    },
+    {
+     "main": "Dielectric",
+     "p": 0.027
+    },
+    {
+     "main": "Semimetal",
+     "p": 0.0021
+    },
+    {
+     "main": "Doped semiconductor",
+     "p": 0.0018
+    },
+    {
+     "main": "N-type",
+     "p": 0.0016
+    },
+    {
+     "main": "P-type",
+     "p": 0.0014
+    },
+    {
+     "main": "Ionic conductor",
+     "p": 0.0012
+    },
+    {
+     "main": "Topological insulator",
+     "p": 0.0011
+    },
+    {
+     "main": "Resistor material",
+     "p": 0.00092
+    },
+    {
+     "main": "Graphene",
+     "p": 0.0008
+    },
+    {
+     "main": "Mott insulator",
+     "p": 0.00069
+    },
+    {
+     "main": "Varistor",
+     "p": 0.0006
+    },
+    {
+     "main": "Photoconductor",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Magnet",
+    "Fluid",
+    "Ceramic only"
+   ]
+  },
+  {
+   "id": "physics-c-em:circuit-component",
+   "prompt": "Name a circuit component.",
+   "topic": "Circuits",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Resistor",
+     "p": 0.16
+    },
+    {
+     "main": "Capacitor",
+     "p": 0.13
+    },
+    {
+     "main": "Battery",
+     "p": 0.12
+    },
+    {
+     "main": "Switch",
+     "p": 0.1
+    },
+    {
+     "main": "Inductor",
+     "p": 0.086
+    },
+    {
+     "main": "Light bulb",
+     "p": 0.074
+    },
+    {
+     "main": "Diode",
+     "p": 0.038
+    },
+    {
+     "main": "Transistor",
+     "p": 0.033
+    },
+    {
+     "main": "Wire",
+     "p": 0.03
+    },
+    {
+     "main": "Fuse",
+     "p": 0.027
+    },
+    {
+     "main": "Ammeter",
+     "p": 0.024
+    },
+    {
+     "main": "Voltmeter",
+     "p": 0.021
+    },
+    {
+     "main": "LED",
+     "p": 0.0019
+    },
+    {
+     "main": "Potentiometer",
+     "p": 0.0016
+    },
+    {
+     "main": "Transformer",
+     "p": 0.0014
+    },
+    {
+     "main": "Relay",
+     "p": 0.0012
+    },
+    {
+     "main": "Thermistor",
+     "p": 0.0011
+    },
+    {
+     "main": "Photoresistor",
+     "p": 0.00094
+    },
+    {
+     "main": "Op-amp",
+     "p": 0.00082
+    },
+    {
+     "main": "Ground",
+     "p": 0.00071
+    },
+    {
+     "main": "Circuit breaker",
+     "p": 0.00062
+    },
+    {
+     "main": "Rheostat",
+     "p": 0.00054
+    },
+    {
+     "main": "Galvanometer",
+     "p": 0.00047
+    },
+    {
+     "main": "Integrated circuit",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Lens",
+    "Pulley",
+    "Spring"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-resistors-in-series",
+   "prompt": "Name a fact about resistors in series.",
+   "topic": "Circuits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Same current",
+     "p": 0.18
+    },
+    {
+     "main": "Resistances add",
+     "p": 0.16
+    },
+    {
+     "main": "Voltages add",
+     "p": 0.13
+    },
+    {
+     "main": "Equivalent resistance is larger",
+     "p": 0.12
+    },
+    {
+     "main": "One break stops everything",
+     "p": 0.1
+    },
+    {
+     "main": "Voltage divides in proportion to resistance",
+     "p": 0.044
+    },
+    {
+     "main": "Voltage divider",
+     "p": 0.039
+    },
+    {
+     "main": "Old Christmas lights",
+     "p": 0.035
+    },
+    {
+     "main": "R eq equals R1 plus R2",
+     "p": 0.031
+    },
+    {
+     "main": "Total power is sum",
+     "p": 0.0022
+    },
+    {
+     "main": "Largest resistor has most voltage",
+     "p": 0.0019
+    },
+    {
+     "main": "Current set by total resistance",
+     "p": 0.0017
+    },
+    {
+     "main": "Kirchhoff's loop rule",
+     "p": 0.0014
+    },
+    {
+     "main": "Ammeter placed in series",
+     "p": 0.0013
+    },
+    {
+     "main": "Fuse in series with load",
+     "p": 0.0011
+    },
+    {
+     "main": "Series string of batteries",
+     "p": 0.00095
+    },
+    {
+     "main": "Dimmer switch",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Same voltage across each",
+    "Equivalent is smaller",
+    "Currents add"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-resistors-in-parallel",
+   "prompt": "Name a fact about resistors in parallel.",
+   "topic": "Circuits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Same voltage",
+     "p": 0.18
+    },
+    {
+     "main": "Currents add",
+     "p": 0.16
+    },
+    {
+     "main": "Equivalent resistance is smaller",
+     "p": 0.13
+    },
+    {
+     "main": "Household wiring",
+     "p": 0.12
+    },
+    {
+     "main": "Reciprocals add",
+     "p": 0.1
+    },
+    {
+     "main": "Current divides",
+     "p": 0.044
+    },
+    {
+     "main": "One branch can break and others work",
+     "p": 0.039
+    },
+    {
+     "main": "Smallest resistor gets most current",
+     "p": 0.035
+    },
+    {
+     "main": "Current divider",
+     "p": 0.031
+    },
+    {
+     "main": "1 over R eq equals sum of 1 over R",
+     "p": 0.0022
+    },
+    {
+     "main": "Two equal resistors give half",
+     "p": 0.0019
+    },
+    {
+     "main": "Voltmeter in parallel",
+     "p": 0.0017
+    },
+    {
+     "main": "Adding branches lowers resistance",
+     "p": 0.0014
+    },
+    {
+     "main": "Short circuit",
+     "p": 0.0013
+    },
+    {
+     "main": "Junction rule",
+     "p": 0.0011
+    },
+    {
+     "main": "Product over sum",
+     "p": 0.00095
+    },
+    {
+     "main": "Power strip",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Same current through each",
+    "Resistances add",
+    "Equivalent is larger"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-in-a-battery-or-source-of",
+   "prompt": "Name a quantity in a battery or source of EMF.",
+   "topic": "Circuits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "EMF",
+     "p": 0.18
+    },
+    {
+     "main": "Internal resistance",
+     "p": 0.15
+    },
+    {
+     "main": "Terminal voltage",
+     "p": 0.13
+    },
+    {
+     "main": "Current",
+     "p": 0.11
+    },
+    {
+     "main": "Charge capacity",
+     "p": 0.097
+    },
+    {
+     "main": "Amp-hours",
+     "p": 0.042
+    },
+    {
+     "main": "Voltage",
+     "p": 0.038
+    },
+    {
+     "main": "Chemical energy",
+     "p": 0.034
+    },
+    {
+     "main": "Cells in series",
+     "p": 0.03
+    },
+    {
+     "main": "Cells in parallel",
+     "p": 0.027
+    },
+    {
+     "main": "Load resistance",
+     "p": 0.0021
+    },
+    {
+     "main": "Maximum power transfer",
+     "p": 0.0018
+    },
+    {
+     "main": "Short-circuit current",
+     "p": 0.0016
+    },
+    {
+     "main": "Open-circuit voltage",
+     "p": 0.0014
+    },
+    {
+     "main": "Discharge curve",
+     "p": 0.0012
+    },
+    {
+     "main": "Energy density",
+     "p": 0.0011
+    },
+    {
+     "main": "Watt-hours",
+     "p": 0.00092
+    },
+    {
+     "main": "Anode",
+     "p": 0.0008
+    },
+    {
+     "main": "Cathode",
+     "p": 0.0007
+    },
+    {
+     "main": "Electrolyte",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Inductance",
+    "Magnetic flux",
+    "Wavelength"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-kirchhoffs-rules",
+   "prompt": "Name a fact about Kirchhoff's rules.",
+   "topic": "Circuits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Junction rule",
+     "p": 0.18
+    },
+    {
+     "main": "Loop rule",
+     "p": 0.16
+    },
+    {
+     "main": "Charge conservation",
+     "p": 0.13
+    },
+    {
+     "main": "Energy conservation",
+     "p": 0.12
+    },
+    {
+     "main": "Current in equals current out",
+     "p": 0.1
+    },
+    {
+     "main": "Sum of voltages around a loop is zero",
+     "p": 0.044
+    },
+    {
+     "main": "Sign conventions",
+     "p": 0.039
+    },
+    {
+     "main": "Simultaneous equations",
+     "p": 0.035
+    },
+    {
+     "main": "Multi-loop circuits",
+     "p": 0.031
+    },
+    {
+     "main": "Kirchhoff's current law",
+     "aliases": [
+      "KCL"
+     ],
+     "p": 0.0022
+    },
+    {
+     "main": "Kirchhoff's voltage law",
+     "aliases": [
+      "KVL"
+     ],
+     "p": 0.0019
+    },
+    {
+     "main": "Choose current directions",
+     "p": 0.0017
+    },
+    {
+     "main": "Negative answer means opposite direction",
+     "p": 0.0014
+    },
+    {
+     "main": "Voltage drop across resistor in current direction",
+     "p": 0.0013
+    },
+    {
+     "main": "EMF rise from negative to positive",
+     "p": 0.0011
+    },
+    {
+     "main": "Mesh analysis",
+     "p": 0.00095
+    },
+    {
+     "main": "Node analysis",
+     "p": 0.00083
+    },
+    {
+     "main": "Gustav Kirchhoff",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Ampère's law",
+    "Snell's law",
+    "Hooke's law"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-in-electric-power",
+   "prompt": "Name a quantity in electric power.",
+   "topic": "Circuits",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Power",
+     "p": 0.18
+    },
+    {
+     "main": "Watts",
+     "p": 0.15
+    },
+    {
+     "main": "Current times voltage",
+     "p": 0.13
+    },
+    {
+     "main": "I squared R",
+     "p": 0.11
+    },
+    {
+     "main": "Kilowatt-hour",
+     "p": 0.097
+    },
+    {
+     "main": "V squared over R",
+     "p": 0.042
+    },
+    {
+     "main": "Energy per time",
+     "p": 0.038
+    },
+    {
+     "main": "Joule heating",
+     "p": 0.034
+    },
+    {
+     "main": "Electric bill",
+     "p": 0.03
+    },
+    {
+     "main": "Power rating",
+     "p": 0.027
+    },
+    {
+     "main": "RMS power",
+     "p": 0.0021
+    },
+    {
+     "main": "Power dissipated in a resistor",
+     "p": 0.0018
+    },
+    {
+     "main": "Power delivered by a battery",
+     "p": 0.0016
+    },
+    {
+     "main": "Efficiency",
+     "p": 0.0014
+    },
+    {
+     "main": "Peak power",
+     "p": 0.0012
+    },
+    {
+     "main": "Apparent power",
+     "p": 0.0011
+    },
+    {
+     "main": "Power factor",
+     "p": 0.00092
+    },
+    {
+     "main": "Maximum power transfer",
+     "p": 0.0008
+    },
+    {
+     "main": "Load",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Charge",
+    "Flux",
+    "Inductance"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-that-changes-over-time-while-a",
+   "prompt": "Name a quantity that changes over time while a capacitor charges through a resistor.",
+   "topic": "RC Circuits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Charge on the capacitor",
+     "p": 0.18
+    },
+    {
+     "main": "Current",
+     "p": 0.16
+    },
+    {
+     "main": "Voltage across the capacitor",
+     "p": 0.13
+    },
+    {
+     "main": "Voltage across the resistor",
+     "p": 0.12
+    },
+    {
+     "main": "Energy stored",
+     "p": 0.1
+    },
+    {
+     "main": "Exponential growth",
+     "p": 0.044
+    },
+    {
+     "main": "Exponential decay of current",
+     "p": 0.039
+    },
+    {
+     "main": "Electric field between plates",
+     "p": 0.035
+    },
+    {
+     "main": "Power dissipated in the resistor",
+     "p": 0.031
+    },
+    {
+     "main": "Rate of charge flow",
+     "p": 0.0022
+    },
+    {
+     "main": "Displacement current",
+     "p": 0.0019
+    },
+    {
+     "main": "Fraction of final charge",
+     "p": 0.0017
+    },
+    {
+     "main": "dQ/dt",
+     "p": 0.0014
+    },
+    {
+     "main": "Potential difference across the switch",
+     "p": 0.0013
+    },
+    {
+     "main": "One minus e to the minus t over tau",
+     "p": 0.0011
+    },
+    {
+     "main": "Charge approaches C times EMF",
+     "p": 0.00095
+    },
+    {
+     "main": "Current starts at EMF over R",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Capacitance",
+    "Resistance",
+    "Time constant"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-the-time-constant-of-an",
+   "prompt": "Name a fact about the time constant of an RC circuit.",
+   "topic": "RC Circuits",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "tau equals RC",
+     "p": 0.18
+    },
+    {
+     "main": "Measured in seconds",
+     "p": 0.16
+    },
+    {
+     "main": "Time to reach 63 percent",
+     "p": 0.13
+    },
+    {
+     "main": "Larger R means slower",
+     "p": 0.12
+    },
+    {
+     "main": "Larger C means slower",
+     "p": 0.1
+    },
+    {
+     "main": "Time to fall to 37 percent",
+     "p": 0.044
+    },
+    {
+     "main": "About five time constants to fully charge",
+     "p": 0.039
+    },
+    {
+     "main": "Ohms times farads equals seconds",
+     "p": 0.035
+    },
+    {
+     "main": "Determines flash recharge time",
+     "p": 0.031
+    },
+    {
+     "main": "One over e",
+     "p": 0.0022
+    },
+    {
+     "main": "Half-life equals tau times ln 2",
+     "p": 0.0019
+    },
+    {
+     "main": "Slope of ln I versus t",
+     "p": 0.0017
+    },
+    {
+     "main": "Initial slope reaches final value in one tau",
+     "p": 0.0014
+    },
+    {
+     "main": "Same for charging and discharging",
+     "p": 0.0013
+    },
+    {
+     "main": "Equivalent resistance seen by the capacitor",
+     "p": 0.0011
+    },
+    {
+     "main": "Thevenin resistance",
+     "p": 0.00095
+    },
+    {
+     "main": "Pacemaker timing",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Equals R over C",
+    "Measured in hertz",
+    "Independent of R"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-earths-magnetic-field",
+   "prompt": "Name a fact about Earth's magnetic field.",
+   "topic": "Magnetic Fields",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Compass points north",
+     "p": 0.18
+    },
+    {
+     "main": "Like a bar magnet",
+     "p": 0.15
+    },
+    {
+     "main": "Magnetic poles",
+     "p": 0.13
+    },
+    {
+     "main": "Protects from solar wind",
+     "p": 0.11
+    },
+    {
+     "main": "Causes auroras",
+     "p": 0.096
+    },
+    {
+     "main": "Geographic north is a magnetic south pole",
+     "p": 0.042
+    },
+    {
+     "main": "Magnetosphere",
+     "p": 0.038
+    },
+    {
+     "main": "Generated by the outer core",
+     "p": 0.034
+    },
+    {
+     "main": "Field reverses over time",
+     "p": 0.03
+    },
+    {
+     "main": "Declination",
+     "p": 0.027
+    },
+    {
+     "main": "Geodynamo",
+     "p": 0.0021
+    },
+    {
+     "main": "Van Allen belts",
+     "p": 0.0018
+    },
+    {
+     "main": "About 50 microtesla",
+     "p": 0.0016
+    },
+    {
+     "main": "Inclination angle",
+     "p": 0.0014
+    },
+    {
+     "main": "Magnetic dip",
+     "p": 0.0012
+    },
+    {
+     "main": "Paleomagnetism",
+     "p": 0.0011
+    },
+    {
+     "main": "Seafloor striping",
+     "p": 0.00092
+    },
+    {
+     "main": "Animals navigate with it",
+     "p": 0.0008
+    },
+    {
+     "main": "Pole wanders",
+     "p": 0.00069
+    },
+    {
+     "main": "South Atlantic Anomaly",
+     "p": 0.0006
+    },
+    {
+     "main": "Magnetic storms",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Points to the Sun",
+    "Caused by the Moon",
+    "Never changes"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-straight-current-carrying-wires",
+   "prompt": "Name a fact about a straight current-carrying wire's magnetic field.",
+   "topic": "Magnetic Fields",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Circles around the wire",
+     "p": 0.18
+    },
+    {
+     "main": "Right-hand rule",
+     "p": 0.16
+    },
+    {
+     "main": "Weaker farther away",
+     "p": 0.13
+    },
+    {
+     "main": "B equals mu naught I over 2 pi r",
+     "p": 0.12
+    },
+    {
+     "main": "Proportional to current",
+     "p": 0.1
+    },
+    {
+     "main": "Ampère's law gives it",
+     "p": 0.044
+    },
+    {
+     "main": "Oersted's discovery",
+     "p": 0.039
+    },
+    {
+     "main": "Compass deflects near it",
+     "p": 0.035
+    },
+    {
+     "main": "Field lines are concentric circles",
+     "p": 0.031
+    },
+    {
+     "main": "Falls off as 1 over r",
+     "p": 0.0022
+    },
+    {
+     "main": "Two parallel wires attract with same current direction",
+     "p": 0.0019
+    },
+    {
+     "main": "Antiparallel currents repel",
+     "p": 0.0017
+    },
+    {
+     "main": "Definition of the ampere",
+     "p": 0.0014
+    },
+    {
+     "main": "Biot-Savart for a finite wire",
+     "p": 0.0013
+    },
+    {
+     "main": "No radial component",
+     "p": 0.0011
+    },
+    {
+     "main": "Inside a thick wire grows linearly with r",
+     "p": 0.00095
+    },
+    {
+     "main": "Iron filings show circles",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Points along the wire",
+    "Points radially outward",
+    "Uniform everywhere"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-magnet-or-permanent-magnet",
+   "prompt": "Name a fact about a magnet or permanent magnet.",
+   "topic": "Magnetic Fields",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Has north and south poles",
+     "p": 0.18
+    },
+    {
+     "main": "Like poles repel",
+     "p": 0.15
+    },
+    {
+     "main": "Opposite poles attract",
+     "p": 0.13
+    },
+    {
+     "main": "Attracts iron",
+     "p": 0.11
+    },
+    {
+     "main": "Cutting it makes two magnets",
+     "p": 0.096
+    },
+    {
+     "main": "No magnetic monopoles",
+     "p": 0.042
+    },
+    {
+     "main": "Field lines go north to south outside",
+     "p": 0.038
+    },
+    {
+     "main": "Domains aligned",
+     "p": 0.034
+    },
+    {
+     "main": "Can be demagnetized by heat",
+     "p": 0.03
+    },
+    {
+     "main": "Curie temperature",
+     "p": 0.027
+    },
+    {
+     "main": "Neodymium magnet",
+     "p": 0.0021
+    },
+    {
+     "main": "Alnico",
+     "p": 0.0018
+    },
+    {
+     "main": "Ferrite magnet",
+     "p": 0.0016
+    },
+    {
+     "main": "Lodestone",
+     "p": 0.0014
+    },
+    {
+     "main": "Magnetic moment",
+     "p": 0.0012
+    },
+    {
+     "main": "Hysteresis",
+     "p": 0.0011
+    },
+    {
+     "main": "Remanence",
+     "p": 0.00092
+    },
+    {
+     "main": "Coercivity",
+     "p": 0.0008
+    },
+    {
+     "main": "Electron spin causes it",
+     "p": 0.00069
+    },
+    {
+     "main": "Horseshoe magnet",
+     "p": 0.0006
+    },
+    {
+     "main": "Bar magnet dipole field",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Attracts aluminum",
+    "Has only one pole",
+    "Attracts glass"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-charged-particle-moving-in",
+   "prompt": "Name a fact about a charged particle moving in a uniform magnetic field.",
+   "topic": "Magnetic Force",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Circular path",
+     "p": 0.18
+    },
+    {
+     "main": "Force perpendicular to velocity",
+     "p": 0.16
+    },
+    {
+     "main": "Speed stays constant",
+     "p": 0.13
+    },
+    {
+     "main": "Radius equals mv over qB",
+     "p": 0.12
+    },
+    {
+     "main": "No work done",
+     "p": 0.1
+    },
+    {
+     "main": "Helix if velocity has a parallel component",
+     "p": 0.044
+    },
+    {
+     "main": "Cyclotron frequency",
+     "p": 0.039
+    },
+    {
+     "main": "Period independent of speed",
+     "p": 0.035
+    },
+    {
+     "main": "Direction depends on sign of charge",
+     "p": 0.031
+    },
+    {
+     "main": "Mass spectrometer separation",
+     "p": 0.0022
+    },
+    {
+     "main": "Velocity selector",
+     "p": 0.0019
+    },
+    {
+     "main": "Radius proportional to momentum",
+     "p": 0.0017
+    },
+    {
+     "main": "Bubble chamber tracks",
+     "p": 0.0014
+    },
+    {
+     "main": "Magnetic bottle",
+     "p": 0.0013
+    },
+    {
+     "main": "Aurora particles spiral",
+     "p": 0.0011
+    },
+    {
+     "main": "Larmor radius",
+     "p": 0.00095
+    },
+    {
+     "main": "Charge-to-mass ratio",
+     "p": 0.00082
+    },
+    {
+     "main": "Thomson e over m experiment",
+     "p": 0.00072
+    },
+    {
+     "main": "Kinetic energy unchanged",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Speeds up",
+    "Moves in a parabola",
+    "Force along velocity"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-the-force-between-two-current",
+   "prompt": "Name a fact about the force between two current-carrying wires.",
+   "topic": "Magnetic Force",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Parallel currents attract",
+     "p": 0.18
+    },
+    {
+     "main": "Antiparallel currents repel",
+     "p": 0.16
+    },
+    {
+     "main": "Proportional to both currents",
+     "p": 0.13
+    },
+    {
+     "main": "Inversely proportional to distance",
+     "p": 0.12
+    },
+    {
+     "main": "Newton's third law pair",
+     "p": 0.1
+    },
+    {
+     "main": "Force per length mu naught I1 I2 over 2 pi d",
+     "p": 0.044
+    },
+    {
+     "main": "Old definition of the ampere",
+     "p": 0.039
+    },
+    {
+     "main": "Each wire sits in the other's field",
+     "p": 0.035
+    },
+    {
+     "main": "Ampère's force law",
+     "p": 0.031
+    },
+    {
+     "main": "Pinch effect",
+     "p": 0.0022
+    },
+    {
+     "main": "Rail gun",
+     "p": 0.0019
+    },
+    {
+     "main": "Bus bar forces",
+     "p": 0.0017
+    },
+    {
+     "main": "Solenoid coils squeeze",
+     "p": 0.0014
+    },
+    {
+     "main": "Plasma compression",
+     "p": 0.0013
+    },
+    {
+     "main": "2 times 10 to the minus 7 newtons per meter",
+     "p": 0.0011
+    },
+    {
+     "main": "Opposite charges unlike case",
+     "p": 0.00095
+    },
+    {
+     "main": "Magnetic not electric",
+     "p": 0.00083
+    },
+    {
+     "main": "Coaxial cable",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Parallel currents repel",
+    "Falls as 1 over d squared",
+    "Depends on wire color"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-in-the-magnetic-force-on-a",
+   "prompt": "Name a quantity in the magnetic force on a current-carrying wire.",
+   "topic": "Magnetic Force",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Current",
+     "p": 0.18
+    },
+    {
+     "main": "Length",
+     "p": 0.16
+    },
+    {
+     "main": "Magnetic field",
+     "p": 0.13
+    },
+    {
+     "main": "Angle",
+     "p": 0.12
+    },
+    {
+     "main": "F equals ILB",
+     "p": 0.1
+    },
+    {
+     "main": "Cross product L cross B",
+     "p": 0.044
+    },
+    {
+     "main": "Sine of the angle",
+     "p": 0.039
+    },
+    {
+     "main": "Right-hand rule",
+     "p": 0.035
+    },
+    {
+     "main": "Direction of current",
+     "p": 0.031
+    },
+    {
+     "main": "Integral of I dl cross B",
+     "p": 0.0022
+    },
+    {
+     "main": "Net force zero on a closed loop in a uniform field",
+     "p": 0.0019
+    },
+    {
+     "main": "Torque on a loop",
+     "p": 0.0017
+    },
+    {
+     "main": "Motor effect",
+     "p": 0.0014
+    },
+    {
+     "main": "Fleming's left-hand rule",
+     "p": 0.0013
+    },
+    {
+     "main": "Wire shape for nonuniform field",
+     "p": 0.0011
+    },
+    {
+     "main": "Force per unit length",
+     "p": 0.00095
+    },
+    {
+     "main": "Current element",
+     "p": 0.00083
+    },
+    {
+     "main": "Teslas times amps times meters",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Charge density of the wire",
+    "Wire temperature",
+    "Resistivity"
+   ]
+  },
+  {
+   "id": "physics-c-em:factor-that-changes-the-size-of-an",
+   "prompt": "Name a factor that changes the size of an induced EMF.",
+   "topic": "Electromagnetic Induction",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Number of turns",
+     "p": 0.18
+    },
+    {
+     "main": "Speed of change",
+     "p": 0.15
+    },
+    {
+     "main": "Strength of the magnet",
+     "p": 0.13
+    },
+    {
+     "main": "Area of the coil",
+     "p": 0.11
+    },
+    {
+     "main": "Rate of change of flux",
+     "p": 0.097
+    },
+    {
+     "main": "Angle of the coil",
+     "p": 0.042
+    },
+    {
+     "main": "Moving the magnet faster",
+     "p": 0.038
+    },
+    {
+     "main": "Rotation speed",
+     "p": 0.034
+    },
+    {
+     "main": "Iron core",
+     "p": 0.03
+    },
+    {
+     "main": "Changing current in a nearby coil",
+     "p": 0.027
+    },
+    {
+     "main": "Frequency of rotation",
+     "p": 0.0021
+    },
+    {
+     "main": "Mutual inductance",
+     "p": 0.0018
+    },
+    {
+     "main": "Self-inductance",
+     "p": 0.0016
+    },
+    {
+     "main": "Length of moving rod",
+     "p": 0.0014
+    },
+    {
+     "main": "Velocity of rod",
+     "p": 0.0012
+    },
+    {
+     "main": "Orientation",
+     "p": 0.0011
+    },
+    {
+     "main": "Shape of coil",
+     "p": 0.00092
+    },
+    {
+     "main": "Distance from magnet",
+     "p": 0.0008
+    },
+    {
+     "main": "Permeability of the core",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Resistance of the coil for EMF",
+    "Color of the wire",
+    "Temperature of the magnet"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-eddy-currents",
+   "prompt": "Name a fact about eddy currents.",
+   "topic": "Electromagnetic Induction",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Induced in conductors",
+     "p": 0.18
+    },
+    {
+     "main": "Oppose the change",
+     "p": 0.16
+    },
+    {
+     "main": "Cause heating",
+     "p": 0.13
+    },
+    {
+     "main": "Magnetic braking",
+     "p": 0.12
+    },
+    {
+     "main": "Lenz's law",
+     "p": 0.1
+    },
+    {
+     "main": "Laminated cores reduce them",
+     "p": 0.044
+    },
+    {
+     "main": "Induction cooktop",
+     "p": 0.039
+    },
+    {
+     "main": "Metal detector",
+     "p": 0.035
+    },
+    {
+     "main": "Magnet falling slowly through a copper tube",
+     "p": 0.031
+    },
+    {
+     "main": "Train braking",
+     "p": 0.0022
+    },
+    {
+     "main": "Roller coaster brakes",
+     "p": 0.0019
+    },
+    {
+     "main": "Energy loss in transformers",
+     "p": 0.0017
+    },
+    {
+     "main": "Swirling currents",
+     "p": 0.0014
+    },
+    {
+     "main": "Aluminum can recycling sorter",
+     "p": 0.0013
+    },
+    {
+     "main": "Damping a balance",
+     "p": 0.0011
+    },
+    {
+     "main": "Induction furnace",
+     "p": 0.00095
+    },
+    {
+     "main": "Eddy current testing",
+     "p": 0.00082
+    },
+    {
+     "main": "Faraday's wheel",
+     "p": 0.00072
+    },
+    {
+     "main": "Arago's disk",
+     "p": 0.00062
+    },
+    {
+     "main": "Speedometer drag cup",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Only in insulators",
+    "Speed up a falling magnet",
+    "Increase transformer efficiency"
+   ]
+  },
+  {
+   "id": "physics-c-em:part-or-quantity-of-a-transformer",
+   "prompt": "Name a part or quantity of a transformer.",
+   "topic": "Electromagnetic Induction",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Primary coil",
+     "p": 0.16
+    },
+    {
+     "main": "Secondary coil",
+     "p": 0.13
+    },
+    {
+     "main": "Iron core",
+     "p": 0.12
+    },
+    {
+     "main": "Turns ratio",
+     "p": 0.1
+    },
+    {
+     "main": "Step-up",
+     "p": 0.086
+    },
+    {
+     "main": "Step-down",
+     "p": 0.074
+    },
+    {
+     "main": "Mutual inductance",
+     "p": 0.038
+    },
+    {
+     "main": "Voltage ratio",
+     "p": 0.033
+    },
+    {
+     "main": "Current ratio",
+     "p": 0.03
+    },
+    {
+     "main": "Alternating current",
+     "p": 0.027
+    },
+    {
+     "main": "Laminated core",
+     "p": 0.024
+    },
+    {
+     "main": "Efficiency",
+     "p": 0.021
+    },
+    {
+     "main": "Power conservation",
+     "p": 0.0019
+    },
+    {
+     "main": "Eddy current losses",
+     "p": 0.0016
+    },
+    {
+     "main": "Hysteresis losses",
+     "p": 0.0014
+    },
+    {
+     "main": "Flux linkage",
+     "p": 0.0012
+    },
+    {
+     "main": "Isolation transformer",
+     "p": 0.0011
+    },
+    {
+     "main": "Autotransformer",
+     "p": 0.00094
+    },
+    {
+     "main": "Center tap",
+     "p": 0.00082
+    },
+    {
+     "main": "Toroidal core",
+     "p": 0.00071
+    },
+    {
+     "main": "Impedance matching",
+     "p": 0.00062
+    },
+    {
+     "main": "Substation",
+     "p": 0.00054
+    },
+    {
+     "main": "Pole transformer",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Battery",
+    "Capacitor plates",
+    "Resistor"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-lenzs-law",
+   "prompt": "Name a fact about Lenz's law.",
+   "topic": "Electromagnetic Induction",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Induced current opposes the change",
+     "p": 0.18
+    },
+    {
+     "main": "Minus sign in Faraday's law",
+     "p": 0.16
+    },
+    {
+     "main": "Conservation of energy",
+     "p": 0.13
+    },
+    {
+     "main": "Magnet repelled when pushed in",
+     "p": 0.12
+    },
+    {
+     "main": "Opposes change in flux",
+     "p": 0.1
+    },
+    {
+     "main": "Magnetic braking",
+     "p": 0.044
+    },
+    {
+     "main": "Falling magnet in a pipe slows",
+     "p": 0.039
+    },
+    {
+     "main": "Jumping ring",
+     "p": 0.035
+    },
+    {
+     "main": "Back EMF in a motor",
+     "p": 0.031
+    },
+    {
+     "main": "Heinrich Lenz",
+     "p": 0.0022
+    },
+    {
+     "main": "Induced field direction",
+     "p": 0.0019
+    },
+    {
+     "main": "Right-hand rule for induced current",
+     "p": 0.0017
+    },
+    {
+     "main": "Sliding bar slows",
+     "p": 0.0014
+    },
+    {
+     "main": "Eddy current damping",
+     "p": 0.0013
+    },
+    {
+     "main": "Generator resists turning",
+     "p": 0.0011
+    },
+    {
+     "main": "Inductor opposes current change",
+     "p": 0.00095
+    },
+    {
+     "main": "Superconductor levitation",
+     "p": 0.00083
+    },
+    {
+     "main": "Coil pushes away approaching north pole",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Induced current adds to the change",
+    "Violates energy conservation",
+    "Only for DC"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-energy-stored-in-an-inductor",
+   "prompt": "Name a fact about energy stored in an inductor or magnetic field.",
+   "topic": "Inductance",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "One-half L I squared",
+     "p": 0.18
+    },
+    {
+     "main": "Stored in the magnetic field",
+     "p": 0.16
+    },
+    {
+     "main": "Energy density B squared over 2 mu naught",
+     "p": 0.13
+    },
+    {
+     "main": "Released when current drops",
+     "p": 0.12
+    },
+    {
+     "main": "Measured in joules",
+     "p": 0.1
+    },
+    {
+     "main": "Spark when switch opens",
+     "p": 0.044
+    },
+    {
+     "main": "Energy in a solenoid",
+     "p": 0.039
+    },
+    {
+     "main": "Energy in an LC circuit trades with capacitor",
+     "p": 0.035
+    },
+    {
+     "main": "Superconducting magnetic energy storage",
+     "p": 0.031
+    },
+    {
+     "main": "Volume integral of energy density",
+     "p": 0.0022
+    },
+    {
+     "main": "Inductive kick",
+     "p": 0.0019
+    },
+    {
+     "main": "Flyback converter",
+     "p": 0.0017
+    },
+    {
+     "main": "Ignition coil",
+     "p": 0.0014
+    },
+    {
+     "main": "Boost converter",
+     "p": 0.0013
+    },
+    {
+     "main": "Energy per volume",
+     "p": 0.0011
+    },
+    {
+     "main": "Mutual energy",
+     "p": 0.00095
+    },
+    {
+     "main": "MRI magnet energy",
+     "p": 0.00082
+    },
+    {
+     "main": "Current cannot change instantly",
+     "p": 0.00072
+    },
+    {
+     "main": "Back EMF does work",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "One-half C V squared",
+    "Stored in plates",
+    "Zero for steady current"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-solenoids-inductance",
+   "prompt": "Name a fact about a solenoid's inductance.",
+   "topic": "Inductance",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "L equals mu naught N squared A over l",
+     "p": 0.18
+    },
+    {
+     "main": "More turns more inductance",
+     "p": 0.16
+    },
+    {
+     "main": "Iron core increases it",
+     "p": 0.13
+    },
+    {
+     "main": "Larger area increases it",
+     "p": 0.12
+    },
+    {
+     "main": "Measured in henries",
+     "p": 0.1
+    },
+    {
+     "main": "Depends on geometry",
+     "p": 0.044
+    },
+    {
+     "main": "Longer solenoid less inductance at fixed turns",
+     "p": 0.039
+    },
+    {
+     "main": "Flux linkage over current",
+     "p": 0.035
+    },
+    {
+     "main": "Proportional to N squared",
+     "p": 0.031
+    },
+    {
+     "main": "Relative permeability",
+     "p": 0.0022
+    },
+    {
+     "main": "Turns per length squared",
+     "p": 0.0019
+    },
+    {
+     "main": "Inductance per length",
+     "p": 0.0017
+    },
+    {
+     "main": "Self-inductance",
+     "p": 0.0014
+    },
+    {
+     "main": "Air-core inductor",
+     "p": 0.0013
+    },
+    {
+     "main": "Toroid formula",
+     "p": 0.0011
+    },
+    {
+     "main": "Ferrite core",
+     "p": 0.00095
+    },
+    {
+     "main": "Saturation",
+     "p": 0.00082
+    },
+    {
+     "main": "Long solenoid approximation",
+     "p": 0.00072
+    },
+    {
+     "main": "Fringing fields",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Depends on current",
+    "Measured in farads",
+    "Decreases with turns"
+   ]
+  },
+  {
+   "id": "physics-c-em:prediction-or-consequence-of-maxwells-equations",
+   "prompt": "Name a prediction or consequence of Maxwell's equations.",
+   "topic": "Maxwell's Equations",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Electromagnetic waves",
+     "p": 0.18
+    },
+    {
+     "main": "Light is an EM wave",
+     "p": 0.15
+    },
+    {
+     "main": "Speed of light",
+     "p": 0.13
+    },
+    {
+     "main": "Radio waves",
+     "p": 0.11
+    },
+    {
+     "main": "Changing electric field makes magnetic field",
+     "p": 0.096
+    },
+    {
+     "main": "c equals 1 over square root of mu naught epsilon naught",
+     "p": 0.042
+    },
+    {
+     "main": "Displacement current",
+     "p": 0.038
+    },
+    {
+     "main": "Wave equation",
+     "p": 0.034
+    },
+    {
+     "main": "Fields perpendicular to each other",
+     "p": 0.03
+    },
+    {
+     "main": "No magnetic monopoles",
+     "p": 0.027
+    },
+    {
+     "main": "Poynting vector",
+     "p": 0.0021
+    },
+    {
+     "main": "Radiation pressure",
+     "p": 0.0018
+    },
+    {
+     "main": "Hertz's radio experiments",
+     "p": 0.0016
+    },
+    {
+     "main": "Charge conservation",
+     "p": 0.0014
+    },
+    {
+     "main": "Special relativity motivation",
+     "p": 0.0012
+    },
+    {
+     "main": "Electromagnetic momentum",
+     "p": 0.0011
+    },
+    {
+     "main": "Antennas",
+     "p": 0.00092
+    },
+    {
+     "main": "Polarization",
+     "p": 0.0008
+    },
+    {
+     "main": "Transverse waves",
+     "p": 0.00069
+    },
+    {
+     "main": "Microwave ovens",
+     "p": 0.0006
+    },
+    {
+     "main": "Unified electricity and magnetism",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Gravitational waves",
+    "Quantized charge",
+    "Quarks"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-in-gausss-law",
+   "prompt": "Name a quantity in Gauss's law.",
+   "topic": "Maxwell's Equations",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Electric flux",
+     "p": 0.18
+    },
+    {
+     "main": "Enclosed charge",
+     "p": 0.15
+    },
+    {
+     "main": "Epsilon naught",
+     "p": 0.13
+    },
+    {
+     "main": "Gaussian surface",
+     "p": 0.11
+    },
+    {
+     "main": "Electric field",
+     "p": 0.097
+    },
+    {
+     "main": "Closed surface integral",
+     "p": 0.042
+    },
+    {
+     "main": "Area vector",
+     "p": 0.038
+    },
+    {
+     "main": "Dot product E dot dA",
+     "p": 0.034
+    },
+    {
+     "main": "Charge density",
+     "p": 0.03
+    },
+    {
+     "main": "Symmetry",
+     "p": 0.027
+    },
+    {
+     "main": "Divergence",
+     "p": 0.0021
+    },
+    {
+     "main": "Normal vector",
+     "p": 0.0018
+    },
+    {
+     "main": "Flux through each face",
+     "p": 0.0016
+    },
+    {
+     "main": "Permittivity of free space",
+     "p": 0.0014
+    },
+    {
+     "main": "Volume charge density rho",
+     "p": 0.0012
+    },
+    {
+     "main": "Surface charge density sigma",
+     "p": 0.0011
+    },
+    {
+     "main": "Linear charge density lambda",
+     "p": 0.00092
+    },
+    {
+     "main": "Net flux",
+     "p": 0.0008
+    },
+    {
+     "main": "Outward normal",
+     "p": 0.0007
+    },
+    {
+     "main": "Point charge enclosed",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Magnetic flux",
+    "Current enclosed",
+    "Inductance"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-in-amperes-law",
+   "prompt": "Name a quantity in Ampère's law.",
+   "topic": "Maxwell's Equations",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Magnetic field",
+     "p": 0.18
+    },
+    {
+     "main": "Current enclosed",
+     "p": 0.15
+    },
+    {
+     "main": "Mu naught",
+     "p": 0.13
+    },
+    {
+     "main": "Amperian loop",
+     "p": 0.11
+    },
+    {
+     "main": "Line integral",
+     "p": 0.097
+    },
+    {
+     "main": "Closed path",
+     "p": 0.042
+    },
+    {
+     "main": "B dot dl",
+     "p": 0.038
+    },
+    {
+     "main": "Current density",
+     "p": 0.034
+    },
+    {
+     "main": "Displacement current",
+     "p": 0.03
+    },
+    {
+     "main": "Symmetry",
+     "p": 0.027
+    },
+    {
+     "main": "Permeability of free space",
+     "p": 0.0021
+    },
+    {
+     "main": "Turns per length",
+     "p": 0.0018
+    },
+    {
+     "main": "Right-hand rule for loop direction",
+     "p": 0.0016
+    },
+    {
+     "main": "Maxwell's correction",
+     "p": 0.0014
+    },
+    {
+     "main": "Curl of B",
+     "p": 0.0012
+    },
+    {
+     "main": "Free current",
+     "p": 0.0011
+    },
+    {
+     "main": "Bound current",
+     "p": 0.00092
+    },
+    {
+     "main": "Surface current",
+     "p": 0.0008
+    },
+    {
+     "main": "Total current through loop",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Electric flux only",
+    "Enclosed charge",
+    "Capacitance"
+   ]
+  },
+  {
+   "id": "physics-c-em:device-that-turns-electrical-energy-into-motion",
+   "prompt": "Name a device that turns electrical energy into motion.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Electric motor",
+     "p": 0.16
+    },
+    {
+     "main": "Fan",
+     "p": 0.13
+    },
+    {
+     "main": "Speaker",
+     "p": 0.12
+    },
+    {
+     "main": "Blender",
+     "p": 0.1
+    },
+    {
+     "main": "Electric car",
+     "p": 0.086
+    },
+    {
+     "main": "Drill",
+     "p": 0.074
+    },
+    {
+     "main": "Washing machine",
+     "p": 0.038
+    },
+    {
+     "main": "Vacuum cleaner",
+     "p": 0.033
+    },
+    {
+     "main": "Solenoid valve",
+     "p": 0.03
+    },
+    {
+     "main": "Relay",
+     "p": 0.027
+    },
+    {
+     "main": "Elevator",
+     "p": 0.024
+    },
+    {
+     "main": "Electric toothbrush",
+     "p": 0.021
+    },
+    {
+     "main": "Stepper motor",
+     "p": 0.0019
+    },
+    {
+     "main": "Servo",
+     "p": 0.0016
+    },
+    {
+     "main": "Linear motor",
+     "p": 0.0014
+    },
+    {
+     "main": "Maglev train",
+     "p": 0.0012
+    },
+    {
+     "main": "Rail gun",
+     "p": 0.0011
+    },
+    {
+     "main": "Loudspeaker coil",
+     "p": 0.00094
+    },
+    {
+     "main": "Piezo buzzer",
+     "p": 0.00082
+    },
+    {
+     "main": "Hard drive actuator",
+     "p": 0.00071
+    },
+    {
+     "main": "Galvanometer needle",
+     "p": 0.00062
+    },
+    {
+     "main": "Electric bike",
+     "p": 0.00054
+    },
+    {
+     "main": "Garage door opener",
+     "p": 0.00047
+    },
+    {
+     "main": "Electric locomotive",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Battery",
+    "Solar panel",
+    "Generator"
+   ]
+  },
+  {
+   "id": "physics-c-em:device-that-turns-motion-into-electrical-energy",
+   "prompt": "Name a device that turns motion into electrical energy.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Generator",
+     "p": 0.16
+    },
+    {
+     "main": "Wind turbine",
+     "p": 0.13
+    },
+    {
+     "main": "Alternator",
+     "p": 0.12
+    },
+    {
+     "main": "Dynamo",
+     "p": 0.1
+    },
+    {
+     "main": "Hydroelectric turbine",
+     "p": 0.086
+    },
+    {
+     "main": "Microphone",
+     "p": 0.074
+    },
+    {
+     "main": "Bicycle dynamo",
+     "p": 0.038
+    },
+    {
+     "main": "Shake flashlight",
+     "p": 0.033
+    },
+    {
+     "main": "Regenerative braking",
+     "p": 0.03
+    },
+    {
+     "main": "Hand-crank radio",
+     "p": 0.027
+    },
+    {
+     "main": "Tidal generator",
+     "p": 0.024
+    },
+    {
+     "main": "Steam turbine",
+     "p": 0.021
+    },
+    {
+     "main": "Piezoelectric sensor",
+     "p": 0.0019
+    },
+    {
+     "main": "Electric guitar pickup",
+     "p": 0.0016
+    },
+    {
+     "main": "Moving-coil microphone",
+     "p": 0.0014
+    },
+    {
+     "main": "Seismometer coil",
+     "p": 0.0012
+    },
+    {
+     "main": "Self-winding watch",
+     "p": 0.0011
+    },
+    {
+     "main": "Kinetic floor tiles",
+     "p": 0.00094
+    },
+    {
+     "main": "Wave energy buoy",
+     "p": 0.00082
+    },
+    {
+     "main": "Phonograph cartridge",
+     "p": 0.00071
+    },
+    {
+     "main": "Tachogenerator",
+     "p": 0.00062
+    },
+    {
+     "main": "Faraday disk",
+     "p": 0.00054
+    },
+    {
+     "main": "Wireless doorbell button",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Motor",
+    "Light bulb",
+    "Heater"
+   ]
+  },
+  {
+   "id": "physics-c-em:everyday-use-of-electromagnets",
+   "prompt": "Name an everyday use of electromagnets.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Doorbell",
+     "p": 0.16
+    },
+    {
+     "main": "Junkyard crane",
+     "p": 0.13
+    },
+    {
+     "main": "MRI machine",
+     "p": 0.12
+    },
+    {
+     "main": "Speaker",
+     "p": 0.1
+    },
+    {
+     "main": "Relay",
+     "p": 0.086
+    },
+    {
+     "main": "Electric lock",
+     "p": 0.074
+    },
+    {
+     "main": "Maglev train",
+     "p": 0.038
+    },
+    {
+     "main": "Circuit breaker",
+     "p": 0.033
+    },
+    {
+     "main": "Solenoid",
+     "p": 0.03
+    },
+    {
+     "main": "Particle accelerator",
+     "p": 0.027
+    },
+    {
+     "main": "Hard drive",
+     "p": 0.024
+    },
+    {
+     "main": "Electric motor",
+     "p": 0.021
+    },
+    {
+     "main": "Tape recorder head",
+     "p": 0.0019
+    },
+    {
+     "main": "Magnetic separator",
+     "p": 0.0016
+    },
+    {
+     "main": "Cyclotron",
+     "p": 0.0014
+    },
+    {
+     "main": "Tokamak",
+     "p": 0.0012
+    },
+    {
+     "main": "Induction cooktop",
+     "p": 0.0011
+    },
+    {
+     "main": "Vending machine coin validator",
+     "p": 0.00094
+    },
+    {
+     "main": "Pinball flippers",
+     "p": 0.00082
+    },
+    {
+     "main": "Railgun",
+     "p": 0.00071
+    },
+    {
+     "main": "Electromagnetic brake",
+     "p": 0.00062
+    },
+    {
+     "main": "Car starter solenoid",
+     "p": 0.00054
+    },
+    {
+     "main": "Telegraph sounder",
+     "p": 0.00047
+    },
+    {
+     "main": "CRT deflection coils",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Fridge magnet",
+    "Compass needle",
+    "Lodestone"
+   ]
+  },
+  {
+   "id": "physics-c-em:household-item-that-uses-static-electricity-or",
+   "prompt": "Name a household item that uses static electricity or electric fields.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Photocopier",
+     "p": 0.16
+    },
+    {
+     "main": "Laser printer",
+     "p": 0.13
+    },
+    {
+     "main": "Air purifier",
+     "p": 0.12
+    },
+    {
+     "main": "Touchscreen",
+     "p": 0.1
+    },
+    {
+     "main": "Dryer sheet",
+     "p": 0.086
+    },
+    {
+     "main": "Lint roller",
+     "p": 0.074
+    },
+    {
+     "main": "Electrostatic precipitator",
+     "p": 0.038
+    },
+    {
+     "main": "Spray painting",
+     "p": 0.033
+    },
+    {
+     "main": "Microphone",
+     "p": 0.03
+    },
+    {
+     "main": "Plastic wrap cling",
+     "p": 0.027
+    },
+    {
+     "main": "Dust cloth",
+     "p": 0.024
+    },
+    {
+     "main": "Smoke detector",
+     "p": 0.021
+    },
+    {
+     "main": "Capacitive stylus",
+     "p": 0.0019
+    },
+    {
+     "main": "Electret microphone",
+     "p": 0.0016
+    },
+    {
+     "main": "Inkjet printer droplet steering",
+     "p": 0.0014
+    },
+    {
+     "main": "Van de Graaff demo",
+     "p": 0.0012
+    },
+    {
+     "main": "Static shock mat",
+     "p": 0.0011
+    },
+    {
+     "main": "Electrostatic speaker",
+     "p": 0.00094
+    },
+    {
+     "main": "Powder coating",
+     "p": 0.00082
+    },
+    {
+     "main": "Ionic hair dryer",
+     "p": 0.00071
+    },
+    {
+     "main": "Swiffer duster",
+     "p": 0.00062
+    },
+    {
+     "main": "Paint sprayer",
+     "p": 0.00054
+    },
+    {
+     "main": "Static wrist strap",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Fridge magnet",
+    "Gas stove",
+    "Hammer"
+   ]
+  },
+  {
+   "id": "physics-c-em:electrical-safety-device-or-rule",
+   "prompt": "Name an electrical safety device or rule.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Fuse",
+     "p": 0.16
+    },
+    {
+     "main": "Circuit breaker",
+     "p": 0.13
+    },
+    {
+     "main": "Ground wire",
+     "p": 0.12
+    },
+    {
+     "main": "GFCI outlet",
+     "p": 0.1
+    },
+    {
+     "main": "Don't use water near outlets",
+     "p": 0.086
+    },
+    {
+     "main": "Insulated wire",
+     "p": 0.074
+    },
+    {
+     "main": "Three-prong plug",
+     "p": 0.038
+    },
+    {
+     "main": "Surge protector",
+     "p": 0.033
+    },
+    {
+     "main": "Lightning rod",
+     "p": 0.03
+    },
+    {
+     "main": "Rubber gloves",
+     "p": 0.027
+    },
+    {
+     "main": "Don't overload outlets",
+     "p": 0.024
+    },
+    {
+     "main": "Faraday cage",
+     "p": 0.021
+    },
+    {
+     "main": "AFCI breaker",
+     "p": 0.0019
+    },
+    {
+     "main": "Double insulation",
+     "p": 0.0016
+    },
+    {
+     "main": "Lockout tagout",
+     "p": 0.0014
+    },
+    {
+     "main": "Polarized plug",
+     "p": 0.0012
+    },
+    {
+     "main": "Grounding strap",
+     "p": 0.0011
+    },
+    {
+     "main": "Residual current device",
+     "p": 0.00094
+    },
+    {
+     "main": "Isolation transformer",
+     "p": 0.00082
+    },
+    {
+     "main": "Voltage tester",
+     "p": 0.00071
+    },
+    {
+     "main": "Bonding",
+     "p": 0.00062
+    },
+    {
+     "main": "Equipotential bonding",
+     "p": 0.00054
+    },
+    {
+     "main": "Fiberglass ladder",
+     "p": 0.00047
+    },
+    {
+     "main": "Discharging capacitors",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Wet hands",
+    "Metal ladder near power lines",
+    "Pennies in fuse box"
+   ]
+  },
+  {
+   "id": "physics-c-em:medical-device-or-technique-that-uses-electricity",
+   "prompt": "Name a medical device or technique that uses electricity or magnetism.",
+   "topic": "Applications",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "MRI",
+     "p": 0.16
+    },
+    {
+     "main": "Defibrillator",
+     "p": 0.13
+    },
+    {
+     "main": "Pacemaker",
+     "p": 0.12
+    },
+    {
+     "main": "ECG",
+     "aliases": [
+      "EKG"
+     ],
+     "p": 0.1
+    },
+    {
+     "main": "X-ray machine",
+     "p": 0.086
+    },
+    {
+     "main": "EEG",
+     "p": 0.074
+    },
+    {
+     "main": "TENS unit",
+     "p": 0.038
+    },
+    {
+     "main": "Cochlear implant",
+     "p": 0.033
+    },
+    {
+     "main": "Electrosurgery",
+     "p": 0.03
+    },
+    {
+     "main": "Hearing aid",
+     "p": 0.027
+    },
+    {
+     "main": "Deep brain stimulation",
+     "p": 0.024
+    },
+    {
+     "main": "Transcranial magnetic stimulation",
+     "p": 0.021
+    },
+    {
+     "main": "Magnetoencephalography",
+     "p": 0.0019
+    },
+    {
+     "main": "Bioelectrical impedance",
+     "p": 0.0016
+    },
+    {
+     "main": "Electromyography",
+     "p": 0.0014
+    },
+    {
+     "main": "Cyclotron for isotopes",
+     "p": 0.0012
+    },
+    {
+     "main": "Proton therapy",
+     "p": 0.0011
+    },
+    {
+     "main": "Nerve conduction study",
+     "p": 0.00094
+    },
+    {
+     "main": "Electroconvulsive therapy",
+     "p": 0.00082
+    },
+    {
+     "main": "Cardiac ablation",
+     "p": 0.00071
+    },
+    {
+     "main": "Insulin pump",
+     "p": 0.00062
+    },
+    {
+     "main": "Magnetic hyperthermia",
+     "p": 0.00054
+    },
+    {
+     "main": "Capsule endoscope",
+     "p": 0.00047
+    },
+    {
+     "main": "Defibrillator vest",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Stethoscope",
+    "Thermometer",
+    "Scalpel"
+   ]
+  },
+  {
+   "id": "physics-c-em:natural-phenomenon-involving-electricity-or-magnetism",
+   "prompt": "Name a natural phenomenon involving electricity or magnetism.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Lightning",
+     "p": 0.16
+    },
+    {
+     "main": "Aurora",
+     "p": 0.13
+    },
+    {
+     "main": "Static shock",
+     "p": 0.12
+    },
+    {
+     "main": "Earth's magnetic field",
+     "p": 0.1
+    },
+    {
+     "main": "St. Elmo's fire",
+     "p": 0.086
+    },
+    {
+     "main": "Electric eel",
+     "p": 0.074
+    },
+    {
+     "main": "Thunder",
+     "p": 0.038
+    },
+    {
+     "main": "Sprites",
+     "p": 0.033
+    },
+    {
+     "main": "Ball lightning",
+     "p": 0.03
+    },
+    {
+     "main": "Nerve impulses",
+     "p": 0.027
+    },
+    {
+     "main": "Magnetic storms",
+     "p": 0.024
+    },
+    {
+     "main": "Solar flares",
+     "p": 0.021
+    },
+    {
+     "main": "Bird navigation",
+     "p": 0.0019
+    },
+    {
+     "main": "Shark electroreception",
+     "p": 0.0016
+    },
+    {
+     "main": "Platypus bill sensing",
+     "p": 0.0014
+    },
+    {
+     "main": "Magnetotactic bacteria",
+     "p": 0.0012
+    },
+    {
+     "main": "Lodestone",
+     "p": 0.0011
+    },
+    {
+     "main": "Volcanic lightning",
+     "p": 0.00094
+    },
+    {
+     "main": "Earthquake lights",
+     "p": 0.00082
+    },
+    {
+     "main": "Van Allen belts",
+     "p": 0.00071
+    },
+    {
+     "main": "Fulgurite",
+     "p": 0.00062
+    },
+    {
+     "main": "Electric fish",
+     "p": 0.00054
+    },
+    {
+     "main": "Pulsar beams",
+     "p": 0.00047
+    },
+    {
+     "main": "Bee static pollen",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Rainbow",
+    "Tide",
+    "Echo"
+   ]
+  },
+  {
+   "id": "physics-c-em:part-of-the-electromagnetic-spectrum-and-a",
+   "prompt": "Name a part of the electromagnetic spectrum and a use for it.",
+   "topic": "Electromagnetic Waves",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Radio waves",
+     "p": 0.16
+    },
+    {
+     "main": "Microwaves",
+     "p": 0.13
+    },
+    {
+     "main": "Infrared",
+     "p": 0.12
+    },
+    {
+     "main": "Visible light",
+     "p": 0.1
+    },
+    {
+     "main": "Ultraviolet",
+     "p": 0.086
+    },
+    {
+     "main": "X-rays",
+     "p": 0.074
+    },
+    {
+     "main": "Gamma rays",
+     "p": 0.038
+    },
+    {
+     "main": "Television signals",
+     "p": 0.033
+    },
+    {
+     "main": "Cell phone signals",
+     "p": 0.03
+    },
+    {
+     "main": "Remote controls",
+     "p": 0.026
+    },
+    {
+     "main": "Medical imaging",
+     "p": 0.024
+    },
+    {
+     "main": "Sunburn",
+     "p": 0.021
+    },
+    {
+     "main": "Terahertz",
+     "p": 0.0019
+    },
+    {
+     "main": "Radar",
+     "p": 0.0016
+    },
+    {
+     "main": "Wi-Fi",
+     "p": 0.0014
+    },
+    {
+     "main": "Night vision",
+     "p": 0.0012
+    },
+    {
+     "main": "Sterilization",
+     "p": 0.0011
+    },
+    {
+     "main": "Cancer treatment",
+     "p": 0.00094
+    },
+    {
+     "main": "Thermal cameras",
+     "p": 0.00081
+    },
+    {
+     "main": "Fiber optics",
+     "p": 0.00071
+    },
+    {
+     "main": "Black lights",
+     "p": 0.00062
+    },
+    {
+     "main": "Airport scanners",
+     "p": 0.00054
+    },
+    {
+     "main": "Cosmic microwave background",
+     "p": 0.00047
+    },
+    {
+     "main": "Bluetooth",
+     "p": 0.00041
+    },
+    {
+     "main": "GPS signals",
+     "p": 0.00035
+    }
+   ],
+   "decoys": [
+    "Sound waves",
+    "Ultrasound",
+    "Seismic waves"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-that-describes-an-electromagnetic-wave",
+   "prompt": "Name a quantity that describes an electromagnetic wave.",
+   "topic": "Electromagnetic Waves",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Wavelength",
+     "p": 0.16
+    },
+    {
+     "main": "Frequency",
+     "p": 0.13
+    },
+    {
+     "main": "Speed of light",
+     "p": 0.12
+    },
+    {
+     "main": "Amplitude",
+     "p": 0.1
+    },
+    {
+     "main": "Energy",
+     "p": 0.086
+    },
+    {
+     "main": "Intensity",
+     "p": 0.074
+    },
+    {
+     "main": "Polarization",
+     "p": 0.038
+    },
+    {
+     "main": "Period",
+     "p": 0.033
+    },
+    {
+     "main": "Wave number",
+     "p": 0.03
+    },
+    {
+     "main": "Electric field amplitude",
+     "p": 0.027
+    },
+    {
+     "main": "Magnetic field amplitude",
+     "p": 0.024
+    },
+    {
+     "main": "Phase",
+     "p": 0.021
+    },
+    {
+     "main": "Poynting vector",
+     "p": 0.0019
+    },
+    {
+     "main": "Radiation pressure",
+     "p": 0.0016
+    },
+    {
+     "main": "Photon energy",
+     "p": 0.0014
+    },
+    {
+     "main": "Angular frequency",
+     "p": 0.0012
+    },
+    {
+     "main": "E equals cB",
+     "p": 0.0011
+    },
+    {
+     "main": "Momentum density",
+     "p": 0.00094
+    },
+    {
+     "main": "Irradiance",
+     "p": 0.00082
+    },
+    {
+     "main": "Propagation direction",
+     "p": 0.00071
+    },
+    {
+     "main": "Index of refraction",
+     "p": 0.00062
+    },
+    {
+     "main": "Spectral line",
+     "p": 0.00054
+    }
+   ],
+   "decoys": [
+    "Mass",
+    "Charge",
+    "Volume"
+   ]
+  },
+  {
+   "id": "physics-c-em:way-electromagnetic-waves-are-produced",
+   "prompt": "Name a way electromagnetic waves are produced.",
+   "topic": "Electromagnetic Waves",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Accelerating charges",
+     "p": 0.18
+    },
+    {
+     "main": "Antenna",
+     "p": 0.15
+    },
+    {
+     "main": "Oscillating current",
+     "p": 0.13
+    },
+    {
+     "main": "Hot objects glow",
+     "p": 0.11
+    },
+    {
+     "main": "Electrons changing energy levels",
+     "p": 0.096
+    },
+    {
+     "main": "Blackbody radiation",
+     "p": 0.042
+    },
+    {
+     "main": "Lasers",
+     "p": 0.038
+    },
+    {
+     "main": "Synchrotron radiation",
+     "p": 0.034
+    },
+    {
+     "main": "Radioactive decay",
+     "p": 0.03
+    },
+    {
+     "main": "Bremsstrahlung",
+     "p": 0.027
+    },
+    {
+     "main": "Magnetron",
+     "p": 0.0021
+    },
+    {
+     "main": "Klystron",
+     "p": 0.0018
+    },
+    {
+     "main": "LED recombination",
+     "p": 0.0016
+    },
+    {
+     "main": "Cyclotron radiation",
+     "p": 0.0014
+    },
+    {
+     "main": "Spark gap",
+     "p": 0.0012
+    },
+    {
+     "main": "Dipole antenna",
+     "p": 0.0011
+    },
+    {
+     "main": "Free electron laser",
+     "p": 0.00092
+    },
+    {
+     "main": "Fluorescence",
+     "p": 0.0008
+    },
+    {
+     "main": "Phosphorescence",
+     "p": 0.00069
+    },
+    {
+     "main": "Annihilation",
+     "p": 0.0006
+    },
+    {
+     "main": "Cherenkov radiation",
+     "p": 0.00053
+    },
+    {
+     "main": "Maser",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Vibrating drum",
+    "Speaker cone sound",
+    "Ocean waves"
+   ]
+  },
+  {
+   "id": "physics-c-em:famous-experiment-in-electricity-and-magnetism",
+   "prompt": "Name a famous experiment in electricity and magnetism.",
+   "topic": "History of Physics",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Franklin's kite",
+     "p": 0.16
+    },
+    {
+     "main": "Oersted's compass",
+     "p": 0.13
+    },
+    {
+     "main": "Faraday's induction",
+     "p": 0.12
+    },
+    {
+     "main": "Millikan oil drop",
+     "p": 0.1
+    },
+    {
+     "main": "Thomson cathode ray tube",
+     "p": 0.086
+    },
+    {
+     "main": "Coulomb's torsion balance",
+     "p": 0.074
+    },
+    {
+     "main": "Hertz radio waves",
+     "p": 0.038
+    },
+    {
+     "main": "Volta's pile",
+     "p": 0.033
+    },
+    {
+     "main": "Galvani's frog legs",
+     "p": 0.03
+    },
+    {
+     "main": "Ampère's parallel wires",
+     "p": 0.027
+    },
+    {
+     "main": "Leyden jar shock",
+     "p": 0.024
+    },
+    {
+     "main": "Rutherford gold foil",
+     "p": 0.021
+    },
+    {
+     "main": "Michelson-Morley",
+     "p": 0.0019
+    },
+    {
+     "main": "Faraday ice pail",
+     "p": 0.0016
+    },
+    {
+     "main": "Cavendish electrostatic",
+     "p": 0.0014
+    },
+    {
+     "main": "Rowland disk",
+     "p": 0.0012
+    },
+    {
+     "main": "Stern-Gerlach",
+     "p": 0.0011
+    },
+    {
+     "main": "Zeeman effect",
+     "p": 0.00094
+    },
+    {
+     "main": "Hall effect discovery",
+     "p": 0.00082
+    },
+    {
+     "main": "Davy arc lamp",
+     "p": 0.00071
+    },
+    {
+     "main": "Tesla coil demos",
+     "p": 0.00062
+    },
+    {
+     "main": "Faraday's disk",
+     "p": 0.00054
+    },
+    {
+     "main": "Gilbert's terrella",
+     "p": 0.00047
+    },
+    {
+     "main": "Aharonov-Bohm",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Newton's apple",
+    "Mendel's peas",
+    "Pavlov's dogs"
+   ]
+  },
+  {
+   "id": "physics-c-em:inventor-or-engineer-known-for-electrical-technology",
+   "prompt": "Name an inventor or engineer known for electrical technology.",
+   "topic": "History of Physics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Thomas Edison",
+     "p": 0.16
+    },
+    {
+     "main": "Nikola Tesla",
+     "p": 0.13
+    },
+    {
+     "main": "Alessandro Volta",
+     "p": 0.12
+    },
+    {
+     "main": "Benjamin Franklin",
+     "p": 0.1
+    },
+    {
+     "main": "Michael Faraday",
+     "p": 0.086
+    },
+    {
+     "main": "George Westinghouse",
+     "p": 0.074
+    },
+    {
+     "main": "Alexander Graham Bell",
+     "p": 0.038
+    },
+    {
+     "main": "Samuel Morse",
+     "p": 0.033
+    },
+    {
+     "main": "Guglielmo Marconi",
+     "p": 0.03
+    },
+    {
+     "main": "Joseph Henry",
+     "p": 0.027
+    },
+    {
+     "main": "William Sturgeon",
+     "p": 0.024
+    },
+    {
+     "main": "Charles Steinmetz",
+     "p": 0.021
+    },
+    {
+     "main": "Lee de Forest",
+     "p": 0.0019
+    },
+    {
+     "main": "John Bardeen",
+     "p": 0.0016
+    },
+    {
+     "main": "William Shockley",
+     "p": 0.0014
+    },
+    {
+     "main": "Walter Brattain",
+     "p": 0.0012
+    },
+    {
+     "main": "Jack Kilby",
+     "p": 0.0011
+    },
+    {
+     "main": "Robert Noyce",
+     "p": 0.00094
+    },
+    {
+     "main": "Zénobe Gramme",
+     "p": 0.00082
+    },
+    {
+     "main": "Werner von Siemens",
+     "p": 0.00071
+    },
+    {
+     "main": "Hedy Lamarr",
+     "p": 0.00062
+    },
+    {
+     "main": "Edwin Armstrong",
+     "p": 0.00054
+    },
+    {
+     "main": "Philo Farnsworth",
+     "p": 0.00047
+    },
+    {
+     "main": "Lewis Latimer",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Isaac Newton",
+    "Charles Darwin",
+    "Albert Einstein"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-the-war-of-the-currents",
+   "prompt": "Name a fact about the War of the Currents.",
+   "topic": "History of Physics",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "AC versus DC",
+     "p": 0.18
+    },
+    {
+     "main": "Edison favored DC",
+     "p": 0.15
+    },
+    {
+     "main": "Tesla favored AC",
+     "p": 0.13
+    },
+    {
+     "main": "Westinghouse backed AC",
+     "p": 0.11
+    },
+    {
+     "main": "AC won",
+     "p": 0.097
+    },
+    {
+     "main": "Transformers made AC better",
+     "p": 0.042
+    },
+    {
+     "main": "Long-distance transmission",
+     "p": 0.038
+    },
+    {
+     "main": "Electric chair",
+     "p": 0.034
+    },
+    {
+     "main": "Niagara Falls power plant",
+     "p": 0.03
+    },
+    {
+     "main": "1880s and 1890s",
+     "p": 0.027
+    },
+    {
+     "main": "Topsy the elephant myth",
+     "p": 0.0021
+    },
+    {
+     "main": "Harold Brown",
+     "p": 0.0018
+    },
+    {
+     "main": "Chicago World's Fair lighting",
+     "p": 0.0016
+    },
+    {
+     "main": "General Electric formed",
+     "p": 0.0014
+    },
+    {
+     "main": "Edison's DC stations",
+     "p": 0.0012
+    },
+    {
+     "main": "AC high voltage dangers campaign",
+     "p": 0.0011
+    },
+    {
+     "main": "Polyphase motor",
+     "p": 0.00092
+    },
+    {
+     "main": "Rotating magnetic field",
+     "p": 0.0008
+    },
+    {
+     "main": "HVDC today",
+     "p": 0.0007
+    }
+   ],
+   "decoys": [
+    "Franklin vs Faraday",
+    "Gas vs coal",
+    "Newton vs Leibniz"
+   ]
+  },
+  {
+   "id": "physics-c-em:prefix-and-e-and-m-quantity-you",
+   "prompt": "Name a prefix and E&M quantity you might see together.",
+   "topic": "Units",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Microfarad",
+     "p": 0.16
+    },
+    {
+     "main": "Kilovolt",
+     "p": 0.13
+    },
+    {
+     "main": "Milliamp",
+     "p": 0.12
+    },
+    {
+     "main": "Megohm",
+     "p": 0.1
+    },
+    {
+     "main": "Kilowatt",
+     "p": 0.086
+    },
+    {
+     "main": "Picofarad",
+     "p": 0.074
+    },
+    {
+     "main": "Nanocoulomb",
+     "p": 0.038
+    },
+    {
+     "main": "Microcoulomb",
+     "p": 0.033
+    },
+    {
+     "main": "Millihenry",
+     "p": 0.03
+    },
+    {
+     "main": "Millitesla",
+     "p": 0.027
+    },
+    {
+     "main": "Microtesla",
+     "p": 0.024
+    },
+    {
+     "main": "Kiloohm",
+     "p": 0.021
+    },
+    {
+     "main": "Gigawatt",
+     "p": 0.0019
+    },
+    {
+     "main": "Nanofarad",
+     "p": 0.0016
+    },
+    {
+     "main": "Microhenry",
+     "p": 0.0014
+    },
+    {
+     "main": "Megavolt",
+     "p": 0.0012
+    },
+    {
+     "main": "Gauss",
+     "p": 0.0011
+    },
+    {
+     "main": "Microampere",
+     "p": 0.00094
+    },
+    {
+     "main": "Terawatt-hour",
+     "p": 0.00082
+    },
+    {
+     "main": "Milliwatt",
+     "p": 0.00071
+    },
+    {
+     "main": "Kilowatt-hour",
+     "p": 0.00062
+    },
+    {
+     "main": "Microvolt",
+     "p": 0.00054
+    },
+    {
+     "main": "Nanotesla",
+     "p": 0.00047
+    },
+    {
+     "main": "Picocoulomb",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Kilogram",
+    "Millimeter",
+    "Centimeter"
+   ]
+  },
+  {
+   "id": "physics-c-em:component-found-inside-a-computer-or-phone",
+   "prompt": "Name a component found inside a computer or phone that relies on E&M.",
+   "topic": "Units",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Battery",
+     "p": 0.16
+    },
+    {
+     "main": "Transistor",
+     "p": 0.13
+    },
+    {
+     "main": "Capacitor",
+     "p": 0.12
+    },
+    {
+     "main": "Speaker",
+     "p": 0.1
+    },
+    {
+     "main": "Microphone",
+     "p": 0.086
+    },
+    {
+     "main": "Touchscreen",
+     "p": 0.074
+    },
+    {
+     "main": "Hard drive",
+     "p": 0.038
+    },
+    {
+     "main": "Processor",
+     "p": 0.033
+    },
+    {
+     "main": "Antenna",
+     "p": 0.03
+    },
+    {
+     "main": "Vibration motor",
+     "p": 0.027
+    },
+    {
+     "main": "Charging coil",
+     "p": 0.024
+    },
+    {
+     "main": "Resistor",
+     "p": 0.021
+    },
+    {
+     "main": "Hall effect sensor",
+     "p": 0.0019
+    },
+    {
+     "main": "Magnetometer compass",
+     "p": 0.0016
+    },
+    {
+     "main": "Inductor",
+     "p": 0.0014
+    },
+    {
+     "main": "Voltage regulator",
+     "p": 0.0012
+    },
+    {
+     "main": "Flash memory",
+     "p": 0.0011
+    },
+    {
+     "main": "Crystal oscillator",
+     "p": 0.00094
+    },
+    {
+     "main": "LED backlight",
+     "p": 0.00082
+    },
+    {
+     "main": "Electromagnetic shielding",
+     "p": 0.00071
+    },
+    {
+     "main": "Accelerometer",
+     "p": 0.00062
+    },
+    {
+     "main": "Piezo buzzer",
+     "p": 0.00054
+    },
+    {
+     "main": "Fuse",
+     "p": 0.00047
+    },
+    {
+     "main": "Diode",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Glass case alone",
+    "Rubber feet",
+    "Paint"
+   ]
+  },
+  {
+   "id": "physics-c-em:step-in-measuring-current-or-voltage-correctly",
+   "prompt": "Name a step in measuring current or voltage correctly.",
+   "topic": "Lab Skills",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Ammeter in series",
+     "p": 0.18
+    },
+    {
+     "main": "Voltmeter in parallel",
+     "p": 0.16
+    },
+    {
+     "main": "Choose the right range",
+     "p": 0.13
+    },
+    {
+     "main": "Check polarity",
+     "p": 0.12
+    },
+    {
+     "main": "Zero the meter",
+     "p": 0.1
+    },
+    {
+     "main": "Start on the highest range",
+     "p": 0.044
+    },
+    {
+     "main": "Turn off power before connecting",
+     "p": 0.039
+    },
+    {
+     "main": "Use a multimeter",
+     "p": 0.035
+    },
+    {
+     "main": "Read the scale carefully",
+     "p": 0.031
+    },
+    {
+     "main": "Ammeter has low resistance",
+     "p": 0.0022
+    },
+    {
+     "main": "Voltmeter has high resistance",
+     "p": 0.0019
+    },
+    {
+     "main": "Avoid parallax",
+     "p": 0.0017
+    },
+    {
+     "main": "Record uncertainty",
+     "p": 0.0014
+    },
+    {
+     "main": "Use four-wire measurement",
+     "p": 0.0013
+    },
+    {
+     "main": "Let readings settle",
+     "p": 0.0011
+    },
+    {
+     "main": "Check the fuse",
+     "p": 0.00095
+    },
+    {
+     "main": "Don't measure resistance in a live circuit",
+     "p": 0.00083
+    },
+    {
+     "main": "Use probes properly",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Ammeter in parallel",
+    "Voltmeter in series",
+    "Lick the battery"
+   ]
+  },
+  {
+   "id": "physics-c-em:graph-you-might-make-in-an-e",
+   "prompt": "Name a graph you might make in an E&M lab and what its slope means.",
+   "topic": "Lab Skills",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Voltage versus current gives resistance",
+     "p": 0.21
+    },
+    {
+     "main": "Charge versus voltage gives capacitance",
+     "p": 0.18
+    },
+    {
+     "main": "ln V versus time gives minus 1 over RC",
+     "p": 0.15
+    },
+    {
+     "main": "EMF versus rate of flux change",
+     "p": 0.13
+    },
+    {
+     "main": "B versus current gives mu naught n",
+     "p": 0.05
+    },
+    {
+     "main": "Force versus current gives BL",
+     "p": 0.044
+    },
+    {
+     "main": "Field versus 1 over r",
+     "p": 0.039
+    },
+    {
+     "main": "Resistance versus length gives resistivity over area",
+     "p": 0.035
+    },
+    {
+     "main": "Period squared versus mass in a cyclotron",
+     "p": 0.0025
+    },
+    {
+     "main": "Radius versus speed in a mass spectrometer",
+     "p": 0.0022
+    },
+    {
+     "main": "Power versus current squared",
+     "p": 0.0019
+    },
+    {
+     "main": "Terminal voltage versus current gives internal resistance",
+     "p": 0.0016
+    },
+    {
+     "main": "Flux versus time",
+     "p": 0.0014
+    },
+    {
+     "main": "Induced current versus speed",
+     "p": 0.0012
+    },
+    {
+     "main": "Hall voltage versus field",
+     "p": 0.0011
+    },
+    {
+     "main": "Capacitance versus 1 over separation",
+     "p": 0.00094
+    }
+   ],
+   "decoys": [
+    "Pie chart of currents",
+    "Histogram of voltages",
+    "Bar graph of colors"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-charge-distribution-on-a-conductor",
+   "prompt": "Name a fact about charge distribution on a conductor.",
+   "topic": "Electric Fields",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Charge sits on the surface",
+     "p": 0.18
+    },
+    {
+     "main": "Field inside is zero",
+     "p": 0.16
+    },
+    {
+     "main": "Charge concentrates at sharp points",
+     "p": 0.13
+    },
+    {
+     "main": "Field is perpendicular to the surface",
+     "p": 0.12
+    },
+    {
+     "main": "Surface is equipotential",
+     "p": 0.1
+    },
+    {
+     "main": "Lightning rods use sharp points",
+     "p": 0.044
+    },
+    {
+     "main": "Faraday cage",
+     "p": 0.039
+    },
+    {
+     "main": "Induced charges",
+     "p": 0.035
+    },
+    {
+     "main": "Grounding removes charge",
+     "p": 0.031
+    },
+    {
+     "main": "Surface charge density sigma",
+     "p": 0.0022
+    },
+    {
+     "main": "E equals sigma over epsilon naught just outside",
+     "p": 0.0019
+    },
+    {
+     "main": "Corona discharge at points",
+     "p": 0.0017
+    },
+    {
+     "main": "Cavity shielding",
+     "p": 0.0014
+    },
+    {
+     "main": "Charge on inner surface of a shell",
+     "p": 0.0013
+    },
+    {
+     "main": "Electrostatic shielding",
+     "p": 0.0011
+    },
+    {
+     "main": "Image charges",
+     "p": 0.00095
+    },
+    {
+     "main": "Car protects from lightning",
+     "p": 0.00083
+    },
+    {
+     "main": "Shielded cables",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Charge spreads through the volume",
+    "Field inside is maximum",
+    "Field parallel to surface"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-uniform-electric-field",
+   "prompt": "Name a fact about a uniform electric field.",
+   "topic": "Electric Fields",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Between parallel plates",
+     "p": 0.18
+    },
+    {
+     "main": "Same strength everywhere",
+     "p": 0.16
+    },
+    {
+     "main": "E equals V over d",
+     "p": 0.13
+    },
+    {
+     "main": "Field lines are parallel",
+     "p": 0.12
+    },
+    {
+     "main": "Constant force on a charge",
+     "p": 0.1
+    },
+    {
+     "main": "Equally spaced lines",
+     "p": 0.044
+    },
+    {
+     "main": "Charge moves like a projectile",
+     "p": 0.039
+    },
+    {
+     "main": "Equipotentials are planes",
+     "p": 0.035
+    },
+    {
+     "main": "Potential changes linearly",
+     "p": 0.031
+    },
+    {
+     "main": "Cathode ray deflection",
+     "p": 0.0022
+    },
+    {
+     "main": "Millikan oil drop",
+     "p": 0.0019
+    },
+    {
+     "main": "Inkjet printers",
+     "p": 0.0017
+    },
+    {
+     "main": "Electron gun",
+     "p": 0.0014
+    },
+    {
+     "main": "Linear accelerator",
+     "p": 0.0013
+    },
+    {
+     "main": "Work equals qEd",
+     "p": 0.0011
+    },
+    {
+     "main": "Edge effects ignored",
+     "p": 0.00095
+    },
+    {
+     "main": "Infinite sheet approximation",
+     "p": 0.00083
+    },
+    {
+     "main": "Sigma over epsilon naught between plates",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Around a point charge",
+    "Falls off with distance",
+    "Field lines radiate"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-an-insulating-nonconducting-charged-sphere",
+   "prompt": "Name a fact about an insulating (nonconducting) charged sphere.",
+   "topic": "Electric Fields",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Field grows linearly inside",
+     "p": 0.18
+    },
+    {
+     "main": "Field outside like a point charge",
+     "p": 0.16
+    },
+    {
+     "main": "Uniform volume charge density",
+     "p": 0.13
+    },
+    {
+     "main": "Gauss's law finds the field",
+     "p": 0.12
+    },
+    {
+     "main": "Field maximum at the surface",
+     "p": 0.1
+    },
+    {
+     "main": "Enclosed charge proportional to r cubed",
+     "p": 0.044
+    },
+    {
+     "main": "Potential maximum at the center",
+     "p": 0.039
+    },
+    {
+     "main": "Charge does not move",
+     "p": 0.035
+    },
+    {
+     "main": "Rho times volume",
+     "p": 0.031
+    },
+    {
+     "main": "E equals kQr over R cubed inside",
+     "p": 0.0022
+    },
+    {
+     "main": "Continuous field at surface",
+     "p": 0.0019
+    },
+    {
+     "main": "Nonuniform density versions",
+     "p": 0.0017
+    },
+    {
+     "main": "Potential inside quadratic",
+     "p": 0.0014
+    },
+    {
+     "main": "Charge density rho of r",
+     "p": 0.0013
+    },
+    {
+     "main": "Integrating shells",
+     "p": 0.0011
+    },
+    {
+     "main": "Different from a conductor",
+     "p": 0.00095
+    },
+    {
+     "main": "Gaussian sphere of radius r less than R",
+     "p": 0.00083
+    },
+    {
+     "main": "Self-energy of the sphere",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Field zero inside",
+    "Charge only on surface",
+    "Field infinite at center"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-short-circuit-or-an",
+   "prompt": "Name a fact about a short circuit or an open circuit.",
+   "topic": "Circuits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "No current in an open circuit",
+     "p": 0.18
+    },
+    {
+     "main": "Huge current in a short circuit",
+     "p": 0.16
+    },
+    {
+     "main": "Blows a fuse",
+     "p": 0.13
+    },
+    {
+     "main": "Trips a breaker",
+     "p": 0.12
+    },
+    {
+     "main": "Broken wire makes an open circuit",
+     "p": 0.1
+    },
+    {
+     "main": "Short circuit has near zero resistance",
+     "p": 0.044
+    },
+    {
+     "main": "Open circuit has infinite resistance",
+     "p": 0.039
+    },
+    {
+     "main": "Can cause fires",
+     "p": 0.035
+    },
+    {
+     "main": "Battery heats up when shorted",
+     "p": 0.031
+    },
+    {
+     "main": "Open-circuit voltage equals EMF",
+     "p": 0.0022
+    },
+    {
+     "main": "Short-circuit current equals EMF over internal resistance",
+     "p": 0.0019
+    },
+    {
+     "main": "Bypassed resistor",
+     "p": 0.0017
+    },
+    {
+     "main": "Fault current",
+     "p": 0.0014
+    },
+    {
+     "main": "Arc flash",
+     "p": 0.0013
+    },
+    {
+     "main": "Burned-out bulb opens a series circuit",
+     "p": 0.0011
+    },
+    {
+     "main": "Switch off is open",
+     "p": 0.00095
+    },
+    {
+     "main": "Capacitor acts open at steady state",
+     "p": 0.00083
+    },
+    {
+     "main": "Inductor acts short at steady state",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Current is the same in both",
+    "Short circuits are safe",
+    "Open circuits have high current"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-ac-or-household-electricity",
+   "prompt": "Name a fact about AC or household electricity.",
+   "topic": "Circuits",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Alternating current",
+     "p": 0.16
+    },
+    {
+     "main": "120 volts in the US",
+     "p": 0.13
+    },
+    {
+     "main": "60 hertz",
+     "p": 0.12
+    },
+    {
+     "main": "Outlets",
+     "p": 0.1
+    },
+    {
+     "main": "Circuit breakers",
+     "p": 0.086
+    },
+    {
+     "main": "Hot and neutral wires",
+     "p": 0.074
+    },
+    {
+     "main": "230 volts in Europe",
+     "p": 0.038
+    },
+    {
+     "main": "50 hertz in Europe",
+     "p": 0.033
+    },
+    {
+     "main": "Ground wire",
+     "p": 0.03
+    },
+    {
+     "main": "RMS voltage",
+     "p": 0.027
+    },
+    {
+     "main": "Power grid",
+     "p": 0.024
+    },
+    {
+     "main": "Transformers step down voltage",
+     "p": 0.021
+    },
+    {
+     "main": "Peak voltage about 170 volts",
+     "p": 0.0019
+    },
+    {
+     "main": "240-volt dryer outlet",
+     "p": 0.0016
+    },
+    {
+     "main": "Split-phase service",
+     "p": 0.0014
+    },
+    {
+     "main": "Three-phase power",
+     "p": 0.0012
+    },
+    {
+     "main": "Kilowatt-hour meter",
+     "p": 0.0011
+    },
+    {
+     "main": "Smart meter",
+     "p": 0.00094
+    },
+    {
+     "main": "Utility pole transformer",
+     "p": 0.00082
+    },
+    {
+     "main": "Service panel",
+     "p": 0.00071
+    },
+    {
+     "main": "GFCI near water",
+     "p": 0.00062
+    },
+    {
+     "main": "Wire gauge ratings",
+     "p": 0.00054
+    },
+    {
+     "main": "Power factor",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Direct current from outlets",
+    "12 volts at the wall",
+    "Constant voltage"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-capacitor-in-a-dc",
+   "prompt": "Name a fact about a capacitor in a DC circuit after a long time.",
+   "topic": "Circuits",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "No current through it",
+     "p": 0.18
+    },
+    {
+     "main": "Acts like an open circuit",
+     "p": 0.16
+    },
+    {
+     "main": "Fully charged",
+     "p": 0.13
+    },
+    {
+     "main": "Voltage equals the branch voltage",
+     "p": 0.12
+    },
+    {
+     "main": "Stores energy",
+     "p": 0.1
+    },
+    {
+     "main": "Q equals CV",
+     "p": 0.044
+    },
+    {
+     "main": "Current through series resistor is zero",
+     "p": 0.039
+    },
+    {
+     "main": "Voltage across it is constant",
+     "p": 0.035
+    },
+    {
+     "main": "Field between plates constant",
+     "p": 0.031
+    },
+    {
+     "main": "Steady state",
+     "p": 0.0022
+    },
+    {
+     "main": "Ignore the capacitor branch for current",
+     "p": 0.0019
+    },
+    {
+     "main": "Energy one-half CV squared",
+     "p": 0.0017
+    },
+    {
+     "main": "Capacitor holds charge after removal",
+     "p": 0.0014
+    },
+    {
+     "main": "Inductor contrast acts like a wire",
+     "p": 0.0013
+    },
+    {
+     "main": "Initially acts like a wire",
+     "p": 0.0011
+    },
+    {
+     "main": "Final voltage set by divider",
+     "p": 0.00095
+    },
+    {
+     "main": "Leakage current small",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Infinite current",
+    "Acts like a wire after a long time",
+    "Voltage zero"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-an-inductor-in-a-dc",
+   "prompt": "Name a fact about an inductor in a DC circuit.",
+   "topic": "Circuits",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Opposes changes in current",
+     "p": 0.18
+    },
+    {
+     "main": "Acts like an open circuit at first",
+     "p": 0.16
+    },
+    {
+     "main": "Acts like a wire after a long time",
+     "p": 0.13
+    },
+    {
+     "main": "Back EMF",
+     "p": 0.12
+    },
+    {
+     "main": "Stores energy",
+     "p": 0.1
+    },
+    {
+     "main": "Current rises exponentially",
+     "p": 0.044
+    },
+    {
+     "main": "Time constant L over R",
+     "p": 0.039
+    },
+    {
+     "main": "Voltage drop L dI/dt",
+     "p": 0.035
+    },
+    {
+     "main": "Spark when switch opens",
+     "p": 0.031
+    },
+    {
+     "main": "Steady current gives no voltage",
+     "p": 0.0022
+    },
+    {
+     "main": "Current cannot jump instantly",
+     "p": 0.0019
+    },
+    {
+     "main": "Final current EMF over R",
+     "p": 0.0017
+    },
+    {
+     "main": "Energy one-half L I squared",
+     "p": 0.0014
+    },
+    {
+     "main": "Flyback diode",
+     "p": 0.0013
+    },
+    {
+     "main": "Inductive kick",
+     "p": 0.0011
+    },
+    {
+     "main": "Relay coil",
+     "p": 0.00095
+    },
+    {
+     "main": "Choke",
+     "p": 0.00083
+    },
+    {
+     "main": "Wire resistance in real inductors",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Blocks steady current forever",
+    "Voltage proportional to current",
+    "Acts like a capacitor"
+   ]
+  },
+  {
+   "id": "physics-c-em:type-of-meter-or-measuring-instrument-in",
+   "prompt": "Name a type of meter or measuring instrument in electricity.",
+   "topic": "Circuits",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Voltmeter",
+     "p": 0.16
+    },
+    {
+     "main": "Ammeter",
+     "p": 0.13
+    },
+    {
+     "main": "Multimeter",
+     "p": 0.12
+    },
+    {
+     "main": "Ohmmeter",
+     "p": 0.1
+    },
+    {
+     "main": "Galvanometer",
+     "p": 0.086
+    },
+    {
+     "main": "Oscilloscope",
+     "p": 0.074
+    },
+    {
+     "main": "Electroscope",
+     "p": 0.038
+    },
+    {
+     "main": "Wattmeter",
+     "p": 0.033
+    },
+    {
+     "main": "Clamp meter",
+     "p": 0.03
+    },
+    {
+     "main": "Electricity meter",
+     "p": 0.027
+    },
+    {
+     "main": "Gaussmeter",
+     "p": 0.024
+    },
+    {
+     "main": "Electrometer",
+     "p": 0.021
+    },
+    {
+     "main": "Wheatstone bridge",
+     "p": 0.0019
+    },
+    {
+     "main": "Potentiometer",
+     "p": 0.0016
+    },
+    {
+     "main": "Megger insulation tester",
+     "p": 0.0014
+    },
+    {
+     "main": "Hall probe",
+     "p": 0.0012
+    },
+    {
+     "main": "Fluxmeter",
+     "p": 0.0011
+    },
+    {
+     "main": "LCR meter",
+     "p": 0.00094
+    },
+    {
+     "main": "Coulomb meter",
+     "p": 0.00082
+    },
+    {
+     "main": "Spectrum analyzer",
+     "p": 0.00071
+    },
+    {
+     "main": "Logic probe",
+     "p": 0.00062
+    },
+    {
+     "main": "Tesla meter",
+     "p": 0.00054
+    },
+    {
+     "main": "Kelvin bridge",
+     "p": 0.00047
+    },
+    {
+     "main": "Smart meter",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Thermometer",
+    "Barometer",
+    "Spring scale"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-that-is-the-same-at-every",
+   "prompt": "Name a quantity that is the same at every point inside and on a conductor in equilibrium.",
+   "topic": "Electric Potential",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Electric potential",
+     "p": 0.21
+    },
+    {
+     "main": "Voltage",
+     "p": 0.18
+    },
+    {
+     "main": "Field inside zero",
+     "p": 0.15
+    },
+    {
+     "main": "Potential energy of a test charge",
+     "p": 0.13
+    },
+    {
+     "main": "Equipotential volume",
+     "p": 0.05
+    },
+    {
+     "main": "Potential of the surface",
+     "p": 0.044
+    },
+    {
+     "main": "No potential difference",
+     "p": 0.039
+    },
+    {
+     "main": "Grounded value",
+     "p": 0.035
+    },
+    {
+     "main": "Potential of the cavity",
+     "p": 0.0025
+    },
+    {
+     "main": "Constant V",
+     "p": 0.0022
+    },
+    {
+     "main": "dV/dx equals zero inside",
+     "p": 0.0019
+    },
+    {
+     "main": "Work to move charge inside is zero",
+     "p": 0.0016
+    },
+    {
+     "main": "Electrochemical potential",
+     "p": 0.0014
+    },
+    {
+     "main": "Fermi level",
+     "p": 0.0012
+    },
+    {
+     "main": "Same as surface potential",
+     "p": 0.0011
+    }
+   ],
+   "decoys": [
+    "Surface charge density",
+    "Field just outside",
+    "Charge density on sharp points"
+   ]
+  },
+  {
+   "id": "physics-c-em:way-to-find-electric-potential-at-a",
+   "prompt": "Name a way to find electric potential at a point.",
+   "topic": "Electric Potential",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Add kq over r for each charge",
+     "p": 0.18
+    },
+    {
+     "main": "Integrate kdq over r",
+     "p": 0.16
+    },
+    {
+     "main": "Integrate negative E dot dl",
+     "p": 0.13
+    },
+    {
+     "main": "Superposition",
+     "p": 0.12
+    },
+    {
+     "main": "Use Gauss's law field then integrate",
+     "p": 0.1
+    },
+    {
+     "main": "Choose zero at infinity",
+     "p": 0.044
+    },
+    {
+     "main": "Scalar sum",
+     "p": 0.039
+    },
+    {
+     "main": "Potential of a ring on axis",
+     "p": 0.035
+    },
+    {
+     "main": "Potential of a disk on axis",
+     "p": 0.031
+    },
+    {
+     "main": "Path independence",
+     "p": 0.0022
+    },
+    {
+     "main": "Choose a convenient path",
+     "p": 0.0019
+    },
+    {
+     "main": "Reference point",
+     "p": 0.0017
+    },
+    {
+     "main": "Potential of a dipole",
+     "p": 0.0014
+    },
+    {
+     "main": "Line integral from infinity",
+     "p": 0.0013
+    },
+    {
+     "main": "Potential of a line needs finite reference",
+     "p": 0.0011
+    },
+    {
+     "main": "Laplace's equation",
+     "p": 0.00095
+    },
+    {
+     "main": "Method of images",
+     "p": 0.00083
+    },
+    {
+     "main": "Grounded conductor sets zero",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Add field magnitudes",
+    "Multiply charges",
+    "Use Ohm's law only"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-electric-flux",
+   "prompt": "Name a fact about electric flux.",
+   "topic": "Gauss's Law",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Field times area",
+     "p": 0.18
+    },
+    {
+     "main": "E dot A",
+     "p": 0.16
+    },
+    {
+     "main": "Number of field lines through a surface",
+     "p": 0.13
+    },
+    {
+     "main": "Zero for no enclosed charge",
+     "p": 0.12
+    },
+    {
+     "main": "Measured in newton meters squared per coulomb",
+     "p": 0.1
+    },
+    {
+     "main": "Depends on angle",
+     "p": 0.044
+    },
+    {
+     "main": "Maximum when perpendicular",
+     "p": 0.039
+    },
+    {
+     "main": "Zero when parallel",
+     "p": 0.035
+    },
+    {
+     "main": "Net flux through closed surface equals Q over epsilon naught",
+     "p": 0.031
+    },
+    {
+     "main": "Outward flux positive",
+     "p": 0.0022
+    },
+    {
+     "main": "Inward flux negative",
+     "p": 0.0019
+    },
+    {
+     "main": "Independent of surface shape",
+     "p": 0.0017
+    },
+    {
+     "main": "Cosine of angle",
+     "p": 0.0014
+    },
+    {
+     "main": "Surface integral",
+     "p": 0.0013
+    },
+    {
+     "main": "Volt-meters",
+     "p": 0.0011
+    },
+    {
+     "main": "Flux through a cube face from a corner charge",
+     "p": 0.00095
+    },
+    {
+     "main": "Flux through a hemisphere",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Measured in teslas",
+    "Field times charge",
+    "Always positive"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-magnetic-field-lines",
+   "prompt": "Name a fact about magnetic field lines.",
+   "topic": "Magnetic Fields",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Form closed loops",
+     "p": 0.18
+    },
+    {
+     "main": "Go from north to south outside",
+     "p": 0.16
+    },
+    {
+     "main": "Never cross",
+     "p": 0.13
+    },
+    {
+     "main": "Closer means stronger",
+     "p": 0.12
+    },
+    {
+     "main": "No magnetic monopoles",
+     "p": 0.1
+    },
+    {
+     "main": "Go south to north inside a magnet",
+     "p": 0.044
+    },
+    {
+     "main": "Shown with iron filings",
+     "p": 0.039
+    },
+    {
+     "main": "Tangent gives field direction",
+     "p": 0.035
+    },
+    {
+     "main": "Gauss's law for magnetism",
+     "p": 0.031
+    },
+    {
+     "main": "Net magnetic flux through closed surface is zero",
+     "p": 0.0022
+    },
+    {
+     "main": "Circles around wires",
+     "p": 0.0019
+    },
+    {
+     "main": "Concentrated inside a solenoid",
+     "p": 0.0017
+    },
+    {
+     "main": "Uniform inside a long solenoid",
+     "p": 0.0014
+    },
+    {
+     "main": "Dipole pattern",
+     "p": 0.0013
+    },
+    {
+     "main": "Divergence-free",
+     "p": 0.0011
+    },
+    {
+     "main": "Field lines from Earth's poles",
+     "p": 0.00095
+    },
+    {
+     "main": "Spacing shows field strength",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Start on north monopoles",
+    "End on charges",
+    "Cross at poles"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-current-loops-magnetic-field",
+   "prompt": "Name a fact about a current loop's magnetic field.",
+   "topic": "Magnetic Fields",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Like a bar magnet",
+     "p": 0.18
+    },
+    {
+     "main": "Strongest at the center",
+     "p": 0.16
+    },
+    {
+     "main": "mu naught I over 2R at center",
+     "p": 0.13
+    },
+    {
+     "main": "Right-hand rule",
+     "p": 0.12
+    },
+    {
+     "main": "Biot-Savart law",
+     "p": 0.1
+    },
+    {
+     "main": "Magnetic dipole moment",
+     "p": 0.044
+    },
+    {
+     "main": "Field along the axis",
+     "p": 0.039
+    },
+    {
+     "main": "Falls off as 1 over z cubed far away",
+     "p": 0.035
+    },
+    {
+     "main": "Coil of N turns multiplies field",
+     "p": 0.031
+    },
+    {
+     "main": "Helmholtz coils",
+     "p": 0.0022
+    },
+    {
+     "main": "Torque in external field",
+     "p": 0.0019
+    },
+    {
+     "main": "Potential energy minus mu dot B",
+     "p": 0.0017
+    },
+    {
+     "main": "Area vector",
+     "p": 0.0014
+    },
+    {
+     "main": "Current loop electron orbit analog",
+     "p": 0.0013
+    },
+    {
+     "main": "Anti-Helmholtz",
+     "p": 0.0011
+    },
+    {
+     "main": "Field at center of an arc",
+     "p": 0.00095
+    },
+    {
+     "main": "Fraction of a loop gives fraction of field",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Zero at center",
+    "Like a point charge",
+    "Points along the wire"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-the-hall-effect",
+   "prompt": "Name a fact about the Hall effect.",
+   "topic": "Magnetic Force",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Voltage across a conductor in a magnetic field",
+     "p": 0.18
+    },
+    {
+     "main": "Measures magnetic field",
+     "p": 0.16
+    },
+    {
+     "main": "Tells sign of charge carriers",
+     "p": 0.13
+    },
+    {
+     "main": "Hall voltage",
+     "p": 0.12
+    },
+    {
+     "main": "Edwin Hall",
+     "p": 0.1
+    },
+    {
+     "main": "Charges pile up on one side",
+     "p": 0.044
+    },
+    {
+     "main": "Balance of electric and magnetic force",
+     "p": 0.039
+    },
+    {
+     "main": "Hall probe",
+     "p": 0.035
+    },
+    {
+     "main": "Carrier density",
+     "p": 0.031
+    },
+    {
+     "main": "Hall coefficient",
+     "p": 0.0022
+    },
+    {
+     "main": "Quantum Hall effect",
+     "p": 0.0019
+    },
+    {
+     "main": "Hall sensor in phones",
+     "p": 0.0017
+    },
+    {
+     "main": "Brushless motor sensors",
+     "p": 0.0014
+    },
+    {
+     "main": "Positive holes in semiconductors",
+     "p": 0.0013
+    },
+    {
+     "main": "V equals IB over nqt",
+     "p": 0.0011
+    },
+    {
+     "main": "Drift velocity",
+     "p": 0.00095
+    },
+    {
+     "main": "Transverse voltage",
+     "p": 0.00083
+    },
+    {
+     "main": "Wheel speed sensors",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Voltage along the current",
+    "Measures temperature",
+    "Works without a field"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-the-torque-on-a-current",
+   "prompt": "Name a fact about the torque on a current loop in a magnetic field.",
+   "topic": "Magnetic Force",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Tau equals mu cross B",
+     "p": 0.18
+    },
+    {
+     "main": "Rotates loop to align",
+     "p": 0.16
+    },
+    {
+     "main": "Basis of electric motors",
+     "p": 0.13
+    },
+    {
+     "main": "Galvanometer needle",
+     "p": 0.12
+    },
+    {
+     "main": "Proportional to current",
+     "p": 0.1
+    },
+    {
+     "main": "NIAB sin theta",
+     "p": 0.044
+    },
+    {
+     "main": "Magnetic moment NIA",
+     "p": 0.039
+    },
+    {
+     "main": "Zero torque when aligned",
+     "p": 0.035
+    },
+    {
+     "main": "Maximum when plane parallel to field",
+     "p": 0.031
+    },
+    {
+     "main": "Commutator reverses current",
+     "p": 0.0022
+    },
+    {
+     "main": "Potential energy minus mu B cos theta",
+     "p": 0.0019
+    },
+    {
+     "main": "Stable equilibrium aligned",
+     "p": 0.0017
+    },
+    {
+     "main": "Unstable antialigned",
+     "p": 0.0014
+    },
+    {
+     "main": "Moving-coil meter",
+     "p": 0.0013
+    },
+    {
+     "main": "Spring balances torque",
+     "p": 0.0011
+    },
+    {
+     "main": "Area of loop",
+     "p": 0.00095
+    },
+    {
+     "main": "Number of turns",
+     "p": 0.00083
+    }
+   ],
+   "decoys": [
+    "Net force on loop in uniform field",
+    "Pushes loop forward",
+    "Zero always"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-generator-producing-ac",
+   "prompt": "Name a fact about a generator producing AC.",
+   "topic": "Electromagnetic Induction",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Coil rotates in a magnetic field",
+     "p": 0.18
+    },
+    {
+     "main": "EMF is sinusoidal",
+     "p": 0.16
+    },
+    {
+     "main": "Faster spin more voltage",
+     "p": 0.13
+    },
+    {
+     "main": "Changing flux",
+     "p": 0.12
+    },
+    {
+     "main": "Slip rings",
+     "p": 0.1
+    },
+    {
+     "main": "EMF equals NBA omega sin omega t",
+     "p": 0.044
+    },
+    {
+     "main": "Peak EMF NBA omega",
+     "p": 0.039
+    },
+    {
+     "main": "Frequency equals rotation rate",
+     "p": 0.035
+    },
+    {
+     "main": "Turbine turns the coil",
+     "p": 0.031
+    },
+    {
+     "main": "Armature",
+     "p": 0.0022
+    },
+    {
+     "main": "Stator",
+     "p": 0.0019
+    },
+    {
+     "main": "Rotor",
+     "p": 0.0017
+    },
+    {
+     "main": "Three-phase generator",
+     "p": 0.0014
+    },
+    {
+     "main": "Power plant generator",
+     "p": 0.0013
+    },
+    {
+     "main": "Brushes",
+     "p": 0.0011
+    },
+    {
+     "main": "Field coils",
+     "p": 0.00095
+    },
+    {
+     "main": "Alternator in a car",
+     "p": 0.00082
+    },
+    {
+     "main": "Lenz's law makes it harder to turn",
+     "p": 0.00072
+    },
+    {
+     "main": "Flux cosine of angle",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Coil sits still in a constant field",
+    "Produces DC without a commutator",
+    "Voltage constant"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-motional-emf",
+   "prompt": "Name a fact about motional EMF.",
+   "topic": "Electromagnetic Induction",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "EMF equals BLv",
+     "p": 0.18
+    },
+    {
+     "main": "Moving rod in a magnetic field",
+     "p": 0.16
+    },
+    {
+     "main": "Charges pushed by magnetic force",
+     "p": 0.13
+    },
+    {
+     "main": "Sliding bar on rails",
+     "p": 0.12
+    },
+    {
+     "main": "Induced current",
+     "p": 0.1
+    },
+    {
+     "main": "Force on charges q v cross B",
+     "p": 0.044
+    },
+    {
+     "main": "Magnetic braking on the bar",
+     "p": 0.039
+    },
+    {
+     "main": "Power dissipated I squared R",
+     "p": 0.035
+    },
+    {
+     "main": "Rod reaches terminal velocity",
+     "p": 0.031
+    },
+    {
+     "main": "Flux change equals B times area swept",
+     "p": 0.0022
+    },
+    {
+     "main": "Airplane wings EMF",
+     "p": 0.0019
+    },
+    {
+     "main": "Tethered satellite",
+     "p": 0.0017
+    },
+    {
+     "main": "Faraday disk",
+     "p": 0.0014
+    },
+    {
+     "main": "Homopolar generator",
+     "p": 0.0013
+    },
+    {
+     "main": "Electromagnetic flowmeter",
+     "p": 0.0011
+    },
+    {
+     "main": "Rotating rod EMF one-half B omega L squared",
+     "p": 0.00095
+    },
+    {
+     "main": "Electric field inside rod",
+     "p": 0.00083
+    },
+    {
+     "main": "Equivalent to Faraday's law",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Needs a battery",
+    "Rod at rest in a constant field",
+    "EMF equals IR always"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-mutual-inductance",
+   "prompt": "Name a fact about mutual inductance.",
+   "topic": "Inductance",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Changing current in one coil induces EMF in another",
+     "p": 0.18
+    },
+    {
+     "main": "Basis of transformers",
+     "p": 0.16
+    },
+    {
+     "main": "Measured in henries",
+     "p": 0.13
+    },
+    {
+     "main": "M equals flux linkage over current",
+     "p": 0.12
+    },
+    {
+     "main": "Wireless charging",
+     "p": 0.1
+    },
+    {
+     "main": "Symmetric M12 equals M21",
+     "p": 0.044
+    },
+    {
+     "main": "Depends on geometry",
+     "p": 0.039
+    },
+    {
+     "main": "Coupling coefficient",
+     "p": 0.035
+    },
+    {
+     "main": "Iron core increases it",
+     "p": 0.031
+    },
+    {
+     "main": "Induction stove",
+     "p": 0.0022
+    },
+    {
+     "main": "RFID tags",
+     "p": 0.0019
+    },
+    {
+     "main": "Electric toothbrush charger",
+     "p": 0.0017
+    },
+    {
+     "main": "Coaxial solenoids",
+     "p": 0.0014
+    },
+    {
+     "main": "Neumann formula",
+     "p": 0.0013
+    },
+    {
+     "main": "Crosstalk in cables",
+     "p": 0.0011
+    },
+    {
+     "main": "Metal detector",
+     "p": 0.00095
+    },
+    {
+     "main": "Tesla coil",
+     "p": 0.00082
+    },
+    {
+     "main": "Ignition coil",
+     "p": 0.00072
+    },
+    {
+     "main": "Proximity sensor",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Only one coil needed",
+    "Measured in farads",
+    "Independent of distance"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-displacement-current",
+   "prompt": "Name a fact about displacement current.",
+   "topic": "Maxwell's Equations",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Added by Maxwell",
+     "p": 0.18
+    },
+    {
+     "main": "Changing electric field",
+     "p": 0.16
+    },
+    {
+     "main": "Between capacitor plates",
+     "p": 0.14
+    },
+    {
+     "main": "Fixes Ampère's law",
+     "p": 0.12
+    },
+    {
+     "main": "Epsilon naught dPhiE dt",
+     "p": 0.1
+    },
+    {
+     "main": "Not a flow of charge",
+     "p": 0.044
+    },
+    {
+     "main": "Makes magnetic field",
+     "p": 0.039
+    },
+    {
+     "main": "Needed for EM waves",
+     "p": 0.035
+    },
+    {
+     "main": "Ampère-Maxwell law",
+     "p": 0.031
+    },
+    {
+     "main": "Equals conduction current in the wire",
+     "p": 0.0022
+    },
+    {
+     "main": "Continuity of current",
+     "p": 0.0019
+    },
+    {
+     "main": "Charging capacitor magnetic field",
+     "p": 0.0017
+    },
+    {
+     "main": "Displacement current density",
+     "p": 0.0014
+    },
+    {
+     "main": "Light propagation",
+     "p": 0.0013
+    },
+    {
+     "main": "Symmetry with Faraday's law",
+     "p": 0.0011
+    },
+    {
+     "main": "Charge conservation consistency",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Flow of electrons in a gap",
+    "Exists only in metals",
+    "Makes electric field"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-superconductors",
+   "prompt": "Name a fact about superconductors.",
+   "topic": "Applications",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Zero resistance",
+     "p": 0.18
+    },
+    {
+     "main": "Meissner effect",
+     "p": 0.15
+    },
+    {
+     "main": "Very cold",
+     "p": 0.13
+    },
+    {
+     "main": "Magnetic levitation",
+     "p": 0.11
+    },
+    {
+     "main": "Used in MRI magnets",
+     "p": 0.096
+    },
+    {
+     "main": "Critical temperature",
+     "p": 0.042
+    },
+    {
+     "main": "Expels magnetic fields",
+     "p": 0.038
+    },
+    {
+     "main": "Liquid helium",
+     "p": 0.034
+    },
+    {
+     "main": "Liquid nitrogen",
+     "p": 0.03
+    },
+    {
+     "main": "High-temperature superconductors",
+     "p": 0.027
+    },
+    {
+     "main": "Cooper pairs",
+     "p": 0.0021
+    },
+    {
+     "main": "BCS theory",
+     "p": 0.0018
+    },
+    {
+     "main": "Type I",
+     "p": 0.0016
+    },
+    {
+     "main": "Type II",
+     "p": 0.0014
+    },
+    {
+     "main": "Flux pinning",
+     "p": 0.0012
+    },
+    {
+     "main": "Josephson junction",
+     "p": 0.0011
+    },
+    {
+     "main": "SQUID",
+     "p": 0.00092
+    },
+    {
+     "main": "Critical field",
+     "p": 0.0008
+    },
+    {
+     "main": "Maglev trains",
+     "p": 0.00069
+    },
+    {
+     "main": "Particle accelerator magnets",
+     "p": 0.0006
+    },
+    {
+     "main": "YBCO",
+     "p": 0.00053
+    },
+    {
+     "main": "Persistent currents",
+     "p": 0.00046
+    },
+    {
+     "main": "Heike Kamerlingh Onnes",
+     "p": 0.0004
+    }
+   ],
+   "decoys": [
+    "Very high resistance",
+    "Works at room temperature",
+    "Attracts magnets"
+   ]
+  },
+  {
+   "id": "physics-c-em:particle-accelerator-or-a-device-that-steers",
+   "prompt": "Name a particle accelerator or a device that steers charged particles.",
+   "topic": "Applications",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Cyclotron",
+     "p": 0.18
+    },
+    {
+     "main": "Large Hadron Collider",
+     "p": 0.15
+    },
+    {
+     "main": "Cathode ray tube",
+     "p": 0.13
+    },
+    {
+     "main": "Mass spectrometer",
+     "p": 0.11
+    },
+    {
+     "main": "Synchrotron",
+     "p": 0.096
+    },
+    {
+     "main": "Linear accelerator",
+     "p": 0.042
+    },
+    {
+     "main": "Electron microscope",
+     "p": 0.038
+    },
+    {
+     "main": "Van de Graaff accelerator",
+     "p": 0.034
+    },
+    {
+     "main": "Velocity selector",
+     "p": 0.03
+    },
+    {
+     "main": "Betatron",
+     "p": 0.027
+    },
+    {
+     "main": "Fermilab Tevatron",
+     "p": 0.0021
+    },
+    {
+     "main": "SLAC",
+     "p": 0.0018
+    },
+    {
+     "main": "Bevatron",
+     "p": 0.0016
+    },
+    {
+     "main": "Storage ring",
+     "p": 0.0014
+    },
+    {
+     "main": "Quadrupole magnets",
+     "p": 0.0012
+    },
+    {
+     "main": "Dipole bending magnets",
+     "p": 0.0011
+    },
+    {
+     "main": "Klystron",
+     "p": 0.00092
+    },
+    {
+     "main": "Wakefield accelerator",
+     "p": 0.0008
+    },
+    {
+     "main": "Proton therapy machine",
+     "p": 0.00069
+    },
+    {
+     "main": "Ion implanter",
+     "p": 0.0006
+    },
+    {
+     "main": "Penning trap",
+     "p": 0.00053
+    },
+    {
+     "main": "Tokamak",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Telescope",
+    "Microscope lens",
+    "Prism"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-lightning",
+   "prompt": "Name a fact about lightning.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Giant electric spark",
+     "p": 0.18
+    },
+    {
+     "main": "Comes from storm clouds",
+     "p": 0.15
+    },
+    {
+     "main": "Causes thunder",
+     "p": 0.13
+    },
+    {
+     "main": "Hotter than the Sun's surface",
+     "p": 0.11
+    },
+    {
+     "main": "Lightning rods protect buildings",
+     "p": 0.096
+    },
+    {
+     "main": "Charge separation in clouds",
+     "p": 0.042
+    },
+    {
+     "main": "Cloud-to-ground",
+     "p": 0.038
+    },
+    {
+     "main": "Cloud-to-cloud",
+     "p": 0.034
+    },
+    {
+     "main": "Ionized air",
+     "p": 0.03
+    },
+    {
+     "main": "Very high current",
+     "p": 0.027
+    },
+    {
+     "main": "Stepped leader",
+     "p": 0.0021
+    },
+    {
+     "main": "Return stroke",
+     "p": 0.0018
+    },
+    {
+     "main": "Positive lightning",
+     "p": 0.0016
+    },
+    {
+     "main": "Sprites",
+     "p": 0.0014
+    },
+    {
+     "main": "Fulgurite",
+     "p": 0.0012
+    },
+    {
+     "main": "Ball lightning",
+     "p": 0.0011
+    },
+    {
+     "main": "Benjamin Franklin's kite",
+     "p": 0.00092
+    },
+    {
+     "main": "Faraday cage car safety",
+     "p": 0.0008
+    },
+    {
+     "main": "30-30 rule",
+     "p": 0.00069
+    },
+    {
+     "main": "Ice collisions charge clouds",
+     "p": 0.0006
+    },
+    {
+     "main": "Heat lightning",
+     "p": 0.00053
+    },
+    {
+     "main": "Dry lightning",
+     "p": 0.00046
+    }
+   ],
+   "decoys": [
+    "Never strikes twice",
+    "Caused by thunder",
+    "Made of light only"
+   ]
+  },
+  {
+   "id": "physics-c-em:technology-that-uses-radio-waves-or-microwaves",
+   "prompt": "Name a technology that uses radio waves or microwaves.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Radio",
+     "p": 0.16
+    },
+    {
+     "main": "Cell phone",
+     "p": 0.13
+    },
+    {
+     "main": "Wi-Fi",
+     "p": 0.12
+    },
+    {
+     "main": "Microwave oven",
+     "p": 0.1
+    },
+    {
+     "main": "Radar",
+     "p": 0.086
+    },
+    {
+     "main": "GPS",
+     "p": 0.074
+    },
+    {
+     "main": "Bluetooth",
+     "p": 0.038
+    },
+    {
+     "main": "Television broadcast",
+     "p": 0.033
+    },
+    {
+     "main": "Satellite TV",
+     "p": 0.03
+    },
+    {
+     "main": "Walkie-talkie",
+     "p": 0.027
+    },
+    {
+     "main": "Garage door opener",
+     "p": 0.024
+    },
+    {
+     "main": "Baby monitor",
+     "p": 0.021
+    },
+    {
+     "main": "RFID",
+     "p": 0.0019
+    },
+    {
+     "main": "NFC payments",
+     "p": 0.0016
+    },
+    {
+     "main": "Radio telescope",
+     "p": 0.0014
+    },
+    {
+     "main": "Weather radar",
+     "p": 0.0012
+    },
+    {
+     "main": "Car key fob",
+     "p": 0.0011
+    },
+    {
+     "main": "Air traffic control",
+     "p": 0.00094
+    },
+    {
+     "main": "Ham radio",
+     "p": 0.00082
+    },
+    {
+     "main": "5G",
+     "p": 0.00071
+    },
+    {
+     "main": "Radio astronomy",
+     "p": 0.00062
+    },
+    {
+     "main": "Microwave relay towers",
+     "p": 0.00054
+    },
+    {
+     "main": "Airport body scanner",
+     "p": 0.00047
+    },
+    {
+     "main": "Doppler radar",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "X-ray machine",
+    "Fiber optic laser",
+    "Sunlamp"
+   ]
+  },
+  {
+   "id": "physics-c-em:property-used-to-describe-a-magnetic-material",
+   "prompt": "Name a property used to describe a magnetic material.",
+   "topic": "Applications",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Permeability",
+     "p": 0.18
+    },
+    {
+     "main": "Magnetization",
+     "p": 0.15
+    },
+    {
+     "main": "Susceptibility",
+     "p": 0.13
+    },
+    {
+     "main": "Curie temperature",
+     "p": 0.11
+    },
+    {
+     "main": "Hysteresis",
+     "p": 0.097
+    },
+    {
+     "main": "Coercivity",
+     "p": 0.042
+    },
+    {
+     "main": "Remanence",
+     "p": 0.038
+    },
+    {
+     "main": "Saturation",
+     "p": 0.034
+    },
+    {
+     "main": "Relative permeability",
+     "p": 0.03
+    },
+    {
+     "main": "Magnetic domains",
+     "p": 0.027
+    },
+    {
+     "main": "Néel temperature",
+     "p": 0.0021
+    },
+    {
+     "main": "Magnetic moment per volume",
+     "p": 0.0018
+    },
+    {
+     "main": "B-H curve",
+     "p": 0.0016
+    },
+    {
+     "main": "Hard magnetic material",
+     "p": 0.0014
+    },
+    {
+     "main": "Soft magnetic material",
+     "p": 0.0012
+    },
+    {
+     "main": "Exchange interaction",
+     "p": 0.0011
+    },
+    {
+     "main": "Anisotropy",
+     "p": 0.00092
+    },
+    {
+     "main": "Bohr magneton",
+     "p": 0.0008
+    },
+    {
+     "main": "Magnetostriction",
+     "p": 0.0007
+    },
+    {
+     "main": "Permeance",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Resistivity only",
+    "Refractive index",
+    "Specific heat"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-measured-in-farads-henries-or-ohms",
+   "prompt": "Name a quantity measured in farads, henries, or ohms.",
+   "topic": "Units",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Capacitance",
+     "p": 0.18
+    },
+    {
+     "main": "Inductance",
+     "p": 0.15
+    },
+    {
+     "main": "Resistance",
+     "p": 0.13
+    },
+    {
+     "main": "Impedance",
+     "p": 0.11
+    },
+    {
+     "main": "Reactance",
+     "p": 0.097
+    },
+    {
+     "main": "Self-inductance",
+     "p": 0.042
+    },
+    {
+     "main": "Mutual inductance",
+     "p": 0.038
+    },
+    {
+     "main": "Equivalent resistance",
+     "p": 0.034
+    },
+    {
+     "main": "Internal resistance",
+     "p": 0.03
+    },
+    {
+     "main": "Equivalent capacitance",
+     "p": 0.027
+    },
+    {
+     "main": "Capacitive reactance",
+     "p": 0.0021
+    },
+    {
+     "main": "Inductive reactance",
+     "p": 0.0018
+    },
+    {
+     "main": "Characteristic impedance",
+     "p": 0.0016
+    },
+    {
+     "main": "Load resistance",
+     "p": 0.0014
+    },
+    {
+     "main": "Input impedance",
+     "p": 0.0012
+    },
+    {
+     "main": "Output impedance",
+     "p": 0.0011
+    },
+    {
+     "main": "Stray capacitance",
+     "p": 0.00092
+    },
+    {
+     "main": "Leakage inductance",
+     "p": 0.0008
+    },
+    {
+     "main": "Wire resistance",
+     "p": 0.0007
+    },
+    {
+     "main": "Contact resistance",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Charge",
+    "Voltage",
+    "Current"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-an-electron-or-proton-moving",
+   "prompt": "Name a fact about an electron or proton moving in an electric field.",
+   "topic": "Electric Fields",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Electron accelerates opposite the field",
+     "p": 0.18
+    },
+    {
+     "main": "Proton accelerates along the field",
+     "p": 0.16
+    },
+    {
+     "main": "Force equals qE",
+     "p": 0.13
+    },
+    {
+     "main": "Gains kinetic energy",
+     "p": 0.12
+    },
+    {
+     "main": "Parabolic path in a uniform field",
+     "p": 0.1
+    },
+    {
+     "main": "Electron accelerates much more due to small mass",
+     "p": 0.044
+    },
+    {
+     "main": "Work equals q delta V",
+     "p": 0.039
+    },
+    {
+     "main": "Electron volt energy unit",
+     "p": 0.035
+    },
+    {
+     "main": "Deflection in a CRT",
+     "p": 0.031
+    },
+    {
+     "main": "Acceleration qE over m",
+     "p": 0.0022
+    },
+    {
+     "main": "Projectile-like motion",
+     "p": 0.0019
+    },
+    {
+     "main": "Stopping potential",
+     "p": 0.0017
+    },
+    {
+     "main": "Electron gun",
+     "p": 0.0014
+    },
+    {
+     "main": "Ion thruster",
+     "p": 0.0013
+    },
+    {
+     "main": "Oscilloscope deflection plates",
+     "p": 0.0011
+    },
+    {
+     "main": "Inkjet droplet steering",
+     "p": 0.00095
+    },
+    {
+     "main": "Photomultiplier dynodes",
+     "p": 0.00083
+    },
+    {
+     "main": "Speed square root of 2qV over m",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "Moves in a circle at constant speed",
+    "Unaffected by the field",
+    "Accelerates perpendicular to the field"
+   ]
+  },
+  {
+   "id": "physics-c-em:way-to-reduce-electrical-noise-or-interference",
+   "prompt": "Name a way to reduce electrical noise or interference in a measurement.",
+   "topic": "Lab Skills",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Shielded cables",
+     "p": 0.18
+    },
+    {
+     "main": "Grounding",
+     "p": 0.15
+    },
+    {
+     "main": "Faraday cage",
+     "p": 0.13
+    },
+    {
+     "main": "Twisted pair wires",
+     "p": 0.11
+    },
+    {
+     "main": "Shorter wires",
+     "p": 0.097
+    },
+    {
+     "main": "Filtering",
+     "p": 0.042
+    },
+    {
+     "main": "Averaging readings",
+     "p": 0.038
+    },
+    {
+     "main": "Low-pass filter",
+     "p": 0.034
+    },
+    {
+     "main": "Turn off nearby devices",
+     "p": 0.03
+    },
+    {
+     "main": "Coaxial cable",
+     "p": 0.027
+    },
+    {
+     "main": "Lock-in amplifier",
+     "p": 0.0021
+    },
+    {
+     "main": "Differential measurement",
+     "p": 0.0018
+    },
+    {
+     "main": "Ferrite bead",
+     "p": 0.0016
+    },
+    {
+     "main": "Star grounding",
+     "p": 0.0014
+    },
+    {
+     "main": "Isolation transformer",
+     "p": 0.0012
+    },
+    {
+     "main": "Battery power instead of mains",
+     "p": 0.0011
+    },
+    {
+     "main": "Notch filter at 60 Hz",
+     "p": 0.00092
+    },
+    {
+     "main": "Mu-metal shielding",
+     "p": 0.0008
+    },
+    {
+     "main": "Guard ring",
+     "p": 0.0007
+    },
+    {
+     "main": "Optical isolation",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Longer loose wires",
+    "Turn up all lights",
+    "Touch the probes"
+   ]
+  },
+  {
+   "id": "physics-c-em:way-electricity-is-generated-at-a-power",
+   "prompt": "Name a way electricity is generated at a power plant.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Coal",
+     "p": 0.16
+    },
+    {
+     "main": "Natural gas",
+     "p": 0.13
+    },
+    {
+     "main": "Nuclear",
+     "p": 0.12
+    },
+    {
+     "main": "Hydroelectric",
+     "p": 0.1
+    },
+    {
+     "main": "Wind",
+     "p": 0.086
+    },
+    {
+     "main": "Solar",
+     "p": 0.074
+    },
+    {
+     "main": "Geothermal",
+     "p": 0.038
+    },
+    {
+     "main": "Steam turbine",
+     "p": 0.033
+    },
+    {
+     "main": "Gas turbine",
+     "p": 0.03
+    },
+    {
+     "main": "Biomass",
+     "p": 0.027
+    },
+    {
+     "main": "Oil",
+     "p": 0.024
+    },
+    {
+     "main": "Tidal",
+     "p": 0.021
+    },
+    {
+     "main": "Combined cycle",
+     "p": 0.0019
+    },
+    {
+     "main": "Concentrated solar",
+     "p": 0.0016
+    },
+    {
+     "main": "Pumped storage",
+     "p": 0.0014
+    },
+    {
+     "main": "Wave power",
+     "p": 0.0012
+    },
+    {
+     "main": "Fuel cell",
+     "p": 0.0011
+    },
+    {
+     "main": "Waste incineration",
+     "p": 0.00094
+    },
+    {
+     "main": "Ocean thermal",
+     "p": 0.00082
+    },
+    {
+     "main": "Photovoltaic farm",
+     "p": 0.00071
+    },
+    {
+     "main": "Small modular reactor",
+     "p": 0.00062
+    },
+    {
+     "main": "Run-of-river hydro",
+     "p": 0.00054
+    },
+    {
+     "main": "Landfill gas",
+     "p": 0.00047
+    },
+    {
+     "main": "Fusion research",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Batteries create energy",
+    "Perpetual motion",
+    "Static from rugs"
+   ]
+  },
+  {
+   "id": "physics-c-em:part-of-the-electric-power-grid",
+   "prompt": "Name a part of the electric power grid.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Power plant",
+     "p": 0.16
+    },
+    {
+     "main": "Transmission lines",
+     "p": 0.13
+    },
+    {
+     "main": "Transformer",
+     "p": 0.12
+    },
+    {
+     "main": "Substation",
+     "p": 0.1
+    },
+    {
+     "main": "Power lines",
+     "p": 0.086
+    },
+    {
+     "main": "Utility pole",
+     "p": 0.074
+    },
+    {
+     "main": "High-voltage towers",
+     "p": 0.038
+    },
+    {
+     "main": "Distribution lines",
+     "p": 0.033
+    },
+    {
+     "main": "Electric meter",
+     "p": 0.03
+    },
+    {
+     "main": "Circuit breaker",
+     "p": 0.027
+    },
+    {
+     "main": "Generator",
+     "p": 0.024
+    },
+    {
+     "main": "Control center",
+     "p": 0.021
+    },
+    {
+     "main": "Step-up transformer",
+     "p": 0.0019
+    },
+    {
+     "main": "Step-down transformer",
+     "p": 0.0016
+    },
+    {
+     "main": "Insulators",
+     "p": 0.0014
+    },
+    {
+     "main": "Switchgear",
+     "p": 0.0012
+    },
+    {
+     "main": "Grid battery storage",
+     "p": 0.0011
+    },
+    {
+     "main": "Smart grid",
+     "p": 0.00094
+    },
+    {
+     "main": "HVDC link",
+     "p": 0.00082
+    },
+    {
+     "main": "Interconnect",
+     "p": 0.00071
+    },
+    {
+     "main": "Capacitor bank",
+     "p": 0.00062
+    },
+    {
+     "main": "Recloser",
+     "p": 0.00054
+    },
+    {
+     "main": "Service drop",
+     "p": 0.00047
+    },
+    {
+     "main": "Pylon",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Gas pipeline",
+    "Water main",
+    "Fiber cable"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-in-a-cyclotron-or-mass-spectrometer",
+   "prompt": "Name a quantity in a cyclotron or mass spectrometer calculation.",
+   "topic": "Applications",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Radius",
+     "p": 0.18
+    },
+    {
+     "main": "Magnetic field",
+     "p": 0.15
+    },
+    {
+     "main": "Charge",
+     "p": 0.13
+    },
+    {
+     "main": "Mass",
+     "p": 0.11
+    },
+    {
+     "main": "Speed",
+     "p": 0.097
+    },
+    {
+     "main": "Cyclotron frequency",
+     "p": 0.042
+    },
+    {
+     "main": "Period",
+     "p": 0.038
+    },
+    {
+     "main": "Kinetic energy",
+     "p": 0.034
+    },
+    {
+     "main": "Charge-to-mass ratio",
+     "p": 0.03
+    },
+    {
+     "main": "Accelerating voltage",
+     "p": 0.027
+    },
+    {
+     "main": "qB over m",
+     "p": 0.0021
+    },
+    {
+     "main": "mv over qB",
+     "p": 0.0018
+    },
+    {
+     "main": "Dee gap",
+     "p": 0.0016
+    },
+    {
+     "main": "Isotope separation",
+     "p": 0.0014
+    },
+    {
+     "main": "Velocity selector E over B",
+     "p": 0.0012
+    },
+    {
+     "main": "Momentum",
+     "p": 0.0011
+    },
+    {
+     "main": "Number of orbits",
+     "p": 0.00092
+    },
+    {
+     "main": "Maximum radius",
+     "p": 0.0008
+    },
+    {
+     "main": "Detector position",
+     "p": 0.0007
+    },
+    {
+     "main": "Ionization",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Capacitance",
+    "Resistivity",
+    "Wavelength of sound"
+   ]
+  },
+  {
+   "id": "physics-c-em:animal-that-uses-electricity-or-magnetism",
+   "prompt": "Name an animal that uses electricity or magnetism.",
+   "topic": "Applications",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Electric eel",
+     "p": 0.16
+    },
+    {
+     "main": "Shark",
+     "p": 0.13
+    },
+    {
+     "main": "Pigeon",
+     "p": 0.12
+    },
+    {
+     "main": "Sea turtle",
+     "p": 0.1
+    },
+    {
+     "main": "Platypus",
+     "p": 0.086
+    },
+    {
+     "main": "Electric ray",
+     "p": 0.074
+    },
+    {
+     "main": "Bees",
+     "p": 0.038
+    },
+    {
+     "main": "Salmon",
+     "p": 0.033
+    },
+    {
+     "main": "Monarch butterfly",
+     "p": 0.03
+    },
+    {
+     "main": "Bats",
+     "p": 0.027
+    },
+    {
+     "main": "Lobster",
+     "p": 0.024
+    },
+    {
+     "main": "Electric catfish",
+     "p": 0.021
+    },
+    {
+     "main": "Magnetotactic bacteria",
+     "p": 0.0019
+    },
+    {
+     "main": "Elephantnose fish",
+     "p": 0.0016
+    },
+    {
+     "main": "Knifefish",
+     "p": 0.0014
+    },
+    {
+     "main": "Stargazer fish",
+     "p": 0.0012
+    },
+    {
+     "main": "Robin",
+     "p": 0.0011
+    },
+    {
+     "main": "Mole rat",
+     "p": 0.00094
+    },
+    {
+     "main": "Echidna",
+     "p": 0.00082
+    },
+    {
+     "main": "Dolphin",
+     "p": 0.00071
+    },
+    {
+     "main": "Bumblebee",
+     "p": 0.00062
+    },
+    {
+     "main": "Paddlefish",
+     "p": 0.00054
+    },
+    {
+     "main": "Dogs aligning when pooping",
+     "p": 0.00047
+    },
+    {
+     "main": "Cows aligning",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Lion",
+    "Elephant",
+    "Giraffe"
+   ]
+  },
+  {
+   "id": "physics-c-em:battery-or-energy-storage-type",
+   "prompt": "Name a battery or energy storage type.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Lithium-ion",
+     "p": 0.16
+    },
+    {
+     "main": "Alkaline",
+     "p": 0.13
+    },
+    {
+     "main": "AA battery",
+     "p": 0.12
+    },
+    {
+     "main": "Car battery",
+     "p": 0.1
+    },
+    {
+     "main": "Lead-acid",
+     "p": 0.086
+    },
+    {
+     "main": "Rechargeable battery",
+     "p": 0.074
+    },
+    {
+     "main": "Nickel-metal hydride",
+     "p": 0.038
+    },
+    {
+     "main": "Button cell",
+     "p": 0.033
+    },
+    {
+     "main": "9-volt battery",
+     "p": 0.03
+    },
+    {
+     "main": "Supercapacitor",
+     "p": 0.027
+    },
+    {
+     "main": "Lithium polymer",
+     "p": 0.024
+    },
+    {
+     "main": "Zinc-carbon",
+     "p": 0.021
+    },
+    {
+     "main": "Nickel-cadmium",
+     "p": 0.0019
+    },
+    {
+     "main": "Flow battery",
+     "p": 0.0016
+    },
+    {
+     "main": "Solid-state battery",
+     "p": 0.0014
+    },
+    {
+     "main": "Sodium-ion",
+     "p": 0.0012
+    },
+    {
+     "main": "Lithium iron phosphate",
+     "p": 0.0011
+    },
+    {
+     "main": "Zinc-air",
+     "p": 0.00094
+    },
+    {
+     "main": "Silver oxide",
+     "p": 0.00082
+    },
+    {
+     "main": "Voltaic pile",
+     "p": 0.00071
+    },
+    {
+     "main": "Daniell cell",
+     "p": 0.00062
+    },
+    {
+     "main": "Fuel cell",
+     "p": 0.00054
+    },
+    {
+     "main": "Mercury cell",
+     "p": 0.00047
+    },
+    {
+     "main": "Grid battery",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Light bulb",
+    "Resistor",
+    "Fuse"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-electron-volts",
+   "prompt": "Name a fact about electron volts.",
+   "topic": "Electric Potential",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Unit of energy",
+     "p": 0.17
+    },
+    {
+     "main": "Energy gained by an electron through one volt",
+     "p": 0.15
+    },
+    {
+     "main": "1.6 times 10 to the minus 19 joules",
+     "p": 0.13
+    },
+    {
+     "main": "Used in atomic physics",
+     "p": 0.11
+    },
+    {
+     "main": "eV",
+     "p": 0.094
+    },
+    {
+     "main": "keV",
+     "p": 0.041
+    },
+    {
+     "main": "MeV",
+     "p": 0.037
+    },
+    {
+     "main": "GeV",
+     "p": 0.033
+    },
+    {
+     "main": "TeV",
+     "p": 0.029
+    },
+    {
+     "main": "Photon energies",
+     "p": 0.026
+    },
+    {
+     "main": "Binding energies",
+     "p": 0.023
+    },
+    {
+     "main": "LHC collisions in TeV",
+     "p": 0.0021
+    },
+    {
+     "main": "Visible light about 2 eV",
+     "p": 0.0018
+    },
+    {
+     "main": "Ionization of hydrogen 13.6 eV",
+     "p": 0.0016
+    },
+    {
+     "main": "Electron rest energy 511 keV",
+     "p": 0.0014
+    },
+    {
+     "main": "Proton mass about 938 MeV",
+     "p": 0.0012
+    },
+    {
+     "main": "Thermal energy at room temp 0.025 eV",
+     "p": 0.001
+    },
+    {
+     "main": "Band gap",
+     "p": 0.00089
+    },
+    {
+     "main": "Work function",
+     "p": 0.00078
+    }
+   ],
+   "decoys": [
+    "Unit of charge",
+    "Unit of voltage",
+    "Unit of power"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-dielectric",
+   "prompt": "Name a fact about a dielectric.",
+   "topic": "Capacitance",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Insulator between plates",
+     "p": 0.18
+    },
+    {
+     "main": "Increases capacitance",
+     "p": 0.15
+    },
+    {
+     "main": "Dielectric constant",
+     "p": 0.13
+    },
+    {
+     "main": "Gets polarized",
+     "p": 0.11
+    },
+    {
+     "main": "Reduces the field",
+     "p": 0.096
+    },
+    {
+     "main": "Kappa",
+     "p": 0.042
+    },
+    {
+     "main": "Breakdown strength",
+     "p": 0.038
+    },
+    {
+     "main": "Permittivity",
+     "p": 0.034
+    },
+    {
+     "main": "Bound charges",
+     "p": 0.03
+    },
+    {
+     "main": "Lets capacitor store more charge",
+     "p": 0.027
+    },
+    {
+     "main": "Water has high kappa",
+     "p": 0.0021
+    },
+    {
+     "main": "Air kappa about 1",
+     "p": 0.0018
+    },
+    {
+     "main": "Vacuum kappa equals 1",
+     "p": 0.0016
+    },
+    {
+     "main": "Ceramic dielectrics",
+     "p": 0.0014
+    },
+    {
+     "main": "Mica",
+     "p": 0.0012
+    },
+    {
+     "main": "Teflon",
+     "p": 0.0011
+    },
+    {
+     "main": "Induced surface charge",
+     "p": 0.00092
+    },
+    {
+     "main": "Electric displacement D",
+     "p": 0.0008
+    },
+    {
+     "main": "Dielectric breakdown spark",
+     "p": 0.00069
+    },
+    {
+     "main": "Energy changes when inserted",
+     "p": 0.0006
+    },
+    {
+     "main": "Pulled into plates",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Conductor",
+    "Lowers capacitance",
+    "Carries current"
+   ]
+  },
+  {
+   "id": "physics-c-em:component-whose-resistance-changes-with-conditions",
+   "prompt": "Name a component whose resistance changes with conditions.",
+   "topic": "Circuits",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Thermistor",
+     "p": 0.18
+    },
+    {
+     "main": "Photoresistor",
+     "p": 0.15
+    },
+    {
+     "main": "Light bulb filament",
+     "p": 0.13
+    },
+    {
+     "main": "Potentiometer",
+     "p": 0.11
+    },
+    {
+     "main": "Diode",
+     "p": 0.096
+    },
+    {
+     "main": "Rheostat",
+     "p": 0.042
+    },
+    {
+     "main": "Strain gauge",
+     "p": 0.038
+    },
+    {
+     "main": "LDR",
+     "p": 0.034
+    },
+    {
+     "main": "Varistor",
+     "p": 0.03
+    },
+    {
+     "main": "Fuse",
+     "p": 0.027
+    },
+    {
+     "main": "RTD",
+     "p": 0.0021
+    },
+    {
+     "main": "Magnetoresistor",
+     "p": 0.0018
+    },
+    {
+     "main": "Humidity sensor",
+     "p": 0.0016
+    },
+    {
+     "main": "Gas sensor",
+     "p": 0.0014
+    },
+    {
+     "main": "Memristor",
+     "p": 0.0012
+    },
+    {
+     "main": "Flex sensor",
+     "p": 0.0011
+    },
+    {
+     "main": "Force-sensitive resistor",
+     "p": 0.00092
+    },
+    {
+     "main": "Transistor",
+     "p": 0.0008
+    },
+    {
+     "main": "Thermostat bimetal",
+     "p": 0.00069
+    },
+    {
+     "main": "Photodiode",
+     "p": 0.0006
+    },
+    {
+     "main": "Superconductor below critical temperature",
+     "p": 0.00053
+    }
+   ],
+   "decoys": [
+    "Fixed resistor",
+    "Copper wire at constant temperature",
+    "Ideal battery"
+   ]
+  },
+  {
+   "id": "physics-c-em:electronic-component-made-from-semiconductors",
+   "prompt": "Name an electronic component made from semiconductors.",
+   "topic": "Circuits",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Diode",
+     "p": 0.16
+    },
+    {
+     "main": "Transistor",
+     "p": 0.13
+    },
+    {
+     "main": "LED",
+     "p": 0.12
+    },
+    {
+     "main": "Solar cell",
+     "p": 0.1
+    },
+    {
+     "main": "Microchip",
+     "p": 0.086
+    },
+    {
+     "main": "Integrated circuit",
+     "p": 0.074
+    },
+    {
+     "main": "MOSFET",
+     "p": 0.038
+    },
+    {
+     "main": "Photodiode",
+     "p": 0.033
+    },
+    {
+     "main": "Thyristor",
+     "p": 0.03
+    },
+    {
+     "main": "Zener diode",
+     "p": 0.027
+    },
+    {
+     "main": "Laser diode",
+     "p": 0.024
+    },
+    {
+     "main": "Processor",
+     "p": 0.021
+    },
+    {
+     "main": "BJT",
+     "p": 0.0019
+    },
+    {
+     "main": "JFET",
+     "p": 0.0016
+    },
+    {
+     "main": "Triac",
+     "p": 0.0014
+    },
+    {
+     "main": "Phototransistor",
+     "p": 0.0012
+    },
+    {
+     "main": "Hall sensor",
+     "p": 0.0011
+    },
+    {
+     "main": "CCD sensor",
+     "p": 0.00094
+    },
+    {
+     "main": "CMOS image sensor",
+     "p": 0.00082
+    },
+    {
+     "main": "Thermoelectric cooler",
+     "p": 0.00071
+    },
+    {
+     "main": "Varactor",
+     "p": 0.00062
+    },
+    {
+     "main": "Schottky diode",
+     "p": 0.00054
+    },
+    {
+     "main": "Op-amp",
+     "p": 0.00047
+    },
+    {
+     "main": "Memory chip",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Copper wire",
+    "Glass insulator",
+    "Carbon resistor"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-a-solenoid",
+   "prompt": "Name a fact about a solenoid.",
+   "topic": "Magnetic Fields",
+   "difficulty": "medium",
+   "answers": [
+    {
+     "main": "Coil of wire",
+     "p": 0.18
+    },
+    {
+     "main": "Field inside is uniform",
+     "p": 0.15
+    },
+    {
+     "main": "Acts like a bar magnet",
+     "p": 0.13
+    },
+    {
+     "main": "B equals mu naught n I",
+     "p": 0.11
+    },
+    {
+     "main": "Iron core makes it stronger",
+     "p": 0.097
+    },
+    {
+     "main": "Field outside nearly zero",
+     "p": 0.042
+    },
+    {
+     "main": "Turns per length",
+     "p": 0.038
+    },
+    {
+     "main": "Electromagnet",
+     "p": 0.034
+    },
+    {
+     "main": "Used in valves and relays",
+     "p": 0.03
+    },
+    {
+     "main": "Right-hand rule gives north pole",
+     "p": 0.027
+    },
+    {
+     "main": "Ampère's law with rectangular loop",
+     "p": 0.0021
+    },
+    {
+     "main": "Long solenoid approximation",
+     "p": 0.0018
+    },
+    {
+     "main": "Toroid has no ends",
+     "p": 0.0016
+    },
+    {
+     "main": "Self-inductance",
+     "p": 0.0014
+    },
+    {
+     "main": "Plunger solenoid",
+     "p": 0.0012
+    },
+    {
+     "main": "Starter motor solenoid",
+     "p": 0.0011
+    },
+    {
+     "main": "Doorbell",
+     "p": 0.00092
+    },
+    {
+     "main": "Pinball flipper",
+     "p": 0.0008
+    },
+    {
+     "main": "Fringe field at ends",
+     "p": 0.0007
+    },
+    {
+     "main": "Energy density inside",
+     "p": 0.0006
+    }
+   ],
+   "decoys": [
+    "Field zero inside",
+    "Field strongest outside",
+    "No poles"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-the-speed-of-light",
+   "prompt": "Name a fact about the speed of light.",
+   "topic": "Electromagnetic Waves",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "3 times 10 to the 8 meters per second",
+     "p": 0.18
+    },
+    {
+     "main": "Fastest speed",
+     "p": 0.16
+    },
+    {
+     "main": "Constant in vacuum",
+     "p": 0.13
+    },
+    {
+     "main": "Slower in glass",
+     "p": 0.12
+    },
+    {
+     "main": "c",
+     "p": 0.1
+    },
+    {
+     "main": "300,000 km per second",
+     "p": 0.044
+    },
+    {
+     "main": "Same for all observers",
+     "p": 0.039
+    },
+    {
+     "main": "Equals 1 over square root of mu naught epsilon naught",
+     "p": 0.035
+    },
+    {
+     "main": "About 186,000 miles per second",
+     "p": 0.031
+    },
+    {
+     "main": "Light-year",
+     "p": 0.0022
+    },
+    {
+     "main": "Index of refraction",
+     "p": 0.0019
+    },
+    {
+     "main": "Rømer measured with Io",
+     "p": 0.0017
+    },
+    {
+     "main": "Fizeau's toothed wheel",
+     "p": 0.0014
+    },
+    {
+     "main": "Michelson's measurement",
+     "p": 0.0013
+    },
+    {
+     "main": "Defines the meter",
+     "p": 0.0011
+    },
+    {
+     "main": "Light from the Sun takes 8 minutes",
+     "p": 0.00095
+    },
+    {
+     "main": "Einstein's postulate",
+     "p": 0.00082
+    },
+    {
+     "main": "Signal delay to Mars",
+     "p": 0.00072
+    },
+    {
+     "main": "Exactly 299,792,458 m/s",
+     "p": 0.00062
+    }
+   ],
+   "decoys": [
+    "Infinite",
+    "Depends on the source speed",
+    "Faster than sound only in air"
+   ]
+  },
+  {
+   "id": "physics-c-em:discovery-or-invention-in-electromagnetism-and-its",
+   "prompt": "Name a discovery or invention in electromagnetism and its century.",
+   "topic": "History of Physics",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Battery 1800s",
+     "p": 0.16
+    },
+    {
+     "main": "Electric motor 1800s",
+     "p": 0.13
+    },
+    {
+     "main": "Light bulb 1800s",
+     "p": 0.12
+    },
+    {
+     "main": "Telegraph 1800s",
+     "p": 0.1
+    },
+    {
+     "main": "Lightning rod 1700s",
+     "p": 0.086
+    },
+    {
+     "main": "Radio 1890s",
+     "p": 0.074
+    },
+    {
+     "main": "Leyden jar 1740s",
+     "p": 0.038
+    },
+    {
+     "main": "Induction 1830s",
+     "p": 0.033
+    },
+    {
+     "main": "Maxwell's equations 1860s",
+     "p": 0.03
+    },
+    {
+     "main": "Telephone 1876",
+     "p": 0.027
+    },
+    {
+     "main": "Electron 1897",
+     "p": 0.024
+    },
+    {
+     "main": "Transformer 1880s",
+     "p": 0.021
+    },
+    {
+     "main": "Gilbert's De Magnete 1600",
+     "p": 0.0019
+    },
+    {
+     "main": "Compass about 1000s",
+     "p": 0.0016
+    },
+    {
+     "main": "Volta's pile 1800",
+     "p": 0.0014
+    },
+    {
+     "main": "Oersted 1820",
+     "p": 0.0012
+    },
+    {
+     "main": "Ampère 1820s",
+     "p": 0.0011
+    },
+    {
+     "main": "Ohm's law 1827",
+     "p": 0.00094
+    },
+    {
+     "main": "Hertz waves 1887",
+     "p": 0.00082
+    },
+    {
+     "main": "Transistor 1947",
+     "p": 0.00071
+    },
+    {
+     "main": "Laser 1960",
+     "p": 0.00062
+    },
+    {
+     "main": "Superconductivity 1911",
+     "p": 0.00054
+    },
+    {
+     "main": "Hall effect 1879",
+     "p": 0.00047
+    }
+   ],
+   "decoys": [
+    "Steam engine 1700s",
+    "Printing press",
+    "Telescope"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-ohms-law",
+   "prompt": "Name a fact about Ohm's law.",
+   "topic": "History of Physics",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "V equals IR",
+     "p": 0.18
+    },
+    {
+     "main": "Current proportional to voltage",
+     "p": 0.16
+    },
+    {
+     "main": "Georg Ohm",
+     "p": 0.13
+    },
+    {
+     "main": "Resistance is constant",
+     "p": 0.12
+    },
+    {
+     "main": "Ohmic materials",
+     "p": 0.1
+    },
+    {
+     "main": "Straight line on V-I graph",
+     "p": 0.044
+    },
+    {
+     "main": "Slope is resistance",
+     "p": 0.039
+    },
+    {
+     "main": "Not true for diodes",
+     "p": 0.035
+    },
+    {
+     "main": "Not true for bulbs at different temperatures",
+     "p": 0.031
+    },
+    {
+     "main": "Microscopic form J equals sigma E",
+     "p": 0.0022
+    },
+    {
+     "main": "Published 1827",
+     "p": 0.0019
+    },
+    {
+     "main": "Ohm's law triangle",
+     "p": 0.0017
+    },
+    {
+     "main": "Non-ohmic devices",
+     "p": 0.0014
+    },
+    {
+     "main": "Resistivity",
+     "p": 0.0013
+    },
+    {
+     "main": "Conductance is 1 over R",
+     "p": 0.0011
+    },
+    {
+     "main": "Power I squared R follows",
+     "p": 0.00095
+    },
+    {
+     "main": "Drude model explanation",
+     "p": 0.00083
+    },
+    {
+     "main": "Fails at high fields",
+     "p": 0.00072
+    }
+   ],
+   "decoys": [
+    "P equals mc squared",
+    "F equals ma",
+    "V equals I over R"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-an-infinite-sheet-or-plane",
+   "prompt": "Name a fact about an infinite sheet or plane of charge.",
+   "topic": "Gauss's Law",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Field is uniform",
+     "p": 0.18
+    },
+    {
+     "main": "E equals sigma over 2 epsilon naught",
+     "p": 0.16
+    },
+    {
+     "main": "Points away on both sides",
+     "p": 0.14
+    },
+    {
+     "main": "Independent of distance",
+     "p": 0.12
+    },
+    {
+     "main": "Pillbox Gaussian surface",
+     "p": 0.1
+    },
+    {
+     "main": "Two oppositely charged sheets make a capacitor",
+     "p": 0.044
+    },
+    {
+     "main": "Field doubles between sheets",
+     "p": 0.039
+    },
+    {
+     "main": "Field cancels outside two sheets",
+     "p": 0.035
+    },
+    {
+     "main": "Conducting sheet sigma over epsilon naught",
+     "p": 0.031
+    },
+    {
+     "main": "Potential changes linearly",
+     "p": 0.0022
+    },
+    {
+     "main": "Symmetry argument",
+     "p": 0.0019
+    },
+    {
+     "main": "Thick slab field grows inside",
+     "p": 0.0017
+    },
+    {
+     "main": "Edge effects ignored",
+     "p": 0.0014
+    },
+    {
+     "main": "Superposition of sheets",
+     "p": 0.0013
+    },
+    {
+     "main": "Surface charge density",
+     "p": 0.0011
+    },
+    {
+     "main": "Field jumps by sigma over epsilon naught crossing it",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Field falls as 1 over r squared",
+    "Field zero everywhere",
+    "Field points along the sheet"
+   ]
+  },
+  {
+   "id": "physics-c-em:fact-about-an-infinite-line-of-charge",
+   "prompt": "Name a fact about an infinite line of charge.",
+   "topic": "Gauss's Law",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Field points radially",
+     "p": 0.18
+    },
+    {
+     "main": "E equals 2k lambda over r",
+     "p": 0.16
+    },
+    {
+     "main": "Falls off as 1 over r",
+     "p": 0.14
+    },
+    {
+     "main": "Cylindrical Gaussian surface",
+     "p": 0.12
+    },
+    {
+     "main": "Linear charge density",
+     "p": 0.1
+    },
+    {
+     "main": "lambda over 2 pi epsilon naught r",
+     "p": 0.044
+    },
+    {
+     "main": "Cylindrical symmetry",
+     "p": 0.039
+    },
+    {
+     "main": "No flux through end caps",
+     "p": 0.035
+    },
+    {
+     "main": "Field doubles at half the distance",
+     "p": 0.031
+    },
+    {
+     "main": "Potential is logarithmic",
+     "p": 0.0022
+    },
+    {
+     "main": "Coaxial cable inner conductor",
+     "p": 0.0019
+    },
+    {
+     "main": "Charged wire",
+     "p": 0.0017
+    },
+    {
+     "main": "Thick cylinder field inside",
+     "p": 0.0014
+    },
+    {
+     "main": "Potential reference not at infinity",
+     "p": 0.0013
+    },
+    {
+     "main": "Superposition of two lines",
+     "p": 0.0011
+    },
+    {
+     "main": "Line of dipoles",
+     "p": 0.00095
+    }
+   ],
+   "decoys": [
+    "Falls as 1 over r squared",
+    "Uniform everywhere",
+    "Spherical Gaussian surface"
+   ]
+  },
+  {
+   "id": "physics-c-em:situation-where-no-emf-is-induced",
+   "prompt": "Name a situation where no EMF is induced.",
+   "topic": "Electromagnetic Induction",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Magnet held still in a coil",
+     "p": 0.19
+    },
+    {
+     "main": "Constant current in a nearby wire",
+     "p": 0.16
+    },
+    {
+     "main": "Coil moving parallel to a uniform field",
+     "p": 0.14
+    },
+    {
+     "main": "Steady magnetic field and fixed loop",
+     "p": 0.12
+    },
+    {
+     "main": "No change in flux",
+     "p": 0.1
+    },
+    {
+     "main": "Loop translating in a uniform field",
+     "p": 0.045
+    },
+    {
+     "main": "Coil rotating about an axis along the field",
+     "p": 0.04
+    },
+    {
+     "main": "Rod moving parallel to its length",
+     "p": 0.036
+    },
+    {
+     "main": "Flux constant even though field is large",
+     "p": 0.0023
+    },
+    {
+     "main": "Loop plane parallel to field and not rotating",
+     "p": 0.002
+    },
+    {
+     "main": "Inductor with steady current",
+     "p": 0.0017
+    },
+    {
+     "main": "Transformer with DC",
+     "p": 0.0015
+    },
+    {
+     "main": "Superconducting loop flux frozen",
+     "p": 0.0013
+    },
+    {
+     "main": "Area and field and angle constant",
+     "p": 0.0011
+    },
+    {
+     "main": "Battery connected to a coil with constant current",
+     "p": 0.00099
+    },
+    {
+     "main": "Coil far from any field",
+     "p": 0.00086
+    }
+   ],
+   "decoys": [
+    "Magnet pushed into coil",
+    "Loop rotating in a field",
+    "Field increasing"
+   ]
+  },
+  {
+   "id": "physics-c-em:quantity-that-can-be-found-as-the",
+   "prompt": "Name a quantity that can be found as the negative slope of a graph in E&M.",
+   "topic": "Electric Potential",
+   "difficulty": "hard",
+   "answers": [
+    {
+     "main": "Electric field from potential versus position",
+     "p": 0.19
+    },
+    {
+     "main": "Force from potential energy versus position",
+     "p": 0.16
+    },
+    {
+     "main": "Negative of dV/dx",
+     "p": 0.14
+    },
+    {
+     "main": "Field component",
+     "p": 0.12
+    },
+    {
+     "main": "Gradient",
+     "p": 0.1
+    },
+    {
+     "main": "E from V-x graph",
+     "p": 0.045
+    },
+    {
+     "main": "Current decay rate on a log plot",
+     "p": 0.04
+    },
+    {
+     "main": "Inverse time constant",
+     "p": 0.036
+    },
+    {
+     "main": "Negative of 1 over RC from ln V versus t",
+     "p": 0.0023
+    },
+    {
+     "main": "Negative of R over L from ln I versus t",
+     "p": 0.002
+    },
+    {
+     "main": "Field from equipotential spacing",
+     "p": 0.0017
+    },
+    {
+     "main": "Force on a dipole from energy gradient",
+     "p": 0.0015
+    },
+    {
+     "main": "Electric field between plates from V-x",
+     "p": 0.0013
+    },
+    {
+     "main": "Ex equals negative dV dx",
+     "p": 0.0011
+    },
+    {
+     "main": "Rate of discharge",
+     "p": 0.00099
+    }
+   ],
+   "decoys": [
+    "Capacitance from Q-V",
+    "Resistance from V-I",
+    "Area under a graph"
+   ]
+  },
+  {
+   "id": "physics-c-em:electric-musical-instrument-or-audio-device",
+   "prompt": "Name an electric musical instrument or audio device.",
+   "topic": "Applications",
+   "difficulty": "easy",
+   "answers": [
+    {
+     "main": "Electric guitar",
+     "p": 0.16
+    },
+    {
+     "main": "Keyboard synthesizer",
+     "p": 0.13
+    },
+    {
+     "main": "Speaker",
+     "p": 0.12
+    },
+    {
+     "main": "Microphone",
+     "p": 0.1
+    },
+    {
+     "main": "Amplifier",
+     "p": 0.086
+    },
+    {
+     "main": "Headphones",
+     "p": 0.074
+    },
+    {
+     "main": "Electric bass",
+     "p": 0.038
+    },
+    {
+     "main": "Theremin",
+     "p": 0.033
+    },
+    {
+     "main": "Pickup",
+     "p": 0.03
+    },
+    {
+     "main": "Turntable",
+     "p": 0.027
+    },
+    {
+     "main": "Drum machine",
+     "p": 0.024
+    },
+    {
+     "main": "Electric piano",
+     "p": 0.021
+    },
+    {
+     "main": "Hammond organ",
+     "p": 0.0019
+    },
+    {
+     "main": "Moog synthesizer",
+     "p": 0.0016
+    },
+    {
+     "main": "Talk box",
+     "p": 0.0014
+    },
+    {
+     "main": "Wah pedal",
+     "p": 0.0012
+    },
+    {
+     "main": "Earbuds",
+     "p": 0.0011
+    },
+    {
+     "main": "Ribbon microphone",
+     "p": 0.00094
+    },
+    {
+     "main": "Condenser microphone",
+     "p": 0.00082
+    },
+    {
+     "main": "Vinyl cartridge",
+     "p": 0.00071
+    },
+    {
+     "main": "Mixing board",
+     "p": 0.00062
+    },
+    {
+     "main": "Electric violin",
+     "p": 0.00054
+    },
+    {
+     "main": "Vocoder",
+     "p": 0.00047
+    },
+    {
+     "main": "Subwoofer",
+     "p": 0.00041
+    }
+   ],
+   "decoys": [
+    "Acoustic flute",
+    "Harmonica",
+    "Tambourine"
    ]
   }
  ],
