@@ -20,6 +20,7 @@ const BJ = require(js("games/blackjack.js"));
 const Roulette = require(js("games/roulette.js"));
 const Poker = require(js("games/video-poker.js"));
 const Dice = require(js("games/dice.js"));
+const Plinko = require(js("games/plinko.js"));
 
 let passed = 0, failed = 0;
 function test(name, fn) {
@@ -223,6 +224,77 @@ test("vault and broke detection", () => {
   assert.ok(E.withdraw(995));
   LC.state.wallet.balance = 0;
   assert.ok(E.isTrulyBroke());
+});
+
+console.log("Plinko");
+test("every table is symmetric and returns 96–99%", () => {
+  for (const rows of LC.CONFIG.games.plinko.rows) for (const risk of Plinko.logic.RISKS) {
+    const t = Plinko.logic.table(rows, risk);
+    assert.strictEqual(t.length, rows + 1);
+    assert.deepStrictEqual(t, t.slice().reverse());
+    const r = Plinko.logic.rtp(rows, risk);
+    assert.ok(r > 0.96 && r < 0.99, rows + "/" + risk + " rtp " + r);
+  }
+});
+test("slot probabilities add up to 1", () => {
+  for (const rows of [8, 12, 16]) {
+    let s = 0; for (let k = 0; k <= rows; k++) s += Plinko.logic.prob(rows, k);
+    assert.ok(Math.abs(s - 1) < 1e-9);
+  }
+});
+test("a seeded drop is deterministic and pays the slot it lands in", () => {
+  const a = Plinko.logic.drop(100, 16, "high", LC.util.seeded(42));
+  const b = Plinko.logic.drop(100, 16, "high", LC.util.seeded(42));
+  assert.deepStrictEqual(a, b);
+  assert.strictEqual(a.path.length, 16);
+  assert.strictEqual(a.k, a.path.reduce((x, y) => x + y, 0));
+  assert.strictEqual(a.mult, Plinko.logic.table(16, "high")[a.k]);
+  assert.strictEqual(a.payout, Math.floor(100 * a.mult + 1e-9));
+  assert.strictEqual(Plinko.logic.payout(10, 0.2), 2);
+  assert.strictEqual(Plinko.logic.payout(10, 1.1), 11);
+});
+test("simulated drops match the expected return", () => {
+  const rnd = LC.util.seeded(7); let bet = 0, won = 0;
+  for (let i = 0; i < 200000; i++) { const d = Plinko.logic.drop(100, 12, "medium", rnd); bet += 100; won += d.payout; }
+  const r = won / bet;
+  console.log("       (simulated 12-row medium " + (r * 100).toFixed(2) + "%)");
+  assert.ok(Math.abs(r - Plinko.logic.rtp(12, "medium")) < 0.02);
+});
+
+console.log("Celebrations & careers");
+test("win tiers", () => {
+  const T = LC.Economy.winTier;
+  assert.strictEqual(T(100, 0), "loss");
+  assert.strictEqual(T(100, 100), "push");
+  assert.strictEqual(T(100, 150), "small");
+  assert.strictEqual(T(100, 400), "medium");
+  assert.strictEqual(T(100, 1200), "big");
+  assert.strictEqual(T(10, 120), "medium"); // 12x but too little money for a full-screen moment
+  assert.strictEqual(T(100, 6000), "jackpot");
+  assert.strictEqual(T(100, 150, ["jackpot"]), "jackpot");
+});
+test("big wins go to the hall of fame", () => {
+  LC.state = LC.Storage.defaultState();
+  const E = LC.Economy;
+  E.placeBet("plinko", 100);
+  const r = E.settle("plinko", 100, 1300, "16 rows");
+  assert.strictEqual(r.tier, "big");
+  assert.strictEqual(LC.state.majorWins.length, 1);
+  E.placeBet("plinko", 100); E.settle("plinko", 100, 120, "small");
+  assert.strictEqual(LC.state.majorWins.length, 1);
+  const v = LC.Storage.validate(JSON.parse(JSON.stringify(LC.state)));
+  assert.strictEqual(v.majorWins[0].tier, "big");
+});
+test("old job records keep their rank and bad fields are dropped", () => {
+  const s = LC.Storage.validate({ jobs: { current: "fastfood", shiftType: "zzz", records: { fastfood: { shifts: 20, good: 9, best: 0.9, goals: { ff_8: 1, "BAD KEY": 1 } } } }, lastResults: { plinko: { rows: 12, risk: "high", recent: [{ m: 2, k: 3, rows: 12, risk: "high", win: 200 }, { m: "x" }] } } });
+  const rec = s.jobs.records.fastfood;
+  assert.strictEqual(rec.xp, 900);
+  assert.deepStrictEqual(rec.goals, { ff_8: 1 });
+  assert.strictEqual(s.jobs.shiftType, "regular");
+  assert.strictEqual(s.lastResults.plinko.recent.length, 1);
+  const ranks = LC.CONFIG.careerRanks;
+  let idx = 0; ranks.forEach((r, i) => { if (rec.xp >= r.xp) idx = i; });
+  assert.strictEqual(idx, 2);
 });
 
 console.log("\n" + passed + " passed, " + failed + " failed");

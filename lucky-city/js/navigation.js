@@ -8,7 +8,7 @@
 
   const screens = {};
   let current = null, currentParams = [], leaving = false;
-  const GAMES = ["slots", "blackjack", "roulette", "poker", "dice"];
+  const GAMES = ["plinko", "slots", "blackjack", "roulette", "poker", "dice"];
 
   const NAV = [
     { id: "lobby", label: "Lobby", icon: "home" },
@@ -22,6 +22,7 @@
     { id: "settings", label: "Settings", icon: "gear" },
   ];
   const GAME_NAV = [
+    { id: "plinko", label: "Neon Plinko", icon: "plinko" },
     { id: "slots", label: "Golden Reels", icon: "reels" },
     { id: "blackjack", label: "Blackjack", icon: "cards" },
     { id: "roulette", label: "Roulette", icon: "wheel" },
@@ -29,7 +30,7 @@
     { id: "dice", label: "High Roll Dice", icon: "die" },
   ];
   const BOTTOM = ["lobby", "casino", "jobs", "rewards"];
-  const PARENT = { slots: "casino", blackjack: "casino", roulette: "casino", poker: "casino", dice: "casino", work: "jobs", broke: "jobs" };
+  const PARENT = { plinko: "casino", slots: "casino", blackjack: "casino", roulette: "casino", poker: "casino", dice: "casino", work: "jobs", broke: "jobs" };
 
   function rewardBadge() {
     let n = LC.Progress.dailyAvailable() ? 1 : 0;

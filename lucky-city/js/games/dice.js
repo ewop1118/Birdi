@@ -127,10 +127,10 @@
     S().lastResults.dice = Object.assign({}, S().lastResults.dice, { mode, target });
   }
 
-  function setDie(cube, v, instant) {
+  function setDie(cube, v, instant, ms) {
     const [x, y] = FACE_ROT[v];
     const base = rolls * 720;
-    cube.style.transition = instant || LC.motion.reduced() ? "none" : "transform 1.1s cubic-bezier(.2,.8,.25,1)";
+    cube.style.transition = instant || LC.motion.reduced() ? "none" : "transform " + (ms || 1100) + "ms cubic-bezier(.2,.8,.25,1)";
     cube.style.transform = "rotateX(" + (base + x + (instant ? -18 : 0)) + "deg) rotateY(" + (base + y + (instant ? 24 : 0)) + "deg)";
   }
 
@@ -156,14 +156,33 @@
 
     rolls++;
     LC.Audio.play("dice");
-    stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake");
-    diceEls.forEach((c, i) => setDie(c, d[i]));
-    await U.wait(1150);
+    U.$$(".dice-targets .dt", el).forEach((b) => b.classList.remove("rolled", "rolled-win"));
+    // The dice are thrown across the felt: each one tumbles, bounces and lands on its own
+    const reduced = LC.motion.reduced();
+    const lands = reduced ? [0, 0] : [950, 1300];
+    const wraps = U.$$(".die3d", stage);
+    wraps.forEach((w, i) => {
+      w.classList.remove("thrown", "landed");
+      if (!reduced) { void w.offsetWidth; w.style.animationDuration = lands[i] + "ms"; w.classList.add("thrown"); }
+      setDie(diceEls[i], d[i], reduced, lands[i] + 150);
+    });
+    sumEl.textContent = "…"; sumEl.className = "";
+    for (let i = 0; i < 2; i++) {
+      await U.waitRaw(i === 0 ? lands[0] : lands[1] - lands[0]);
+      wraps[i].classList.add("landed");
+      LC.Audio.play("thud");
+      sumEl.textContent = i === 0 ? d[0] + " + …" : d[0] + " + " + d[1];
+    }
+    if (!reduced) { stage.classList.remove("shake"); void stage.offsetWidth; stage.classList.add("shake"); }
+    await U.wait(380);
     sumEl.textContent = sum;
     sumEl.className = payout ? "win" : "lose";
+    const tb = U.$('.dice-targets [data-t="' + sum + '"]', el);
+    if (tb) tb.classList.add(payout ? "rolled-win" : "rolled");
     const res = LC.Economy.commit("dice");
-    LC.UI.releaseBalance();
-    if (res) LC.UI.announce(stage, res, payout ? "Rolled " + sum + "!" : "Rolled " + sum);
+    const need = mode === "exact" ? "exactly " + target : mode === "over" ? "over " + target : "under " + target;
+    if (res) LC.Celebrate.result(stage, res, { label: payout ? "Rolled " + sum + "!" : "Rolled " + sum, sub: payout ? null : "You needed " + need + ". " + sum + " has " + WAYS[sum] + " of 36 ways to roll.", coinsFrom: U.$(".dice-sum", stage) });
+    else LC.UI.releaseBalance();
     rolling = false; el.classList.remove("busy"); rollBtn.disabled = false; betCtl.setDisabled(false);
     betCtl.refresh(); paint(); renderHistory();
     LC.Nav.afterRound();

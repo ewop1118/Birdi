@@ -150,7 +150,10 @@
   }
   function renderHistory() { histEl.innerHTML = LC.UI.historyList(LC.UI.gameHistory("roulette", 8), { emptyTitle: "No spins yet", emptyText: "Tap the table to place chips." }); }
 
+  let lastDecorated = 0;
   function paintBets() {
+    U.$$(".payout-tag", tableEl).forEach((t) => t.remove());
+    U.$$(".stack.won, .stack.swept", tableEl).forEach((st) => st.remove());
     U.$$(".rt-cell", tableEl).forEach((c) => {
       const k = c.dataset.bet, amt = bets[k];
       let stack = U.$(".stack", c);
@@ -245,19 +248,45 @@
     await U.waitRaw(dur + 80);
     ballEl.classList.remove("rolling"); ballEl.classList.add("settled");
 
-    resultEl.innerHTML = '<span class="wr-num ' + logic.color(n) + '">' + n + "</span><small>" + logic.color(n).toUpperCase() + (n ? " · " + (n % 2 ? "ODD" : "EVEN") : "") + "</small>";
-    resultEl.classList.add("show");
+    // Dramatic reveal of the winning pocket
+    LC.Audio.play("thud");
+    resultEl.innerHTML = '<span class="wr-ring ' + logic.color(n) + '"></span><span class="wr-num ' + logic.color(n) + '">' + n + "</span><small>" + logic.color(n).toUpperCase() + (n ? " · " + (n % 2 ? "ODD" : "EVEN") + " · " + (n <= 18 ? "1–18" : "19–36") : "") + "</small>";
+    resultEl.classList.remove("reveal"); void resultEl.offsetWidth;
+    resultEl.classList.add("show", "reveal");
+    stage.classList.remove("flash-red", "flash-black", "flash-green"); void stage.offsetWidth;
+    stage.classList.add("flash-" + logic.color(n));
     const nums = S().lastResults.rouletteNums || [];
     nums.unshift(n); S().lastResults.rouletteNums = nums.slice(0, 20);
     renderRecent();
     U.$$(".rt-cell", tableEl).forEach((c) => { if (c.dataset.bet === "n" + n || winners.includes(c.dataset.bet)) c.classList.add("hit"); });
+    // Your chips: winners glow and show what they paid, losers are swept off the table
+    let firstWin = null;
+    U.$$(".rt-cell", tableEl).forEach((c) => {
+      const k = c.dataset.bet, stack = U.$(".stack", c);
+      if (!stack || !bets[k]) return;
+      if (winners.includes(k)) {
+        const paid = logic.payout({ [k]: bets[k] }, n);
+        stack.classList.add("won");
+        c.append(U.h("span.payout-tag", { text: "+" + U.fmtShort(paid) }));
+        if (!firstWin) firstWin = c;
+      } else stack.classList.add("swept");
+    });
+    if (!winners.length && Object.keys(bets).length) setTimeout(() => LC.Audio.play("sweep"), 300);
 
     const res = LC.Economy.commit("roulette");
-    LC.UI.releaseBalance();
-    if (res) LC.UI.announce(U.$(".roulette-info", stage), res, res.net > 0 ? n + " " + logic.color(n) + " wins" : n + " " + logic.color(n));
+    const placedCount = Object.keys(bets).length;
+    if (res) {
+      const sub = res.net < 0 ? (winners.length ? "Winning chips paid " + U.fmt(payout) + ", the rest were swept" : placedCount === 1 ? "Your " + logic.label(Object.keys(bets)[0]) + " bet missed" : "None of your " + placedCount + " bets covered " + n) : null;
+      LC.Celebrate.result(U.$(".roulette-info", stage), res, { label: res.net > 0 ? n + " " + logic.color(n) + " wins" : n + " " + logic.color(n), sub, coinsFrom: firstWin || resultEl });
+    } else LC.UI.releaseBalance();
     bets = {}; undo = [];
     spinning = false; el.classList.remove("busy");
-    paintBets(); renderHistory(); renderChips();
+    totalEl.textContent = U.fmt(0); spinBtn.disabled = true;
+    // Leave the decorated chips on the table for a moment, unless the player starts betting again
+    const decorated = Date.now();
+    lastDecorated = decorated;
+    setTimeout(() => { if (lastDecorated === decorated && !spinning && !logic.total(bets)) { U.$$(".payout-tag", tableEl).forEach((t) => t.remove()); paintBets(); } }, LC.motion.d(2600) || 600);
+    renderHistory(); renderChips();
     LC.Nav.afterRound();
   }
 

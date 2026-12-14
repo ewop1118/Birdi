@@ -39,6 +39,7 @@
     cards: '<rect x="3" y="5" width="11" height="15" rx="2" transform="rotate(-8 8 12)"/><rect x="10" y="4" width="11" height="15" rx="2" transform="rotate(8 15 11)"/>',
     reels: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8.7 5v14M15.3 5v14"/>',
     wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.3 4.3M14.1 14.1l4.3 4.3M18.4 5.6l-4.3 4.3M9.9 14.1l-4.3 4.3"/>',
+    plinko: '<circle cx="12" cy="4" r="1.6"/><circle cx="8" cy="9" r="1.2"/><circle cx="16" cy="9" r="1.2"/><circle cx="4" cy="14" r="1.2"/><circle cx="12" cy="14" r="1.2"/><circle cx="20" cy="14" r="1.2"/><path d="M3 20h18M7 18v2M12 18v2M17 18v2"/>',
     die: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.2"/><circle cx="16" cy="16" r="1.2"/><circle cx="12" cy="12" r="1.2"/>',
     history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
     download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
@@ -141,7 +142,9 @@
   /* ---------- Balance display ---------- */
   let shown = 0, holds = 0, raf = null;
   UI.holdBalance = () => { holds++; };
-  UI.releaseBalance = () => { holds = Math.max(0, holds - 1); if (!holds) UI.renderBalance(); };
+  // Releasing always repaints: a round still in flight has not been paid yet, so the wallet
+  // already shows the right amount for it (stake out, winnings not in).
+  UI.releaseBalance = () => { const h = Math.max(0, holds - 1); holds = 0; UI.renderBalance(); holds = h; };
   UI.renderBalance = (instant) => {
     const el = U.$("#balanceValue");
     if (!el || holds) return;
@@ -155,15 +158,16 @@
     UI.countTo(el, shown, target, instant ? 0 : 600, (v) => (shown = v));
   };
   /** Animate a number in an element. */
-  UI.countTo = (el, from, to, ms, onStep) => {
+  UI.countTo = (el, from, to, ms, onStep, prefix) => {
     if (el._raf) cancelAnimationFrame(el._raf);
     ms = LC.motion.d(ms);
-    if (!ms || from === to) { el.textContent = U.fmt(to); if (onStep) onStep(to); return; }
+    prefix = prefix || "";
+    if (!ms || from === to) { el.textContent = prefix + U.fmt(to); if (onStep) onStep(to); return; }
     const t0 = performance.now();
     const step = (now) => {
       const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
       const v = Math.round(from + (to - from) * e);
-      el.textContent = U.fmt(v);
+      el.textContent = prefix + U.fmt(v);
       if (onStep) onStep(v);
       if (p < 1) el._raf = requestAnimationFrame(step);
     };
@@ -238,7 +242,7 @@
   };
 
   /* ---------- Game history list ---------- */
-  const GAME_NAMES = { slots: "Golden Reels", blackjack: "Blackjack", roulette: "Roulette", poker: "Video Poker", dice: "High Roll Dice" };
+  const GAME_NAMES = { slots: "Golden Reels", blackjack: "Blackjack", roulette: "Roulette", poker: "Video Poker", dice: "High Roll Dice", plinko: "Neon Plinko" };
   UI.gameName = (id) => GAME_NAMES[id] || id;
   UI.historyList = (entries, opts) => {
     opts = opts || {};
@@ -266,22 +270,6 @@
     host.append(b);
     requestAnimationFrame(() => b.classList.add("in"));
     setTimeout(() => { b.classList.remove("in"); setTimeout(() => b.remove(), 400); }, kind === "big" ? 3200 : 2200);
-  };
-
-  /** Standard result handling: sound, banner, effects. */
-  UI.announce = (host, res, label) => {
-    const big = res.net >= res.bet * 10 && res.net >= 500;
-    if (res.net > 0) {
-      LC.Audio.play(big ? "bigwin" : "win");
-      UI.resultBanner(host, big ? "big" : "win", big ? "BIG WIN" : (label || "You win"), "+" + U.fmt(res.net));
-      UI.burst(host, big ? 60 : 24);
-    } else if (res.net < 0) {
-      LC.Audio.play("lose");
-      UI.resultBanner(host, "loss", label || "No win", "-" + U.fmt(-res.net));
-    } else {
-      LC.Audio.play("push");
-      UI.resultBanner(host, "push", label || "Push", "Bet returned");
-    }
   };
 
   /* ---------- Effects ---------- */

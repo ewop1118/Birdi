@@ -32,6 +32,18 @@
     },
     maxBet: () => Economy.vipTier().maxBet,
 
+    /** How big a result is, for celebrations: loss | push | small | medium | big | jackpot. */
+    winTier(bet, payout, tags) {
+      const net = payout - bet;
+      if (net < 0) return "loss";
+      if (net === 0) return "push";
+      const K = C().celebrate, m = bet > 0 ? payout / bet : 0;
+      if ((tags && tags.includes("jackpot")) || (m >= K.jackpot && net >= K.minBigNet)) return "jackpot";
+      if (m >= K.big && net >= K.minBigNet) return "big";
+      if (m >= K.medium) return "medium";
+      return "small";
+    },
+
     /** Is a NEW wager of `amount` allowed? Returns { ok, reason }. `extra` = part of a round already started. */
     canBet(amount, opts) {
       opts = opts || {};
@@ -81,13 +93,20 @@
       st.history.unshift({ t: Date.now(), game, bet, payout, net, detail: detail || "" });
       if (st.history.length > C().historyLimit) st.history.length = C().historyLimit;
 
+      // Hall of fame for big wins and jackpots
+      const tier = Economy.winTier(bet, payout, tags);
+      if (tier === "big" || tier === "jackpot") {
+        st.majorWins.unshift({ t: Date.now(), game, bet, payout, tier, detail: detail || "" });
+        if (st.majorWins.length > C().celebrate.keep) st.majorWins.length = C().celebrate.keep;
+      }
+
       // XP for playing, a little more for winning
       const X = C().xp;
       let xp = Math.round(LC.util.clamp(bet * X.perDollarWagered, X.minPerRound, X.maxPerRound));
       if (net > 0) xp += X.winBonus;
 
       LC.Storage.save();
-      const result = { game, bet, payout, net, detail, tags: tags || [] };
+      const result = { game, bet, payout, net, detail, tags: tags || [], tier };
       LC.bus.emit("balance", { delta: payout, reason: "payout" });
       LC.bus.emit("round", result);
       if (LC.Progress) LC.Progress.addXP(xp);

@@ -74,14 +74,31 @@
     bad(t) { tone(200, t, 0.18, { type: "sawtooth", vol: 0.05, slide: 120 }); },
     count(t) { tone(1760, t, 0.03, { type: "sine", vol: 0.04 }); },
     whoosh(t) { noise(t, 0.25, { filter: "lowpass", freq: 900, vol: 0.15 }); },
+    // Plinko peg tap: pitch rises as the ball falls (p = 0..1)
+    peg(t, p) { tone(700 + (p || 0) * 900 + Math.random() * 60, t, 0.045, { type: "sine", vol: 0.05 }); },
+    slot(t, p) { tone(p > 1 ? 880 : 330, t, 0.2, { type: "triangle", vol: 0.12, slide: p > 1 ? 1320 : 200 }); noise(t, 0.06, { freq: 1500, vol: 0.12 }); },
+    thud(t) { noise(t, 0.09, { filter: "lowpass", freq: 500, vol: 0.4 }); tone(90, t, 0.12, { type: "sine", vol: 0.18, slide: 60 }); },
+    land(t) { tone(160, t, 0.1, { type: "triangle", vol: 0.12, slide: 110 }); },
+    smallwin(t) { tone(1046, t, 0.12, { type: "triangle", vol: 0.12 }); tone(1318, t + 0.07, 0.18, { type: "triangle", vol: 0.12 }); },
+    drumroll(t) { for (let i = 0; i < 16; i++) noise(t + i * 0.045, 0.04, { freq: 300 + i * 20, q: 1.5, vol: 0.08 + i * 0.01 }); },
+    jackpot(t) {
+      // fanfare + bell shower
+      [523, 659, 784, 1046, 1318, 1046, 1318, 1568, 2093].forEach((f, i) => tone(f, t + i * 0.11, 0.42, { type: "square", vol: 0.07 }));
+      [262, 330, 392, 523].forEach((f) => tone(f, t + 1.0, 1.1, { type: "triangle", vol: 0.12 }));
+      for (let i = 0; i < 24; i++) tone(2200 + Math.random() * 2200, t + 0.3 + i * 0.06, 0.08, { type: "sine", vol: 0.05 });
+    },
+    sweep(t) { noise(t, 0.35, { filter: "highpass", freq: 2500, vol: 0.08 }); },
+    serve(t) { [880, 1175].forEach((f, i) => tone(f, t + i * 0.08, 0.16, { type: "sine", vol: 0.1 })); },
+    honk(t) { tone(392, t, 0.14, { type: "square", vol: 0.05 }); tone(370, t + 0.16, 0.16, { type: "square", vol: 0.05 }); },
+    radio(t) { noise(t, 0.12, { freq: 2200, q: 0.6, vol: 0.12 }); tone(1200, t + 0.12, 0.05, { type: "square", vol: 0.04 }); },
   };
 
   LC.Audio = {
-    play(name) {
+    play(name, arg) {
       if (!enabled()) return;
       const c = ensure();
       if (!c || !SOUNDS[name]) return;
-      try { SOUNDS[name](c.currentTime + 0.01); } catch (e) { /* never let audio break gameplay */ }
+      try { SOUNDS[name](c.currentTime + 0.01, arg); } catch (e) { /* never let audio break gameplay */ }
     },
     setVolume(v) { if (master) master.gain.value = v * 0.6; },
     /** Browsers only allow audio after a user gesture; call this from the first click. */

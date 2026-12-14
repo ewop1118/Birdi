@@ -9,6 +9,7 @@
   const ic = (n, c) => LC.UI.icon(n, c);
 
   const GAMES = [
+    { id: "plinko", name: "Neon Plinko", tag: "Arcade", desc: "Drop a ball through the pegs. 8, 12 or 16 rows, three risk levels, edges pay up to 1,000×.", edge: "≈97.5% return" },
     { id: "slots", name: "Golden Reels", tag: "Slots", desc: "Five reels, ten paylines and a Wild that pays 5,000× the line bet.", edge: "≈95% return" },
     { id: "blackjack", name: "Blackjack", tag: "Table", desc: "Beat the dealer to 21. Blackjack pays 3:2. Double and split.", edge: "Skill game" },
     { id: "roulette", name: "Roulette", tag: "Table", desc: "European single-zero wheel. Numbers, colors, dozens, columns.", edge: "97.3% return" },
@@ -34,13 +35,14 @@
       case "blackjack": return '<div class="art art-bj"><i class="mini-card">A<em>♠︎</em></i><i class="mini-card red">K<em>♥︎</em></i></div>';
       case "roulette": return '<div class="art art-roulette"><i></i></div>';
       case "poker": return '<div class="art art-poker">' + ["10", "J", "Q", "K", "A"].map((r) => '<i class="mini-card">' + r + "<em>♠︎</em></i>").join("") + "</div>";
+      case "plinko": return '<div class="art art-plinko">' + [0, 1, 2, 3].map((r) => "<p>" + "<i></i>".repeat(r + 2) + "</p>").join("") + '<b></b><div class="art-pk-slots"><s></s><s></s><s></s><s></s><s></s></div></div>';
       case "dice": return '<div class="art art-dice"><i class="d2d f5"></i><i class="d2d f6"></i></div>';
     }
     return "";
   }
   function gameTile(g, big) {
     const st = S().games[g.id];
-    return '<a class="game-tile' + (big ? " big" : "") + '" href="#/' + g.id + '" data-game="' + g.id + '">' + gameArt(g.id) +
+    return '<a class="game-tile' + (big ? " big" : "") + (big && g.id === "plinko" ? " featured" : "") + '" href="#/' + g.id + '" data-game="' + g.id + '">' + gameArt(g.id) +
       '<div class="gt-body"><span class="gt-tag">' + g.tag + "</span><h4>" + g.name + "</h4>" + (big ? "<p>" + g.desc + "</p>" : "") +
       '<div class="gt-meta"><span>' + U.fmt(C().minBet) + "–" + U.fmtShort(LC.Economy.maxBet()) + "</span>" + (big ? "<span>" + g.edge + "</span>" : "") + (st.rounds ? "<span>" + U.plural(st.rounds, "round") + "</span>" : "") + "</div></div>" +
       '<span class="gt-play">' + ic("play") + "</span></a>";
@@ -74,7 +76,7 @@
       (daily ? '<button type="button" class="btn btn-gold" data-claim-daily>Claim ' + U.fmt(dp.amount) + "</button>" : '<div class="cd-done">' + ic("check") + " Claimed today · " + U.plural(S().daily.streak, "day") + " streak</div>") + "</section>" +
       // Job
       '<section class="card-job panel"><div class="cd-head">' + ic("briefcase") + "<div><h3>Your job</h3>" +
-      (cur ? "<p>" + cur.title + " · " + LC.Progress.rankFor(LC.Jobs.record(cur.id).good).rank.name + "</p></div></div>" + '<div class="cj-mini"><span>' + U.plural(LC.Jobs.record(cur.id).shifts, "shift") + " worked</span><span>" + U.fmt(LC.Jobs.record(cur.id).earned) + ' earned</span></div><a class="btn btn-ghost btn-sm" href="#/work/' + cur.id + '">Start a shift</a>'
+      (cur ? "<p>" + cur.title + " · " + LC.Jobs.rankInfo(cur.id).name + "</p></div></div>" + '<div class="cj-mini"><span>' + U.plural(LC.Jobs.record(cur.id).shifts, "shift") + " worked</span><span>" + U.fmt(LC.Jobs.record(cur.id).earned) + ' earned</span></div><a class="btn btn-ghost btn-sm" href="#/work/' + cur.id + '">Start a shift</a>'
         : "<p>Unemployed</p></div></div><p class='muted small'>Jobs are your safety net. If the casino cleans you out, a paycheck gets you back in.</p><a class='btn btn-ghost btn-sm' href='#/jobs'>Visit the employment office</a>") + "</section>" +
       // Challenges
       '<section class="card-challenges panel"><div class="cd-head">' + ic("target") + "<div><h3>Daily challenges</h3><p>" + challenges.filter((c) => c.claimed).length + " of " + challenges.length + " complete</p></div></div>" +
@@ -129,7 +131,7 @@
     const v = LC.Economy.vipTier(), next = LC.Economy.nextVipTier();
     el.innerHTML = '<div class="page">' +
       '<section class="casino-hero panel"><div class="neon-sign"><span>LUCKY</span><b>CITY</b><em>CASINO</em></div>' +
-      '<div class="ch-info"><p>Five games, one wallet. Your table limit is <b>' + U.fmt(v.maxBet) + "</b> as a " + vipBadge() + " member." + (next ? " Wager " + U.fmt(next.wagered - S().wallet.totalWagered) + " more to reach " + next.name + " and raise it to " + U.fmt(next.maxBet) + "." : "") + "</p>" +
+      '<div class="ch-info"><p>Six games, one wallet. Your table limit is <b>' + U.fmt(v.maxBet) + "</b> as a " + vipBadge() + " member." + (next ? " Wager " + U.fmt(next.wagered - S().wallet.totalWagered) + " more to reach " + next.name + " and raise it to " + U.fmt(next.maxBet) + "." : "") + "</p>" +
       '<p class="muted small">All games use fictional money. There is no real-money gambling in Lucky City.</p></div></section>' +
       (broke ? '<div class="closed-banner panel">' + ic("lock") + '<div><b>The cashier won\'t take an empty wallet.</b><span>You need at least ' + U.fmt(C().minBet) + " to play.</span></div><a class='btn btn-gold' href='#/" + (S().wallet.vault >= C().minBet ? "vault'>Withdraw savings" : "jobs'>Get a job") + "</a></div>" : "") +
       '<div class="tile-grid' + (broke ? " disabled" : "") + '">' + GAMES.map((g) => gameTile(g, true)).join("") + "</div></div>";
@@ -224,6 +226,12 @@
   }
 
   /* =================== Statistics =================== */
+  function hallOfFame(n) {
+    const list = S().majorWins.slice(0, n || 12);
+    if (!list.length) return '<div class="panel"><div class="empty"><div class="empty-ic">' + ic("spark") + "</div><b>No big wins yet</b><span>Wins of 10× your bet or more are remembered here.</span></div></div>";
+    return '<ul class="hof panel">' + list.map((m) => '<li class="' + m.tier + '"><span class="hof-tier">' + (m.tier === "jackpot" ? "JACKPOT" : "BIG WIN") + '</span><span class="hof-game">' + U.esc(LC.UI.gameName(m.game)) + '<small>' + U.esc(m.detail) + " · " + U.timeAgo(m.t) + '</small></span><span class="hof-mult">' + (m.payout / m.bet >= 100 ? Math.round(m.payout / m.bet) : (m.payout / m.bet).toFixed(1)) + '×</span><b class="hof-amt">' + U.fmt(m.payout) + "</b></li>").join("") + "</ul>";
+  }
+
   let histFilter = "all";
   function renderStats(el) {
     const w = S().wallet;
@@ -243,8 +251,9 @@
       GAMES.map((g) => { const s = S().games[g.id]; return "<tr><td><a href='#/" + g.id + "'>" + g.name + "</a></td><td>" + U.num(s.rounds) + "</td><td>" + U.num(s.wins) + "</td><td>" + (s.rounds ? U.pct(s.wins / s.rounds) : "–") + "</td><td>" + U.fmt(s.wagered) + "</td><td class='" + (s.net > 0 ? "pos" : s.net < 0 ? "neg" : "") + "'>" + U.fmtSigned(s.net) + "</td><td>" + U.fmt(s.biggestWin) + "</td></tr>"; }).join("") +
       "</tbody></table></div>" +
       '<h3 class="section-title">' + ic("briefcase") + 'Work</h3><div class="table-wrap panel"><table class="data"><thead><tr><th>Job</th><th>Rank</th><th>Shifts</th><th>Good shifts</th><th>Best</th><th>Earned</th></tr></thead><tbody>' +
-      C().jobs.map((j) => { const r = LC.Jobs.record(j.id); return "<tr><td>" + j.title + (S().jobs.current === j.id ? " <em class='tag'>Current</em>" : "") + "</td><td>" + (r.shifts ? LC.Progress.rankFor(r.good).rank.name : "–") + "</td><td>" + r.shifts + "</td><td>" + r.good + "</td><td>" + (r.shifts ? U.pct(r.best) : "–") + "</td><td>" + U.fmt(r.earned) + "</td></tr>"; }).join("") +
+      C().jobs.map((j) => { const r = LC.Jobs.record(j.id); return "<tr><td>" + j.title + (S().jobs.current === j.id ? " <em class='tag'>Current</em>" : "") + "</td><td>" + (r.shifts ? LC.Jobs.rankInfo(j.id).name : "–") + "</td><td>" + r.shifts + "</td><td>" + r.good + "</td><td>" + (r.shifts ? U.pct(r.best) + " · " + U.num(r.bestScore) + " pts" : "–") + "</td><td>" + U.fmt(r.earned) + "</td></tr>"; }).join("") +
       "</tbody></table></div>" +
+      '<h3 class="section-title">' + ic("spark") + "Hall of fame <small>big wins &amp; jackpots</small></h3>" + hallOfFame() +
       '<div class="section-head"><h3 class="section-title">' + ic("history") + 'Game history</h3><div class="seg small">' + [["all", "All"]].concat(GAMES.map((g) => [g.id, g.name])).map(([id, n]) => '<button type="button" data-f="' + id + '" class="' + (histFilter === id ? "on" : "") + '">' + n + "</button>").join("") + "</div></div>" +
       '<div class="panel">' + LC.UI.historyList(hist, { showGame: true, emptyTitle: histFilter === "all" ? "No rounds played yet" : "No " + LC.UI.gameName(histFilter) + " rounds yet", emptyText: "Rounds you play are listed here, newest first (last " + C().historyLimit + ")." }) + "</div></div>";
     U.$$("[data-f]", el).forEach((b) => b.addEventListener("click", () => { histFilter = b.dataset.f; renderStats(el); }));
@@ -376,7 +385,7 @@
   };
 
   function noop() {}
-  LC.Screens = { GAMES, avatar, titleName, vipBadge, leaderboardRows };
+  LC.Screens = { GAMES, hallOfFame, avatar, titleName, vipBadge, leaderboardRows };
   LC.Nav.register("lobby", { render: noop, onShow: renderLobby });
   LC.Nav.register("casino", { render: noop, onShow: renderCasino });
   LC.Nav.register("vault", { render: noop, onShow: renderVault });

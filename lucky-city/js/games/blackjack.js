@@ -164,8 +164,14 @@
       const r = U.$(".hand-result", box);
       r.textContent = h.result ? ({ blackjack: "Blackjack!", win: "Win", lose: "Lose", bust: "Bust", push: "Push" })[h.result] : "";
       r.className = "hand-result " + (h.result || "");
+      box.classList.toggle("won", h.result === "win" || h.result === "blackjack");
+      box.classList.toggle("lost", h.result === "lose" || h.result === "bust");
+      box.classList.toggle("pushed", h.result === "push");
     });
-    if (!hands.length) { const box = handsEl.children[0]; U.$(".hand-cards", box).innerHTML = '<div class="card-slot"></div><div class="card-slot"></div>'; U.$(".score", box).textContent = ""; U.$(".hand-bet", box).textContent = ""; U.$(".hand-result", box).textContent = ""; }
+    const dz = U.$(".bj-zone.dealer", table);
+    dz.classList.toggle("busted", !!round && round.revealed && logic.value(dealer).total > 21);
+    dz.classList.toggle("dealer-bj", !!round && round.revealed && dealer.length === 2 && logic.isBlackjack(dealer));
+    if (!hands.length) { const box = handsEl.children[0]; box.classList.remove("won", "lost", "pushed"); U.$(".hand-cards", box).innerHTML = '<div class="card-slot"></div><div class="card-slot"></div>'; U.$(".score", box).textContent = ""; U.$(".hand-bet", box).textContent = ""; U.$(".hand-result", box).textContent = ""; }
   }
 
   function syncCards(container, cards, animate, faceUpFn) {
@@ -330,12 +336,35 @@
     const detail = round.hands.length > 1
       ? "Split: " + round.hands.map((h) => names[h.result]).join(" / ") + " · dealer " + (dv > 21 ? "bust" : dv)
       : (round.hands[0].result === "blackjack" ? "Blackjack!" : logic.value(round.hands[0].cards).total + " vs " + (dv > 21 ? "dealer bust" : dv) + " · " + names[round.hands[0].result]) + (round.hands[0].doubled ? " (doubled)" : "");
+    LC.UI.holdBalance();
     const res = LC.Economy.settle("blackjack", round.totalBet, payout, detail, tags);
     paint(false);
     const main = round.hands.length === 1 ? round.hands[0].result : (res.net > 0 ? "win" : res.net < 0 ? "lose" : "push");
     const label = { blackjack: "Blackjack!", win: dv > 21 ? "Dealer busts" : "You win", lose: "Dealer wins", bust: "Bust", push: "Push" }[main];
     setMsg(label + (res.net ? " · " + U.fmtSigned(res.net) : ""), res.net > 0 ? "good" : res.net < 0 ? "bad" : "");
-    LC.UI.announce(table, res, label);
+    // Explain the outcome in plain words
+    const explain = (h) => {
+      const pv = logic.value(h.cards).total, dealerBJ = round.dealer.length === 2 && logic.isBlackjack(round.dealer);
+      switch (h.result) {
+        case "blackjack": return "A natural 21 pays 3 to 2";
+        case "bust": return "You went over 21 with " + pv;
+        case "lose": return dealerBJ ? "The dealer had blackjack" : "Dealer's " + dv + " beats your " + pv;
+        case "push": return dealerBJ ? "Both have blackjack: bet returned" : "You both have " + pv + ": bet returned";
+        default: return dv > 21 ? "Dealer busted with " + dv : "Your " + pv + " beats the dealer's " + dv;
+      }
+    };
+    const sub = round.hands.length > 1 ? round.hands.map((h, i) => "Hand " + (i + 1) + ": " + explain(h)).join(" · ") : explain(round.hands[0]);
+    if (tags.includes("blackjack")) {
+      const box = handsEl.children[round.hands.findIndex((h) => h.result === "blackjack")];
+      if (box) {
+        const rib = U.h("div.bj-ribbon", { html: "<span>BLACKJACK</span>" });
+        box.append(rib);
+        setTimeout(() => rib.remove(), LC.motion.d(2600) || 1200);
+        LC.UI.burst(box, 46);
+      }
+      LC.Audio.play("achieve");
+    }
+    LC.Celebrate.result(table, res, { label, sub, coinsFrom: handsEl });
     renderHistory();
     updateControls();
     betCtl.refresh();

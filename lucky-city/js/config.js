@@ -7,7 +7,7 @@
   const LC = (root.LC = root.LC || {});
 
   LC.CONFIG = {
-    version: "1.0.0",
+    version: "1.1.0",
     saveKey: "luckycity:v1:save",
 
     /* ---------- Wallet ---------- */
@@ -97,51 +97,86 @@
         houseEdge: 0.04,      // multiplier = (36 / ways) * (1 - edge)
         minMultiplier: 1.04,  // hide bets that would pay less than this
       },
+      plinko: {
+        bets: [10, 20, 50, 100, 200, 500, 1000, 2500, 5000, 10000, 25000, 50000],
+        rows: [8, 12, 16],
+        // Multipliers for the bottom slots, from the edge to the center (the board is symmetric).
+        // The ball goes left or right at every peg with equal chance, so slot k is hit with
+        // probability C(rows, k) / 2^rows. Every table returns about 97–98% (see tests/logic.test.js).
+        tables: {
+          8:  { low: [6, 2, 1.1, 1, 0.45],                     medium: [13, 3, 1.3, 0.7, 0.35],                    high: [29, 4, 1.4, 0.3, 0.2] },
+          12: { low: [10, 3, 1.6, 1.4, 1.1, 1, 0.45],          medium: [33, 11, 4, 2, 1.1, 0.6, 0.25],             high: [170, 24, 8, 2, 0.7, 0.2, 0.15] },
+          16: { low: [16, 9, 2, 1.4, 1.3, 1.2, 1.1, 1, 0.45],  medium: [110, 41, 10, 5, 3, 1.5, 1, 0.5, 0.25],     high: [1000, 130, 26, 9, 4, 2, 0.2, 0.2, 0.15] },
+        },
+      },
+    },
+
+    /* ---------- Win celebrations (by payout ÷ bet) ---------- */
+    celebrate: {
+      medium: 3,    // 3× or more: bigger counter, confetti
+      big: 10,      // 10× or more: full-screen BIG WIN
+      jackpot: 50,  // 50× or more (or a royal flush / five wilds): JACKPOT
+      minBigNet: 200, // a full-screen celebration also needs at least this much profit
+      keep: 30,     // major wins kept in the hall of fame
     },
 
     /* ---------- Jobs ---------- */
     shiftHours: 8,
+    // Each job is a career with five ranks. Ranks are earned with job XP (good shifts earn more).
+    // `ranks` are the titles for that job; pay multipliers and XP thresholds are shared (careerRanks).
     jobs: [
       {
         id: "fastfood", title: "Fast Food Worker", employer: "Lucky Bites Burger Co.",
-        activity: "orders", seconds: 45, minPay: 150, maxPay: 250, unlock: { level: 1 },
-        blurb: "Build orders off the ticket before the lunch rush buries you.",
-        how: "Read the order ticket and tap each item on the menu. Finished orders are served automatically. Wrong items cost you.",
+        activity: "kitchen", seconds: 45, minPay: 150, maxPay: 250, unlock: { level: 1 },
+        ranks: ["Trainee", "Cashier", "Shift Leader", "Assistant Manager", "Restaurant Manager"],
+        blurb: "Customers line up, tickets fly in. Build every burger in the right order before patience runs out.",
+        how: "Tap a customer's ticket to work on it, then tap ingredients in the order shown, bottom bun first. Completed orders are served automatically. Wrong ingredients and customers who walk out lower your rating; fast, clean orders build a combo.",
       },
       {
         id: "grocery", title: "Grocery Store Clerk", employer: "FreshWay Market",
-        activity: "sort", seconds: 45, minPay: 160, maxPay: 270, unlock: { level: 1 },
-        blurb: "Products roll down the belt. Get each one to the right aisle.",
-        how: "Send each product to its aisle with the buttons (or keys 1 to 5). Speed and accuracy both count.",
+        activity: "conveyor", seconds: 45, minPay: 160, maxPay: 270, unlock: { level: 1 },
+        ranks: ["Bagger", "Stock Clerk", "Department Lead", "Assistant Store Manager", "Store Manager"],
+        blurb: "Products ride the belt faster and faster. Get each one to the right section before it falls off.",
+        how: "The glowing item is next. Tap its section (or press its number key), or drag the item onto a bin. Any item on the belt can be picked first by tapping it. Items that reach the end are lost, and the belt speeds up as the shift goes on.",
       },
       {
         id: "hotel", title: "Hotel Receptionist", employer: "The Gilded Palms Resort",
-        activity: "checkin", seconds: 50, minPay: 200, maxPay: 340, unlock: { level: 3 },
-        blurb: "Check guests in: find the booking, then hand over the right key.",
-        how: "Find the guest's reservation (or press No booking), then pick a clean, vacant room of the type they booked.",
+        activity: "frontdesk", seconds: 60, minPay: 200, maxPay: 340, unlock: { level: 3 },
+        ranks: ["Front Desk Trainee", "Receptionist", "Senior Receptionist", "Front Office Supervisor", "Front Office Manager"],
+        blurb: "Guests arrive with bookings, requests and IDs. Match the reservation, pick the right room, hand over the key.",
+        how: "Find the guest's booking (name AND nights must match) or mark them as a walk-in. Then pick a clean, vacant room of the right type that meets any special request, and issue the key. Later ranks add ID checks: decline a guest whose ID doesn't match the booking.",
       },
       {
         id: "delivery", title: "Delivery Driver", employer: "Neon Express Couriers",
-        activity: "route", seconds: 50, minPay: 240, maxPay: 400, unlock: { level: 5 },
-        blurb: "Pick the fastest route across town. Traffic jams cost time.",
-        how: "Each block takes 1 minute and each red jam adds 3 minutes. Pick the route with the lowest total time.",
+        activity: "drive", seconds: 60, minPay: 240, maxPay: 400, unlock: { level: 5 },
+        ranks: ["Bike Courier", "Driver", "Senior Driver", "Route Lead", "Dispatch Manager"],
+        blurb: "Drive the van block by block across a city full of road works and traffic. Beat every deadline.",
+        how: "Tap a glowing street corner next to the van (or use the arrow keys / WASD) to drive one block. Each block takes 1 minute, traffic jams take 3, and road works can't be crossed. Drop every package before its deadline; plan short routes for efficiency bonuses and keep your on-time streak going.",
       },
       {
         id: "security", title: "Security Guard", employer: "Lucky City Casino Security",
-        activity: "watch", seconds: 45, minPay: 280, maxPay: 460, unlock: { level: 8 },
-        blurb: "Watch the camera wall and flag anyone who doesn't belong.",
-        how: "Flag people in hoods without a staff badge before they leave the frame. Staff in uniform with a gold badge are fine: flagging them is a false alarm.",
+        activity: "patrol", seconds: 60, minPay: 280, maxPay: 460, unlock: { level: 8 },
+        ranks: ["Trainee Guard", "Security Officer", "Senior Officer", "Shift Supervisor", "Head of Security"],
+        blurb: "Watch the casino floor and spot anything out of place: spills, lost items, open doors, guests where they shouldn't be.",
+        how: "Tap anything unusual on the floor, then file the right report. Unusual: an unattended bag, a spill, a dropped wallet, the fire door left open, or a guest without a gold staff badge inside the STAFF ONLY area. Staff with badges belong there. Answer the quick observation checks when they pop up.",
       },
     ],
-    // Promotions within a job. "good" = shifts with at least goodShiftPerf performance.
-    goodShiftPerf: 0.5,
-    ranks: [
-      { name: "Trainee",    good: 0,  mult: 1 },
-      { name: "Associate",  good: 3,  mult: 1.2 },
-      { name: "Senior",     good: 8,  mult: 1.45 },
-      { name: "Supervisor", good: 15, mult: 1.75 },
-      { name: "Manager",    good: 25, mult: 2.1 },
+    // Shared career ladder: job XP needed for each rank, and the pay multiplier at that rank.
+    // A shift earns 20 + up to 100 job XP depending on performance (x the shift type's XP bonus).
+    careerRanks: [
+      { xp: 0, mult: 1 },
+      { xp: 300, mult: 1.2 },
+      { xp: 800, mult: 1.45 },
+      { xp: 1500, mult: 1.75 },
+      { xp: 2500, mult: 2.1 },
     ],
+    // Shift types unlock with rank: harder shifts pay and teach more.
+    shiftTypes: [
+      { id: "regular", name: "Regular shift", rank: 0, pay: 1,    xp: 1,    difficulty: 0, desc: "Standard pace." },
+      { id: "rush",    name: "Rush hour",     rank: 1, pay: 1.3,  xp: 1.25, difficulty: 1, desc: "Busier and faster. +30% pay." },
+      { id: "night",   name: "Night shift",   rank: 3, pay: 1.6,  xp: 1.5,  difficulty: 2, desc: "The hardest shift in town. +60% pay." },
+    ],
+    goodShiftPerf: 0.5,   // shifts at or above this count as "good"
 
     /* ---------- Cosmetics ---------- */
     themes: [

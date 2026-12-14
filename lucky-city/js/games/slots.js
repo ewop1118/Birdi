@@ -47,6 +47,7 @@
       const tags = [];
       if (wins.some((w) => w.symbol === "seven")) tags.push("seven-line");
       if (wins.some((w) => w.count === 5)) tags.push("five-kind");
+      if (wins.some((w) => w.count === 5 && logic.symbol(w.symbol).wild)) tags.push("jackpot");
       return { wins, total, tags };
     },
   };
@@ -76,6 +77,7 @@
   const LINE_COLORS = ["#ffd45e", "#4fe3ff", "#ff5c93", "#8cff7a", "#c48bff", "#ff9a3d", "#5ab0ff", "#ff6b6b", "#3dffc5", "#f4f4f4"];
 
   /* ================= UI ================= */
+  let lineMsg;
   let el, reelsEl, overlay, bet, spinBtn, autoBtn, winVal, histEl, cabinet;
   let spinning = false, autoLeft = 0, grid = null;
 
@@ -94,8 +96,10 @@
     cabinet.innerHTML =
       '<div class="slot-marquee"><span class="bulbs"></span><h3>GOLDEN&nbsp;REELS</h3><span class="bulbs"></span></div>' +
       '<div class="slot-window"><div class="reels" id="slotReels"></div><svg class="payline-overlay" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg></div>' +
+      '<div class="slot-linemsg" aria-live="polite"></div>' +
       '<div class="slot-deck"></div>';
     reelsEl = U.$(".reels", cabinet);
+    lineMsg = U.$(".slot-linemsg", cabinet);
     overlay = U.$(".payline-overlay", cabinet);
     for (let r = 0; r < 5; r++) {
       const reel = U.h("div.reel");
@@ -138,7 +142,10 @@
     histEl.innerHTML = LC.UI.historyList(LC.UI.gameHistory("slots", 8), { emptyTitle: "No spins yet", emptyText: "Pick a bet and press Spin." });
   }
 
+  let cycleTimer = null;
   function clearWins() {
+    clearTimeout(cycleTimer); cycleTimer = null;
+    U.$$(".reel.settle", reelsEl).forEach((r) => r.classList.remove("settle"));
     overlay.innerHTML = "";
     U.$$(".sym.win", reelsEl).forEach((s) => s.classList.remove("win"));
     cabinet.classList.remove("winning");
@@ -157,6 +164,24 @@
     });
     overlay.innerHTML = svg;
     if (res.wins.length) cabinet.classList.add("winning");
+    // After showing every win together, walk through the lines one at a time
+    if (res.wins.length > 1 && !LC.motion.reduced()) {
+      let i = 0;
+      const step = () => {
+        if (!overlay.isConnected || spinning) return;
+        const w = res.wins[i % res.wins.length];
+        U.$$("polyline", overlay).forEach((pl, k) => pl.classList.toggle("dim", k !== i % res.wins.length));
+        U.$$(".sym.win", reelsEl).forEach((sy) => sy.classList.remove("focus"));
+        lines[w.line].slice(0, w.count).forEach((row, reel) => { const c = reelsEl.children[reel].querySelector(".strip").children[row]; if (c) c.classList.add("focus"); });
+        lineMsg.textContent = "Line " + (w.line + 1) + ": " + w.count + "× " + logic.symbol(w.symbol).name + " pays " + U.fmt(w.pay);
+        i++;
+        cycleTimer = setTimeout(step, 1100);
+      };
+      cycleTimer = setTimeout(step, 1600);
+    } else if (res.wins.length === 1) {
+      const w = res.wins[0];
+      lineMsg.textContent = "Line " + (w.line + 1) + ": " + w.count + "× " + logic.symbol(w.symbol).name + " pays " + U.fmt(w.pay);
+    }
   }
 
   function animateReels(newGrid) {
@@ -171,6 +196,7 @@
           strip.style.transform = "translateY(0)";
           strip.innerHTML = newGrid[r].map(cell).join("");
           reel.classList.remove("blur");
+          reel.classList.remove("land"); void reel.offsetWidth; reel.classList.add("land");
           LC.Audio.play("reel");
           if (++done === reels.length) resolve();
         };
@@ -205,7 +231,9 @@
     el.classList.add("busy");
     spinBtn.disabled = true; bet.setDisabled(true);
     clearWins();
+    lineMsg.textContent = "";
     winVal.textContent = "$0";
+    winVal.parentNode.classList.remove("lit");
     LC.Audio.play("spin");
 
     const newGrid = logic.spin();
@@ -220,15 +248,24 @@
     await animateReels(newGrid);
     showWins(res);
     const out = LC.Economy.commit("slots");
-    LC.UI.releaseBalance();
-    if (res.total > 0) LC.UI.countTo(winVal, 0, res.total, 800);
-    if (out) LC.UI.announce(cabinet.querySelector(".slot-window"), out, best ? best.count + "× " + logic.symbol(best.symbol).name : null);
+    if (res.total > 0) {
+      // the win meter counts longer for bigger wins
+      const ratio = res.total / amount;
+      LC.UI.countTo(winVal, 0, res.total, ratio >= 10 ? 2200 : ratio >= 3 ? 1400 : 800);
+      winVal.parentNode.classList.add("lit");
+    } else {
+      // losing reels slowly settle
+      U.$$(".reel", reelsEl).forEach((r, i) => setTimeout(() => r.classList.add("settle"), i * 70));
+      lineMsg.textContent = "No line this time. The reels settle…";
+    }
+    if (out) LC.Celebrate.result(cabinet.querySelector(".slot-window"), out, { label: best ? best.count + "× " + logic.symbol(best.symbol).name : "No win", sub: out.net < 0 && res.total ? "Paid back " + U.fmt(res.total) + " of your " + U.fmt(amount) : null, coinsFrom: winVal.parentNode });
+    else LC.UI.releaseBalance();
     renderHistory();
     spinning = false;
     el.classList.remove("busy");
     spinBtn.disabled = false; bet.setDisabled(false);
 
-    if (out && out.net >= amount * 20) stopAuto();
+    if (out && (out.tier === "big" || out.tier === "jackpot")) stopAuto();
     if (LC.Economy.balance() < bet.get()) { bet.refresh(); }
     if (autoLeft > 0) {
       autoLeft--;

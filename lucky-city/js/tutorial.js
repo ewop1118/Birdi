@@ -7,7 +7,7 @@
 
   const STEPS = [
     { sel: ["#balanceChip"], title: "Your wallet", text: "You start with <b>$1,000</b> in virtual money. Your balance is always shown up here, on every screen." },
-    { sel: ['#sideNav [data-nav="casino"]', '#bottomNav [data-nav="casino"]'], title: "The casino floor", text: "Five games share this one wallet: slots, blackjack, roulette, video poker and dice. Every game has a <b>How to play</b> guide." },
+    { sel: ['#sideNav [data-nav="casino"]', '#bottomNav [data-nav="casino"]'], title: "The casino floor", text: "Six games share this one wallet: Plinko, slots, blackjack, roulette, video poker and dice. Every game has a <b>How to play</b> guide." },
     { sel: ['#sideNav [data-nav="jobs"]', '#bottomNav [data-nav="jobs"]'], title: "The catch", text: "Nobody hands out free chips. If you go <b>broke</b>, you'll need a job: short, interactive shifts that pay real (virtual) paychecks." },
     { sel: ['#sideNav [data-nav="vault"]', '#bottomNav [data-more]'], title: "The City Vault", text: "Stash winnings in the vault so a bad streak can't touch them." },
     { sel: ['#sideNav [data-nav="rewards"]', '#bottomNav [data-nav="rewards"]'], title: "Rewards", text: "A daily login bonus, three daily challenges, and achievements. Level up and climb VIP tiers to unlock themes, titles and higher table limits." },
