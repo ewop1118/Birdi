@@ -33,6 +33,10 @@ The game is static files, so any free host works.
 
 If the address changes, update the 4 `og:`/`twitter:` URLs near the top of `index.html` so link previews keep working. `tools/make-images.js` regenerates the preview picture and icons in `assets/` (needs Playwright; dev only).
 
+## Lucky City (bonus game)
+
+`lucky-city/` holds a separate, self-contained casino & life simulator played only with fictional currency (no real money of any kind). It is served at https://ewop1118.github.io/Birdi/lucky-city/ and has its own saves, so it doesn't touch birdi's. See [lucky-city/README.md](lucky-city/README.md).
+
 ## Project structure
 
 ```

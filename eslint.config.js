@@ -19,7 +19,20 @@ module.exports = [
     },
   },
   {
-    files: ["tools/**/*.js", "tests/**/*.js", "eslint.config.js"],
+    // Lucky City (separate game in lucky-city/): plain <script> files sharing window.LC
+    files: ["lucky-city/js/**/*.js"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "script",
+      globals: { ...globals.browser, LC: "writable", module: "readonly", globalThis: "readonly" },
+    },
+    rules: {
+      "no-unused-vars": ["error", { args: "none", caughtErrors: "none", ignoreRestSiblings: true }],
+      "no-empty": ["error", { allowEmptyCatch: true }],
+    },
+  },
+  {
+    files: ["tools/**/*.js", "tests/**/*.js", "lucky-city/tests/**/*.js", "eslint.config.js"],
     languageOptions: { ecmaVersion: 2022, sourceType: "commonjs", globals: { ...globals.node } },
     rules: { "no-unused-vars": ["error", { args: "none", caughtErrors: "none", ignoreRestSiblings: true }] },
   },
