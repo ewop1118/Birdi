@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lucky City · Casino &amp; Life Simulator</title>
+  <meta name="description" content="Lucky City: a casino and life simulator played with fictional virtual currency. Spin, deal and roll, and when the money runs out, get a job.">
+  <meta name="theme-color" content="#08090c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Splash / loading -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-word">LUCKY<b>CITY</b></span>
+      </div>
+      <div class="splash-tag">Casino &amp; Life Simulator</div>
+      <div class="splash-bar"><span></span></div>
+      <div class="splash-note">Virtual currency only. No real money, ever.</div>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <!-- Sidebar (desktop) -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/lobby" aria-label="Lucky City home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-word">LUCKY<b>CITY</b></span>
+      </a>
+      <div class="side-profile" id="sideProfile"></div>
+      <nav class="side-nav" id="sideNav"></nav>
+      <div class="side-foot">
+        <span class="pill-note">Fictional currency · No real gambling</span>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <!-- Top bar: balance is always visible -->
+      <header class="topbar" id="topbar">
+        <button class="icon-btn topbar-back" id="backBtn" aria-label="Back" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <a class="brand brand-compact" href="#/lobby" aria-label="Lucky City home">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="logo-word">LUCKY<b>CITY</b></span>
+        </a>
+        <h1 class="topbar-title" id="pageTitle">Lobby</h1>
+        <div class="topbar-right">
+          <div class="level-chip" id="levelChip" title="Level"></div>
+          <div class="balance-chip" id="balanceChip" role="status" aria-live="polite">
+            <span class="coin" aria-hidden="true"></span>
+            <span class="balance-label">Balance</span>
+            <span class="balance-value" id="balanceValue">$0</span>
+          </div>
+          <button class="icon-btn" id="muteBtn" aria-label="Mute sound" aria-pressed="false">
+            <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+            <svg class="ic-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="screens" tabindex="-1">
+        <section class="screen" id="screen-lobby" data-title="Lobby"></section>
+        <section class="screen" id="screen-casino" data-title="Casino Floor"></section>
+        <section class="screen" id="screen-slots" data-title="Golden Reels"></section>
+        <section class="screen" id="screen-blackjack" data-title="Blackjack"></section>
+        <section class="screen" id="screen-roulette" data-title="Roulette"></section>
+        <section class="screen" id="screen-poker" data-title="Video Poker"></section>
+        <section class="screen" id="screen-dice" data-title="High Roll Dice"></section>
+        <section class="screen" id="screen-jobs" data-title="Employment Office"></section>
+        <section class="screen" id="screen-work" data-title="On Shift"></section>
+        <section class="screen" id="screen-broke" data-title="Out of Chips"></section>
+        <section class="screen" id="screen-vault" data-title="City Vault"></section>
+        <section class="screen" id="screen-rewards" data-title="Rewards"></section>
+        <section class="screen" id="screen-leaderboard" data-title="Leaderboard"></section>
+        <section class="screen" id="screen-stats" data-title="Statistics"></section>
+        <section class="screen" id="screen-profile" data-title="Profile"></section>
+        <section class="screen" id="screen-settings" data-title="Settings"></section>
+      </main>
+    </div>
+
+    <!-- Bottom navigation (mobile) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation"></nav>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <noscript><div class="noscript">Lucky City needs JavaScript to run.</div></noscript>
+
+  <!-- Classic scripts sharing window.LC, in dependency order. No build step. -->
+  <script src="js/core.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/jobs.js"></script>
+  <script src="js/games/slots.js"></script>
+  <script src="js/games/blackjack.js"></script>
+  <script src="js/games/roulette.js"></script>
+  <script src="js/games/video-poker.js"></script>
+  <script src="js/games/dice.js"></script>
+  <script src="js/screens.js"></script>
+  <script src="js/tutorial.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
