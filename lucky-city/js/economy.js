@@ -10,14 +10,33 @@
   function touchPeaks() {
     const w = S().wallet;
     if (w.balance > w.peakBalance) w.peakBalance = w.balance;
-    const nw = w.balance + w.vault;
-    if (nw > w.peakNetWorth) w.peakNetWorth = nw;
+    const nw = Economy.netWorth();
+    if (nw > w.peakNetWorth) w.peakNetWorth = Math.round(nw);
   }
+
+  /* Other modules (stocks, businesses, property) register what they own so net worth counts it once.
+     value() = market value of what is owned; debt() = loans against it. */
+  const assets = [];
 
   const Economy = (LC.Economy = {
     balance: () => S().wallet.balance,
     vault: () => S().wallet.vault,
-    netWorth: () => S().wallet.balance + S().wallet.vault,
+    registerAsset(def) { if (!assets.some((a) => a.id === def.id)) assets.push(def); },
+    /** Net worth broken down: cash, vault, each registered asset class, debts. Nothing is counted twice. */
+    netWorthParts() {
+      const w = S().wallet;
+      const parts = [{ id: "cash", label: "Wallet cash", value: w.balance }, { id: "vault", label: "City Vault", value: w.vault }];
+      let debt = 0;
+      assets.forEach((a) => {
+        let v = 0, d = 0;
+        try { v = Number(a.value()) || 0; d = a.debt ? Number(a.debt()) || 0 : 0; } catch (e) { /* a broken module never breaks the wallet */ }
+        parts.push({ id: a.id, label: a.label, value: v, debt: d, group: a.group || a.id });
+        debt += d;
+      });
+      const gross = parts.reduce((x, p) => x + p.value, 0);
+      return { parts, gross, debt, total: gross - debt };
+    },
+    netWorth: () => (assets.length ? Economy.netWorthParts().total : S().wallet.balance + S().wallet.vault),
     lifetimeEarnings: () => { const w = S().wallet; return w.gamblingWon + w.wagesEarned + w.rewardsEarned; },
 
     vipTier() {
@@ -136,6 +155,31 @@
       if (a.pending) Object.keys(a.pending).forEach((g) => { const r = Economy.commit(g); if (r) out.push(r); });
       return out;
     },
+
+    /**
+     * Money moving between the wallet and an investment (buying shares, a business, a property).
+     * Not gambling and not income, so it doesn't touch win/loss stats. Returns false if unaffordable.
+     */
+    spend(amount, label) {
+      amount = Math.round(amount);
+      const w = S().wallet;
+      if (!(amount > 0) || amount > w.balance) return false;
+      w.balance -= amount;
+      LC.Storage.save();
+      LC.bus.emit("balance", { delta: -amount, reason: "invest", label });
+      return true;
+    },
+    /** Money coming back from an investment (sale proceeds, rent, business profit, dividends). */
+    credit(amount, label) {
+      amount = Math.max(0, Math.round(amount));
+      if (!amount) return 0;
+      S().wallet.balance += amount;
+      touchPeaks();
+      LC.Storage.save();
+      LC.bus.emit("balance", { delta: amount, reason: "invest", label });
+      return amount;
+    },
+    touchPeaks,
 
     /** Money from work, rewards and challenges. `kind` = "wage" | "reward". */
     earn(amount, kind, label) {

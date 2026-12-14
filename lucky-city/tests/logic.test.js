@@ -297,5 +297,171 @@ test("old job records keep their rank and bad fields are dropped", () => {
   assert.strictEqual(idx, 2);
 });
 
+/* ---------- Phase 3: stock exchange, sports, holdings ---------- */
+require(js("progression.js"));
+require(js("clock.js"));
+const Market = require(js("market.js"));
+require(js("learn.js"));
+const Sports = require(js("sports.js"));
+const Hold = require(js("holdings.js"));
+const fresh = (bal) => { LC.state = LC.Storage.defaultState(); if (bal != null) LC.state.wallet.balance = bal; return LC.state; };
+// rentals unlock at Entrepreneur level (one holding and $5,000 net worth), so start with a vending machine
+const starter = (bal) => { fresh(bal + 500); assert.ok(Hold.buy("vending", "mall").ok); return LC.state; };
+
+console.log("Stock exchange");
+test("new save gets the new sections with safe defaults", () => {
+  const s = fresh();
+  ["city", "lcx", "learn", "sports", "holdings"].forEach((k) => assert.ok(s[k], k));
+  assert.strictEqual(s.sports.credits, LC.CONFIG.sports.startCredits);
+  assert.strictEqual(s.lcx.practice.cash, LC.CONFIG.lcx.practiceCash);
+});
+test("market is created with a year of history and moving prices", () => {
+  fresh();
+  const q = Market.quotes();
+  assert.strictEqual(q.length, 10);
+  q.forEach((x) => { assert.ok(x.p > 0 && isFinite(x.p)); assert.ok(Market.series(x.id, "1Y").length > 100); });
+});
+test("can't buy more than the wallet holds, can't oversell", () => {
+  fresh(1000);
+  assert.strictEqual(Market.buy("real", "VTLC", "dollars", 5000).ok, false);
+  assert.strictEqual(LC.state.wallet.balance, 1000);
+  const r = Market.buy("real", "VTLC", "dollars", 600);
+  assert.ok(r.ok);
+  assert.strictEqual(LC.state.wallet.balance, 400);
+  assert.ok(Market.sell("real", "VTLC", r.sh + 1).ok === false);
+  const s = Market.sell("real", "VTLC", r.sh);
+  assert.ok(s.ok);
+  assert.strictEqual(LC.state.wallet.balance, 400 + s.proceeds);
+});
+test("net worth counts shares once, not as cash too", () => {
+  fresh(10000);
+  Market.buy("real", "APLC", "dollars", 4000);
+  const nw = LC.Economy.netWorthParts();
+  const stocks = nw.parts.find((p) => p.id === "stocks").value;
+  assert.ok(Math.abs(nw.total - (6000 + stocks)) < 1);
+  assert.ok(stocks > 3900 && stocks < 4100);
+});
+test("practice account never touches the wallet", () => {
+  fresh(500);
+  assert.ok(Market.buy("practice", "MBLC", "dollars", 2000).ok);
+  assert.strictEqual(LC.state.wallet.balance, 500);
+  assert.strictEqual(LC.state.lcx.practice.cash, LC.CONFIG.lcx.practiceCash - 2000);
+});
+test("limit buy reserves cash so it can't be spent twice", () => {
+  fresh(1000);
+  const px = Market.quote("CNLC").p;
+  const r = Market.placeLimit("real", "CNLC", "buy", 10, px * 0.5);
+  assert.ok(r.ok, r.reason);
+  assert.ok(LC.state.wallet.balance < 1000);
+  const left = LC.state.wallet.balance;
+  assert.strictEqual(Market.buy("real", "CNLC", "dollars", left + 1).ok, false);
+});
+
+console.log("Sports exchange");
+test("every league plays a full season, playoffs and a champion", () => {
+  fresh();
+  Object.keys(Sports.LEAGUES).forEach((lid) => {
+    let n = 0; while (Sports.nextGames(lid) && n < 20) { Sports.playNext(lid); n++; }
+    assert.strictEqual(n, 12, lid);
+    const L = Sports.lg(lid);
+    assert.ok(L.playoffs.champ);
+    assert.strictEqual(L.champs.length, 1);
+    assert.ok(Sports.startNewSeason(lid));
+    assert.strictEqual(Sports.lg(lid).season, 2);
+  });
+});
+test("odds are fair-ish and include the margin", () => {
+  fresh();
+  const [h, a] = Sports.nextGames("LPL").games[0];
+  const m = Sports.market("LPL", h, a, false);
+  const book = 1 / m.win.h + 1 / m.win.a;
+  assert.ok(book > 1 && book < 1.2, String(book));
+});
+test("predictions use credits only and respect the balance and limit", () => {
+  fresh(777);
+  assert.strictEqual(Sports.placePrediction({ lid: "LBA", key: "k", type: "win", pick: "h", stake: 2000, odds: 2 }).ok, false);
+  LC.state.sports.credits = 100;
+  assert.strictEqual(Sports.placePrediction({ lid: "LBA", key: "k", type: "win", pick: "h", stake: 150, odds: 2 }).ok, false);
+  assert.ok(Sports.placePrediction({ lid: "LBA", key: "k", type: "win", pick: "h", stake: 100, odds: 2 }).ok);
+  assert.strictEqual(LC.state.sports.credits, 0);
+  assert.strictEqual(LC.state.wallet.balance, 777);
+});
+test("a prediction is settled against the real result", () => {
+  fresh();
+  const ng = Sports.nextGames("LSL"), [h, a] = ng.games[0];
+  const key = "LSL|1|r0|" + h + "-" + a;
+  Sports.placePrediction({ lid: "LSL", key, type: "win", pick: "h", stake: 100, odds: 2.5 });
+  const out = Sports.playNext("LSL");
+  const r = out.results.find((x) => x.key === key), p = LC.state.sports.preds[0];
+  assert.strictEqual(p.status, Sports.winner(r) === "h" ? "won" : "lost");
+  assert.strictEqual(LC.state.sports.credits, 900 + (p.status === "won" ? 250 : 0));
+});
+test("broken sports saves fall back safely", () => {
+  const s = LC.Storage.validate({ sports: { credits: "x", preds: [{ lid: "NOPE" }], leagues: { LPL: { sched: "bad" } } } });
+  assert.strictEqual(s.sports.credits, LC.CONFIG.sports.startCredits);
+  assert.strictEqual(s.sports.preds.length, 0);
+  assert.strictEqual(s.sports.leagues.LPL, null);
+});
+
+console.log("Holdings");
+test("can't buy beyond your cash; property needs the minimum down payment", () => {
+  fresh(400);
+  assert.strictEqual(Hold.buy("vending", "mall").ok, false);
+  starter(30000);
+  const price = Hold.listPrice("rental", "suburbs");
+  assert.strictEqual(Hold.buy("rental", "suburbs", price * 0.1).ok, false);
+  const r = Hold.buy("rental", "suburbs", price * 0.2);
+  assert.ok(r.ok, r.reason);
+  assert.strictEqual(LC.state.wallet.balance, 30000 - r.paid);
+  fresh(1e6);
+  assert.strictEqual(Hold.buy("rental", "suburbs").ok, false, "locked until you own something");
+  assert.strictEqual(Math.round(r.loan + r.paid), price);
+});
+test("net worth = cash + equity: loans are subtracted once", () => {
+  starter(30000);
+  const r = Hold.buy("rental", "suburbs", Hold.listPrice("rental", "suburbs") * 0.2);
+  const nw = LC.Economy.netWorthParts(), vend = Hold.value(LC.state.holdings.assets[0]);
+  assert.ok(Math.abs(nw.total - (LC.state.wallet.balance + r.paid + vend)) < 1, nw.total + " vs " + (LC.state.wallet.balance + r.paid + vend));
+  assert.ok(Math.abs(nw.debt - r.loan) < 1);
+});
+test("a vending machine earns money over a month and can be collected", () => {
+  fresh(1000);
+  const a = Hold.buy("vending", "station").asset;
+  for (let d = 2; d < 32; d++) Hold.runDay(d, true);
+  assert.ok(a.till > 600, String(a.till));
+  const before = LC.state.wallet.balance, got = Hold.collect(a.uid);
+  assert.strictEqual(LC.state.wallet.balance, before + got);
+  assert.strictEqual(a.till, 0);
+});
+test("rentals earn rent only while a tenant lives there", () => {
+  starter(200000);
+  const a = Hold.buy("rental", "uni", Hold.listPrice("rental", "uni")).asset;
+  a.tenant = false; a.vacant = 0; a.rentLvl = 1.4;
+  const save = LC.util.random; LC.util.random = () => 0.999; // no tenant found
+  Hold.runDay(2, true);
+  LC.util.random = save;
+  const last = a.log[a.log.length - 1];
+  assert.strictEqual(last.r, 0);
+  assert.ok(last.e > 0);
+});
+test("selling pays off the loan and charges the fee", () => {
+  starter(40000);
+  const a = Hold.buy("rental", "suburbs", Hold.listPrice("rental", "suburbs") * 0.25).asset;
+  const pv = Hold.sellPreview(a), before = LC.state.wallet.balance;
+  assert.ok(Hold.sell(a.uid).ok);
+  assert.strictEqual(LC.state.wallet.balance, before + pv.net);
+  assert.strictEqual(LC.state.holdings.assets.length, 1);
+});
+test("locked holdings can't be bought early", () => {
+  fresh(10000000);
+  assert.strictEqual(Hold.buy("commercial", "downtown").ok, false);
+});
+test("broken holdings saves are cleaned up", () => {
+  const s = LC.Storage.validate({ holdings: { assets: [{ uid: "x1", type: "vending", place: "mall", till: 50 }, { uid: "x2", type: "castle", place: "moon" }, { uid: "x1", type: "vending", place: "mall" }], tx: "nope" } });
+  assert.strictEqual(s.holdings.assets.length, 1);
+  assert.strictEqual(s.holdings.assets[0].till, 50);
+  assert.deepStrictEqual(s.holdings.tx, []);
+});
+
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

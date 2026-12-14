@@ -8,11 +8,16 @@
 
   const GAMES = ["slots", "blackjack", "roulette", "poker", "dice", "plinko"];
 
+  /* Feature modules (stock exchange, sports, holdings...) keep their own section of the save.
+     Each registers { key, def(), validate(raw) } so it is defaulted and checked like everything else. */
+  const sections = [];
+  function addSection(sec) { if (!sections.some((x) => x.key === sec.key)) sections.push(sec); }
+
   function defaultState() {
     const games = {};
     GAMES.forEach((g) => (games[g] = { rounds: 0, wins: 0, losses: 0, pushes: 0, wagered: 0, net: 0, biggestWin: 0 }));
     const now = Date.now();
-    return {
+    const st = {
       v: 1,
       createdAt: now,
       lastSeen: now,
@@ -49,6 +54,8 @@
       active: {},     // in-progress multi-step rounds (blackjack, poker) so a reload never loses a bet
       lastResults: {},// small per-game memory (e.g. roulette numbers, last bet)
     };
+    sections.forEach((sec) => (st[sec.key] = sec.def()));
+    return st;
   }
 
   /* ---------- Validation ---------- */
@@ -140,6 +147,10 @@
     if (!s.active || typeof s.active !== "object" || Array.isArray(s.active)) s.active = {};
     if (!s.lastResults || typeof s.lastResults !== "object" || Array.isArray(s.lastResults)) s.lastResults = {};
     sanitizeRounds(s);
+    sections.forEach((sec) => {
+      try { s[sec.key] = raw && raw[sec.key] !== undefined ? sec.validate(raw[sec.key], s) : sec.def(); }
+      catch (e) { s[sec.key] = sec.def(); }
+    });
     return s;
   }
 
@@ -200,6 +211,7 @@
   const Storage = (LC.Storage = {
     defaultState,
     validate,
+    addSection,
     available: () => available,
 
     /** Returns { state, status } where status is "new" | "loaded" | "recovered" | "unavailable" */

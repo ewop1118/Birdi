@@ -7,7 +7,7 @@
   const LC = (root.LC = root.LC || {});
 
   LC.CONFIG = {
-    version: "1.1.0",
+    version: "1.2.0",
     saveKey: "luckycity:v1:save",
 
     /* ---------- Wallet ---------- */
@@ -177,6 +177,69 @@
       { id: "night",   name: "Night shift",   rank: 3, pay: 1.6,  xp: 1.5,  difficulty: 2, desc: "The hardest shift in town. +60% pay." },
     ],
     goodShiftPerf: 0.5,   // shifts at or above this count as "good"
+
+    /* ---------- City clock (stock exchange and holdings run on it) ---------- */
+    // One city hour = stepMs real milliseconds, so one city day = 24 × 10 s = 4 real minutes.
+    city: { stepMs: 10000, stepsPerDay: 24, maxCatchUpDays: 5 },
+
+    /* ---------- LCX · Lucky City Stock Exchange (all companies are fictional) ---------- */
+    // vol = typical daily move (0.016 = 1.6%). growth = long-run yearly drift of the business.
+    // beta = how strongly it follows the whole market. yield = yearly dividend (paid with each report).
+    lcx: {
+      historyDays: 365,     // pre-built price history on a new save
+      keepDays: 730,        // daily closes kept in the save
+      reportEvery: 30,      // city days between earnings reports for each company
+      newsPerDay: 0.6,      // average company/sector news items per city day
+      practiceCash: 10000,  // Learn to Trade practice account (cannot leave the classroom)
+      maxOrders: 10,
+      companies: [
+        { id: "NKLC", name: "NIKO Athletics", industry: "Athletic apparel", sector: "consumer", price: 92,  shares: 1500, eps: 3.4,  growth: 0.08, vol: 0.016, beta: 1.0, health: "A", yield: 0.012, color: "#ff6b3d",
+          desc: "Running shoes, team kits and gym wear sold in every mall in Lucky City. Strong brand, steady growth, sensitive to how much people spend." },
+        { id: "APLC", name: "APPLIQ", industry: "Consumer tech", sector: "tech", price: 184, shares: 3000, eps: 6.9,  growth: 0.12, vol: 0.017, beta: 1.15, health: "A", yield: 0.005, color: "#9aa7ff",
+          desc: "Phones, tablets and the AppliQ Store. Huge cash pile and loyal customers; new product launches move the stock." },
+        { id: "AZLC", name: "AMZONIC", industry: "E-commerce & cloud", sector: "tech", price: 141, shares: 2600, eps: 3.1,  growth: 0.14, vol: 0.02, beta: 1.25, health: "B", yield: 0,
+          color: "#ffb02e", desc: "Online shopping, next-day delivery vans and a fast-growing cloud business. Grows quickly, spends heavily." },
+        { id: "VTLC", name: "VOLTARA", industry: "Electric vehicles", sector: "energy", price: 63,  shares: 900,  eps: 0.7,  growth: 0.2,  vol: 0.036, beta: 1.6, health: "C", yield: 0,
+          color: "#38e1ff", desc: "Electric cars and home batteries. Big promises, thin profits and the wildest swings on the exchange." },
+        { id: "MBLC", name: "McBITE", industry: "Restaurants", sector: "consumer", price: 118, shares: 750,  eps: 5.6,  growth: 0.05, vol: 0.011, beta: 0.7, health: "A", yield: 0.024, color: "#ffd23f",
+          desc: "Burgers, fries and drive-thrus on every corner. Slow, steady and pays a dividend." },
+        { id: "CNLC", name: "COCA NOVA", industry: "Beverages", sector: "staples", price: 58,  shares: 2100, eps: 2.5,  growth: 0.04, vol: 0.009, beta: 0.55, health: "A", yield: 0.031, color: "#ff3d6e",
+          desc: "Sodas, sparkling water and energy drinks. One of the calmest stocks in the city, with a generous dividend." },
+        { id: "STLC", name: "STREAMLY", industry: "Streaming media", sector: "media", price: 76,  shares: 1100, eps: 1.9,  growth: 0.1,  vol: 0.024, beta: 1.2, health: "B", yield: 0,
+          color: "#a970ff", desc: "Films, series and live shows on demand. Subscriber numbers in each report can send it flying or falling." },
+        { id: "GCLC", name: "GAMECORE", industry: "Video games", sector: "media", price: 47,  shares: 800,  eps: 1.6,  growth: 0.11, vol: 0.028, beta: 1.3, health: "B", yield: 0,
+          color: "#3fd98d", desc: "Consoles and hit game franchises. Big releases mean big quarters; delays hurt." },
+        { id: "SKLC", name: "SKYNETIC", industry: "Satellites & aerospace", sector: "industrial", price: 112, shares: 600, eps: 2.2, growth: 0.15, vol: 0.03, beta: 1.4, health: "C", yield: 0,
+          color: "#5ab0ff", desc: "Satellite internet and rocket launches. Contracts and launch results drive the price." },
+        { id: "GVLC", name: "GREENVALE", industry: "Farming & food", sector: "staples", price: 39,  shares: 1300, eps: 2.0,  growth: 0.045, vol: 0.012, beta: 0.6, health: "B", yield: 0.028, color: "#8bd46a",
+          desc: "Farms, orchards and grocery brands. Weather and harvests matter more than the stock market." },
+      ],
+    },
+
+    /* ---------- Sports Exchange (predictions use practice credits only) ---------- */
+    sports: {
+      startCredits: 1000,   // practice credits: can't be bought, sold or moved to any wallet
+      topUpBelow: 50,       // once per city day, if credits fall below this...
+      topUpTo: 300,         // ...they are topped back up to this
+      margin: 0.06,         // the odds include a 6% margin, like a real bookmaker
+      maxStake: 500,
+    },
+
+    /* ---------- Lucky City Holdings (businesses and property) ---------- */
+    holdings: {
+      loanRatePerDay: 0.00025,   // mortgage interest per city day (about 9% a city year)
+      minDown: 0.2,              // smallest down payment on a property
+      sellFee: { business: 0.08, property: 0.06 },
+      levels: [
+        { id: "beginner",     name: "Beginner",       netWorth: 0,       assets: 0, desc: "Everyone starts somewhere." },
+        { id: "entrepreneur", name: "Entrepreneur",   netWorth: 5000,    assets: 1, desc: "Own your first business or property." },
+        { id: "investor",     name: "Investor",       netWorth: 25000,   assets: 2, desc: "A net worth of $25,000 and two holdings." },
+        { id: "owner",        name: "Business Owner", netWorth: 100000,  assets: 3, desc: "A net worth of $100,000 and three holdings." },
+        { id: "tycoon",       name: "Tycoon",         netWorth: 1000000, assets: 8, desc: "A net worth of $1,000,000 and eight holdings." },
+      ],
+      unlock: { vending: "beginner", laundromat: "entrepreneur", rental: "entrepreneur", carwash: "investor", str: "investor", commercial: "owner" },
+      commercialNetWorth: 250000,
+    },
 
     /* ---------- Cosmetics ---------- */
     themes: [

@@ -265,6 +265,9 @@
     },
 
     checkAll,
+    /** Feature modules add their own achievements (same shape as above). */
+    addAchievements(list) { list.forEach((a) => { if (!ACHIEVEMENTS.some((x) => x.id === a.id)) ACHIEVEMENTS.push(a); }); },
+    achievements: () => ACHIEVEMENTS,
 
     init() {
       ensureChallenges();
@@ -275,7 +278,8 @@
       });
       LC.bus.on("shift", (d) => { trackChallenges("shift", d); checkAll(); });
       LC.bus.on("earn", () => { checkAll(); Progress.checkBroke(); });
-      LC.bus.on("balance", (d) => { if (d.reason === "vault") checkAll(); });
+      LC.bus.on("balance", (d) => { if (d.reason === "vault" || d.reason === "invest") checkAll(); });
+      LC.bus.on("invest", () => checkAll());
     },
 
     /** Track going broke (for the Comeback Kid achievement and the broke screen). */

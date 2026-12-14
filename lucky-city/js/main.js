@@ -41,6 +41,10 @@
     // Finish anything left over from a closed tab: animated results are already decided
     const leftovers = LC.Economy.commitAll();
 
+    // The city clock: the stock market and holdings catch up on time missed while away
+    let away = 0;
+    try { away = LC.Clock.start(); } catch (e) { console.error(e); }
+
     LC.bus.on("balance", () => LC.UI.renderBalance());
     ["xp", "levelup", "profile", "achievement"].forEach((e) => LC.bus.on(e, App.renderChrome));
     LC.bus.on("levelup", () => { const c = U.$("#levelChip"); c.classList.remove("pulse"); void c.offsetWidth; c.classList.add("pulse"); });
@@ -80,6 +84,7 @@
       if (status === "recovered") LC.UI.alert("Save repaired", "<p>Your saved game was damaged and couldn't be read, so a fresh game was started. (The damaged copy was kept in your browser storage.)</p>").then(tutorial);
       else tutorial();
       if (status === "unavailable") LC.UI.toast("This browser won't let the game save. Progress lasts until you close the tab.", { title: "Saving unavailable", type: "error", ms: 6000 });
+      if (away > LC.CONFIG.city.stepsPerDay) LC.UI.toast("While you were away " + U.plural(Math.floor(away / LC.CONFIG.city.stepsPerDay), "city day") + " passed. Markets moved" + (LC.Holdings ? " and your holdings kept working" : "") + ".", { title: "Welcome back", icon: "clock", ms: 5000 });
       if (leftovers.length) LC.UI.toast("Your unfinished round was settled: " + leftovers.map((r) => LC.UI.gameName(r.game) + " " + (r.net >= 0 ? "+" : "") + U.fmt(r.net)).join(", "), { title: "Welcome back", icon: "history", ms: 5000 });
     }, LC.motion.reduced() ? 150 : 1100);
   }
