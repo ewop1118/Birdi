@@ -20,7 +20,7 @@
   /* ---------- Achievements ---------- */
   const nw = () => LC.Economy.netWorth();
   const rounds = () => Object.values(S().games).reduce((a, g) => a + g.rounds, 0);
-  const anyRank = (n) => Object.values(S().jobs.records).some((r) => rankFor(r.good).index >= n);
+  const anyRank = (n) => Object.values(S().jobs.records).some((r) => rankFor(r.xp).index >= n);
   const tag = (t) => (e) => e && e.tags && e.tags.includes(t);
 
   const ACHIEVEMENTS = [
@@ -32,6 +32,11 @@
     { id: "straight_up", name: "Straight Up", desc: "Win a single-number roulette bet.", icon: "wheel", cash: 150, xp: 60, onRound: tag("straight") },
     { id: "snake_eyes", name: "Long Shot", desc: "Win an exact dice bet on 2 or 12.", icon: "die", cash: 200, xp: 80, onRound: tag("dice-extreme") },
     { id: "double_win", name: "Double Trouble", desc: "Win a doubled-down blackjack hand.", icon: "cards", cash: 100, xp: 40, onRound: tag("double-win") },
+    { id: "plinko_edge", name: "Edge Lord", desc: "Land a Plinko ball in an edge slot.", icon: "plinko", cash: 200, xp: 80, onRound: tag("plinko-edge") },
+    { id: "plinko_10x", name: "Neon Bounce", desc: "Hit a 10× or bigger Plinko slot.", icon: "plinko", cash: 150, xp: 60, onRound: tag("plinko-10x") },
+    { id: "big_moment", name: "Lights Out", desc: "Trigger a full-screen BIG WIN celebration.", icon: "spark", cash: 200, xp: 100, onRound: (e) => e.tier === "big" || e.tier === "jackpot" },
+    { id: "jackpot", name: "Jackpot!", desc: "Hit a JACKPOT (50× your bet or more).", icon: "crown", cash: 1000, xp: 400, onRound: (e) => e.tier === "jackpot" },
+    { id: "career_goals", name: "Overachiever", desc: "Complete 5 career goals at your jobs.", icon: "target", cash: 400, xp: 200, check: () => goalsDone() >= 5, progress: () => [Math.min(5, goalsDone()), 5] },
     { id: "streak5", name: "Hot Streak", desc: "Win 5 rounds in a row.", icon: "flame", cash: 200, xp: 80, check: () => S().counters.maxWinStreak >= 5, progress: () => [Math.min(5, S().counters.maxWinStreak), 5] },
     { id: "high_roller", name: "High Roller", desc: "Place a single bet of $5,000 or more.", icon: "crown", cash: 0, xp: 150, onRound: (e) => e.bet >= 5000 },
     { id: "big_winner", name: "Jackpot Energy", desc: "Win $10,000 profit in a single round.", icon: "spark", cash: 0, xp: 250, check: () => S().wallet.biggestWin >= 10000, progress: () => [Math.min(10000, S().wallet.biggestWin), 10000] },
@@ -44,7 +49,7 @@
     { id: "hard_worker", name: "Hard Worker", desc: "Work 10 shifts.", icon: "briefcase", cash: 200, xp: 100, check: () => S().jobs.totalShifts >= 10, progress: () => [Math.min(10, S().jobs.totalShifts), 10] },
     { id: "perfect_shift", name: "Employee of the Month", desc: "Finish a shift with 95%+ performance.", icon: "star", cash: 150, xp: 80, check: () => Object.values(S().jobs.records).some((r) => r.best >= 0.95) },
     { id: "promoted", name: "Moving Up", desc: "Earn your first promotion.", icon: "briefcase", cash: 150, xp: 80, check: () => anyRank(1) },
-    { id: "manager", name: "The Boss", desc: "Reach Manager at any job.", icon: "crown", cash: 1500, xp: 500, check: () => anyRank(4) },
+    { id: "manager", name: "The Boss", desc: "Reach the top rank at any job.", icon: "crown", cash: 1500, xp: 500, check: () => anyRank(4) },
     { id: "all_jobs", name: "Jack of All Trades", desc: "Work a shift at every job in town.", icon: "briefcase", cash: 500, xp: 250, check: () => C().jobs.every((j) => (S().jobs.records[j.id] || {}).shifts > 0), progress: () => [C().jobs.filter((j) => (S().jobs.records[j.id] || {}).shifts > 0).length, C().jobs.length] },
     { id: "daily7", name: "Creature of Habit", desc: "Claim the daily reward 7 days in a row.", icon: "gift", cash: 300, xp: 150, check: () => S().daily.streak >= 7, progress: () => [Math.min(7, S().daily.streak), 7] },
     { id: "challenger", name: "Challenge Accepted", desc: "Complete 10 daily challenges.", icon: "target", cash: 300, xp: 150, check: () => S().counters.challengesDone >= 10, progress: () => [Math.min(10, S().counters.challengesDone), 10] },
@@ -75,13 +80,14 @@
     } finally { checking = false; }
   }
 
-  /* ---------- Jobs: ranks ---------- */
-  function rankFor(good) {
-    const ranks = C().ranks;
+  /* ---------- Jobs: career ranks (by job XP) ---------- */
+  function rankFor(xp) {
+    const ranks = C().careerRanks;
     let index = 0;
-    ranks.forEach((r, i) => { if (good >= r.good) index = i; });
+    ranks.forEach((r, i) => { if ((xp || 0) >= r.xp) index = i; });
     return { index, rank: ranks[index], next: ranks[index + 1] || null };
   }
+  function goalsDone() { return Object.values(S().jobs.records).reduce((a, r) => a + Object.keys(r.goals || {}).length, 0); }
 
   /* ---------- Daily challenges ---------- */
   const CHALLENGES = [
@@ -89,6 +95,8 @@
     { id: "bj3", text: "Win 3 hands of blackjack", target: 3, cash: 200, on: (k, d) => k === "round" && d.game === "blackjack" && d.net > 0 ? 1 : 0 },
     { id: "roul5", text: "Play 5 roulette spins", target: 5, cash: 150, on: (k, d) => k === "round" && d.game === "roulette" ? 1 : 0 },
     { id: "poker3", text: "Win 3 video poker hands", target: 3, cash: 200, on: (k, d) => k === "round" && d.game === "poker" && d.net >= 0 && d.payout > 0 ? 1 : 0 },
+    { id: "plinko20", text: "Drop 20 Plinko balls", target: 20, cash: 150, on: (k, d) => k === "round" && d.game === "plinko" ? 1 : 0 },
+    { id: "plinko3x", text: "Hit a 3× or better Plinko slot", target: 1, cash: 200, on: (k, d) => k === "round" && d.game === "plinko" && d.payout >= d.bet * 3 ? 1 : 0 },
     { id: "dice10", text: "Roll the dice 10 times", target: 10, cash: 150, on: (k, d) => k === "round" && d.game === "dice" ? 1 : 0 },
     { id: "shift1", text: "Work a shift at any job", target: 1, cash: 150, on: (k) => k === "shift" ? 1 : 0 },
     { id: "goodshift", text: "Finish a shift with 80%+ performance", target: 1, cash: 250, on: (k, d) => k === "shift" && d.perf >= 0.8 ? 1 : 0 },
@@ -98,7 +106,7 @@
     { id: "variety", text: "Play 3 different games", target: 3, cash: 150, variety: true, on: () => 0 },
     { id: "bigbet", text: "Win a round with a $100+ bet", target: 1, cash: 200, on: (k, d) => k === "round" && d.bet >= 100 && d.net > 0 ? 1 : 0 },
   ];
-  const GAME_BITS = { slots: 1, blackjack: 2, roulette: 4, poker: 8, dice: 16 };
+  const GAME_BITS = { slots: 1, blackjack: 2, roulette: 4, poker: 8, dice: 16, plinko: 32 };
   const bitCount = (n) => { let c = 0; while (n) { c += n & 1; n >>= 1; } return c; };
 
   function ensureChallenges() {
@@ -257,6 +265,9 @@
     },
 
     checkAll,
+    /** Feature modules add their own achievements (same shape as above). */
+    addAchievements(list) { list.forEach((a) => { if (!ACHIEVEMENTS.some((x) => x.id === a.id)) ACHIEVEMENTS.push(a); }); },
+    achievements: () => ACHIEVEMENTS,
 
     init() {
       ensureChallenges();
@@ -267,7 +278,8 @@
       });
       LC.bus.on("shift", (d) => { trackChallenges("shift", d); checkAll(); });
       LC.bus.on("earn", () => { checkAll(); Progress.checkBroke(); });
-      LC.bus.on("balance", (d) => { if (d.reason === "vault") checkAll(); });
+      LC.bus.on("balance", (d) => { if (d.reason === "vault" || d.reason === "invest") checkAll(); });
+      LC.bus.on("invest", () => checkAll());
     },
 
     /** Track going broke (for the Comeback Kid achievement and the broke screen). */

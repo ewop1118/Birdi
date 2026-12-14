@@ -6,13 +6,18 @@
   const LC = (root.LC = root.LC || {});
   const C = () => LC.CONFIG;
 
-  const GAMES = ["slots", "blackjack", "roulette", "poker", "dice"];
+  const GAMES = ["slots", "blackjack", "roulette", "poker", "dice", "plinko"];
+
+  /* Feature modules (stock exchange, sports, holdings...) keep their own section of the save.
+     Each registers { key, def(), validate(raw) } so it is defaulted and checked like everything else. */
+  const sections = [];
+  function addSection(sec) { if (!sections.some((x) => x.key === sec.key)) sections.push(sec); }
 
   function defaultState() {
     const games = {};
     GAMES.forEach((g) => (games[g] = { rounds: 0, wins: 0, losses: 0, pushes: 0, wagered: 0, net: 0, biggestWin: 0 }));
     const now = Date.now();
-    return {
+    const st = {
       v: 1,
       createdAt: now,
       lastSeen: now,
@@ -39,7 +44,8 @@
         dailyClaims: 0, challengesDone: 0, maxWinStreak: 0, winStreak: 0, vaultDeposits: 0,
       },
       history: [],
-      jobs: { current: null, totalShifts: 0, records: {} }, // records[id] = { shifts, good, best, earned, hiredAt }
+      jobs: { current: null, totalShifts: 0, records: {}, shiftType: "regular" }, // records[id] = { shifts, good, best, bestScore, earned, xp, goals, hiredAt }
+      majorWins: [],  // hall of fame: big wins and jackpots
       achievements: {},                                      // id -> timestamp
       daily: { lastClaim: "", streak: 0, challengeDay: "", challenges: [] },
       broke: { active: false, since: 0 },
@@ -48,6 +54,8 @@
       active: {},     // in-progress multi-step rounds (blackjack, poker) so a reload never loses a bet
       lastResults: {},// small per-game memory (e.g. roulette numbers, last bet)
     };
+    sections.forEach((sec) => (st[sec.key] = sec.def()));
+    return st;
   }
 
   /* ---------- Validation ---------- */
@@ -98,11 +106,28 @@
     if (s.jobs.records && typeof s.jobs.records === "object") {
       jobIds.forEach((id) => {
         const r = s.jobs.records[id];
-        if (r && typeof r === "object") recs[id] = { shifts: num(r.shifts, 0, 0), good: num(r.good, 0, 0), best: num(r.best, 0, 0, 1), earned: num(r.earned, 0, 0), hiredAt: num(r.hiredAt, 0, 0) };
+        if (r && typeof r === "object") {
+          const good = Math.round(num(r.good, 0, 0));
+          const goals = {};
+          if (r.goals && typeof r.goals === "object" && !Array.isArray(r.goals)) for (const g in r.goals) if (/^[a-z0-9_]{1,24}$/.test(g) && r.goals[g]) goals[g] = 1;
+          recs[id] = {
+            shifts: Math.round(num(r.shifts, 0, 0)), good, best: num(r.best, 0, 0, 1), bestScore: Math.round(num(r.bestScore, 0, 0)),
+            earned: Math.round(num(r.earned, 0, 0)),
+            // Saves from before careers had job XP: 100 XP per good shift keeps the same rank
+            xp: Math.round(num(r.xp, good * 100, 0)),
+            goals, hiredAt: num(r.hiredAt, 0, 0),
+          };
+        }
       });
     }
     s.jobs.records = recs;
     s.jobs.totalShifts = Math.max(0, Math.round(num(s.jobs.totalShifts, 0)));
+    if (!C().shiftTypes.some((t) => t.id === s.jobs.shiftType)) s.jobs.shiftType = "regular";
+    // Hall of fame
+    s.majorWins = (Array.isArray(s.majorWins) ? s.majorWins : [])
+      .filter((m) => m && typeof m === "object" && typeof m.game === "string" && isFinite(m.bet) && isFinite(m.payout) && m.bet > 0)
+      .slice(0, C().celebrate.keep)
+      .map((m) => ({ t: num(m.t, Date.now()), game: m.game.slice(0, 20), bet: Math.round(m.bet), payout: Math.round(m.payout), tier: m.tier === "jackpot" ? "jackpot" : "big", detail: String(m.detail || "").slice(0, 120) }));
     // Achievements: id -> timestamp
     const ach = {};
     if (s.achievements && typeof s.achievements === "object") for (const k in s.achievements) if (typeof k === "string" && isFinite(s.achievements[k])) ach[k] = s.achievements[k];
@@ -122,6 +147,10 @@
     if (!s.active || typeof s.active !== "object" || Array.isArray(s.active)) s.active = {};
     if (!s.lastResults || typeof s.lastResults !== "object" || Array.isArray(s.lastResults)) s.lastResults = {};
     sanitizeRounds(s);
+    sections.forEach((sec) => {
+      try { s[sec.key] = raw && raw[sec.key] !== undefined ? sec.validate(raw[sec.key], s) : sec.def(); }
+      catch (e) { s[sec.key] = sec.def(); }
+    });
     return s;
   }
 
@@ -160,7 +189,17 @@
     }
     if (r.dice !== undefined && (!r.dice || typeof r.dice !== "object")) delete r.dice;
     else if (r.dice && r.dice.last && !(Array.isArray(r.dice.last) && r.dice.last.length === 2 && r.dice.last.every((d) => posInt(d) && d >= 1 && d <= 6))) delete r.dice.last;
-    ["slotsBet", "bjBet", "pokerBet", "diceBet"].forEach((k) => { if (r[k] !== undefined && !(posInt(r[k]) && r[k] > 0)) delete r[k]; });
+    if (r.plinko !== undefined) {
+      const p = r.plinko && typeof r.plinko === "object" ? r.plinko : {};
+      const rowsOk = C().games.plinko.rows.includes(p.rows);
+      const riskOk = ["low", "medium", "high"].includes(p.risk);
+      r.plinko = {
+        rows: rowsOk ? p.rows : 12, risk: riskOk ? p.risk : "medium",
+        recent: (Array.isArray(p.recent) ? p.recent : []).filter((x) => x && isFinite(x.m) && x.m >= 0 && x.m <= 10000 && posInt(x.k) && C().games.plinko.rows.includes(x.rows)).slice(0, 10)
+          .map((x) => ({ m: x.m, k: x.k, rows: x.rows, risk: ["low", "medium", "high"].includes(x.risk) ? x.risk : "medium", win: posInt(x.win) ? x.win : 0 })),
+      };
+    }
+    ["slotsBet", "bjBet", "pokerBet", "diceBet", "plinkoBet"].forEach((k) => { if (r[k] !== undefined && !(posInt(r[k]) && r[k] > 0)) delete r[k]; });
   }
 
   /* ---------- Persistence ---------- */
@@ -172,6 +211,7 @@
   const Storage = (LC.Storage = {
     defaultState,
     validate,
+    addSection,
     available: () => available,
 
     /** Returns { state, status } where status is "new" | "loaded" | "recovered" | "unavailable" */

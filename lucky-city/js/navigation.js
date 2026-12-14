@@ -8,12 +8,15 @@
 
   const screens = {};
   let current = null, currentParams = [], leaving = false;
-  const GAMES = ["slots", "blackjack", "roulette", "poker", "dice"];
+  const GAMES = ["plinko", "slots", "blackjack", "roulette", "poker", "dice"];
 
   const NAV = [
     { id: "lobby", label: "Lobby", icon: "home" },
     { id: "casino", label: "Casino", icon: "casino" },
     { id: "jobs", label: "Jobs", icon: "briefcase" },
+    { id: "lcx", label: "Stock Exchange", icon: "trend" },
+    { id: "sports", label: "Sports Exchange", icon: "ball" },
+    { id: "holdings", label: "Holdings", icon: "building" },
     { id: "vault", label: "Vault", icon: "vault" },
     { id: "rewards", label: "Rewards", icon: "gift", badge: true },
     { id: "leaderboard", label: "Leaderboard", icon: "crown" },
@@ -22,14 +25,22 @@
     { id: "settings", label: "Settings", icon: "gear" },
   ];
   const GAME_NAV = [
+    { id: "plinko", label: "Neon Plinko", icon: "plinko" },
     { id: "slots", label: "Golden Reels", icon: "reels" },
     { id: "blackjack", label: "Blackjack", icon: "cards" },
     { id: "roulette", label: "Roulette", icon: "wheel" },
     { id: "poker", label: "Video Poker", icon: "cards" },
     { id: "dice", label: "High Roll Dice", icon: "die" },
   ];
-  const BOTTOM = ["lobby", "casino", "jobs", "rewards"];
-  const PARENT = { slots: "casino", blackjack: "casino", roulette: "casino", poker: "casino", dice: "casino", work: "jobs", broke: "jobs" };
+  // Smaller links shown under a section while you're in it
+  const SUBS = {
+    casino: GAME_NAV,
+    lcx: [{ id: "learn", label: "Learn to Trade", icon: "book" }],
+    holdings: [{ id: "wealth", label: "Net Worth", icon: "coins" }],
+  };
+  const BOTTOM = ["lobby", "casino", "jobs", "lcx"];
+  const PARENT = { plinko: "casino", slots: "casino", blackjack: "casino", roulette: "casino", poker: "casino", dice: "casino", work: "jobs", broke: "jobs", learn: "lcx", wealth: "holdings" };
+  const SHORT = { lcx: "Invest" };
 
   function rewardBadge() {
     let n = LC.Progress.dailyAvailable() ? 1 : 0;
@@ -107,21 +118,19 @@
       });
       const more = U.$("#bottomNav [data-more]");
       if (more) more.classList.toggle("active", !BOTTOM.includes(active));
+      U.$$("[data-group]").forEach((g) => g.classList.toggle("open", g.dataset.group === active));
     },
 
     buildNav() {
       const side = U.$("#sideNav");
       const link = (n, sub) => '<a href="#/' + n.id + '" data-nav="' + n.id + '" class="nav-link' + (sub ? " sub" : "") + '">' + LC.UI.icon(n.icon) + "<span>" + n.label + "</span>" + (n.badge ? '<em class="badge" data-badge="' + n.id + '" hidden></em>' : "") + "</a>";
-      side.innerHTML =
-        NAV.slice(0, 2).map((n) => link(n)).join("") +
-        '<div class="nav-games">' + GAME_NAV.map((n) => link(n, true)).join("") + "</div>" +
-        NAV.slice(2).map((n) => link(n)).join("");
+      side.innerHTML = NAV.map((n) => link(n) + (SUBS[n.id] ? '<div class="nav-games" data-group="' + n.id + '">' + SUBS[n.id].map((x) => link(x, true)).join("") + "</div>" : "")).join("");
 
       const bottom = U.$("#bottomNav");
       bottom.innerHTML = BOTTOM.map((id) => {
         const n = NAV.find((x) => x.id === id);
-        return '<a href="#/' + id + '" data-nav="' + id + '" class="bn-link">' + LC.UI.icon(n.icon) + "<span>" + n.label + "</span>" + (n.badge ? '<em class="badge" data-badge="' + id + '" hidden></em>' : "") + "</a>";
-      }).join("") + '<button type="button" class="bn-link" data-more>' + LC.UI.icon("more") + "<span>More</span></button>";
+        return '<a href="#/' + id + '" data-nav="' + id + '" class="bn-link">' + LC.UI.icon(n.icon) + "<span>" + (SHORT[id] || n.label) + "</span>" + (n.badge ? '<em class="badge" data-badge="' + id + '" hidden></em>' : "") + "</a>";
+      }).join("") + '<button type="button" class="bn-link" data-more>' + LC.UI.icon("more") + '<span>More</span><em class="badge" data-badge="rewards" hidden></em></button>';
       U.$("[data-more]", bottom).addEventListener("click", Nav.openMore);
       U.$("#backBtn").addEventListener("click", () => Nav.go(PARENT[current] || "lobby"));
       Nav.updateBadges();
@@ -129,9 +138,11 @@
 
     openMore() {
       LC.Audio.play("click");
-      const items = ["vault", "leaderboard", "stats", "profile", "settings"].map((id) => NAV.find((n) => n.id === id));
+      const all = NAV.concat(SUBS.lcx, SUBS.holdings);
+      const items = ["rewards", "learn", "sports", "holdings", "wealth", "vault", "leaderboard", "stats", "profile", "settings"].map((id) => all.find((n) => n.id === id));
       const node = U.h("div.more-menu");
-      node.innerHTML = items.map((n) => '<a href="#/' + n.id + '" class="more-item">' + LC.UI.icon(n.icon) + "<span>" + n.label + "</span></a>").join("") +
+      const n = rewardBadge();
+      node.innerHTML = items.map((x) => '<a href="#/' + x.id + '" class="more-item">' + LC.UI.icon(x.icon) + "<span>" + x.label + "</span>" + (x.id === "rewards" && n ? '<em class="badge">' + n + "</em>" : "") + "</a>").join("") +
         '<div class="more-games">' + GAME_NAV.map((n) => '<a href="#/' + n.id + '" class="more-item small">' + LC.UI.icon(n.icon) + "<span>" + n.label + "</span></a>").join("") + "</div>";
       LC.UI.modal({ title: "Menu", node, className: "sheet", onOpen: (body, close) => U.$$("a", body).forEach((a) => a.addEventListener("click", () => close())) });
     },

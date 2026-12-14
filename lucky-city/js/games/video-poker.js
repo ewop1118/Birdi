@@ -109,8 +109,10 @@
       if (only && !only[i]) return;
       const h = U.$(".card-holder", s);
       h.innerHTML = "";
-      const c = Cards.el(hand[i], !animate);
+      const c = Cards.el(hand[i], !animate, animate && !LC.motion.reduced() ? "deal" : "");
+      if (animate) c.style.animationDelay = i * 90 + "ms";
       h.append(c);
+      s.classList.remove("dim", "discard");
       if (animate) setTimeout(() => { Cards.flipUp(c); LC.Audio.play("flip"); }, LC.motion.d(90 + i * 110));
     });
   }
@@ -149,7 +151,7 @@
     round = { bet: amount, hand: d.hand, deck: d.deck, held: [false, false, false, false, false], phase: "draw" };
     save();
     busy = true; updateButtons();
-    U.$$(".vp-slot", cardsEl).forEach((s) => s.classList.remove("win"));
+    U.$$(".vp-slot", cardsEl).forEach((s) => s.classList.remove("win", "dim", "discard"));
     paintPaytable();
     showCards(round.hand, true);
     LC.Audio.play("card");
@@ -171,18 +173,39 @@
     // Stage the result (saved) before the reveal, so a reload can't lose or change it.
     delete S().active.poker;
     LC.UI.holdBalance();
-    LC.Economy.stage("poker", bet, payout, detail, ev && ev.id === "royal" ? ["royal"] : []);
+    LC.Economy.stage("poker", bet, payout, detail, ev && ev.id === "royal" ? ["royal", "jackpot"] : []);
     round.hand = final; round.phase = "done";
-    LC.Audio.play("card");
-    showCards(final, true, replace);
-    await U.wait(replace.some(Boolean) ? 650 : 150);
+    // Discard the cards you didn't hold, then deal their replacements one at a time
+    const slots = U.$$(".vp-slot", cardsEl);
+    if (replace.some(Boolean)) {
+      for (let i = 0; i < 5; i++) if (replace[i]) { slots[i].classList.add("discard"); LC.Audio.play("flip"); await U.wait(70); }
+      await U.wait(220);
+      for (let i = 0; i < 5; i++) {
+        if (!replace[i]) continue;
+        const h = U.$(".card-holder", slots[i]);
+        slots[i].classList.remove("discard");
+        h.innerHTML = "";
+        const c = Cards.el(final[i], false, LC.motion.reduced() ? "" : "deal");
+        h.append(c);
+        LC.Audio.play("card");
+        await U.wait(140);
+        Cards.flipUp(c);
+        await U.wait(110);
+      }
+      await U.wait(260);
+    } else await U.wait(150);
     const res = LC.Economy.commit("poker");
-    LC.UI.releaseBalance();
     if (ev && ev.id === "royal") S().counters.royalFlushes += 1;
-    if (ev) ev.idx.forEach((i) => cardsEl.children[i].classList.add("win"));
+    const screen = U.$(".vp-screen", machine);
+    if (ev) {
+      for (const i of ev.idx) { cardsEl.children[i].classList.add("win"); LC.Audio.play("count"); await U.wait(90); }
+      const name = U.h("div.vp-handname", { text: ev.name.toUpperCase() });
+      screen.append(name);
+      setTimeout(() => name.remove(), LC.motion.d(2600) || 900);
+    } else slots.forEach((sl) => sl.classList.add("dim"));
     paintPaytable(ev && ev.id);
-    setMsg(ev ? ev.name + "! Pays " + U.fmt(payout) : "No win this time.", ev ? "good" : "bad");
-    LC.UI.announce(U.$(".vp-screen", machine), res, ev ? ev.name : "No win");
+    setMsg(ev ? ev.name + "! Pays " + U.fmt(payout) : "No win this time: " + logic.handLabel(final) + ".", ev ? "good" : "bad");
+    LC.Celebrate.result(screen, res, { label: ev ? ev.name : "No win", sub: ev ? null : "Best you made: " + logic.handLabel(final) + ". Jacks or better pays.", coinsFrom: cardsEl });
     busy = false;
     paintHolds(); updateButtons(); renderHistory(); betCtl.refresh();
     LC.Nav.afterRound();
