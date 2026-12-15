@@ -59,8 +59,9 @@
     const board = leaderboardRows("worth");
     const myRank = board.findIndex((r) => r.me) + 1;
     const broke = LC.Economy.isBroke();
-    const hour = new Date().getHours();
-    const greet = hour < 5 ? "Burning the midnight oil" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    // greet by the city clock, the same time shown in the top bar
+    const hour = LC.Clock ? LC.Clock.hourF() : new Date().getHours();
+    const greet = hour < 5 ? "Burning the midnight oil" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 21 ? "Good evening" : "Out late tonight";
 
     el.innerHTML = '<div class="page lobby">' +
       '<section class="hero panel">' +
@@ -68,10 +69,11 @@
       '<div class="hero-money"><span class="eyebrow">Wallet balance</span><div class="big-money" id="lobbyBalance">' + U.fmt(w.balance) + '</div><div class="money-row"><span>Net worth <b>' + U.fmt(nw) + "</b></span><span>Lifetime earnings <b>" + U.fmt(LC.Economy.lifetimeEarnings()) + "</b></span></div>" +
       '<div class="hero-cta">' + (broke ? '<a class="btn btn-gold btn-lg" href="#/' + (w.vault >= C().minBet ? "vault" : "broke") + '">' + (w.vault >= C().minBet ? "Withdraw savings" : "Get back on your feet") + "</a>" : '<a class="btn btn-gold btn-lg" href="#/casino">' + ic("casino") + "Enter the casino</a>") + '<a class="btn btn-ghost" href="#/jobs">' + ic("briefcase") + "Jobs</a></div></div>" +
       "</section>" +
+      (LC.ClockUI ? LC.ClockUI.card() : "") +
 
       '<div class="lobby-grid">' +
       // Daily reward
-      '<section class="card-daily panel' + (daily ? " ready" : "") + '"><div class="cd-head">' + ic("gift") + '<div><h3>Daily reward</h3><p>' + (daily ? "Day " + dp.streak + " streak bonus is ready" : "Come back tomorrow. Resets in " + U.untilMidnight()) + "</p></div></div>" +
+      '<section class="card-daily panel' + (daily ? " ready" : "") + '"><div class="cd-head">' + ic("gift") + '<div><h3>Daily reward</h3><p>' + (daily ? "Day " + dp.streak + " streak bonus is ready. Claim it before city midnight" : "Next reward at city midnight, in " + nextDaily()) + "</p></div></div>" +
       '<div class="streak">' + [1, 2, 3, 4, 5, 6, 7].map((d) => '<i class="' + (d < dp.streak || (!daily && d <= dp.streak) ? "got" : d === dp.streak && daily ? "today" : "") + '">' + d + "</i>").join("") + "</div>" +
       (daily ? '<button type="button" class="btn btn-gold" data-claim-daily>Claim ' + U.fmt(dp.amount) + "</button>" : '<div class="cd-done">' + ic("check") + " Claimed today · " + U.plural(S().daily.streak, "day") + " streak</div>") + "</section>" +
       // Job
@@ -79,7 +81,7 @@
       (cur ? "<p>" + cur.title + " · " + LC.Jobs.rankInfo(cur.id).name + "</p></div></div>" + '<div class="cj-mini"><span>' + U.plural(LC.Jobs.record(cur.id).shifts, "shift") + " worked</span><span>" + U.fmt(LC.Jobs.record(cur.id).earned) + ' earned</span></div><a class="btn btn-ghost btn-sm" href="#/work/' + cur.id + '">Start a shift</a>'
         : "<p>Unemployed</p></div></div><p class='muted small'>Jobs are your safety net. If the casino cleans you out, a paycheck gets you back in.</p><a class='btn btn-ghost btn-sm' href='#/jobs'>Visit the employment office</a>") + "</section>" +
       // Challenges
-      '<section class="card-challenges panel"><div class="cd-head">' + ic("target") + "<div><h3>Daily challenges</h3><p>" + challenges.filter((c) => c.claimed).length + " of " + challenges.length + " complete</p></div></div>" +
+      '<section class="card-challenges panel"><div class="cd-head">' + ic("target") + "<div><h3>This week's challenges</h3><p>" + challenges.filter((c) => c.claimed).length + " of " + challenges.length + " complete · new ones " + weekReset() + "</p></div></div>" +
       '<ul class="ch-list compact">' + challenges.map(challengeRow).join("") + "</ul></section>" +
       "</div>" +
 
@@ -97,6 +99,15 @@
     const btn = U.$("[data-claim-daily]", el);
     if (btn) btn.addEventListener("click", () => claimDaily(btn));
     bindChallengeClaims(el);
+    if (LC.ClockUI) LC.ClockUI.paintCard(true);
+  }
+  /** Real time until the next city midnight (when the daily reward resets). */
+  const nextDaily = () => (LC.ClockUI ? LC.ClockUI.untilMidnight() : U.untilMidnight());
+  /** When this city week's challenges are replaced (Monday 12 AM on the city clock). */
+  function weekReset() {
+    if (!LC.CityTime || !LC.ClockUI) return "tomorrow";
+    const wd = LC.CityTime.weekday(LC.Clock.day()), hours = (6 - wd) * 24 + (24 - LC.Clock.hourF());
+    return "on Monday, in " + LC.ClockUI.fmtDur(LC.ClockUI.realMs(hours));
   }
 
   function claimDaily(btn) {
@@ -130,6 +141,7 @@
     const broke = LC.Economy.isBroke();
     const v = LC.Economy.vipTier(), next = LC.Economy.nextVipTier();
     el.innerHTML = '<div class="page">' +
+      (LC.ClockUI ? LC.ClockUI.casinoBanner() : "") +
       '<section class="casino-hero panel"><div class="neon-sign"><span>LUCKY</span><b>CITY</b><em>CASINO</em></div>' +
       '<div class="ch-info"><p>Six games, one wallet. Your table limit is <b>' + U.fmt(v.maxBet) + "</b> as a " + vipBadge() + " member." + (next ? " Wager " + U.fmt(next.wagered - S().wallet.totalWagered) + " more to reach " + next.name + " and raise it to " + U.fmt(next.maxBet) + "." : "") + "</p>" +
       '<p class="muted small">All games use fictional money. There is no real-money gambling in Lucky City.</p></div></section>' +
@@ -184,10 +196,10 @@
     const got = list.filter((a) => S().achievements[a.id]).length;
     el.innerHTML = '<div class="page">' +
       '<div class="rewards-top">' +
-      '<section class="card-daily panel' + (daily ? " ready" : "") + '"><div class="cd-head">' + ic("gift") + "<div><h3>Daily login reward</h3><p>Claim once a day. Streaks grow the reward up to day 7" + (LC.Economy.vipTier().dailyMult > 1 ? ", and your VIP tier multiplies it by " + LC.Economy.vipTier().dailyMult + "×" : "") + ".</p></div></div>" +
+      '<section class="card-daily panel' + (daily ? " ready" : "") + '"><div class="cd-head">' + ic("gift") + "<div><h3>Daily reward</h3><p>Claim once every city day (a city day lasts 4 real minutes at 1× speed). Streaks grow the reward up to day 7" + (LC.Economy.vipTier().dailyMult > 1 ? ", and your VIP tier multiplies it by " + LC.Economy.vipTier().dailyMult + "×" : "") + ".</p></div></div>" +
       '<div class="streak">' + [1, 2, 3, 4, 5, 6, 7].map((d) => '<i class="' + (d < dp.streak || (!daily && d <= dp.streak) ? "got" : d === dp.streak && daily ? "today" : "") + '">' + d + "</i>").join("") + "</div>" +
-      (daily ? '<button type="button" class="btn btn-gold" data-claim-daily>Claim ' + U.fmt(dp.amount) + "</button>" : '<div class="cd-done">' + ic("check") + " Claimed. Next reward in " + U.untilMidnight() + "</div>") + "</section>" +
-      '<section class="card-challenges panel"><div class="cd-head">' + ic("target") + "<div><h3>Today's challenges</h3><p>New challenges every day at midnight.</p></div></div><ul class='ch-list'>" + challenges.map(challengeRow).join("") + "</ul></section>" +
+      (daily ? '<button type="button" class="btn btn-gold" data-claim-daily>Claim ' + U.fmt(dp.amount) + "</button>" : '<div class="cd-done">' + ic("check") + " Claimed. Next reward at city midnight, in " + nextDaily() + "</div>") + "</section>" +
+      '<section class="card-challenges panel"><div class="cd-head">' + ic("target") + "<div><h3>This week's challenges</h3><p>New challenges every city Monday at midnight (" + weekReset() + ").</p></div></div><ul class='ch-list'>" + challenges.map(challengeRow).join("") + "</ul></section>" +
       "</div>" +
       '<div class="section-head"><h3 class="section-title">' + ic("trophy") + "Achievements</h3><span class='muted'>" + got + " of " + list.length + " unlocked</span></div>" +
       '<div class="ach-grid">' + list.map((a) => {
@@ -308,6 +320,7 @@
       row("Sound effects", "All sounds are generated in your browser. The game is fully playable muted.", '<label class="switch"><input type="checkbox" data-set="sound"' + (st.sound ? " checked" : "") + "><span></span></label>") +
       row("Volume", "", '<input type="range" min="0" max="1" step="0.05" value="' + st.volume + '" data-set="volume" aria-label="Volume"' + (st.sound ? "" : " disabled") + ">") +
       row("Motion", "Reduced motion skips spins, flips and particle effects. Auto follows your device setting.", '<select data-set="motion"><option value="auto"' + (st.motion === "auto" ? " selected" : "") + '>Auto</option><option value="reduced"' + (st.motion === "reduced" ? " selected" : "") + '>Reduced</option><option value="full"' + (st.motion === "full" ? " selected" : "") + ">Full</option></select>") +
+      row("City clock speed", "How fast time moves in Lucky City. At 1× a city hour lasts 10 seconds and a day 4 minutes. Pause stops the market, your holdings and construction until you resume.", LC.ClockUI ? '<div data-speedhost>' + LC.ClockUI.speedSeg() + "</div>" : "") +
       row("Confirm big bets", "Ask before a single bet of half your balance or more.", '<label class="switch"><input type="checkbox" data-set="confirmBigBets"' + (st.confirmBigBets ? " checked" : "") + "><span></span></label>") +
       row("Tutorial", "See the welcome tour again.", '<button type="button" class="btn btn-ghost btn-sm" data-tour>Replay tutorial</button>') +
       "</section>" +
@@ -331,6 +344,7 @@
       renderSettings(el);
     }));
     U.$("[data-tour]", el).addEventListener("click", () => LC.Tutorial.start(true));
+    const sh = U.$("[data-speedhost]", el); if (sh) LC.ClockUI.bindSpeed(sh);
     U.$("[data-export]", el).addEventListener("click", () => {
       const code = LC.Storage.exportString();
       LC.UI.modal({

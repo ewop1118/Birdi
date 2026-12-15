@@ -47,7 +47,9 @@
       jobs: { current: null, totalShifts: 0, records: {}, shiftType: "regular" }, // records[id] = { shifts, good, best, bestScore, earned, xp, goals, hiredAt }
       majorWins: [],  // hall of fame: big wins and jackpots
       achievements: {},                                      // id -> timestamp
-      daily: { lastClaim: "", streak: 0, challengeDay: "", challenges: [] },
+      // daily reward and challenges run on the city calendar: cday = city day of the last claim,
+      // live = city hours played today, broke = a whole day was played without claiming (streak resets)
+      daily: { lastClaim: "", streak: 0, challengeDay: "", challenges: [], cday: 0, live: 0, broke: false },
       broke: { active: false, since: 0 },
       cosmetics: { theme: "classic" },
       settings: { sound: true, volume: 0.7, motion: "auto", confirmBigBets: true, autoTips: true },
@@ -133,6 +135,9 @@
     if (s.achievements && typeof s.achievements === "object") for (const k in s.achievements) if (typeof k === "string" && isFinite(s.achievements[k])) ach[k] = s.achievements[k];
     s.achievements = ach;
     // Daily challenges
+    s.daily.cday = Math.max(0, Math.round(num(s.daily.cday, 0)));
+    s.daily.live = Math.max(0, Math.min(24, Math.round(num(s.daily.live, 0))));
+    s.daily.streak = Math.max(0, Math.round(num(s.daily.streak, 0)));
     s.daily.challenges = (Array.isArray(s.daily.challenges) ? s.daily.challenges : [])
       .filter((c) => c && typeof c.id === "string")
       .map((c) => ({ id: c.id, progress: num(c.progress, 0, 0), done: !!c.done, claimed: !!c.claimed }))

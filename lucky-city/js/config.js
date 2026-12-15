@@ -17,7 +17,8 @@
     highBetConfirmRatio: 0.5, // ask before a single bet of 50%+ of the balance (if the setting is on)
 
     /* ---------- Daily login reward ---------- */
-    daily: { base: 200, perStreakDay: 50, maxStreak: 7 },
+    // the daily reward can be claimed once per city day (4 real minutes at normal speed)
+    daily: { base: 100, perStreakDay: 25, maxStreak: 7 },
 
     /* ---------- VIP tiers (by lifetime amount wagered) ---------- */
     vip: [
@@ -237,8 +238,11 @@
         { id: "owner",        name: "Business Owner", netWorth: 100000,  assets: 3, desc: "A net worth of $100,000 and three holdings." },
         { id: "tycoon",       name: "Tycoon",         netWorth: 1000000, assets: 8, desc: "A net worth of $1,000,000 and eight holdings." },
       ],
-      unlock: { vending: "beginner", laundromat: "entrepreneur", rental: "entrepreneur", carwash: "investor", str: "investor", commercial: "owner" },
+      unlock: { vending: "beginner", laundromat: "entrepreneur", rental: "entrepreneur", carwash: "investor", str: "investor", restaurant: "investor", apartment: "investor", warehouse: "investor",
+        commercial: "owner", hotel: "owner", office: "tycoon", mall: "tycoon" },
       commercialNetWorth: 250000,
+      minNetWorth: { hotel: 500000 },   // extra net worth needed on top of the level
+      buildDiscount: 0.9,               // building on an empty lot (My Empire map) costs 90% of buying one already open, but takes city hours
     },
 
     /* ---------- Cosmetics ---------- */

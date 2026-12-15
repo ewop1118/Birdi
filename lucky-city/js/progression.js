@@ -109,9 +109,14 @@
   const GAME_BITS = { slots: 1, blackjack: 2, roulette: 4, poker: 8, dice: 16, plinko: 32 };
   const bitCount = (n) => { let c = 0; while (n) { c += n & 1; n >>= 1; } return c; };
 
+  /** Challenges run for a city week (Monday 12 AM to Sunday midnight on the city clock). */
+  const cityDay = () => (S().city && S().city.day) || 1;
+  const weekKey = () => "w" + (LC.CityTime ? LC.CityTime.weekOf(cityDay()) : U.dayKey());
   function ensureChallenges() {
-    const d = S().daily, today = U.dayKey();
+    const d = S().daily, today = weekKey();
     if (d.challengeDay === today && d.challenges.length) return d.challenges;
+    // saves from before the city calendar: keep today's challenges (and their progress) for this city week
+    if (d.challenges.length && d.challengeDay === U.dayKey()) { d.challengeDay = today; LC.Storage.save(); return d.challenges; }
     const rnd = U.seeded(U.hash("lc-challenges-" + today + "-" + S().createdAt));
     const pool = U.shuffle(CHALLENGES.slice(), rnd);
     // never two shift challenges on the same day
@@ -226,12 +231,13 @@
       }
     },
 
-    /* Daily login reward */
-    dailyAvailable: () => S().daily.lastClaim !== U.dayKey(),
+    /* Daily reward: once per city day. The streak continues day to day; it only resets when you
+       played through most of a city day (12+ city hours) without claiming. Days that pass while
+       you are away don't break it. */
+    dailyAvailable: () => S().daily.cday !== cityDay(),
     dailyPreview() {
-      const d = S().daily, today = U.dayKey();
-      const cont = d.lastClaim && U.daysBetween(d.lastClaim, today) === 1;
-      const streak = d.lastClaim === today ? d.streak : cont ? d.streak + 1 : 1;
+      const d = S().daily, claimed = d.cday === cityDay();
+      const streak = claimed ? d.streak : d.broke || !d.streak ? 1 : d.streak + 1;
       const D = C().daily;
       const amount = Math.round((D.base + D.perStreakDay * (Math.min(streak, D.maxStreak) - 1)) * LC.Economy.vipTier().dailyMult);
       return { streak, amount };
@@ -240,7 +246,7 @@
       if (!Progress.dailyAvailable()) return 0;
       const p = Progress.dailyPreview();
       const d = S().daily;
-      d.lastClaim = U.dayKey(); d.streak = p.streak;
+      d.lastClaim = U.dayKey(); d.cday = cityDay(); d.streak = p.streak; d.broke = false;
       S().counters.dailyClaims += 1;
       LC.Economy.earn(p.amount, "reward", "Daily reward");
       Progress.addXP(20);
@@ -256,7 +262,7 @@
       c.claimed = true;
       S().counters.challengesDone += 1;
       const amt = challengeReward(challengeDef(id));
-      LC.Economy.earn(amt, "reward", "Daily challenge");
+      LC.Economy.earn(amt, "reward", "Weekly challenge");
       Progress.addXP(40);
       LC.Audio.play("cash");
       checkAll();
@@ -271,6 +277,22 @@
 
     init() {
       ensureChallenges();
+      // the daily reward and weekly challenges follow the city calendar
+      if (LC.Clock) {
+        LC.Clock.onStep((day, step, catching) => { if (!catching) S().daily.live = Math.min(24, (S().daily.live || 0) + 1); });
+        LC.Clock.onDay((day, catching) => {
+          const d = S().daily;
+          if (d.cday !== day - 1 && d.live >= 12 && d.streak) d.broke = true;
+          d.live = 0;
+          const newWeek = LC.CityTime && LC.CityTime.weekday(day) === 0;
+          if (newWeek) ensureChallenges();
+          if (catching || !root.document) return;
+          LC.bus.emit("daily");
+          if (newWeek) LC.bus.emit("challenges");
+          const p = Progress.dailyPreview();
+          LC.UI.toast((LC.CityTime ? LC.CityTime.dateLong(day) + ". " : "") + "Your daily reward of " + U.fmt(p.amount) + " is ready" + (newWeek ? ", and a new week of challenges has started." : "."), { title: newWeek ? "A new city week" : "A new city day", icon: "gift", type: "gold", ms: 4500 });
+        });
+      }
       LC.bus.on("round", (d) => {
         trackChallenges("round", d);
         checkAll({ kind: "round", data: d });
