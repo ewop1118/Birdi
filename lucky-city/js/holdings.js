@@ -747,7 +747,10 @@
         const res = buy(type, place, down);
         if (!res.ok) { U.$("[data-err]", box).textContent = res.reason; LC.Audio.play("error"); return; }
         LC.Audio.play("cash");
-        LC.UI.toast(title(res.asset) + " is yours.", { title: "Purchased", icon: "building", type: "gold" });
+        const es = estimate(res.asset).net;
+        if (LC.Milestones) LC.Milestones.showCard({ kind: "buy", title: t.kind === "property" ? "New property" : "New business", big: U.esc(title(res.asset)),
+          lines: [ic("target") + " " + U.esc(placeName(res.asset)), ic("coins") + " About <b>" + U.fmtSigned(es) + "</b> a city day once it gets going", ic("building") + ' Watch it on <a href="#/empire">My Empire</a>'] });
+        else LC.UI.toast(title(res.asset) + " is yours.", { title: "Purchased", icon: "building", type: "gold" });
         LC.Nav.go("holdings/a/" + res.asset.uid);
       };
     };

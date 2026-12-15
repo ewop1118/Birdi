@@ -89,14 +89,15 @@
   /* ---------- Save section ---------- */
   LC.Storage.addSection({
     key: "milestones",
-    def: () => ({ claimed: {}, chapters: {}, seen: {} }),
+    def: () => ({ claimed: {}, chapters: {}, seen: {}, own: 0 }),
     validate(raw) {
-      const d = { claimed: {}, chapters: {}, seen: {} };
+      const d = { claimed: {}, chapters: {}, seen: {}, own: 0 };
       if (!raw || typeof raw !== "object") return d;
       const ids = new Set(CHAPTERS.flatMap((c) => c.goals.map((x) => x.id)));
       const cids = new Set(CHAPTERS.map((c) => c.id));
       const num = (v) => typeof v === "number" && isFinite(v) && v > 0;
       for (const k of ["claimed", "seen"]) if (raw[k] && typeof raw[k] === "object") for (const id of Object.keys(raw[k])) if (ids.has(id) && num(raw[k][id])) d[k][id] = raw[k][id];
+      if (typeof raw.own === "number" && isFinite(raw.own)) d.own = Math.max(0, Math.min(10, Math.round(raw.own)));
       if (raw.chapters && typeof raw.chapters === "object") for (const id of Object.keys(raw.chapters)) if (cids.has(id) && num(raw.chapters[id])) d.chapters[id] = raw.chapters[id];
       return d;
     },
@@ -275,13 +276,32 @@
     showCard({ kind: "level", title: "Level up", big: "Level " + d.level, cash: d.gift, lines });
   }
 
+  /** Ownership level (Beginner → Tycoon) went up: say what it unlocked. */
+  function checkOwnership(silent) {
+    if (!LC.Holdings) return;
+    const li = LC.Holdings.levelInfo();
+    if (li.index <= M().own) return;
+    const prev = M().own;
+    M().own = li.index;
+    LC.Storage.save();
+    if (silent || !root.document || li.index <= prev) return;
+    const U2 = LC.CONFIG.holdings.unlock, names = Object.keys(U2).filter((k) => U2[k] === li.level.id && LC.Holdings.TYPES[k]).map((k) => LC.Holdings.TYPES[k].name);
+    const lines = [];
+    if (names.length) lines.push(ic("spark") + " You can now buy: <b>" + names.join(", ") + "</b>");
+    if (li.next) lines.push(ic("lock") + " Next: " + li.next.name + ", " + li.next.desc.charAt(0).toLowerCase() + li.next.desc.slice(1));
+    LC.Audio.play("levelup");
+    showCard({ kind: "level", title: "Ownership level", big: li.level.name, lines });
+  }
+
   const Milestones = (LC.Milestones = {
     CHAPTERS, progress, chapterIndex, current, goalState, chapterReady, claimable, claim, claimChapter, scan,
-    card, roadmap, bind, showCard, levelUnlocks,
+    card, roadmap, bind, showCard, levelUnlocks, checkOwnership,
     init() {
       quiet = true;
       scan(); // goals already met in an older save are marked silently; they're claimable right away
       quiet = false;
+      checkOwnership(true);
+      ["invest", "holdings:changed", "earn"].forEach((e) => LC.bus.on(e, () => setTimeout(() => checkOwnership(false), 0)));
       ["round", "shift", "earn", "invest", "daily", "challenges", "achievement", "levelup", "holdings:day", "job:hired", "balance"].forEach((e) => LC.bus.on(e, scanSoon));
       // a tick later, so a chapter card raised by the same claim is shown first
       LC.bus.on("levelup", (d) => setTimeout(() => onLevelUp(d), 0));

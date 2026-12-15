@@ -102,6 +102,8 @@
 .lu-lines b { color: var(--text); }
 .lu-hint { display: block; margin-top: 10px; font-size: 11px; color: var(--text-3); }
 .lvlup.chapter .lu-big { font-size: 28px; }
+.lvlup.buy .lu-big { font-size: 22px; letter-spacing: .02em; }
+.lvlup.buy .lu-lines a { color: var(--gold-hi); font-weight: 700; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {

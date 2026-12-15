@@ -813,9 +813,9 @@ test("milestones: only the current chapter pays, in order, and the chapter bonus
 });
 test("milestones: save section is validated", () => {
   const sec = LC.Storage.validate(Object.assign(LC.Storage.defaultState(), { milestones: { claimed: { c1_daily: 5, bogus: 3, c1_vault: "x" }, chapters: { c1: 9, zz: 1 }, seen: null } }));
-  assert.deepStrictEqual(sec.milestones, { claimed: { c1_daily: 5 }, chapters: { c1: 9 }, seen: {} });
+  assert.deepStrictEqual(sec.milestones, { claimed: { c1_daily: 5 }, chapters: { c1: 9 }, seen: {}, own: 0 });
   const d = LC.Storage.defaultState();
-  assert.deepStrictEqual(d.milestones, { claimed: {}, chapters: {}, seen: {} });
+  assert.deepStrictEqual(d.milestones, { claimed: {}, chapters: {}, seen: {}, own: 0 });
 });
 test("milestones: level-up unlock preview names the next unlock", () => {
   const u = MS.levelUnlocks(1);
