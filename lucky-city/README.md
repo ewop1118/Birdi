@@ -15,7 +15,7 @@ It's plain HTML, CSS and vanilla JavaScript with no build step and no dependenci
 
 | Area | Details |
 |---|---|
-| **Neon Plinko** | 8, 12 or 16 rows × low/medium/high risk (9 payout tables, each returning about 97–98%), animated ball physics, glowing pegs and slots, last 10 drops, potential payouts, tap a slot for its exact odds |
+| **Neon Plinko** | 8, 12 or 16 rows × low/medium/high risk (9 payout tables, each returning about 97–98%), animated ball physics, glowing pegs and slots, many balls at once (1, ×5, ×10 or ×25 per drop, or hold DROP to keep dropping; each ball is its own bet and you can't drop more than you can afford), last 10 drops, potential payouts, tap a slot for its exact odds |
 | **Golden Reels** (slots) | 5 reels × 3 rows, 10 paylines, Wild symbol, paytable, Auto ×10, about 95% return |
 | **Blackjack** | 6-deck shoe, 3:2 blackjack, dealer stands on all 17s, dealer peek, double, split |
 | **Roulette** | European single zero; numbers, red/black, odd/even, low/high, dozens, columns; undo/rebet/double |

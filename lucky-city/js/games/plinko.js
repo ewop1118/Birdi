@@ -47,12 +47,15 @@
   const S = () => LC.state;
   let el, canvas, ctx, slotsEl, betCtl, dropBtn, rowsSeg, riskSeg, recentEl, payEl, statsEl, bigMult, board, cabinet;
   let rows = 12, risk = "medium";
-  let geo = null, pegCache = null, ball = null, glows = new Map(), ripples = [], raf = null, busy = false;
+  let geo = null, pegCache = null, glows = new Map(), ripples = [], raf = null, ballsSeg = null, liveEl = null;
+  const MAX_BALLS = 40; // balls in the air at once
 
   function prefs() {
     const p = S().lastResults.plinko;
     if (!p) S().lastResults.plinko = { rows: 12, risk: "medium", recent: [] };
-    return S().lastResults.plinko;
+    const q = S().lastResults.plinko;
+    if (![1, 5, 10, 25].includes(q.balls)) q.balls = 1;
+    return q;
   }
 
   function render(host) {
@@ -65,12 +68,13 @@
     const wrap = U.h("div.game-layout");
     cabinet = U.h("div.plinko-cabinet.panel");
     cabinet.innerHTML =
-      '<div class="pk-marquee"><span class="pk-sign">NEON <b>PLINKO</b></span><div class="pk-last" aria-live="polite"><span>Last</span><b>–</b></div></div>' +
+      '<div class="pk-marquee"><span class="pk-sign">NEON <b>PLINKO</b></span><div class="pk-live" aria-live="polite" hidden></div><div class="pk-last" aria-live="polite"><span>Last</span><b>–</b></div></div>' +
       '<div class="pk-board"><canvas aria-label="Plinko board" role="img"></canvas><div class="pk-slots" role="list"></div><div class="pk-bigmult" aria-hidden="true"></div></div>' +
       '<div class="pk-deck">' +
       '<div class="pk-opts">' +
       '<div class="pk-opt"><span class="opt-label">Rows</span><div class="seg" role="radiogroup" aria-label="Rows" data-seg="rows">' + CFG().rows.map((r) => '<button type="button" role="radio" data-v="' + r + '">' + r + "</button>").join("") + "</div></div>" +
       '<div class="pk-opt"><span class="opt-label">Risk</span><div class="seg" role="radiogroup" aria-label="Risk" data-seg="risk">' + RISKS.map((r) => '<button type="button" role="radio" data-v="' + r + '">' + r[0].toUpperCase() + r.slice(1) + "</button>").join("") + "</div></div>" +
+      '<div class="pk-opt"><span class="opt-label">Balls per drop</span><div class="seg" role="radiogroup" aria-label="Balls per drop" data-seg="balls">' + [1, 5, 10, 25].map((n) => '<button type="button" role="radio" data-v="' + n + '">' + (n === 1 ? "1" : "×" + n) + "</button>").join("") + "</div></div>" +
       "</div></div>";
     board = U.$(".pk-board", cabinet);
     canvas = U.$("canvas", cabinet);
@@ -79,15 +83,27 @@
     bigMult = U.$(".pk-bigmult", cabinet);
     rowsSeg = U.$('[data-seg="rows"]', cabinet);
     riskSeg = U.$('[data-seg="risk"]', cabinet);
+    ballsSeg = U.$('[data-seg="balls"]', cabinet);
+    liveEl = U.$(".pk-live", cabinet);
     const deck = U.$(".pk-deck", cabinet);
     betCtl = LC.UI.betControl({ options: CFG().bets, value: S().lastResults.plinkoBet || 20, onChange: (v) => { S().lastResults.plinkoBet = v; paintSide(); paintSlots(); } });
-    dropBtn = U.h("button.drop-btn", { type: "button", "aria-label": "Drop ball (Space)", html: "<span>DROP</span>" });
-    dropBtn.addEventListener("click", drop);
+    dropBtn = U.h("button.drop-btn", { type: "button", "aria-label": "Drop ball (Space). Hold to keep dropping", html: "<span>DROP</span><small>hold to spam</small>" });
+    // Click drops once; holding the button keeps dropping until you let go.
+    let holdTimer = null, repeating = false;
+    const stopHold = () => { clearTimeout(holdTimer); clearInterval(holdTimer); holdTimer = null; };
+    dropBtn.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      repeating = false; stopHold();
+      holdTimer = setTimeout(() => { repeating = true; drop(); holdTimer = setInterval(() => drop(), 140); }, 380);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => dropBtn.addEventListener(ev, stopHold));
+    dropBtn.addEventListener("click", () => { if (repeating) { repeating = false; return; } drop(); });
     deck.prepend(betCtl.el);
     deck.append(dropBtn);
 
-    rowsSeg.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b && !busy) { rows = Number(b.dataset.v); LC.Audio.play("click"); changed(); } });
-    riskSeg.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b && !busy) { risk = b.dataset.v; LC.Audio.play("click"); changed(); } });
+    rowsSeg.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b && !balls.length) { rows = Number(b.dataset.v); LC.Audio.play("click"); changed(); } });
+    riskSeg.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b && !balls.length) { risk = b.dataset.v; LC.Audio.play("click"); changed(); } });
+    ballsSeg.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) { prefs().balls = Number(b.dataset.v); LC.Audio.play("click"); changed(); } });
     slotsEl.addEventListener("click", (e) => { const s = e.target.closest("[data-k]"); if (s) slotInfo(Number(s.dataset.k)); });
 
     const side = U.h("aside.game-side.panel");
@@ -117,6 +133,7 @@
     if (!first) LC.Storage.save();
     U.$$("[data-v]", rowsSeg).forEach((b) => { const on = Number(b.dataset.v) === rows; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); });
     U.$$("[data-v]", riskSeg).forEach((b) => { const on = b.dataset.v === risk; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); });
+    U.$$("[data-v]", ballsSeg).forEach((b) => { const on = Number(b.dataset.v) === p.balls; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); });
     cabinet.dataset.risk = risk;
     glows.clear(); ripples = [];
     paintSlots();
@@ -218,21 +235,21 @@
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(rp.x, rp.y, geo.pegR + rp.p * geo.sp * 0.5, 0, Math.PI * 2); ctx.stroke();
     });
-    if (ball) {
-      // trail
-      ball.trail.forEach((t, i) => {
-        const a = (i + 1) / ball.trail.length;
+    balls.forEach((ball) => {
+      if (!ball.started) return;
+      ball.trail.forEach((t, k) => {
+        const a = (k + 1) / ball.trail.length;
         ctx.fillStyle = "rgba(255,212,94," + a * 0.25 + ")";
         ctx.beginPath(); ctx.arc(t.x, t.y, geo.ballR * (0.4 + a * 0.5), 0, Math.PI * 2); ctx.fill();
       });
       const g = ctx.createRadialGradient(ball.x - geo.ballR * 0.35, ball.y - geo.ballR * 0.4, 0, ball.x, ball.y, geo.ballR);
       g.addColorStop(0, "#fffbe6"); g.addColorStop(0.45, "#ffd45e"); g.addColorStop(1, "#b07a12");
       ctx.save();
-      ctx.shadowColor = "rgba(255,200,80,.85)"; ctx.shadowBlur = 14;
+      if (balls.length < 12) { ctx.shadowColor = "rgba(255,200,80,.85)"; ctx.shadowBlur = 14; }
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(ball.x, ball.y, geo.ballR, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
-    }
+    });
   }
 
   /** Waypoints of the drop, in board units (x: peg spacings from center, y: rows). */
@@ -249,149 +266,172 @@
   }
   const toPx = (p) => ({ x: geo.W / 2 + p.x * geo.sp, y: p.end ? geo.H - geo.ballR - 1 : geo.top + p.y * geo.rowGap - geo.pegR - geo.ballR * 0.92 });
 
-  /** Animate the ball along a decided path. Resolves on landing. */
-  function animate(path) {
-    return new Promise((resolve) => {
-      const pts = waypoints(path);
+  /* ---------- Balls in flight ---------- */
+  // Every ball is decided and saved the moment it is dropped (bet taken, result staged), then animated.
+  const balls = [];
+  let seq = 0, lastPeg = 0, spree = null, confirmedAt = 0, confirmedAmt = 0;
+  const segTime = () => (LC.motion.reduced() ? 0.035 : rows >= 16 ? 0.105 : rows >= 12 ? 0.125 : 0.155) * 1000;
+
+  function launch(ball) {
+    ball.pts = waypoints(ball.d.path);
+    ball.i = 0; ball.t0 = performance.now(); ball.trail = []; ball.started = true;
+    ball.segT = segTime();
+    const p0 = toPx(ball.pts[0]); ball.x = p0.x; ball.y = p0.y;
+    if (!raf) raf = requestAnimationFrame(loop);
+  }
+  const durOf = (b, k) => (k === 0 ? b.segT * 1.8 : b.pts[k + 1] && b.pts[k + 1].end ? b.segT * 1.5 : b.segT);
+
+  function loop(now) {
+    raf = null;
+    glows.forEach((v, k) => { const n = v - 0.06; if (n <= 0) glows.delete(k); else glows.set(k, n); });
+    ripples = ripples.filter((r) => (r.p += 0.06) < 1);
+    if (geo) {
       const fast = LC.motion.reduced();
-      const segT = (fast ? 0.035 : rows >= 16 ? 0.105 : rows >= 12 ? 0.125 : 0.155) * 1000;
-      let i = 0, t0 = performance.now();
-      ball = { x: 0, y: 0, trail: [] };
-      const durOf = (k) => (k === 0 ? segT * 1.8 : pts[k + 1] && pts[k + 1].end ? segT * 1.5 : segT);
-      const tick = (now) => {
-        // fade glows and ripples
-        glows.forEach((v, k) => { const n = v - 0.06; if (n <= 0) glows.delete(k); else glows.set(k, n); });
-        ripples = ripples.filter((r) => (r.p += 0.06) < 1);
-        if (!geo) { raf = requestAnimationFrame(tick); return; }
-        let u = (now - t0) / durOf(i);
-        while (u >= 1 && i < pts.length - 1) {
-          // reached waypoint i+1
-          t0 += durOf(i); i++;
-          const hit = pts[i];
+      for (const b of balls.slice()) {
+        if (!b.started) continue;
+        let u = (now - b.t0) / durOf(b, b.i);
+        while (u >= 1 && b.i < b.pts.length - 1) {
+          b.t0 += durOf(b, b.i); b.i++;
+          const hit = b.pts[b.i];
           if (hit.peg) {
             glows.set(hit.peg.join(","), 1);
-            const pp = { x: pegX(hit.peg[0], hit.peg[1]), y: pegY(hit.peg[0]) };
-            if (!fast) ripples.push({ x: pp.x, y: pp.y, p: 0 });
-            LC.Audio.play("peg", hit.peg[0] / rows);
+            if (!fast && ripples.length < 24) ripples.push({ x: pegX(hit.peg[0], hit.peg[1]), y: pegY(hit.peg[0]), p: 0 });
+            if (now - lastPeg > 35) { lastPeg = now; LC.Audio.play("peg", hit.peg[0] / rows); }
           }
-          if (i >= pts.length - 1) break;
-          u = (now - t0) / durOf(i);
+          if (b.i >= b.pts.length - 1) break;
+          u = (now - b.t0) / durOf(b, b.i);
         }
-        if (i >= pts.length - 1) {
-          const end = toPx(pts[pts.length - 1]);
-          ball.x = end.x; ball.y = end.y;
-          draw();
-          raf = null;
-          resolve();
-          return;
-        }
-        const a = toPx(pts[i]), b = toPx(pts[i + 1]);
-        const v0 = -(pts[i].bounce || 0) * (b.y - a.y) * 0.9;
-        const g = 2 * (b.y - a.y - v0);
-        ball.x = a.x + (b.x - a.x) * u;
-        ball.y = a.y + v0 * u + 0.5 * g * u * u;
-        if (!fast) { ball.trail.push({ x: ball.x, y: ball.y }); if (ball.trail.length > 7) ball.trail.shift(); }
-        draw();
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    });
-  }
-
-  /** Let lit pegs fade out after landing. */
-  function settleGlow() {
-    if (raf) return;
-    const tick = () => {
-      glows.forEach((v, k) => { const n = v - 0.05; if (n <= 0) glows.delete(k); else glows.set(k, n); });
-      ripples = ripples.filter((r) => (r.p += 0.06) < 1);
-      if (ball) { ball.trail.shift(); }
+        if (b.i >= b.pts.length - 1) { land(b); continue; }
+        const a = toPx(b.pts[b.i]), c = toPx(b.pts[b.i + 1]);
+        const v0 = -(b.pts[b.i].bounce || 0) * (c.y - a.y) * 0.9;
+        const g = 2 * (c.y - a.y - v0);
+        b.x = a.x + (c.x - a.x) * u;
+        b.y = a.y + v0 * u + 0.5 * g * u * u;
+        if (!fast) { b.trail.push({ x: b.x, y: b.y }); if (b.trail.length > 6) b.trail.shift(); }
+      }
       draw();
-      if (glows.size || ripples.length || (ball && ball.trail.length)) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+    }
+    if (balls.length || glows.size || ripples.length) raf = requestAnimationFrame(loop);
   }
 
   /* ---------- Play ---------- */
-  let inFlight = null; // { res, k, mult, payout, bet } while a ball is falling
-
+  /** Drop the selected number of balls (or one, when called by hold-to-spam / Space). */
   async function drop() {
-    if (busy) return;
-    const amount = betCtl.get();
+    if (LC.UI.modalOpen()) return;
+    const n = prefs().balls || 1, amount = betCtl.get();
     const chk = LC.Economy.canBet(amount);
     if (!chk.ok) { LC.Audio.play("error"); LC.UI.toast(chk.reason, { type: "error", icon: "info" }); return; }
-    if (!(await LC.UI.confirmBigBet(amount))) return;
-    if (busy || !LC.Economy.placeBet("plinko", amount)) return;
-    busy = true;
-    el.classList.add("busy");
-    setControls(true);
-    U.$$(".pk-slot.hit, .pk-slot.miss", slotsEl).forEach((s) => s.classList.remove("hit", "miss"));
-    bigMult.className = "pk-bigmult";
+    if (balls.length >= MAX_BALLS) return; // board is full; keep spamming, more go in as balls land
+    // Ask about a big bet once, then not again for 30 s at the same bet size
+    const now = Date.now();
+    if (!(confirmedAmt === amount && now - confirmedAt < 30000)) {
+      const total = amount * Math.min(n, Math.floor(S().wallet.balance / amount) || 1);
+      if (!(await LC.UI.confirmBigBet(total))) return;
+      confirmedAmt = amount; confirmedAt = Date.now();
+    }
+    for (let k = 0; k < n; k++) {
+      if (balls.length >= MAX_BALLS) break;
+      const ok = LC.Economy.canBet(amount);
+      if (!ok.ok) { if (k > 0) LC.UI.toast("Dropped " + k + " of " + n + ": " + ok.reason, { icon: "info" }); break; }
+      if (!dropOne(amount, k * 90)) break;
+    }
+  }
 
-    // Decide everything now, save it with the bet, then animate it.
+  function dropOne(amount, delay) {
+    if (!LC.Economy.placeBet("plinko", amount)) return false;
     const d = logic.drop(amount, rows, risk);
     const label = rows + " rows · " + risk[0].toUpperCase() + risk.slice(1) + " · " + d.mult + "×";
     const tags = [];
     if (d.k === 0 || d.k === rows) tags.push("plinko-edge");
     if (d.mult >= 10) tags.push("plinko-10x");
     if (rows === 16 && risk === "high" && (d.k === 0 || d.k === 16)) tags.push("jackpot");
+    const key = "plinko:" + Date.now().toString(36) + (seq++).toString(36);
     LC.UI.holdBalance();
-    LC.Economy.stage("plinko", amount, d.payout, label, tags);
+    LC.Economy.stage(key, amount, d.payout, label, tags);
     const p = prefs();
     p.recent.unshift({ m: d.mult, k: d.k, rows, risk, win: d.payout });
     if (p.recent.length > 10) p.recent.length = 10;
-    inFlight = { d, amount };
-    paintSide();
-    LC.Audio.play("whoosh");
-
-    await animate(d.path);
-    land(d, amount);
+    const ball = { key, d, amount, started: false };
+    balls.push(ball);
+    if (!spree) { spree = { n: 0, bet: 0, paid: 0 }; bigMult.className = "pk-bigmult"; }
+    spree.n++; spree.bet += amount;
+    setControls();
+    if (balls.length === 1) LC.Audio.play("whoosh");
+    if (delay) setTimeout(() => { if (balls.includes(ball)) launch(ball); }, delay); else launch(ball);
+    return true;
   }
 
-  function land(d, amount) {
-    if (!inFlight) return;
-    inFlight = null;
+  function land(ball) {
+    const i = balls.indexOf(ball); if (i < 0) return;
+    balls.splice(i, 1);
+    const d = ball.d;
+    const res = LC.Economy.commit(ball.key);
     const slot = slotsEl.children[d.k];
-    const win = d.mult >= 1 && d.payout > amount;
+    const win = d.payout > ball.amount;
     if (slot) { slot.classList.remove("hit", "miss"); void slot.offsetWidth; slot.classList.add(win ? "hit" : "miss"); }
     LC.Audio.play("slot", d.mult);
-    bigMult.textContent = d.mult + "×";
-    bigMult.className = "pk-bigmult show t" + slotTier(d.mult);
     const last = U.$(".pk-last b", cabinet);
     last.textContent = d.mult + "×";
     last.className = "t" + slotTier(d.mult);
-    settleGlow();
-    const res = LC.Economy.commit("plinko");
-    busy = false;
-    el.classList.remove("busy");
-    setControls(false);
+    if (spree) spree.paid += d.payout;
+    const solo = spree && spree.n === 1 && !balls.length;
+    const tier = res ? LC.Celebrate.tier(res) : "loss";
+    if (solo || tier === "big" || tier === "jackpot") {
+      // one ball on its own (or a huge hit): the full moment
+      bigMult.textContent = d.mult + "×";
+      bigMult.className = "pk-bigmult show t" + slotTier(d.mult);
+      const sub = d.payout ? "Landed on " + d.mult + "× · " + U.fmt(d.payout) + " back" : "Landed on " + d.mult + "×";
+      LC.Celebrate.result(board, res, { label: d.mult + "× slot", sub: res && res.net < 0 ? sub : null, coinsFrom: slot || board });
+    } else {
+      // many balls: a quick pop over the slot instead of a banner for every ball
+      LC.UI.releaseBalance();
+      if (slot && d.payout) popOver(slot, "+" + U.fmtShort(d.payout), win);
+    }
+    if (!balls.length) finishSpree(solo);
     betCtl.refresh();
     paintSide();
-    const sub = d.payout ? "Landed on " + d.mult + "× · " + U.fmt(d.payout) + " back" : "Landed on " + d.mult + "×";
-    LC.Celebrate.result(board, res, { label: d.mult + "× slot", sub: res && res.net < 0 ? sub : null, coinsFrom: slot || board });
+    setControls();
     LC.Nav.afterRound();
   }
 
-  function setControls(off) {
-    dropBtn.disabled = off;
-    betCtl.setDisabled(off);
-    U.$$("button", rowsSeg).concat(U.$$("button", riskSeg)).forEach((b) => (b.disabled = off));
+  function popOver(slot, text, win) {
+    const b = board.getBoundingClientRect(), r = slot.getBoundingClientRect();
+    const t = U.h("span.pk-pop" + (win ? ".win" : ""), { text });
+    t.style.left = r.left - b.left + r.width / 2 + "px";
+    t.style.top = r.top - b.top + "px";
+    board.append(t);
+    setTimeout(() => t.remove(), 900);
   }
 
-  /** Leaving the screen mid-drop: finish the round straight away (no celebration). */
+  function finishSpree(solo) {
+    const sp = spree; spree = null;
+    if (!sp || solo || sp.n < 2) return;
+    const net = sp.paid - sp.bet;
+    bigMult.textContent = (net >= 0 ? "+" : "−") + U.fmtShort(Math.abs(net));
+    bigMult.className = "pk-bigmult show " + (net > 0 ? "t2" : "t0");
+    LC.UI.toast(sp.n + " balls · bet " + U.fmt(sp.bet) + " · back " + U.fmt(sp.paid) + " · " + (net >= 0 ? "+" : "−") + U.fmt(Math.abs(net)), { title: net > 0 ? "Plinko spree: up!" : "Plinko spree", icon: "plinko", type: net > 0 ? "gold" : "", ms: 3600 });
+  }
+
+  /** Rows and risk change the board, so they lock while balls are falling. DROP never locks. */
+  function setControls() {
+    const off = balls.length > 0;
+    U.$$("button", rowsSeg).concat(U.$$("button", riskSeg)).forEach((b) => (b.disabled = off));
+    el.classList.toggle("busy", off);
+    if (liveEl) { liveEl.hidden = !off; liveEl.innerHTML = off ? "<span>In play</span><b>" + balls.length + "</b>" : ""; }
+  }
+
+  /** Leaving the screen mid-drop: every ball in the air lands straight away (no celebration). */
   function onHide() {
     LC.Celebrate.dismiss();
-    if (!inFlight) return;
+    if (!balls.length) return;
     if (raf) cancelAnimationFrame(raf);
     raf = null;
-    const { d } = inFlight;
-    inFlight = null;
-    const res = LC.Economy.commit("plinko");
-    LC.UI.releaseBalance();
-    busy = false;
-    el.classList.remove("busy");
-    setControls(false);
-    ball = null;
-    if (res) LC.UI.toast("Your ball landed on " + d.mult + "×" + (res.net >= 0 ? ": +" + U.fmt(res.payout) : "") + ".", { title: "Neon Plinko", icon: "info" });
+    let bet = 0, paid = 0;
+    balls.splice(0).forEach((b) => { const r = LC.Economy.commit(b.key); if (r) { bet += r.bet; paid += r.payout; } LC.UI.releaseBalance(); });
+    spree = null;
+    LC.UI.renderBalance();
+    setControls();
+    if (bet) LC.UI.toast("Your balls landed: " + U.fmt(paid) + " back from " + U.fmt(bet) + " bet.", { title: "Neon Plinko", icon: "info" });
   }
 
   function help() {
@@ -399,9 +439,10 @@
       title: "How to play Neon Plinko",
       html: "<ol class='steps'><li>Set your <b>bet</b>, then choose <b>8, 12 or 16 rows</b> and a <b>risk</b> level.</li>" +
         "<li>Press <b>DROP</b> (or Space). The ball falls through the pegs, bouncing left or right at every row.</li>" +
-        "<li>It lands in a slot at the bottom. You're paid <b>bet × that slot's multiplier</b>.</li></ol>" +
+        "<li>It lands in a slot at the bottom. You're paid <b>bet × that slot's multiplier</b>.</li>" +
+        "<li>Want more? Pick <b>×5, ×10 or ×25</b> balls per drop, tap DROP as fast as you like, or <b>hold DROP</b> (or Space) to keep dropping. Every ball is a separate bet, and you can never drop more than you can afford.</li></ol>" +
         "<p><b>Rows:</b> more rows means more bounces, a wider spread and bigger edge multipliers.<br><b>Risk:</b> low risk keeps most slots near 1×; high risk makes the middle slots pay very little and the edges pay huge.</p>" +
-        "<p class='muted'>Every bounce is a fair 50/50, so the middle slots are hit most often and the edges are rare. Each board returns about 97–98% of bets over the long run. One ball at a time.</p>",
+        "<p class='muted'>Every bounce is a fair 50/50, so the middle slots are hit most often and the edges are rare. Each board returns about 97–98% of bets over the long run. </p>",
       actions: [{ label: "Let's drop", cls: "btn-gold" }],
     });
   }

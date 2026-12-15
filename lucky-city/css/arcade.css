@@ -501,3 +501,15 @@
 /* ================= Reduced motion ================= */
 .reduce-motion .cel-rays, .reduce-motion .cel-title, .reduce-motion .cel-bulbs, .reduce-motion .art-plinko > b, .reduce-motion .coin-fly, .reduce-motion .rain { animation: none !important; }
 .reduce-motion .rain, .reduce-motion .coin-fly, .reduce-motion .screen-flash { display: none; }
+
+/* Plinko: many balls at once */
+.pk-live { display: flex; align-items: baseline; gap: 6px; margin-left: auto; padding: 4px 10px; border-radius: 10px; background: rgba(0, 0, 0, .4); border: 1px solid var(--pk); }
+.pk-live[hidden] { display: none; }
+.pk-live span { font-size: 10px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; color: var(--text-3); }
+.pk-live b { font: 800 18px ui-monospace, Consolas, monospace; color: #e9fbff; min-width: 2ch; text-align: right; }
+.drop-btn { display: grid; place-content: center; gap: 2px; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.drop-btn small { font: 800 9px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.pk-pop { position: absolute; transform: translate(-50%, 0); font: 800 13px ui-monospace, Consolas, monospace; color: #cfd6ea; text-shadow: 0 1px 3px #000; pointer-events: none; animation: pk-pop .9s ease-out forwards; white-space: nowrap; z-index: 2; }
+.pk-pop.win { color: #ffe48a; text-shadow: 0 0 8px rgba(224, 176, 46, .8), 0 1px 3px #000; }
+@keyframes pk-pop { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -34px); } }
+@media (prefers-reduced-motion: reduce) { .pk-pop { animation-duration: .5s; } }

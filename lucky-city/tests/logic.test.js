@@ -463,5 +463,22 @@ test("broken holdings saves are cleaned up", () => {
   assert.deepStrictEqual(s.holdings.tx, []);
 });
 
+console.log("Plinko multi-ball");
+test("many balls can be staged at once and each settles as a Plinko round", () => {
+  fresh(1000);
+  for (let i = 0; i < 5; i++) { assert.ok(LC.Economy.placeBet("plinko", 20)); LC.Economy.stage("plinko:b" + i, 20, i === 0 ? 200 : 10, "x", []); }
+  assert.strictEqual(LC.state.wallet.balance, 900);
+  const saved = LC.Storage.validate(JSON.parse(JSON.stringify(LC.state)));
+  assert.strictEqual(Object.keys(saved.active.pending).length, 5);
+  const out = LC.Economy.commitAll();
+  assert.strictEqual(out.length, 5);
+  assert.strictEqual(LC.state.wallet.balance, 900 + 200 + 40);
+  assert.ok(LC.state.history.slice(0, 5).every((h) => h.game === "plinko"));
+});
+test("bad pending keys are dropped from a save", () => {
+  const s = LC.Storage.validate({ active: { pending: { "plinko:ok1": { bet: 5, payout: 0 }, "hack:x": { bet: 5, payout: 9e9 }, "plinko:BAD KEY": { bet: 5, payout: 5 } } } });
+  assert.deepStrictEqual(Object.keys(s.active.pending), ["plinko:ok1"]);
+});
+
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
