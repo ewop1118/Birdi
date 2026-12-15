@@ -747,7 +747,10 @@
         const res = buy(type, place, down);
         if (!res.ok) { U.$("[data-err]", box).textContent = res.reason; LC.Audio.play("error"); return; }
         LC.Audio.play("cash");
-        LC.UI.toast(title(res.asset) + " is yours.", { title: "Purchased", icon: "building", type: "gold" });
+        const es = estimate(res.asset).net;
+        if (LC.Milestones) LC.Milestones.showCard({ kind: "buy", title: t.kind === "property" ? "New property" : "New business", big: U.esc(title(res.asset)),
+          lines: [ic("target") + " " + U.esc(placeName(res.asset)), ic("coins") + " About <b>" + U.fmtSigned(es) + "</b> a city day once it gets going", ic("building") + ' Watch it on <a href="#/empire">My Empire</a>'] });
+        else LC.UI.toast(title(res.asset) + " is yours.", { title: "Purchased", icon: "building", type: "gold" });
         LC.Nav.go("holdings/a/" + res.asset.uid);
       };
     };
@@ -875,7 +878,7 @@
   }
   function paintTx() {
     const rows = [];
-    if (wTab === "all" || wTab === "casino") S().history.slice(0, 60).forEach((h) => rows.push({ t: h.t, area: "Casino", label: (LC.CONFIG.games && LC.CONFIG.games[h.game] ? LC.CONFIG.games[h.game].name : h.game) + (h.detail ? " · " + h.detail : "") + " · bet " + U.fmt(h.bet), amount: h.net }));
+    if (wTab === "all" || wTab === "casino") S().history.slice(0, 60).forEach((h) => rows.push({ t: h.t, area: "Casino", label: LC.UI.gameName(h.game) + (h.detail ? " · " + h.detail : "") + " · bet " + U.fmt(h.bet), amount: h.net }));
     if ((wTab === "all" || wTab === "stocks") && S().lcx) S().lcx.real.tx.slice(0, 60).forEach((x) => rows.push({ t: x.t, area: "Stocks", label: (x.kind || x.type || "") + " " + (x.id || "") + (x.sh ? " · " + Number(x.sh).toFixed(4).replace(/\.?0+$/, "") + " sh" : ""), amount: x.amount != null ? x.amount : (x.cash || 0) }));
     if (wTab === "all" || wTab === "holdings") H().tx.slice(0, 60).forEach((x) => rows.push({ t: x.t, area: "Holdings", label: x.label, amount: x.amount }));
     if (wTab === "sports") S().sports.preds.slice(0, 60).forEach((p) => rows.push({ t: p.t, area: "Sports", label: p.label + " · " + p.status, amount: p.status === "won" ? p.payout - p.stake : p.status === "lost" ? -p.stake : 0, credits: true }));

@@ -48,6 +48,38 @@
       '<span class="gt-play">' + ic("play") + "</span></a>";
   }
 
+  /** Seven streak days with the reward each one pays. */
+  function streakRow(daily, dp) {
+    const D = C().daily, mult = LC.Economy.vipTier().dailyMult;
+    return '<div class="streak">' + [1, 2, 3, 4, 5, 6, 7].map((d) => '<i class="' + (d < dp.streak || (!daily && d <= dp.streak) ? "got" : d === dp.streak && daily ? "today" : "") + '">' + d +
+      "<small>" + U.fmtShort(Math.round((D.base + D.perStreakDay * (Math.min(d, D.maxStreak) - 1)) * mult)) + "</small></i>").join("") + "</div>";
+  }
+
+  /** At-a-glance summary of everything that earns money while you're away. */
+  function empireGlance() {
+    const Hd = LC.Holdings, as = (S().holdings && S().holdings.assets) || [];
+    let est = 0, till = 0;
+    if (Hd) as.forEach((a) => { est += Hd.estimate(a).net; till += a.till; });
+    const li = Hd ? Hd.levelInfo() : null;
+    const stocks = LC.Market && LC.Market.holdingsValue ? LC.Market.holdingsValue() : 0;
+    let dayChg;
+    try { dayChg = stocks ? LC.Market.summary("real").dayChg : 0; } catch (e) { dayChg = 0; }
+    const tile = (href, icon, label, val, sub, cls) => '<a class="eg-tile" href="#/' + href + '"><span class="eg-ic">' + ic(icon) + '</span><div><span class="eg-label">' + label + '</span><b class="' + (cls || "") + '">' + val + "</b><small>" + sub + "</small></div></a>";
+    return '<section class="panel empire-glance"><div class="section-head"><h3 class="section-title">' + ic("building") + 'Your empire</h3><a href="#/empire" class="link">Map ' + ic("arrow") + "</a></div>" +
+      tile("holdings", "coins", "Passive income", (est >= 0 ? "+" : "") + U.fmt(est), "a city day, estimated", est > 0 ? "up" : est < 0 ? "down" : "") +
+      tile("holdings", "building", "Holdings", as.length ? U.plural(as.length, "holding") : "None yet", li ? li.level.name + (li.next ? " · next: " + li.next.name : "") : "", "") +
+      tile("lcx", "chart", "Stocks", U.fmt(Math.round(stocks)), stocks ? (dayChg >= 0 ? "+" : "") + U.fmt(Math.round(dayChg)) + " today" : "Buy your first share on the LCX", dayChg > 0 ? "up" : dayChg < 0 ? "down" : "") +
+      rankTile() +
+      '<div class="eg-collect"><div><span class="eg-label">Ready to collect</span><b>' + U.fmt(Math.round(till)) + "</b></div>" +
+      (as.length ? '<button type="button" class="btn btn-gold btn-sm" data-eg-collect' + (till > 0 ? "" : " disabled") + ">" + ic("coins") + "Collect</button>" : '<a class="btn btn-ghost btn-sm" href="#/holdings/buy/vending">Start with $500</a>') + "</div></section>";
+  }
+
+  function rankTile() {
+    const rows = leaderboardRows("worth"), i = rows.findIndex((r) => r.me), ahead = rows[i - 1];
+    return '<a class="eg-tile" href="#/leaderboard"><span class="eg-ic">' + ic("crown") + '</span><div><span class="eg-label">City ranking</span><b>#' + (i + 1) + " of " + rows.length + "</b><small>" +
+      (ahead ? "Pass " + U.esc(ahead.name) + ": +" + U.fmtShort(Math.max(1, ahead.worth - LC.Economy.netWorth())) : "Richest in Lucky City") + "</small></div></a>";
+  }
+
   /* =================== Lobby =================== */
   function renderLobby(el) {
     const w = S().wallet;
@@ -69,12 +101,13 @@
       '<div class="hero-money"><span class="eyebrow">Wallet balance</span><div class="big-money" id="lobbyBalance">' + U.fmt(w.balance) + '</div><div class="money-row"><span>Net worth <b>' + U.fmt(nw) + "</b></span><span>Lifetime earnings <b>" + U.fmt(LC.Economy.lifetimeEarnings()) + "</b></span></div>" +
       '<div class="hero-cta">' + (broke ? '<a class="btn btn-gold btn-lg" href="#/' + (w.vault >= C().minBet ? "vault" : "broke") + '">' + (w.vault >= C().minBet ? "Withdraw savings" : "Get back on your feet") + "</a>" : '<a class="btn btn-gold btn-lg" href="#/casino">' + ic("casino") + "Enter the casino</a>") + '<a class="btn btn-ghost" href="#/jobs">' + ic("briefcase") + "Jobs</a></div></div>" +
       "</section>" +
+      (LC.Milestones ? '<div class="lobby-goals">' + LC.Milestones.card({ link: true }) + empireGlance() + "</div>" : "") +
       (LC.ClockUI ? LC.ClockUI.card() : "") +
 
       '<div class="lobby-grid">' +
       // Daily reward
       '<section class="card-daily panel' + (daily ? " ready" : "") + '"><div class="cd-head">' + ic("gift") + '<div><h3>Daily reward</h3><p>' + (daily ? "Day " + dp.streak + " streak bonus is ready. Claim it before city midnight" : "Next reward at city midnight, in " + nextDaily()) + "</p></div></div>" +
-      '<div class="streak">' + [1, 2, 3, 4, 5, 6, 7].map((d) => '<i class="' + (d < dp.streak || (!daily && d <= dp.streak) ? "got" : d === dp.streak && daily ? "today" : "") + '">' + d + "</i>").join("") + "</div>" +
+      streakRow(daily, dp) +
       (daily ? '<button type="button" class="btn btn-gold" data-claim-daily>Claim ' + U.fmt(dp.amount) + "</button>" : '<div class="cd-done">' + ic("check") + " Claimed today · " + U.plural(S().daily.streak, "day") + " streak</div>") + "</section>" +
       // Job
       '<section class="card-job panel"><div class="cd-head">' + ic("briefcase") + "<div><h3>Your job</h3>" +
@@ -99,6 +132,17 @@
     const btn = U.$("[data-claim-daily]", el);
     if (btn) btn.addEventListener("click", () => claimDaily(btn));
     bindChallengeClaims(el);
+    if (LC.Milestones) LC.Milestones.bind(el, () => LC.Nav.refresh(LC.Nav.current()));
+    const cb = U.$("[data-eg-collect]", el);
+    if (cb) cb.addEventListener("click", () => {
+      const n = LC.Holdings.collectAll();
+      if (!n) return;
+      LC.Audio.play("cash");
+      LC.UI.floatText(cb, "+" + U.fmt(n));
+      if (LC.Celebrate) LC.Celebrate.coinsToBalance(cb, Math.min(12, 4 + Math.round(n / 200)));
+      LC.UI.toast("Moved " + U.fmt(n) + " from your holdings to your wallet.", { title: "Collected", icon: "coins", type: "gold" });
+      setTimeout(() => LC.Nav.refresh(LC.Nav.current()), 700);
+    });
     if (LC.ClockUI) LC.ClockUI.paintCard(true);
   }
   /** Real time until the next city midnight (when the daily reward resets). */
@@ -197,10 +241,12 @@
     el.innerHTML = '<div class="page">' +
       '<div class="rewards-top">' +
       '<section class="card-daily panel' + (daily ? " ready" : "") + '"><div class="cd-head">' + ic("gift") + "<div><h3>Daily reward</h3><p>Claim once every city day (a city day lasts 4 real minutes at 1× speed). Streaks grow the reward up to day 7" + (LC.Economy.vipTier().dailyMult > 1 ? ", and your VIP tier multiplies it by " + LC.Economy.vipTier().dailyMult + "×" : "") + ".</p></div></div>" +
-      '<div class="streak">' + [1, 2, 3, 4, 5, 6, 7].map((d) => '<i class="' + (d < dp.streak || (!daily && d <= dp.streak) ? "got" : d === dp.streak && daily ? "today" : "") + '">' + d + "</i>").join("") + "</div>" +
+      streakRow(daily, dp) +
       (daily ? '<button type="button" class="btn btn-gold" data-claim-daily>Claim ' + U.fmt(dp.amount) + "</button>" : '<div class="cd-done">' + ic("check") + " Claimed. Next reward at city midnight, in " + nextDaily() + "</div>") + "</section>" +
       '<section class="card-challenges panel"><div class="cd-head">' + ic("target") + "<div><h3>This week's challenges</h3><p>New challenges every city Monday at midnight (" + weekReset() + ").</p></div></div><ul class='ch-list'>" + challenges.map(challengeRow).join("") + "</ul></section>" +
       "</div>" +
+      (LC.Milestones ? '<div class="section-head"><h3 class="section-title">' + ic("target") + "City Milestones</h3><span class='muted'>Chapter " + Math.min(LC.Milestones.CHAPTERS.length, LC.Milestones.chapterIndex() + 1) + " of " + LC.Milestones.CHAPTERS.length + "</span></div>" +
+        '<div class="ms-wrap">' + LC.Milestones.card() + '<section class="panel">' + LC.Milestones.roadmap() + "</section></div>" : "") +
       '<div class="section-head"><h3 class="section-title">' + ic("trophy") + "Achievements</h3><span class='muted'>" + got + " of " + list.length + " unlocked</span></div>" +
       '<div class="ach-grid">' + list.map((a) => {
         const when = S().achievements[a.id];
@@ -213,6 +259,7 @@
     const btn = U.$("[data-claim-daily]", el);
     if (btn) btn.addEventListener("click", () => claimDaily(btn));
     bindChallengeClaims(el);
+    if (LC.Milestones) LC.Milestones.bind(el, () => LC.Nav.refresh(LC.Nav.current()));
   }
 
   /* =================== Leaderboard =================== */
@@ -245,12 +292,33 @@
   }
 
   let histFilter = "all";
+  /** One row of rings: how far along each part of the game you are. */
+  function progressOverview() {
+    const L = LC.Progress.levelInfo(S().xp);
+    const achGot = Object.keys(S().achievements).length, achAll = LC.Progress.ACHIEVEMENTS.length;
+    const M = LC.Milestones, chI = M ? M.chapterIndex() : 0, chN = M ? M.CHAPTERS.length : 1;
+    const chGoals = M && M.current() ? M.current().goals.filter((x) => S().milestones.claimed[x.id]).length / M.current().goals.length : 1;
+    const ranks = C().careerRanks.length - 1;
+    const best = Object.values(S().jobs.records).reduce((m, r) => Math.max(m, LC.Progress.rankFor(r.xp).index), 0);
+    const li = LC.Holdings ? LC.Holdings.levelInfo() : null, lvls = C().holdings ? C().holdings.levels.length - 1 : 1;
+    const lessons = LC.Learn ? LC.Learn.doneCount() : 0, lessonAll = LC.Learn ? LC.Learn.LESSONS.length : 1;
+    const ring = (p, big, label, sub, href) => '<a class="pg-item" href="#/' + href + '"><span class="pg-ring" style="--p:' + Math.max(0, Math.min(1, p)).toFixed(3) + '"><b>' + big + "</b></span><div><b>" + label + "</b><small>" + sub + "</small></div></a>";
+    return '<section class="panel pg-overview"><h3 class="section-title">' + ic("target") + "Your progress</h3><div class=\"pg-grid\">" +
+      ring(L.pct, L.level, "Level " + L.level, U.num(L.need - L.into) + " XP to level " + (L.level + 1), "profile") +
+      ring((chI + chGoals) / chN, chI >= chN ? "✓" : chI + 1 + "/" + chN, "City Milestones", chI >= chN ? "All chapters complete" : M.current().name, "rewards") +
+      ring(achGot / achAll, achGot, "Achievements", achGot + " of " + achAll + " unlocked", "rewards") +
+      ring(best / ranks, best + "/" + ranks, "Career", best ? U.plural(best, "promotion") + " at your best job" : "No promotions yet", "jobs") +
+      (li ? ring(li.index / lvls, li.index + 1, "Ownership", li.level.name + (li.next ? " · next " + li.next.name : ""), "holdings") : "") +
+      ring(lessons / lessonAll, lessons, "Learn to Trade", lessons + " of " + lessonAll + " lessons", "learn") +
+      "</div></section>";
+  }
+
   function renderStats(el) {
     const w = S().wallet;
     const totalRounds = Object.values(S().games).reduce((a, g) => a + g.rounds, 0);
     const totalWins = Object.values(S().games).reduce((a, g) => a + g.wins, 0);
     const hist = S().history.filter((h) => histFilter === "all" || h.game === histFilter);
-    el.innerHTML = '<div class="page">' +
+    el.innerHTML = '<div class="page">' + progressOverview() +
       '<h3 class="section-title">' + ic("chart") + "Wallet</h3>" +
       '<div class="stat-grid">' +
       LC.UI.stat("Current balance", U.fmt(w.balance), "gold") + LC.UI.stat("Vault", U.fmt(w.vault)) + LC.UI.stat("Net worth", U.fmt(w.balance + w.vault)) + LC.UI.stat("Peak net worth", U.fmt(w.peakNetWorth)) +

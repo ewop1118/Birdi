@@ -45,6 +45,7 @@
     let away = 0;
     try { away = LC.Clock.start(); } catch (e) { console.error(e); }
     try { LC.ClockUI.init(); } catch (e) { console.error(e); }
+    try { LC.Milestones.init(); } catch (e) { console.error(e); }
 
     LC.bus.on("balance", () => LC.UI.renderBalance());
     ["xp", "levelup", "profile", "achievement"].forEach((e) => LC.bus.on(e, App.renderChrome));
@@ -52,7 +53,7 @@
     LC.bus.on("bet:rejected", (d) => { LC.Audio.play("error"); LC.UI.toast(d.reason, { type: "error", icon: "info" }); });
     LC.bus.on("storage:error", () => LC.UI.toast("Your browser blocked saving. Progress won't be kept after you close this tab.", { title: "Can't save", type: "error", ms: 6000 }));
     // Screens that show money or progress refresh when it changes
-    ["daily", "challenges", "achievement", "levelup", "job:hired"].forEach((e) => LC.bus.on(e, () => {
+    ["daily", "challenges", "achievement", "levelup", "job:hired", "milestones"].forEach((e) => LC.bus.on(e, () => {
       const cur = LC.Nav.current();
       if (["lobby", "rewards", "profile", "jobs"].includes(cur)) LC.Nav.refresh(cur);
     }));

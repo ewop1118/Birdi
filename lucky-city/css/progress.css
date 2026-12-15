@@ -1,0 +1,152 @@
+/* Lucky City · progress.css
+   City Milestones (lobby + rewards), the empire-at-a-glance panel, the daily streak ladder and the
+   level-up / chapter celebration card. Theme colours only, no images. */
+
+/* ---------- Daily streak ladder ---------- */
+.streak i { aspect-ratio: auto; max-width: none; min-height: 44px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; line-height: 1.1; }
+.streak i small { font-size: 10px; font-weight: 700; opacity: .75; letter-spacing: -.01em; }
+.streak i.today small { opacity: .9; }
+
+/* ---------- Lobby: goals + empire side by side ---------- */
+.lobby-goals { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(250px, 1fr); gap: 16px; }
+.ms-wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 16px; margin-bottom: 8px; align-items: start; }
+
+/* ---------- Milestone card ---------- */
+.ms-card { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.ms-card.ready { border-color: var(--gold-lo); box-shadow: 0 0 0 1px var(--gold-lo), 0 0 28px var(--glow); }
+.ms-head { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.ms-title { flex: 1 1 220px; min-width: 0; }
+.ms-title h3 { font-family: var(--display); font-size: 20px; letter-spacing: .02em; margin: 0; }
+.ms-title p { margin: 4px 0 0; }
+.ms-badge { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font: 800 20px var(--display); color: var(--on-gold); background: linear-gradient(160deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo)); box-shadow: 0 0 18px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .4); }
+.ms-badge .ic { width: 22px; height: 22px; }
+.ms-chapter { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+.ms-chapter small { color: var(--text-2); font-size: 12px; }
+.ms-chapter b { color: var(--gold-hi); }
+.ms-pips { display: flex; gap: 5px; }
+.ms-pips i { width: 22px; height: 6px; border-radius: 4px; background: rgba(255, 255, 255, .09); transition: background .4s var(--ease); }
+.ms-pips i.on { background: linear-gradient(90deg, var(--gold), var(--gold-hi)); box-shadow: 0 0 8px var(--glow); }
+.ms-chapter .btn { margin-top: 4px; animation: ms-throb 1.8s ease-in-out infinite; }
+@keyframes ms-throb { 50% { box-shadow: 0 0 0 4px var(--tint-1), 0 0 22px var(--glow); } }
+
+.ms-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ms-goal { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); transition: border-color .2s, background .2s; }
+.ms-goal:hover { border-color: var(--line-2); }
+.ms-goal.ready { border-color: var(--gold-lo); background: var(--tint-1); }
+.ms-goal.claimed { opacity: .55; }
+.ms-goal.claimed b { text-decoration: line-through; text-decoration-color: var(--text-3); }
+.ms-ic { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: rgba(255, 255, 255, .05); color: var(--gold-hi); }
+.ms-goal.ready .ms-ic { background: var(--gold); color: var(--on-gold); }
+.ms-ic .ic { width: 17px; height: 17px; }
+.ms-body { flex: 1; min-width: 0; }
+.ms-body b { display: block; font-size: 13.5px; font-weight: 700; }
+.ms-prog { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+.ms-prog .bar { flex: 1; height: 4px; }
+.ms-prog small { flex: none; font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ms-rw { flex: none; display: flex; flex-direction: column; align-items: flex-end; font-weight: 800; font-size: 13px; color: var(--gold-hi); line-height: 1.15; }
+.ms-rw small { font-size: 10.5px; font-weight: 700; color: var(--text-3); }
+.ms-goal .btn { flex: none; min-width: 58px; justify-content: center; }
+.ms-done { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--tint-1); color: var(--gold-hi); }
+.ms-done .ic { width: 15px; height: 15px; }
+.ms-all { align-self: flex-end; }
+.ms-card.done .ms-head { align-items: center; }
+
+/* Chapter roadmap */
+.ms-road { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ms-road li { position: relative; display: flex; gap: 12px; padding: 0 0 16px; }
+.ms-road li:last-child { padding-bottom: 0; }
+.ms-road li:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 32px; bottom: 2px; width: 2px; background: var(--line-2); }
+.ms-road li.past:not(:last-child)::before { background: var(--gold-lo); }
+.ms-node { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; border: 1px solid var(--line-2); color: var(--text-3); background: var(--bg-3); position: relative; z-index: 1; }
+.ms-node .ic { width: 15px; height: 15px; }
+.ms-road li.past .ms-node { background: var(--tint-1); border-color: var(--gold-lo); color: var(--gold-hi); }
+.ms-road li.now .ms-node { background: var(--gold); border-color: var(--gold); color: var(--on-gold); box-shadow: 0 0 14px var(--glow); }
+.ms-road b { display: block; font-size: 14px; }
+.ms-road li.future b { color: var(--text-2); }
+.ms-road small { display: block; color: var(--text-3); font-size: 12px; margin-top: 1px; }
+.ms-peek { display: block; color: var(--text-3); font-size: 11.5px; margin-top: 4px; line-height: 1.45; }
+
+/* ---------- Empire at a glance ---------- */
+.empire-glance { display: flex; flex-direction: column; gap: 8px; }
+.empire-glance .section-head { margin-bottom: 2px; }
+.eg-tile { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); color: inherit; transition: border-color .2s, transform .2s var(--ease); }
+.eg-tile:hover { border-color: var(--gold-lo); transform: translateY(-1px); }
+.eg-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--tint-1); color: var(--gold-hi); }
+.eg-ic .ic { width: 18px; height: 18px; }
+.eg-tile > div { min-width: 0; }
+.eg-label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+.eg-tile b, .eg-collect b { display: block; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.eg-tile b.up { color: var(--pos); }
+.eg-tile b.down { color: var(--neg); }
+.eg-tile small { display: block; font-size: 11.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eg-collect { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: linear-gradient(135deg, var(--tint-1), transparent); border: 1px solid var(--gold-lo); }
+.eg-collect b { color: var(--gold-hi); }
+
+/* ---------- Level-up / chapter card ---------- */
+.lvlup { position: fixed; left: 50%; top: calc(var(--top-h) + 18px); z-index: 80; transform: translate(-50%, -14px) scale(.96); opacity: 0; transition: opacity .3s var(--ease), transform .35s var(--ease); pointer-events: none; width: min(380px, calc(100vw - 24px)); }
+.lvlup.in { opacity: 1; transform: translate(-50%, 0) scale(1); pointer-events: auto; }
+.lu-card { position: relative; overflow: hidden; text-align: center; padding: 20px 22px 14px; border-radius: var(--r-lg); background: linear-gradient(180deg, rgba(40, 32, 12, .96), rgba(16, 14, 10, .97)); border: 1px solid var(--gold-lo); box-shadow: var(--shadow), 0 0 40px var(--glow); cursor: pointer; }
+.lu-rays { position: absolute; inset: -60%; background: repeating-conic-gradient(from 0deg, rgba(246, 220, 138, .08) 0 10deg, transparent 10deg 22deg); animation: lu-spin 16s linear infinite; pointer-events: none; }
+@keyframes lu-spin { to { transform: rotate(1turn); } }
+.lu-card > :not(.lu-rays) { position: relative; }
+.lu-eyebrow { display: block; font-size: 11px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-hi); }
+.lu-big { font: 700 34px/1.1 var(--display); color: var(--champagne); margin: 4px 0 10px; text-shadow: 0 0 24px var(--glow); }
+.lvlup.in .lu-big { animation: lu-pop .55s var(--ease); }
+@keyframes lu-pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+.lu-rw { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.lu-rw span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 14px; color: var(--on-gold); background: linear-gradient(180deg, var(--gold-hi), var(--gold)); }
+.lu-rw .ic { width: 15px; height: 15px; }
+.lu-lines { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; text-align: left; font-size: 13px; color: var(--text-2); }
+.lu-lines li { display: flex; align-items: center; gap: 8px; }
+.lu-lines .ic { flex: none; width: 15px; height: 15px; color: var(--gold-hi); }
+.lu-lines b { color: var(--text); }
+.lu-hint { display: block; margin-top: 10px; font-size: 11px; color: var(--text-3); }
+.lvlup.chapter .lu-big { font-size: 28px; }
+.lvlup.buy .lu-big { font-size: 22px; letter-spacing: .02em; }
+.lvlup.buy .lu-lines a { color: var(--gold-hi); font-weight: 700; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .lobby-goals, .ms-wrap { grid-template-columns: 1fr; }
+  .empire-glance { display: grid; grid-template-columns: 1fr 1fr; }
+  .empire-glance .section-head { grid-column: 1 / -1; }
+  .eg-collect { margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .empire-glance { grid-template-columns: 1fr; }
+  .ms-chapter { align-items: flex-start; text-align: left; width: 100%; }
+  .ms-rw { display: none; }
+  .ms-title h3 { font-size: 18px; }
+  .streak { gap: 4px; }
+  .streak i small { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lu-rays, .ms-chapter .btn { animation: none; }
+  .lvlup { transition: none; }
+}
+.reduce-motion .lu-rays, .reduce-motion .ms-chapter .btn, .reduce-motion .lvlup.in .lu-big { animation: none; }
+
+/* ---------- Casino floor: featured game fills a 2×2 block so the grid has no orphan tile ---------- */
+@media (min-width: 1100px) {
+  .tile-grid { grid-template-columns: repeat(3, 1fr); }
+  .tile-grid .game-tile.featured { grid-row: span 2; display: flex; flex-direction: column; }
+  .tile-grid .game-tile.featured .art { height: auto; flex: 1; min-height: 240px; }
+  .tile-grid .game-tile.featured .art-plinko { gap: 13px; }
+  .tile-grid .game-tile.featured .art-plinko p { gap: 30px; }
+  .tile-grid .game-tile.featured .art-plinko p i { width: 11px; height: 11px; }
+  .tile-grid .game-tile.featured .art-plinko > b { width: 22px; height: 22px; top: 24%; }
+  .tile-grid .game-tile.featured .art-pk-slots { gap: 8px; margin-top: 10px; }
+  .tile-grid .game-tile.featured .art-pk-slots s { width: 44px; height: 18px; border-radius: 5px; }
+}
+
+/* ---------- Statistics: progress overview ---------- */
+.pg-overview { margin-bottom: 18px; }
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; }
+.pg-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); color: inherit; transition: border-color .2s; }
+.pg-item:hover { border-color: var(--gold-lo); }
+.pg-ring { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--gold) calc(var(--p) * 1turn), rgba(255, 255, 255, .08) 0); position: relative; }
+.pg-ring::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--panel-solid); }
+.pg-ring b { position: relative; font-size: 13px; font-weight: 800; color: var(--gold-hi); }
+.pg-item > div { min-width: 0; }
+.pg-item > div b { display: block; font-size: 13.5px; }
+.pg-item small { display: block; font-size: 11.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

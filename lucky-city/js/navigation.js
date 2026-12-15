@@ -46,6 +46,7 @@
   function rewardBadge() {
     let n = LC.Progress.dailyAvailable() ? 1 : 0;
     n += LC.state.daily.challenges.filter((c) => c.done && !c.claimed).length;
+    if (LC.Milestones && LC.state.milestones) n += LC.Milestones.claimable();
     return n;
   }
 
@@ -156,7 +157,7 @@
     init() {
       Nav.buildNav();
       root.addEventListener("hashchange", () => Nav.route());
-      ["daily", "challenges", "challenge:done", "achievement"].forEach((e) => LC.bus.on(e, Nav.updateBadges));
+      ["daily", "challenges", "challenge:done", "achievement", "milestones"].forEach((e) => LC.bus.on(e, Nav.updateBadges));
     },
   });
 })(typeof window !== "undefined" ? window : globalThis);
