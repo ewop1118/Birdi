@@ -292,12 +292,33 @@
   }
 
   let histFilter = "all";
+  /** One row of rings: how far along each part of the game you are. */
+  function progressOverview() {
+    const L = LC.Progress.levelInfo(S().xp);
+    const achGot = Object.keys(S().achievements).length, achAll = LC.Progress.ACHIEVEMENTS.length;
+    const M = LC.Milestones, chI = M ? M.chapterIndex() : 0, chN = M ? M.CHAPTERS.length : 1;
+    const chGoals = M && M.current() ? M.current().goals.filter((x) => S().milestones.claimed[x.id]).length / M.current().goals.length : 1;
+    const ranks = C().careerRanks.length - 1;
+    const best = Object.values(S().jobs.records).reduce((m, r) => Math.max(m, LC.Progress.rankFor(r.xp).index), 0);
+    const li = LC.Holdings ? LC.Holdings.levelInfo() : null, lvls = C().holdings ? C().holdings.levels.length - 1 : 1;
+    const lessons = LC.Learn ? LC.Learn.doneCount() : 0, lessonAll = LC.Learn ? LC.Learn.LESSONS.length : 1;
+    const ring = (p, big, label, sub, href) => '<a class="pg-item" href="#/' + href + '"><span class="pg-ring" style="--p:' + Math.max(0, Math.min(1, p)).toFixed(3) + '"><b>' + big + "</b></span><div><b>" + label + "</b><small>" + sub + "</small></div></a>";
+    return '<section class="panel pg-overview"><h3 class="section-title">' + ic("target") + "Your progress</h3><div class=\"pg-grid\">" +
+      ring(L.pct, L.level, "Level " + L.level, U.num(L.need - L.into) + " XP to level " + (L.level + 1), "profile") +
+      ring((chI + chGoals) / chN, chI >= chN ? "✓" : chI + 1 + "/" + chN, "City Milestones", chI >= chN ? "All chapters complete" : M.current().name, "rewards") +
+      ring(achGot / achAll, achGot, "Achievements", achGot + " of " + achAll + " unlocked", "rewards") +
+      ring(best / ranks, best + "/" + ranks, "Career", best ? U.plural(best, "promotion") + " at your best job" : "No promotions yet", "jobs") +
+      (li ? ring(li.index / lvls, li.index + 1, "Ownership", li.level.name + (li.next ? " · next " + li.next.name : ""), "holdings") : "") +
+      ring(lessons / lessonAll, lessons, "Learn to Trade", lessons + " of " + lessonAll + " lessons", "learn") +
+      "</div></section>";
+  }
+
   function renderStats(el) {
     const w = S().wallet;
     const totalRounds = Object.values(S().games).reduce((a, g) => a + g.rounds, 0);
     const totalWins = Object.values(S().games).reduce((a, g) => a + g.wins, 0);
     const hist = S().history.filter((h) => histFilter === "all" || h.game === histFilter);
-    el.innerHTML = '<div class="page">' +
+    el.innerHTML = '<div class="page">' + progressOverview() +
       '<h3 class="section-title">' + ic("chart") + "Wallet</h3>" +
       '<div class="stat-grid">' +
       LC.UI.stat("Current balance", U.fmt(w.balance), "gold") + LC.UI.stat("Vault", U.fmt(w.vault)) + LC.UI.stat("Net worth", U.fmt(w.balance + w.vault)) + LC.UI.stat("Peak net worth", U.fmt(w.peakNetWorth)) +
