@@ -306,6 +306,7 @@ require(js("learn.js"));
 const Sports = require(js("sports.js"));
 const Hold = require(js("holdings.js"));
 const EM = require(js("empire-map.js"));
+const MS = require(js("milestones.js"));
 const fresh = (bal) => { LC.state = LC.Storage.defaultState(); if (bal != null) LC.state.wallet.balance = bal; return LC.state; };
 // rentals unlock at Entrepreneur level (one holding and $5,000 net worth), so start with a vending machine
 const starter = (bal) => { fresh(bal + 500); assert.ok(Hold.buy("vending", "mall").ok); return LC.state; };
@@ -781,6 +782,44 @@ test("jobs: rush-hour and night shifts pay extra at the right time", () => {
   assert.strictEqual(CT.shiftBonus("night", 1, 23), 0.25); assert.strictEqual(CT.shiftBonus("night", 1, 12), 0);
   assert.strictEqual(CT.shiftBonus("regular", 1, 8), 0);
   const ev = CT.upcoming(1, 10, 3); assert.ok(ev.length === 3 && ev.every((x, i) => i === 0 || x.in >= ev[i - 1].in));
+});
+
+test("milestones: only the current chapter pays, in order, and the chapter bonus opens the next", () => {
+  fresh(1000);
+  const st = LC.state;
+  assert.strictEqual(MS.chapterIndex(), 0);
+  assert.strictEqual(MS.claim("c1_daily"), null, "not done yet");
+  st.counters.dailyClaims = 1; st.jobs.current = "fastfood"; st.jobs.totalShifts = 1; st.counters.vaultDeposits = 1;
+  ["slots", "dice", "plinko"].forEach((g) => (st.games[g].rounds = 1));
+  // a chapter 2 goal that is already met can't be claimed early
+  st.counters.challengesDone = 3;
+  assert.strictEqual(MS.claim("c2_chal"), null);
+  assert.strictEqual(MS.claimable(), 5);
+  const bal = st.wallet.balance, xp = st.xp;
+  MS.CHAPTERS[0].goals.forEach((g) => assert.ok(MS.claim(g.id), g.id));
+  assert.strictEqual(MS.claim("c1_daily"), null, "no double claim");
+  const levelGift = (from, to) => { let g = 0; for (let L = from + 1; L <= to; L++) g += Math.round((LC.CONFIG.xp.levelUpCash * L) / 2); return g; };
+  const lv0 = LC.Progress.levelInfo(xp).level;
+  assert.ok(st.wallet.balance >= bal + 500 + levelGift(lv0, LC.Progress.level()), "goal cash plus any level-up gift (and achievements it triggers)");
+  assert.ok(st.xp > xp);
+  assert.ok(MS.chapterReady(MS.current()));
+  assert.strictEqual(MS.claimable(), 1);
+  const before = st.wallet.balance, lv1 = LC.Progress.level();
+  const b = MS.claimChapter();
+  assert.strictEqual(b.cash, 500); assert.ok(st.wallet.balance >= before + 500 + levelGift(lv1, LC.Progress.level()));
+  assert.strictEqual(MS.chapterIndex(), 1);
+  assert.ok(MS.claim("c2_chal"), "now chapter 2 goals pay");
+  assert.strictEqual(MS.claimChapter(), null, "chapter 2 isn't finished");
+});
+test("milestones: save section is validated", () => {
+  const sec = LC.Storage.validate(Object.assign(LC.Storage.defaultState(), { milestones: { claimed: { c1_daily: 5, bogus: 3, c1_vault: "x" }, chapters: { c1: 9, zz: 1 }, seen: null } }));
+  assert.deepStrictEqual(sec.milestones, { claimed: { c1_daily: 5 }, chapters: { c1: 9 }, seen: {} });
+  const d = LC.Storage.defaultState();
+  assert.deepStrictEqual(d.milestones, { claimed: {}, chapters: {}, seen: {} });
+});
+test("milestones: level-up unlock preview names the next unlock", () => {
+  const u = MS.levelUnlocks(1);
+  assert.ok(u.next && u.next.lv > 1);
 });
 
 console.log("\n" + passed + " passed, " + failed + " failed");

@@ -224,7 +224,8 @@
           LC.Audio.play("levelup");
           const unlocks = C().themes.filter((t) => t.unlock.level === L).map((t) => t.name + " theme")
             .concat(C().jobs.filter((j) => j.unlock.level === L).map((j) => j.title + " job"));
-          LC.UI.toast("Level " + L + " bonus: +" + U.fmt(gift) + (unlocks.length ? ". Unlocked: " + unlocks.join(", ") : ""), { title: "Level up!", icon: "star", type: "gold", ms: 4500 });
+          // the Milestones level-up card shows this when it is loaded
+          if (!LC.Milestones) LC.UI.toast("Level " + L + " bonus: +" + U.fmt(gift) + (unlocks.length ? ". Unlocked: " + unlocks.join(", ") : ""), { title: "Level up!", icon: "star", type: "gold", ms: 4500 });
           LC.bus.emit("levelup", { level: L, gift });
         }
         checkAll();

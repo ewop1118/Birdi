@@ -875,7 +875,7 @@
   }
   function paintTx() {
     const rows = [];
-    if (wTab === "all" || wTab === "casino") S().history.slice(0, 60).forEach((h) => rows.push({ t: h.t, area: "Casino", label: (LC.CONFIG.games && LC.CONFIG.games[h.game] ? LC.CONFIG.games[h.game].name : h.game) + (h.detail ? " · " + h.detail : "") + " · bet " + U.fmt(h.bet), amount: h.net }));
+    if (wTab === "all" || wTab === "casino") S().history.slice(0, 60).forEach((h) => rows.push({ t: h.t, area: "Casino", label: LC.UI.gameName(h.game) + (h.detail ? " · " + h.detail : "") + " · bet " + U.fmt(h.bet), amount: h.net }));
     if ((wTab === "all" || wTab === "stocks") && S().lcx) S().lcx.real.tx.slice(0, 60).forEach((x) => rows.push({ t: x.t, area: "Stocks", label: (x.kind || x.type || "") + " " + (x.id || "") + (x.sh ? " · " + Number(x.sh).toFixed(4).replace(/\.?0+$/, "") + " sh" : ""), amount: x.amount != null ? x.amount : (x.cash || 0) }));
     if (wTab === "all" || wTab === "holdings") H().tx.slice(0, 60).forEach((x) => rows.push({ t: x.t, area: "Holdings", label: x.label, amount: x.amount }));
     if (wTab === "sports") S().sports.preds.slice(0, 60).forEach((p) => rows.push({ t: p.t, area: "Sports", label: p.label + " · " + p.status, amount: p.status === "won" ? p.payout - p.stake : p.status === "lost" ? -p.stake : 0, credits: true }));
