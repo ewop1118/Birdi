@@ -148,7 +148,8 @@
       if (!p) return null;
       delete a.pending[game];
       if (!Object.keys(a.pending).length) delete a.pending;
-      return Economy.settle(game, p.bet, p.payout, p.detail, p.tags);
+      // a game can stage several rounds at once under "game:id" keys (e.g. many Plinko balls)
+      return Economy.settle(game.split(":")[0], p.bet, p.payout, p.detail, p.tags);
     },
     commitAll() {
       const a = S().active, out = [];

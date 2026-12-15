@@ -170,7 +170,8 @@
       Array.isArray(pk.held) && pk.held.length === 5 && pk.phase === "draw")) delete a.poker;
     if (a.pending !== undefined) {
       const ok = {};
-      if (a.pending && typeof a.pending === "object") for (const g of GAMES) {
+      if (a.pending && typeof a.pending === "object") for (const g of Object.keys(a.pending).slice(0, 60)) {
+        if (!GAMES.includes(g.split(":")[0]) || !/^[a-z]+(:[a-z0-9]{1,24})?$/.test(g)) continue;
         const p = a.pending[g];
         if (p && posInt(p.bet) && posInt(p.payout)) ok[g] = { bet: p.bet, payout: p.payout, detail: String(p.detail || "").slice(0, 120), tags: Array.isArray(p.tags) ? p.tags.filter((t) => typeof t === "string") : [] };
       }
@@ -194,7 +195,7 @@
       const rowsOk = C().games.plinko.rows.includes(p.rows);
       const riskOk = ["low", "medium", "high"].includes(p.risk);
       r.plinko = {
-        rows: rowsOk ? p.rows : 12, risk: riskOk ? p.risk : "medium",
+        rows: rowsOk ? p.rows : 12, risk: riskOk ? p.risk : "medium", balls: [1, 5, 10, 25].includes(p.balls) ? p.balls : 1,
         recent: (Array.isArray(p.recent) ? p.recent : []).filter((x) => x && isFinite(x.m) && x.m >= 0 && x.m <= 10000 && posInt(x.k) && C().games.plinko.rows.includes(x.rows)).slice(0, 10)
           .map((x) => ({ m: x.m, k: x.k, rows: x.rows, risk: ["low", "medium", "high"].includes(x.risk) ? x.risk : "medium", win: posInt(x.win) ? x.win : 0 })),
       };
