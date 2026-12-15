@@ -28,14 +28,15 @@
     lakeside: { name: "Lakeside", traffic: 0.95, price: 1.25, rent: 1.15, app: 0.012, tourist: 1.3 },
     suburbs: { name: "Maple Suburbs", traffic: 0.9, price: 0.85, rent: 0.88, app: 0.0, tourist: 0.7 },
     uni: { name: "University District", traffic: 1.1, price: 0.9, rent: 1.0, app: 0.004, tourist: 0.85 },
-    harbor: { name: "Harbor Front", traffic: 1.05, price: 1.15, rent: 1.12, app: 0.006, tourist: 1.4 },
-    highway: { name: "Route 7 Highway", traffic: 1.2, price: 0.8, rent: 0.8, app: -0.004, tourist: 0.6 },
+    harbor: { name: "Harbor Boardwalk", traffic: 1.05, price: 1.15, rent: 1.12, app: 0.006, tourist: 1.4 },
+    highway: { name: "Route 7 Industrial Park", traffic: 1.2, price: 0.8, rent: 0.8, app: -0.004, tourist: 0.6 },
+    shopping: { name: "Golden Mile Shopping District", traffic: 1.2, price: 1.12, rent: 1.15, app: 0.006, tourist: 1.05 },
   };
 
   /* ---------- What you can own ---------- */
   const TYPES = {
     vending: {
-      kind: "business", name: "Vending Machine", short: "Vending", icon: "coins", price: 500, places: Object.keys(SPOTS), placeSet: SPOTS,
+      kind: "business", name: "Vending Machine", short: "Vending", icon: "coins", price: 500, places: Object.keys(SPOTS), placeSet: SPOTS, build: 0,
       rev: [50, 90], fixed: 8, supplyPerSale: 0.12, supplyCostPct: 1.0, wear: 1.6, repair: 60, capacityBase: 100,
       blurb: "A $500 snack and drink machine. About $50–90 of sales a day, around $20 a day in stock and fees. Up to 12 machines.", max: 12,
       upgrades: [
@@ -46,7 +47,7 @@
       ],
     },
     laundromat: {
-      kind: "business", name: "Laundromat", short: "Laundromat", icon: "building", price: 18000, places: ["uni", "suburbs", "downtown", "harbor"], placeSet: AREAS,
+      kind: "business", name: "Laundromat", short: "Laundromat", icon: "building", price: 18000, places: ["uni", "suburbs", "downtown", "harbor"], placeSet: AREAS, lot: "s", build: 8,
       rev: [700, 1000], fixed: 260, supplyPerSale: 0.06, supplyCostPct: 4, wear: 0.9, repair: 900, capacityBase: 100,
       blurb: "Twelve washers and dryers. Steady income, bills for rent, water and power.",
       upgrades: [
@@ -57,7 +58,7 @@
       ],
     },
     carwash: {
-      kind: "business", name: "Car Wash", short: "Car Wash", icon: "building", price: 45000, places: ["highway", "suburbs", "downtown", "lakeside"], placeSet: AREAS,
+      kind: "business", name: "Car Wash", short: "Car Wash", icon: "building", price: 45000, places: ["highway", "suburbs", "downtown", "lakeside", "shopping"], placeSet: AREAS, lot: "s", build: 12,
       rev: [1500, 2300], fixed: 560, supplyPerSale: 0.08, supplyCostPct: 6, wear: 1.1, repair: 2200, capacityBase: 100, weather: true,
       blurb: "An automatic tunnel wash with vacuums. Busy on sunny days, slow in the rain.",
       upgrades: [
@@ -67,8 +68,30 @@
         { id: "vac", name: "Free vacuums", cost: 3000, desc: "+6% sales.", rev: 0.06 },
       ],
     },
+    restaurant: {
+      kind: "business", name: "Restaurant", short: "Restaurant", icon: "building", price: 75000, places: ["harbor", "shopping", "uni", "downtown", "oldtown"], placeSet: AREAS, lot: "s", build: 14,
+      rev: [2500, 3500], fixed: 1050, supplyPerSale: 0.1, supplyCostPct: 8, wear: 1.0, repair: 3500, capacityBase: 100, tourism: 0.5,
+      blurb: "A 60-seat diner with a busy kitchen. Big sales, big bills for staff and ingredients. Boardwalk spots follow the tourist seasons.",
+      upgrades: [
+        { id: "patio", name: "Outdoor patio", cost: 6000, desc: "More tables in good weather: +10% sales.", rev: 0.1 },
+        { id: "delivery", name: "Delivery app", cost: 8000, desc: "Orders from home: +12% sales.", rev: 0.12 },
+        { id: "line", name: "New kitchen line", cost: 12000, desc: "Cuts daily bills by $80 and slows wear.", fixed: -80, wear: 0.7 },
+        { id: "chef", name: "Head chef menu", cost: 15000, desc: "A signature menu: +18% sales, +$60 a day in wages.", rev: 0.18, fixed: 60 },
+      ],
+    },
+    hotel: {
+      kind: "business", name: "Hotel", short: "Hotel", icon: "building", price: 900000, places: ["harbor", "downtown", "lakeside"], placeSet: AREAS, lot: "l", build: 72,
+      rev: [26000, 36000], fixed: 14000, supplyPerSale: 0.12, supplyCostPct: 45, wear: 0.6, repair: 40000, capacityBase: 100, tourism: 1,
+      blurb: "A 120-room hotel. Huge revenue that rises and falls with the tourist seasons, and a big staff to pay every day.",
+      upgrades: [
+        { id: "pool", name: "Rooftop pool", cost: 60000, desc: "+8% bookings.", rev: 0.08 },
+        { id: "spa", name: "Day spa", cost: 90000, desc: "+10% revenue.", rev: 0.1 },
+        { id: "conf", name: "Conference center", cost: 120000, desc: "Business travellers all year: +12% revenue.", rev: 0.12 },
+        { id: "smart", name: "Smart climate control", cost: 80000, desc: "Cuts daily bills by $1,200 and slows wear.", fixed: -1200, wear: 0.7 },
+      ],
+    },
     rental: {
-      kind: "property", name: "Rental House", short: "Rental", icon: "home", price: 120000, places: ["suburbs", "uni", "oldtown", "lakeside", "downtown"], placeSet: AREAS,
+      kind: "property", name: "Rental House", short: "Rental", icon: "home", price: 120000, places: ["suburbs", "uni", "oldtown", "lakeside", "downtown"], placeSet: AREAS, lot: "s", build: 18,
       rentPct: 0.025, costPct: 0.004, app: 0.04, wear: 0.25,
       blurb: "A three-bedroom house you rent out by the month. Earns only while a tenant lives there.",
       renos: [
@@ -79,7 +102,7 @@
       ],
     },
     str: {
-      kind: "property", name: "Short-Term Rental", short: "Short-term", icon: "home", price: 150000, places: ["downtown", "harbor", "oldtown", "lakeside"], placeSet: AREAS,
+      kind: "property", name: "Short-Term Rental", short: "Short-term", icon: "home", price: 150000, places: ["downtown", "harbor", "oldtown", "lakeside"], placeSet: AREAS, lot: "s", build: 20,
       nightly: 300, costPct: 0.0045, clean: 45, app: 0.045, wear: 0.45,
       blurb: "A condo you rent to visitors by the night. Set the price, furnish it well, keep the reviews up.",
       interiors: [
@@ -89,8 +112,8 @@
       ],
     },
     commercial: {
-      kind: "property", name: "Commercial Unit", short: "Commercial", icon: "building", price: 600000, places: ["downtown", "harbor", "uni", "highway"], placeSet: AREAS,
-      rentPct: 0.022, costPct: 0.0035, app: 0.03, wear: 0.2, lease: 180,
+      kind: "property", name: "Commercial Unit", short: "Commercial", icon: "building", price: 600000, places: ["downtown", "harbor", "uni", "highway", "shopping"], placeSet: AREAS, lot: "s", build: 30,
+      rentPct: 0.022, costPct: 0.0035, app: 0.03, wear: 0.2, lease: 180, findRate: 0.05, stayBase: 0.55,
       blurb: "Shop and office space leased to businesses for six months at a time. Big rents, long empty spells.",
       renos: [
         { id: "facade", name: "New storefront", costPct: 0.04, desc: "+4% value, +4% rent.", val: 0.04, rent: 0.04 },
@@ -98,8 +121,51 @@
         { id: "fitout", name: "Tenant fit-out", costPct: 0.05, desc: "+3% value, empty units lease faster.", val: 0.03, find: 0.5 },
       ],
     },
+    apartment: {
+      kind: "property", name: "Apartment Building", short: "Apartments", icon: "building", price: 850000, places: ["uni", "suburbs", "downtown", "lakeside"], placeSet: AREAS, lot: "l", build: 48,
+      units: 16, unitWord: "apartment", fill: 0.09, leave: 0.006, rentPct: 0.022, costPct: 0.0045, app: 0.035, wear: 0.3,
+      blurb: "Sixteen apartments under one roof. Each unit fills and empties on its own, so income is steadier than a single house.",
+      renos: [
+        { id: "lobby", name: "Lobby refresh", costPct: 0.03, desc: "+4% value, +4% rent.", val: 0.04, rent: 0.04 },
+        { id: "deck", name: "Gym and roof deck", costPct: 0.04, desc: "+3% value, empty units fill faster.", val: 0.03, find: 0.4 },
+        { id: "solar", name: "Solar panels", costPct: 0.04, desc: "+2% value, lower costs.", val: 0.02, upkeep: -0.15 },
+        { id: "units", name: "Unit upgrades", costPct: 0.07, desc: "+6% value, +6% rent.", val: 0.06, rent: 0.06 },
+      ],
+    },
+    warehouse: {
+      kind: "property", name: "Warehouse", short: "Warehouse", icon: "building", price: 400000, places: ["highway", "harbor"], placeSet: AREAS, lot: "l", build: 36,
+      rentPct: 0.02, costPct: 0.003, app: 0.025, wear: 0.15, lease: 240, findRate: 0.06, stayBase: 0.62,
+      blurb: "A distribution warehouse leased to one company for eight months at a time. Steady rent, slow to fill when empty.",
+      renos: [
+        { id: "docks", name: "Extra loading docks", costPct: 0.04, desc: "+3% value, finds tenants faster.", val: 0.03, find: 0.5 },
+        { id: "solar", name: "Solar roof", costPct: 0.05, desc: "+3% value, lower costs.", val: 0.03, upkeep: -0.25 },
+        { id: "cold", name: "Cold storage", costPct: 0.07, desc: "+5% value, +8% rent.", val: 0.05, rent: 0.08 },
+      ],
+    },
+    office: {
+      kind: "property", name: "Office Tower", short: "Office", icon: "building", price: 2400000, places: ["downtown", "oldtown"], placeSet: AREAS, lot: "l", build: 84,
+      units: 12, unitWord: "floor", fill: 0.05, leave: 0.004, rentPct: 0.02, costPct: 0.004, app: 0.03, wear: 0.2,
+      blurb: "Twelve floors of offices leased floor by floor. The biggest rents in the city, if you can keep the floors full.",
+      renos: [
+        { id: "glass", name: "Glass facade", costPct: 0.03, desc: "+4% value, +4% rent.", val: 0.04, rent: 0.04 },
+        { id: "lobby", name: "Grand lobby", costPct: 0.03, desc: "+3% value, floors lease faster.", val: 0.03, find: 0.4 },
+        { id: "smart", name: "Smart building", costPct: 0.04, desc: "+2% value, lower costs.", val: 0.02, upkeep: -0.2 },
+        { id: "sky", name: "Sky lounge", costPct: 0.05, desc: "+5% value, +5% rent, tenants stay longer.", val: 0.05, rent: 0.05, stay: 0.3 },
+      ],
+    },
+    mall: {
+      kind: "property", name: "Shopping Center", short: "Mall", icon: "building", price: 3600000, places: ["shopping", "highway"], placeSet: AREAS, lot: "l", build: 96,
+      units: 14, unitWord: "store", fill: 0.06, leave: 0.005, rentPct: 0.021, costPct: 0.0045, app: 0.025, wear: 0.25,
+      blurb: "Fourteen stores around a glass atrium with its own parking. Leased store by store to retailers.",
+      renos: [
+        { id: "food", name: "Food court", costPct: 0.03, desc: "+3% value, stores lease faster.", val: 0.03, find: 0.4 },
+        { id: "cinema", name: "Cinema", costPct: 0.05, desc: "+5% value, +5% rent.", val: 0.05, rent: 0.05 },
+        { id: "parking", name: "Parking garage", costPct: 0.04, desc: "+3% value, +3% rent.", val: 0.03, rent: 0.03 },
+        { id: "solar", name: "Solar canopy", costPct: 0.03, desc: "+2% value, lower costs.", val: 0.02, upkeep: -0.2 },
+      ],
+    },
   };
-  const ORDER = ["vending", "laundromat", "carwash", "rental", "str", "commercial"];
+  const ORDER = ["vending", "laundromat", "carwash", "restaurant", "rental", "str", "apartment", "warehouse", "commercial", "hotel", "office", "mall"];
   const PRICE_TIERS = {
     low: { name: "Low prices", rev: 0.85, demand: 1.18 },
     normal: { name: "Normal prices", rev: 1, demand: 1 },
@@ -117,11 +183,13 @@
     if (a.type === "vending" && a.place === "school" && (m === 6 || m === 7)) f *= spot.summer || 0.6;
     if (a.type === "vending" && a.place === "mall" && m === 11) f *= 1.25;
     if (a.type === "carwash") f *= [0.8, 0.8, 1.0, 1.05, 1.15, 1.2, 1.2, 1.15, 1.05, 0.95, 0.85, 0.8][m];
+    // hotels and restaurants follow the visitors: more so where tourists go
+    if (t.tourism) f *= 1 + (tourism(day) - 1) * t.tourism * ((AREAS[a.place] || {}).tourist || 1) / 1.25;
     return f;
   }
 
   /* ---------- Save section ---------- */
-  function defState() { return { assets: [], tx: [], seq: {}, hist: [], stats: { bought: 0, sold: 0, collected: 0, bestDay: 0 } }; }
+  function defState() { return { assets: [], tx: [], seq: {}, hist: [], stats: { bought: 0, sold: 0, collected: 0, bestDay: 0, built: 0 } }; }
   const fin = (n) => typeof n === "number" && isFinite(n);
   function validAsset(a) {
     if (!a || !TYPES[a.type] || typeof a.uid !== "string") return null;
@@ -133,6 +201,11 @@
       till: fin(a.till) ? Math.round(a.till) : 0, earned: fin(a.earned) ? Math.round(a.earned) : 0,
       cond: fin(a.cond) ? U.clamp(a.cond, 0, 100) : 100, broken: !!a.broken, ups: Array.isArray(a.ups) ? a.ups.filter((u) => typeof u === "string").slice(0, 8) : [],
       log: (Array.isArray(a.log) ? a.log : []).filter((d) => d && fin(d.d) && fin(d.r) && fin(d.e)).slice(-30).map((d) => ({ d: d.d, r: Math.round(d.r), e: Math.round(d.e), n: String(d.n || "").slice(0, 60) })),
+      // where it stands on the My Empire map (vending machines stand at their spot instead), and the
+      // city hour construction finishes (0 = already standing)
+      lot: typeof a.lot === "string" && /^[A-Za-z0-9-]{1,12}$/.test(a.lot) && t.lot ? a.lot : "",
+      ready: fin(a.ready) && a.ready > 0 ? Math.round(a.ready) : 0,
+      bstart: fin(a.bstart) && a.bstart > 0 ? Math.round(a.bstart) : 0,
     };
     if (t.kind === "business") {
       o.stock = fin(a.stock) ? U.clamp(a.stock, 0, 100) : 100;
@@ -143,6 +216,7 @@
       o.pay = fin(a.pay) ? Math.max(0, a.pay) : 0;
       o.rentLvl = fin(a.rentLvl) ? U.clamp(a.rentLvl, 0.7, 1.4) : 1;
       o.tenant = !!a.tenant; o.lease = fin(a.lease) ? Math.max(0, Math.round(a.lease)) : 0; o.vacant = fin(a.vacant) ? Math.max(0, Math.round(a.vacant)) : 0;
+      if (t.units) o.occ = fin(a.occ) ? U.clamp(Math.round(a.occ), 0, t.units) : 0;
       if (a.type === "str") {
         o.nightly = fin(a.nightly) ? U.clamp(Math.round(a.nightly), 40, 900) : t.nightly;
         o.interior = t.interiors.some((x) => x.id === a.interior) ? a.interior : "basic";
@@ -159,15 +233,26 @@
       if (!raw || typeof raw !== "object") return d;
       const seen = new Set();
       d.assets = (Array.isArray(raw.assets) ? raw.assets : []).map(validAsset).filter((a) => a && !seen.has(a.uid) && seen.add(a.uid)).slice(0, 40);
+      // every building gets exactly one lot on the map (fixes missing, unknown and doubled-up lots)
+      if (LC.EmpireMap) LC.EmpireMap.assignLots(d.assets);
       d.tx = (Array.isArray(raw.tx) ? raw.tx : []).filter((x) => x && fin(x.amount) && typeof x.label === "string").slice(0, 150).map((x) => ({ t: fin(x.t) ? x.t : 0, day: fin(x.day) ? x.day : 0, kind: String(x.kind || "other").slice(0, 12), label: x.label.slice(0, 90), amount: Math.round(x.amount) }));
       if (raw.seq && typeof raw.seq === "object") ORDER.forEach((k) => { if (fin(raw.seq[k])) d.seq[k] = Math.max(0, Math.round(raw.seq[k])); });
-      d.hist = (Array.isArray(raw.hist) ? raw.hist : []).filter((h) => h && fin(h.d) && fin(h.v)).slice(-120).map((h) => ({ d: h.d, v: Math.round(h.v) }));
+      d.hist = (Array.isArray(raw.hist) ? raw.hist : []).filter((h) => h && fin(h.d) && fin(h.v)).slice(-120).map((h) => { const o = { d: h.d, v: Math.round(h.v) }; if (fin(h.e)) o.e = Math.round(h.e); if (fin(h.n)) o.n = Math.round(h.n); return o; });
       if (raw.stats && typeof raw.stats === "object") Object.keys(d.stats).forEach((k) => { if (fin(raw.stats[k])) d.stats[k] = Math.round(raw.stats[k]); });
       return d;
     },
   });
   const H = () => S().holdings;
   const day = () => (LC.Clock ? LC.Clock.day() : 1);
+  /** Absolute city hour: construction is timed in these. */
+  function nowHour() { const c = S().city, per = LC.CONFIG.city.stepsPerDay; return c ? (c.day - 1) * per + c.step : 0; }
+  const building = (a) => a.ready > nowHour();
+  /** Construction progress 0..1 and city hours left. */
+  function buildProgress(a) {
+    if (!building(a)) return { p: 1, left: 0 };
+    const total = Math.max(1, a.ready - (a.bstart || a.ready - TYPES[a.type].build));
+    return { p: U.clamp(1 - (a.ready - nowHour()) / total, 0, 1), left: a.ready - nowHour() };
+  }
 
   /* ---------- Numbers for one asset ---------- */
   function upg(a, key) { const t = TYPES[a.type]; return (t.upgrades || t.renos || []).filter((u) => a.ups.includes(u.id)).reduce((s, u) => s + (u[key] || 0), 0); }
@@ -179,9 +264,10 @@
   /** What a business would sell for: purchase price and upgrades, worn down by condition and backed by its recent profit. */
   function bizValue(a) {
     const t = TYPES[a.type];
-    const base = t.price * (0.55 + 0.45 * (a.cond / 100)) + a.spent * 0.5;
+    const paid = a.cost || t.price; // a business you built yourself cost less than buying a running one
+    const base = paid * (0.55 + 0.45 * (a.cond / 100)) + a.spent * 0.5;
     const recent = a.log.slice(-14), avgNet = recent.length ? recent.reduce((s, d) => s + d.r - d.e, 0) / recent.length : 0;
-    return Math.max(t.price * 0.3, Math.round(base * 0.7 + Math.max(0, avgNet) * 60 * 0.3 + (recent.length ? 0 : base * 0.3)));
+    return Math.max(paid * 0.3, Math.round(base * 0.7 + Math.max(0, avgNet) * 60 * 0.3 + (recent.length ? 0 : base * 0.3)));
   }
   function value(a) { return TYPES[a.type].kind === "property" ? Math.round(propValue(a)) : bizValue(a); }
   function equity(a) { return value(a) - (a.loan || 0); }
@@ -192,6 +278,8 @@
     return Math.round(t.price * ar.price * t.rentPct * (ar.rent / ar.price) * rentUp * (a.value / (t.price * ar.price)) ** 0.6);
   }
   function rent(a) { return Math.round(marketRent(a) * a.rentLvl); }
+  /** Rent actually coming in per month: multi-unit buildings only collect from the units that are leased. */
+  function rentIn(a) { const t = TYPES[a.type]; return t.units ? rent(a) * (a.occ || 0) / t.units : a.tenant ? rent(a) : 0; }
   function costsPerDay(a) {
     const t = TYPES[a.type];
     if (t.kind === "business") return Math.max(0, t.fixed + upg(a, "fixed"));
@@ -208,6 +296,7 @@
   /** Rough daily figures for planning (labelled as estimates in the UI). */
   function estimate(a) {
     const t = TYPES[a.type], d = day();
+    if (a.ready && building(a)) return { rev: 0, exp: 0, net: 0, interest: 0, building: true };
     if (t.kind === "business") {
       const spot = t.placeSet[a.place], tier = PRICE_TIERS[a.tier], on = a.broken ? 0 : 1;
       const demand = spot.traffic * busyness(d, a) * tier.demand;
@@ -216,7 +305,7 @@
       return { rev: Math.round(sales), exp: Math.round(exp), net: Math.round(sales - exp) };
     }
     const book = a.type === "str" ? strBookChance(a, d) : 0;
-    const rev = a.type === "str" ? a.nightly * book : a.tenant ? rent(a) / 30 : 0;
+    const rev = a.type === "str" ? a.nightly * book : rentIn(a) / 30;
     const exp = costsPerDay(a) + book * TYPES.str.clean + (a.loan > 0 ? a.pay : 0);
     return { rev: Math.round(rev), exp: Math.round(exp), net: Math.round(rev - exp), interest: Math.round(interestPerDay(a)) };
   }
@@ -235,13 +324,19 @@
     const need = HC().unlock[type], L = HC().levels, li = levelInfo().index;
     const idx = L.findIndex((l) => l.id === need);
     if (li < idx) return { ok: false, reason: "Reach " + L[idx].name + " level" };
-    if (type === "commercial" && LC.Economy.netWorth() < HC().commercialNetWorth) return { ok: false, reason: "Needs a net worth of " + U.fmt(HC().commercialNetWorth) };
+    const minNW = type === "commercial" ? HC().commercialNetWorth : (HC().minNetWorth || {})[type];
+    if (minNW && LC.Economy.netWorth() < minNW) return { ok: false, reason: "Needs a net worth of " + U.fmt(minNW) };
     return { ok: true };
   }
   function listPrice(type, place) {
     const t = TYPES[type];
     if (t.kind === "business") return t.price;
     return Math.round((t.price * AREAS[place].price) / 500) * 500;
+  }
+  /** Building it yourself on an empty lot costs less than buying one already running, but takes time. */
+  function buildPrice(type, place) {
+    const p = listPrice(type, place);
+    return TYPES[type].build ? Math.round((p * (HC().buildDiscount || 1)) / 100) * 100 : p;
   }
 
   /* ---------- Transactions ---------- */
@@ -251,14 +346,29 @@
   }
   const findAsset = (uid) => H().assets.find((a) => a.uid === uid);
 
-  /** Buy an asset. down = cash paid now for a property (at least minDown of the price). */
-  function buy(type, place, down) {
+  /** Buy an asset. down = cash paid now for a property (at least minDown of the price).
+      opts.lot = the map lot to put it on (otherwise the first free lot in that area);
+      opts.build = construct it new on that lot: cheaper, but it earns nothing until it's finished. */
+  function buy(type, place, down, opts) {
+    opts = opts || {};
     const t = TYPES[type];
     if (!t || !t.places.includes(place)) return { ok: false, reason: "Choose a location." };
     const u = unlocked(type); if (!u.ok) return { ok: false, reason: u.reason + " to unlock this." };
     if (H().assets.length >= 40) return { ok: false, reason: "You can own up to 40 holdings." };
     if (t.max && H().assets.filter((x) => x.type === type).length >= t.max) return { ok: false, reason: "You can own up to " + t.max + " of these." };
-    const price = listPrice(type, place);
+    let lot = "";
+    if (t.lot && LC.EmpireMap) {
+      if (opts.lot) {
+        const why = LC.EmpireMap.lotProblem(opts.lot, type, place, H().assets);
+        if (why) return { ok: false, reason: why };
+        lot = opts.lot;
+      } else {
+        lot = LC.EmpireMap.freeLot(type, place, H().assets);
+        if (!lot) return { ok: false, reason: "Every lot in " + AREAS[place].name + " that fits a " + t.name.toLowerCase() + " is taken. Try another area." };
+      }
+    }
+    const build = !!(opts.build && t.build);
+    const price = build ? buildPrice(type, place) : listPrice(type, place);
     let pay = price, loan = 0;
     if (t.kind === "property") {
       down = Math.round(down == null ? price : down);
@@ -268,20 +378,22 @@
     if (pay > S().wallet.balance) return { ok: false, reason: "You need " + U.fmt(pay) + " in your wallet. You have " + U.fmt(S().wallet.balance) + "." };
     if (!LC.Economy.spend(pay, "Bought " + t.name)) return { ok: false, reason: "Payment failed." };
     const seq = (H().seq[type] = (H().seq[type] || 0) + 1);
-    const a = validAsset({ uid: type.slice(0, 3) + Date.now().toString(36) + Math.floor(U.random() * 1e4).toString(36), type, place, no: seq, bought: day(), cost: price });
+    const a = validAsset({ uid: type.slice(0, 3) + Date.now().toString(36) + Math.floor(U.random() * 1e4).toString(36), type, place, no: seq, bought: day(), cost: price, lot });
+    if (build) { a.bstart = nowHour(); a.ready = a.bstart + t.build; H().stats.built = (H().stats.built || 0) + 1; }
     if (t.kind === "property") {
       a.value = price; a.loan = loan;
       // fixed daily payment that clears the loan in about five city years
       a.pay = loan ? Math.round(loan * (HC().loanRatePerDay + 1 / 1800) * 100) / 100 : 0;
       if (type === "str") { a.nightly = strMarketNightly(a); }
-      else { a.tenant = false; a.vacant = 0; }
+      else { a.tenant = false; a.vacant = 0; if (t.units) a.occ = 0; }
     }
     H().assets.push(a);
     H().stats.bought++;
-    log("buy", "Bought " + title(a) + " · " + placeName(a) + (loan ? " (loan " + U.fmt(loan) + ")" : ""), -pay);
+    log("buy", (build ? "Started building " : "Bought ") + title(a) + " · " + placeName(a) + (loan ? " (loan " + U.fmt(loan) + ")" : ""), -pay);
     LC.Storage.save();
     LC.bus.emit("invest", { area: "holdings" });
-    return { ok: true, asset: a, paid: pay, loan };
+    LC.bus.emit("holdings:changed", { kind: "buy", uid: a.uid });
+    return { ok: true, asset: a, paid: pay, loan, build };
   }
   function sell(uid) {
     const a = findAsset(uid); if (!a) return { ok: false, reason: "Not found." };
@@ -294,6 +406,7 @@
     log("sell", "Sold " + title(a) + " for " + U.fmt(v) + " (fee " + U.fmt(fee) + (a.loan ? ", loan repaid " + U.fmt(Math.ceil(a.loan)) : "") + ")", net);
     LC.Storage.save();
     LC.bus.emit("invest", { area: "holdings" });
+    LC.bus.emit("holdings:changed", { kind: "sell", uid: a.uid, lot: a.lot });
     return { ok: true, net, value: v, fee };
   }
   function sellPreview(a) { const t = TYPES[a.type], v = value(a), fee = Math.round(v * HC().sellFee[t.kind]); return { value: v, fee, loan: Math.ceil(a.loan || 0), till: a.till, net: v - fee - Math.ceil(a.loan || 0) + a.till }; }
@@ -326,6 +439,7 @@
     if (u.val) a.value *= 1 + u.val;
     if (t.kind === "property") a.cond = Math.min(100, a.cond + 10);
     LC.Storage.save(); LC.bus.emit("invest", { area: "holdings" });
+    LC.bus.emit("holdings:changed", { kind: "upgrade", uid: a.uid });
     return { ok: true, cost };
   }
   function setInterior(uid, id) {
@@ -334,7 +448,7 @@
     const cost = list[nx].cost - list[cur].cost;
     const r = pay(a, cost, "Interior: " + list[nx].name); if (!r.ok) return r;
     a.interior = id; a.spent += cost; a.value *= 1 + 0.25 * (cost / a.value); a.nightly = Math.round(a.nightly * list[nx].mult / list[cur].mult);
-    LC.Storage.save(); return { ok: true, cost };
+    LC.Storage.save(); LC.bus.emit("holdings:changed", { kind: "upgrade", uid: a.uid }); return { ok: true, cost };
   }
   function setTier(uid, tier) { const a = findAsset(uid); if (!PRICE_TIERS[tier]) return; a.tier = tier; LC.Storage.save(); }
   function setRent(uid, lvl) { const a = findAsset(uid); a.rentLvl = U.clamp(Math.round(lvl * 100) / 100, 0.7, 1.4); LC.Storage.save(); }
@@ -353,6 +467,8 @@
   /* ---------- One city day ---------- */
   function simDay(a, d, rnd) {
     const t = TYPES[a.type];
+    // still a building site: no sales, no rent, no bills and no wear until it opens
+    if (a.ready && building(a)) return 0;
     let r = 0, e = 0; const notes = [];
     if (t.kind === "business") {
       const spot = t.placeSet[a.place], tier = PRICE_TIERS[a.tier];
@@ -389,18 +505,31 @@
           a.cond = Math.max(20, a.cond - 0.3);
           if (rnd() < 0.45) { const stars = U.clamp(Math.round(strRating(a) + (rnd() - 0.5) * 1.6), 1, 5); a.rating = a.reviews ? (a.rating * a.reviews + stars) / (a.reviews + 1) : stars; a.reviews++; notes.push(stars + "★ review"); }
         } else notes.push("No booking");
+      } else if (t.units) {
+        // a building of many units: each one is leased or empty on its own
+        r = rentIn(a) / 30;
+        const leaveP = t.leave * (1 + Math.max(0, a.rentLvl - 1) * 5) * (1 - upg(a, "stay")) * (a.cond < 60 ? 1.5 : 1);
+        const fillP = t.fill * Math.pow(a.rentLvl, -3) * (0.6 + 0.4 * (a.cond / 100)) * (1 + upg(a, "find")) * ar.traffic;
+        let gone = 0, came = 0;
+        for (let i = 0; i < a.occ; i++) if (rnd() < leaveP) gone++;
+        for (let i = 0; i < t.units - a.occ; i++) if (rnd() < fillP) came++;
+        a.occ = U.clamp(a.occ - gone + came, 0, t.units);
+        a.tenant = a.occ > 0; a.vacant = a.occ ? 0 : a.vacant + 1;
+        if (came) notes.push(U.plural(came, t.unitWord) + " leased");
+        if (gone) notes.push(U.plural(gone, t.unitWord) + " moved out");
+        if (!came && !gone) notes.push(a.occ + "/" + t.units + " " + t.unitWord + "s leased");
       } else {
         if (a.tenant) {
           r = rent(a) / 30; a.lease--;
           if (a.lease <= 0) {
-            const stay = (a.type === "commercial" ? 0.55 : 0.6) + upg(a, "stay") - (a.rentLvl - 1) * 1.2 + (a.cond - 70) / 300;
-            if (rnd() < U.clamp(stay, 0.1, 0.92)) { a.lease = a.type === "commercial" ? t.lease : 90; notes.push("Tenant renewed the lease"); }
+            const stay = (t.stayBase || 0.6) + upg(a, "stay") - (a.rentLvl - 1) * 1.2 + (a.cond - 70) / 300;
+            if (rnd() < U.clamp(stay, 0.1, 0.92)) { a.lease = t.lease || 90; notes.push("Tenant renewed the lease"); }
             else { a.tenant = false; a.vacant = 0; notes.push("Tenant moved out"); }
           }
         } else {
           a.vacant++;
-          const find = (a.type === "commercial" ? 0.05 : 0.22) * Math.pow(a.rentLvl, -3) * (0.6 + 0.4 * (a.cond / 100)) * (1 + upg(a, "find")) * ar.traffic;
-          if (rnd() < find) { a.tenant = true; a.lease = a.type === "commercial" ? t.lease : 90 + Math.floor(rnd() * 90); notes.push("New tenant moved in"); }
+          const find = (t.findRate || 0.22) * Math.pow(a.rentLvl, -3) * (0.6 + 0.4 * (a.cond / 100)) * (1 + upg(a, "find")) * ar.traffic;
+          if (rnd() < find) { a.tenant = true; a.lease = t.lease || 90 + Math.floor(rnd() * 90); notes.push("New tenant moved in"); }
           else notes.push("Vacant");
         }
       }
@@ -422,7 +551,8 @@
     let net = 0;
     h.assets.forEach((a) => { net += simDay(a, d, rnd); });
     h.stats.bestDay = Math.max(h.stats.bestDay, net);
-    h.hist.push({ d, v: Math.round(LC.Economy.netWorth()) });
+    // net worth, plus the empire's own value (equity in holdings) and that day's result, for the growth charts
+    h.hist.push({ d, v: Math.round(LC.Economy.netWorth()), e: Math.round(h.assets.reduce((s, a) => s + equity(a), 0)), n: Math.round(net) });
     if (h.hist.length > 120) h.hist.shift();
     if (!quiet) {
       const broke = h.assets.filter((a) => a.broken && a.log[a.log.length - 1].n.includes("Broke"));
@@ -431,12 +561,14 @@
     }
     LC.Storage.save();
     LC.bus.emit("holdings:day", { d, net });
+    LC.bus.emit("holdings:changed", { kind: "day" });
     return net;
   }
 
   /* ---------- Pictures (drawn in code) ---------- */
   function picture(a, w) {
-    const type = a.type || a, c = { vending: ["#2b1f4a", "#ff4f9a"], laundromat: ["#123047", "#38e1ff"], carwash: ["#12324a", "#4fb3ff"], rental: ["#2a3b2a", "#d4af37"], str: ["#3a2433", "#ff9f6b"], commercial: ["#1f2633", "#9fb0cc"] }[type];
+    const type = a.type || a, c = { vending: ["#2b1f4a", "#ff4f9a"], laundromat: ["#123047", "#38e1ff"], carwash: ["#12324a", "#4fb3ff"], rental: ["#2a3b2a", "#d4af37"], str: ["#3a2433", "#ff9f6b"], commercial: ["#1f2633", "#9fb0cc"],
+      restaurant: ["#3a1f1a", "#ff6b3d"], hotel: ["#1d2240", "#d4af37"], apartment: ["#2b2630", "#c9744f"], warehouse: ["#252a2e", "#f2b134"], office: ["#14243a", "#7fc4ff"], mall: ["#2a1b38", "#ff7ad9"] }[type];
     const sky = '<defs><linearGradient id="sk' + type + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="#0b0d12"/></linearGradient></defs><rect width="320" height="180" fill="url(#sk' + type + ')"/><rect y="150" width="320" height="30" fill="#15181f"/>';
     const art = {
       vending: '<rect x="118" y="30" width="84" height="122" rx="6" fill="#20242e" stroke="' + c[1] + '" stroke-width="3"/><rect x="128" y="42" width="48" height="84" rx="3" fill="#0d1a24"/>' + [0, 1, 2, 3].map((r) => [0, 1, 2].map((k) => '<rect x="' + (132 + k * 15) + '" y="' + (48 + r * 20) + '" width="11" height="14" rx="2" fill="' + ["#ff6b3d", "#3fd98d", "#4f8cff", "#ffd23f"][(r + k) % 4] + '"/>').join("")).join("") + '<rect x="182" y="50" width="12" height="20" rx="2" fill="#38e1ff"/><rect x="182" y="78" width="12" height="6" rx="2" fill="#444"/><rect x="130" y="132" width="44" height="12" rx="2" fill="#0b0d12"/>',
@@ -444,6 +576,12 @@
       carwash: '<path d="M30 150V70h260v80" fill="#1c2a3a"/><rect x="30" y="60" width="260" height="16" fill="' + c[1] + '"/><text x="160" y="72" text-anchor="middle" font-family="Manrope,Arial" font-weight="900" font-size="11" fill="#0b0d12">CAR WASH</text><rect x="90" y="84" width="140" height="66" fill="#0b1520"/>' + [0, 1, 2, 3, 4, 5].map((k) => '<rect x="' + (98 + k * 22) + '" y="84" width="6" height="40" fill="#4f8cff" opacity=".7"/>').join("") + '<path d="M118 140l10-14h56l12 14z" fill="#e0445e"/><circle cx="132" cy="142" r="6" fill="#111"/><circle cx="184" cy="142" r="6" fill="#111"/>' + [0, 1, 2].map((k) => '<circle cx="' + (60 + k * 8) + '" cy="' + (100 - k * 10) + '" r="' + (4 + k) + '" fill="#bfe6ff" opacity=".6"/>').join(""),
       rental: '<path d="M90 92l70-50 70 50v58H90z" fill="#e8dcc2"/><path d="M80 96l80-58 80 58" fill="none" stroke="#7a3b2a" stroke-width="10" stroke-linejoin="round"/><rect x="146" y="112" width="28" height="38" fill="#5a3a22"/><rect x="104" y="104" width="28" height="22" fill="#2b4a6b" stroke="#fff" stroke-width="2"/><rect x="188" y="104" width="28" height="22" fill="#2b4a6b" stroke="#fff" stroke-width="2"/><rect x="40" y="128" width="40" height="22" rx="11" fill="#2f6b3a"/><rect x="242" y="124" width="46" height="26" rx="13" fill="#2f6b3a"/>',
       str: '<rect x="100" y="30" width="120" height="120" fill="#2a2f3d"/>' + [0, 1, 2, 3].map((r) => [0, 1, 2].map((k) => '<rect x="' + (110 + k * 36) + '" y="' + (40 + r * 26) + '" width="28" height="18" fill="' + ((r + k) % 3 ? "#ffd27a" : "#3a4258") + '"/>').join("")).join("") + '<rect x="146" y="128" width="28" height="22" fill="#111"/><rect x="128" y="20" width="64" height="12" rx="3" fill="' + c[1] + '"/>',
+      restaurant: '<rect x="60" y="70" width="200" height="80" fill="#3b2a24"/><path d="M52 70h216l-10 22H62z" fill="' + c[1] + '"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map((k) => '<path d="M' + (62 + k * 26) + ' 70h13l-2 22h-12z" fill="#fff3e0" opacity=".85"/>').join("") + '<rect x="80" y="100" width="60" height="34" fill="#ffd27a" opacity=".85"/><rect x="180" y="100" width="60" height="34" fill="#ffd27a" opacity=".85"/><rect x="148" y="104" width="24" height="46" fill="#24140f"/><text x="160" y="62" text-anchor="middle" font-family="Manrope,Arial" font-weight="900" font-size="13" fill="' + c[1] + '">DINER</text>',
+      hotel: '<rect x="110" y="14" width="100" height="136" fill="#28304a"/>' + [0, 1, 2, 3, 4, 5, 6].map((r) => [0, 1, 2, 3].map((k) => '<rect x="' + (118 + k * 23) + '" y="' + (34 + r * 15) + '" width="16" height="9" fill="' + ((r + k) % 3 ? "#ffd27a" : "#3a4258") + '"/>').join("")).join("") + '<rect x="122" y="18" width="76" height="12" rx="3" fill="' + c[1] + '"/><text x="160" y="28" text-anchor="middle" font-family="Manrope,Arial" font-weight="900" font-size="9" fill="#0b0d12">HOTEL</text><path d="M140 150v-12h40v12" fill="' + c[1] + '"/><rect x="40" y="128" width="60" height="22" rx="4" fill="#2bb7e0" opacity=".8"/>',
+      apartment: '<rect x="80" y="30" width="160" height="120" fill="#8a4a32"/>' + [0, 1, 2, 3, 4].map((r) => [0, 1, 2, 3, 4].map((k) => '<rect x="' + (92 + k * 30) + '" y="' + (40 + r * 21) + '" width="18" height="13" fill="' + ((r * 5 + k) % 4 ? "#ffd27a" : "#2b3a4f") + '"/>').join("")).join("") + '<rect x="80" y="26" width="160" height="6" fill="#5a2f20"/><rect x="146" y="128" width="28" height="22" fill="#2a1a12"/>',
+      warehouse: '<path d="M30 150V78l130-24 130 24v72z" fill="#4a535c"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((k) => '<path d="M' + (40 + k * 20) + ' 150V' + (80 - Math.abs(k - 5.5) * 1.5) + '" stroke="#3a4249" stroke-width="2"/>').join("") + [0, 1, 2].map((k) => '<rect x="' + (60 + k * 76) + '" y="108" width="50" height="42" fill="' + c[1] + '" opacity=".9"/>').join("") + '<rect x="230" y="128" width="50" height="22" fill="#e8edf2"/>',
+      office: '<rect x="120" y="6" width="80" height="144" fill="#1e3550"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((r) => '<rect x="124" y="' + (12 + r * 12.5) + '" width="72" height="7" fill="' + (r % 3 ? "#7fc4ff" : "#ffd27a") + '" opacity=".75"/>').join("") + '<rect x="60" y="76" width="56" height="74" fill="#22344a"/><rect x="204" y="60" width="60" height="90" fill="#1a2c42"/><path d="M160 6V-4" stroke="#ff4f4f" stroke-width="2"/>',
+      mall: '<rect x="20" y="76" width="280" height="74" fill="#3a2a4a"/><path d="M110 76l50-40 50 40z" fill="#9fd8ff" opacity=".8"/>' + [0, 1, 2, 3, 4, 5].map((k) => '<rect x="' + (32 + k * 46) + '" y="96" width="34" height="40" fill="' + ["#ff7ad9", "#ffd27a", "#7fc4ff", "#3fd98d", "#ff9f6b", "#c3a6ff"][k] + '" opacity=".85"/>').join("") + '<rect x="20" y="76" width="280" height="10" fill="' + c[1] + '"/><text x="160" y="84" text-anchor="middle" font-family="Manrope,Arial" font-weight="900" font-size="8" fill="#0b0d12">SHOPPING CENTER</text>',
       commercial: '<rect x="70" y="20" width="90" height="130" fill="#2a3242"/><rect x="170" y="52" width="80" height="98" fill="#323b4d"/>' + [0, 1, 2, 3, 4, 5].map((r) => [0, 1, 2].map((k) => '<rect x="' + (80 + k * 26) + '" y="' + (30 + r * 18) + '" width="18" height="10" fill="' + ((r * 3 + k) % 4 ? "#8fb8ff" : "#3a4258") + '"/>').join("")).join("") + [0, 1, 2, 3].map((r) => [0, 1].map((k) => '<rect x="' + (182 + k * 32) + '" y="' + (62 + r * 18) + '" width="24" height="10" fill="#ffd27a" opacity=".8"/>').join("")).join("") + '<rect x="70" y="132" width="180" height="18" fill="#9fb0cc"/>',
     }[type];
     return '<svg class="hd-pic" viewBox="0 0 320 180" ' + (w ? 'width="' + w + '"' : "") + ' role="img" aria-label="' + TYPES[type].name + ' illustration">' + sky + art + "</svg>";
@@ -461,9 +599,11 @@
   const money = (n) => U.fmt(Math.round(n));
   function statusOf(a) {
     const t = TYPES[a.type];
+    if (a.ready && building(a)) { const bp = buildProgress(a); return ["warn", "Under construction · " + Math.round(bp.p * 100) + "% · " + U.plural(bp.left, "city hour") + " left"]; }
     if (a.broken) return ["bad", "Out of order"];
     if (t.kind === "business") return a.stock < 20 ? ["warn", "Low stock"] : a.cond < 50 ? ["warn", "Needs maintenance"] : ["ok", "Running"];
     if (a.type === "str") return a.cond < 50 ? ["warn", "Needs a refresh"] : ["ok", a.reviews ? a.rating.toFixed(1) + "★ · " + U.plural(a.reviews, "review") : "Listed"];
+    if (t.units) return a.occ ? [a.occ >= t.units * 0.75 ? "ok" : "warn", a.occ + "/" + t.units + " " + t.unitWord + "s leased"] : ["warn", "Empty · " + a.vacant + "d"];
     return a.tenant ? ["ok", "Occupied · " + a.lease + "d lease left"] : ["warn", "Vacant " + a.vacant + "d"];
   }
   function totals() {
@@ -478,7 +618,7 @@
     const next = li.next;
     const prog = next ? Math.min(1, Math.min(li.nw / next.netWorth, next.assets ? li.n / next.assets : 1)) : 1;
     el.innerHTML = '<div class="page hd">' +
-      '<div class="panel hd-hero"><div><span class="eyebrow">Lucky City Holdings · ' + LC.Clock.label() + " · " + seasonName(day()) + '</span><h2>Your empire</h2>' +
+      '<div class="panel hd-hero"><div><span class="eyebrow">Lucky City Holdings · ' + LC.Clock.label() + " · " + seasonName(day()) + '</span><h2>Your empire <a class="btn btn-gold btn-sm hd-mapbtn" href="#/empire">' + ic("target") + "See it on the map</a></h2>" +
       '<div class="hd-level">' + L.map((l, i) => '<span class="' + (i < li.index ? "past" : i === li.index ? "now" : "") + '">' + l.name + "</span>").join("") + "</div>" +
       (next ? '<p class="muted small">Next: <b>' + next.name + "</b>, " + next.desc.toLowerCase() + ' <span class="hd-need">(' + U.fmt(li.nw) + " / " + U.fmt(next.netWorth) + " net worth · " + li.n + " / " + next.assets + " holdings)</span></p><div class=\"bar\"><i style=\"width:" + prog * 100 + '%"></i></div>' : '<p class="muted small">Top level reached. You\'re a Tycoon.</p>') + "</div>" +
       '<div class="hd-collect"><span>Ready to collect</span><b class="' + (tt.till < 0 ? "down" : "") + '">' + money(tt.till) + '</b><button type="button" class="btn btn-gold" data-collectall' + (tt.till > 0 ? "" : " disabled") + ">" + ic("coins") + "Collect all</button></div></div>" +
@@ -514,25 +654,29 @@
     const paintPlaces = () => {
       U.$("[data-places]", el).innerHTML = t.places.map((p) => {
         const s = t.placeSet[p];
-        const sub = t.kind === "business" ? (s.note || "Traffic " + Math.round(s.traffic * 100) + "%") : U.fmt(listPrice(type, p)) + " · rents " + Math.round(s.rent * 100) + "% · " + (type === "str" ? "visitors " + Math.round(s.tourist * 100) + "%" : "growth " + ((t.app + s.app) * 100).toFixed(1) + "%/yr");
-        return '<button type="button" data-p="' + p + '" class="' + (p === place ? "on" : "") + '"><b>' + s.name + "</b><small>" + sub + "</small></button>";
+        const sub = t.kind === "business" ? (s.note || "Traffic " + Math.round(s.traffic * 100) + "%" + (t.tourism ? " · visitors " + Math.round(s.tourist * 100) + "%" : "")) : U.fmt(listPrice(type, p)) + " · rents " + Math.round(s.rent * 100) + "% · " + (type === "str" ? "visitors " + Math.round(s.tourist * 100) + "%" : "growth " + ((t.app + s.app) * 100).toFixed(1) + "%/yr");
+        let dist = LC.EmpireMap ? LC.EmpireMap.districtName(type, p) : "";
+        if (dist && s.name.indexOf(dist) === 0) dist = "";
+        const full = LC.EmpireMap && t.lot && !LC.EmpireMap.freeLot(type, p, H().assets);
+        return '<button type="button" data-p="' + p + '" class="' + (p === place ? "on" : "") + '"><b>' + s.name + "</b><small>" + (dist ? dist + " · " : "") + sub + (full ? " · no free lot" : "") + "</small></button>";
       }).join("");
     };
     const paintDeal = () => {
       const price = listPrice(type, place), box = U.$("[data-deal]", el);
-      const tmp = { type, place, ups: [], cond: 100, stock: 100, tier: "normal", broken: false, value: price, loan: 0, pay: 0, rentLvl: 1, tenant: true, interior: "basic", reviews: 0, rating: 0, till: 0, log: [] };
+      const tmp = { type, place, ups: [], cond: 100, stock: 100, tier: "normal", broken: false, value: price, loan: 0, pay: 0, rentLvl: 1, tenant: true, occ: t.units || 0, interior: "basic", reviews: 0, rating: 0, till: 0, log: [] };
       if (type === "str") tmp.nightly = strMarketNightly(tmp);
       const down = t.kind === "property" ? Math.round(price * downPct) : price, loan = price - down;
       tmp.loan = loan; tmp.pay = loan ? Math.round(loan * (HC().loanRatePerDay + 1 / 1800) * 100) / 100 : 0;
       const es = estimate(tmp);
       let rows = '<div class="tk-break"><div><span>Price</span><b>' + U.fmt(price) + "</b></div>";
       if (t.kind === "property") rows += "<div><span>Down payment</span><b>" + U.fmt(down) + "</b></div><div><span>Loan</span><b>" + U.fmt(loan) + "</b></div>" + (loan ? "<div><span>Loan payment</span><b>" + U.fmtCents(tmp.pay) + " / day</b></div><div><span>Interest</span><b>" + (HC().loanRatePerDay * 100 * YEAR).toFixed(1) + "% a city year</b></div>" : "");
-      if (type === "rental" || type === "commercial") rows += "<div><span>Market rent</span><b>" + U.fmt(marketRent(tmp)) + " / month</b></div>";
+      if (t.kind === "property" && type !== "str") rows += "<div><span>Market rent" + (t.units ? " (all " + t.units + " " + t.unitWord + "s)" : "") + "</span><b>" + U.fmt(marketRent(tmp)) + " / month</b></div>";
       if (type === "str") rows += "<div><span>Suggested nightly price</span><b>" + U.fmt(tmp.nightly) + "</b></div><div><span>Booking chance now</span><b>" + Math.round(strBookChance(tmp, day()) * 100) + "%</b></div>";
       rows += '<div><span>Estimated daily result</span><b class="' + (es.net >= 0 ? "up" : "down") + '">' + U.fmtSigned(es.net) + "</b></div><div><span>Wallet after</span><b>" + U.fmt(S().wallet.balance - down) + "</b></div></div>";
       box.innerHTML = '<h3 class="section-title">' + ic("coins") + "The deal</h3>" +
         (t.kind === "property" ? '<label class="lw-slider"><span>Down payment <b>' + Math.round(downPct * 100) + '%</b></span><input type="range" min="' + HC().minDown * 100 + '" max="100" step="5" value="' + Math.round(downPct * 100) + '" data-down></label>' : "") + rows +
         '<p class="muted small">' + (t.kind === "property" ? (type === "str" ? "Short-term rentals earn only on booked nights. " : "Rent comes in only while a tenant lives there; a new property starts empty. ") + "The loan is paid automatically from the property's income each day. Estimates, not promises." : "Estimate for a typical day after stock and fees. Real days vary.") + "</p>" +
+        (t.lot ? '<p class="muted small">' + ic("building") + ' Buying gets you one that is already open. To build a new one for less, pick an empty lot on the <a href="#/empire">My Empire</a> map.</p>' : "") +
         '<p class="tk-err" data-err></p><button type="button" class="btn btn-gold btn-lg btn-block" data-buy' + (u.ok && down <= S().wallet.balance ? "" : " disabled") + ">" + (u.ok ? (down > S().wallet.balance ? "Not enough cash (" + U.fmt(down) + " needed)" : "Buy for " + U.fmt(down)) : "Locked") + "</button>";
       const r = U.$("[data-down]", box); if (r) r.oninput = () => { downPct = Number(r.value) / 100; paintDeal(); };
       U.$("[data-buy]", box).onclick = async () => {
@@ -554,7 +698,7 @@
     const t = TYPES[a.type];
     el.innerHTML = '<div class="page hd">' +
       '<a class="btn btn-ghost btn-sm lcx-back" href="#/holdings">' + ic("undo") + "Holdings</a>" +
-      '<div class="panel hd-mhead">' + picture(a) + '<div><span class="eyebrow">' + t.name + " · " + U.esc(placeName(a)) + " · owned since day " + a.bought + '</span><h2>' + U.esc(title(a)) + '</h2><div data-status></div></div><div class="hd-collect"><span>Ready to collect</span><b data-till></b><button type="button" class="btn btn-gold" data-collect></button></div></div>' +
+      '<div class="panel hd-mhead">' + picture(a) + '<div><span class="eyebrow">' + t.name + " · " + U.esc(placeName(a)) + " · owned since day " + a.bought + '</span><h2>' + U.esc(title(a)) + '</h2><div data-status></div><a class="btn btn-ghost btn-sm hd-mapbtn" href="#/empire/a/' + a.uid + '">' + ic("target") + "Show on the map</a></div>" + '<div class="hd-collect"><span>Ready to collect</span><b data-till></b><button type="button" class="btn btn-gold" data-collect></button></div></div>' +
       '<div class="panel" data-stats></div>' +
       '<div class="hd-mgrid"><div class="hd-col"><div class="panel"><h3 class="section-title">' + ic("chart") + 'Last 30 city days</h3><div data-chart></div><ul class="hd-log" data-log></ul></div></div>' +
       '<div class="hd-col"><div class="panel" data-manage></div><div class="panel" data-upgrades></div><div class="panel" data-sell></div></div></div></div>';
@@ -589,8 +733,9 @@
       h += '<div class="hd-row"><div><b>Guest rating</b><small>' + (a.reviews ? a.rating.toFixed(2) + "★ from " + U.plural(a.reviews, "review") + " · " + U.plural(a.nights, "night") + " booked" : "No reviews yet") + ". Cleaning costs " + U.fmt(TYPES.str.clean) + " per booking.</small></div></div>";
       h += '<div class="hd-row"><div><b>Upkeep</b><small>Condition ' + Math.round(a.cond) + "%. Worn places get worse reviews</small></div><button type=\"button\" class=\"btn btn-ghost btn-sm\" data-act=\"repair\"" + (repairCost(a) ? "" : " disabled") + ">Refresh " + U.fmt(repairCost(a)) + "</button></div>";
     } else {
-      h += '<div class="hd-row col"><div><b>Monthly rent</b><small>Market rent ' + U.fmt(marketRent(a)) + ". Higher rent: more income, longer to find tenants and less chance they renew</small></div><label class=\"lw-slider\"><span>Rent <b data-rv>" + U.fmt(rent(a)) + " (" + Math.round(a.rentLvl * 100) + '% of market)</b></span><input type="range" min="70" max="140" step="5" value="' + Math.round(a.rentLvl * 100) + '" data-rent></label></div>';
-      h += '<div class="hd-row"><div><b>Tenant</b><small>' + (a.tenant ? "Occupied · lease ends in " + U.plural(a.lease, "day") : "Vacant for " + U.plural(a.vacant, "day") + ". No rent until someone moves in") + "</small></div></div>";
+      h += '<div class="hd-row col"><div><b>Monthly rent' + (t.units ? " (whole building)" : "") + '</b><small>Market rent ' + U.fmt(marketRent(a)) + ". Higher rent: more income, longer to find tenants and less chance they renew</small></div><label class=\"lw-slider\"><span>Rent <b data-rv>" + U.fmt(rent(a)) + " (" + Math.round(a.rentLvl * 100) + '% of market)</b></span><input type="range" min="70" max="140" step="5" value="' + Math.round(a.rentLvl * 100) + '" data-rent></label></div>';
+      if (t.units) h += '<div class="hd-row"><div><b>' + U.esc(t.unitWord.charAt(0).toUpperCase() + t.unitWord.slice(1)) + 's leased</b><small>' + a.occ + " of " + t.units + " leased. Each one pays " + U.fmt(rent(a) / t.units) + " a month; empty ones pay nothing</small></div></div>";
+      else h += '<div class="hd-row"><div><b>Tenant</b><small>' + (a.tenant ? "Occupied · lease ends in " + U.plural(a.lease, "day") : "Vacant for " + U.plural(a.vacant, "day") + ". No rent until someone moves in") + "</small></div></div>";
       h += '<div class="hd-row"><div><b>Maintenance</b><small>Condition ' + Math.round(a.cond) + "%. Better kept places rent faster</small></div><button type=\"button\" class=\"btn btn-ghost btn-sm\" data-act=\"repair\"" + (repairCost(a) ? "" : " disabled") + ">Fix up " + U.fmt(repairCost(a)) + "</button></div>";
     }
     if (a.loan > 0) h += '<div class="hd-row col"><div><b>Loan</b><small>' + U.fmt(a.loan) + " left · " + U.fmtCents(a.pay) + ' a day is paid automatically. Paying extra saves interest.</small></div><div class="hd-loan"><input type="number" min="1" max="' + Math.ceil(a.loan) + '" value="' + Math.min(Math.ceil(a.loan), 1000) + '" data-loanamt><button type="button" class="btn btn-ghost btn-sm" data-act="loan">Pay extra</button></div></div>';
@@ -669,7 +814,7 @@
   }
 
   /* ---------- Wiring ---------- */
-  const Holdings = { TYPES, AREAS, SPOTS, PRICE_TIERS, buy, sell, sellPreview, collect, collectAll, restock, repair, upgrade, setInterior, setTier, setRent, setNightly, payLoan, simDay, runDay, value, equity, estimate, levelInfo, unlocked, listPrice, marketRent, rent, strBookChance, strMarketNightly, title, validAsset, tourism, seasonName };
+  const Holdings = { TYPES, AREAS, SPOTS, PRICE_TIERS, ORDER, buy, sell, sellPreview, collect, collectAll, restock, repair, upgrade, setInterior, setTier, setRent, setNightly, payLoan, simDay, runDay, value, equity, estimate, levelInfo, unlocked, listPrice, buildPrice, marketRent, rent, rentIn, strBookChance, strMarketNightly, title, placeName, statusOf, picture, validAsset, tourism, seasonName, nowHour, building, buildProgress, find: findAsset };
   LC.Holdings = Holdings;
   LC.Economy.registerAsset({ id: "business", label: "Businesses", value: () => H().assets.filter((a) => TYPES[a.type].kind === "business").reduce((s, a) => s + value(a) + a.till, 0) });
   LC.Economy.registerAsset({ id: "property", label: "Property", value: () => H().assets.filter((a) => TYPES[a.type].kind === "property").reduce((s, a) => s + value(a) + a.till, 0), debt: () => H().assets.reduce((s, a) => s + (a.loan || 0), 0) });
@@ -677,7 +822,7 @@
   if (root.document && LC.Nav) {
     LC.Nav.register("holdings", {
       render, onShow: show,
-      title: (p) => (p && p[0] === "a" && findAsset(p[1]) ? title(findAsset(p[1])) : p && p[0] === "buy" && TYPES[p[1]] ? "Buy a " + TYPES[p[1]].name : "Holdings"),
+      title: (p) => (p && p[0] === "a" && findAsset(p[1]) ? title(findAsset(p[1])) : p && p[0] === "buy" && TYPES[p[1]] ? "Buy " + (/^[AEIOU]/.test(TYPES[p[1]].name) ? "an " : "a ") + TYPES[p[1]].name : "Holdings"),
     });
     LC.Nav.register("wealth", { render: (h) => { wEl = h; }, onShow: (h) => wealth(h), title: () => "Net Worth" });
     // live refresh of whichever holdings page is open when a city day ends

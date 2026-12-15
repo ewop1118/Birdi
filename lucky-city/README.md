@@ -27,7 +27,8 @@ It's plain HTML, CSS and vanilla JavaScript with no build step and no dependenci
 | **LCX Stock Exchange** | 10 fictional companies (NIKO Athletics, APPLIQ, AMZONIC, VOLTARA, McBITE, COCA NOVA, STREAMLY, GAMECORE, SKYNETIC, GREENVALE) with original logos and made-up tickers. A living market on the city clock: news, monthly earnings reports, dividends, bull and bear phases, a year of history. Charts (1D/1W/1M/3M/1Y/ALL), watchlist, search, filters, market and limit orders, fractional shares, a cost breakdown and confirmation on every trade, and a portfolio with unrealized and realized P/L, an industry mix and a transaction history |
 | **Learn to Trade** | 16 lessons, from "What is a stock?" to dollar-cost averaging, each with a hands-on activity and a 2-question quiz. A practice account trades the real LCX prices with $10,000 of pretend money that can never reach the wallet. Rewards are XP and achievements |
 | **Sports Exchange** | 4 fictional leagues (football LPL, basketball LBA, baseball LBL, soccer LSL), 24 teams with generated crests and players. Seasons, standings, form, team pages, playoffs and a championship history. Each sport has its own simulator, with a live broadcast-style scoreboard. Predictions (winner, exact score, first to score, overtime, champion) use free **practice credits** that can't be bought, sold or moved, never casino or stock money. Odds come from 500 simulations per game, with the implied probability explained, plus prediction history and accuracy by type |
-| **Holdings** | Vending machines ($500, at a school, mall, hotel, gym, office or train station), laundromats, car washes, rental houses, short-term rentals and commercial units. Each has its own management page: restock, pricing, maintenance and breakdowns, upgrades and renovations, rent and tenants, nightly prices, interiors and reviews, seasons, mortgages with a minimum 20% down, appreciation, collecting profits and selling. Ownership levels run Beginner → Entrepreneur → Investor → Business Owner → Tycoon |
+| **Holdings** | Vending machines ($500, at a school, mall, hotel, gym, office or train station), laundromats, car washes, restaurants, hotels, rental houses, short-term rentals, apartment buildings, warehouses, commercial units, office towers and shopping centers (multi-unit buildings lease unit by unit). Each has its own management page: restock, pricing, maintenance and breakdowns, upgrades and renovations, rent and tenants, nightly prices, interiors and reviews, seasons, mortgages with a minimum 20% down, appreciation, collecting profits and selling. Ownership levels run Beginner → Entrepreneur → Investor → Business Owner → Tycoon |
+| **My Empire** | An isometric, living map of Lucky City drawn on a canvas (no images or libraries). Six districts (Downtown, Shopping, University, Suburbs, Boardwalk, Industrial), each with its own look and economics. Every building you own stands on its saved lot and changes appearance with each upgrade. Click a dotted gold for-sale lot to construct something new (cheaper than buying one already open, but it takes city hours, and bigger buildings take longer), click a landmark to install vending machines, and click your own buildings to manage, upgrade, see finances or sell them. Drag, scroll or pinch to move and zoom. Cars, pedestrians going in and out of businesses, smoke, signs, the Ferris wheel and a day/night cycle with lit windows and street lights, plus seasons. The rest of the city fills in as your empire grows. Empire stats, district breakdown and growth charts sit in a side panel |
 | **Net worth** | Cash + vault + stocks + businesses + property − loans, each counted once, with a daily chart and combined transaction histories |
 | **Progression** | XP and levels, 27 achievements, daily login streak, 3 daily challenges, VIP tiers (which raise table limits), 6 themes, 10 titles |
 | **Economy** | One shared wallet, City Vault savings, lifetime stats, history of the last 120 rounds, simulated local leaderboard |
@@ -45,6 +46,7 @@ css/style.css         design system, themes, shell, dashboard and menu screens
 css/games.css         casino games, cards, paycheck, broke screen
 css/arcade.css        Plinko, celebrations, career dashboard and the five job mini-games
 css/exchange.css      charts, LCX terminal, Learn to Trade, Sports Exchange, Holdings, Net Worth
+css/empire.css        My Empire map screen and its floating panels
 js/core.js            LC namespace, event bus, utilities, motion preference
 js/config.js          the whole economy (edit this to rebalance)
 js/storage.js         save/load with validation and corruption recovery, export/import
@@ -65,6 +67,8 @@ js/market-ui.js       LCX screens: overview, company pages, trade ticket, portfo
 js/learn.js           Learn to Trade lessons, quizzes and the practice account
 js/sports.js          leagues, match simulators, odds, predictions and the sports screens
 js/holdings.js        businesses and property, the daily simulation, Holdings and Net Worth screens
+js/empire-map.js      My Empire: districts, street grid, lots and lot rules, empire totals (no DOM)
+js/empire.js          My Empire: the canvas city renderer, camera, picking, and its panels
 js/screens.js         lobby, casino floor, vault, rewards, leaderboard, stats, profile, settings
 js/tutorial.js        first-visit welcome and spotlight tour
 js/main.js            boot
@@ -77,6 +81,7 @@ Scripts are classic `<script>` tags that share `window.LC`, so the game works fr
 
 - Every bet is checked against the balance, the minimum bet and your VIP table limit before any money moves.
 - Animated games (Plinko, slots, roulette, dice) decide and save the result the moment you bet, then reveal it. If the tab closes mid-spin, the saved result is settled on your next visit. Blackjack and video poker save the hand in progress. Reloading can never change an outcome or lose a bet.
+- The My Empire map has no data of its own: each building is a saved holdings asset with its lot and construction finish time stored on it, so buying, building, upgrading, selling and income all go through the one holdings simulation. On load, every building is checked to have exactly one valid lot (older saves are placed automatically).
 - Stocks and holdings are paid for out of the same wallet and can never cost more than it holds. You can't sell shares you don't own, and limit orders reserve their cash or shares up front. Sports predictions use separate practice credits with no cash value.
 - All companies, teams, players, prices and results are simulated. Nothing is real market or sports data, and holdings income figures are labelled as estimates.
 - Saves are validated field by field on load. A save that can't be read is set aside (kept under `luckycity:v1:save:corrupt`) and a fresh game starts instead of crashing.

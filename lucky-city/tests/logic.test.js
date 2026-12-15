@@ -304,6 +304,7 @@ const Market = require(js("market.js"));
 require(js("learn.js"));
 const Sports = require(js("sports.js"));
 const Hold = require(js("holdings.js"));
+const EM = require(js("empire-map.js"));
 const fresh = (bal) => { LC.state = LC.Storage.defaultState(); if (bal != null) LC.state.wallet.balance = bal; return LC.state; };
 // rentals unlock at Entrepreneur level (one holding and $5,000 net worth), so start with a vending machine
 const starter = (bal) => { fresh(bal + 500); assert.ok(Hold.buy("vending", "mall").ok); return LC.state; };
@@ -461,6 +462,121 @@ test("broken holdings saves are cleaned up", () => {
   assert.strictEqual(s.holdings.assets.length, 1);
   assert.strictEqual(s.holdings.assets[0].till, 50);
   assert.deepStrictEqual(s.holdings.tx, []);
+});
+
+console.log("My Empire map");
+const rich = (bal) => { fresh(bal); LC.state.holdings.assets = []; LC.state.wallet.balance = bal; return LC.state; };
+const tycoon = () => { rich(5e7); for (let i = 0; i < 8; i++) assert.ok(Hold.buy("vending", "mall").ok); return LC.state; };
+const passHours = (h) => { const per = LC.CONFIG.city.stepsPerDay; for (let i = 0; i < h; i++) { const c = LC.state.city; c.step++; if (c.step >= per) { c.step = 0; c.day++; Hold.runDay(c.day, true); } } };
+test("the map has lots for every type in every area it can go", () => {
+  Hold.ORDER.forEach((k) => { const t = Hold.TYPES[k]; if (!t.lot) return; t.places.forEach((p) => assert.ok(EM.freeLot(k, p, []), k + " in " + p)); });
+  const ids = new Set(EM.LOTS.map((l) => l.id));
+  assert.strictEqual(ids.size, EM.LOTS.length, "lot ids are unique");
+  EM.LOTS.forEach((l) => { assert.ok(l.x >= 1 && l.y >= 1 && l.x + l.s <= EM.N - 1 && l.y + l.s <= EM.N - 1, l.id); });
+  Object.keys(Hold.SPOTS).forEach((s) => assert.ok(EM.SPOT_LOT[s], "landmark for spot " + s));
+  assert.ok(EM.LOTS.filter((l) => l.kind === "p").length >= 60);
+});
+test("lots never overlap and stay off the roads", () => {
+  const seen = {};
+  EM.LOTS.forEach((l) => { for (let x = l.x; x < l.x + l.s; x++) for (let y = l.y; y < l.y + l.s; y++) { const k = x + "," + y; assert.ok(!seen[k], "overlap at " + k); assert.ok(!EM.ROADS.includes(x) && !EM.ROADS.includes(y), "road at " + k); seen[k] = 1; } });
+});
+test("buying puts the building on a free lot; a taken lot can't be bought again", () => {
+  starter(300000);
+  const r = Hold.buy("rental", "suburbs", Hold.listPrice("rental", "suburbs"));
+  assert.ok(r.ok, r.reason);
+  assert.ok(r.asset.lot && EM.LOT[r.asset.lot].area === "suburbs");
+  const again = Hold.buy("rental", "suburbs", Hold.listPrice("rental", "suburbs"), { lot: r.asset.lot });
+  assert.strictEqual(again.ok, false);
+  const wrong = Hold.buy("rental", "suburbs", Hold.listPrice("rental", "suburbs"), { lot: EM.freeLot("rental", "uni", LC.state.holdings.assets) });
+  assert.strictEqual(wrong.ok, false, "a lot in another area is refused");
+  assert.strictEqual(LC.state.holdings.assets.length, 2, "nothing extra was bought");
+});
+test("construction: cheaper, earns nothing until it opens, then runs on the same simulation", () => {
+  tycoon();
+  const lot = EM.freeLot("laundromat", "uni", LC.state.holdings.assets), before = LC.state.wallet.balance;
+  const r = Hold.buy("laundromat", "uni", null, { lot, build: true });
+  assert.ok(r.ok, r.reason);
+  assert.strictEqual(r.paid, Hold.buildPrice("laundromat", "uni"));
+  assert.ok(r.paid < Hold.listPrice("laundromat", "uni"));
+  assert.strictEqual(LC.state.wallet.balance, before - r.paid);
+  assert.ok(Hold.building(r.asset));
+  assert.strictEqual(Hold.estimate(r.asset).net, 0);
+  assert.strictEqual(Hold.simDay(r.asset, 99, Math.random), 0);
+  assert.strictEqual(r.asset.log.length, 0);
+  assert.ok(Hold.buildProgress(r.asset).left === Hold.TYPES.laundromat.build);
+  passHours(Hold.TYPES.laundromat.build);
+  assert.ok(!Hold.building(r.asset));
+  passHours(LC.CONFIG.city.stepsPerDay * 3);
+  assert.ok(r.asset.log.length >= 2 && r.asset.till > 0, "earning once open");
+});
+test("bigger buildings take longer to build", () => {
+  const T = Hold.TYPES;
+  assert.ok(T.laundromat.build < T.carwash.build && T.carwash.build < T.apartment.build && T.apartment.build < T.hotel.build && T.hotel.build < T.mall.build);
+});
+test("selling frees the lot and removes the building from the map", () => {
+  tycoon();
+  const r = Hold.buy("restaurant", "harbor");
+  assert.ok(r.ok, r.reason);
+  assert.ok(EM.occupant(r.asset.lot, LC.state.holdings.assets));
+  assert.ok(Hold.sell(r.asset.uid).ok);
+  assert.strictEqual(EM.occupant(r.asset.lot, LC.state.holdings.assets), null);
+  assert.ok(Hold.buy("restaurant", "harbor", null, { lot: r.asset.lot }).ok, "the lot can be bought again");
+});
+test("saves: lots survive a reload; doubled-up and unknown lots are fixed", () => {
+  tycoon();
+  const a = Hold.buy("hotel", "harbor").asset, b = Hold.buy("apartment", "uni", Hold.listPrice("apartment", "uni")).asset;
+  const raw = JSON.parse(JSON.stringify(LC.state));
+  const s = LC.Storage.validate(raw);
+  assert.strictEqual(s.holdings.assets.find((x) => x.uid === a.uid).lot, a.lot);
+  raw.holdings.assets.find((x) => x.uid === b.uid).lot = a.lot; // two buildings claim one lot
+  raw.holdings.assets.push({ uid: "old1", type: "rental", place: "oldtown", lot: "nowhere" }, { uid: "old2", type: "rental", place: "oldtown" });
+  const s2 = LC.Storage.validate(raw), lots = s2.holdings.assets.filter((x) => Hold.TYPES[x.type].lot).map((x) => x.lot);
+  assert.ok(lots.every(Boolean), "every building has a lot");
+  assert.strictEqual(new Set(lots).size, lots.length, "no two share a lot");
+  assert.strictEqual(s2.holdings.assets.find((x) => x.uid === a.uid).lot, a.lot, "the first owner keeps it");
+  assert.ok(s2.holdings.assets.filter((x) => x.type === "vending").every((x) => x.lot === ""));
+});
+test("multi-unit buildings fill unit by unit and earn from leased units only", () => {
+  tycoon();
+  const a = Hold.buy("apartment", "uni", Hold.listPrice("apartment", "uni")).asset;
+  assert.strictEqual(a.occ, 0);
+  assert.strictEqual(Hold.estimate(a).rev, 0);
+  for (let d = 2; d < 60; d++) Hold.simDay(a, d, LC.util.random);
+  assert.ok(a.occ > 8, "filled up: " + a.occ);
+  assert.ok(Math.abs(Hold.estimate(a).rev - Hold.rent(a) * a.occ / 16 / 30) <= 1);
+  assert.ok(isFinite(a.till) && a.log.every((d) => isFinite(d.r) && isFinite(d.e)));
+});
+test("new business types simulate a year without breaking", () => {
+  tycoon();
+  ["restaurant", "hotel"].forEach((k) => {
+    const p = Hold.TYPES[k].places[0], a = Hold.buy(k, p).asset;
+    for (let d = 2; d < 362; d++) { Hold.simDay(a, d, LC.util.random); if (a.broken) Hold.repair(a.uid); if (a.stock < 30) a.stock = 100; }
+    assert.ok(isFinite(a.till) && a.till > 0, k + " made money: " + a.till);
+    assert.ok(Hold.value(a) > 0);
+  });
+});
+test("upgrades are saved on the same asset the map draws", () => {
+  tycoon();
+  const a = Hold.buy("carwash", "shopping").asset;
+  assert.ok(Hold.upgrade(a.uid, "wax").ok);
+  const s = LC.Storage.validate(JSON.parse(JSON.stringify(LC.state)));
+  assert.deepStrictEqual(s.holdings.assets.find((x) => x.uid === a.uid).ups, ["wax"]);
+});
+test("empire totals equal the holdings' own estimates, each asset counted once", () => {
+  tycoon();
+  Hold.buy("restaurant", "shopping"); Hold.buy("rental", "lakeside", Hold.listPrice("rental", "lakeside") * 0.5);
+  const as = LC.state.holdings.assets, sm = EM.summary(as);
+  assert.strictEqual(sm.n, as.length);
+  assert.strictEqual(sm.net, as.reduce((s, a) => s + Hold.estimate(a).net, 0));
+  assert.strictEqual(sm.value, as.reduce((s, a) => s + Hold.value(a), 0));
+  assert.strictEqual(Object.values(sm.districts).reduce((s, d) => s + d.n, 0), as.length);
+  assert.strictEqual(sm.districtCount, 2, "vending at the mall and the restaurant are both in the Shopping District");
+  assert.strictEqual(sm.monthly, sm.net * 30);
+});
+test("the city develops as the empire grows", () => {
+  assert.ok(EM.development("downtown", 0, 0) < EM.development("downtown", 2, 0));
+  assert.ok(EM.development("downtown", 2, 0) < EM.development("downtown", 2, 3));
+  assert.strictEqual(EM.development("downtown", 4, 10), 1);
 });
 
 console.log("Plinko multi-ball");
