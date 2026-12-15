@@ -18,25 +18,32 @@
   const TW = 32, TH = 16; // half a tile, in world pixels
   const P = (x, y, z) => [(x - y) * TW, (x + y) * TH - (z || 0)];
   const TOP = 1, LEFT = 0.86, RIGHT = 0.68;
-  let NIGHT = 0, NK = 0, SEASON = "Summer", T = 0, LOD = 1; // LOD 0 when zoomed far out
-  const NIGHT_RGB = [10, 16, 40];
+  let NIGHT = 0, SEASON = "Summer", T = 0, LOD = 1; // LOD 0 when zoomed far out
+  // The light of the moment (from LC.CityTime.atmosphere): colours are graded by it, smoothly through the day.
+  // Recomputed every 10 city minutes; the colour cache is cleared when it changes.
+  let ATM = { mul: [1, 1, 1], add: [0, 0, 0], dark: 0, sky: ["#4f97de", "#b8def8"], glow: [0, 0, 0, 0] }, AK = "";
+  // OPEN: is the building being drawn open / lived in right now (lights only show when it is);
+  // LITK: share of its windows lit at night (hotel bookings, tenants at home, offices after hours)
+  let OPEN = true, LITK = 1;
   const ccache = new Map();
   const hexRGB = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
   /** A colour shaded for its face and darkened for the time of day (cached). */
   function col(hex, f) {
     f = f == null ? 1 : f;
-    const k = hex + f + NK;
+    const k = hex + f;
     let v = ccache.get(k);
     if (v) return v;
-    const c = hexRGB(hex), n = (NK / 20) * 0.76;
-    v = "rgb(" + Math.round(Math.min(255, c[0] * f) * (1 - n) + NIGHT_RGB[0] * n) + "," + Math.round(Math.min(255, c[1] * f) * (1 - n) + NIGHT_RGB[1] * n) + "," + Math.round(Math.min(255, c[2] * f) * (1 - n) + NIGHT_RGB[2] * n) + ")";
+    const c = hexRGB(hex), m = ATM.mul, ad = ATM.add, g = (i) => Math.round(Math.max(0, Math.min(255, Math.min(255, c[i] * f) * m[i] + ad[i])));
+    v = "rgb(" + g(0) + "," + g(1) + "," + g(2) + ")";
     if (ccache.size > 5000) ccache.clear();
     ccache.set(k, v);
     return v;
   }
   const roof = (hex) => (SEASON === "Winter" ? "#e9f0f4" : hex);
   const LIT = () => "rgba(255,214,130," + (0.45 + 0.55 * NIGHT).toFixed(2) + ")";
-  const lights = () => NIGHT > 0.3;
+  const lights = () => NIGHT > 0.3 && OPEN;
+  /** Windows switch on one by one from dusk (0) until fully dark (1). */
+  const dusk = () => U.clamp((NIGHT - 0.12) / 0.6, 0, 1);
   function rnd(seed) { return U.seeded(seed); }
   const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
 
@@ -61,7 +68,8 @@
     if (!LOD) return;
     o = o || {};
     const cw = (a1 - a0) / cols, rh = h / rows, ww = cw * (o.w || 0.56), wh = rh * (o.h || 0.52);
-    const on = lights(), dark = new Path2D(), lit = new Path2D();
+    const on = NIGHT > 0.12, dark = new Path2D(), lit = new Path2D();
+    litPct = litPct * LITK * dusk();
     let nLit = 0;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const u = a0 + c * cw + (cw - ww) / 2, z = z0 + r * rh + (rh - wh) * 0.6;
@@ -507,7 +515,11 @@
       band(ctx, "L", b.x0, b.x1, b.y1, 0, 14, col("#d4af37")); band(ctx, "L", b.x0 + 0.1, b.x1 - 0.1, b.y1, h - 16, h - 2, col("#120408"));
       textOn(ctx, "L", (b.x0 + b.x1) / 2, b.y1, h - 9, "CASINO", 10, Math.sin(T * 4) > 0 ? "#ffd23f" : "#ff4f9a", true);
       if (LOD) { const n = 10; for (let i = 0; i < n; i++) { const on = (Math.floor(T * 6) + i) % 3 === 0; const p = P(b.x0 + ((b.x1 - b.x0) * (i + 0.5)) / n, b.y1, h + 1); ctx.fillStyle = on ? "#fff3b0" : col("#8a6a1a"); ctx.beginPath(); ctx.arc(p[0], p[1], 1.6, 0, 6.283); ctx.fill(); } }
-      if (lights()) { const p = P(b.x1, b.y0, h); ctx.save(); ctx.globalAlpha = 0.18 * NIGHT; ctx.fillStyle = "#fff1b8"; for (let i = 0; i < 2; i++) { const ang = Math.sin(T * 0.6 + i * 2) * 0.5 - 1.57; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + Math.cos(ang - 0.06) * 300, p[1] + Math.sin(ang - 0.06) * 300); ctx.lineTo(p[0] + Math.cos(ang + 0.06) * 300, p[1] + Math.sin(ang + 0.06) * 300); ctx.fill(); } ctx.restore(); }
+      if (lights()) {
+        // the casino is the brightest thing in town at night: a glow at the doors and more searchlights when it's busy
+        const d = P((b.x0 + b.x1) / 2, b.y1 + 0.4, 0); ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.min(1, NIGHT * (0.5 + 0.6 * NIGHTLIFE)); ctx.drawImage(glow(), d[0] - 70, d[1] - 30, 140, 60); ctx.restore();
+      }
+      if (lights()) { const p = P(b.x1, b.y0, h), beams = NIGHTLIFE > 0.75 ? 4 : NIGHTLIFE > 0.4 ? 3 : 2; ctx.save(); ctx.globalAlpha = 0.18 * NIGHT * (0.7 + 0.5 * NIGHTLIFE); ctx.fillStyle = "#fff1b8"; for (let i = 0; i < beams; i++) { const ang = Math.sin(T * 0.6 + i * 2) * 0.5 - 1.57; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + Math.cos(ang - 0.06) * 300, p[1] + Math.sin(ang - 0.06) * 300); ctx.lineTo(p[0] + Math.cos(ang + 0.06) * 300, p[1] + Math.sin(ang + 0.06) * 300); ctx.fill(); } ctx.restore(); }
       return h + 6;
     }
     if (st === "ferris") {
@@ -590,9 +602,10 @@
     ctx.strokeStyle = col("#555b64"); ctx.lineWidth = 1; ctx.beginPath();
     pts.forEach(([x, y]) => { const a = P(x, y, 0), b = P(x, y, 14); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); });
     ctx.stroke();
-    if (lights()) {
-      ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.min(1, (NIGHT - 0.3) * 1.6);
-      const g = glow(); pts.forEach(([x, y]) => { const b = P(x, y, 14), c = P(x, y, 0); ctx.drawImage(g, b[0] - 5, b[1] - 5, 10, 10); ctx.drawImage(g, c[0] - 26, c[1] - 13, 52, 26); });
+    if (NIGHT > 0.18) {
+      // streetlights come on one by one through the evening and go off one by one at dawn
+      ctx.save(); ctx.globalCompositeOperation = "lighter";
+      const g = glow(); pts.forEach(([x, y], i) => { const th = 0.2 + ((i * 37) % 11) / 40, a = U.clamp((NIGHT - th) * 4, 0, 1); if (!a) return; ctx.globalAlpha = a; const b = P(x, y, 14), c = P(x, y, 0); ctx.drawImage(g, b[0] - 5, b[1] - 5, 10, 10); ctx.drawImage(g, c[0] - 26, c[1] - 13, 52, 26); });
       ctx.restore();
     }
   }
@@ -602,7 +615,8 @@
   const CAR_COLORS = ["#e0445e", "#4f8cff", "#f2f2f2", "#2fd28a", "#ffd23f", "#1c1f26", "#ff9f6b", "#9aa3b2", "#b07cff"];
   function makeCars(n) {
     const r = rnd(777), out = [];
-    for (let i = 0; i < n; i++) out.push({ axis: r() > 0.5 ? "x" : "y", line: EM.ROADS[Math.floor(r() * EM.ROADS.length)], pos: 0.5 + r() * (EM.N - 1), dir: r() > 0.5 ? 1 : -1, speed: 1.1 + r() * 1.1, color: pick(r, CAR_COLORS), van: r() > 0.85 });
+    // g: this car only drives when city traffic is above it; night: a night owl heading for the casino
+    for (let i = 0; i < n; i++) out.push({ axis: r() > 0.5 ? "x" : "y", line: EM.ROADS[Math.floor(r() * EM.ROADS.length)], pos: 0.5 + r() * (EM.N - 1), dir: r() > 0.5 ? 1 : -1, speed: 1.1 + r() * 1.1, color: pick(r, CAR_COLORS), van: r() > 0.85, g: r(), night: i % 4 === 0 });
     return out;
   }
   function stepCars(dt) {
@@ -639,14 +653,20 @@
       for (let i = 0; i < n; i++) {
         const door = a.type === "vending" ? [lot.x + 0.3 + EM.machinesAt(a.place, H().assets).indexOf(a) * 0.22 + 0.08, lot.y + lot.s - 0.05] : [lot.x + lot.s * (0.35 + r() * 0.3), lot.y + lot.s - (lot.s === 3 ? 0.75 : 0.45)];
         const from = [lot.x + lot.s * (0.1 + r() * 0.8) + (r() - 0.5) * 2, lot.y + lot.s + 0.15];
-        out.push({ from, door, ph: r(), sp: 0.08 + r() * 0.06, color: pick(r, ["#e0445e", "#4f8cff", "#ffd23f", "#2fd28a", "#f2f2f2", "#ff9f6b", "#b07cff"]) });
+        out.push({ uid: a.uid, g: (i + r()) / Math.max(1, n), from, door, ph: r(), sp: 0.08 + r() * 0.06, color: pick(r, ["#e0445e", "#4f8cff", "#ffd23f", "#2fd28a", "#f2f2f2", "#ff9f6b", "#b07cff"]) });
       }
     });
     // passers-by on the sidewalks
-    for (let i = 0; i < 24; i++) { const q = EM.ROADS[Math.floor(r() * 5)] + (r() > 0.5 ? 0.1 : 0.9), s = 1 + r() * 33, alongX = r() > 0.5; out.push({ walk: true, a: alongX ? [s, q] : [q, s], b: alongX ? [Math.min(35, s + 2 + r() * 4), q] : [q, Math.min(35, s + 2 + r() * 4)], ph: r(), sp: 0.04 + r() * 0.04, color: pick(r, ["#e0445e", "#4f8cff", "#ffd23f", "#2fd28a", "#f2f2f2"]) }); }
+    for (let i = 0; i < 24; i++) { const q = EM.ROADS[Math.floor(r() * 5)] + (r() > 0.5 ? 0.1 : 0.9), s = 1 + r() * 33, alongX = r() > 0.5; out.push({ walk: true, g: r(), a: alongX ? [s, q] : [q, s], b: alongX ? [Math.min(35, s + 2 + r() * 4), q] : [q, Math.min(35, s + 2 + r() * 4)], ph: r(), sp: 0.04 + r() * 0.04, color: pick(r, ["#e0445e", "#4f8cff", "#ffd23f", "#2fd28a", "#f2f2f2"]) }); }
+    // the casino crowd: out in force at night, especially on Friday and Saturday
+    const cas = EM.LOTS.find((l) => l.landmark === "casino");
+    if (cas) for (let i = 0; i < 14; i++) { const door = [cas.x + cas.s * (0.3 + r() * 0.4), cas.y + cas.s - 0.5], from = [cas.x + r() * cas.s, cas.y + cas.s + 0.12 + r() * 0.2]; out.push({ casino: true, g: r(), from, door, ph: r(), sp: 0.06 + r() * 0.05, color: pick(r, ["#ff4f9a", "#ffd23f", "#f2f2f2", "#38e1ff", "#b07cff"]) }); }
     return out;
   }
   function walkerXY(w) {
+    // how many people are about depends on the hour: customers follow their place's opening hours and rush,
+    // passers-by follow the streets, the casino crowd follows the night
+    if (w.uid != null ? w.g > (BUSY[w.uid] || 0) * 1.1 : w.casino ? w.g > NIGHTLIFE * 0.95 + 0.05 : w.g > STREET) return null;
     const k = (T * w.sp + w.ph) % 1;
     if (w.walk) { const f = k < 0.5 ? k * 2 : 2 - k * 2; return [w.a[0] + (w.b[0] - w.a[0]) * f, w.a[1] + (w.b[1] - w.a[1]) * f, 1]; }
     // walk to the door, go inside for a while, come back out
@@ -690,6 +710,7 @@
     const want = Math.min(42, 10 + as.length * 2 + li.index * 3);
     if (cars.length !== want) cars = makeCars(want);
     dirty = false;
+    TK = ""; // work out who is open on the new scene
   }
   function drawObj(ctx, o) {
     if (o.kind === "asset") {
@@ -698,8 +719,10 @@
       ctx.fillStyle = hexA("#d4af37", 0.55); ctx.beginPath(); poly(ctx, [P(o.x0 + 0.04, o.y0 + 0.04, 0.1), P(o.x1 - 0.04, o.y0 + 0.04, 0.1), P(o.x1 - 0.04, o.y1 - 0.04, 0.1), P(o.x0 + 0.04, o.y1 - 0.04, 0.1)]); ctx.fill();
       if (Hd().building(a)) o.h = site(ctx, o, Hd().buildProgress(a).p, a.type);
       else {
-        o.occ = t.units ? (a.occ || 0) / t.units : a.tenant ? 1 : 0; o.tenant = a.tenant; o.idle = a.broken;
+        o.occ = t.units ? (a.occ || 0) / t.units : a.tenant ? 1 : 0; o.tenant = a.tenant; o.idle = a.broken || (t.kind === "business" && o.open === false);
+        OPEN = o.open !== false; LITK = o.litk == null ? 1 : o.litk;
         o.h = DRAW[a.type](ctx, o);
+        OPEN = true; LITK = 1;
       }
     } else if (o.kind === "sale") o.h = forSale(ctx, o.lot, o, hover === o || (sel && sel.kind === "lot" && sel.id === o.lot.id));
     else if (o.kind === "filler") o.h = filler(ctx, o.lot, o);
@@ -740,38 +763,65 @@
   }
   const toWorld = (sx, sy) => [(sx - W / 2) / view.zoom + view.cx, (sy - Hh / 2) / view.zoom + view.cy];
   const toScreen = (wx, wy) => [(wx - view.cx) * view.zoom + W / 2, (wy - view.cy) * view.zoom + Hh / 2];
-  function hourNow() {
-    const c = S().city, C = LC.CONFIG.city;
-    return c.step * (24 / C.stepsPerDay) + U.clamp((Date.now() - c.last) / C.stepMs, 0, 1) * (24 / C.stepsPerDay);
-  }
-  function daylight(h) {
-    if (h >= 7 && h < 18) return 1;
-    if (h >= 21 || h < 4.5) return 0;
-    if (h >= 18) return 1 - (h - 18) / 3;
-    return (h - 4.5) / 2.5;
+  /** The city clock (smooth, shared with the top bar so the map never shows a different time). */
+  const hourNow = () => LC.Clock.hourF();
+  const CTm = () => LC.CityTime;
+  /* ---------- The city's rhythm: who is open, how busy, how many cars ---------- */
+  let TRAFFIC = 1, STREET = 1, NIGHTLIFE = 0, BUSY = {}, TK = "";
+  function updateTime(h, force) {
+    const ct = CTm(), day = LC.Clock.day(), key = Math.floor(h * 6) + ":" + day + ":" + SEASON;
+    if (key !== AK) { AK = key; ATM = ct.atmosphere(Math.floor(h * 6) / 6, SEASON); ccache.clear(); }
+    NIGHT = ATM.dark;
+    const tk = Math.floor(h * 4) + ":" + day;
+    if (tk === TK && !force) return;
+    TK = tk;
+    const wkend = ct.isWeekend(day);
+    TRAFFIC = U.clamp(0.22 + 0.85 * ct.footfall("commute", h) * (wkend ? 0.8 : 1) + 0.15 * ct.footfall("retail", h), 0.22, 1);
+    STREET = U.clamp(0.15 + 0.6 * Math.max(ct.footfall("retail", h), ct.footfall("dining", h)) * (wkend ? 1.15 : 1), 0.12, 1);
+    NIGHTLIFE = ct.footfall("nightlife", h) * ct.WEEK.nightlife[ct.weekday(day)];
+    BUSY = {};
+    for (const o of scene) {
+      if (o.kind !== "asset" && o.kind !== "vend") continue;
+      const a = o.a, t = Hd().TYPES[a.type], hr = ct.hoursOf(a), cur = ct.curveFor(a.type, a.place);
+      if (Hd().building(a)) { o.open = false; o.litk = 0; BUSY[a.uid] = 0; continue; }
+      if (t.kind === "business") {
+        o.open = ct.isOpenAt(hr, h) && !a.broken;
+        BUSY[a.uid] = o.open ? ct.footfall(cur, h, hr) * ct.weekFactor(a.type, a.place, day) : 0;
+        o.litk = o.open ? 1 : 0.1;
+        if (a.type === "hotel") { const ti = Hd().timeInfo(a); o.litk = ti ? ti.rooms / 120 * 1.25 : 0.8; o.open = true; }
+      } else {
+        const n = t.units ? (a.occ || 0) / t.units : a.tenant ? 1 : 0, home = ct.footfall("home", h);
+        if (a.type === "str") {
+          // booked tonight? decided by the day's booking chance, the same for every redraw
+          const booked = ((U.hash(a.uid + ":" + day) >>> 0) % 100) < Hd().strBookChance(a, day) * 100;
+          o.open = booked; o.litk = booked ? 0.5 + 0.6 * home : 0;
+        } else if (hr) { o.open = n > 0 && ct.isOpenAt(hr, h); o.litk = n * (o.open ? 1 : 0.15); }
+        else { o.open = n > 0; o.litk = n * (0.35 + 0.75 * home); }
+        BUSY[a.uid] = o.open ? (hr ? ct.footfall(cur, h, hr) : home) : 0;
+      }
+    }
   }
   function draw() {
     if (!ctx) return;
     const t0 = performance.now();
     if (dirty) buildScene();
     const h = hourNow();
-    NIGHT = 1 - daylight(h); NK = Math.round(NIGHT * 20);
     SEASON = Hd().seasonName(LC.Clock.day());
+    updateTime(h);
     LOD = view.zoom >= 0.5 ? 1 : 0;
-    // sky
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const sky = ctx.createLinearGradient(0, 0, 0, Hh);
-    sky.addColorStop(0, col("#3a6f96")); sky.addColorStop(1, col("#1f3f58"));
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, Hh);
+    drawSky(ctx, h);
     const z = view.zoom * DPR;
     ctxScale = { a: z, b: 0, c: 0, d: z, e: DPR * (W / 2 - view.cx * view.zoom), f: DPR * (Hh / 2 - view.cy * view.zoom) };
     ctx.setTransform(ctxScale.a, 0, 0, ctxScale.d, ctxScale.e, ctxScale.f);
     drawGround(ctx);
+    // streetlights stand on the pavement, so the buildings in front of them hide them
+    drawLamps(ctx);
     // visible area in world pixels
     const [vx0, vy0] = toWorld(-60, -60), [vx1, vy1] = toWorld(W + 60, Hh + 260);
     // dynamic things join the depth-sorted list
     const dyn = [];
-    cars.forEach((c) => { const [x, y] = carXY(c); dyn.push({ key: x + y + 0.2, car: c }); });
+    cars.forEach((c) => { if (c.g > TRAFFIC && !(c.night && NIGHTLIFE > 0.4)) return; const [x, y] = carXY(c); dyn.push({ key: x + y + 0.2, car: c }); });
     if (LOD && view.zoom >= 0.7) walkers.forEach((w) => { const p = walkerXY(w); if (p) dyn.push({ key: p[0] + p[1] + 0.25, w, p }); });
     dyn.sort((p, q) => p.key - q.key);
     let di = 0;
@@ -785,11 +835,42 @@
       if (isSel(o)) outline(ctx, o, "#f6dc8a", (2.2 + Math.sin(T * 4)) / view.zoom);
     }
     flushDyn(Infinity);
-    drawLamps(ctx);
     // screen-space labels on top
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawGlow(ctx);
     drawLabels(ctx);
     perf.ms = perf.ms * 0.95 + (performance.now() - t0) * 0.05; perf.n++;
+  }
+  /* ---------- Sky, sun, moon and stars (screen space, behind the city) ---------- */
+  const STARS = (() => { const r = U.seeded(31337), o = []; for (let i = 0; i < 90; i++) o.push([r(), r() * 0.75, r() < 0.15 ? 1.7 : 1, r() * 6.28]); return o; })();
+  let SKY = ATM;
+  const orbXY = (o) => [W * (0.08 + 0.84 * U.clamp(o.t, 0, 1)), Hh * (0.6 - 0.5 * o.alt)];
+  function drawSky(ctx, h) {
+    SKY = CTm().atmosphere(h, SEASON); // exact moment, so the sky and the sun glide
+    const g = ctx.createLinearGradient(0, 0, 0, Hh);
+    g.addColorStop(0, SKY.sky[0]); g.addColorStop(1, SKY.sky[1]);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hh);
+    if (SKY.stars > 0.02) {
+      ctx.fillStyle = "#ffffff";
+      for (const s of STARS) { ctx.globalAlpha = SKY.stars * (0.55 + 0.45 * Math.sin(T * 1.3 + s[3])); ctx.fillRect(s[0] * W, s[1] * Hh, s[2], s[2]); }
+      ctx.globalAlpha = 1;
+    }
+    const o = SKY.sun || SKY.moon;
+    if (!o) return;
+    const sun = !!SKY.sun, [x, y] = orbXY(o), r = sun ? 20 : 14;
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = sun ? 0.6 : 0.3; ctx.drawImage(glow(), x - r * 4, y - r * 4, r * 8, r * 8); ctx.restore();
+    ctx.fillStyle = sun ? (o.alt < 0.3 ? "#ffb070" : "#fff3c8") : "#eef1ff";
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+    if (!sun) { ctx.fillStyle = SKY.sky[0]; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(x + r * 0.5, y - r * 0.25, r * 0.86, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+  }
+  /** Warm light washing over the city at sunrise and sunset. */
+  function drawGlow(ctx) {
+    const g = SKY.glow; if (!g || g[3] < 0.02) return;
+    const o = SKY.sun || SKY.moon, x = o ? orbXY(o)[0] : W / 2;
+    const c = Math.round(g[0]) + "," + Math.round(g[1]) + "," + Math.round(g[2]);
+    const gr = ctx.createRadialGradient(x, Hh * 0.2, 0, x, Hh * 0.2, Math.max(W, Hh) * 1.05);
+    gr.addColorStop(0, "rgba(" + c + "," + (g[3] * 0.85).toFixed(3) + ")"); gr.addColorStop(1, "rgba(" + c + ",0)");
+    ctx.save(); ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = gr; ctx.fillRect(0, 0, W, Hh); ctx.restore();
   }
   function isSel(o) {
     if (!sel) return false;
@@ -835,6 +916,7 @@
       if (a.broken) pill(ctx, s[0], s[1] + bob, "! Repair", "#ff6b7d", "#2a0508");
       else if (a.till > 0 && view.zoom >= 0.45) pill(ctx, s[0], s[1] + bob, "$ " + U.fmtShort(a.till).replace("$", ""), "#d4af37", "#1a1406");
       else if (a.till < 0) pill(ctx, s[0], s[1] + bob, "Bills due", "#ff9f6b", "#2a1205");
+      else if (o.open === false && o.kind === "asset" && Hd().TYPES[a.type].kind === "business" && view.zoom >= 0.75) { const hr = CTm().hoursOf(a); pill(ctx, s[0], s[1], "Closed · opens " + CTm().fmt12(hr[0], true), "rgba(8,9,12,.72)", "#b9b3a5"); }
     }
     // effects: dust, sparkles
     const now = performance.now();
@@ -845,7 +927,19 @@
       else for (let i = 0; i < 12; i++) { const an = (i / 12) * 6.283 + k; ctx.fillStyle = "rgba(246,220,138," + (1 - k).toFixed(2) + ")"; const rr = k * 60 * Math.max(0.6, view.zoom); ctx.beginPath(); ctx.arc(s[0] + Math.cos(an) * rr, s[1] + Math.sin(an) * rr * 0.6 - k * 30, 2.5, 0, 6.283); ctx.fill(); }
     });
   }
-  function realTime(hours) { const s = Math.round((hours * LC.CONFIG.city.stepMs) / 1000); return s >= 60 ? Math.floor(s / 60) + "m " + String(s % 60).padStart(2, "0") + "s" : s + "s"; }
+  /** Real time for a number of city hours at the current clock speed ("1m 20s", or "paused"). */
+  function realTime(hours) { return LC.ClockUI ? LC.ClockUI.fmtDur(LC.ClockUI.realMs(hours)) : Math.round(hours * 10) + "s"; }
+  /* The clock chip on the map: same clock as the top bar, with speed controls close at hand */
+  let clockKey = "";
+  function paintClock(force) {
+    const host = el && U.$("[data-clock]", el); if (!host) return;
+    const t = LC.Clock.now(), key = t.time + t.speed + t.period;
+    if (key === clockKey && !force) return;
+    clockKey = key;
+    const night = t.period === "night" || (t.period === "evening" && t.h >= 19.5);
+    host.dataset.period = t.period;
+    host.innerHTML = '<span class="emp-sun ' + (night ? "moon" : "") + '"></span><div><small>' + t.date.dayShort + ", " + t.date.monthShort + " " + t.date.dom + " · " + Hd().seasonName(t.day) + '</small><b>' + t.time + ' <em class="tod-' + t.period + '">' + t.periodName + "</em></b></div>" + LC.ClockUI.speedSeg("small emp-speed");
+  }
   function frame(now) {
     if (!running) return;
     raf = requestAnimationFrame(frame);
@@ -854,6 +948,7 @@
     const dt = Math.min(0.1, (now - (lastT || now)) / 1000); lastT = now; lastFrame = now;
     T += dt; stepCars(dt);
     draw();
+    if (now - (frame.ck || 0) > 500) { frame.ck = now; paintClock(); }
   }
   let pending = false;
   function requestDraw() {
@@ -1019,6 +1114,7 @@
     U.$("[data-tabs]", el).onclick = (e) => { const b = e.target.closest("[data-tab]"); if (b) { sideTab = b.dataset.tab; paintSide(); } };
     U.$("[data-sidex]", el).onclick = () => { sideOpen = false; paintSide(); };
     U.$("[data-sidebtn]", el).onclick = () => { sideOpen = !sideOpen; paintSide(); };
+    LC.ClockUI.bindSpeed(U.$("[data-clock]", el));
     if (root.matchMedia && root.matchMedia("(max-width: 900px)").matches) sideOpen = false;
     if (root.ResizeObserver) new ResizeObserver(() => size()).observe(cv);
   }
@@ -1026,8 +1122,7 @@
     if (!el) return;
     const li = Hd().levelInfo(), next = li.next, prog = next ? Math.min(1, Math.min(li.nw / next.netWorth, next.assets ? li.n / next.assets : 1)) : 1;
     U.$("[data-level]", el).innerHTML = '<span class="emp-crest">' + ic("crown") + '</span><div><small>Empire level ' + (li.index + 1) + " · " + li.level.name + "</small><b>" + EM.STAGES[li.index] + '</b><i class="emp-bar"><i style="width:' + Math.round(prog * 100) + '%"></i></i></div>';
-    const h = hourNow(), night = daylight(h) < 0.5;
-    U.$("[data-clock]", el).innerHTML = '<span class="emp-sun ' + (night ? "moon" : "") + '"></span><div><small>' + Hd().seasonName(LC.Clock.day()) + "</small><b>" + LC.Clock.label() + "</b></div>";
+    paintClock(true);
     const till = H().assets.reduce((s, a) => s + a.till, 0);
     U.$("[data-collect]", el).innerHTML = "<div><small>Ready to collect</small><b class=\"" + (till < 0 ? "down" : "") + '">' + money(till) + '</b></div><button type="button" class="btn btn-gold btn-sm" data-collectall' + (till > 0 ? "" : " disabled") + ">" + ic("coins") + "Collect</button>";
     U.$("[data-collectall]", el).onclick = () => {
@@ -1108,7 +1203,7 @@
     const lot = a.lot ? EM.LOT[a.lot] : null, list = t.upgrades || t.renos || [];
     const max = a.type === "str" ? 4 : list.length, lv = a.type === "str" ? t.interiors.findIndex((x) => x.id === a.interior) * 2 : a.ups.length;
     const recent = a.log.slice(-7), avg = recent.length ? Math.round(recent.reduce((s, x) => s + x.r - x.e, 0) / recent.length) : null;
-    const building = Hd().building(a), bp = Hd().buildProgress(a);
+    const building = Hd().building(a), bp = Hd().buildProgress(a), ti = Hd().timeInfo(a);
     box.innerHTML = head("PROPERTY: " + U.esc(Hd().title(a)).toUpperCase(), t.name + " · " + where(Hd().placeName(a), d.name) + (lot ? " · lot " + lot.label : ""), '<span class="hd-st ' + st[0] + '">' + U.esc(st[1]) + "</span>", Hd().picture(a)) +
       (building ? '<div class="emp-build"><div class="bar"><i style="width:' + Math.round(bp.p * 100) + '%"></i></div><small>Opens in ' + U.plural(bp.left, "city hour") + " (about " + realTime(bp.left) + "). It earns nothing until then.</small></div>" : "") +
       '<div class="tk-break emp-rows">' +
@@ -1117,7 +1212,10 @@
       row("Daily revenue", money(es.rev)) + row("Daily expenses", money(es.exp)) +
       row("Net daily income", U.fmtSigned(es.net), es.net >= 0 ? "up" : "down") +
       (avg != null ? row("Last " + recent.length + " days, average", U.fmtSigned(avg) + " / day", avg >= 0 ? "up" : "down") : "") +
-      row("Status", building ? "Under construction" : a.broken ? "Out of order" : t.kind === "business" ? "Operating" : t.units ? a.occ + "/" + t.units + " leased" : a.type === "str" ? "Listed" : a.tenant ? "Leased" : "Vacant") +
+      row("Status", building ? "Under construction" : a.broken ? "Out of order" : t.kind === "business" ? (ti && !ti.open ? "Closed for now" : "Operating" + (ti && ti.busyText ? " · " + ti.busyText.toLowerCase() : "")) : t.units ? a.occ + "/" + t.units + " leased" : a.type === "str" ? "Listed" : a.tenant ? "Leased" : "Vacant") +
+      (ti && ti.hours ? row("Opening hours", '<span class="open-dot ' + (ti.open && !building ? "on" : "") + '"></span>' + ti.hoursText + "<small>" + (building ? "From opening day" : U.esc(ti.status)) + "</small>") : "") +
+      (ti && t.kind === "business" && !building ? row("Busiest", ti.peakText + (ti.week > 1.04 ? " <small>" + ti.weekday + "s +" + Math.round((ti.week - 1) * 100) + "%</small>" : ti.week < 0.96 ? " <small>" + ti.weekday + "s " + Math.round((ti.week - 1) * 100) + "%</small>" : "")) : "") +
+      (ti && ti.guestText && !building ? row(a.type === "hotel" || a.type === "str" ? "Tonight" : "Right now", "<small>" + U.esc(ti.guestText) + "</small>") : "") +
       row("Upgrade level", '<span class="emp-stars">' + "★".repeat(Math.min(lv, max)) + '<i>' + "★".repeat(Math.max(0, max - lv)) + "</i></span>") +
       (a.loan ? row("Loan left", money(a.loan), "down") : "") +
       row("Ready to collect", money(a.till), a.till < 0 ? "down" : "") + "</div>" +
@@ -1300,8 +1398,12 @@
   if (root.document && LC.Nav) {
     LC.Nav.register("empire", { render: (h) => shell(h), onShow, onHide, title: () => "My Empire" });
     LC.bus.on("holdings:changed", () => { dirty = true; if (el && el.offsetParent) paintAll(); });
-    LC.bus.on("city:tick", () => { checkBuilt(); if (el && el.offsetParent) { paintTop(); if (H().assets.some((a) => a.ready && Hd().building(a))) paintInfo(); requestDraw(); } });
+    LC.bus.on("city:tick", () => { checkBuilt(); if (el && el.offsetParent) { paintTop(); if ((sel && sel.kind === "asset") || H().assets.some((a) => a.ready && Hd().building(a))) paintInfo(); requestDraw(); } });
     LC.bus.on("city:caughtup", () => { checkBuilt(); dirty = true; });
+    LC.bus.on("city:speed", () => { paintClock(true); requestDraw(); });
+    LC.bus.on("holdings:changed", () => { TK = ""; });
+    // without the animation loop (reduced motion) the clock and the light still follow the time
+    setInterval(() => { if (!running && el && el.offsetParent) { paintClock(); requestDraw(); } }, 2000);
     LC.bus.on("balance", () => { if (el && el.offsetParent && sel && sel.kind !== "asset") paintInfo(); });
     document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (el && el.offsetParent) start(); });
     root.addEventListener("resize", () => { if (el && el.offsetParent) size(); });

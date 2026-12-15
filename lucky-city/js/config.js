@@ -17,7 +17,8 @@
     highBetConfirmRatio: 0.5, // ask before a single bet of 50%+ of the balance (if the setting is on)
 
     /* ---------- Daily login reward ---------- */
-    daily: { base: 200, perStreakDay: 50, maxStreak: 7 },
+    // the daily reward can be claimed once per city day (4 real minutes at normal speed)
+    daily: { base: 100, perStreakDay: 25, maxStreak: 7 },
 
     /* ---------- VIP tiers (by lifetime amount wagered) ---------- */
     vip: [

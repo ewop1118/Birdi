@@ -13,7 +13,8 @@
   const YEAR = 360; // city days in a city year (12 months of 30 days)
 
   /* ---------- Locations ---------- */
-  // traffic: how many customers; price: property price multiplier; rent: rent multiplier; app: extra yearly appreciation
+  // traffic: how many customers; price: property price multiplier; rent: rent multiplier; app: extra yearly appreciation;
+  // tourist: visitor demand; night: how lively late nights are (9 PM–5 AM), highest by the casino on the Boardwalk
   const SPOTS = {
     school: { name: "Lucky City High", traffic: 0.95, note: "Busy on weekdays, quiet in summer", summer: 0.6 },
     mall: { name: "Golden Mile Mall", traffic: 1.15, note: "Steady crowds, best at holidays" },
@@ -23,14 +24,14 @@
     station: { name: "Central Station", traffic: 1.25, note: "Huge foot traffic, more wear and tear", wear: 1.4 },
   };
   const AREAS = {
-    downtown: { name: "Downtown", traffic: 1.15, price: 1.35, rent: 1.3, app: 0.01, tourist: 1.25 },
-    oldtown: { name: "Old Town", traffic: 1.0, price: 1.1, rent: 1.08, app: 0.008, tourist: 1.35 },
-    lakeside: { name: "Lakeside", traffic: 0.95, price: 1.25, rent: 1.15, app: 0.012, tourist: 1.3 },
-    suburbs: { name: "Maple Suburbs", traffic: 0.9, price: 0.85, rent: 0.88, app: 0.0, tourist: 0.7 },
-    uni: { name: "University District", traffic: 1.1, price: 0.9, rent: 1.0, app: 0.004, tourist: 0.85 },
-    harbor: { name: "Harbor Boardwalk", traffic: 1.05, price: 1.15, rent: 1.12, app: 0.006, tourist: 1.4 },
-    highway: { name: "Route 7 Industrial Park", traffic: 1.2, price: 0.8, rent: 0.8, app: -0.004, tourist: 0.6 },
-    shopping: { name: "Golden Mile Shopping District", traffic: 1.2, price: 1.12, rent: 1.15, app: 0.006, tourist: 1.05 },
+    downtown: { name: "Downtown", traffic: 1.15, price: 1.35, rent: 1.3, app: 0.01, tourist: 1.25, night: 1.5 },
+    oldtown: { name: "Old Town", traffic: 1.0, price: 1.1, rent: 1.08, app: 0.008, tourist: 1.35, night: 1.2 },
+    lakeside: { name: "Lakeside", traffic: 0.95, price: 1.25, rent: 1.15, app: 0.012, tourist: 1.3, night: 1.0 },
+    suburbs: { name: "Maple Suburbs", traffic: 0.9, price: 0.85, rent: 0.88, app: 0.0, tourist: 0.7, night: 0.8 },
+    uni: { name: "University District", traffic: 1.1, price: 0.9, rent: 1.0, app: 0.004, tourist: 0.85, night: 1.3 },
+    harbor: { name: "Harbor Boardwalk", traffic: 1.05, price: 1.15, rent: 1.12, app: 0.006, tourist: 1.4, night: 1.9 },
+    highway: { name: "Route 7 Industrial Park", traffic: 1.2, price: 0.8, rent: 0.8, app: -0.004, tourist: 0.6, night: 0.9 },
+    shopping: { name: "Golden Mile Shopping District", traffic: 1.2, price: 1.12, rent: 1.15, app: 0.006, tourist: 1.05, night: 1.1 },
   };
 
   /* ---------- What you can own ---------- */
@@ -172,7 +173,11 @@
     premium: { name: "Premium prices", rev: 1.22, demand: 0.78 },
   };
 
-  /* ---------- Seasons ---------- */
+  /* ---------- Seasons, the week and opening hours ---------- */
+  const CT = () => LC.CityTime;
+  /** Effect of a business's opening hours on its sales and wages, relative to standard hours. */
+  function schedEffect(a) { return CT() && a.sched && a.sched !== "std" ? CT().scheduleEffect(a.type, a.sched, (AREAS[a.place] || {}).night || 1) : { sales: 1, cost: 0, extra: 0 }; }
+  const hoursOf = (a) => (CT() ? CT().hoursOf(a) : null);
   const month = (day) => Math.floor(((day - 1) % YEAR) / 30);
   const seasonName = (day) => ["Winter", "Winter", "Spring", "Spring", "Spring", "Summer", "Summer", "Summer", "Autumn", "Autumn", "Autumn", "Winter"][month(day)];
   /** Visitor demand for short-term rentals: peaks in summer and at the December holidays. */
@@ -185,6 +190,12 @@
     if (a.type === "carwash") f *= [0.8, 0.8, 1.0, 1.05, 1.15, 1.2, 1.2, 1.15, 1.05, 0.95, 0.85, 0.8][m];
     // hotels and restaurants follow the visitors: more so where tourists go
     if (t.tourism) f *= 1 + (tourism(day) - 1) * t.tourism * ((AREAS[a.place] || {}).tourist || 1) / 1.25;
+    // the city calendar: weekends, weekday offices and school days (averages out over a week)
+    if (CT() && t.kind === "business") {
+      f *= CT().weekFactor(a.type, a.place, day);
+      // longer opening hours catch more customers (more of them late at night near the casino)
+      f *= schedEffect(a).sales;
+    }
     return f;
   }
 
@@ -210,6 +221,8 @@
     if (t.kind === "business") {
       o.stock = fin(a.stock) ? U.clamp(a.stock, 0, 100) : 100;
       o.tier = PRICE_TIERS[a.tier] ? a.tier : "normal";
+      // opening hours: standard unless the owner chose longer ones
+      o.sched = CT() && CT().schedulesFor(a.type).includes(a.sched) ? a.sched : "std";
     } else {
       o.value = fin(a.value) && a.value > 0 ? a.value : o.cost;
       o.loan = fin(a.loan) ? Math.max(0, a.loan) : 0;
@@ -246,12 +259,14 @@
   const day = () => (LC.Clock ? LC.Clock.day() : 1);
   /** Absolute city hour: construction is timed in these. */
   function nowHour() { const c = S().city, per = LC.CONFIG.city.stepsPerDay; return c ? (c.day - 1) * per + c.step : 0; }
+  /** City hours since day 1, smooth between whole hours (for progress bars). */
+  const nowHourF = () => (LC.Clock && LC.Clock.absHour && S().city ? LC.Clock.absHour() : nowHour());
   const building = (a) => a.ready > nowHour();
   /** Construction progress 0..1 and city hours left. */
   function buildProgress(a) {
     if (!building(a)) return { p: 1, left: 0 };
     const total = Math.max(1, a.ready - (a.bstart || a.ready - TYPES[a.type].build));
-    return { p: U.clamp(1 - (a.ready - nowHour()) / total, 0, 1), left: a.ready - nowHour() };
+    return { p: U.clamp(1 - (a.ready - nowHourF()) / total, 0, 1), left: Math.max(0, a.ready - nowHourF()) };
   }
 
   /* ---------- Numbers for one asset ---------- */
@@ -282,7 +297,7 @@
   function rentIn(a) { const t = TYPES[a.type]; return t.units ? rent(a) * (a.occ || 0) / t.units : a.tenant ? rent(a) : 0; }
   function costsPerDay(a) {
     const t = TYPES[a.type];
-    if (t.kind === "business") return Math.max(0, t.fixed + upg(a, "fixed"));
+    if (t.kind === "business") return Math.max(0, t.fixed + upg(a, "fixed")) + schedEffect(a).cost;
     return Math.round((a.value * t.costPct * (1 + upg(a, "upkeep"))) / 30);
   }
   function interestPerDay(a) { return (a.loan || 0) * HC().loanRatePerDay; }
@@ -291,7 +306,9 @@
   function strBookChance(a, d) {
     const ar = AREAS[a.place], ratio = a.nightly / strMarketNightly(a);
     const rev = a.reviews >= 3 ? (a.rating - 3.5) * 0.18 : 0;
-    return U.clamp(0.62 * tourism(d) * (ar.tourist / 1.25) * Math.pow(ratio, -1.6) * (1 + rev) * (0.7 + 0.3 * (a.cond / 100)), 0.03, 0.97);
+    // guests book weekends (Friday and Saturday nights) more than weekdays
+    const wk = CT() ? CT().WEEK.hotel[CT().weekday(d)] : 1;
+    return U.clamp(0.62 * tourism(d) * wk * (ar.tourist / 1.25) * Math.pow(ratio, -1.6) * (1 + rev) * (0.7 + 0.3 * (a.cond / 100)), 0.03, 0.97);
   }
   /** Rough daily figures for planning (labelled as estimates in the UI). */
   function estimate(a) {
@@ -450,6 +467,12 @@
     a.interior = id; a.spent += cost; a.value *= 1 + 0.25 * (cost / a.value); a.nightly = Math.round(a.nightly * list[nx].mult / list[cur].mult);
     LC.Storage.save(); LC.bus.emit("holdings:changed", { kind: "upgrade", uid: a.uid }); return { ok: true, cost };
   }
+  /** Choose opening hours for a business ("std", "late" or "allday" where offered). */
+  function setSched(uid, sched) {
+    const a = findAsset(uid);
+    if (!a || !CT() || !CT().schedulesFor(a.type).includes(sched)) return { ok: false, reason: "Those hours aren't available here." };
+    a.sched = sched; LC.Storage.save(); LC.bus.emit("holdings:changed", { uid }); return { ok: true };
+  }
   function setTier(uid, tier) { const a = findAsset(uid); if (!PRICE_TIERS[tier]) return; a.tier = tier; LC.Storage.save(); }
   function setRent(uid, lvl) { const a = findAsset(uid); a.rentLvl = U.clamp(Math.round(lvl * 100) / 100, 0.7, 1.4); LC.Storage.save(); }
   function setNightly(uid, n) { const a = findAsset(uid); a.nightly = U.clamp(Math.round(n), 40, 900); LC.Storage.save(); }
@@ -597,11 +620,50 @@
     dash();
   }
   const money = (n) => U.fmt(Math.round(n));
+  const busyWord = (v) => (v <= 0 ? "Closed" : v < 0.2 ? "Quiet" : v < 0.5 ? "Steady" : v < 0.85 ? "Busy" : "Rush");
+  /** What the city clock means for one place right now: hours, open or closed, how busy, tonight's guests. */
+  function timeInfo(a) {
+    const ct = CT(); if (!ct || !LC.Clock) return null;
+    const t = TYPES[a.type], h = LC.Clock.hourF(), d = day(), hr = hoursOf(a), curve = ct.curveFor(a.type, a.place);
+    const wk = t.kind === "business" ? ct.weekFactor(a.type, a.place, d) : a.type === "str" ? ct.WEEK.hotel[ct.weekday(d)] : 1;
+    const st = ct.openStatus(hr, h), pk = ct.peak(curve, hr);
+    const o = { hours: hr, hoursText: hr ? ct.fmtHours(hr) : "", open: st.open && !(a.ready && building(a)), status: st.text, curve, week: wk, weekday: ct.date(d).dayName,
+      peakText: ct.fmt12(pk[0], true) + "–" + ct.fmt12(pk[1] % 24, true) };
+    o.busy = o.open ? ct.footfall(curve, h, hr) * (t.kind === "business" ? wk : 1) : 0;
+    o.busyText = t.kind === "business" ? (a.broken && o.open ? "Out of order" : busyWord(o.busy)) : "";
+    if (a.type === "hotel") {
+      const tier = PRICE_TIERS[a.tier] || PRICE_TIERS.normal;
+      o.rooms = Math.round(120 * U.clamp(0.62 * busyness(d, a) * tier.demand, 0.12, 0.98));
+      o.guestText = o.rooms + " of 120 rooms booked tonight · check-in from 3 PM, check-out by 11 AM";
+    } else if (a.type === "str") {
+      o.guestText = "Booking chance tonight " + Math.round(strBookChance(a, d) * 100) + "% · guests arrive 3 PM, leave by 11 AM";
+    } else if (t.kind === "property") {
+      const n = t.units ? a.occ || 0 : a.tenant ? 1 : 0, home = ct.footfall("home", h);
+      o.home = n * home;
+      o.guestText = t.units ? (n ? Math.round(n * home) + " of " + n + " leased " + t.unitWord + "s busy right now" : "No tenants yet") : n ? (home > 0.7 ? "Tenants are home" : "Tenants are out for the day") : "Vacant: lights off";
+      if (a.type === "office" || a.type === "commercial" || a.type === "mall" || a.type === "warehouse") o.guestText = (n ? (o.open ? "Open for business: " : "Closed for the night: ") + (t.units ? n + " " + t.unitWord + "s leased" : "tenant in place") : "No tenants yet") + (hr ? " · " + o.hoursText : "");
+    }
+    return o;
+  }
+  /** A 24-bar strip of customers by hour, with opening hours and the current hour marked. */
+  function hourStrip(a) {
+    const ct = CT(); if (!ct) return "";
+    const hr = hoursOf(a), c = ct.CURVES[ct.curveFor(a.type, a.place)], now = Math.floor(LC.Clock.hourF()), night = (AREAS[a.place] || {}).night || 1;
+    let mx = 0; const v = c.map((x, i) => { const y = x * (i >= 21 || i < 5 ? night : 1); mx = Math.max(mx, y); return y; });
+    return '<div class="hours-strip" role="img" aria-label="Customers by hour of the day">' + v.map((y, i) => '<i class="' + (ct.isOpenAt(hr, i + 0.5) ? "open" : "") + (i === now ? " now" : "") + '" style="--v:' + (mx ? Math.max(0.04, y / mx) : 0).toFixed(2) + '" title="' + ct.fmt12(i, true) + '"></i>').join("") + '</div><div class="hours-axis"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>';
+  }
   function statusOf(a) {
     const t = TYPES[a.type];
     if (a.ready && building(a)) { const bp = buildProgress(a); return ["warn", "Under construction · " + Math.round(bp.p * 100) + "% · " + U.plural(bp.left, "city hour") + " left"]; }
     if (a.broken) return ["bad", "Out of order"];
-    if (t.kind === "business") return a.stock < 20 ? ["warn", "Low stock"] : a.cond < 50 ? ["warn", "Needs maintenance"] : ["ok", "Running"];
+    if (t.kind === "business") {
+      if (a.stock < 20) return ["warn", "Low stock"];
+      if (a.cond < 50) return ["warn", "Needs maintenance"];
+      // the city clock: closed outside opening hours
+      const hr = hoursOf(a);
+      if (hr && LC.Clock && S().city && !CT().isOpenAt(hr, LC.Clock.hourF())) return ["ok", "Closed · opens " + CT().fmt12(hr[0], true)];
+      return ["ok", "Open"];
+    }
     if (a.type === "str") return a.cond < 50 ? ["warn", "Needs a refresh"] : ["ok", a.reviews ? a.rating.toFixed(1) + "★ · " + U.plural(a.reviews, "review") : "Listed"];
     if (t.units) return a.occ ? [a.occ >= t.units * 0.75 ? "ok" : "warn", a.occ + "/" + t.units + " " + t.unitWord + "s leased"] : ["warn", "Empty · " + a.vacant + "d"];
     return a.tenant ? ["ok", "Occupied · " + a.lease + "d lease left"] : ["warn", "Vacant " + a.vacant + "d"];
@@ -726,14 +788,21 @@
     if (t.kind === "business") {
       h += '<div class="hd-row"><div><b>Restock</b><small>Stock ' + Math.round(a.stock) + "% · it refills itself from earnings when very low</small></div><button type=\"button\" class=\"btn btn-ghost btn-sm\" data-act=\"restock\"" + (a.stock >= 99.5 ? " disabled" : "") + ">Restock " + U.fmt(restockCost(a)) + "</button></div>";
       h += '<div class="hd-row"><div><b>' + (a.broken ? "Repair" : "Maintenance") + "</b><small>" + (a.broken ? "Out of order: no sales until it's fixed" : "Condition " + Math.round(a.cond) + "%. Below 45% it can break down") + "</small></div><button type=\"button\" class=\"btn " + (a.broken ? "btn-gold" : "btn-ghost") + ' btn-sm" data-act="repair"' + (repairCost(a) ? "" : " disabled") + ">" + (a.broken ? "Repair " : "Service ") + U.fmt(repairCost(a)) + "</button></div>";
+      const ti = timeInfo(a), opts = CT() ? CT().schedulesFor(a.type) : [];
+      if (ti) {
+        h += '<div class="hd-row col"><div><b>Opening hours · ' + ti.hoursText + '</b><small><span class="open-dot ' + (ti.open ? "on" : "") + '"></span>' + ti.status + (ti.busyText && ti.open ? " · " + ti.busyText + " right now" : "") + ". Busiest " + ti.peakText + "." + (ti.week > 1.04 ? " " + ti.weekday + "s are busier than usual (+" + Math.round((ti.week - 1) * 100) + "%)." : ti.week < 0.96 ? " " + ti.weekday + "s are quieter (" + Math.round((ti.week - 1) * 100) + "%)." : "") + (ti.guestText ? " " + ti.guestText + "." : "") + "</small></div>" + hourStrip(a) +
+          (opts.length > 1 ? '<div class="seg" data-sched>' + opts.map((k) => { const H = CT().HOURS[a.type][k], fx = CT().scheduleEffect(a.type, k, AREAS[a.place].night); return '<button type="button" data-v="' + k + '" class="' + ((a.sched || "std") === k ? "on" : "") + '" title="' + CT().fmtHours(H) + (k === "std" ? "" : ": about " + U.fmtSigned(Math.round((fx.sales - 1) * 100)).replace("$", "") + "% customers, +" + U.fmt(fx.cost) + " a day in wages") + '">' + CT().SCHEDULES[k].name.replace(" hours", "") + "<small>" + CT().fmtHours(H) + "</small></button>"; }).join("") + "</div>" + '<small class="muted">Longer hours catch late customers but every extra hour costs staff wages. Late nights pay best near the casino.</small>' : "") + "</div>";
+      }
       h += '<div class="hd-row col"><div><b>Pricing</b><small>Higher prices earn more per sale but fewer people buy</small></div><div class="seg" data-tier>' + Object.keys(PRICE_TIERS).map((k) => '<button type="button" data-v="' + k + '" class="' + (a.tier === k ? "on" : "") + '">' + PRICE_TIERS[k].name.replace(" prices", "") + "</button>").join("") + "</div></div>";
     } else if (a.type === "str") {
       const mk = strMarketNightly(a);
       h += '<div class="hd-row col"><div><b>Nightly price</b><small>Similar places nearby: about ' + U.fmt(mk) + ". " + seasonName(day()) + " demand " + Math.round(tourism(day()) * 100) + "%. Booking chance tonight: <b data-bk>" + Math.round(strBookChance(a, day()) * 100) + '%</b></small></div><label class="lw-slider"><span>Price <b data-nv>' + U.fmt(a.nightly) + '</b></span><input type="range" min="' + Math.round(mk * 0.5) + '" max="' + Math.round(mk * 1.8) + '" step="5" value="' + a.nightly + '" data-nightly></label></div>';
+      const ti = timeInfo(a); if (ti) h += '<div class="hd-row"><div><b>Tonight</b><small>' + ti.guestText + "</small></div></div>";
       h += '<div class="hd-row"><div><b>Guest rating</b><small>' + (a.reviews ? a.rating.toFixed(2) + "★ from " + U.plural(a.reviews, "review") + " · " + U.plural(a.nights, "night") + " booked" : "No reviews yet") + ". Cleaning costs " + U.fmt(TYPES.str.clean) + " per booking.</small></div></div>";
       h += '<div class="hd-row"><div><b>Upkeep</b><small>Condition ' + Math.round(a.cond) + "%. Worn places get worse reviews</small></div><button type=\"button\" class=\"btn btn-ghost btn-sm\" data-act=\"repair\"" + (repairCost(a) ? "" : " disabled") + ">Refresh " + U.fmt(repairCost(a)) + "</button></div>";
     } else {
       h += '<div class="hd-row col"><div><b>Monthly rent' + (t.units ? " (whole building)" : "") + '</b><small>Market rent ' + U.fmt(marketRent(a)) + ". Higher rent: more income, longer to find tenants and less chance they renew</small></div><label class=\"lw-slider\"><span>Rent <b data-rv>" + U.fmt(rent(a)) + " (" + Math.round(a.rentLvl * 100) + '% of market)</b></span><input type="range" min="70" max="140" step="5" value="' + Math.round(a.rentLvl * 100) + '" data-rent></label></div>';
+      const ti = timeInfo(a); if (ti && ti.guestText) h += '<div class="hd-row"><div><b>Right now</b><small>' + ti.guestText + "</small></div></div>";
       if (t.units) h += '<div class="hd-row"><div><b>' + U.esc(t.unitWord.charAt(0).toUpperCase() + t.unitWord.slice(1)) + 's leased</b><small>' + a.occ + " of " + t.units + " leased. Each one pays " + U.fmt(rent(a) / t.units) + " a month; empty ones pay nothing</small></div></div>";
       else h += '<div class="hd-row"><div><b>Tenant</b><small>' + (a.tenant ? "Occupied · lease ends in " + U.plural(a.lease, "day") : "Vacant for " + U.plural(a.vacant, "day") + ". No rent until someone moves in") + "</small></div></div>";
       h += '<div class="hd-row"><div><b>Maintenance</b><small>Condition ' + Math.round(a.cond) + "%. Better kept places rent faster</small></div><button type=\"button\" class=\"btn btn-ghost btn-sm\" data-act=\"repair\"" + (repairCost(a) ? "" : " disabled") + ">Fix up " + U.fmt(repairCost(a)) + "</button></div>";
@@ -749,6 +818,7 @@
         else if (b.dataset.act === "loan") err(payLoan(a.uid, Number(U.$("[data-loanamt]", m).value) || 0));
       }
       const tb = e.target.closest("[data-tier] [data-v]"); if (tb) { setTier(a.uid, tb.dataset.v); paintManage(a); }
+      const sc = e.target.closest("[data-sched] [data-v]"); if (sc) { err(setSched(a.uid, sc.dataset.v)); }
     };
     const ni = U.$("[data-nightly]", m); if (ni) { ni.oninput = () => { setNightly(a.uid, Number(ni.value)); U.$("[data-nv]", m).textContent = U.fmt(a.nightly); U.$("[data-bk]", m).textContent = Math.round(strBookChance(a, day()) * 100) + "%"; }; ni.onchange = () => paintManage(a); }
     const ri = U.$("[data-rent]", m); if (ri) { ri.oninput = () => { setRent(a.uid, Number(ri.value) / 100); U.$("[data-rv]", m).textContent = U.fmt(rent(a)) + " (" + Math.round(a.rentLvl * 100) + "% of market)"; }; ri.onchange = () => paintManage(a); }
@@ -814,7 +884,7 @@
   }
 
   /* ---------- Wiring ---------- */
-  const Holdings = { TYPES, AREAS, SPOTS, PRICE_TIERS, ORDER, buy, sell, sellPreview, collect, collectAll, restock, repair, upgrade, setInterior, setTier, setRent, setNightly, payLoan, simDay, runDay, value, equity, estimate, levelInfo, unlocked, listPrice, buildPrice, marketRent, rent, rentIn, strBookChance, strMarketNightly, title, placeName, statusOf, picture, validAsset, tourism, seasonName, nowHour, building, buildProgress, find: findAsset };
+  const Holdings = { TYPES, AREAS, SPOTS, PRICE_TIERS, ORDER, buy, sell, sellPreview, collect, collectAll, restock, repair, upgrade, setInterior, setTier, setSched, timeInfo, hourStrip, setRent, setNightly, payLoan, simDay, runDay, value, equity, estimate, levelInfo, unlocked, listPrice, buildPrice, marketRent, rent, rentIn, strBookChance, strMarketNightly, title, placeName, statusOf, picture, validAsset, tourism, seasonName, nowHour, building, buildProgress, find: findAsset };
   LC.Holdings = Holdings;
   LC.Economy.registerAsset({ id: "business", label: "Businesses", value: () => H().assets.filter((a) => TYPES[a.type].kind === "business").reduce((s, a) => s + value(a) + a.till, 0) });
   LC.Economy.registerAsset({ id: "property", label: "Property", value: () => H().assets.filter((a) => TYPES[a.type].kind === "property").reduce((s, a) => s + value(a) + a.till, 0), debt: () => H().assets.reduce((s, a) => s + (a.loan || 0), 0) });

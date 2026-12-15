@@ -299,6 +299,7 @@ test("old job records keep their rank and bad fields are dropped", () => {
 
 /* ---------- Phase 3: stock exchange, sports, holdings ---------- */
 require(js("progression.js"));
+require(js("citytime.js"));
 require(js("clock.js"));
 const Market = require(js("market.js"));
 require(js("learn.js"));
@@ -594,6 +595,192 @@ test("many balls can be staged at once and each settles as a Plinko round", () =
 test("bad pending keys are dropped from a save", () => {
   const s = LC.Storage.validate({ active: { pending: { "plinko:ok1": { bet: 5, payout: 0 }, "hack:x": { bet: 5, payout: 9e9 }, "plinko:BAD KEY": { bet: 5, payout: 5 } } } });
   assert.deepStrictEqual(Object.keys(s.active.pending), ["plinko:ok1"]);
+});
+
+/* ---------- City clock and the time of day ---------- */
+console.log("City clock & time of day");
+const CT = LC.CityTime, Clock = LC.Clock;
+LC.Audio = LC.Audio || { play() {} };
+const addAsset = (o) => { const a = Hold.validAsset(Object.assign({ uid: "t" + Math.random().toString(36).slice(2, 8), no: 1, cond: 100 }, o)); LC.state.holdings.assets.push(a); return a; };
+const withNow = (t, fn) => { const real = Date.now; Date.now = () => t; try { return fn(); } finally { Date.now = real; } };
+
+test("the calendar starts on Monday, January 1 of Year 1", () => {
+  assert.strictEqual(CT.dateLong(1), "Monday, January 1, Year 1");
+  assert.strictEqual(CT.dateShort(8), "Mon, Jan 8");
+  assert.strictEqual(CT.date(31).monthName, "February");
+  assert.strictEqual(CT.date(31).dom, 1);
+  assert.strictEqual(CT.date(361).year, 2);
+  assert.strictEqual(CT.weekday(6), 5); assert.ok(CT.isWeekend(6) && CT.isWeekend(7) && !CT.isWeekend(8));
+  // months line up with the holdings seasons
+  assert.strictEqual(Hold.seasonName(1), "Winter"); assert.strictEqual(Hold.seasonName(CT.MONTH * 6 + 1), "Summer");
+});
+test("12-hour clock text and the four parts of the day", () => {
+  assert.strictEqual(CT.fmt12(0), "12:00 AM"); assert.strictEqual(CT.fmt12(12.5), "12:30 PM");
+  assert.strictEqual(CT.fmt12(23.999), "11:59 PM"); assert.strictEqual(CT.fmt12(7, true), "7 AM");
+  assert.strictEqual(CT.fmtHours([7, 22]), "7 AM–10 PM"); assert.strictEqual(CT.fmtHours([7, 24]), "7 AM–Midnight"); assert.strictEqual(CT.fmtHours([0, 24]), "Open 24 hours");
+  assert.deepStrictEqual([4.99, 5, 11.99, 12, 16.99, 17, 20.99, 21].map(CT.period), ["night", "morning", "morning", "afternoon", "afternoon", "evening", "evening", "night"]);
+});
+test("light changes smoothly through the whole day in every season", () => {
+  ["Winter", "Spring", "Summer", "Autumn"].forEach((s) => {
+    let prev = CT.atmosphere(0, s);
+    for (let h = 0.01; h < 24; h += 0.01) {
+      const a = CT.atmosphere(h, s);
+      for (let i = 0; i < 3; i++) assert.ok(Math.abs(a.mul[i] - prev.mul[i]) < 0.02, s + " jump at " + h.toFixed(2));
+      assert.ok(Math.abs(a.dark - prev.dark) < 0.02);
+      prev = a;
+    }
+    assert.strictEqual(CT.atmosphere(2, s).dark, 1); assert.strictEqual(CT.atmosphere(13, s).dark, 0);
+  });
+  assert.ok(CT.atmosphere(18.6).glow[3] > 0.2 && CT.atmosphere(13).glow[3] < 0.02, "sunset glows, noon doesn't");
+  assert.ok(CT.atmosphere(12).sun && !CT.atmosphere(12).moon && CT.atmosphere(1).moon && !CT.atmosphere(1).sun);
+  // summer days are longer than winter days
+  assert.ok(CT.atmosphere(19.3, "Summer").dark < CT.atmosphere(19.3, "Winter").dark);
+});
+test("weekly demand averages out, so weekly earnings are unchanged", () => {
+  Object.keys(CT.WEEK).forEach((k) => assert.ok(Math.abs(CT.WEEK[k].reduce((s, v) => s + v, 0) / 7 - 1) < 0.02, k));
+  Object.keys(CT.CURVES).forEach((k) => assert.strictEqual(CT.CURVES[k].length, 24, k));
+  assert.ok(CT.weekFactor("carwash", "suburbs", 6) > CT.weekFactor("carwash", "suburbs", 1), "Saturday car washes are busier");
+  assert.ok(CT.weekFactor("vending", "school", 6) < 0.2, "school is shut at the weekend");
+});
+test("opening hours: open, closed and overnight", () => {
+  const lw = { type: "laundromat", place: "suburbs", sched: "std" };
+  assert.deepStrictEqual(CT.hoursOf(lw), [7, 22]);
+  assert.ok(!CT.isOpenAt([7, 22], 6.99) && CT.isOpenAt([7, 22], 7) && CT.isOpenAt([7, 22], 21.99) && !CT.isOpenAt([7, 22], 22));
+  assert.ok(CT.isOpenAt([0, 24], 3.3));
+  assert.ok(!CT.isOpenAt(CT.hoursOf({ type: "vending", place: "school" }), 20), "school vending closes with the school");
+  assert.strictEqual(CT.hoursOf({ type: "rental", place: "suburbs" }), null);
+  assert.strictEqual(CT.footfall("dining", 3, [11, 22]), 0);
+  assert.ok(CT.footfall("dining", 12.5, [11, 22]) > CT.footfall("dining", 15, [11, 22]), "lunch rush");
+  assert.match(CT.openStatus([7, 22], 23).text, /Closed · opens 7 AM/);
+  assert.match(CT.openStatus([7, 22], 9).text, /closes 10 PM/);
+  const pk = CT.peak("dining", [11, 22]); assert.ok(pk[0] >= 17 && pk[0] <= 19, "dinner is the restaurant's peak");
+});
+test("longer hours win customers but cost wages, and pay best near the casino", () => {
+  assert.deepStrictEqual(CT.scheduleEffect("laundromat", "std", 1), { sales: 1, cost: 0, extra: 0 });
+  const late = CT.scheduleEffect("laundromat", "late", 1);
+  assert.ok(late.sales > 1 && late.sales < 1.15 && late.cost === 3 * CT.HOURS.laundromat.hourCost);
+  const sub = CT.scheduleEffect("restaurant", "allday", Hold.AREAS.suburbs.night), bw = CT.scheduleEffect("restaurant", "allday", Hold.AREAS.harbor.night);
+  assert.ok(bw.sales > sub.sales, "night life by the casino brings late customers");
+  assert.deepStrictEqual(CT.schedulesFor("carwash"), ["std", "late"]);
+  assert.deepStrictEqual(CT.schedulesFor("hotel"), ["std"]);
+});
+test("holdings: opening hours are saved, validated and change sales and wages", () => {
+  fresh(200000);
+  LC.state.holdings.assets = []; LC.state.city.day = 1;
+  const a = addAsset({ type: "laundromat", place: "downtown", stock: 100 });
+  assert.strictEqual(a.sched, "std");
+  const e0 = Hold.estimate(a);
+  assert.ok(Hold.setSched(a.uid, "allday").ok);
+  const e1 = Hold.estimate(a);
+  assert.ok(e1.rev > e0.rev && e1.exp > e0.exp, "24 hours: more sales, more wages");
+  assert.ok(!Hold.setSched(a.uid, "nonsense").ok);
+  const v = LC.Storage.validate(JSON.parse(JSON.stringify(LC.state)));
+  assert.strictEqual(v.holdings.assets[0].sched, "allday");
+  const bad = JSON.parse(JSON.stringify(LC.state)); bad.holdings.assets[0].sched = "<script>";
+  assert.strictEqual(LC.Storage.validate(bad).holdings.assets[0].sched, "std");
+  // old saves without opening hours run on standard hours
+  delete bad.holdings.assets[0].sched;
+  assert.strictEqual(LC.Storage.validate(bad).holdings.assets[0].sched, "std");
+  const ti = Hold.timeInfo(a); assert.ok(ti && ti.hoursText === "Open 24 hours" && ti.open);
+});
+test("hotels and short-term rentals follow the week", () => {
+  fresh(3000000); LC.state.holdings.assets = [];
+  const s = addAsset({ type: "str", place: "harbor", value: 400000, nightly: 220 });
+  s.nightly = Math.round(Hold.strMarketNightly(s) * 1.3);
+  assert.ok(Hold.strBookChance(s, 5) > Hold.strBookChance(s, 2), "Friday nights book better than Tuesdays");
+});
+test("clock: pause, 1× and 2× keep the exact time and save it", () => {
+  fresh(1000);
+  const c = LC.state.city; c.day = 3; c.step = 10; c.speed = 1;
+  const t0 = 1e12;
+  withNow(t0, () => { c.last = t0 - 5000; });
+  const h1 = withNow(t0, () => Clock.hourF());
+  assert.ok(Math.abs(h1 - 10.5) < 1e-9, "halfway through 10 AM: " + h1);
+  withNow(t0, () => Clock.setSpeed(0));
+  assert.ok(Clock.paused());
+  // an hour of real time later: nothing moved
+  assert.strictEqual(withNow(t0 + 3600e3, () => Clock.catchUp()), 0);
+  assert.ok(Math.abs(withNow(t0 + 3600e3, () => Clock.hourF()) - 10.5) < 1e-9);
+  assert.strictEqual(c.step, 10);
+  // the paused moment survives a save and load
+  const v = LC.Storage.validate(JSON.parse(JSON.stringify(LC.state)));
+  assert.strictEqual(v.city.speed, 0); assert.ok(Math.abs(v.city.frac - 0.5) < 1e-9);
+  // resume at 2×: the remaining half hour takes 2.5 s
+  withNow(t0 + 3600e3, () => Clock.setSpeed(2));
+  assert.ok(Math.abs(withNow(t0 + 3600e3, () => Clock.hourF()) - 10.5) < 1e-9, "no jump when the speed changes");
+  assert.strictEqual(withNow(t0 + 3600e3 + 2400, () => Clock.catchUp()), 0);
+  assert.strictEqual(withNow(t0 + 3600e3 + 2600, () => Clock.catchUp()), 1);
+  assert.strictEqual(c.step, 11);
+  assert.strictEqual(Clock.stepMs(), LC.CONFIG.city.stepMs / 2);
+  // bad saved values fall back to 1×
+  assert.strictEqual(LC.Storage.validate({ city: { speed: 7, frac: 3 } }).city.speed, 1);
+  assert.strictEqual(LC.Storage.validate({ city: { speed: 7, frac: 3 } }).city.frac, 0);
+  // an old save (no speed) runs at 1×
+  assert.strictEqual(LC.Storage.validate({ city: { day: 9, step: 3, last: 5 } }).city.speed, 1);
+});
+test("clock: time away counts at 1× even when playing at 2×", () => {
+  fresh(1000);
+  const c = LC.state.city; c.day = 1; c.step = 0; c.speed = 2; const t0 = 2e12; c.last = t0;
+  const n = withNow(t0 + LC.CONFIG.city.stepMs * 6 + 10, () => Clock.catchUp(true));
+  assert.strictEqual(n, 6, "6 real city hours away at 1× = 6 hours, not 12");
+  assert.strictEqual(c.step, 6);
+  assert.match(Clock.label(), /^Mon, Jan 1 · 6:00 AM$/);
+});
+test("daily reward: once per city day, streaks over days, missed days played through reset it", () => {
+  fresh(1000);
+  const d = LC.state.daily, c = LC.state.city; c.day = 4;
+  assert.ok(LC.Progress.dailyAvailable());
+  const a1 = LC.Progress.claimDaily(); assert.strictEqual(a1, LC.CONFIG.daily.base);
+  assert.ok(!LC.Progress.dailyAvailable());
+  assert.strictEqual(LC.Progress.claimDaily(), 0, "no second claim on the same city day");
+  // next city day: streak 2
+  c.day = 5; // (the clock's day hooks are tested below)
+  assert.ok(LC.Progress.dailyAvailable());
+  assert.strictEqual(LC.Progress.dailyPreview().streak, 2);
+  LC.Progress.claimDaily(); assert.strictEqual(d.streak, 2);
+  // away for a few days: the streak survives
+  c.day = 9; assert.strictEqual(LC.Progress.dailyPreview().streak, 3);
+  // but a day played through without claiming breaks it
+  d.broke = true; assert.strictEqual(LC.Progress.dailyPreview().streak, 1);
+});
+test("daily reward: the clock's day hook marks a missed day only if you were playing", () => {
+  fresh(1000);
+  LC.Progress.init();
+  const d = LC.state.daily, c = LC.state.city; c.day = 2; c.step = 23; d.cday = 1; d.streak = 3; d.live = 20;
+  Clock.advance(true); // day 3 starts; day 2 was played (20 live hours) but not claimed
+  assert.strictEqual(c.day, 3); assert.ok(d.broke); assert.strictEqual(d.live, 0);
+  d.broke = false; d.cday = 3; c.step = 23; d.live = 2;
+  Clock.advance(true); // day 4: day 3 was claimed
+  assert.ok(!d.broke);
+  d.cday = 3; c.step = 23; d.live = 3;
+  Clock.advance(true); // day 5: day 4 unclaimed but barely played (away) -> keeps the streak
+  assert.ok(!d.broke);
+});
+test("challenges last a city week and old real-date challenges carry over", () => {
+  fresh(1000);
+  const c = LC.state.city, d = LC.state.daily;
+  c.day = 1; const w1 = LC.Progress.ensureChallenges().map((x) => x.id).join();
+  c.day = 7; assert.strictEqual(LC.Progress.ensureChallenges().map((x) => x.id).join(), w1, "same week, same challenges");
+  c.day = 8; LC.Progress.ensureChallenges(); assert.strictEqual(d.challengeDay, "w2");
+  // a save from before the city calendar keeps today's challenges and their progress
+  d.challengeDay = LC.util.dayKey(); d.challenges = [{ id: "spins20", progress: 7, done: false, claimed: false }];
+  const kept = LC.Progress.ensureChallenges();
+  assert.strictEqual(kept[0].progress, 7); assert.strictEqual(d.challengeDay, "w2");
+});
+test("casino XP: Night Owl hours only change XP, never payouts", () => {
+  const xpAt = (day, step) => { fresh(5000); LC.state.city.day = day; LC.state.city.step = step; LC.state.city.last = 0; const r = LC.Economy.settle("dice", 100, 0, ""); return r; };
+  const noon = xpAt(1, 12), late = xpAt(1, 23), fri = xpAt(5, 23);
+  assert.strictEqual(noon.xpMult, 1); assert.strictEqual(late.xpMult, 1.25); assert.strictEqual(fri.xpMult, 1.5);
+  assert.ok(late.xp > noon.xp && fri.xp > late.xp);
+  assert.strictEqual(late.payout, noon.payout);
+  // Saturday 1 AM still counts as Friday night
+  assert.strictEqual(CT.casinoXp(6, 1), 1.5); assert.strictEqual(CT.casinoXp(7, 1), 1.5); assert.strictEqual(CT.casinoXp(1, 1), 1.25);
+});
+test("jobs: rush-hour and night shifts pay extra at the right time", () => {
+  assert.strictEqual(CT.shiftBonus("rush", 1, 8), 0.2); assert.strictEqual(CT.shiftBonus("rush", 1, 15), 0);
+  assert.strictEqual(CT.shiftBonus("night", 1, 23), 0.25); assert.strictEqual(CT.shiftBonus("night", 1, 12), 0);
+  assert.strictEqual(CT.shiftBonus("regular", 1, 8), 0);
+  const ev = CT.upcoming(1, 10, 3); assert.ok(ev.length === 3 && ev.every((x, i) => i === 0 || x.in >= ev[i - 1].in));
 });
 
 console.log("\n" + passed + " passed, " + failed + " failed");

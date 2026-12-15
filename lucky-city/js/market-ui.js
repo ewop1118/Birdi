@@ -402,8 +402,8 @@
   function countdown() {
     if (!el || LC.Nav.current() !== "lcx") return;
     const n = U.$("[data-next]", el); if (!n) return;
-    const ms = LC.Clock.msToNext(), tot = LC.CONFIG.city.stepMs;
-    n.style.transform = "scaleX(" + (1 - ms / tot).toFixed(3) + ")";
+    n.style.transform = "scaleX(" + LC.Clock.frac().toFixed(3) + ")";
+    n.parentNode.title = LC.Clock.paused() ? "The city clock is paused, so prices are holding still" : "Prices update every city hour";
   }
 
   LC.MarketUI = { logo, tradePanel, txHtml, SHADE, pctTxt, cls, shTxt, newsItem };

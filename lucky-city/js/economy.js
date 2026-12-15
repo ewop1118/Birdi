@@ -123,9 +123,12 @@
       const X = C().xp;
       let xp = Math.round(LC.util.clamp(bet * X.perDollarWagered, X.minPerRound, X.maxPerRound));
       if (net > 0) xp += X.winBonus;
+      // Night Owl hours on the city clock: more XP late at night (never different odds or payouts)
+      const xpMult = LC.CityTime && LC.Clock && st.city ? LC.CityTime.casinoXp(LC.Clock.day(), LC.Clock.hourF()) : 1;
+      if (xpMult > 1) xp = Math.round(xp * xpMult);
 
       LC.Storage.save();
-      const result = { game, bet, payout, net, detail, tags: tags || [], tier };
+      const result = { game, bet, payout, net, detail, tags: tags || [], tier, xp, xpMult };
       LC.bus.emit("balance", { delta: payout, reason: "payout" });
       LC.bus.emit("round", result);
       if (LC.Progress) LC.Progress.addXP(xp);

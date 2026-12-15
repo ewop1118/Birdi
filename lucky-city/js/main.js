@@ -44,6 +44,7 @@
     // The city clock: the stock market and holdings catch up on time missed while away
     let away = 0;
     try { away = LC.Clock.start(); } catch (e) { console.error(e); }
+    try { LC.ClockUI.init(); } catch (e) { console.error(e); }
 
     LC.bus.on("balance", () => LC.UI.renderBalance());
     ["xp", "levelup", "profile", "achievement"].forEach((e) => LC.bus.on(e, App.renderChrome));

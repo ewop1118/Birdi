@@ -146,3 +146,12 @@
   .emp-fin .stat-grid { grid-template-columns: 1fr 1fr; }
 }
 .emp-sidebtn.on { visibility: hidden; }
+
+/* City clock on the map: time of day and speed controls */
+.emp-clock b em { font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-left: 4px; }
+.emp-speed { margin-left: 4px; padding: 3px; }
+.emp-speed button { padding: 4px 8px; font-size: 11px; min-width: 0; }
+.emp-speed button .ic { width: 12px; height: 12px; }
+.emp-speed button:first-child { font-size: 0; gap: 0; }
+.emp-speed button:first-child .ic { width: 13px; height: 13px; }
+.emp-rows small .open-dot { vertical-align: 0; }

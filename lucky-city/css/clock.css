@@ -1,0 +1,138 @@
+/* Lucky City · clock.css
+   The city clock: top-bar chip and popover, the lobby City Clock card, time-of-day badges,
+   opening-hours strips and the casino Night Owl banner. Sky colours come from js/citytime.js
+   as custom properties (--sky0, --sky1, --ox, --oy), so the CSS never needs to know the time. */
+
+:root { --tod-sky0: #4f97de; --tod-sky1: #b8def8; --tod-morning: #f6b26b; --tod-afternoon: #f2d36b; --tod-evening: #ef7a6a; --tod-night: #8f9bff; }
+
+/* a thin strip of today's sky under the top bar, on every page */
+.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--tod-sky0), var(--tod-sky1), var(--tod-sky0)); opacity: .55; transition: background 1s linear; pointer-events: none; }
+
+/* ---------- Top bar chip ---------- */
+.city-clock {
+  display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 12px 0 6px; border-radius: 999px; cursor: pointer; color: var(--text);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); border: 1px solid var(--line-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  font: inherit; transition: border-color .2s, box-shadow .2s;
+}
+.city-clock:hover, .city-clock[aria-expanded="true"] { border-color: rgba(246, 220, 138, .45); box-shadow: 0 0 0 3px rgba(212, 175, 55, .12); }
+.city-clock:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.cc-sky { position: relative; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; flex: none; background: linear-gradient(180deg, var(--sky0, #4f97de), var(--sky1, #b8def8)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.cc-orb { position: absolute; left: calc(var(--ox, .5) * 100%); top: calc(var(--oy, .4) * 100%); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #ffe08a; box-shadow: 0 0 8px 2px rgba(255, 208, 102, .8); transition: left 1s linear, top 1s linear; }
+.moon .cc-orb, .moon .cy-orb { background: #eef1ff; box-shadow: inset -3px -1px 0 0 #b9c2e6, 0 0 8px 1px rgba(200, 210, 255, .55); }
+.cc-hill { position: absolute; left: -10%; right: -10%; bottom: -55%; height: 80%; border-radius: 50%; background: rgba(8, 12, 24, .72); }
+.cc-text { display: grid; line-height: 1.1; text-align: left; }
+.cc-time { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--champagne); white-space: nowrap; min-width: 62px; }
+.cc-date { font-size: 11px; color: var(--text-3); font-weight: 700; white-space: nowrap; }
+.cc-period { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, .06); color: var(--tod-afternoon); }
+.city-clock[data-period="morning"] .cc-period { color: var(--tod-morning); }
+.city-clock[data-period="evening"] .cc-period { color: var(--tod-evening); }
+.city-clock[data-period="night"] .cc-period { color: var(--tod-night); }
+.cc-flag { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; color: var(--gold-hi); }
+.cc-flag .ic { width: 14px; height: 14px; }
+.city-clock.paused .cc-time { color: var(--text-2); }
+.city-clock.paused .cc-orb { animation: cc-blink 1.4s steps(2) infinite; }
+@keyframes cc-blink { 50% { opacity: .35; } }
+
+/* ---------- Popover ---------- */
+.cc-pop { position: fixed; z-index: 60; padding: 18px; display: grid; gap: 10px; max-height: calc(100vh - 90px); overflow: auto; background: rgba(16, 18, 24, .97); box-shadow: var(--shadow); animation: cc-in .16s var(--ease, ease-out); }
+@keyframes cc-in { from { opacity: 0; transform: translateY(-6px); } }
+.cc-pop-head p { margin: 4px 0 0; color: var(--text-2); font-size: 13px; }
+.cc-pop-time { display: block; font: 800 34px/1.1 var(--font); color: var(--champagne); font-variant-numeric: tabular-nums; margin: 2px 0 6px; }
+.cc-pop-period { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .07); }
+.cc-pop-period::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.tod-morning { color: var(--tod-morning); } .tod-afternoon { color: var(--tod-afternoon); } .tod-evening { color: var(--tod-evening); } .tod-night { color: var(--tod-night); }
+.cc-daybar { position: relative; height: 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); margin-top: 4px; }
+.cc-daybar i { position: absolute; top: -4px; bottom: -4px; width: 4px; margin-left: -2px; border-radius: 2px; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, .8); transition: left 1s linear; }
+.hours-axis { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-3); font-weight: 700; margin-top: 3px; }
+.cc-h4 { margin: 6px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--text-3); }
+.cc-speed { align-self: start; }
+.cc-speed button { display: inline-flex; align-items: center; gap: 5px; min-width: 52px; justify-content: center; }
+.cc-speed .ic { width: 14px; height: 14px; }
+.cc-events { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cc-events li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: var(--r-sm); background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
+.cc-events li.on { border-color: rgba(246, 220, 138, .35); background: rgba(212, 175, 55, .08); }
+.cc-events b { font-size: 13px; display: block; }
+.cc-events small { font-size: 11.5px; color: var(--text-3); display: block; }
+.cc-events em { font-style: normal; font-size: 12px; font-weight: 800; color: var(--champagne); text-align: right; white-space: nowrap; }
+.cc-events li.on em { color: var(--gold-hi); }
+.cc-ev-ic { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .06); color: var(--gold-hi); }
+.cc-ev-ic .ic { width: 16px; height: 16px; }
+.cc-pop-foot { display: grid; gap: 6px; }
+.cc-pop-foot a, .cy-places { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: var(--r-sm); background: rgba(255, 255, 255, .04); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.cc-pop-foot a:hover, .cy-places:hover { border-color: rgba(246, 220, 138, .35); }
+.cc-pop-foot b, .cy-places b { display: block; font-size: 13px; }
+.cc-pop-foot small, .cy-places small { display: block; font-size: 11.5px; color: var(--text-3); }
+.cc-pop-foot .ic, .cy-places .ic { width: 18px; height: 18px; color: var(--gold-hi); flex: none; }
+.cy-places > .ic:last-child { margin-left: auto; color: var(--text-3); }
+
+/* ---------- Lobby: City Clock card ---------- */
+.city-card { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; min-height: 230px; }
+.cy-sky { position: absolute; inset: 0; background: linear-gradient(180deg, var(--sky0), var(--sky1)); transition: background 1s linear; }
+.cy-sky::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 70% at calc(var(--ox, .5) * 100%) 100%, var(--glow, transparent), transparent 70%), linear-gradient(90deg, rgba(8, 9, 12, .66) 0%, rgba(8, 9, 12, .3) 48%, rgba(8, 9, 12, .6) 100%); }
+.cy-orb { position: absolute; left: calc(var(--ox, .5) * 100%); top: calc(var(--oy, .4) * 100%); width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #ffe08a; box-shadow: 0 0 40px 12px rgba(255, 208, 102, .55); transition: left 1s linear, top 1s linear; }
+.moon .cy-orb { box-shadow: inset -9px -3px 0 0 #b9c2e6, 0 0 30px 6px rgba(200, 210, 255, .35); }
+.cy-stars { position: absolute; inset: 0 0 40% 0; opacity: calc((var(--dark, 0) - .55) * 2.2); background-image: radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 28% 12%, #fff, transparent), radial-gradient(1.5px 1.5px at 44% 30%, #fff, transparent), radial-gradient(1px 1px at 61% 16%, #fff, transparent), radial-gradient(1px 1px at 77% 34%, #fff, transparent), radial-gradient(1.5px 1.5px at 88% 10%, #fff, transparent), radial-gradient(1px 1px at 36% 44%, #fff, transparent), radial-gradient(1px 1px at 69% 48%, #fff, transparent), radial-gradient(1px 1px at 5% 50%, #fff, transparent), radial-gradient(1px 1px at 95% 40%, #fff, transparent); }
+.cy-skyline { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; opacity: .9; display: flex; align-items: flex-end; gap: 3px; padding: 0 2%; }
+.cy-skyline b { flex: var(--w) 1 0; height: calc(var(--h) * .6px); background: rgb(calc(18 + 70 * (1 - var(--dark, 0))), calc(20 + 70 * (1 - var(--dark, 0))), calc(34 + 70 * (1 - var(--dark, 0)))); border-radius: 2px 2px 0 0; position: relative; transition: background 1s linear; }
+.cy-skyline b::after { content: ""; position: absolute; inset: 8px 3px 6px; opacity: calc((var(--dark, 0) - .3) * 1.5); background-image: radial-gradient(circle, rgba(255, 214, 130, .95) 1px, transparent 1.6px); background-size: 6px 8px; transition: opacity 1s linear; }
+.cy-main, .cy-side { position: relative; padding: 22px 24px 30px; display: grid; gap: 6px; align-content: start; }
+.cy-main .eyebrow { display: inline-flex; align-items: center; gap: 6px; }
+.cy-main .eyebrow .ic { width: 14px; height: 14px; }
+.cy-time { font: 800 clamp(38px, 6vw, 54px)/1 var(--font); color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 18px rgba(0, 0, 0, .5); }
+.cy-date { font-weight: 700; color: var(--champagne); font-size: 15px; }
+.cy-main .cc-pop-period { justify-self: start; }
+.cy-main p { margin: 0; max-width: 36ch; color: rgba(244, 239, 227, .82); text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.cy-date, .cy-main .eyebrow { text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.cy-speed { background: rgba(8, 9, 12, .6); }
+.cy-speed { margin-top: 6px; }
+.cy-side .cc-events li { background: rgba(8, 9, 12, .55); }
+.cy-side .cy-places { background: rgba(8, 9, 12, .55); margin-top: 6px; }
+
+/* ---------- Opening hours ---------- */
+.hours-strip { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 44px; margin-top: 8px; padding: 4px; border-radius: 8px; background: rgba(0, 0, 0, .25); }
+.hours-strip i { height: calc(var(--v) * 100%); min-height: 2px; border-radius: 2px 2px 0 0; background: rgba(255, 255, 255, .14); }
+.hours-strip i.open { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); opacity: .75; }
+.hours-strip i.now { opacity: 1; box-shadow: 0 0 0 1px #fff, 0 0 10px rgba(255, 255, 255, .6); }
+.hours-strip i.now:not(.open) { background: #fff; opacity: .5; }
+.open-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--neg); vertical-align: 1px; }
+.open-dot.on { background: var(--pos); box-shadow: 0 0 8px var(--pos); }
+[data-sched] { margin-top: 8px; }
+[data-sched] button { display: grid; line-height: 1.15; text-align: center; }
+[data-sched] button small { font-size: 10.5px; font-weight: 600; opacity: .8; }
+
+/* ---------- Jobs and casino ---------- */
+.job-clock { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; font-size: 13px; color: var(--text-2); }
+.job-clock b { color: var(--champagne); }
+.tod { width: 10px; height: 10px; border-radius: 50%; background: var(--tod-afternoon); box-shadow: 0 0 8px currentColor; }
+.tod-morning.tod, .tod.tod-morning { background: var(--tod-morning); }
+.tod.tod-evening { background: var(--tod-evening); }
+.tod.tod-night { background: var(--tod-night); }
+.sc-bonus { margin-left: auto; margin-right: 6px; font-size: 11px; font-weight: 800; color: var(--on-gold); background: linear-gradient(180deg, var(--gold-hi), var(--gold)); padding: 2px 8px; border-radius: 999px; }
+.casino-clock { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-color: var(--line-2); }
+.casino-clock > .ic { width: 28px; height: 28px; color: var(--tod-night); flex: none; }
+.casino-clock b { display: block; }
+.casino-clock span { display: block; font-size: 13px; color: var(--text-2); }
+.casino-clock.live { border-color: rgba(143, 155, 255, .5); background: linear-gradient(90deg, rgba(60, 50, 140, .35), rgba(255, 79, 154, .12)); box-shadow: 0 0 30px rgba(120, 110, 255, .18); }
+.casino-clock.live > .ic { color: var(--gold-hi); filter: drop-shadow(0 0 8px rgba(246, 220, 138, .7)); }
+
+@media (max-width: 900px) {
+  .city-card { grid-template-columns: 1fr; }
+  .cy-side { padding-top: 0; }
+  .cy-sky::after { background: radial-gradient(120% 70% at calc(var(--ox, .5) * 100%) 100%, var(--glow, transparent), transparent 70%), linear-gradient(180deg, rgba(8, 9, 12, .45), rgba(8, 9, 12, .85)); }
+}
+@media (max-width: 1100px) { .cc-period { display: none; } }
+@media (max-width: 640px) {
+  .city-clock { height: 38px; padding: 0 9px 0 4px; gap: 6px; }
+  .cc-date { display: none; }
+  .cc-time { font-size: 13.5px; min-width: 0; }
+  .cc-sky { width: 28px; height: 28px; }
+}
+@media (max-width: 420px) {
+  .level-chip { display: none; }
+  .topbar-right { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-orb, .cy-orb, .cc-daybar i, .cy-sky, .cy-skyline b, .cy-skyline b::after { transition: none; }
+  .city-clock.paused .cc-orb { animation: none; }
+}
+.reduce-motion .cc-orb, .reduce-motion .cy-orb, .reduce-motion .cc-daybar i { transition: none; }

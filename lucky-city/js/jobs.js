@@ -13,6 +13,17 @@
   const record = (id) => S().jobs.records[id] || blank();
   const isOpen = (job) => LC.Progress.level() >= (job.unlock.level || 1);
   const shiftDef = (id) => C().shiftTypes.find((t) => t.id === id) || C().shiftTypes[0];
+  /** Time-of-day pay bonus for a shift type on the city clock right now (rush hours, graveyard shift). */
+  const timeBonus = (typeId) => (LC.CityTime && LC.Clock && S().city ? LC.CityTime.shiftBonus(typeId, LC.Clock.day(), LC.Clock.hourF()) : 0);
+  /** One line about how the city clock affects shift pay right now. */
+  function clockNote() {
+    if (!LC.CityTime || !LC.Clock) return "";
+    const n = LC.Clock.now(), CT = LC.CityTime, rush = CT.EVENTS.find((e) => e.id === "rush"), grave = CT.EVENTS.find((e) => e.id === "graveyard");
+    const on = rush.on(n.day, n.h) ? "Rush hour is on: rush-hour shifts pay +20%." : grave.on(n.day, n.h) ? "It's the graveyard shift: night shifts pay +25%." : "";
+    const nr = CT.nextStart(rush, n.day, n.h), ng = CT.nextStart(grave, n.day, n.h);
+    const next = !on ? "Next bonus: " + (nr <= ng ? "rush hour at " + CT.fmt12(n.h + nr) : "graveyard shift at " + CT.fmt12(n.h + ng)) + "." : "";
+    return '<p class="job-clock"><span class="tod tod-' + n.period + '"></span><b>' + n.time + "</b> · " + n.dateShort + ". " + on + " " + next + "</p>";
+  }
 
   /** Career rank for a job: index 0..4, its title, pay multiplier and progress to the next one. */
   function rankInfo(id, xp) {
@@ -91,9 +102,9 @@
   function shiftCards(j, ri) {
     return C().shiftTypes.map((t) => {
       const open = ri.index >= t.rank;
-      const lo = Math.round(j.minPay * ri.mult * t.pay), hi = Math.round(j.maxPay * ri.mult * t.pay);
+      const tb = timeBonus(t.id), lo = Math.round(j.minPay * ri.mult * t.pay * (1 + tb)), hi = Math.round(j.maxPay * ri.mult * t.pay * (1 + tb));
       return '<div class="shift-card' + (open ? "" : " locked") + '" data-type="' + t.id + '">' +
-        '<div class="sc-top"><b>' + t.name + "</b>" + (t.difficulty ? '<span class="sc-diff">' + "●".repeat(t.difficulty + 1) + "</span>" : '<span class="sc-diff">●</span>') + "</div>" +
+        '<div class="sc-top"><b>' + t.name + "</b>" + (tb ? '<span class="sc-bonus">+' + Math.round(tb * 100) + "% now</span>" : "") + (t.difficulty ? '<span class="sc-diff">' + "●".repeat(t.difficulty + 1) + "</span>" : '<span class="sc-diff">●</span>') + "</div>" +
         "<p>" + t.desc + "</p>" +
         '<div class="sc-pay">' + U.fmt(lo) + "–" + U.fmt(hi) + "<small> · " + j.seconds + "s · ×" + t.xp + " job XP</small></div>" +
         (open ? '<a class="btn btn-gold btn-sm" href="#/work/' + j.id + "/" + t.id + '">Start ' + t.name.toLowerCase() + "</a>" : '<div class="jc-lock">' + LC.UI.icon("lock") + "Unlocks at " + j.ranks[t.rank] + "</div>") +
@@ -126,7 +137,7 @@
         '<div class="promo"><div class="promo-top"><span>' + (ri.next ? "Next promotion: <b>" + ri.next.name + "</b> (+" + Math.round((ri.next.mult / ri.mult - 1) * 100) + "% pay)" : "Top of the ladder. You run the place.") + "</span><span>" + (ri.next ? U.num(ri.xp) + " / " + U.num(ri.next.xp) + " job XP" : U.num(ri.xp) + " job XP") + '</span></div><div class="bar"><i style="width:' + Math.round(ri.pct * 100) + '%"></i></div></div>' +
         '<div class="cr-stats">' + LC.UI.stat("Hourly wage", U.fmtCents(hourly) + "/hr") + LC.UI.stat("Wages at this job", U.fmt(rec.earned)) + LC.UI.stat("Best shift score", rec.bestScore ? U.num(rec.bestScore) : "–") +
         LC.UI.stat("Best rating", rec.shifts ? grade(rec.best) + " · " + U.pct(rec.best) : "–") + LC.UI.stat("Shifts worked", rec.shifts) + LC.UI.stat("Career goals", goalsDone + " / " + GOALS[cur.id].length) + "</div>" +
-        '<h4 class="cr-sub">' + LC.UI.icon("clock") + 'Available shifts</h4><div class="shift-cards">' + shiftCards(cur, ri) + "</div>" +
+        '<h4 class="cr-sub">' + LC.UI.icon("clock") + 'Available shifts</h4>' + clockNote() + '<div class="shift-cards">' + shiftCards(cur, ri) + "</div>" +
         '<h4 class="cr-sub">' + LC.UI.icon("target") + "Career goals</h4>" + goalList(cur, rec, ri) +
         "</section>";
     }
@@ -216,13 +227,14 @@
     let type = shiftDef(params[1] || S().jobs.shiftType);
     if (ri.index < type.rank) type = C().shiftTypes[0];
     const paint = () => {
-      const mult = ri.mult * type.pay;
+      const tb = timeBonus(type.id), mult = ri.mult * type.pay * (1 + tb);
       const lo = Math.round(j.minPay * mult), hi = Math.round(j.maxPay * mult);
       el.innerHTML = '<div class="page work-page">' +
         '<div class="work-brief panel">' +
         '<div class="wb-head"><div class="jc-icon big">' + jobIcon(id) + '</div><div><span class="eyebrow">' + j.employer + "</span><h2>" + j.title + "</h2><p>" + ri.name + " · Shift " + (rec.shifts + 1) + "</p></div></div>" +
         '<div class="wb-types seg" role="radiogroup" aria-label="Shift type">' + C().shiftTypes.map((t) => '<button type="button" role="radio" data-t="' + t.id + '" class="' + (t.id === type.id ? "on" : "") + '" aria-checked="' + (t.id === type.id) + '"' + (ri.index < t.rank ? " disabled title=\"Unlocks at " + j.ranks[t.rank] + '"' : "") + ">" + (ri.index < t.rank ? LC.UI.icon("lock") : "") + t.name + "</button>").join("") + "</div>" +
         '<div class="wb-grid">' + LC.UI.stat("Shift length", j.seconds + " sec") + LC.UI.stat("Hourly wage", U.fmtCents(lo / C().shiftHours) + "/hr") + LC.UI.stat("Pay range", U.fmt(lo) + "–" + U.fmt(hi)) + LC.UI.stat("Your best", rec.shifts ? grade(rec.best) + " · " + U.num(rec.bestScore) + " pts" : "–") + "</div>" +
+        clockNote() +
         '<div class="wb-how"><h4>' + LC.UI.icon("info") + "How to work this shift</h4><p>" + j.how + "</p>" + (type.difficulty ? '<p class="muted small">' + type.name + ": " + type.desc + " Expect a faster pace and trickier requests.</p>" : "") + "</div>" +
         '<div class="wb-actions"><a href="#/jobs" class="btn btn-ghost">Back to office</a><button type="button" class="btn btn-gold btn-lg" data-clockin>Clock in</button></div>' +
         "</div></div>";
@@ -242,7 +254,8 @@
     const page = U.$(".work-page", el);
     page.innerHTML = '<div class="shift panel"><div class="shift-hud"><div class="sh-job">' + jobIcon(j.id) + "<b>" + j.title + "</b><small>" + type.name + '</small></div><div class="sh-status" aria-live="polite"></div><div class="sh-score"><span>Score</span><b>0</b></div><div class="sh-time"><b>' + j.seconds + '</b><span>sec</span></div></div><div class="sh-bar"><i></i></div><div class="sh-feedback" aria-live="assertive"></div><div class="sh-area"></div><div class="countdown"></div></div>';
     const area = U.$(".sh-area", page), cd = U.$(".countdown", page), fb = U.$(".sh-feedback", page), scoreEl = U.$(".sh-score b", page);
-    shift = { job: j, type, running: false, act: null };
+    // the time bonus is fixed when you clock in
+    shift = { job: j, type, running: false, act: null, bonus: timeBonus(type.id) };
     const my = shift;
     for (const n of ["3", "2", "1", "GO"]) {
       if (shift !== my) return;
@@ -304,7 +317,7 @@
 
     const rec = S().jobs.records[j.id] || (S().jobs.records[j.id] = Object.assign(blank(), { hiredAt: Date.now() }));
     const before = rankInfo(j.id);
-    const pay = payFor(j, r.perf, before.mult * type.pay);
+    const pay = payFor(j, r.perf, before.mult * type.pay * (1 + (my.bonus || 0)));
     const g = grade(r.perf);
     const newBest = r.score > rec.bestScore;
     rec.shifts++; rec.earned += pay.total; rec.best = Math.max(rec.best, r.perf); rec.bestScore = Math.max(rec.bestScore, r.score);
@@ -324,7 +337,7 @@
     LC.Progress.addXP(xp);
     LC.bus.emit("shift", { job: j.id, perf: r.perf, pay: pay.total + goalCash, score: r.score, grade: g, promoted, goals: goals.length });
 
-    const hourly = (j.minPay * before.mult * type.pay) / C().shiftHours;
+    const hourly = (j.minPay * before.mult * type.pay * (1 + (my.bonus || 0))) / C().shiftHours;
     const page = U.$(".work-page", el);
     const unlockedTypes = promoted ? C().shiftTypes.filter((t) => t.rank > before.index && t.rank <= after.index) : [];
     page.innerHTML = '<div class="paycheck panel grade-' + g + '">' +
@@ -335,6 +348,7 @@
       '<table class="pc-table"><tbody>' +
       "<tr><td>Hours (" + before.name + ")</td><td>" + C().shiftHours + " hr × " + U.fmtCents(hourly) + "</td><td>" + U.fmt(pay.base) + "</td></tr>" +
       "<tr><td>Performance bonus</td><td>" + Math.round(r.perf * 100) + "%</td><td>" + (pay.early ? "–" : U.fmt(pay.bonus)) + "</td></tr>" +
+      (my.bonus ? '<tr class="pc-goal"><td>Time bonus</td><td>' + (type.id === "rush" ? "Worked during rush hour" : "Worked through the night") + "</td><td>+" + Math.round(my.bonus * 100) + "% included</td></tr>" : "") +
       goals.map((gl) => '<tr class="pc-goal"><td>Career goal</td><td>' + gl.text + "</td><td>" + U.fmt(gl.cash) + "</td></tr>").join("") +
       (pay.early ? '<tr><td colspan="3" class="muted small">Very low performance: you were sent home early and paid for part of the shift.</td></tr>' : "") +
       '<tr class="pc-total"><td>Total paid</td><td></td><td>' + U.fmt(pay.total + goalCash) + "</td></tr>" +
@@ -386,6 +400,14 @@
   /* ---------- Register screens ---------- */
   LC.Jobs = { payFor, jobDef, record, isOpen, jobIcon, rankInfo, grade, GOALS, jobXpFor };
   LC.Nav.register("jobs", { render: () => {}, onShow: (el) => renderOffice(el) });
+  // shift bonuses follow the city clock: keep the cards and the note current without redrawing the page
+  LC.bus.on("city:tick", () => {
+    const cur = LC.Nav.current(), id = S().jobs.current;
+    if ((cur !== "jobs" && cur !== "work") || !id || shift) return;
+    const el = document.getElementById("screen-" + cur); if (!el) return;
+    const note = U.$(".job-clock", el); if (note) note.outerHTML = clockNote();
+    const cards = U.$(".shift-cards", el); if (cards) cards.innerHTML = shiftCards(jobDef(id), rankInfo(id));
+  });
   LC.Nav.register("work", {
     render: () => {},
     onShow: (el, params) => { if (!shift) renderWork(el, params); },
