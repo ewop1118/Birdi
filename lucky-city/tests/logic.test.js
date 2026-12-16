@@ -306,7 +306,7 @@ require(js("learn.js"));
 const Sports = require(js("sports.js"));
 const Hold = require(js("holdings.js"));
 const EM = require(js("empire-map.js"));
-const fresh = (bal) => { LC.state = LC.Storage.defaultState(); if (bal != null) LC.state.wallet.balance = bal; return LC.state; };
+const fresh = (bal) => { LC.state = LC.Storage.defaultState(); if (bal != null) { LC.state.wallet.balance = bal; LC.state.ledger.opening = bal; } return LC.state; };
 // rentals unlock at Entrepreneur level (one holding and $5,000 net worth), so start with a vending machine
 const starter = (bal) => { fresh(bal + 500); assert.ok(Hold.buy("vending", "mall").ok); return LC.state; };
 
@@ -781,6 +781,139 @@ test("jobs: rush-hour and night shifts pay extra at the right time", () => {
   assert.strictEqual(CT.shiftBonus("night", 1, 23), 0.25); assert.strictEqual(CT.shiftBonus("night", 1, 12), 0);
   assert.strictEqual(CT.shiftBonus("regular", 1, 8), 0);
   const ev = CT.upcoming(1, 10, 3); assert.ok(ev.length === 3 && ev.every((x, i) => i === 0 || x.in >= ev[i - 1].in));
+});
+
+/* ---------- Statistics, ledger and the local leaderboard ---------- */
+const Stats = require(js("stats.js"));
+const Board = require(js("board.js"));
+console.log("Statistics and leaderboard");
+const ledgerOk = () => { const m = Stats.money(); assert.ok(m.balanced, "ledger drift " + m.drift); return m; };
+test("ledger: every wallet movement is recorded once and the books balance", () => {
+  fresh(1000);
+  ledgerOk();
+  LC.Economy.placeBet("dice", 100); ledgerOk(); LC.Economy.settle("dice", 100, 250, ""); ledgerOk();
+  LC.Economy.placeBet("dice", 50); LC.Economy.settle("dice", 50, 0, "");
+  LC.Economy.earn(300, "wage", "Shift"); LC.Economy.earn(40, "reward", "Daily");
+  LC.Economy.deposit(200); LC.Economy.withdraw(50);
+  const m = ledgerOk();
+  assert.strictEqual(m.casinoNet, 100); assert.strictEqual(m.wages, 300);
+  assert.strictEqual(m.rewards, 40 + LC.state.wallet.rewardsEarned - 40, "level-up gifts are rewards too");
+  assert.strictEqual(m.earned, m.wages + m.rewards, "casino winnings aren't counted as earned income");
+});
+test("ledger: stocks, limit orders, cancels and sales are investments, not spending", () => {
+  fresh(5000);
+  assert.ok(Market.buy("real", "VTLC", "dollars", 1000).ok); ledgerOk();
+  const px = Market.quote("VTLC").p;
+  assert.ok(Market.placeLimit("real", "APLC", "buy", 1, Math.max(1, Math.floor(Market.quote("APLC").p * 0.5))).ok); ledgerOk();
+  Market.cancelOrder("real", LC.state.lcx.real.orders[0].oid); ledgerOk();
+  assert.ok(Market.sell("real", "VTLC", LC.state.lcx.real.pos.VTLC.sh).ok);
+  const m = ledgerOk();
+  assert.strictEqual(m.spent, 0); assert.strictEqual(m.stocksIn, 1000);
+  assert.ok(m.returned > 0 && px > 0);
+  // net worth never counts the cash and the shares twice
+  fresh(5000); Market.buy("real", "VTLC", "dollars", 1000);
+  const nw = LC.Economy.netWorth(), s = Market.summary("real");
+  assert.ok(Math.abs(nw - (LC.state.wallet.balance + s.value + s.reserved)) < 1);
+});
+test("ledger: buying, collecting from and selling a business balance too", () => {
+  fresh(3000);
+  assert.ok(Hold.buy("vending", "mall").ok); ledgerOk();
+  const a = LC.state.holdings.assets[0];
+  a.till = 120; // profit waiting in the machine is part of its value, then moves to the wallet once
+  const before = LC.Economy.netWorth();
+  Hold.collect(a.uid); ledgerOk();
+  assert.ok(Math.abs(LC.Economy.netWorth() - before) < 1, "collecting moves money, it doesn't create it");
+  assert.strictEqual(Stats.money().income, 120);
+  assert.ok(Hold.sell(a.uid).ok); ledgerOk();
+  assert.strictEqual(Stats.ownership().businesses, 0);
+});
+test("ledger: an old save without one starts balanced from its lifetime counters", () => {
+  const raw = JSON.parse(JSON.stringify(fresh(2500)));
+  delete raw.ledger; raw.wallet.wagesEarned = 900; raw.wallet.gamblingWon = 400; raw.wallet.gamblingLost = 300;
+  LC.state = LC.Storage.validate(raw);
+  const m = ledgerOk();
+  assert.strictEqual(m.wages, 900); assert.ok(m.migrated);
+  // and bad ledger numbers are cleaned up
+  raw.ledger = { opening: 1000, in: { wages: -50, bogus: 9, casino: "x" }, out: { stocks: 1e3 } };
+  LC.state = LC.Storage.validate(raw);
+  assert.deepStrictEqual(LC.state.ledger.in, {}); assert.strictEqual(LC.state.ledger.out.stocks, 1000);
+});
+test("money on the table is rebuilt from the rounds in progress, never trusted from the save", () => {
+  const raw = JSON.parse(JSON.stringify(fresh(1000)));
+  raw.wallet.staked = 99999;
+  raw.active = { pending: { dice: { bet: 40, payout: 0, detail: "" } } };
+  assert.strictEqual(LC.Storage.validate(raw).wallet.staked, 40);
+});
+test("snapshot reads the real save: level, achievements, ownership, careers", () => {
+  fresh(5000);
+  LC.state.xp = 5000; LC.state.achievements = { first_win: 1, not_a_real_achievement: 2 };
+  Hold.buy("vending", "mall");
+  const sn = Stats.snapshot();
+  assert.strictEqual(sn.lvl, LC.Progress.level());
+  const real = Object.keys(LC.state.achievements).filter((id) => LC.Progress.achievements().some((a) => a.id === id)).length;
+  assert.ok(LC.state.achievements.not_a_real_achievement);
+  assert.strictEqual(sn.ach, real, "unknown achievement ids don't count");
+  assert.strictEqual(sn.biz, 1); assert.strictEqual(sn.nw, Math.round(LC.Economy.netWorth()));
+  Object.keys(sn).forEach((k) => { if (typeof sn[k] === "number") assert.ok(isFinite(sn[k]), k); });
+});
+const snapOf = (o) => Object.assign({ nw: 1000, xp: 0, lvl: 1, biz: 0, prop: 0, inc: 0, ach: 0, stk: 0, job: 0, play: 0, stkPct: 0, jobTitle: "" }, o);
+const T = (d, h) => new Date(2026, 11, d, h || 12).getTime(); // December 2026; the 14th is a Monday
+test("board: repeated refreshes overwrite one entry and never stack up", () => {
+  const b = { v: 1, recs: {} };
+  for (let i = 0; i < 20; i++) Board.update(b, "main", snapOf({ nw: 5000 }), { pid: "pa1", name: "Ana" }, T(16, 10));
+  assert.strictEqual(Object.keys(b.recs).length, 1);
+  assert.strictEqual(b.recs.main.days.length, 1);
+  assert.strictEqual(Board.rank(b, "networth", "all", "main", T(16, 11)).rows[0].value, 5000);
+});
+test("board: weekly, monthly and all-time views use real gains with a timestamp", () => {
+  const b = { v: 1, recs: {} };
+  Board.update(b, "main", snapOf({ nw: 1000 }), { pid: "pa1", name: "Ana" }, T(1));
+  Board.update(b, "main", snapOf({ nw: 40000 }), { pid: "pa1", name: "Ana" }, T(12)); // end of last week
+  Board.update(b, "main", snapOf({ nw: 46000 }), { pid: "pa1", name: "Ana" }, T(16));
+  Board.update(b, "s2abc", snapOf({ nw: 1000 }), { pid: "pb2", name: "Ben" }, T(15, 9));
+  Board.update(b, "s2abc", snapOf({ nw: 9000 }), { pid: "pb2", name: "Ben" }, T(16));
+  const all = Board.rank(b, "networth", "all", "main", T(16));
+  assert.deepStrictEqual(all.rows.map((r) => r.name), ["Ana", "Ben"]);
+  const wk = Board.rank(b, "networth", "week", "main", T(16));
+  assert.deepStrictEqual(wk.rows.map((r) => [r.name, r.value]), [["Ben", 8000], ["Ana", 6000]]);
+  const mo = Board.rank(b, "networth", "month", "main", T(16));
+  assert.strictEqual(mo.rows.find((r) => r.name === "Ana").value, 45000);
+  assert.ok(b.recs.main.updatedAt === T(16));
+  assert.strictEqual(Board.weekStart("2026-12-16"), "2026-12-14");
+});
+test("board: movement since yesterday and new entries", () => {
+  const b = { v: 1, recs: {} };
+  Board.update(b, "main", snapOf({ nw: 5000 }), { pid: "pa1", name: "Ana" }, T(15));
+  Board.update(b, "s2abc", snapOf({ nw: 3000 }), { pid: "pb2", name: "Ben" }, T(15));
+  Board.update(b, "s2abc", snapOf({ nw: 8000 }), { pid: "pb2", name: "Ben" }, T(16));
+  Board.update(b, "s3xyz", snapOf({ nw: 100 }), { pid: "pc3", name: "Cy" }, T(16));
+  const v = Board.rank(b, "networth", "all", "main", T(16));
+  const by = (n) => v.rows.find((r) => r.name === n);
+  assert.strictEqual(by("Ben").move, 1); assert.strictEqual(by("Ana").move, -1); assert.strictEqual(by("Cy").move, "new");
+});
+test("board: a reset or restored save starts its history again", () => {
+  const b = { v: 1, recs: {} };
+  Board.update(b, "main", snapOf({ nw: 1000 }), { pid: "pa1", name: "Ana" }, T(14));
+  Board.update(b, "main", snapOf({ nw: 900000 }), { pid: "pz9", name: "Ana" }, T(16));
+  assert.strictEqual(Board.rank(b, "networth", "week", "main", T(16)).rows[0].value, 0, "imported wealth isn't this week's gain");
+});
+test("board: hand-edited or impossible entries are left out", () => {
+  const b = { v: 1, recs: {} };
+  Board.update(b, "main", snapOf({ nw: 1000 }), { pid: "pa1", name: "Ana" }, T(16));
+  Board.update(b, "s2abc", snapOf({ nw: 2000 }), { pid: "pb2", name: "Ben" }, T(16));
+  const raw = JSON.parse(JSON.stringify(b));
+  raw.recs.s2abc.cur.nw = 99999999; // edited without a matching signature
+  const parsed = Board.parse(JSON.stringify(raw));
+  const v = Board.rank(parsed, "networth", "all", "main", T(16));
+  assert.deepStrictEqual(v.rows.map((r) => r.name), ["Ana"]); assert.strictEqual(v.unverified.length, 1);
+  assert.strictEqual(Board.parse("{broken").recs && Object.keys(Board.parse("{broken").recs).length, 0);
+});
+test("board: every category ranks from the snapshot", () => {
+  const b = { v: 1, recs: {} };
+  Board.update(b, "main", snapOf({ xp: 900, lvl: 4, biz: 3, inc: 250, ach: 5, stk: -40, job: 800 }), { pid: "pa1", name: "Ana" }, T(16));
+  Board.update(b, "s2abc", snapOf({ xp: 1200, lvl: 5, biz: 1, inc: 600, ach: 2, stk: 300, job: 100 }), { pid: "pb2", name: "Ben" }, T(16));
+  const lead = (c) => Board.rank(b, c, "all", "main", T(16)).rows[0].name;
+  assert.deepStrictEqual(Board.CATEGORIES.map((c) => lead(c.id)), ["Ben", "Ben", "Ana", "Ben", "Ana", "Ben", "Ana"]);
 });
 
 console.log("\n" + passed + " passed, " + failed + " failed");

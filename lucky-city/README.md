@@ -32,7 +32,8 @@ It's plain HTML, CSS and vanilla JavaScript with no build step and no dependenci
 | **City clock** | One in-game clock for the whole game, always in the top bar: 12-hour time, day of the week, date (day 1 is Monday, January 1, Year 1) and the part of the day (morning, afternoon, evening, night). Click it for a sky timeline, upcoming city events and speed controls (pause, 1×, 2×). The lobby shows a live City Clock card. Light, sky, windows, streetlights, neon, traffic and crowds on the My Empire map change smoothly through the day. Businesses keep opening hours (choose standard, extended or 24-hour where offered: more late customers, more wages), customers follow hourly and weekday rhythms, hotels and rentals show tonight's guests, the casino earns +25% XP on Night Owl hours (+50% on Friday and Saturday nights; odds never change), rush-hour and night shifts pay extra at the right time, the daily reward resets at city midnight and challenges run for a city week |
 | **Net worth** | Cash + vault + stocks + businesses + property − loans, each counted once, with a daily chart and combined transaction histories |
 | **Progression** | XP and levels, 27 achievements, daily login streak, 3 daily challenges, VIP tiers (which raise table limits), 6 themes, 10 titles |
-| **Economy** | One shared wallet, City Vault savings, lifetime stats, history of the last 120 rounds, simulated local leaderboard |
+| **Economy** | One shared wallet, City Vault savings, a ledger that records every dollar in and out by category (earned, spent, invested, back from sales, casino kept separate), playtime, history of the last 120 rounds |
+| **Leaderboard** | An honest local board for the players who share this browser (each has their own save slot; add, switch and remove players). 7 categories: net worth, level, businesses owned, passive income, achievements, stock performance and job progression. Weekly, monthly and all-time views, a top-three podium, rank movement since yesterday, search, your standings in every category, and update timestamps. Numbers come from each player's real save; nobody is invented |
 | **Polish** | Synthesized sound effects with mute, reduced-motion support, tutorial, confirmations, keyboard shortcuts, responsive layout |
 
 ## Rebalancing
@@ -49,6 +50,7 @@ css/arcade.css        Plinko, celebrations, career dashboard and the five job mi
 css/exchange.css      charts, LCX terminal, Learn to Trade, Sports Exchange, Holdings, Net Worth
 css/empire.css        My Empire map screen and its floating panels
 css/clock.css         the city clock chip, popover, lobby card and opening-hours strips
+css/leaderboard.css   the Leaderboard screen
 js/core.js            LC namespace, event bus, utilities, motion preference
 js/config.js          the whole economy (edit this to rebalance)
 js/storage.js         save/load with validation and corruption recovery, export/import
@@ -73,7 +75,10 @@ js/sports.js          leagues, match simulators, odds, predictions and the sport
 js/holdings.js        businesses and property, the daily simulation, Holdings and Net Worth screens
 js/empire-map.js      My Empire: districts, street grid, lots and lot rules, empire totals (no DOM)
 js/empire.js          My Empire: the canvas city renderer, camera, picking, and its panels
-js/screens.js         lobby, casino floor, vault, rewards, leaderboard, stats, profile, settings
+js/stats.js           player statistics from the save: ledger totals, ownership, passive income, stocks, careers, casino, playtime
+js/board.js           the local leaderboard: entries per player slot, daily history, periods, ranking, movement, tamper checks (no DOM)
+js/leaderboard-ui.js  the Leaderboard screen and the players-on-this-device panel
+js/screens.js         lobby, casino floor, vault, rewards, stats, profile, settings
 js/tutorial.js        first-visit welcome and spotlight tour
 js/main.js            boot
 tests/logic.test.js   Node tests for game logic, payouts, economy and save validation
@@ -91,6 +96,14 @@ Scripts are classic `<script>` tags that share `window.LC`, so the game works fr
 - All companies, teams, players, prices and results are simulated. Nothing is real market or sports data, and holdings income figures are labelled as estimates.
 - Saves are validated field by field on load. A save that can't be read is set aside (kept under `luckycity:v1:save:corrupt`) and a fresh game starts instead of crashing.
 - Settings → Your save lets you export a backup code and restore it in another browser. Settings → Reset game erases everything, after you type RESET to confirm.
+
+## Leaderboard accuracy
+
+- Lucky City is a static site with no server, so there is no global online leaderboard and the game doesn't pretend to have one. The board ranks the players on this device.
+- Each entry is computed from that player's live save (`LC.Stats.snapshot()`), rewritten at most every 5 seconds and when the tab is hidden, and stamped with the time. Refreshing only overwrites the same entry.
+- Net worth is cash + vault + stocks (plus cash held in open buy orders) + businesses + property − loans. Collecting from a business moves money from the business's value to the wallet, so it is never counted twice.
+- The ledger balances: wallet + vault + bets on the table = opening balance + all money in − all money out. Tests check this after casino rounds, wages, stock trades, limit orders, cancels, business purchases, collections and sales.
+- Unknown achievement ids don't count, entries with impossible numbers or a broken checksum are left out, and a reset or restored save starts its history again so imported wealth never counts as a weekly gain. (Saves in localStorage can always be edited by someone determined; the checks stop casual edits.)
 
 ## Tests
 

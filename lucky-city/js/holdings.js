@@ -393,7 +393,7 @@
       pay = Math.min(price, down); loan = price - pay;
     }
     if (pay > S().wallet.balance) return { ok: false, reason: "You need " + U.fmt(pay) + " in your wallet. You have " + U.fmt(S().wallet.balance) + "." };
-    if (!LC.Economy.spend(pay, "Bought " + t.name)) return { ok: false, reason: "Payment failed." };
+    if (!LC.Economy.spend(pay, "Bought " + t.name, t.kind === "property" ? "property" : "businesses")) return { ok: false, reason: "Payment failed." };
     const seq = (H().seq[type] = (H().seq[type] || 0) + 1);
     const a = validAsset({ uid: type.slice(0, 3) + Date.now().toString(36) + Math.floor(U.random() * 1e4).toString(36), type, place, no: seq, bought: day(), cost: price, lot });
     if (build) { a.bstart = nowHour(); a.ready = a.bstart + t.build; H().stats.built = (H().stats.built || 0) + 1; }
@@ -417,7 +417,7 @@
     const t = TYPES[a.type], v = value(a), fee = Math.round(v * HC().sellFee[t.kind]);
     const net = v - fee - Math.ceil(a.loan || 0) + a.till;
     if (net < 0 && -net > S().wallet.balance) return { ok: false, reason: "Selling would leave " + U.fmt(-net) + " owed on the loan, and your wallet can't cover it." };
-    if (net > 0) LC.Economy.credit(net, "Sold " + t.name); else if (net < 0) LC.Economy.spend(-net, "Sold " + t.name);
+    if (net > 0) LC.Economy.credit(net, "Sold " + t.name, "sales"); else if (net < 0) LC.Economy.spend(-net, "Sold " + t.name, "loans");
     H().assets = H().assets.filter((x) => x !== a);
     H().stats.sold++;
     log("sell", "Sold " + title(a) + " for " + U.fmt(v) + " (fee " + U.fmt(fee) + (a.loan ? ", loan repaid " + U.fmt(Math.ceil(a.loan)) : "") + ")", net);
@@ -431,8 +431,8 @@
   /** Move an asset's earnings to the wallet, or pay its unpaid bills from the wallet. */
   function collect(uid) {
     const a = findAsset(uid); if (!a) return 0;
-    if (a.till > 0) { const n = a.till; a.till = 0; LC.Economy.credit(n, "Collected from " + TYPES[a.type].short); H().stats.collected += n; a.earned += n; log("collect", "Collected from " + title(a), n); LC.Storage.save(); return n; }
-    if (a.till < 0) { const n = Math.min(-a.till, S().wallet.balance); if (n > 0 && LC.Economy.spend(n, "Paid bills")) { a.till += n; log("bills", "Paid bills for " + title(a), -n); LC.Storage.save(); return -n; } }
+    if (a.till > 0) { const n = a.till; a.till = 0; LC.Economy.credit(n, "Collected from " + TYPES[a.type].short, "income"); H().stats.collected += n; a.earned += n; log("collect", "Collected from " + title(a), n); LC.Storage.save(); return n; }
+    if (a.till < 0) { const n = Math.min(-a.till, S().wallet.balance); if (n > 0 && LC.Economy.spend(n, "Paid bills", "upkeep")) { a.till += n; log("bills", "Paid bills for " + title(a), -n); LC.Storage.save(); return -n; } }
     return 0;
   }
   function collectAll() { let got = 0; H().assets.forEach((a) => { if (a.till > 0) got += collect(a.uid); }); return got; }
@@ -441,7 +441,7 @@
     amount = Math.ceil(amount);
     if (amount <= 0) return { ok: true };
     if (amount > S().wallet.balance) return { ok: false, reason: "That costs " + U.fmt(amount) + ". You have " + U.fmt(S().wallet.balance) + "." };
-    LC.Economy.spend(amount, label);
+    LC.Economy.spend(amount, label, "upkeep");
     log("spend", label + " · " + title(a), -amount);
     return { ok: true };
   }
@@ -480,7 +480,7 @@
     const a = findAsset(uid); amount = Math.min(Math.round(amount), Math.ceil(a.loan));
     if (!(amount > 0)) return { ok: false, reason: "Enter an amount." };
     if (amount > S().wallet.balance) return { ok: false, reason: "You have " + U.fmt(S().wallet.balance) + "." };
-    LC.Economy.spend(amount, "Loan payment");
+    LC.Economy.spend(amount, "Loan payment", "loans");
     a.loan = Math.max(0, a.loan - amount); if (a.loan < 1) { a.loan = 0; a.pay = 0; } else a.pay = Math.min(a.pay, Math.round(a.loan * (HC().loanRatePerDay + 1 / 1800) * 100) / 100 + 0.01) || a.pay;
     log("loan", "Extra loan payment · " + title(a), -amount);
     LC.Storage.save();
