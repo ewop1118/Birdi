@@ -88,19 +88,27 @@
 
   /* ---------- Cosmetics: paint schemes and tail emblems ---------- */
   const PAINTS = [
-    { id: "field", name: "Field Olive", c: ["#5d6b3a", "#43502a", "#c9c3a0"], rank: 0, cost: 0 },
-    { id: "sky", name: "Sky Grey", c: ["#8d9aa6", "#6b7886", "#e8eef3"], rank: 0, cost: 0 },
-    { id: "sea", name: "Navy Blue", c: ["#2f4d78", "#1f3657", "#d6e2ee"], rank: 1, cost: 250 },
-    { id: "desert", name: "Desert Sand", c: ["#c8a874", "#a4854f", "#f4e7cc"], rank: 2, cost: 400 },
-    { id: "splinter", name: "Splinter Camo", c: ["#6f7d5a", "#3f4a33", "#b9b28e"], rank: 3, cost: 600 },
-    { id: "arctic", name: "Arctic White", c: ["#e3e8ec", "#a7b3bd", "#3d4a55"], rank: 4, cost: 800 },
-    { id: "racer", name: "Racer Red", c: ["#b3332f", "#7e1f1c", "#f1d9a8"], rank: 5, cost: 1100 },
-    { id: "midnight", name: "Midnight", c: ["#262b38", "#151821", "#6ec3ff"], rank: 6, cost: 1500 },
-    { id: "gold", name: "Command Gold", c: ["#c9a23e", "#8a6a1a", "#fff2c4"], rank: 8, cost: 3000 },
+    { id: "field", name: "Field Olive", c: ["#5d6b3a", "#43502a", "#c9c3a0"], rank: 0, cost: 0, pattern: "camo" },
+    { id: "sky", name: "Sky Grey", c: ["#8d9aa6", "#6b7886", "#e8eef3"], rank: 0, cost: 0, pattern: "plain" },
+    { id: "sea", name: "Navy Blue", c: ["#2f4d78", "#1f3657", "#d6e2ee"], rank: 1, cost: 250, pattern: "plain" },
+    { id: "desert", name: "Desert Sand", c: ["#c8a874", "#a4854f", "#f4e7cc"], rank: 2, cost: 400, pattern: "camo" },
+    { id: "splinter", name: "Splinter Camo", c: ["#6f7d5a", "#3f4a33", "#b9b28e"], rank: 3, cost: 600, pattern: "splinter" },
+    { id: "arctic", name: "Arctic White", c: ["#e3e8ec", "#a7b3bd", "#3d4a55"], rank: 4, cost: 800, pattern: "splinter" },
+    { id: "racer", name: "Racer Red", c: ["#b3332f", "#7e1f1c", "#f1d9a8"], rank: 5, cost: 1100, pattern: "stripes" },
+    { id: "midnight", name: "Midnight", c: ["#262b38", "#151821", "#6ec3ff"], rank: 6, cost: 1500, pattern: "stripes" },
+    { id: "gold", name: "Command Gold", c: ["#c9a23e", "#8a6a1a", "#fff2c4"], rank: 8, cost: 3000, pattern: "metallic" },
   ];
   const EMBLEMS = [
     { id: "star", name: "Lone Star", rank: 0 }, { id: "wing", name: "Silver Wing", rank: 1 }, { id: "bolt", name: "Lightning", rank: 2 },
     { id: "hawk", name: "Hawk's Eye", rank: 4 }, { id: "crown", name: "Crown", rank: 6 }, { id: "comet", name: "Comet", rank: 8 },
+  ];
+
+  /* ---------- Aircraft upgrades (bought with Merit, per aircraft, three levels each) ----------
+     Each level is a modest, honest improvement: a fully upgraded starter is still not a jet. */
+  const UPGRADES = [
+    { id: "engine", name: "Engine tuning", desc: "Higher top speed and quicker acceleration.", costs: [300, 750, 1500], per: { max: 0.035, accel: 0.07, cruise: 0.02 } },
+    { id: "airframe", name: "Reinforced airframe", desc: "More armour: takes more hits before going down.", costs: [250, 650, 1300], per: { hp: 0.08 } },
+    { id: "guns", name: "Gun upgrade", desc: "Harder-hitting rounds and a faster rate of fire.", costs: [300, 700, 1400], per: { dmg: 0.06, rate: 0.04 } },
   ];
 
   /* ---------- Daily challenges (3 a day, by real date) ---------- */
@@ -141,6 +149,7 @@
       xp: 0, merit: 0,
       owned: { kestrel: 1 }, units: { recon: 1, armor: 1, transport: 1 }, paints: { field: 1, sky: 1 },
       selected: "kestrel", map: "saltmere", look: {}, // look[aircraftId] = { paint, emblem }
+      upg: {}, // upg[aircraftId] = { engine, airframe, guns } levels 0–3
       settings: { gfx: "auto", invert: false, mouse: false, sens: 1 },
       stats, history: [], ach: {}, daily: { day: "", list: [] },
       active: null, // the battle in progress: { id, map, started } (rewards are paid once, for this id only)
@@ -161,6 +170,10 @@
     if (raw.look && typeof raw.look === "object") AIRCRAFT.forEach((a) => {
       const l = raw.look[a.id];
       if (l && typeof l === "object") d.look[a.id] = { paint: d.paints[l.paint] ? l.paint : "field", emblem: EMBLEMS.some((e) => e.id === l.emblem) ? l.emblem : "star" };
+    });
+    if (raw.upg && typeof raw.upg === "object") AIRCRAFT.forEach((a) => {
+      const u = raw.upg[a.id];
+      if (u && typeof u === "object" && d.owned[a.id]) { const o = {}; UPGRADES.forEach((g) => { const n = Math.min(3, posInt(u[g.id])); if (n) o[g.id] = n; }); if (Object.keys(o).length) d.upg[a.id] = o; }
     });
     const s = raw.settings || {};
     d.settings = { gfx: ["auto", "low", "medium", "high"].includes(s.gfx) ? s.gfx : "auto", invert: !!s.invert, mouse: !!s.mouse, sens: typeof s.sens === "number" && isFinite(s.sens) ? U.clamp(s.sens, 0.5, 2) : 1 };
@@ -195,6 +208,35 @@
   const mapDef = (id) => MAPS.find((m) => m.id === id) || MAPS[0];
   const look = (id) => st().look[id] || { paint: "field", emblem: "star" };
   const paintColors = (id) => (PAINTS.find((p) => p.id === look(id).paint) || PAINTS[0]).c;
+
+  const upgLevel = (acId, upgId) => ((st().upg && st().upg[acId]) || {})[upgId] || 0;
+  /** An aircraft's flight model with its bought upgrades applied (a copy; the catalogue is unchanged). */
+  function upgraded(def) {
+    const d = JSON.parse(JSON.stringify(def));
+    UPGRADES.forEach((g) => {
+      const n = upgLevel(def.id, g.id); if (!n) return;
+      const k = (key) => 1 + (g.per[key] || 0) * n;
+      if (g.id === "engine") { d.max *= k("max"); d.accel *= k("accel"); d.cruise *= k("cruise"); }
+      if (g.id === "airframe") d.hp = Math.round(d.hp * k("hp"));
+      if (g.id === "guns") { d.gun.dmg *= k("dmg"); d.gun.rate *= k("rate"); }
+    });
+    return d;
+  }
+  /** Buy the next level of an upgrade for an aircraft you own. */
+  function buyUpgrade(acId, upgId) {
+    const g = UPGRADES.find((x) => x.id === upgId), a = AIRCRAFT.find((x) => x.id === acId);
+    if (!g || !a) return { ok: false, reason: "Unknown upgrade." };
+    if (!st().owned[acId]) return { ok: false, reason: "You don't own this aircraft." };
+    const n = upgLevel(acId, upgId);
+    if (n >= 3) return { ok: false, reason: "Already fully upgraded." };
+    const cost = g.costs[n];
+    if (st().merit < cost) return { ok: false, reason: "You need " + U.num(cost) + " Merit (you have " + U.num(st().merit) + ")." };
+    st().merit -= cost;
+    st().upg = st().upg || {};
+    st().upg[acId] = Object.assign({}, st().upg[acId], { [upgId]: n + 1 });
+    if (LC.Storage) LC.Storage.save();
+    return { ok: true, level: n + 1 };
+  }
 
   function canUnlock(item, owned) {
     if (owned) return { ok: false, reason: "Already yours." };
@@ -335,13 +377,13 @@
   }
 
   Object.assign(AGC, {
-    AIRCRAFT, UNITS, MAPS, RANKS, PAINTS, EMBLEMS, CHALLENGES, ACH,
+    AIRCRAFT, UNITS, MAPS, RANKS, PAINTS, EMBLEMS, CHALLENGES, ACH, UPGRADES, upgLevel, upgraded, buyUpgrade,
     state: st, defState, validate, rankInfo, aircraft, unitDef, mapDef, look, paintColors, canUnlock, unlock, setLook, mapOpen,
     ensureDaily, challengeDef, claimChallenge, addXP, checkAchievements, startBattle, abandonStale, rewardsFor, finishBattle, unlocksAt,
   });
 
   /* ---------- Lazy loader for the rest of the mode ---------- */
-  const FILES = ["js/agc/world.js", "js/agc/sim.js", "js/agc/render.js", "js/agc/ui.js"];
+  const FILES = ["js/agc/world.js", "js/agc/sim.js", "js/agc/render.js", "js/agc/models3d.js", "js/agc/render3d.js", "js/agc/ui.js"];
   let loading = null;
   AGC.load = function () {
     if (AGC.UI) return Promise.resolve();

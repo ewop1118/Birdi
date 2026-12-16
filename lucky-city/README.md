@@ -83,7 +83,9 @@ js/leaderboard-ui.js  the Leaderboard screen and the players-on-this-device pane
 js/agc/data.js        Air & Ground Command: aircraft, units, maps, ranks, cosmetics, challenges, achievements, its save section, rewards (paid once per battle id) and the lazy loader
 js/agc/world.js       terrain generation (value noise heightmaps, islands, ridges, coast), colours, airfields, capture points, roads and path finding (no DOM)
 js/agc/sim.js         the battle simulation: flight model, guns and ordnance, AI pilots, ground units and orders, capture, objectives, strength and the result (no DOM)
-js/agc/render.js      the 3D view (a small voxel-style terrain renderer, scaled up), flat-shaded aircraft, HUD, radar, tactical map, hangar preview
+js/agc/models3d.js    procedural 3D models built in code: 5 aircraft (lofted fuselages, airfoil wings with hinged ailerons, elevators and rudders, propellers, gear, ordnance), ground units, trees, town buildings and airfield hangars
+js/agc/render3d.js    the WebGL renderer: terrain with level of detail, sun shadows and occlusion, water, sky, clouds and cloud shadows, fog, weather and time of day, trees, towns, airfields, aircraft with liveries and markings, particles; also the hangar viewer
+js/agc/render.js      the 2D-canvas fallback view (used when WebGL is missing), plus the HUD, radar and tactical map drawn on the overlay
 js/agc/ui.js          hangar, matchmaking, briefing, battle loop and controls, tactical commands, pause and results
 js/screens.js         lobby, casino floor, vault, rewards, stats, profile, settings
 js/tutorial.js        first-visit welcome and spotlight tour
@@ -114,7 +116,11 @@ Scripts are classic `<script>` tags that share `window.LC`, so the game works fr
 
 ## Air & Ground Command
 
-- Everything is drawn on one canvas with no images or libraries. The terrain renders into a small buffer (240, 340 or 460 pixels wide for low, medium and high) that is scaled up, so it runs on ordinary Chromebooks. The mode's code and styles (about 220 KB, uncompressed) load only when it is opened.
+- The 3D view is plain WebGL 1 with no libraries, images or downloads: every model, texture and sound is generated in code. The mode's code and styles (about 390 KB, uncompressed) load only when it is opened. Without WebGL the game falls back to the older 2D-canvas renderer.
+- Graphics settings: **low**, **medium**, **high** or **auto**. They change the render resolution, view distance, terrain detail, tree density, cloud count, particle budget and shadows. Auto starts from the device's size and drops the render resolution, then the preset, when frames run slow. On low the hangar uses a lightweight 2D preview.
+- Each battle draws its weather (clear, fair, hazy, overcast or rain showers) and uses the map's time of day; the briefing shows the conditions. Your first battles on Saltmere are always clear or fair.
+- The hangar shows your aircraft in 3D: drag to rotate, scroll or pinch to zoom; paint schemes and tail emblems apply live. Owned aircraft take three upgrades (engine, airframe, guns), three levels each, bought with Merit. Upgrades are modest so a new aircraft still feels different.
+- Battles open and close with a short cinematic. Hold <kbd>Tab</kbd> (or tap ≡) for the scoreboard; every AI pilot has a callsign and is marked BOT.
 - The simulation runs in fixed 1/30 s steps and never touches the page, so the tests play whole battles in Node.
 - Rewards are paid once: a battle gets an id when it launches, and `finishBattle` pays only while that id is the active battle. Leaving or abandoning a battle pays nothing, and a battle left open when the tab closed is cleared on the next visit.
 - While you command from the map, your aircraft holds over the home airfield and enemy pilots leave it alone.
