@@ -11,6 +11,7 @@
   /* ---------- Icons (inline SVG, stroke-based) ---------- */
   const ICONS = {
     home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+    jet: '<path d="M12 2l1.6 6.2L21 12.5v2l-7.4-2.2-.6 5.2 2.5 2v1.5L12 20l-3.5 1v-1.5l2.5-2-.6-5.2L3 14.5v-2l7.4-4.3z"/>',
     casino: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/><circle cx="15.5" cy="8.5" r="1.4"/><circle cx="8.5" cy="15.5" r="1.4"/>',
     briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
     trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9 17h6"/>',

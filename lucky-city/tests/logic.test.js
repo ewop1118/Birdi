@@ -916,5 +916,125 @@ test("board: every category ranks from the snapshot", () => {
   assert.deepStrictEqual(Board.CATEGORIES.map((c) => lead(c.id)), ["Ben", "Ben", "Ana", "Ben", "Ana", "Ben", "Ana"]);
 });
 
+console.log("\nAir & Ground Command");
+const AGC = require(js("agc/data.js"));
+require(js("agc/world.js"));
+const Sim = require(js("agc/sim.js"));
+const agcFresh = () => { fresh(1000); return AGC.state(); };
+const smallWorld = (id) => AGC.World.generate(AGC.mapDef(id), 256);
+test("agc: save section starts clean and repairs bad data", () => {
+  const a = agcFresh();
+  assert.strictEqual(a.xp, 0); assert.strictEqual(a.merit, 0);
+  assert.ok(a.owned.kestrel && a.units.armor && a.paints.field);
+  const raw = LC.Storage.defaultState();
+  raw.agc = { xp: -50, merit: "lots", owned: { kestrel: 1, ghost: 1 }, selected: "ghost", stats: { kills: -3 } };
+  const v = LC.Storage.validate(raw).agc;
+  assert.strictEqual(v.xp, 0); assert.strictEqual(v.merit, 0);
+  assert.ok(!v.owned.ghost); assert.strictEqual(v.selected, "kestrel"); assert.strictEqual(v.stats.kills, 0);
+});
+test("agc: Merit unlocks respect rank and cost and never touch the Lucky City wallet", () => {
+  const a = agcFresh();
+  const bal = LC.state.wallet.balance;
+  assert.ok(!AGC.unlock("aircraft", "swiftlet").ok); // rank too low
+  a.xp = 1200; a.merit = 500;
+  const r = AGC.unlock("aircraft", "swiftlet");
+  assert.ok(!r.ok && /900 Merit/.test(r.reason));
+  a.merit = 1000;
+  assert.ok(AGC.unlock("aircraft", "swiftlet").ok);
+  assert.strictEqual(a.merit, 100); assert.ok(a.owned.swiftlet);
+  assert.ok(!AGC.unlock("aircraft", "swiftlet").ok); // already owned
+  assert.strictEqual(LC.state.wallet.balance, bal);
+});
+test("agc: battle rewards are paid once, only for the active battle", () => {
+  const a = agcFresh();
+  const id = AGC.startBattle("saltmere");
+  const r = { id, map: "saltmere", ac: "kestrel", win: true, secs: 600, score: 800, kills: 3, groundKills: 2, deaths: 1, captures: 4, objectives: 2, objTotal: 4, recon: 0, deployed: 3, flightSecs: 400 };
+  const pay = AGC.finishBattle(r);
+  assert.ok(pay.ok); assert.ok(pay.rewards.xp > 0 && pay.rewards.merit > 0);
+  const xp = a.xp, merit = a.merit;
+  assert.ok(!AGC.finishBattle(r).ok, "a second finish pays nothing");
+  assert.strictEqual(a.xp, xp); assert.strictEqual(a.merit, merit);
+  assert.strictEqual(a.stats.matches, 1); assert.strictEqual(a.stats.kills, 3); assert.strictEqual(a.history.length, 1);
+  // an abandoned battle pays nothing either
+  const id2 = AGC.startBattle("saltmere");
+  assert.ok(AGC.abandonStale());
+  assert.ok(!AGC.finishBattle(Object.assign({}, r, { id: id2 })).ok);
+  assert.strictEqual(a.stats.matches, 1);
+});
+test("agc: rewards are capped, and a loss still pays participation", () => {
+  const big = AGC.rewardsFor({ score: 1e9, secs: 1e9, win: true });
+  assert.ok(big.xp <= 1400 && big.merit <= 1000);
+  const loss = AGC.rewardsFor({ score: 0, secs: 300, win: false });
+  assert.ok(loss.xp > 0 && loss.merit > 0);
+  assert.deepStrictEqual(AGC.rewardsFor({ score: -50, secs: -10, win: false }), AGC.rewardsFor({ score: 0, secs: 0, win: false }));
+});
+test("agc: daily challenges progress from battles and claim once", () => {
+  const a = agcFresh();
+  const list = AGC.ensureDaily();
+  assert.strictEqual(list.length, 3);
+  list[0].done = true; list[0].prog = AGC.challengeDef(list[0].id).target;
+  const xp = a.xp;
+  assert.ok(AGC.claimChallenge(list[0].id));
+  assert.ok(a.xp > xp);
+  assert.strictEqual(AGC.claimChallenge(list[0].id), null);
+});
+test("agc: terrain, points and roads are generated and connected", () => {
+  AGC.MAPS.forEach((m) => {
+    const w = smallWorld(m.id);
+    assert.strictEqual(w.points.length, 5); assert.strictEqual(w.supply.length, 3);
+    assert.ok(!w.isWater(w.bases.blue.x, w.bases.blue.y) && !w.isWater(w.bases.red.x, w.bases.red.y), m.id + " bases on land");
+    const path = w.path(w.bases.blue.x, w.bases.blue.y, w.bases.red.x, w.bases.red.y);
+    assert.ok(path.length >= 1, m.id + " road from base to base");
+    for (let i = 0; i < 200; i++) assert.ok(isFinite(w.heightAt(Math.random() * w.N, Math.random() * w.N)));
+  });
+});
+test("agc: a full battle runs to a result without errors", () => {
+  agcFresh();
+  const def = AGC.mapDef("saltmere"), w = smallWorld("saltmere");
+  const M = Sim.create({ world: w, map: def, aircraft: AGC.aircraft("kestrel"), seed: 5, rank: 0, units: { recon: 1, armor: 1, transport: 1 }, id: 9, timeLimit: 240 });
+  M.view = "map";
+  let steps = 0;
+  while (!M.over && steps < 30 * 300) { Sim.step(M, 1 / 30); steps++; }
+  assert.ok(M.over && M.result, "battle ends");
+  assert.strictEqual(M.result.id, 9);
+  M.aircraft.forEach((a) => assert.ok(isFinite(a.x + a.y + a.z)));
+  ["score", "kills", "deaths", "captures", "secs"].forEach((k) => assert.ok(M.result[k] >= 0 && isFinite(M.result[k]), k));
+  assert.ok(M.strength.blue >= 0 && M.strength.red >= 0);
+});
+test("agc: unit commands and reinforcements", () => {
+  agcFresh();
+  const def = AGC.mapDef("saltmere"), w = smallWorld("saltmere");
+  const M = Sim.create({ world: w, map: def, aircraft: AGC.aircraft("kestrel"), seed: 3, units: { recon: 1, armor: 1, transport: 1 }, autoDeploy: false });
+  const ids = M.units.filter((u) => u.team === "blue").map((u) => u.id);
+  assert.ok(!Sim.command(M, [], "hold").ok);
+  assert.ok(!Sim.command(M, ids, "capture").ok, "capture needs a point");
+  assert.ok(Sim.command(M, ids, "capture", { point: "B" }).ok);
+  M.units.filter((u) => u.team === "blue").forEach((u) => assert.strictEqual(u.order.point, "B"));
+  ["advance", "hold", "retreat", "regroup"].forEach((c) => assert.ok(Sim.command(M, ids, c).ok, c));
+  assert.ok(Sim.command(M, ids.slice(1), "support", { unit: ids[0] }).ok);
+  assert.ok(Sim.command(M, ids, "defend", { point: "A" }).ok);
+  // deploying costs command points and checks unlocks
+  M.cp.blue = 10;
+  assert.ok(!Sim.deploy(M, "armor", "blue").ok);
+  M.cp.blue = 200;
+  const n = M.units.length;
+  assert.ok(Sim.deploy(M, "armor", "blue").ok);
+  assert.strictEqual(M.units.length, n + 1); assert.strictEqual(M.cp.blue, 120);
+  assert.ok(!Sim.deploy(M, "defense", "blue").ok, "locked unit class");
+});
+test("agc: the aircraft model flies, stalls and keeps its values finite", () => {
+  agcFresh();
+  const def = AGC.mapDef("granite"), w = smallWorld("granite");
+  const M = Sim.create({ world: w, map: def, aircraft: AGC.aircraft("swiftlet"), seed: 2, units: { recon: 1, armor: 1, transport: 1 } });
+  const p = M.player, x0 = p.x, y0 = p.y;
+  p.ctrl.throttle = 1;
+  for (let i = 0; i < 60; i++) Sim.step(M, 1 / 30);
+  assert.ok(Math.hypot(p.x - x0, p.y - y0) > 5, "it moves forward");
+  p.ctrl.throttle = 0; p.ctrl.pitch = 1;
+  for (let i = 0; i < 300 && !p.stall; i++) Sim.step(M, 1 / 30);
+  assert.ok(p.stall || p.downT || p.speed < p.def.cruise, "pulling up at idle bleeds speed");
+  assert.ok(isFinite(p.x + p.y + p.z + p.speed));
+});
+
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
