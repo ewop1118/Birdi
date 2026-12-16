@@ -55,9 +55,9 @@
     start("red", ["armor", "armor", "recon", "recon", "transport", "support"].concat(rank >= 3 ? ["armor"] : []).concat(rank >= 4 ? ["defense"] : []));
     // enemy air: fighters by rank, plus friendly wingmen
     const redFighters = Math.min(5, 2 + Math.floor(rank / 2));
-    for (let i = 0; i < redFighters; i++) spawnAircraft(M, "red", redFighterDef(M), { role: "fighter", name: "Red " + (i + 1) });
-    spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: "Red Bomber" });
-    spawnAircraft(M, "blue", AGC.aircraft("kestrel"), { role: "fighter", name: "Wingman", wing: true });
+    for (let i = 0; i < redFighters; i++) spawnAircraft(M, "red", redFighterDef(M), { role: "fighter", name: callsign(M, "red", "fighter") });
+    spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: callsign(M, "red", "attack") });
+    spawnAircraft(M, "blue", AGC.aircraft("kestrel"), { role: "fighter", name: callsign(M, "blue", "fighter"), wing: true });
     // red base air defense
     M.flak = [{ team: "red", x: world.fields.red.x, y: world.fields.red.y, r: 90 * S, cd: 0 }, { team: "blue", x: world.fields.blue.x, y: world.fields.blue.y, r: 90 * S, cd: 0 }];
     // objectives: always open with a push for the line, then three different operations
@@ -76,6 +76,14 @@
     return AGC.aircraft(pool[Math.floor(M.rnd() * pool.length)]);
   }
 
+  /** AI pilots fly under callsigns (always shown as bots on the scoreboard). */
+  const CALLSIGNS = { blue: { fighter: "Falcon", attack: "Hammer" }, red: { fighter: "Raven", attack: "Anvil" } };
+  function callsign(M, team, role) {
+    M.cs = M.cs || {};
+    const pre = (CALLSIGNS[team] || CALLSIGNS.red)[role] || "Raven";
+    M.cs[pre] = (M.cs[pre] || (team === "blue" && pre === "Falcon" ? 1 : 0)) + 1;
+    return pre + " " + M.cs[pre];
+  }
   function spawnAircraft(M, team, def, o) {
     o = o || {};
     const f = M.world.fields[team], N = M.N;
@@ -199,7 +207,7 @@
     if (a.hp <= 0) shotDown(M, a, by);
   }
   function shotDown(M, a, by) {
-    a.hp = 0; a.downT = M.t; a.ctrl.fire = false;
+    a.hp = 0; a.downT = M.t; a.ctrl.fire = false; a.deaths = (a.deaths || 0) + 1;
     fx(M, "flash", a.x, a.y, a.z, 3, 0.5); fx(M, "puff", a.x, a.y, a.z, 3, 2.5);
     fx(M, "chute", a.x, a.y, a.z - 2, 1, 9, { vz: -1.2 });
     const credit = by && by.team !== a.team ? by : null;
@@ -501,7 +509,7 @@
     if (def.air) {
       if (M.aircraft.filter((a) => a.team === team && a.alive && !a.isPlayer && a.wing).length >= 3) return { ok: false, reason: "Three air wings are already flying." };
       M.cp[team] -= def.deploy;
-      spawnAircraft(M, team, AGC.aircraft(team === "blue" ? "kestrel" : "kestrel"), { role: "fighter", name: team === "blue" ? "Air wing " + (M.seq % 9 + 1) : "Red wing", wing: true });
+      spawnAircraft(M, team, AGC.aircraft(team === "blue" ? "kestrel" : "kestrel"), { role: "fighter", name: callsign(M, team, "fighter"), wing: true });
     } else {
       if (M.units.filter((u) => u.alive && u.team === team).length >= 16) return { ok: false, reason: "Your army is at full strength (16 units)." };
       M.cp[team] -= def.deploy;
@@ -659,15 +667,15 @@
       const mid = { x: (w.bases.blue.x + dest.x) / 2, y: (w.bases.blue.y + dest.y) / 2 };
       const amb = w.nodes.slice().sort((a, b) => dist2(a, mid) - dist2(b, mid))[0];
       for (let i = 0; i < 2; i++) { const r = spawnUnit(M, "red", i ? "recon" : "armor", { x: amb.x + 15 * S, y: amb.y - 10 * S, tag: "ambush" }); const c = M.units.find((x) => x.tag === "escort" && x.alive); if (r && c) order(M, r, { type: "hunt", unit: c.id }); }
-      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: "Red Bomber" });
+      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: callsign(M, "red", "attack") });
       op.text = "Get at least one transport to the supply depot. Enemy ambush expected.";
     } else if (type === "airfield") {
       const f = w.fields.blue;
       op.zone = { id: "AF", kind: "airfield", x: f.x, y: f.y, r: 26 * S, owner: "blue", prog: 100, contested: false };
       M.points.push(op.zone); op.dur = 150;
       for (let i = 0; i < 3; i++) { const r = spawnUnit(M, "red", i === 0 ? "armor" : "recon", { x: M.N / 2 + (rnd() - 0.5) * 40 * S, y: M.N / 2 + (rnd() - 0.5) * 40 * S, tag: "assault" }); order(M, r, { type: "attack", x: f.x, y: f.y }); }
-      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: "Red Bomber" });
-      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: "Red Bomber" });
+      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: callsign(M, "red", "attack") });
+      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: callsign(M, "red", "attack") });
       op.text = "An assault is heading for our airfield. Don't let it be captured for 2½ minutes.";
     } else if (type === "supply") {
       op.need = 2; op.dur = 210;
@@ -682,7 +690,7 @@
       const at = { x: p.x - 18 * S, y: p.y + 10 * S };
       for (let i = 0; i < 2; i++) { const u = spawnUnit(M, "blue", "armor", { x: at.x + i * 5 * S, y: at.y, tag: "protect" }); u.hp = u.maxHp * 0.45; order(M, u, { type: "hold" }); }
       for (let i = 0; i < 3; i++) { const r = spawnUnit(M, "red", i ? "recon" : "armor", { x: at.x + 70 * S, y: at.y - 50 * S, tag: "hunter" }); const c = M.units.find((x) => x.tag === "protect" && x.alive); if (r && c) order(M, r, { type: "hunt", unit: c.id }); }
-      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: "Red Bomber" });
+      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: callsign(M, "red", "attack") });
       op.dur = 120; op.at = at;
       op.text = "A damaged column is stranded. Keep at least one of its two units alive for 2 minutes. Support teams can repair it.";
     } else if (type === "skies") {
@@ -797,7 +805,7 @@
   }
   function respawnAircraft(M, a) {
     const fresh = spawnAircraft(M, a.team, a.def, { isPlayer: a.isPlayer, role: a.role, name: a.name });
-    const keep = { id: a.id, kills: a.kills };
+    const keep = { id: a.id, kills: a.kills, deaths: a.deaths || 0 };
     Object.assign(a, fresh, keep);
     M.aircraft.splice(M.aircraft.indexOf(fresh), 1);
     a.respawn = 0; a.alive = true; a.downT = 0; a.apx = null; a.apy = null;

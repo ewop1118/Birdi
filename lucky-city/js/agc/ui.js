@@ -44,7 +44,7 @@
     renderHangar();
   }
   function hide() {
-    stopPreview();
+    dropViewer();
     if (battle) endBattleLoop();
   }
   function canLeave() {
@@ -93,10 +93,15 @@
         return '<button type="button" class="agc-accard' + (x.id === previewAc ? " on" : "") + (own ? " owned" : "") + (lock ? " locked" : "") + '" data-ac="' + x.id + '"><b>' + esc(x.name) + "</b><span>" + esc(x.role) + "</span>" +
           "<em>" + (own ? (a.selected === x.id ? "IN USE" : "OWNED") : lock ? ICON.lock + " " + esc(AGC.RANKS[x.rank].name) : merit(x.cost)) + "</em></button>";
       }).join("") + "</aside>" +
-      '<section class="agc-showcase"><div class="agc-pad"><canvas class="agc-preview" width="520" height="300" data-preview></canvas><div class="agc-pad-grid"></div></div>' +
+      '<section class="agc-showcase"><div class="agc-pad"><canvas class="agc-preview" width="520" height="300" data-preview></canvas><div class="agc-pad-grid"></div><span class="agc-pad-hint">Drag to rotate · scroll or pinch to zoom</span></div>' +
       '<div class="agc-acinfo"><div class="agc-acname"><span class="agc-eyebrow">' + esc(ac.role) + "</span><h2>" + esc(ac.name) + "</h2><p>" + esc(ac.desc) + "</p></div>" +
       '<div class="agc-spec">' + statBars(ac.stats) +
-      '<dl class="agc-dl"><dt>Speed</dt><dd>' + Math.round(ac.stall * 36) + "–" + Math.round(ac.max * 36) + " km/h</dd><dt>Guns</dt><dd>" + ac.gun.rate + " rounds/s</dd><dt>Ordnance</dt><dd>" + (ac.ord.count ? ac.ord.count + " " + ac.ord.kind : "None") + "</dd><dt>Airframe</dt><dd>" + ac.hp + " HP</dd></dl></div>" +
+      (() => { const u = owned ? AGC.upgraded(ac) : ac; return '<dl class="agc-dl"><dt>Speed</dt><dd>' + Math.round(u.stall * 36) + "–" + Math.round(u.max * 36) + " km/h</dd><dt>Guns</dt><dd>" + (Math.round(u.gun.rate * 10) / 10) + " rounds/s</dd><dt>Ordnance</dt><dd>" + (u.ord.count ? u.ord.count + " " + u.ord.kind : "None") + "</dd><dt>Airframe</dt><dd>" + u.hp + " HP</dd></dl></div>"; })() +
+      (owned ? '<div class="agc-upg"><span class="agc-eyebrow">Upgrades</span>' + AGC.UPGRADES.map((g) => {
+        const n = AGC.upgLevel(ac.id, g.id), cost = g.costs[n];
+        return '<div class="agc-upg-row"><div><b>' + esc(g.name) + "</b><small>" + esc(g.desc) + '</small></div><i class="agc-pips">' + [1, 2, 3].map((x) => '<b class="' + (x <= n ? "on" : "") + '"></b>').join("") + "</i>" +
+          (n >= 3 ? '<span class="agc-chip ok">MAX</span>' : '<button type="button" class="agc-btn sm' + (st().merit >= cost ? " gold" : "") + '" data-upg="' + g.id + '">' + merit(cost) + "</button>") + "</div>";
+      }).join("") + "</div>" : "") +
       '<div class="agc-look"><div><span class="agc-eyebrow">Paint scheme</span><div class="agc-swatches">' + AGC.PAINTS.map((p) => {
         const has = !!a.paints[p.id], lock = rk < p.rank;
         return '<button type="button" class="agc-sw' + (lk.paint === p.id ? " on" : "") + (has ? "" : " locked") + '" data-paint="' + p.id + '" title="' + esc(p.name) + (has ? "" : lock ? " · " + AGC.RANKS[p.rank].name : " · " + p.cost + " Merit") + '" style="--a:' + p.c[0] + ";--b:" + p.c[1] + ";--c:" + p.c[2] + '"' + (owned ? "" : " disabled") + "></button>";
@@ -125,6 +130,15 @@
       AGC.setLook(previewAc, id); snd("click"); renderHangar();
     }));
     U.$$("[data-emblem]", body).forEach((b) => b.addEventListener("click", () => { AGC.setLook(previewAc, null, b.dataset.emblem); snd("click"); renderHangar(); }));
+    U.$$("[data-upg]", body).forEach((b) => b.addEventListener("click", () => {
+      const g = AGC.UPGRADES.find((x) => x.id === b.dataset.upg), n = AGC.upgLevel(ac.id, g.id);
+      LC.UI.confirm(esc(g.name) + " level " + (n + 1) + "?", "<p>Spend " + U.num(g.costs[n]) + " Merit on the " + esc(ac.name) + ". " + esc(g.desc) + "</p>", "Upgrade").then((ok) => {
+        if (!ok) return;
+        const r = AGC.buyUpgrade(ac.id, g.id);
+        if (!r.ok) { snd("error"); LC.UI.toast(r.reason, { type: "error" }); return; }
+        snd("levelup"); LC.UI.toast(g.name + " is now level " + r.level + ".", { title: ac.name, icon: "jet", type: "gold" }); renderHangar();
+      });
+    }));
     const sel = U.$("[data-select]", body); if (sel) sel.addEventListener("click", () => { a.selected = ac.id; LC.Storage.save(); snd("good"); renderHangar(); });
     const buy = U.$("[data-buy]", body); if (buy) buy.addEventListener("click", () => {
       LC.UI.confirm("Unlock the " + esc(ac.name) + "?", "<p>Spend " + U.num(ac.cost) + " Merit. Merit is earned in battle and can't be bought.</p>", "Unlock").then((ok) => {
@@ -144,8 +158,43 @@
     startPreview(pc, ac);
     mapThumb(U.$("[data-mapmini]", body), map);
   }
+  /* The hangar's 3D viewer keeps one WebGL canvas across hangar re-renders (a paint click doesn't
+     rebuild the GPU state), and frees it when the hangar is left. */
+  let viewer = null, viewerCanvas = null;
+  function bindViewer(cv) {
+    const pts = new Map();
+    let pinch = 0;
+    cv.addEventListener("pointerdown", (e) => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } });
+    cv.addEventListener("pointermove", (e) => {
+      const p = pts.get(e.pointerId); if (!p || !viewer) return;
+      if (pts.size === 2) {
+        const [a, b2] = Array.from(pts.values()), d = Math.hypot(a.x - b2.x, a.y - b2.y);
+        p.x = e.clientX; p.y = e.clientY;
+        const [c, d2] = Array.from(pts.values()), nd = Math.hypot(c.x - d2.x, c.y - d2.y);
+        if (pinch && d > 0) viewer.zoom(d / nd);
+        pinch = nd; return;
+      }
+      viewer.drag(e.clientX - p.x, e.clientY - p.y); p.x = e.clientX; p.y = e.clientY;
+    });
+    const up = (e) => { pts.delete(e.pointerId); pinch = 0; };
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    cv.addEventListener("wheel", (e) => { if (!viewer) return; e.preventDefault(); viewer.zoom(e.deltaY > 0 ? 1.08 : 0.93); }, { passive: false });
+  }
+  function dropViewer() { stopPreview(); if (viewer) viewer.destroy(); viewer = null; viewerCanvas = null; }
   function startPreview(canvas, ac) {
     stopPreview();
+    if (AGC.Render3D && AGC.Render3D.supported() && st().settings.gfx !== "low") {
+      if (viewer && viewerCanvas) { canvas.replaceWith(viewerCanvas); canvas = viewerCanvas; }
+      else { viewer = AGC.Render3D.viewer(canvas); if (viewer) { viewerCanvas = canvas; bindViewer(canvas); } }
+    }
+    if (viewer) {
+      const lk = AGC.look(ac.id), paint = AGC.PAINTS.find((p) => p.id === lk.paint) || AGC.PAINTS[0];
+      viewer.set(ac, paint, lk.emblem, "blue");
+      const pad = canvas.closest(".agc-pad"); if (pad) pad.classList.add("gl");
+      const loop3 = (now) => { viewer.frame(now); previewRaf = requestAnimationFrame(loop3); };
+      previewRaf = requestAnimationFrame(loop3);
+      return;
+    }
     let ang = 0.6, last = performance.now();
     const loop = (now) => {
       ang += Math.min(0.05, (now - last) / 1000) * 0.45; last = now;
@@ -219,7 +268,7 @@
 
   /* ================= Matchmaking and briefing ================= */
   function matchmaking() {
-    stopPreview();
+    dropViewer();
     const a = st(), map = AGC.mapDef(a.map), ac = AGC.aircraft(a.selected);
     rootEl.className = "agc agc-mm";
     rootEl.innerHTML = '<div class="agc-mm-wrap"><canvas class="agc-mm-radar" width="320" height="320" data-radar></canvas><div class="agc-mm-text"><span class="agc-eyebrow">Matchmaking</span><h2>Preparing your sortie</h2><ul class="agc-mm-log" data-log></ul>' +
@@ -263,8 +312,16 @@
     })();
   }
 
+  /** Weather for a battle: mostly fair, sometimes clear, hazy, overcast or rainy (the starter map stays bright). */
+  function pickWeather(map, seed) {
+    const r = ((seed * 2654435761) >>> 0) / 4294967296;
+    if (map.id === "saltmere" && st().stats.matches < 3) return r < 0.5 ? "fair" : "clear";
+    return r < 0.28 ? "clear" : r < 0.62 ? "fair" : r < 0.77 ? "hazy" : r < 0.9 ? "overcast" : "rain";
+  }
+  const TIME_NAMES = { day: "Midday", dusk: "Dusk", morning: "Morning" };
   function briefing(map, ac, world) {
     const seed = (Date.now() ^ (st().seq * 2654435761)) >>> 0;
+    const weather = pickWeather(map, seed), W = AGC.Render3D ? AGC.Render3D.WEATHER[weather] : null;
     const a = st();
     const preM = Sim.create({ world, map, aircraft: ac, seed, rank: AGC.rankInfo().index, units: a.units, id: 0 });
     rootEl.className = "agc agc-brief";
@@ -273,6 +330,7 @@
       '<ul class="agc-brief-list"><li><b>Enemy commander</b><span>Intelligence expects an <em>' + preM.personality + "</em> commander.</span></li>" +
       "<li><b>First objective</b><span>" + esc(Sim.OP_NAMES.capture) + ": take and hold the two central points. Three more objectives follow, chosen as the battle unfolds.</span></li>" +
       "<li><b>Victory</b><span>Break the enemy's strength (1,000) or have more left after " + Math.round(Sim.MATCH_SECS / 60) + " minutes. Held points, objectives and losses all move it.</span></li>" +
+      (W ? "<li><b>Conditions</b><span>" + esc(TIME_NAMES[map.time] || "Day") + " · " + esc(W.name) + "</span></li>" : "") +
       "<li><b>Your aircraft</b><span>" + esc(ac.name) + " · " + esc(ac.role) + (ac.ord.count ? " · " + ac.ord.count + " " + ac.ord.kind : "") + "</span></li>" +
       "<li><b>Your army</b><span>" + AGC.UNITS.filter((u) => a.units[u.id]).map((u) => esc(u.short)).join(", ") + ". Press <kbd>M</kbd> for the tactical map.</span></li></ul>" +
       '<div class="agc-brief-acts"><button type="button" class="agc-btn ghost" data-back>Back to hangar</button><button type="button" class="agc-btn battle sm" data-launch><span>LAUNCH</span></button></div></div></div>';
@@ -291,7 +349,7 @@
     };
     raf = requestAnimationFrame(draw);
     U.$("[data-back]", rootEl).addEventListener("click", () => { cancelAnimationFrame(raf); renderHangar(); });
-    U.$("[data-launch]", rootEl).addEventListener("click", () => { cancelAnimationFrame(raf); snd("whoosh"); startBattle(map, ac, world, seed); });
+    U.$("[data-launch]", rootEl).addEventListener("click", () => { cancelAnimationFrame(raf); snd("whoosh"); startBattle(map, ac, world, seed, weather); });
   }
 
   /* ================= Battle ================= */
@@ -310,10 +368,10 @@
     const cores = (root.navigator && navigator.hardwareConcurrency) || 4;
     return cores <= 2 ? "low" : "medium";
   }
-  function startBattle(map, ac, world, seed) {
+  function startBattle(map, ac, world, seed, weather) {
     const a = st();
     const id = AGC.startBattle(map.id);
-    const M = Sim.create({ world, map, aircraft: ac, seed, rank: AGC.rankInfo().index, units: a.units, id, playerName: LC.state.profile.name || "You" });
+    const M = Sim.create({ world, map, aircraft: AGC.upgraded ? AGC.upgraded(ac) : ac, seed, rank: AGC.rankInfo().index, units: a.units, id, playerName: LC.state.profile.name || "You" });
     rootEl.className = "agc agc-battle";
     rootEl.innerHTML =
       '<canvas class="agc-canvas" data-cv></canvas>' +
@@ -326,9 +384,12 @@
       '<canvas class="agc-h-radar" width="190" height="190" data-radar></canvas>' +
       '<div class="agc-h-warn" data-warn></div>' +
       '<div class="agc-h-dead" data-dead hidden></div>' +
-      '<div class="agc-h-btns"><button type="button" class="agc-hb" data-view>MAP <kbd>M</kbd></button><button type="button" class="agc-hb" data-pause>❚❚</button></div>' +
+      '<div class="agc-h-btns"><button type="button" class="agc-hb" data-sbtn title="Scoreboard (hold Tab)">≡</button><button type="button" class="agc-hb" data-view>MAP <kbd>M</kbd></button><button type="button" class="agc-hb" data-pause>❚❚</button></div>' +
       '<div class="agc-h-hint" data-hint hidden></div>' +
+      '<div class="agc-h-pops" data-pops></div><div class="agc-h-banner" data-banner></div>' +
       "</div>" +
+      '<div class="agc-score" data-score hidden></div>' +
+      '<div class="agc-cine" data-cine><i></i><i></i><div class="agc-cine-title" data-ctitle></div></div>' +
       '<aside class="agc-tac" data-tac hidden><div class="agc-tac-head"><b>Tactical command</b><span data-cp>CP 0</span></div>' +
       '<div class="agc-tac-sel" data-sel>No units selected. Click a unit or drag a box around several.</div>' +
       '<div class="agc-tac-quick"><button type="button" data-selall>Select all</button><button type="button" data-selnone>Clear</button></div>' +
@@ -341,8 +402,16 @@
       '<div class="agc-pause" data-pausemenu hidden><div class="agc-panel"><h2>Paused</h2><button type="button" class="agc-btn" data-resume>Resume</button><label class="agc-inline">Graphics <select data-pgfx>' + ["low", "medium", "high"].map((g) => "<option>" + g + "</option>").join("") + '</select></label><button type="button" class="agc-btn ghost" data-quit>Abandon battle (no rewards)</button></div></div>';
 
     const canvas = U.$("[data-cv]", rootEl);
-    const R = Render.create(canvas, world, { quality: pickQuality() });
+    const q = pickQuality();
+    let R = null;
+    if (AGC.Render3D && AGC.Render3D.supported()) {
+      try { R = AGC.Render3D.create(canvas, world, { quality: q, weather: weather || "fair", auto: a.settings.gfx === "auto" }); }
+      catch (e) { R = null; if (window.console) console.warn("3D renderer failed, using 2D:", e); U.$$(".agc-gl", rootEl).forEach((n) => n.remove()); }
+    }
+    if (!R) R = Render.create(canvas, world, { quality: q });
+    rootEl.classList.toggle("gl", !!R.gl);
     battle = {
+      intro: R.gl ? 3.8 : 0, introLen: 3.8, outro: 0, fov: 1.12, shake: 0, g: 1, gv: null, prev: Object.assign({}, M.stats), score: false,
       M, R, canvas, raf: 0, last: performance.now(), acc: 0, paused: false, keys: new Set(), sel: new Set(), pending: null,
       stick: { pitch: 0, roll: 0, yaw: 0 }, throttle: 0.7, touch: { active: false, x: 0, y: 0 }, mouse: { x: 0, y: 0, in: false, fire: false, ord: false },
       cam: { x: M.player.x, y: M.player.y, z: M.player.z, yaw: M.player.yaw, pitch: 0, roll: 0 }, camFar: false,
@@ -351,11 +420,17 @@
     U.$("[data-pgfx]", rootEl).value = R.q;
     M.autoDeploy = true;
     bindBattle();
+    if (battle.intro > 0) {
+      rootEl.classList.add("cine");
+      const wi = R.weatherInfo ? R.weatherInfo() : null;
+      U.$("[data-ctitle]", rootEl).innerHTML = '<span class="agc-eyebrow">' + esc(TIME_NAMES[map.time] || "Day") + (wi ? " · " + esc(wi.name) : "") + "</span><h2>" + esc(map.name) + "</h2><small>" + esc(ac.name) + " · " + esc(Sim.OP_NAMES.capture) + "</small><em>Press any key to skip</em>";
+    }
     battle.raf = requestAnimationFrame(loop);
   }
   function endBattleLoop() {
     if (!battle) return;
     cancelAnimationFrame(battle.raf);
+    if (battle.R && battle.R.destroy) battle.R.destroy();
     (battle.unbind || []).forEach((f) => f());
     battle.unbind = [];
   }
@@ -376,14 +451,18 @@
       if (typing(e) || LC.UI.modalOpen()) return;
       const k = e.key.toLowerCase();
       if (["arrowup", "arrowdown", "arrowleft", "arrowright", " ", "tab"].includes(k)) e.preventDefault();
+      if (b.intro > 0.6) b.intro = 0.6;
+      if (k === "tab") { showScore(true); return; }
       if (k === "escape" || k === "p") { if (!b.M.over) togglePause(); return; }
-      if (k === "m" || k === "tab") { toggleView(); return; }
+      if (k === "m") { toggleView(); return; }
       if (k === "v") { b.camFar = !b.camFar; return; }
       if (M.view === "map" && /^[1-7]$/.test(k)) { issue(COMMANDS[Number(k) - 1].id); return; }
       b.keys.add(k);
     });
-    on(root, "keyup", (e) => b.keys.delete(e.key.toLowerCase()));
-    on(root, "blur", () => b.keys.clear());
+    on(root, "keyup", (e) => { const k = e.key.toLowerCase(); b.keys.delete(k); if (k === "tab") showScore(false); });
+    on(cv, "pointerdown", () => { if (b.intro > 0.6) b.intro = 0.6; });
+    on(U.$("[data-sbtn]", rootEl), "click", () => showScore(!b.score));
+    on(root, "blur", () => { b.keys.clear(); showScore(false); });
     on(root, "resize", () => b.R.resize());
     on(document, "visibilitychange", () => { if (document.hidden && !b.M.over) { b.paused = true; showPause(true); } });
     // mouse: flying (optional steering), clicking on the tactical map
@@ -557,25 +636,24 @@
       if (n === 4) b.acc = 0;
       if (M.player.ctrl.fire && M.player.alive && !M.player.downT && M.shots.length > shotsBefore && (b.shotsHeard++ % 3 === 0)) snd("tick");
     }
-    if (M.over && !b.ending) { b.ending = true; setTimeout(() => results(), 1400); }
-    // camera follows the aircraft
+    if (M.over && !b.ending) {
+      b.ending = true; b.outroYaw = Math.atan2(b.cam.y - M.player.y, b.cam.x - M.player.x);
+      if (b.R.gl) { rootEl.classList.add("cine", "outro"); U.$("[data-ctitle]", rootEl).innerHTML = '<span class="agc-eyebrow">' + esc(M.result ? M.result.reason : "") + "</span><h2>" + (M.result && M.result.win ? "VICTORY" : "DEFEAT") + "</h2>"; showScore(false); }
+      setTimeout(() => results(), b.R.gl ? 3400 : 1400);
+    }
+    if (!M.over) popups();
+    camera(dtReal);
     const p = M.player, cam = b.cam;
-    const lag = Math.min(1, dtReal * 4.5);
-    cam.yaw += Sim.wrap(p.yaw - cam.yaw) * lag;
-    cam.pitch += (p.pitch * 0.75 - cam.pitch) * lag;
-    cam.roll += (U.clamp(p.roll * 0.3, -0.3, 0.3) - cam.roll) * lag;
-    const back = b.camFar ? 19 : 11, up = b.camFar ? 3.5 : 2.3;
-    cam.x = p.x - Math.cos(cam.yaw) * Math.cos(cam.pitch) * back;
-    cam.y = p.y - Math.sin(cam.yaw) * Math.cos(cam.pitch) * back;
-    cam.z = p.z - Math.sin(cam.pitch) * back + up;
-    const g = M.world.heightAt(cam.x, cam.y) + 2;
-    if (cam.z < g) cam.z = g;
     const t0 = performance.now();
     if (M.view === "air") {
       b.R.frame(M, cam);
-      Render.hud(b.R, M);
-      const ctx = b.R.ctx, cw = b.canvas.width, ch = b.canvas.height, sc = cw < 900 ? 0.75 : 1;
-      Render.radar(ctx, M, cw - 105 * sc, ch - 105 * sc, 88 * sc, M.t);
+      if (b.intro <= 0 && !M.over) {
+        Render.hud(b.R, M);
+        instruments(b.R, M, b);
+        const ctx = b.R.ctx, cw = b.canvas.width, ch = b.canvas.height, sc = cw < 900 ? 0.75 : 1;
+        Render.radar(ctx, M, cw - 105 * sc, ch - 105 * sc, 88 * sc, M.t);
+      }
+      void p;
     } else {
       const ctx = b.R.ctx, cw = b.canvas.width, ch = b.canvas.height;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -583,15 +661,158 @@
       Render.tactical(ctx, M, mapBox(), b.sel, M.t, b.hover && { point: b.hover.id });
       if (drag && drag.b && !b.pending) { ctx.strokeStyle = "rgba(255,210,74,.9)"; ctx.setLineDash([4, 3]); ctx.strokeRect(drag.a.px, drag.a.py, drag.b.px - drag.a.px, drag.b.py - drag.a.py); ctx.setLineDash([]); }
     }
-    // auto graphics: step down if frames are slow for a few seconds
-    const ft = performance.now() - t0 + 4;
+    // auto graphics: the WebGL renderer scales its own resolution first; if frames stay slow, step down
+    const ft = b.R.gl ? dtReal * 1000 : performance.now() - t0 + 4;
     b.frameMs = b.frameMs * 0.95 + ft * 0.05;
-    if (st().settings.gfx === "auto" && M.view === "air") {
-      b.slowT = b.frameMs > 30 ? b.slowT + dtReal : 0;
-      if (b.slowT > 3 && b.R.q !== "low") { b.R.setQuality(b.R.q === "high" ? "medium" : "low"); b.slowT = 0; b.frameMs = 16; flash("Graphics lowered to keep the game smooth."); const sel = U.$("[data-pgfx]", rootEl); if (sel) sel.value = b.R.q; }
+    if (st().settings.gfx === "auto" && M.view === "air" && b.intro <= 0) {
+      b.slowT = b.frameMs > (b.R.gl ? 42 : 30) ? b.slowT + dtReal : 0;
+      if (b.slowT > (b.R.gl ? 5 : 3) && b.R.q !== "low") { b.R.setQuality(b.R.q === "high" ? "medium" : "low"); b.slowT = 0; b.frameMs = 16; flash("Graphics lowered to keep the game smooth."); const sel = U.$("[data-pgfx]", rootEl); if (sel) sel.value = b.R.q; }
     }
     b.hudT -= dtReal;
-    if (b.hudT <= 0) { b.hudT = 0.1; updateHud(); }
+    if (b.hudT <= 0) { b.hudT = 0.1; updateHud(); if (b.score) renderScore(); }
+  }
+
+  /* ---------- Camera: chase with smooth banking, a cinematic intro, and an orbit at the end ---------- */
+  function lookAt(cam, x, y, z) { cam.yaw = Math.atan2(y - cam.y, x - cam.x); cam.pitch = Math.atan2(z - cam.z, Math.hypot(x - cam.x, y - cam.y)); }
+  function camera(dt) {
+    const b = battle, M = b.M, p = M.player, cam = b.cam, gl = !!b.R.gl;
+    const sp = U.clamp(p.speed / p.def.max, 0, 1.3);
+    const lag = Math.min(1, dt * 4.5);
+    // chase pose
+    b.cy = b.cy == null ? p.yaw : b.cy + Sim.wrap(p.yaw - b.cy) * lag;
+    b.cp = b.cp == null ? p.pitch : b.cp + (p.pitch * 0.78 - b.cp) * lag;
+    b.cr = b.cr == null ? 0 : b.cr + (U.clamp(p.roll * (gl ? 0.5 : 0.3), gl ? -0.62 : -0.3, gl ? 0.62 : 0.3) - b.cr) * Math.min(1, dt * 3.5);
+    const back = (b.camFar ? 20 : 11.5) + (gl ? sp * 1.8 : 0), up = b.camFar ? 3.6 : 2.4;
+    const chase = { x: p.x - Math.cos(b.cy) * Math.cos(b.cp) * back, y: p.y - Math.sin(b.cy) * Math.cos(b.cp) * back, z: p.z - Math.sin(b.cp) * back + up, yaw: b.cy, pitch: b.cp, roll: b.cr };
+    let pose = chase;
+    if (b.intro > 0) {
+      b.intro -= dt;
+      const k = U.clamp(1 - b.intro / b.introLen, 0, 1), e = k * k * (3 - 2 * k);
+      const th = p.yaw + 0.5 + (Math.PI - 0.5) * e, d = 7.5 + 4 * e;
+      const o = { x: p.x + Math.cos(th) * d, y: p.y + Math.sin(th) * d, z: p.z - 0.4 + 2.6 * e, roll: 0 };
+      lookAt(o, p.x + Math.cos(p.yaw) * 3, p.y + Math.sin(p.yaw) * 3, p.z);
+      const w = U.clamp((k - 0.72) / 0.28, 0, 1), ww = w * w * (3 - 2 * w);
+      pose = { x: o.x + (chase.x - o.x) * ww, y: o.y + (chase.y - o.y) * ww, z: o.z + (chase.z - o.z) * ww, yaw: o.yaw + Sim.wrap(chase.yaw - o.yaw) * ww, pitch: o.pitch + (chase.pitch - o.pitch) * ww, roll: chase.roll * ww };
+      if (b.intro <= 0) rootEl.classList.remove("cine");
+    } else if (M.over && gl) {
+      b.outro += dt;
+      const a = b.outroYaw + b.outro * 0.32, d = 13 + b.outro * 2.2;
+      const o = { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d, z: p.z + 2.5 + b.outro * 1.1, roll: 0 };
+      lookAt(o, p.x, p.y, p.z);
+      pose = o;
+    }
+    // shake: a jolt when hit, a buzz while the guns fire
+    b.shake = Math.max(b.shake * Math.exp(-dt * 7), M.t - p.hitT < 0.06 ? 0.4 : 0, p.ctrl.fire && p.alive && !p.downT ? 0.05 : 0);
+    const j = () => (Math.random() - 0.5) * b.shake;
+    cam.x = pose.x + j(); cam.y = pose.y + j(); cam.z = pose.z + j() * 0.6; cam.yaw = pose.yaw; cam.pitch = pose.pitch + j() * 0.012; cam.roll = pose.roll;
+    const g = M.world.heightAt(cam.x, cam.y) + 2;
+    if (cam.z < g) cam.z = g;
+    // a wider view at speed
+    b.fov += ((1.06 + Math.min(1, sp) * 0.2) - b.fov) * Math.min(1, dt * 2);
+    const portrait = b.canvas.clientHeight > b.canvas.clientWidth * 1.1;
+    cam.fov = gl ? b.fov * (portrait ? 0.72 : 1) : null;
+  }
+
+  /* ---------- Flight instruments: flight-path marker, pitch ladder, heading, speed and altitude tapes ---------- */
+  function instruments(R, M, b) {
+    const ctx = R.ctx, cw = R.canvas.width, ch = R.canvas.height, p = M.player, cam = R.cam;
+    if (!p.alive || p.downT || !cam) return;
+    const s = U.clamp(ch / 820, 0.7, 1.3), big = cw > 720 && ch > 460, col = "rgba(170,255,200,.88)", dim = "rgba(170,255,200,.45)";
+    const P = (x, y, z) => { const q = R.project(x, y, z); return q ? R.toScreen(q) : null; };
+    ctx.save(); ctx.lineWidth = Math.max(1, 1.4 * s); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.font = Math.round(11 * s) + "px ui-monospace, SFMono-Regular, Menlo, monospace"; ctx.textBaseline = "middle";
+    // flight-path marker: where the aircraft is really going
+    const v = Math.hypot(p.vx, p.vy, p.vz) || 1, fp = P(cam.x + (p.vx / v) * 400, cam.y + (p.vy / v) * 400, cam.z + (p.vz / v) * 400);
+    if (fp) { const r = 6 * s; ctx.beginPath(); ctx.arc(fp.x, fp.y, r, 0, 7); ctx.moveTo(fp.x - r * 2.6, fp.y); ctx.lineTo(fp.x - r, fp.y); ctx.moveTo(fp.x + r, fp.y); ctx.lineTo(fp.x + r * 2.6, fp.y); ctx.moveTo(fp.x, fp.y - r); ctx.lineTo(fp.x, fp.y - r * 2); ctx.stroke(); }
+    if (big) {
+      // pitch ladder around the current pitch, on the aircraft's heading
+      for (let e = -40; e <= 40; e += 10) {
+        const er = (e * Math.PI) / 180; if (Math.abs(er - p.pitch) > 0.42) continue;
+        const pt = (dy) => { const yw = p.yaw + dy; return P(cam.x + Math.cos(yw) * Math.cos(er) * 400, cam.y + Math.sin(yw) * Math.cos(er) * 400, cam.z + Math.sin(er) * 400); };
+        const a = pt(-0.11), c = pt(0.11), ia = pt(-0.04), ic = pt(0.04);
+        if (!a || !c || !ia || !ic) continue;
+        ctx.strokeStyle = e === 0 ? col : dim; ctx.setLineDash(e < 0 ? [5 * s, 4 * s] : []);
+        ctx.beginPath();
+        if (e === 0) { const L = pt(-0.3), Rr = pt(0.3); if (L && Rr) { ctx.moveTo(L.x, L.y); ctx.lineTo(ia.x, ia.y); ctx.moveTo(ic.x, ic.y); ctx.lineTo(Rr.x, Rr.y); } }
+        else { ctx.moveTo(a.x, a.y); ctx.lineTo(ia.x, ia.y); ctx.moveTo(ic.x, ic.y); ctx.lineTo(c.x, c.y); }
+        ctx.stroke(); ctx.setLineDash([]);
+        if (e) { ctx.fillStyle = dim; ctx.textAlign = "right"; ctx.fillText(String(Math.abs(e)), a.x - 4 * s, a.y); ctx.textAlign = "left"; ctx.fillText(String(Math.abs(e)), c.x + 4 * s, c.y); ctx.fillStyle = col; }
+      }
+      // heading tape
+      const hdg = ((Math.atan2(Math.cos(p.yaw), -Math.sin(p.yaw)) * 180) / Math.PI + 360) % 360;
+      const ty = 76 * s, tw = 240 * s, px = tw / 60;
+      ctx.save(); ctx.beginPath(); ctx.rect(cw / 2 - tw / 2, ty - 16 * s, tw, 34 * s); ctx.clip();
+      ctx.strokeStyle = dim; ctx.textAlign = "center"; ctx.beginPath();
+      for (let d = Math.floor((hdg - 32) / 5) * 5; d <= hdg + 32; d += 5) {
+        const x = cw / 2 + (d - hdg) * px, major = d % 30 === 0;
+        ctx.moveTo(x, ty); ctx.lineTo(x, ty + (major ? 8 : 4) * s);
+        if (major) { const dd = ((d % 360) + 360) % 360, lab = { 0: "N", 90: "E", 180: "S", 270: "W" }[dd] || String(dd / 10).padStart(2, "0"); ctx.fillStyle = dd % 90 === 0 ? col : dim; ctx.fillText(lab, x, ty - 7 * s); }
+      }
+      ctx.stroke(); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(cw / 2, ty + 10 * s); ctx.lineTo(cw / 2 - 5 * s, ty + 17 * s); ctx.lineTo(cw / 2 + 5 * s, ty + 17 * s); ctx.closePath(); ctx.fill();
+      // speed (km/h) and altitude (m) tapes
+      const tape = (x, value, step, label, unit, side) => {
+        const h = 190 * s, cy = ch * 0.5, k = h / (step * 8);
+        ctx.save(); ctx.beginPath(); ctx.rect(x - 30 * s, cy - h / 2, 60 * s, h); ctx.clip();
+        ctx.strokeStyle = dim; ctx.fillStyle = dim; ctx.textAlign = side < 0 ? "right" : "left"; ctx.beginPath();
+        for (let v2 = Math.floor((value - step * 5) / step) * step; v2 <= value + step * 5; v2 += step) {
+          const y = cy - (v2 - value) * k; if (v2 < 0) continue;
+          ctx.moveTo(x, y); ctx.lineTo(x + side * (v2 % (step * 2) === 0 ? 9 : 5) * s, y);
+          if (v2 % (step * 2) === 0) ctx.fillText(String(v2), x + side * 13 * s, y);
+        }
+        ctx.stroke(); ctx.restore();
+        ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x, cy - h / 2); ctx.lineTo(x, cy + h / 2); ctx.stroke();
+        const bw = 58 * s, bx = side < 0 ? x - bw - 4 * s : x + 4 * s;
+        ctx.fillStyle = "rgba(6,14,10,.72)"; ctx.fillRect(bx, cy - 11 * s, bw, 22 * s); ctx.strokeRect(bx, cy - 11 * s, bw, 22 * s);
+        ctx.fillStyle = col; ctx.textAlign = "center"; ctx.font = "600 " + Math.round(13 * s) + "px ui-monospace, SFMono-Regular, Menlo, monospace"; ctx.fillText(String(Math.round(value)), bx + bw / 2, cy);
+        ctx.font = Math.round(10 * s) + "px ui-monospace, SFMono-Regular, Menlo, monospace"; ctx.fillStyle = dim; ctx.fillText(label + " " + unit, bx + bw / 2, cy - h / 2 - 9 * s);
+      };
+      tape(cw / 2 - 250 * s, p.speed * 36, 25, "SPD", "km/h", -1);
+      tape(cw / 2 + 250 * s, Math.max(0, p.z * 10), 50, "ALT", "m", 1);
+      // g load and radar altitude
+      if (b.gv) { const dt = 0.1, ax = (p.vx - b.gv[0]) / dt, ay = (p.vy - b.gv[1]) / dt, az = (p.vz - b.gv[2]) / dt + 0.98; b.g += (Math.hypot(ax, ay, az) / 0.98 - b.g) * 0.12; }
+      if (!b.gvT || M.t - b.gvT >= 0.1) { b.gv = [p.vx, p.vy, p.vz]; b.gvT = M.t; }
+      ctx.font = Math.round(11 * s) + "px ui-monospace, SFMono-Regular, Menlo, monospace"; ctx.textAlign = "right"; ctx.fillStyle = b.g > 6 ? "rgba(255,200,120,.95)" : col;
+      ctx.fillText("G " + U.clamp(b.g, 0, 12).toFixed(1), cw / 2 - 254 * s, ch * 0.5 + 112 * s);
+      ctx.textAlign = "left"; ctx.fillStyle = (p.agl || 0) < 30 ? "rgba(255,160,120,.95)" : col;
+      ctx.fillText("R " + Math.round(Math.max(0, p.agl || 0) * 10) + " m", cw / 2 + 254 * s, ch * 0.5 + 112 * s);
+    }
+    ctx.restore();
+  }
+
+  /* ---------- Score popups, objective banners, scoreboard ---------- */
+  function popups() {
+    const b = battle, M = b.M, s2 = M.stats, pv = b.prev, host = U.$("[data-pops]", rootEl); if (!host) return;
+    const add = (title, sub, pts, cls) => {
+      const el = U.h("div", { class: "agc-pop " + cls, html: "<b>" + esc(title) + "</b>" + (pts ? "<span>+" + pts + "</span>" : "") + (sub ? "<small>" + esc(sub) + "</small>" : "") });
+      host.append(el); setTimeout(() => el.remove(), 2600);
+      while (host.children.length > 3) host.firstChild.remove();
+    };
+    const gained = Math.round(s2.score - (pv.score || 0));
+    if (s2.kills > pv.kills) { const f = M.feed[M.feed.length - 1]; add("ENEMY SHOT DOWN", f ? f.text : "", gained, "kill"); snd("good"); }
+    else if (s2.groundKills > pv.groundKills) { add("GROUND TARGET DESTROYED", "", gained, "ground"); snd("good"); }
+    else if (s2.captures > pv.captures) { add("POINT CAPTURED", "", gained > 0 ? gained : 0, "cap"); }
+    if (s2.objectives > pv.objectives) {
+      const bn = U.$("[data-banner]", rootEl);
+      if (bn) { bn.innerHTML = '<span class="agc-eyebrow">Objective complete</span><b>' + esc((M.op && M.op.name) || "Objective") + "</b>"; bn.className = "agc-h-banner show"; clearTimeout(popups.t); popups.t = setTimeout(() => (bn.className = "agc-h-banner"), 3200); }
+      snd("achieve");
+    }
+    b.prev = Object.assign({}, s2);
+  }
+  function showScore(on) {
+    const b = battle; if (!b) return;
+    b.score = !!on;
+    const el = U.$("[data-score]", rootEl); if (!el) return;
+    el.hidden = !on;
+    if (on) renderScore();
+  }
+  function renderScore() {
+    const b = battle, M = b.M, el = U.$("[data-score]", rootEl); if (!el) return;
+    const team = (t) => M.aircraft.filter((a) => a.team === t).sort((x, y) => (y.kills - x.kills) || ((x.deaths || 0) - (y.deaths || 0)));
+    const held = (t) => M.points.filter((p) => p.kind === "point" && p.owner === t).length;
+    const army = (t) => M.units.filter((u) => u.alive && u.team === t).length;
+    const rows = (t) => team(t).map((a) => '<tr class="' + (a.isPlayer ? "me" : "") + '"><td>' + esc(a.name) + (a.isPlayer ? "" : ' <em class="bot">BOT</em>') + "</td><td>" + esc(a.def.name) + "</td><td>" + a.kills + "</td><td>" + (a.deaths || 0) + "</td><td>" + (a.alive && !a.downT ? "Flying" : a.respawn ? "Respawning" : "Down") + "</td></tr>").join("");
+    const side = (t, name) => '<section class="' + t + '"><header><b>' + name + "</b><span>Strength " + Math.round(M.strength[t]) + " · " + held(t) + " points · " + army(t) + " ground units</span></header><table><thead><tr><th>Pilot</th><th>Aircraft</th><th>K</th><th>D</th><th></th></tr></thead><tbody>" + rows(t) + "</tbody></table></section>";
+    el.innerHTML = '<div class="agc-score-in"><h3>Battle · ' + esc(M.map.name) + " · " + fmtTime(M.timeLimit - M.t) + " left</h3>" + side("blue", "Command (you)") + side("red", "Enemy") + '<p class="agc-muted">Every other pilot is computer-controlled (BOT). Your score: ' + U.num(Math.round(M.stats.score)) + "</p></div>";
   }
 
   function fmtTime(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }

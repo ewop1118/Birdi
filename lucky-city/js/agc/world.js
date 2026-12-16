@@ -144,6 +144,10 @@
 
     // colour
     const col = new Uint32Array(N * N), hr = new Float32Array(N * N);
+    // for the 3D renderer: surface colour without baked lighting (alpha = material id) and the material per cell
+    // materials: 0 water, 1 sand, 2 grass, 3 forest, 4 rock, 5 snow, 6 road, 7 farmland, 8 runway, 9 apron
+    const alb = new Uint32Array(N * N), mat = new Uint8Array(N * N);
+    const packA = (r, g, b, a) => ((a & 255) << 24) | (Math.max(0, Math.min(255, b | 0)) << 16) | (Math.max(0, Math.min(255, g | 0)) << 8) | Math.max(0, Math.min(255, r | 0));
     const pack = (r, g, b) => (255 << 24) | (Math.max(0, Math.min(255, b | 0)) << 16) | (Math.max(0, Math.min(255, g | 0)) << 8) | Math.max(0, Math.min(255, r | 0));
     const tint = def.time === "dusk" ? [1.08, 0.92, 0.82] : def.time === "morning" ? [1.03, 1, 0.94] : [1, 1, 1];
     const snowLine = def.gen === "mountains" ? 115 : 95;
@@ -154,23 +158,25 @@
       let shade = 1 + ((zl - zr) + (zu - zd)) * 0.035 * (1024 / N);
       shade = Math.max(0.62, Math.min(1.32, shade));
       const n = nz2(x * 0.09, y * 0.09), n2 = nz2.fbm(x * 0.012, y * 0.012, 3);
-      let r, g, b, bump = 0;
+      let r, g, b, bump = 0, m = 2;
       if (z < 0) {
+        m = 0;
         const depth = Math.min(1, -z / 18);
         r = mix(70, 18, depth); g = mix(150, 64, depth); b = mix(170, 120, depth);
         if (z > -0.9) { r += 70; g += 60; b += 50; } // surf
         shade = 1 + (n - 0.5) * 0.08;
-      } else if (z < 2.2 && !roadMask[i]) { r = 214; g = 198; b = 150; }
-      else if (z > snowLine + n * 14) { r = 236; g = 240; b = 246; }
-      else if (slope > 7.5 * (N / 1024) + 4 || z > snowLine - 25 + n * 12) { const k = 0.85 + n * 0.3; r = 128 * k; g = 124 * k; b = 118 * k; }
+      } else if (z < 2.2 && !roadMask[i]) { r = 214; g = 198; b = 150; m = 1; }
+      else if (z > snowLine + n * 14) { r = 236; g = 240; b = 246; m = 5; }
+      else if (slope > 7.5 * (N / 1024) + 4 || z > snowLine - 25 + n * 12) { const k = 0.85 + n * 0.3; r = 128 * k; g = 124 * k; b = 118 * k; m = 4; }
       else {
         const forest = n2 > 0.56 && z < snowLine - 35;
-        if (forest) { r = 46 + n * 18; g = 86 + n * 22; b = 44; bump = 2.2 + n * 1.5; }
-        else if (def.gen === "coast" && n2 < 0.42) { const field = ((x >> 4) + (y >> 4)) & 1; r = field ? 152 : 126; g = field ? 160 : 150; b = field ? 84 : 72; }
+        if (forest) { r = 46 + n * 18; g = 86 + n * 22; b = 44; bump = 2.2 + n * 1.5; m = 3; }
+        else if (def.gen === "coast" && n2 < 0.42) { const field = ((x >> 4) + (y >> 4)) & 1; r = field ? 152 : 126; g = field ? 160 : 150; b = field ? 84 : 72; m = 7; }
         else { r = 96 + n * 30 - z * 0.3; g = 138 + n * 26 - z * 0.25; b = 66 + n * 10; }
       }
-      if (roadMask[i] && z >= 0) { r = 150; g = 136; b = 112; bump = 0; }
+      if (roadMask[i] && z >= 0) { r = 150; g = 136; b = 112; bump = 0; m = 6; }
       col[i] = pack(r * shade * tint[0], g * shade * tint[1], b * shade * tint[2]);
+      alb[i] = packA(r, g, b, m); mat[i] = m;
       hr[i] = Math.max(0, z) + bump;
     }
     // runways drawn last
@@ -182,6 +188,7 @@
         const i = y * N + x, dash = Math.abs(c) < f.wid * 0.08 && (Math.floor(a / 3) & 1);
         const edge = Math.abs(c) > f.wid * 0.42;
         col[i] = dash || edge ? pack(225, 225, 215) : pack(88, 90, 94);
+        alb[i] = packA(84, 86, 90, 8); mat[i] = 8;
         hr[i] = f.level;
       }
     });
@@ -194,13 +201,30 @@
       mini[o] = (c & 255) * contour; mini[o + 1] = ((c >> 8) & 255) * contour; mini[o + 2] = ((c >> 16) & 255) * contour; mini[o + 3] = 255;
     }
 
+    // towns: clusters of buildings around each base and some capture points, on flat dry land (for the 3D view)
+    const towns = [];
+    const tr = rng(def.seed * 3 + 5);
+    const dry = (x, y) => { const xi = Math.round(x), yi = Math.round(y); if (xi < 2 || yi < 2 || xi >= N - 2 || yi >= N - 2) return false; const i = yi * N + xi; return h[i] > 2.6 && mat[i] !== 6 && mat[i] !== 8 && mat[i] !== 4 && mat[i] !== 5; };
+    const nearField = (x, y) => Object.keys(fields).some((t) => Math.hypot(x - fields[t].x, y - fields[t].y) < fields[t].len * 0.75);
+    nodes.forEach((n) => {
+      const big = n.kind === "base" ? 1 : n.kind === "point" ? 0.6 : 0.3;
+      const count = Math.round((n.kind === "base" ? 34 : n.kind === "point" ? 14 : 6) * (N / 1024) * (N / 1024) + 2);
+      for (let k = 0; k < count * 3 && towns.filter((t) => t.node === n.id).length < count; k++) {
+        const a = tr() * Math.PI * 2, d = (N / 90) + tr() * (N / 34) * big;
+        const x = n.x + Math.cos(a) * d, y = n.y + Math.sin(a) * d;
+        if (!dry(x, y) || nearField(x, y)) continue;
+        if (towns.some((t) => Math.hypot(t.x - x, t.y - y) < 3.2)) continue;
+        const tall = n.kind === "base" && d < N / 45 ? 1 : 0;
+        towns.push({ node: n.id, x, y, z: h[Math.round(y) * N + Math.round(x)], w: 2 + tr() * 2.2, l: 2 + tr() * 2.8, hgt: tall ? 4 + tr() * 7 : 1.6 + tr() * 1.8, ang: Math.atan2(n.y - y, n.x - x) + (tr() < 0.5 ? 0 : Math.PI / 2), roof: tall ? 0 : 1, hue: tr() });
+      }
+    });
     const at = (arr, x, y) => {
       if (x < 0 || y < 0 || x >= N - 1 || y >= N - 1) return arr === hr ? 0 : -20;
       const xi = x | 0, yi = y | 0, fx = x - xi, fy = y - yi, i = yi * N + xi;
       return mix(mix(arr[i], arr[i + 1], fx), mix(arr[i + N], arr[i + N + 1], fx), fy);
     };
     const world = {
-      N, def, h, hr, col, roadMask, mini, miniSize: MS, nodes, roads, adj, fields,
+      N, def, h, hr, col, alb, mat, towns, roadMask, mini, miniSize: MS, nodes, roads, adj, fields,
       bases: { blue: blueBase, red: redBase }, points, supply,
       /** Surface height for flying and drawing (water is flat at 0). */
       heightAt: (x, y) => at(hr, x, y),
