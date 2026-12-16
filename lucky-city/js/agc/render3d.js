@@ -745,7 +745,7 @@ void main() {
     const ctx = overlay.getContext("2d");
     const N = world.N, townsS = townScale(world.towns);
     const R = { canvas: overlay, ctx, glCanvas: glc, world, q: null, scale: 1, gl: true, time: 0, weather: opts.weather || "fair" };
-    let Q = q0, rs = q0.scale, E = environment(world.def.time, R.weather), frameNo = 0, lost = false;
+    let Q = q0, rs = q0.scale, E = environment(world.def.time, R.weather), frameNo = 0, lost = false, wantResize = false;
     R.weatherName = E.W.name;
     glc.addEventListener("webglcontextlost", (e) => { e.preventDefault(); lost = true; }, false);
 
@@ -964,7 +964,8 @@ void main() {
     let ow = 0, oh = 0;
     R.setQuality = function (name) {
       Q = QUALITY[name] || QUALITY.medium; R.q = name; rs = Q.scale;
-      R.resize(true);
+      // resizing clears the canvas; after the first frame wait for the next one so the change never shows a black frame
+      if (frameNo) wantResize = true; else R.resize(true);
       makeClouds();
     };
     R.resize = function (force) {
@@ -1011,6 +1012,7 @@ void main() {
     R.frame = function (M, cam) {
       if (lost || gl.isContextLost()) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, overlay.width, overlay.height); return; }
       frameNo++;
+      if (wantResize) { wantResize = false; R.resize(true); }
       const now = performance.now(), rdt = lastNow ? Math.min(0.1, (now - lastNow) / 1000) : 1 / 60; lastNow = now;
       // automatic resolution: lower it when frames are slow, raise it again when there is room
       avgDt = avgDt * 0.92 + rdt * 1000 * 0.08;
