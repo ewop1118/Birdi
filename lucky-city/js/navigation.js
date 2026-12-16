@@ -18,6 +18,7 @@
     { id: "sports", label: "Sports Exchange", icon: "ball" },
     { id: "holdings", label: "Holdings", icon: "building" },
     { id: "empire", label: "My Empire", icon: "map" },
+    { id: "command", label: "Air & Ground Command", icon: "jet" },
     { id: "vault", label: "Vault", icon: "vault" },
     { id: "rewards", label: "Rewards", icon: "gift", badge: true },
     { id: "leaderboard", label: "Leaderboard", icon: "crown" },
@@ -140,7 +141,7 @@
     openMore() {
       LC.Audio.play("click");
       const all = NAV.concat(SUBS.lcx, SUBS.holdings);
-      const items = ["rewards", "learn", "sports", "empire", "holdings", "wealth", "vault", "leaderboard", "stats", "profile", "settings"].map((id) => all.find((n) => n.id === id));
+      const items = ["command", "rewards", "learn", "sports", "empire", "holdings", "wealth", "vault", "leaderboard", "stats", "profile", "settings"].map((id) => all.find((n) => n.id === id));
       const node = U.h("div.more-menu");
       const n = rewardBadge();
       node.innerHTML = items.map((x) => '<a href="#/' + x.id + '" class="more-item">' + LC.UI.icon(x.icon) + "<span>" + x.label + "</span>" + (x.id === "rewards" && n ? '<em class="badge">' + n + "</em>" : "") + "</a>").join("") +

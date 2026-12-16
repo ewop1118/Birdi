@@ -1,6 +1,6 @@
 /* Lucky City · progression.js
    XP and levels, achievements, daily login reward, daily challenges, VIP, cosmetic unlocks,
-   broke/comeback tracking and the simulated local leaderboard. */
+   and broke/comeback tracking. */
 (function (root) {
   "use strict";
   const LC = (root.LC = root.LC || {});
@@ -158,28 +158,6 @@
     if (changed) { LC.Storage.save(); LC.bus.emit("challenges"); }
   }
 
-  /* ---------- Leaderboard (simulated, local) ---------- */
-  const RIVALS = [
-    ["Vivian Sterling", 4200000, "City Legend"], ["Marco Delgado", 1850000, "High Roller"], ["Dame Penelope Hart", 920000, "VIP"],
-    ["Tommy Two-Dice", 410000, "Tycoon"], ["Rosa Bellamy", 188000, "Card Shark"], ["Kenji Watanabe", 96000, "Reel Spinner"],
-    ["Big Sal Moretti", 52000, "Regular"], ["Ivy Lockwood", 27500, "Regular"], ["Duke Carver", 14800, "Workhorse"],
-    ["Nina Fontaine", 7900, "Newcomer"], ["Lucky Lou", 3600, "Comeback Kid"], ["Pete the Rookie", 1400, "Newcomer"],
-  ];
-  function rivals() {
-    const today = U.dayKey();
-    const days = Math.max(0, U.daysBetween(U.dayKey(new Date(S().createdAt)), today));
-    return RIVALS.map(([name, base, title], i) => {
-      const rnd = U.seeded(U.hash(name + today));
-      // slow upward drift over the days since you arrived, plus a daily wobble
-      const growth = Math.pow(1 + 0.006 + i * 0.0008, Math.min(days, 400));
-      const wobble = 0.93 + rnd() * 0.14;
-      const worth = Math.round(base * growth * wobble);
-      const biggest = Math.round(worth * (0.05 + rnd() * 0.12));
-      const level = Math.max(1, Math.round(Math.log10(worth) * 6 - 14 + rnd() * 3));
-      return { name, worth, biggest, level, title, npc: true };
-    });
-  }
-
   /* ---------- Cosmetics ---------- */
   function isUnlocked(rule) {
     if (!rule) return true;
@@ -204,7 +182,6 @@
     level: () => levelInfo(S().xp).level,
     rankFor,
     isUnlocked, ruleText,
-    rivals,
     challengeDef, challengeReward, ensureChallenges,
     bitCount,
 

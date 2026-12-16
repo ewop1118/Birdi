@@ -13,6 +13,9 @@
   const sections = [];
   function addSection(sec) { if (!sections.some((x) => x.key === sec.key)) sections.push(sec); }
 
+  /** A random id for this save, so the leaderboard can tell one player's save from another's. */
+  function newPid() { return "p" + Date.now().toString(36) + Math.floor(Math.random() * 1e8).toString(36); }
+
   function defaultState() {
     const games = {};
     GAMES.forEach((g) => (games[g] = { rounds: 0, wins: 0, losses: 0, pushes: 0, wagered: 0, net: 0, biggestWin: 0 }));
@@ -21,7 +24,7 @@
       v: 1,
       createdAt: now,
       lastSeen: now,
-      profile: { name: "", color: C().avatarColors[0], title: "newcomer", tutorialDone: false },
+      profile: { name: "", pid: newPid(), color: C().avatarColors[0], title: "newcomer", tutorialDone: false },
       wallet: {
         balance: C().startingBalance,
         vault: 0,
@@ -35,7 +38,12 @@
         biggestLoss: 0,
         peakBalance: C().startingBalance,
         peakNetWorth: C().startingBalance,
+        staked: 0,           // bets on the table in rounds that haven't settled yet
       },
+      // Every wallet movement by category (see economy.js). opening = cash at the start of tracking.
+      ledger: { opening: C().startingBalance, since: now, migrated: false, n: 0, last: 0, in: {}, out: {} },
+      // Time spent with the game open and visible, in seconds, and how many times it was opened
+      play: { secs: 0, sessions: 0, last: 0 },
       xp: 0,
       games,
       counters: {
@@ -151,14 +159,42 @@
     s.profile.name = s.profile.name.replace(/[<>]/g, "").slice(0, 18);
     if (!s.active || typeof s.active !== "object" || Array.isArray(s.active)) s.active = {};
     if (!s.lastResults || typeof s.lastResults !== "object" || Array.isArray(s.lastResults)) s.lastResults = {};
+    if (!/^p[a-z0-9]{4,24}$/.test(s.profile.pid)) s.profile.pid = newPid();
     sanitizeRounds(s);
+    // Money on the table is whatever the saved rounds in progress hold, never a stored guess
+    const a = s.active;
+    s.wallet.staked = (a.blackjack ? a.blackjack.totalBet : 0) + (a.poker ? a.poker.bet : 0) +
+      (a.pending ? Object.keys(a.pending).reduce((t, k) => t + a.pending[k].bet, 0) : 0);
+    s.play.secs = Math.max(0, Math.round(num(s.play.secs, 0))); s.play.sessions = Math.max(0, Math.round(num(s.play.sessions, 0)));
     sections.forEach((sec) => {
       try { s[sec.key] = raw && raw[sec.key] !== undefined ? sec.validate(raw[sec.key], s) : sec.def(); }
       catch (e) { s[sec.key] = sec.def(); }
     });
+    validLedger(s, raw);
     return s;
   }
 
+
+  /** The ledger: whole, non-negative dollars in known categories only. A save from before the ledger
+      starts one from its lifetime counters, and its opening balance covers whatever came before. */
+  function validLedger(s, raw) {
+    const E = LC.Economy, L = s.ledger;
+    const clean = (book, list) => { const o = {}; list.forEach((k) => { const v = Math.round(num(book && book[k], 0)); if (v > 0) o[k] = v; }); return o; };
+    const IN = E ? E.LEDGER_IN : [], OUT = E ? E.LEDGER_OUT : [];
+    if (!raw || !raw.ledger || typeof raw.ledger !== "object") {
+      const w = s.wallet;
+      L.in = clean({ wages: w.wagesEarned, rewards: w.rewardsEarned, casino: w.gamblingWon,
+        income: s.holdings && s.holdings.stats ? s.holdings.stats.collected : 0, dividends: s.lcx && s.lcx.real ? s.lcx.real.divs : 0 }, IN);
+      L.out = clean({ casino: w.gamblingLost }, OUT);
+      const sum = (b) => Object.keys(b).reduce((t, k) => t + b[k], 0);
+      L.opening = w.balance + w.vault + w.staked - sum(L.in) + sum(L.out);
+      L.migrated = !!raw; L.since = raw ? Date.now() : s.createdAt; L.n = 0;
+    } else {
+      L.in = clean(L.in, IN); L.out = clean(L.out, OUT);
+      L.opening = Math.round(num(L.opening, C().startingBalance));
+      L.n = Math.max(0, Math.round(num(L.n, 0)));
+    }
+  }
 
   /** In-progress rounds and per-game memory: drop anything malformed rather than crash a game screen. */
   const CARD = /^(10|[2-9JQKA])[shdc]$/;
@@ -214,6 +250,27 @@
     try { return root.localStorage; } catch (e) { return null; }
   }
 
+  /* ---------- Players on this device ----------
+     Several people can share one browser (a family Chromebook, a classroom). Each player has their
+     own save slot. The first slot keeps the original save key, so existing saves carry on unchanged. */
+  const PLAYERS_KEY = "luckycity:v1:players";
+  function readPlayers() {
+    const ls = storage();
+    let p = null;
+    try { p = ls ? JSON.parse(ls.getItem(PLAYERS_KEY) || "null") : null; } catch (e) { p = null; }
+    const list = (p && Array.isArray(p.list) ? p.list : []).filter((x) => x && /^(main|s[a-z0-9]{3,16})$/.test(x.id))
+      .map((x) => ({ id: x.id, name: String(x.name || "").replace(/[<>]/g, "").slice(0, 18), created: num(x.created, 0, 0) }));
+    if (!list.some((x) => x.id === "main")) list.unshift({ id: "main", name: "", created: 0 });
+    const seen = new Set(), uniq = list.filter((x) => !seen.has(x.id) && seen.add(x.id)).slice(0, 8);
+    const active = p && uniq.some((x) => x.id === p.active) ? p.active : "main";
+    return { active, list: uniq };
+  }
+  function writePlayers(p) { const ls = storage(); try { if (ls) ls.setItem(PLAYERS_KEY, JSON.stringify(p)); return true; } catch (e) { return false; } }
+  const slotKey = (id) => (id === "main" ? C().saveKey : C().saveKey + ":" + id);
+  // The slot is fixed when the page loads. After a switch the page reloads, and nothing more is
+  // saved from the old page, so one player's game can never be written into another's slot.
+  let pinnedSlot = null, switching = false;
+
   const Storage = (LC.Storage = {
     defaultState,
     validate,
@@ -225,7 +282,7 @@
       const ls = storage();
       if (!ls) { available = false; return { state: defaultState(), status: "unavailable" }; }
       let raw;
-      try { raw = ls.getItem(C().saveKey); } catch (e) { available = false; return { state: defaultState(), status: "unavailable" }; }
+      try { raw = ls.getItem(Storage.key()); } catch (e) { available = false; return { state: defaultState(), status: "unavailable" }; }
       if (!raw) return { state: defaultState(), status: "new" };
       try {
         const parsed = JSON.parse(raw);
@@ -233,20 +290,21 @@
         return { state: validate(parsed), status: "loaded" };
       } catch (e) {
         // Keep the broken save for inspection, then start fresh instead of crashing.
-        try { ls.setItem(C().saveKey + ":corrupt", raw); } catch (_) { /* full */ }
+        try { ls.setItem(Storage.key() + ":corrupt", raw); } catch (_) { /* full */ }
         return { state: defaultState(), status: "recovered" };
       }
     },
 
     saveNow() {
       clearTimeout(saveTimer); saveTimer = null;
-      if (!LC.state) return false;
+      if (!LC.state || switching) return false;
       const ls = storage();
       if (!ls) { available = false; return false; }
       try {
         LC.state.lastSeen = Date.now();
-        ls.setItem(C().saveKey, JSON.stringify(LC.state));
+        ls.setItem(Storage.key(), JSON.stringify(LC.state));
         available = true;
+        LC.bus.emit("saved");
         return true;
       } catch (e) {
         if (available) LC.bus.emit("storage:error", e);
@@ -263,10 +321,56 @@
 
     reset() {
       const ls = storage();
-      try { if (ls) ls.removeItem(C().saveKey); } catch (e) { /* ignore */ }
+      try { if (ls) ls.removeItem(Storage.key()); } catch (e) { /* ignore */ }
+      LC.bus.emit("reset", { slot: Storage.slot() });
       LC.state = defaultState();
       Storage.saveNow();
     },
+
+    /** The save key of the player who is playing now. */
+    key: () => slotKey(Storage.slot()),
+    slot: () => (pinnedSlot || (pinnedSlot = readPlayers().active)),
+    players: () => readPlayers(),
+    /** Make a new player on this device. Their game starts fresh; the page reloads into it. */
+    addPlayer(name) {
+      const p = readPlayers();
+      if (p.list.length >= 8) return { ok: false, reason: "This device already has 8 players." };
+      const id = "s" + Date.now().toString(36).slice(-6) + Math.floor(Math.random() * 1296).toString(36);
+      p.list.push({ id, name: String(name || "").replace(/[<>]/g, "").trim().slice(0, 18), created: Date.now() });
+      Storage.saveNow();
+      p.active = id;
+      if (!writePlayers(p)) return { ok: false, reason: "This browser won't let the game save." };
+      switching = true;
+      return { ok: true, id };
+    },
+    switchPlayer(id) {
+      const p = readPlayers();
+      if (!p.list.some((x) => x.id === id)) return false;
+      Storage.saveNow();
+      p.active = id;
+      if (!writePlayers(p)) return false;
+      switching = true;
+      return true;
+    },
+    switching: () => switching,
+    /** Remove another player's save from this device (never the one playing now). */
+    removePlayer(id) {
+      const p = readPlayers();
+      if (id === Storage.slot() || id === "main" || !p.list.some((x) => x.id === id)) return false;
+      const ls = storage();
+      try { if (ls) ls.removeItem(slotKey(id)); } catch (e) { /* ignore */ }
+      p.list = p.list.filter((x) => x.id !== id);
+      writePlayers(p);
+      LC.bus.emit("player:removed", { slot: id });
+      return true;
+    },
+    /** Keep the name shown in the player switcher in step with the profile. */
+    syncPlayerName(name) {
+      const p = readPlayers(), me = p.list.find((x) => x.id === Storage.slot());
+      if (me && me.name !== name) { me.name = name; writePlayers(p); }
+    },
+    readRaw(key) { const ls = storage(); try { return ls ? ls.getItem(key) : null; } catch (e) { return null; } },
+    writeRaw(key, val) { const ls = storage(); try { if (ls) { ls.setItem(key, val); return true; } } catch (e) { /* full */ } return false; },
 
     exportString() {
       return btoa(unescape(encodeURIComponent(JSON.stringify(LC.state))));

@@ -18,9 +18,24 @@
      value() = market value of what is owned; debt() = loans against it. */
   const assets = [];
 
+  /* Ledger: every dollar that enters or leaves the wallet is recorded once, under one category.
+     Moving money to and from the vault is internal and isn't recorded. So at any time:
+     wallet + vault = ledger.opening + sum(in) - sum(out). Tests check this identity. */
+  const LEDGER_IN = ["wages", "rewards", "casino", "income", "dividends", "sales", "stockSales", "refund"];
+  const LEDGER_OUT = ["casino", "stocks", "businesses", "property", "upkeep", "loans"];
+  function record(dir, cat, amount) {
+    const L = S().ledger;
+    if (!L || !(amount > 0)) return;
+    const book = dir === "in" ? L.in : L.out, list = dir === "in" ? LEDGER_IN : LEDGER_OUT;
+    if (!list.includes(cat)) cat = dir === "in" ? "refund" : "upkeep";
+    book[cat] = (book[cat] || 0) + Math.round(amount);
+    L.n += 1; L.last = Date.now();
+  }
+
   const Economy = (LC.Economy = {
     balance: () => S().wallet.balance,
     vault: () => S().wallet.vault,
+    LEDGER_IN, LEDGER_OUT, record,
     registerAsset(def) { if (!assets.some((a) => a.id === def.id)) assets.push(def); },
     /** Net worth broken down: cash, vault, each registered asset class, debts. Nothing is counted twice. */
     netWorthParts() {
@@ -80,6 +95,7 @@
       if (!chk.ok) { LC.bus.emit("bet:rejected", { game, amount, reason: chk.reason }); return false; }
       const w = S().wallet;
       w.balance -= amount;
+      w.staked += amount;
       w.totalWagered += amount;
       if (!opts.extra) w.totalBets += 1;
       if (S().games[game]) S().games[game].wagered += amount;
@@ -98,8 +114,9 @@
       const st = S(), w = st.wallet, g = st.games[game], c = st.counters;
       const net = payout - bet;
       w.balance += payout;
-      if (net > 0) { w.gamblingWon += net; if (net > w.biggestWin) w.biggestWin = net; }
-      if (net < 0) { w.gamblingLost += -net; if (-net > w.biggestLoss) w.biggestLoss = -net; }
+      w.staked = Math.max(0, w.staked - bet);
+      if (net > 0) { w.gamblingWon += net; if (net > w.biggestWin) w.biggestWin = net; record("in", "casino", net); }
+      if (net < 0) { w.gamblingLost += -net; if (-net > w.biggestLoss) w.biggestLoss = -net; record("out", "casino", -net); }
       if (g) {
         g.rounds += 1; g.net += net;
         if (net > 0) { g.wins += 1; if (net > g.biggestWin) g.biggestWin = net; }
@@ -164,20 +181,22 @@
      * Money moving between the wallet and an investment (buying shares, a business, a property).
      * Not gambling and not income, so it doesn't touch win/loss stats. Returns false if unaffordable.
      */
-    spend(amount, label) {
+    spend(amount, label, cat) {
       amount = Math.round(amount);
       const w = S().wallet;
       if (!(amount > 0) || amount > w.balance) return false;
       w.balance -= amount;
+      record("out", cat || "upkeep", amount);
       LC.Storage.save();
       LC.bus.emit("balance", { delta: -amount, reason: "invest", label });
       return true;
     },
     /** Money coming back from an investment (sale proceeds, rent, business profit, dividends). */
-    credit(amount, label) {
+    credit(amount, label, cat) {
       amount = Math.max(0, Math.round(amount));
       if (!amount) return 0;
       S().wallet.balance += amount;
+      record("in", cat || "refund", amount);
       touchPeaks();
       LC.Storage.save();
       LC.bus.emit("balance", { delta: amount, reason: "invest", label });
@@ -192,6 +211,7 @@
       const w = S().wallet;
       w.balance += amount;
       if (kind === "wage") w.wagesEarned += amount; else w.rewardsEarned += amount;
+      record("in", kind === "wage" ? "wages" : "rewards", amount);
       touchPeaks();
       LC.Storage.save();
       LC.bus.emit("balance", { delta: amount, reason: kind, label });

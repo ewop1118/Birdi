@@ -30,9 +30,11 @@ It's plain HTML, CSS and vanilla JavaScript with no build step and no dependenci
 | **Holdings** | Vending machines ($500, at a school, mall, hotel, gym, office or train station), laundromats, car washes, restaurants, hotels, rental houses, short-term rentals, apartment buildings, warehouses, commercial units, office towers and shopping centers (multi-unit buildings lease unit by unit). Each has its own management page: restock, pricing, maintenance and breakdowns, upgrades and renovations, rent and tenants, nightly prices, interiors and reviews, seasons, mortgages with a minimum 20% down, appreciation, collecting profits and selling. Ownership levels run Beginner → Entrepreneur → Investor → Business Owner → Tycoon |
 | **My Empire** | An isometric, living map of Lucky City drawn on a canvas (no images or libraries). Six districts (Downtown, Shopping, University, Suburbs, Boardwalk, Industrial), each with its own look and economics. Every building you own stands on its saved lot and changes appearance with each upgrade. Click a dotted gold for-sale lot to construct something new (cheaper than buying one already open, but it takes city hours, and bigger buildings take longer), click a landmark to install vending machines, and click your own buildings to manage, upgrade, see finances or sell them. Drag, scroll or pinch to move and zoom. Cars, pedestrians going in and out of businesses, smoke, signs, the Ferris wheel and a day/night cycle with lit windows and street lights, plus seasons. The rest of the city fills in as your empire grows. Empire stats, district breakdown and growth charts sit in a side panel |
 | **City clock** | One in-game clock for the whole game, always in the top bar: 12-hour time, day of the week, date (day 1 is Monday, January 1, Year 1) and the part of the day (morning, afternoon, evening, night). Click it for a sky timeline, upcoming city events and speed controls (pause, 1×, 2×). The lobby shows a live City Clock card. Light, sky, windows, streetlights, neon, traffic and crowds on the My Empire map change smoothly through the day. Businesses keep opening hours (choose standard, extended or 24-hour where offered: more late customers, more wages), customers follow hourly and weekday rhythms, hotels and rentals show tonight's guests, the casino earns +25% XP on Night Owl hours (+50% on Friday and Saturday nights; odds never change), rush-hour and night shifts pay extra at the right time, the daily reward resets at city midnight and challenges run for a city week |
+| **Air & Ground Command** | A separate game mode (More → Air & Ground Command). Fly a fictional aircraft in third person over large generated maps (islands, mountain passes, a coastline) with clouds, airfields and capture points, and command an army on an overhead tactical map. 5 aircraft with their own handling (multirole, light dogfighter, heavy ground attacker, interceptor, experimental jet), 6 unit classes (recon, armor, transport, support, air support wing, defensive battery) and 7 commands (advance, hold, defend, capture, retreat, regroup, support). Every battle opens with a push for the line, then 3 of 6 objectives drawn at random (escort a convoy, defend the airfield, hold supply caches, reconnaissance sweep, protect a stranded column, clear the skies) against an AI commander that is aggressive, defensive or flanking. Opponents are computer-controlled and the game says so. Ranks, XP and **Merit** (a fictional currency earned only in battle, never bought and never Lucky City money) unlock aircraft, units, maps, paint schemes and tail emblems. Daily challenges, 12 achievements, a service record, match history and a results screen. Keyboard, mouse or touch controls, and a graphics setting (auto lowers the detail when frames slow down) |
 | **Net worth** | Cash + vault + stocks + businesses + property − loans, each counted once, with a daily chart and combined transaction histories |
 | **Progression** | XP and levels, 27 achievements, daily login streak, 3 daily challenges, VIP tiers (which raise table limits), 6 themes, 10 titles |
-| **Economy** | One shared wallet, City Vault savings, lifetime stats, history of the last 120 rounds, simulated local leaderboard |
+| **Economy** | One shared wallet, City Vault savings, a ledger that records every dollar in and out by category (earned, spent, invested, back from sales, casino kept separate), playtime, history of the last 120 rounds |
+| **Leaderboard** | An honest local board for the players who share this browser (each has their own save slot; add, switch and remove players). 7 categories: net worth, level, businesses owned, passive income, achievements, stock performance and job progression. Weekly, monthly and all-time views, a top-three podium, rank movement since yesterday, search, your standings in every category, and update timestamps. Numbers come from each player's real save; nobody is invented |
 | **Polish** | Synthesized sound effects with mute, reduced-motion support, tutorial, confirmations, keyboard shortcuts, responsive layout |
 
 ## Rebalancing
@@ -49,6 +51,8 @@ css/arcade.css        Plinko, celebrations, career dashboard and the five job mi
 css/exchange.css      charts, LCX terminal, Learn to Trade, Sports Exchange, Holdings, Net Worth
 css/empire.css        My Empire map screen and its floating panels
 css/clock.css         the city clock chip, popover, lobby card and opening-hours strips
+css/leaderboard.css   the Leaderboard screen
+css/command.css       Air & Ground Command (loaded only when the mode opens)
 js/core.js            LC namespace, event bus, utilities, motion preference
 js/config.js          the whole economy (edit this to rebalance)
 js/storage.js         save/load with validation and corruption recovery, export/import
@@ -73,7 +77,15 @@ js/sports.js          leagues, match simulators, odds, predictions and the sport
 js/holdings.js        businesses and property, the daily simulation, Holdings and Net Worth screens
 js/empire-map.js      My Empire: districts, street grid, lots and lot rules, empire totals (no DOM)
 js/empire.js          My Empire: the canvas city renderer, camera, picking, and its panels
-js/screens.js         lobby, casino floor, vault, rewards, leaderboard, stats, profile, settings
+js/stats.js           player statistics from the save: ledger totals, ownership, passive income, stocks, careers, casino, playtime
+js/board.js           the local leaderboard: entries per player slot, daily history, periods, ranking, movement, tamper checks (no DOM)
+js/leaderboard-ui.js  the Leaderboard screen and the players-on-this-device panel
+js/agc/data.js        Air & Ground Command: aircraft, units, maps, ranks, cosmetics, challenges, achievements, its save section, rewards (paid once per battle id) and the lazy loader
+js/agc/world.js       terrain generation (value noise heightmaps, islands, ridges, coast), colours, airfields, capture points, roads and path finding (no DOM)
+js/agc/sim.js         the battle simulation: flight model, guns and ordnance, AI pilots, ground units and orders, capture, objectives, strength and the result (no DOM)
+js/agc/render.js      the 3D view (a small voxel-style terrain renderer, scaled up), flat-shaded aircraft, HUD, radar, tactical map, hangar preview
+js/agc/ui.js          hangar, matchmaking, briefing, battle loop and controls, tactical commands, pause and results
+js/screens.js         lobby, casino floor, vault, rewards, stats, profile, settings
 js/tutorial.js        first-visit welcome and spotlight tour
 js/main.js            boot
 tests/logic.test.js   Node tests for game logic, payouts, economy and save validation
@@ -91,6 +103,21 @@ Scripts are classic `<script>` tags that share `window.LC`, so the game works fr
 - All companies, teams, players, prices and results are simulated. Nothing is real market or sports data, and holdings income figures are labelled as estimates.
 - Saves are validated field by field on load. A save that can't be read is set aside (kept under `luckycity:v1:save:corrupt`) and a fresh game starts instead of crashing.
 - Settings → Your save lets you export a backup code and restore it in another browser. Settings → Reset game erases everything, after you type RESET to confirm.
+
+## Leaderboard accuracy
+
+- Lucky City is a static site with no server, so there is no global online leaderboard and the game doesn't pretend to have one. The board ranks the players on this device.
+- Each entry is computed from that player's live save (`LC.Stats.snapshot()`), rewritten at most every 5 seconds and when the tab is hidden, and stamped with the time. Refreshing only overwrites the same entry.
+- Net worth is cash + vault + stocks (plus cash held in open buy orders) + businesses + property − loans. Collecting from a business moves money from the business's value to the wallet, so it is never counted twice.
+- The ledger balances: wallet + vault + bets on the table = opening balance + all money in − all money out. Tests check this after casino rounds, wages, stock trades, limit orders, cancels, business purchases, collections and sales.
+- Unknown achievement ids don't count, entries with impossible numbers or a broken checksum are left out, and a reset or restored save starts its history again so imported wealth never counts as a weekly gain. (Saves in localStorage can always be edited by someone determined; the checks stop casual edits.)
+
+## Air & Ground Command
+
+- Everything is drawn on one canvas with no images or libraries. The terrain renders into a small buffer (240, 340 or 460 pixels wide for low, medium and high) that is scaled up, so it runs on ordinary Chromebooks. The mode's code and styles (about 220 KB, uncompressed) load only when it is opened.
+- The simulation runs in fixed 1/30 s steps and never touches the page, so the tests play whole battles in Node.
+- Rewards are paid once: a battle gets an id when it launches, and `finishBattle` pays only while that id is the active battle. Leaving or abandoning a battle pays nothing, and a battle left open when the tab closed is cleared on the next visit.
+- While you command from the map, your aircraft holds over the home airfield and enemy pilots leave it alone.
 
 ## Tests
 

@@ -246,8 +246,8 @@
   // An account is { kind:"real"|"practice", pos:{id:{sh,cost}}, realized, divs, tx:[], orders:[], cash? }
   function newAccount(kind) { return { kind, pos: {}, realized: 0, divs: 0, tx: [], orders: [], cash: kind === "practice" ? C().practiceCash : 0 }; }
   const cashOf = (a) => (a.kind === "real" ? S().wallet.balance : a.cash);
-  function pay(a, amt, label) { if (a.kind === "real") return LC.Economy.spend(amt, label); if (amt > a.cash) return false; a.cash -= amt; return true; }
-  function receive(a, amt, label) { if (a.kind === "real") LC.Economy.credit(amt, label); else a.cash += amt; }
+  function pay(a, amt, label) { if (a.kind === "real") return LC.Economy.spend(amt, label, "stocks"); if (amt > a.cash) return false; a.cash -= amt; return true; }
+  function receive(a, amt, label, cat) { if (a.kind === "real") LC.Economy.credit(amt, label, cat || "refund"); else a.cash += amt; }
   function logTx(a, t) { a.tx.unshift(Object.assign({ t: Date.now(), day: S().city ? S().city.day : 0 }, t)); if (a.tx.length > 150) a.tx.length = 150; }
   const reservedShares = (a, id) => a.orders.filter((o) => o.id === id && o.side === "sell").reduce((x, o) => x + o.sh, 0);
   const owned = (a, id) => (a.pos[id] ? a.pos[id].sh : 0);
@@ -289,7 +289,7 @@
     pos.sh = floor4(pos.sh - sh); pos.cost = Math.max(0, pos.cost - basis);
     if (pos.sh < 0.0001) delete a.pos[id];
     a.realized += pl;
-    receive(a, proceeds, "Sold " + id);
+    receive(a, proceeds, "Sold " + id, "stockSales");
     logTx(a, { id, side: "sell", sh, px: r2(px), amt: proceeds, pl });
     return { ok: true, sh, proceeds, pl, px };
   }
@@ -362,7 +362,7 @@
     const amt = Math.round(p.sh * rep.div);
     if (amt <= 0) return 0;
     a.divs += amt;
-    receive(a, amt, "Dividend " + rep.id);
+    receive(a, amt, "Dividend " + rep.id, "dividends");
     logTx(a, { id: rep.id, side: "div", sh: p.sh, px: rep.div, amt, note: "Dividend" });
     return amt;
   }

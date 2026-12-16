@@ -55,9 +55,7 @@
     const daily = LC.Progress.dailyAvailable(), dp = LC.Progress.dailyPreview();
     const cur = S().jobs.current ? LC.Jobs.jobDef(S().jobs.current) : null;
     const challenges = LC.Progress.ensureChallenges();
-    const achCount = Object.keys(S().achievements).length, achTotal = LC.Progress.ACHIEVEMENTS.length;
-    const board = leaderboardRows("worth");
-    const myRank = board.findIndex((r) => r.me) + 1;
+    const achInfo = LC.Stats.achievements(), achCount = achInfo.got, achTotal = achInfo.total;
     const broke = LC.Economy.isBroke();
     // greet by the city clock, the same time shown in the top bar
     const hour = LC.Clock ? LC.Clock.hourF() : new Date().getHours();
@@ -66,7 +64,7 @@
     el.innerHTML = '<div class="page lobby">' +
       '<section class="hero panel">' +
       '<div class="hero-left">' + avatar("xl") + '<div class="hero-id"><span class="eyebrow">' + greet + '</span><h2>' + U.esc(S().profile.name || "Guest") + '</h2><div class="hero-tags"><span class="title-tag">' + titleName() + "</span>" + vipBadge() + "</div>" + levelBar() + "</div></div>" +
-      '<div class="hero-money"><span class="eyebrow">Wallet balance</span><div class="big-money" id="lobbyBalance">' + U.fmt(w.balance) + '</div><div class="money-row"><span>Net worth <b>' + U.fmt(nw) + "</b></span><span>Lifetime earnings <b>" + U.fmt(LC.Economy.lifetimeEarnings()) + "</b></span></div>" +
+      '<div class="hero-money"><span class="eyebrow">Wallet balance</span><div class="big-money" id="lobbyBalance">' + U.fmt(w.balance) + '</div><div class="money-row"><span>Net worth <b>' + U.fmt(nw) + "</b></span><span>Money earned <b>" + U.fmt(LC.Stats.money().earned) + "</b></span></div>" +
       '<div class="hero-cta">' + (broke ? '<a class="btn btn-gold btn-lg" href="#/' + (w.vault >= C().minBet ? "vault" : "broke") + '">' + (w.vault >= C().minBet ? "Withdraw savings" : "Get back on your feet") + "</a>" : '<a class="btn btn-gold btn-lg" href="#/casino">' + ic("casino") + "Enter the casino</a>") + '<a class="btn btn-ghost" href="#/jobs">' + ic("briefcase") + "Jobs</a></div></div>" +
       "</section>" +
       (LC.ClockUI ? LC.ClockUI.card() : "") +
@@ -90,9 +88,8 @@
 
       '<div class="lobby-grid two">' +
       '<section class="panel"><div class="section-head"><h3 class="section-title">' + ic("history") + 'Recent activity</h3><a href="#/stats" class="link">History ' + ic("arrow") + "</a></div>" + LC.UI.historyList(S().history.slice(0, 6), { showGame: true, emptyTitle: "No bets yet", emptyText: "Head to the casino floor to play your first round." }) + "</section>" +
-      '<section class="panel"><div class="section-head"><h3 class="section-title">' + ic("crown") + 'Richest in Lucky City</h3><a href="#/leaderboard" class="link">Full board ' + ic("arrow") + "</a></div>" +
-      '<ol class="lb-mini">' + board.slice(0, 3).map((r, i) => '<li class="' + (r.me ? "me" : "") + '"><em>' + (i + 1) + "</em><span>" + U.esc(r.name) + "</span><b>" + U.fmtShort(r.worth) + "</b></li>").join("") +
-      (myRank > 3 ? '<li class="me sep"><em>' + myRank + "</em><span>You</span><b>" + U.fmtShort(nw) + "</b></li>" : "") + "</ol>" +
+      '<section class="panel"><div class="section-head"><h3 class="section-title">' + ic("crown") + 'Top net worth on this device</h3><a href="#/leaderboard" class="link">Full board ' + ic("arrow") + "</a></div>" +
+      LC.LeaderboardUI.mini() +
       '<div class="ach-mini"><span>' + ic("trophy") + "Achievements</span><b>" + achCount + " / " + achTotal + '</b><div class="bar"><i style="width:' + Math.round((achCount / achTotal) * 100) + '%"></i></div></div></section>' +
       "</div></div>";
 
@@ -215,33 +212,34 @@
     bindChallengeClaims(el);
   }
 
-  /* =================== Leaderboard =================== */
-  function leaderboardRows(by) {
-    const me = { name: S().profile.name || "You", worth: LC.Economy.netWorth(), biggest: S().wallet.biggestWin, level: LC.Progress.level(), title: titleName(), me: true };
-    const rows = LC.Progress.rivals().concat([me]);
-    rows.sort((a, b) => (by === "biggest" ? b.biggest - a.biggest : b.worth - a.worth));
-    return rows;
-  }
-  let lbTab = "worth";
-  function renderLeaderboard(el) {
-    const rows = leaderboardRows(lbTab);
-    const myRank = rows.findIndex((r) => r.me) + 1;
-    const ahead = rows[myRank - 2];
-    el.innerHTML = '<div class="page narrow">' +
-      '<section class="lb-hero panel"><div><span class="eyebrow">Lucky City rankings</span><h2>' + (myRank === 1 ? "You run this town." : "You're #" + myRank + " in Lucky City") + "</h2><p class='muted'>" +
-      (myRank === 1 ? "Nobody in the city is richer. Stay on top." : ahead ? "Pass <b>" + U.esc(ahead.name) + "</b> by " + (lbTab === "worth" ? "growing your net worth by " + U.fmt(ahead.worth - LC.Economy.netWorth() + 1) : "winning " + U.fmt(ahead.biggest - S().wallet.biggestWin + 1) + " more in a single round") + "." : "") +
-      "</p></div><div class='lb-rank'><b>#" + myRank + "</b><span>of " + rows.length + "</span></div></section>" +
-      '<div class="seg tabs" role="tablist"><button type="button" role="tab" data-tab="worth" class="' + (lbTab === "worth" ? "on" : "") + '">Net worth</button><button type="button" role="tab" data-tab="biggest" class="' + (lbTab === "biggest" ? "on" : "") + '">Biggest win</button></div>' +
-      '<ol class="lb panel">' + rows.map((r, i) => '<li class="' + (r.me ? "me" : "") + (i < 3 ? " top" + (i + 1) : "") + '"><em>' + (i + 1) + '</em><span class="lb-name"><b>' + U.esc(r.name) + (r.me ? " (you)" : "") + "</b><small>" + r.title + " · Level " + r.level + "</small></span><b class='lb-val'>" + U.fmt(lbTab === "worth" ? r.worth : r.biggest) + "</b></li>").join("") + "</ol>" +
-      "<p class='muted small center'>Rivals are simulated residents of Lucky City. Their fortunes shift a little every day.</p></div>";
-    U.$$("[data-tab]", el).forEach((b) => b.addEventListener("click", () => { lbTab = b.dataset.tab; LC.Audio.play("click"); renderLeaderboard(el); }));
-  }
-
   /* =================== Statistics =================== */
   function hallOfFame(n) {
     const list = S().majorWins.slice(0, n || 12);
     if (!list.length) return '<div class="panel"><div class="empty"><div class="empty-ic">' + ic("spark") + "</div><b>No big wins yet</b><span>Wins of 10× your bet or more are remembered here.</span></div></div>";
     return '<ul class="hof panel">' + list.map((m) => '<li class="' + m.tier + '"><span class="hof-tier">' + (m.tier === "jackpot" ? "JACKPOT" : "BIG WIN") + '</span><span class="hof-game">' + U.esc(LC.UI.gameName(m.game)) + '<small>' + U.esc(m.detail) + " · " + U.timeAgo(m.t) + '</small></span><span class="hof-mult">' + (m.payout / m.bet >= 100 ? Math.round(m.payout / m.bet) : (m.payout / m.bet).toFixed(1)) + '×</span><b class="hof-amt">' + U.fmt(m.payout) + "</b></li>").join("") + "</ul>";
+  }
+
+  /** Net worth, money in and out, ownership, career and playtime, all from LC.Stats (the same numbers the leaderboard uses). */
+  function statsOverview() {
+    const w = S().wallet, M = LC.Stats.money(), own = LC.Stats.ownership(), stk = LC.Stats.stocks(), job = LC.Stats.careers(), ach = LC.Stats.achievements();
+    const parts = LC.Economy.netWorthParts();
+    return '<h3 class="section-title">' + ic("coins") + "Net worth</h3>" +
+      '<div class="stat-grid">' + LC.UI.stat("Net worth", U.fmt(parts.total), "gold") + parts.parts.map((p) => LC.UI.stat(p.label, U.fmt(p.value))).join("") +
+      (parts.debt ? LC.UI.stat("Loans", "−" + U.fmt(parts.debt), "neg") : "") + LC.UI.stat("Peak net worth", U.fmt(w.peakNetWorth)) + "</div>" +
+      '<h3 class="section-title">' + ic("chart") + "Money in and out <small>" + U.num(M.transactions) + " transactions recorded" + (M.lastAt ? " · last " + U.timeAgo(M.lastAt) : "") + "</small></h3>" +
+      '<div class="stat-grid">' +
+      LC.UI.stat("Money earned", U.fmt(M.earned), "pos") + LC.UI.stat("Wages", U.fmt(M.wages)) + LC.UI.stat("Rewards", U.fmt(M.rewards)) + LC.UI.stat("Business &amp; rent profits", U.fmt(M.income)) + LC.UI.stat("Dividends", U.fmt(M.dividends)) +
+      LC.UI.stat("Money spent", U.fmt(M.spent), "neg") + LC.UI.stat("Upkeep &amp; upgrades", U.fmt(M.upkeep)) + LC.UI.stat("Loan payments", U.fmt(M.loans)) +
+      LC.UI.stat("Invested", U.fmt(M.invested)) + LC.UI.stat("Back from sales", U.fmt(M.returned)) + "</div>" +
+      '<p class="muted small">Buying shares, a business or property moves money into an asset, so it counts as invested, not spent. Casino results are listed separately below.' +
+      (M.migrated ? " Detailed tracking started " + new Date(M.since).toLocaleDateString() + "; wages, rewards and casino totals from before then are included." : "") +
+      (M.balanced ? "" : ' <b class="neg">The ledger is off by ' + U.fmt(M.drift) + ".</b>") + "</p>" +
+      '<h3 class="section-title">' + ic("star") + "Progress</h3>" +
+      '<div class="stat-grid">' + LC.UI.stat("Level", LC.Progress.level()) + LC.UI.stat("Total XP", U.num(S().xp)) + LC.UI.stat("Achievements", ach.got + " / " + ach.total) +
+      LC.UI.stat("Businesses", own.businesses + (own.building ? " (" + own.building + " building)" : "")) + LC.UI.stat("Properties", own.properties) + LC.UI.stat("Passive income", U.fmt(own.passive) + "/day", own.passive >= 0 ? "pos" : "neg") +
+      LC.UI.stat("Stock gain", U.fmtSigned(stk.gain), stk.gain >= 0 ? "pos" : "neg") + LC.UI.stat("Stock return", stk.invested ? U.pct(stk.pct, 1) : "–") +
+      LC.UI.stat("Career", U.esc(job.title)) + LC.UI.stat("Career XP", U.num(job.xp)) + LC.UI.stat("Shifts worked", U.num(job.shifts)) +
+      LC.UI.stat("Playtime", LC.Stats.fmtPlay(S().play.secs)) + LC.UI.stat("Sessions", U.num(S().play.sessions)) + "</div>";
   }
 
   let histFilter = "all";
@@ -251,12 +249,11 @@
     const totalWins = Object.values(S().games).reduce((a, g) => a + g.wins, 0);
     const hist = S().history.filter((h) => histFilter === "all" || h.game === histFilter);
     el.innerHTML = '<div class="page">' +
-      '<h3 class="section-title">' + ic("chart") + "Wallet</h3>" +
+      statsOverview() +
+      '<h3 class="section-title">' + ic("casino") + "Casino <small>kept apart from your progress</small></h3>" +
       '<div class="stat-grid">' +
-      LC.UI.stat("Current balance", U.fmt(w.balance), "gold") + LC.UI.stat("Vault", U.fmt(w.vault)) + LC.UI.stat("Net worth", U.fmt(w.balance + w.vault)) + LC.UI.stat("Peak net worth", U.fmt(w.peakNetWorth)) +
-      LC.UI.stat("Lifetime earnings", U.fmt(LC.Economy.lifetimeEarnings()), "pos") + LC.UI.stat("Lifetime losses", U.fmt(w.gamblingLost), "neg") +
-      LC.UI.stat("Gambling net", U.fmtSigned(w.gamblingWon - w.gamblingLost), w.gamblingWon >= w.gamblingLost ? "pos" : "neg") + LC.UI.stat("Wages earned", U.fmt(w.wagesEarned)) +
-      LC.UI.stat("Rewards earned", U.fmt(w.rewardsEarned)) + LC.UI.stat("Total bets", U.num(w.totalBets)) + LC.UI.stat("Total wagered", U.fmt(w.totalWagered)) + LC.UI.stat("Win rate", totalRounds ? U.pct(totalWins / totalRounds) : "–") +
+      LC.UI.stat("Casino net", U.fmtSigned(w.gamblingWon - w.gamblingLost), w.gamblingWon >= w.gamblingLost ? "pos" : "neg") + LC.UI.stat("Won in winning rounds", U.fmt(w.gamblingWon), "pos") + LC.UI.stat("Lost in losing rounds", U.fmt(w.gamblingLost), "neg") +
+      LC.UI.stat("Total bets", U.num(w.totalBets)) + LC.UI.stat("Total wagered", U.fmt(w.totalWagered)) + LC.UI.stat("Win rate", totalRounds ? U.pct(totalWins / totalRounds) : "–") +
       LC.UI.stat("Biggest win", U.fmt(w.biggestWin), "pos") + LC.UI.stat("Biggest loss", U.fmt(w.biggestLoss), "neg") + LC.UI.stat("Best win streak", S().counters.maxWinStreak) + LC.UI.stat("Times broke", S().counters.timesBroke) +
       "</div>" +
       '<h3 class="section-title">' + ic("casino") + 'Games</h3><div class="table-wrap panel"><table class="data"><thead><tr><th>Game</th><th>Rounds</th><th>Wins</th><th>Win rate</th><th>Wagered</th><th>Net</th><th>Best win</th></tr></thead><tbody>' +
@@ -326,11 +323,12 @@
       "</section>" +
       '<section class="panel settings"><h3 class="section-title">' + ic("download") + "Your save</h3>" +
       '<p class="muted small">Progress saves automatically in this browser' + (LC.Storage.available() ? "." : '. <b class="neg">Saving is blocked in this browser (private mode?), so progress will be lost when you close the tab.</b>') + " Copy a backup code to move your save to another browser.</p>" +
+      row("Players on this device", U.plural(LC.Storage.players().list.length, "player") + " share this browser, each with their own save. Add, switch or remove players on the leaderboard.", '<a class="btn btn-ghost btn-sm" href="#/leaderboard">' + ic("users") + "Manage players</a>") +
       row("Back up", "Copy your save as a code.", '<button type="button" class="btn btn-ghost btn-sm" data-export>' + ic("download") + "Export</button>") +
       row("Restore", "Paste a backup code.", '<button type="button" class="btn btn-ghost btn-sm" data-import>' + ic("upload") + "Import</button>") +
       "</section>" +
       '<section class="panel settings danger-zone"><h3 class="section-title">' + ic("trash") + "Danger zone</h3>" +
-      row("Reset game", "Erase all progress and start over with " + U.fmt(C().startingBalance) + ". This can't be undone.", '<button type="button" class="btn btn-danger btn-sm" data-reset>Reset game</button>') +
+      row("Reset game", "Erase this player's progress and start over with " + U.fmt(C().startingBalance) + ". This can't be undone.", '<button type="button" class="btn btn-danger btn-sm" data-reset>Reset game</button>') +
       "</section>" +
       '<p class="muted small center">Lucky City v' + C().version + " · A simulation with fictional currency only. No real money can be deposited, won or withdrawn.</p></div>";
 
@@ -399,12 +397,11 @@
   };
 
   function noop() {}
-  LC.Screens = { GAMES, hallOfFame, avatar, titleName, vipBadge, leaderboardRows };
+  LC.Screens = { GAMES, hallOfFame, avatar, titleName, vipBadge };
   LC.Nav.register("lobby", { render: noop, onShow: renderLobby });
   LC.Nav.register("casino", { render: noop, onShow: renderCasino });
   LC.Nav.register("vault", { render: noop, onShow: renderVault });
   LC.Nav.register("rewards", { render: noop, onShow: renderRewards });
-  LC.Nav.register("leaderboard", { render: noop, onShow: renderLeaderboard });
   LC.Nav.register("stats", { render: noop, onShow: renderStats });
   LC.Nav.register("profile", { render: noop, onShow: renderProfile });
   LC.Nav.register("settings", { render: noop, onShow: renderSettings });

@@ -27,6 +27,11 @@
   function boot() {
     const { state, status } = LC.Storage.load();
     LC.state = state;
+    // A player just added from the leaderboard starts with the name they were given
+    try {
+      const nm = root.sessionStorage && root.sessionStorage.getItem("lc:newPlayerName");
+      if (nm) { root.sessionStorage.removeItem("lc:newPlayerName"); if (status === "new" && !state.profile.name) state.profile.name = nm.slice(0, 18); }
+    } catch (e) { /* storage blocked */ }
     App.applyTheme();
     App.applyMotion();
     if (root.matchMedia) {
@@ -45,6 +50,10 @@
     let away = 0;
     try { away = LC.Clock.start(); } catch (e) { console.error(e); }
     try { LC.ClockUI.init(); } catch (e) { console.error(e); }
+
+    // Statistics and the leaderboard read the save once the clock has caught up
+    LC.Stats.startPlaytime();
+    try { LC.Board.init(); } catch (e) { console.error(e); }
 
     LC.bus.on("balance", () => LC.UI.renderBalance());
     ["xp", "levelup", "profile", "achievement"].forEach((e) => LC.bus.on(e, App.renderChrome));
@@ -69,7 +78,7 @@
 
     // Save when the tab is hidden or closed
     document.addEventListener("visibilitychange", () => { if (document.hidden) LC.Storage.saveNow(); });
-    root.addEventListener("pagehide", () => LC.Storage.saveNow());
+    root.addEventListener("pagehide", () => { LC.Storage.saveNow(); LC.Board.refresh(true); });
 
     // Keep track of going broke from a previous session
     LC.Progress.checkBroke();
