@@ -5,7 +5,7 @@
   "description": "Birdi: a retro sports-arcade study game. Type rare answers, make bigger plays.",
   "scripts": {
     "start": "node tools/serve.js",
-    "test": "node tests/run.js && node lucky-city/tests/logic.test.js",
+    "test": "node tests/run.js && node lucky-city/tests/logic.test.js && node lucky-city/tests/mp.test.js",
     "lint": "eslint .",
     "validate": "node tools/validate-questions.js",
     "build": "node tools/build.js",

@@ -46,7 +46,7 @@
   };
   const SCALE_AC = 0.23, SCALE_UNIT = 0.25;
   // world town footprints are sized for the 2D map; drawn in 3D they read as blocks bigger than the aircraft
-  const townScale = (towns) => towns.map((t) => Object.assign({}, t, { w: t.w * 0.62, l: t.l * 0.62, hgt: t.hgt * 0.62 }));
+  const townScale = (towns) => towns.map((t) => Object.assign({}, t, { w: t.w * 0.62, l: t.l * 0.62, hgt: t.hgt * 0.62, chimney: (t.chimney || 0) * 0.62 }));
 
   /** Body axes in world space (x east, y south, z up); the same convention as the simulation. */
   function axes(yaw, pitch, roll) {
@@ -175,14 +175,14 @@ void main() {
 void main() { vW = aPos; vN = aNrm; gl_Position = uVP * vec4(aPos - uCam, 1.0); }`;
   const TER_F = ENV + CLOUDSH + `
 uniform sampler2D uAlb, uMask, uInfo, uNoise;
-uniform float uN, uRwW, uSnow;
-uniform vec4 uRw[2]; uniform vec4 uPts[12];
+uniform float uN, uK, uRwW, uSnow;
+uniform vec4 uRw[4]; uniform vec4 uPts[12];
 varying vec3 vW; varying vec3 vN;
 void main() {
   vec3 rel = vW - uCam; float dist = length(rel);
   vec2 uv = vW.xy / uN;
   float inside = step(0.0, uv.x) * step(0.0, uv.y) * step(uv.x, 1.0) * step(uv.y, 1.0);
-  vec4 ta = texture2D(uAlb, uv), tm = texture2D(uMask, uv), ti = texture2D(uInfo, uv);
+  vec2 tuv = uv * uK; vec4 ta = texture2D(uAlb, tuv), tm = texture2D(uMask, tuv), ti = texture2D(uInfo, tuv);
   float nA = texture2D(uNoise, vW.xy * 0.0045).r, nB = texture2D(uNoise, vW.xy * 0.027).g, nC = texture2D(uNoise, vW.xy * 0.085).b, nD = texture2D(uNoise, vW.xy * 0.31).a;
   float fine = 1.0 - smoothstep(110.0, 420.0, dist);
   vec3 n = normalize(vN); vec3 alb; vec4 mk; float sh = 1.0, ao = 1.0, farm = 0.0;
@@ -215,8 +215,8 @@ void main() {
   }
   // runways and aprons, with markings
   float asph = 0.0;
-  for (int k = 0; k < 2; k++) {
-    vec4 R = uRw[k]; vec2 d = vW.xy - R.xy; float ca = cos(R.z), sa = sin(R.z);
+  for (int k = 0; k < 4; k++) {
+    vec4 R = uRw[k]; if (R.w <= 0.0) continue; vec2 d = vW.xy - R.xy; float ca = cos(R.z), sa = sin(R.z);
     float al = d.x * ca + d.y * sa, ac = -d.x * sa + d.y * ca, hl = R.w * 0.5, hw = uRwW * 0.5;
     if (ac > hw - 0.2 && ac < uRwW * 2.2 && al > -R.w * 0.34 && al < R.w * 0.3) {
       float j = step(0.94, fract(al / 3.0)) + step(0.94, fract(ac / 3.0));
@@ -268,14 +268,14 @@ void main() {
   const WAT_V = `attribute vec3 aPos; uniform mat4 uVP; uniform vec3 uCam; varying vec3 vW;
 void main() { vW = aPos; gl_Position = uVP * vec4(aPos - uCam, 1.0); }`;
   const WAT_F = ENV + CLOUDSH + `
-uniform sampler2D uHgt, uWave, uInfo; uniform float uN, uRough; uniform vec3 uDeep, uShallow;
+uniform sampler2D uHgt, uWave, uInfo; uniform float uN, uK, uRough; uniform vec3 uDeep, uShallow;
 varying vec3 vW;
 void main() {
   vec3 rel = vW - uCam; float dist = length(rel);
   vec2 uv = vW.xy / uN;
   float inside = step(0.0, uv.x) * step(0.0, uv.y) * step(uv.x, 1.0) * step(uv.y, 1.0);
   vec2 uvc = clamp(uv, 0.0, 1.0); float outD = length(uv - uvc) * uN;
-  float hd = texture2D(uHgt, uvc).r * 2.0 - 1.0; float gh = mix(max(sign(hd) * hd * hd * 200.0, -40.0), min(-30.0, max(sign(hd) * hd * hd * 200.0, -40.0)), smoothstep(0.0, 140.0, outD));
+  float hd = texture2D(uHgt, uvc * uK).r * 2.0 - 1.0; float gh = mix(max(sign(hd) * hd * hd * 200.0, -40.0), min(-30.0, max(sign(hd) * hd * hd * 200.0, -40.0)), smoothstep(0.0, 140.0, outD));
   float depth = max(0.0, -gh);
   if (depth < 0.03) discard;
   vec2 w1 = texture2D(uWave, vW.xy * 0.021 + vec2(uTime * 0.008, uTime * 0.004)).rg * 2.0 - 1.0;
@@ -288,7 +288,7 @@ void main() {
   float fres = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);
   vec3 R = reflect(-V, n); R.z = abs(R.z);
   vec3 refl = skyCol(R);
-  float sh = mix(1.0, texture2D(uInfo, uv).b, inside), cs = cloudShadow(vW.xy);
+  float sh = mix(1.0, texture2D(uInfo, uv * uK).b, inside), cs = cloudShadow(vW.xy);
   vec3 body = mix(uShallow, uDeep, smoothstep(0.4, 16.0, depth)) * (uSunCol * max(uSunDir.z, 0.05) * sh * cs * 0.55 + uAmbSky);
   vec3 H = normalize(uSunDir + V);
   float nh = max(dot(n, H), 0.0);
@@ -433,7 +433,7 @@ void main() {
   gl_Position = uVP * vec4(rel, 1.0);
 }`;
   const LIT_F = ENV + CLOUDSH + `
-uniform sampler2D uInfo; uniform float uN, uNight, uUseSh; uniform vec3 uTeam;
+uniform sampler2D uInfo; uniform float uN, uK, uNight, uUseSh; uniform vec3 uTeam;
 varying vec3 vRel, vN, vCol, vW; varying vec4 vAux;
 float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 void main() {
@@ -453,7 +453,7 @@ void main() {
   }
   vec2 uv = vW.xy / uN;
   float inside = step(0.0, uv.x) * step(0.0, uv.y) * step(uv.x, 1.0) * step(uv.y, 1.0);
-  float sh = mix(1.0, texture2D(uInfo, uv).b, inside * uUseSh) * cloudShadow(vW.xy);
+  float sh = mix(1.0, texture2D(uInfo, uv * uK).b, inside * uUseSh) * cloudShadow(vW.xy);
   float dif = max(dot(N, uSunDir), 0.0) * sh;
   vec3 amb = mix(uAmbGnd, uAmbSky, N.z * 0.5 + 0.5);
   vec3 V = normalize(-vRel), H = normalize(uSunDir + V);
@@ -476,11 +476,11 @@ void main() {
   gl_Position = uVP * vec4(rel, 1.0);
 }`;
   const TREE_F = ENV + CLOUDSH + `
-uniform sampler2D uInfo; uniform float uN;
+uniform sampler2D uInfo; uniform float uN, uK;
 varying vec3 vRel, vN, vCol; varying vec2 vB; varying float vH;
 void main() {
   vec3 N = normalize(vN);
-  float sh = texture2D(uInfo, vB / uN).b;
+  float sh = texture2D(uInfo, vB / uN * uK).b;
   sh = mix(sh, 1.0, smoothstep(0.4, 1.0, vH) * 0.5) * cloudShadow(vB);
   float dif = clamp(dot(N, uSunDir) * 0.65 + 0.35, 0.0, 1.0) * sh;
   vec3 amb = mix(uAmbGnd, uAmbSky, N.z * 0.5 + 0.5) * (0.55 + 0.45 * clamp(vH, 0.0, 1.0));
@@ -743,7 +743,7 @@ void main() {
     try { C = Core(gl); } catch (e) { if (root.console) console.warn("WebGL renderer unavailable:", e.message); return null; }
     overlay.parentNode.insertBefore(glc, overlay);
     const ctx = overlay.getContext("2d");
-    const N = world.N, townsS = townScale(world.towns);
+    const N = world.N, TN = Math.pow(2, Math.ceil(Math.log2(N))), townsS = townScale(world.towns);
     const R = { canvas: overlay, ctx, glCanvas: glc, world, q: null, scale: 1, gl: true, time: 0, weather: opts.weather || "fair" };
     let Q = q0, rs = q0.scale, E = environment(world.def.time, R.weather), frameNo = 0, lost = false, wantResize = false;
     R.weatherName = E.W.name;
@@ -849,8 +849,11 @@ void main() {
     // building shadows
     townsS.forEach((tw) => { const L = Math.min(30, tw.hgt * cot), off = Math.max(tw.w, tw.l) * 0.5 + 0.4; for (let t = off; t < off + L; t += 0.8) for (let k = -1; k <= 1; k++) stamp(tw.x - sdx * t - sdy * k * tw.w * 0.4, tw.y - sdy * t + sdx * k * tw.w * 0.4, 0.55); });
 
-    const tAlb = C.texture(N, N, alb, { clamp: true, aniso: true }), tMask = C.texture(N, N, mask, { clamp: true }), tInfo = C.texture(N, N, info, { clamp: true, aniso: true });
-    const tHgt = C.texture(N, N, hgt, { clamp: true, format: gl.LUMINANCE, mip: false });
+    // WebGL 1 mipmaps only power-of-two textures: a map that isn't one (the 1536-cell Frontier) is padded, and the
+    // shaders scale their lookups by uK = N / TN
+    const pad = (src, ch) => { if (TN === N) return src; const o = new Uint8Array(TN * TN * ch); for (let y = 0; y < N; y++) o.set(src.subarray(y * N * ch, (y + 1) * N * ch), y * TN * ch); return o; };
+    const tAlb = C.texture(TN, TN, pad(alb, 4), { clamp: true, aniso: true }), tMask = C.texture(TN, TN, pad(mask, 4), { clamp: true }), tInfo = C.texture(TN, TN, pad(info, 4), { clamp: true, aniso: true });
+    const tHgt = C.texture(TN, TN, pad(hgt, 1), { clamp: true, format: gl.LUMINANCE, mip: false });
     R.shadeAt = (x, y) => { const xi = Math.round(x), yi = Math.round(y); if (xi < 0 || yi < 0 || xi >= N || yi >= N) return 1; return info[(yi * N + xi) * 4 + 2] / 255; };
 
     /* ----- terrain chunks ----- */
@@ -923,8 +926,8 @@ void main() {
     const fields = Models.buildAirfields(world.fields), fieldMesh = { m: fields, buf: C.buffer(fields.data) };
     const parked = fields.parked.map((p, k) => ({ ...p, shape: ["prop", "light", "heavy"][k % 3] }));
     const ocean = C.buffer(new Float32Array([-7000, -7000, 0, 8000, -7000, 0, 8000, 8000, 0, -7000, -7000, 0, 8000, 8000, 0, -7000, 8000, 0]));
-    const rwU = new Float32Array(8);
-    ["blue", "red"].forEach((t, k) => { const f = world.fields[t]; rwU.set([f.x, f.y, f.ang, f.len], k * 4); });
+    const rwU = new Float32Array(16);
+    Object.keys(world.fields).slice(0, 4).forEach((t, k) => { const f = world.fields[t]; rwU.set([f.x, f.y, f.ang, f.len], k * 4); });
 
     /* ----- clouds ----- */
     let clouds = [], cshTex = null;
@@ -1064,7 +1067,7 @@ void main() {
       {
         const P = C.progs.ter; C.env(P, E);
         C.tex(P, "uAlb", 0, tAlb); C.tex(P, "uMask", 1, tMask); C.tex(P, "uInfo", 2, tInfo); C.tex(P, "uNoise", 3, C.noise);
-        C.u1(P, "uN", N); C.u1(P, "uRwW", world.fields.blue.wid); C.u1(P, "uSnow", world.def.gen === "mountains" ? 115 : 95);
+        C.u1(P, "uN", N); C.u1(P, "uK", N / TN); C.u1(P, "uRwW", world.fields.blue.wid); C.u1(P, "uSnow", world.def.gen === "mountains" ? 115 : world.def.gen === "frontier" ? 165 : 95);
         C.u4v(P, "uRw", rwU);
         const pts = new Float32Array(48); let pk = 0;
         const pushPt = (x, y, r, code) => { if (pk < 12) { pts.set([x, y, r, code], pk * 4); pk++; } };
@@ -1094,7 +1097,7 @@ void main() {
       }
       // towns and airfields
       {
-        const P = C.progs.lit; C.env(P, E); C.tex(P, "uInfo", 2, tInfo); C.u1(P, "uN", N); C.u1(P, "uNight", E.night); C.u1(P, "uTime", tt);
+        const P = C.progs.lit; C.env(P, E); C.tex(P, "uInfo", 2, tInfo); C.u1(P, "uN", N); C.u1(P, "uK", N / TN); C.u1(P, "uNight", E.night); C.u1(P, "uTime", tt);
         const I = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
         C.drawLit(E, towns, I, [-cam.x, -cam.y, -cam.z], 1, null, { noSh: true });
         C.drawLit(E, fieldMesh, I, [-cam.x, -cam.y, -cam.z], 1, null, { noSh: true });
@@ -1129,7 +1132,7 @@ void main() {
       }
       // trees
       if (treeList.length && C.inst) {
-        const P = C.progs.tree; C.env(P, E); C.tex(P, "uInfo", 2, tInfo); C.u1(P, "uN", N); C.u1(P, "uTreeFar", Q.trees);
+        const P = C.progs.tree; C.env(P, E); C.tex(P, "uInfo", 2, tInfo); C.u1(P, "uN", N); C.u1(P, "uK", N / TN); C.u1(P, "uTreeFar", Q.trees);
         treeList.forEach(([ci, cj]) => {
           const tr = getTrees(ci, cj);
           tr.bufs.forEach((ib, kind) => {
@@ -1149,6 +1152,7 @@ void main() {
       const drawn = [];
       const look = (a) => {
         if (a.isPlayer) { const l = AGC.look(a.def.id), p = (AGC.PAINTS || []).find((x) => x.id === l.paint) || { c: AGC.paintColors(a.def.id), pattern: "plain" }; return { c: p.c, pattern: p.pattern || "plain", emblem: l.emblem }; }
+        if (a.look && a.look.paint) { const p = (AGC.PAINTS || []).find((x) => x.id === a.look.paint); if (p) return { c: p.c, pattern: p.pattern || "plain", emblem: a.look.emblem || "star" }; }
         return AI_SCHEMES[a.team] || AI_SCHEMES.blue;
       };
       for (const a of M.aircraft) {
@@ -1186,7 +1190,7 @@ void main() {
       {
         const P2 = C.progs.wat; C.env(P2, E);
         C.tex(P2, "uHgt", 0, tHgt); C.tex(P2, "uWave", 1, C.wave); C.tex(P2, "uInfo", 2, tInfo);
-        C.u1(P2, "uN", N); C.u1(P2, "uRough", E.rough); C.u3(P2, "uDeep", E.deep); C.u3(P2, "uShallow", E.shallow);
+        C.u1(P2, "uN", N); C.u1(P2, "uK", N / TN); C.u1(P2, "uRough", E.rough); C.u3(P2, "uDeep", E.deep); C.u3(P2, "uShallow", E.shallow);
         gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
         C.only(C.attrs(P2, ocean, 3, [["aPos", 3, 0]]));
         gl.drawArrays(gl.TRIANGLES, 0, 6);
@@ -1440,7 +1444,7 @@ void main() {
       gl.viewport(0, 0, w, h); gl.clearColor(0.02, 0.025, 0.03, 1);
       gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      const Pl = C.progs.lit; C.env(Pl, E); C.tex(Pl, "uInfo", 2, C.white); C.tex(Pl, "uCloudSh", 6, C.white); C.u4(Pl, "uCSh", 0, 0, 0, 0); C.u1(Pl, "uN", 1); C.u1(Pl, "uNight", 0);
+      const Pl = C.progs.lit; C.env(Pl, E); C.tex(Pl, "uInfo", 2, C.white); C.tex(Pl, "uCloudSh", 6, C.white); C.u4(Pl, "uCSh", 0, 0, 0, 0); C.u1(Pl, "uN", 1); C.u1(Pl, "uK", 1); C.u1(Pl, "uNight", 0);
       C.drawLit(E, shell, new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]), [-cam[0], -cam[1], -cam[2]], 1, null, { noSh: true });
       // the aircraft and its reflection
       const yawAc = 0.0, Aa = axes(yawAc, st.pitch, 0), ground = st.ground * k;

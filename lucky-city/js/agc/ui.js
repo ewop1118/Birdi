@@ -46,8 +46,16 @@
   function hide() {
     dropViewer();
     if (battle) endBattleLoop();
+    battle = null;
+    if (AGC.MPUI) AGC.MPUI.shutdown();
   }
   function canLeave() {
+    if (battle && battle.net && !battle.M.over) {
+      return LC.UI.confirm("Leave the battle?", "<p>You'll leave the room. Your team carries on without you, and there are <b>no rewards</b> for this battle.</p>", "Leave battle", true).then((ok) => {
+        if (ok) { AGC.abandonStale(); endBattleLoop(); battle = null; AGC.MPUI.leaveRoom(); }
+        return ok;
+      });
+    }
     if (!battle || battle.M.over) return Promise.resolve(true);
     battle.paused = true;
     return LC.UI.confirm("Leave the battle?", "<p>The battle ends now and pays <b>no rewards</b>. Your army will be recalled.</p>", "Leave battle", true).then((ok) => {
@@ -65,14 +73,15 @@
       '<div class="agc-wallet" title="Merit is earned in battle only. It can\'t be bought and isn\'t Lucky City money.">' + merit(st().merit) + "<small>Merit</small></div>" +
       '<a class="agc-exit" href="#/lobby">Exit to Lucky City</a></header>';
   }
-  const TABS = [["hangar", "Hangar"], ["forces", "Ground forces"], ["maps", "Maps"], ["career", "Career"], ["settings", "Settings"]];
+  const TABS = [["hangar", "Hangar"], ["mp", "Multiplayer"], ["forces", "Ground forces"], ["maps", "Maps"], ["career", "Career"], ["settings", "Settings"]];
   function renderHangar() {
     stopPreview();
     rootEl.className = "agc agc-hangar";
-    rootEl.innerHTML = topbar() + '<nav class="agc-tabs">' + TABS.map(([id, n]) => '<button type="button" data-tab="' + id + '" class="' + (tab === id ? "on" : "") + '">' + n + "</button>").join("") + "</nav>" + '<div class="agc-body" data-body></div>';
+    rootEl.innerHTML = topbar() + '<nav class="agc-tabs">' + TABS.map(([id, n]) => '<button type="button" data-tab="' + id + '" class="' + (tab === id ? "on" : "") + (id === "mp" ? " mp" : "") + '">' + n + "</button>").join("") + "</nav>" + '<div class="agc-body" data-body></div>';
     U.$$("[data-tab]", rootEl).forEach((b) => b.addEventListener("click", () => { tab = b.dataset.tab; snd("click"); renderHangar(); }));
     const body = U.$("[data-body]", rootEl);
-    ({ hangar: tabHangar, forces: tabForces, maps: tabMaps, career: tabCareer, settings: tabSettings })[tab](body);
+    if (tab !== "mp" && AGC.MPUI) AGC.MPUI.away();
+    ({ hangar: tabHangar, mp: (b) => AGC.MPUI.render(b), forces: tabForces, maps: tabMaps, career: tabCareer, settings: tabSettings })[tab](body);
   }
 
   function statBars(s) {
@@ -111,7 +120,8 @@
         '<button type="button" class="agc-btn gold" data-buy' + (chk.ok ? "" : " disabled") + ">Unlock for " + U.num(ac.cost) + " Merit</button>" + (chk.ok ? "" : '<small class="agc-why">' + esc(chk.reason) + "</small>")) + "</div></div></section>" +
       '<aside class="agc-deploy"><div class="agc-mapcard" data-gomaps><canvas width="220" height="220" data-mapmini></canvas><div><span class="agc-eyebrow">Next battle</span><b>' + esc(map.name) + "</b><small>" + esc(map.desc) + "</small></div></div>" +
       '<button type="button" class="agc-btn battle" data-battle><span>TO BATTLE</span><small>' + esc(AGC.aircraft(a.selected).name) + " · " + esc(map.name) + "</small></button>" +
-      '<p class="agc-note">Opponents are computer-controlled. Everything runs on this device; nothing here uses real money.</p>' +
+      '<button type="button" class="agc-btn mpgo" data-gomp><span>MULTIPLAYER</span><small>Team battles with your class · join with a room code</small></button>' +
+      '<p class="agc-note">Solo battles are against computer-controlled pilots and run on this device. Nothing here uses real money.</p>' +
       '<div class="agc-daily"><span class="agc-eyebrow">Daily challenges · reset at midnight</span>' + daily.map((c) => {
         const d = AGC.challengeDef(c.id);
         return '<div class="agc-ch' + (c.claimed ? " claimed" : c.done ? " done" : "") + '"><div><b>' + esc(d.text) + '</b><div class="agc-bar"><i style="width:' + Math.round(c.prog / d.target * 100) + '%"></i></div><small>' + (d.stat === "flightSecs" ? Math.floor(c.prog / 60) + " / " + d.target / 60 + " min" : c.prog + " / " + d.target) + " · " + d.xp + " XP · " + d.merit + " Merit</small></div>" +
@@ -153,6 +163,7 @@
     U.$$("[data-claim]", body).forEach((b) => b.addEventListener("click", () => { const d = AGC.claimChallenge(b.dataset.claim); if (d) { snd("cash"); LC.UI.toast("+" + d.xp + " XP, +" + d.merit + " Merit", { title: "Challenge reward", icon: "target", type: "gold" }); renderHangar(); } }));
     U.$("[data-battle]", body).addEventListener("click", () => { snd("whoosh"); matchmaking(); });
     U.$("[data-gomaps]", body).addEventListener("click", () => { tab = "maps"; renderHangar(); });
+    U.$("[data-gomp]", body).addEventListener("click", () => { tab = "mp"; snd("click"); renderHangar(); });
     // previews
     const pc = U.$("[data-preview]", body);
     startPreview(pc, ac);
@@ -368,15 +379,23 @@
     const cores = (root.navigator && navigator.hardwareConcurrency) || 4;
     return cores <= 2 ? "low" : "medium";
   }
-  function startBattle(map, ac, world, seed, weather) {
+  /** A multiplayer battle: the same cockpit, HUD and renderers, fed by the server (net: an AGC.MP.NetMatch). */
+  function startNetBattle(net, weather) {
+    dropViewer();
+    if (battle) { endBattleLoop(); battle = null; }
+    const M = net.M;
+    startBattle(M.map, M.player.def, M.world, M.seed, weather, net);
+  }
+  function startBattle(map, ac, world, seed, weather, net) {
     const a = st();
     const id = AGC.startBattle(map.id);
-    const M = Sim.create({ world, map, aircraft: AGC.upgraded ? AGC.upgraded(ac) : ac, seed, rank: AGC.rankInfo().index, units: a.units, id, playerName: LC.state.profile.name || "You" });
+    const M = net ? net.M : Sim.create({ world, map, aircraft: AGC.upgraded ? AGC.upgraded(ac) : ac, seed, rank: AGC.rankInfo().index, units: a.units, id, playerName: LC.state.profile.name || "You" });
     rootEl.className = "agc agc-battle";
     rootEl.innerHTML =
       '<canvas class="agc-canvas" data-cv></canvas>' +
       '<div class="agc-hud" data-hud>' +
-      '<div class="agc-h-top"><div class="agc-str blue"><b data-sb>1000</b><i><s data-sbb></s></i></div><div class="agc-clock" data-clock>12:00</div><div class="agc-str red"><i><s data-srb></s></i><b data-sr>1000</b></div></div>' +
+      '<div class="agc-h-top' + (net ? " mp me-" + M.player.team : "") + '"><div class="agc-str blue">' + (net ? "<em>BLUE</em>" : "") + '<b data-sb>1000</b><i><s data-sbb></s></i></div><div class="agc-clock" data-clock>12:00</div><div class="agc-str red"><i><s data-srb></s></i><b data-sr>1000</b>' + (net ? "<em>RED</em>" : "") + "</div></div>" +
+      (net ? '<div class="agc-h-net" data-net></div><div class="agc-h-recon" data-recon hidden><b>Connection lost</b><span>Reconnecting… your aircraft circles your airfield on autopilot until you are back.</span></div>' : "") +
       '<div class="agc-h-obj" data-obj></div>' +
       '<ul class="agc-h-feed" data-feed></ul>' +
       '<div class="agc-h-note" data-note></div>' +
@@ -399,7 +418,7 @@
       '<div class="agc-tac-deploy">' + AGC.UNITS.map((u) => '<button type="button" data-deploy="' + u.id + '"' + (a.units[u.id] ? "" : " disabled") + '><span>' + UNIT_GLYPH[u.id] + "</span>" + esc(u.short) + "<small>" + (a.units[u.id] ? u.deploy + " CP" : "Locked") + "</small></button>").join("") + "</div>" +
       '<button type="button" class="agc-btn sm" data-back-air>Back to the cockpit <kbd>M</kbd></button></aside>' +
       '<div class="agc-touch" data-touch hidden><div class="agc-stick" data-stick><i data-knob></i></div><div class="agc-thrslider" data-thrs><i data-thrk></i><span>THR</span></div><button type="button" class="agc-tb fire" data-tfire>FIRE</button><button type="button" class="agc-tb ord" data-tord>ORD</button></div>' +
-      '<div class="agc-pause" data-pausemenu hidden><div class="agc-panel"><h2>Paused</h2><button type="button" class="agc-btn" data-resume>Resume</button><label class="agc-inline">Graphics <select data-pgfx>' + ["low", "medium", "high"].map((g) => "<option>" + g + "</option>").join("") + '</select></label><button type="button" class="agc-btn ghost" data-quit>Abandon battle (no rewards)</button></div></div>';
+      '<div class="agc-pause" data-pausemenu hidden><div class="agc-panel"><h2>' + (net ? "Menu" : "Paused") + "</h2>" + (net ? '<p class="agc-muted">The battle carries on while this menu is open.</p>' : "") + '<button type="button" class="agc-btn" data-resume>Resume</button><label class="agc-inline">Graphics <select data-pgfx>' + ["low", "medium", "high"].map((g) => "<option>" + g + "</option>").join("") + '</select></label><button type="button" class="agc-btn ghost" data-quit>' + (net ? "Leave the battle" : "Abandon battle (no rewards)") + "</button></div></div>";
 
     const canvas = U.$("[data-cv]", rootEl);
     const q = pickQuality();
@@ -415,15 +434,16 @@
       M, R, canvas, raf: 0, last: performance.now(), acc: 0, paused: false, keys: new Set(), sel: new Set(), pending: null,
       stick: { pitch: 0, roll: 0, yaw: 0 }, throttle: 0.7, touch: { active: false, x: 0, y: 0 }, mouse: { x: 0, y: 0, in: false, fire: false, ord: false },
       cam: { x: M.player.x, y: M.player.y, z: M.player.z, yaw: M.player.yaw, pitch: 0, roll: 0 }, camFar: false,
-      frameMs: 16, slowT: 0, hudT: 0, lastNote: null, lastFeed: 0, shotsHeard: 0, hints: !st().tutorial, hintI: 0, hintT: 0,
+      frameMs: 16, slowT: 0, hudT: 0, lastNote: null, lastFeed: 0, shotsHeard: 0, hints: !st().tutorial && !net, hintI: 0, hintT: 0,
+      net: net || null, rewardId: id, bigMap: false, deadHtml: "",
     };
     U.$("[data-pgfx]", rootEl).value = R.q;
-    M.autoDeploy = true;
+    if (!net) M.autoDeploy = true;
     bindBattle();
     if (battle.intro > 0) {
       rootEl.classList.add("cine");
       const wi = R.weatherInfo ? R.weatherInfo() : null;
-      U.$("[data-ctitle]", rootEl).innerHTML = '<span class="agc-eyebrow">' + esc(TIME_NAMES[map.time] || "Day") + (wi ? " · " + esc(wi.name) : "") + "</span><h2>" + esc(map.name) + "</h2><small>" + esc(ac.name) + " · " + esc(Sim.OP_NAMES.capture) + "</small><em>Press any key to skip</em>";
+      U.$("[data-ctitle]", rootEl).innerHTML = '<span class="agc-eyebrow">' + esc(TIME_NAMES[map.time] || "Day") + (wi ? " · " + esc(wi.name) : "") + "</span><h2>" + esc(map.name) + "</h2><small>" + esc(ac.name) + " · " + (net ? (M.player.team === "blue" ? "Blue" : "Red") + " team · " + M.aircraft.filter((x) => x.human).length + " pilots" : esc(Sim.OP_NAMES.capture)) + "</small><em>Press any key to skip</em>";
     }
     battle.raf = requestAnimationFrame(loop);
   }
@@ -454,6 +474,7 @@
       if (b.intro > 0.6) b.intro = 0.6;
       if (k === "tab") { showScore(true); return; }
       if (k === "escape" || k === "p") { if (!b.M.over) togglePause(); return; }
+      if (b.net && b.M.player && !b.M.player.alive && /^[1-4]$/.test(k)) { const f = myFields()[Number(k) - 1]; if (f) chooseField(f.key); return; }
       if (k === "m") { toggleView(); return; }
       if (k === "v") { b.camFar = !b.camFar; return; }
       if (M.view === "map" && /^[1-7]$/.test(k)) { issue(COMMANDS[Number(k) - 1].id); return; }
@@ -464,7 +485,7 @@
     on(U.$("[data-sbtn]", rootEl), "click", () => showScore(!b.score));
     on(root, "blur", () => { b.keys.clear(); showScore(false); });
     on(root, "resize", () => b.R.resize());
-    on(document, "visibilitychange", () => { if (document.hidden && !b.M.over) { b.paused = true; showPause(true); } });
+    on(document, "visibilitychange", () => { if (document.hidden && !b.M.over && !b.net) { b.paused = true; showPause(true); } });
     // mouse: flying (optional steering), clicking on the tactical map
     on(cv, "contextmenu", (e) => e.preventDefault());
     on(cv, "pointerdown", (e) => {
@@ -481,11 +502,14 @@
     on(U.$("[data-resume]", rootEl), "click", togglePause);
     on(U.$("[data-pgfx]", rootEl), "change", (e) => { b.R.setQuality(e.target.value); st().settings.gfx = e.target.value; LC.Storage.save(); });
     on(U.$("[data-quit]", rootEl), "click", () => {
+      if (b.net) { canLeave().then((ok) => { if (ok) { tab = "mp"; renderHangar(); } }); return; }
       LC.UI.confirm("Abandon the battle?", "<p>You'll return to the hangar with <b>no rewards</b> for this battle.</p>", "Abandon", true).then((ok) => { if (!ok) return; AGC.abandonStale(); endBattleLoop(); battle = null; renderHangar(); });
     });
     on(U.$("[data-selall]", rootEl), "click", () => { M.units.forEach((u) => { if (u.alive && u.team === "blue") b.sel.add(u.id); }); snd("click"); });
     on(U.$("[data-selnone]", rootEl), "click", () => { b.sel.clear(); b.pending = null; });
     U.$$("[data-cmd]", rootEl).forEach((x) => on(x, "click", () => issue(x.dataset.cmd)));
+    const dead = U.$("[data-dead]", rootEl);
+    on(dead, "click", (e) => { const f = e.target.closest("[data-field]"); if (f) chooseField(f.dataset.field); });
     U.$$("[data-deploy]", rootEl).forEach((x) => on(x, "click", () => {
       const r = Sim.deploy(M, x.dataset.deploy);
       if (!r.ok) { snd("error"); flash(r.reason); } else snd("good");
@@ -521,6 +545,7 @@
   function showPause(on) { const p = U.$("[data-pausemenu]", rootEl); if (p) p.hidden = !on; }
   function toggleView() {
     const b = battle; if (!b || b.M.over) return;
+    if (b.net) { b.bigMap = !b.bigMap; snd("radio"); return; }
     const M = b.M;
     M.view = M.view === "air" ? "map" : "air";
     M.player.apx = null; M.player.apy = null;
@@ -529,6 +554,9 @@
     b.pending = null; updatePending();
     snd("radio");
   }
+  /** Multiplayer: the airfields your team can take off from, and picking the one for your next aircraft. */
+  function myFields() { const b = battle; if (!b || !b.net) return []; const t = b.M.player.team; return b.net.fields.filter((f) => f.team === t); }
+  function chooseField(key) { const b = battle; if (!b || !b.net) return; b.net.conn.send({ t: "field", key }); b.M.player.spawnField = key; b.deadHtml = ""; snd("click"); }
   function flash(text) { const n = U.$("[data-note]", rootEl); if (!n) return; n.textContent = text; n.className = "agc-h-note show bad"; clearTimeout(flash.t); flash.t = setTimeout(() => (n.className = "agc-h-note"), 2600); }
 
   /* ---------- Tactical map interaction ---------- */
@@ -627,7 +655,12 @@
     b.raf = requestAnimationFrame(loop);
     const dtReal = Math.min(0.1, (now - b.last) / 1000); b.last = now;
     const M = b.M;
-    if (!b.paused && !M.over) {
+    if (b.net) {
+      if (!M.over) readControls(dtReal);
+      const shotsBefore = M.shots.length;
+      b.net.update(dtReal);
+      if (M.player.ctrl.fire && M.player.predict && M.shots.length > shotsBefore && (b.shotsHeard++ % 3 === 0)) snd("tick");
+    } else if (!b.paused && !M.over) {
       readControls(dtReal);
       b.acc += dtReal;
       let n = 0;
@@ -638,8 +671,9 @@
     }
     if (M.over && !b.ending) {
       b.ending = true; b.outroYaw = Math.atan2(b.cam.y - M.player.y, b.cam.x - M.player.x);
-      if (b.R.gl) { rootEl.classList.add("cine", "outro"); U.$("[data-ctitle]", rootEl).innerHTML = '<span class="agc-eyebrow">' + esc(M.result ? M.result.reason : "") + "</span><h2>" + (M.result && M.result.win ? "VICTORY" : "DEFEAT") + "</h2>"; showScore(false); }
-      setTimeout(() => results(), b.R.gl ? 3400 : 1400);
+      const word = b.net ? (M.result.winner === "draw" ? "DRAW" : M.result.winner === M.player.team ? "VICTORY" : "DEFEAT") : M.result && M.result.win ? "VICTORY" : "DEFEAT";
+      if (b.R.gl) { rootEl.classList.add("cine", "outro"); U.$("[data-ctitle]", rootEl).innerHTML = '<span class="agc-eyebrow">' + esc(M.result ? M.result.reason : "") + "</span><h2>" + word + "</h2>"; showScore(false); }
+      setTimeout(() => (b.net ? resultsMP() : results()), b.R.gl ? 3400 : 1400);
     }
     if (!M.over) popups();
     camera(dtReal);
@@ -652,6 +686,11 @@
         instruments(b.R, M, b);
         const ctx = b.R.ctx, cw = b.canvas.width, ch = b.canvas.height, sc = cw < 900 ? 0.75 : 1;
         Render.radar(ctx, M, cw - 105 * sc, ch - 105 * sc, 88 * sc, M.t);
+        if (b.bigMap) {
+          const s = Math.min(cw, ch) * 0.82, x = (cw - s) / 2, y = (ch - s) / 2;
+          ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "rgba(6,12,18,.78)"; ctx.fillRect(x - 8, y - 8, s + 16, s + 16);
+          Render.tactical(ctx, M, { x, y, s }, new Set(), M.t);
+        }
       }
       void p;
     } else {
@@ -807,6 +846,7 @@
   }
   function renderScore() {
     const b = battle, M = b.M, el = U.$("[data-score]", rootEl); if (!el) return;
+    if (b.net) { el.innerHTML = scoreMP(); return; }
     const team = (t) => M.aircraft.filter((a) => a.team === t).sort((x, y) => (y.kills - x.kills) || ((x.deaths || 0) - (y.deaths || 0)));
     const held = (t) => M.points.filter((p) => p.kind === "point" && p.owner === t).length;
     const army = (t) => M.units.filter((u) => u.alive && u.team === t).length;
@@ -815,16 +855,37 @@
     el.innerHTML = '<div class="agc-score-in"><h3>Battle · ' + esc(M.map.name) + " · " + fmtTime(M.timeLimit - M.t) + " left</h3>" + side("blue", "Command (you)") + side("red", "Enemy") + '<p class="agc-muted">Every other pilot is computer-controlled (BOT). Your score: ' + U.num(Math.round(M.stats.score)) + "</p></div>";
   }
 
+  /** The multiplayer scoreboard: real pilots (and any AI pilots, marked BOT) with the server's numbers. */
+  function scoreMP() {
+    const b = battle, M = b.M, me = M.player, room = AGC.MPUI.room() || { players: [] };
+    const ping = (pid) => { const p = room.players.find((x) => x.pid === pid); return p ? (p.conn ? (p.ping ? p.ping + " ms" : "") : "offline") : "left"; };
+    const held = (t) => M.points.filter((p) => p.kind === "point" && p.owner === t).length;
+    const rows = (t) => M.aircraft.filter((a) => a.team === t).sort((x, y) => (y.human - x.human) || ((y.score || 0) - (x.score || 0)) || (y.kills - x.kills)).map((a) => {
+      const you = a === me;
+      return '<tr class="' + (you ? "me" : "") + '"><td>' + esc(a.name) + (a.human ? "" : ' <em class="bot">BOT</em>') + (you ? ' <em class="you">YOU</em>' : "") + "</td><td>" + esc(a.def.name) + "</td><td>" + (you ? M.stats.kills : a.kills || 0) + "</td><td>" + (you ? M.stats.deaths : a.deaths || 0) + "</td><td>" + (a.human ? U.num(Math.round(you ? M.stats.score : a.score || 0)) : "–") + "</td><td>" + (a.alive && !a.downT ? (a.lost ? "Autopilot" : "Flying") : "Down") + "</td><td>" + (a.human ? ping(a.pid) : "") + "</td></tr>";
+    }).join("");
+    const side = (t, name) => '<section class="' + t + (me.team === t ? " mine" : "") + '"><header><b>' + name + (me.team === t ? " · your team" : "") + "</b><span>Strength " + Math.round(M.strength[t]) + " · " + held(t) + " points held</span></header><table><thead><tr><th>Pilot</th><th>Aircraft</th><th>K</th><th>D</th><th>Score</th><th></th><th></th></tr></thead><tbody>" + rows(t) + "</tbody></table></section>";
+    return '<div class="agc-score-in"><h3>Room ' + esc(room.code || "") + " · " + esc(M.map.name) + " · " + fmtTime(M.timeLimit - M.t) + " left</h3>" + side("blue", "Blue") + side("red", "Red") +
+      '<p class="agc-muted">Your score ' + U.num(Math.round(M.stats.score)) + " · " + M.stats.kills + " shot down · " + M.stats.groundKills + " ground · " + M.stats.captures + " captures. The scoreboard updates every two seconds.</p></div>";
+  }
   function fmtTime(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
   function updateHud() {
     const b = battle, M = b.M, p = M.player, $ = (s) => U.$(s, rootEl);
     $("[data-sb]").textContent = Math.round(M.strength.blue); $("[data-sr]").textContent = Math.round(M.strength.red);
     $("[data-sbb]").style.width = M.strength.blue / 10 + "%"; $("[data-srb]").style.width = M.strength.red / 10 + "%";
     $("[data-clock]").textContent = fmtTime(M.timeLimit - M.t);
-    // objective card
+    // objective card (in multiplayer: the map event, then the points)
     const op = M.op;
     let oh;
-    if (op && op.state === "active") {
+    if (b.net) {
+      const ev = M.event;
+      if (ev && ev.state === "active") {
+        const left = ev.dur - (M.t - ev.t0);
+        oh = '<span class="agc-eyebrow">Map event · ' + fmtTime(left) + "</span><b>" + esc(ev.name) + "</b><small>" + esc(ev.text) + "</small>" +
+          (ev.type === "skies" && ev.count ? '<small><em class="blue">Blue ' + ev.count.blue + '</em> <em class="red">Red ' + ev.count.red + "</em></small>" : "") +
+          '<div class="agc-bar"><i style="width:' + Math.round(Math.min(1, (M.t - ev.t0) / ev.dur) * 100) + '%"></i></div>';
+      } else oh = '<span class="agc-eyebrow">' + (M.player.team === "blue" ? "Blue" : "Red") + " team</span><b>Hold the points</b><small>Fly low over a point to capture it. Held points drain the other side's strength.</small>";
+    } else if (op && op.state === "active") {
       const left = op.dur - (M.t - op.t0);
       const prog = op.type === "airfield" || op.type === "protect" ? Math.min(1, (M.t - op.t0) / op.dur) : op.need ? op.count / op.need : 0;
       oh = '<span class="agc-eyebrow">Objective ' + (M.opIndex + 1) + " of " + M.opPlan.length + " · " + fmtTime(left) + "</span><b>" + esc(op.name) + "</b><small>" + esc(op.text) + '</small><div class="agc-bar"><i style="width:' + Math.round(prog * 100) + '%"></i></div>' +
@@ -864,9 +925,19 @@
     $("[data-warn]").textContent = warn; $("[data-warn]").classList.toggle("show", !!warn);
     const dead = $("[data-dead]");
     dead.hidden = alive || M.over;
-    if (!alive && !M.over) dead.innerHTML = "<b>Aircraft lost</b><span>You bailed out safely. " + (p.respawn ? "A new aircraft is ready in " + Math.max(0, Math.ceil(p.respawn - M.t)) + "s." : "Preparing a new aircraft…") + "</span><small>Your army keeps fighting. Press M to command it.</small>";
+    if (b.net) {
+      if (!alive && !M.over) {
+        const fs = myFields(), html = "<b>Aircraft lost</b><span>" + (p.respawn ? "Your new aircraft is ready in " + Math.max(0, Math.ceil(p.respawn - M.t)) + "s." : "Preparing a new aircraft…") + "</span>" +
+          (fs.length > 1 ? '<div class="agc-fields"><small>Take off from</small>' + fs.map((f, i) => '<button type="button" data-field="' + esc(f.key) + '" class="' + (p.spawnField === f.key ? "on" : "") + '"><kbd>' + (i + 1) + "</kbd>" + esc(f.name) + "</button>").join("") + "</div>" : "");
+        if (html !== b.deadHtml) { dead.innerHTML = html; b.deadHtml = html; }
+      }
+      const cs = b.net.conn.state, rc = $("[data-recon]");
+      if (rc) rc.hidden = cs === "open";
+      const nt = $("[data-net]");
+      if (nt) nt.textContent = (cs === "open" ? Math.round(b.net.conn.rtt) + " ms" : "offline") + " · " + M.aircraft.filter((a) => a.human).length + " pilots";
+    } else if (!alive && !M.over) dead.innerHTML = "<b>Aircraft lost</b><span>You bailed out safely. " + (p.respawn ? "A new aircraft is ready in " + Math.max(0, Math.ceil(p.respawn - M.t)) + "s." : "Preparing a new aircraft…") + "</span><small>Your army keeps fighting. Press M to command it.</small>";
     // tactical panel
-    if (M.view === "map") {
+    if (M.view === "map" && !b.net) {
       $("[data-cp]").textContent = "CP " + Math.floor(M.cp.blue);
       const list = M.units.filter((u) => u.alive && b.sel.has(u.id));
       b.sel.forEach((id) => { if (!M.units.some((u) => u.id === id && u.alive)) b.sel.delete(id); });
@@ -910,5 +981,43 @@
     U.$("[data-again]", rootEl).addEventListener("click", () => matchmaking());
   }
 
-  AGC.UI = { show, hide, canLeave, _battle: () => battle, _mapBox: () => mapBox() };
+  /** The end of a multiplayer battle: the server's result for both teams and every pilot, and this pilot's
+      rewards (paid once, here, from the server's numbers). */
+  function resultsMP() {
+    const b = battle; if (!b) return;
+    endBattleLoop();
+    battle = null;
+    const M = b.M, r = M.result, me = M.player;
+    const mine = r.players.find((x) => x.pid === me.pid) || { kills: 0, deaths: 0, groundKills: 0, captures: 0, score: 0, hits: 0 };
+    const win = r.winner === me.team, draw = r.winner === "draw";
+    const pay = AGC.finishBattle({ id: b.rewardId, map: r.map, ac: me.def.id, win, secs: r.secs, score: mine.score, kills: mine.kills, groundKills: mine.groundKills, captures: mine.captures, deaths: mine.deaths, objectives: 0, recon: 0, deployed: 0, flightSecs: Math.round(M.stats.flightSecs) });
+    st().tutorial = true; LC.Storage.save();
+    const rw = pay.ok ? pay.rewards : null;
+    const players = r.players.slice().sort((x, y) => y.score - x.score);
+    const mvp = players[0] && players[0].score > 0 ? players[0].pid : null;
+    const T = (t) => r.teams[t];
+    const teamCol = (t, name) => '<div class="mpr-team ' + t + (r.winner === t ? " won" : "") + '"><span class="agc-eyebrow">' + name + (r.winner === t ? " · winners" : "") + "</span><b>" + T(t).strength + '</b><small>strength left</small><ul><li><b>' + T(t).points + "</b> points held</li><li><b>" + T(t).airKills + "</b> aircraft shot down</li><li><b>" + T(t).captures + "</b> captures</li><li><b>" + U.num(T(t).score) + "</b> team score</li></ul></div>";
+    rootEl.className = "agc agc-results mp " + (draw ? "draw" : win ? "win" : "loss");
+    rootEl.innerHTML = '<div class="agc-res"><div class="agc-res-banner"><span class="agc-eyebrow">' + esc(AGC.mapDef(r.map).name) + " · " + esc(r.reason) + " · " + fmtTime(r.secs) + "</span><h1>" + (draw ? "DRAW" : win ? "VICTORY" : "DEFEAT") + "</h1></div>" +
+      '<div class="mpr-teams">' + teamCol("blue", "Blue") + '<div class="mpr-vs">VS</div>' + teamCol("red", "Red") + "</div>" +
+      '<section class="agc-panel"><span class="agc-eyebrow">Every pilot</span><table class="agc-table mpr-table"><thead><tr><th>#</th><th>Pilot</th><th>Aircraft</th><th>Score</th><th>Shot down</th><th>Ground</th><th>Captures</th><th>Lost</th><th>Hits</th></tr></thead><tbody>' +
+      players.map((x, i) => '<tr class="' + x.team + (x.pid === me.pid ? " me" : "") + '"><td>' + (i + 1) + "</td><td><i class=\"mpr-dot " + x.team + '"></i>' + esc(x.name) + (x.pid === mvp ? ' <em class="mvp">MVP</em>' : "") + (x.pid === me.pid ? ' <em class="you">YOU</em>' : "") + "</td><td>" + esc((AGC.aircraft(x.ac) || {}).name || "") + "</td><td><b>" + U.num(x.score) + "</b></td><td>" + x.kills + "</td><td>" + x.groundKills + "</td><td>" + x.captures + "</td><td>" + x.deaths + "</td><td>" + x.hits + "</td></tr>").join("") + "</tbody></table>" +
+      '<p class="agc-muted">Scores are worked out by the game server: 100 for an aircraft shot down, 40 for a ground unit, 50 for a capture, 75 to each pilot on the side that wins a map event, and 200 for winning. AI pilots don\'t score.</p></section>' +
+      '<section class="agc-panel agc-rew"><span class="agc-eyebrow">Your rewards</span>' + (rw ? '<div class="agc-rew-big"><div><b data-count="' + rw.xp + '">0</b><span>XP</span></div><div><b data-count="' + rw.merit + '">0</b><span>Merit</span></div></div>' +
+        '<div class="agc-rankprog">' + rankBadge(pay.after.index) + "<div><b>" + esc(pay.after.name) + (pay.rankUp ? ' <em class="agc-up">RANK UP</em>' : "") + '</b><div class="agc-bar"><i style="width:' + Math.round(pay.before.index === pay.after.index ? pay.before.pct * 100 : 0) + '%" data-to="' + Math.round(pay.after.pct * 100) + '"></i></div><small>' + U.num(pay.after.xp) + (pay.after.next ? " / " + U.num(pay.after.next.xp) + " XP" : " XP") + "</small></div></div>" +
+        (pay.unlocks.length ? '<div class="agc-unlocks"><span class="agc-eyebrow">Now available</span><ul>' + pay.unlocks.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "")
+        : '<p class="agc-muted">' + esc(pay.reason) + "</p>") + "</section>" +
+      '<div class="agc-res-acts"><button type="button" class="agc-btn ghost" data-leave>Leave the room</button><button type="button" class="agc-btn battle sm" data-room><span>BACK TO THE ROOM</span></button></div></div>';
+    snd(win ? "levelup" : draw ? "radio" : "lose");
+    U.$$("[data-count]", rootEl).forEach((el) => { const to = Number(el.dataset.count), t0 = performance.now(); const tick = (now) => { const k = Math.min(1, (now - t0) / 1200); el.textContent = U.num(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    setTimeout(() => U.$$("[data-to]", rootEl).forEach((i) => (i.style.width = i.dataset.to + "%")), 300);
+    U.$("[data-room]", rootEl).addEventListener("click", () => { tab = "mp"; renderHangar(); });
+    U.$("[data-leave]", rootEl).addEventListener("click", () => { AGC.MPUI.leaveRoom(); tab = "mp"; renderHangar(); });
+  }
+
+  AGC.UI = {
+    show, hide, canLeave, _battle: () => battle, _mapBox: () => mapBox(),
+    // for the multiplayer screens (mpui.js)
+    _mp: { startNetBattle, inBattle: () => !!battle, exitBattle: () => { if (battle) { AGC.abandonStale(); endBattleLoop(); battle = null; } tab = "mp"; renderHangar(); }, battleNet: () => battle && battle.net, renderHangar: () => renderHangar(), goTab: (t) => { tab = t; renderHangar(); }, rankBadge, ICON, snd, root: () => rootEl, fmtTime },
+  };
 })(typeof window !== "undefined" ? window : globalThis);

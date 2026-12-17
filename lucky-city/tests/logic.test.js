@@ -981,7 +981,8 @@ test("agc: daily challenges progress from battles and claim once", () => {
 test("agc: terrain, points and roads are generated and connected", () => {
   AGC.MAPS.forEach((m) => {
     const w = smallWorld(m.id);
-    assert.strictEqual(w.points.length, 5); assert.strictEqual(w.supply.length, 3);
+    assert.strictEqual(w.points.length, m.points.length); assert.ok(w.points.length >= 5); assert.strictEqual(w.supply.length, 3);
+    Object.values(w.fields).forEach((f) => assert.ok(!w.isWater(f.x, f.y) && (f.team === "blue" || f.team === "red"), m.id + " airfield " + f.key + " on land"));
     assert.ok(!w.isWater(w.bases.blue.x, w.bases.blue.y) && !w.isWater(w.bases.red.x, w.bases.red.y), m.id + " bases on land");
     const path = w.path(w.bases.blue.x, w.bases.blue.y, w.bases.red.x, w.bases.red.y);
     assert.ok(path.length >= 1, m.id + " road from base to base");

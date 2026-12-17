@@ -391,11 +391,11 @@
       ctx.strokeStyle = "rgba(" + col + ",.95)"; ctx.fillStyle = "rgba(" + col + ",.95)"; ctx.lineWidth = 1.5;
       const m = 7 * s;
       ctx.beginPath();
-      if (a.team === "red") { ctx.moveTo(sc.x, sc.y - m * 2.2); ctx.lineTo(sc.x - m * 0.8, sc.y - m * 3.4); ctx.lineTo(sc.x + m * 0.8, sc.y - m * 3.4); ctx.closePath(); ctx.fill(); }
+      if (a.team !== p.team) { ctx.moveTo(sc.x, sc.y - m * 2.2); ctx.lineTo(sc.x - m * 0.8, sc.y - m * 3.4); ctx.lineTo(sc.x + m * 0.8, sc.y - m * 3.4); ctx.closePath(); ctx.fill(); }
       else { ctx.moveTo(sc.x, sc.y - m * 2); ctx.lineTo(sc.x - m * 0.7, sc.y - m * 2.8); ctx.lineTo(sc.x, sc.y - m * 3.6); ctx.lineTo(sc.x + m * 0.7, sc.y - m * 2.8); ctx.closePath(); ctx.stroke(); }
       ctx.font = Math.round(11 * s) + "px system-ui, sans-serif"; ctx.textAlign = "center";
       ctx.fillText((d * 10 >= 1000 ? (d / 100).toFixed(1) + " km" : Math.round(d * 10) + " m"), sc.x, sc.y - m * 4);
-      if (a.team === "red" && conv) {
+      if (a.team !== p.team && conv) {
         const cs = R.toScreen(conv), off = Math.hypot(sc.x - cs.x, sc.y - cs.y);
         if (d < 160 && (!best || off < best.off)) best = { a, off, d };
       }

@@ -77,6 +77,19 @@
       blue: { base: [0.5, 0.86], field: [0.42, 0.9, 1] }, red: { base: [0.55, 0.14], field: [0.62, 0.1, 1] },
       points: [["A", 0.4, 0.66], ["B", 0.66, 0.6], ["C", 0.5, 0.48], ["D", 0.38, 0.32], ["E", 0.7, 0.34]],
       supply: [[0.28, 0.5], [0.8, 0.5], [0.55, 0.22]] },
+    { id: "frontier", name: "The Frontier", rank: 0, seed: 5821, gen: "frontier", time: "day", size: 1536,
+      desc: "A whole region 15 km across: an archipelago and open ocean, a river valley with lakes, the city of Port Halden and its works, eastern forests and a snow-capped northern range. Four airfields; pick where you take off.",
+      blue: { base: [0.27, 0.8], field: [0.3, 0.88, 2] }, red: { base: [0.8, 0.3], field: [0.88, 0.28, 1] },
+      extraFields: [{ key: "blue2", team: "blue", at: [0.36, 0.46, 1], name: "Westvale field" }, { key: "red2", team: "red", at: [0.74, 0.52, 1], name: "Eastwood field" }],
+      points: [["A", 0.3, 0.66], ["B", 0.46, 0.4], ["C", 0.6, 0.6], ["D", 0.56, 0.22], ["E", 0.7, 0.78], ["F", 0.12, 0.6], ["G", 0.45, 0.66]],
+      supply: [[0.22, 0.48], [0.78, 0.38], [0.55, 0.82]],
+      frontier: {
+        shore: 0.2, south: 0.93, range: 0.2,
+        islands: [[0.11, 0.6, 0.06], [0.06, 0.74, 0.04], [0.13, 0.84, 0.035], [0.05, 0.47, 0.035], [0.1, 0.33, 0.03], [0.18, 0.96, 0.025], [0.04, 0.88, 0.02], [0.08, 0.53, 0.018]],
+        river: [[0.62, 0.24], [0.6, 0.36], [0.52, 0.47], [0.5, 0.56], [0.41, 0.6], [0.33, 0.62], [0.22, 0.68], [0.15, 0.7]],
+        lakes: [[0.64, 0.47, 0.035], [0.8, 0.67, 0.03], [0.38, 0.3, 0.025]],
+        cities: [["Port Halden", 0.4, 0.72, "city", 0.045], ["Halden Works", 0.5, 0.74, "industry", 0.03], ["Kessel", 0.7, 0.4, "city", 0.025]],
+      } },
   ];
 
   /* ---------- Ranks ---------- */
@@ -383,7 +396,7 @@
   });
 
   /* ---------- Lazy loader for the rest of the mode ---------- */
-  const FILES = ["js/agc/world.js", "js/agc/sim.js", "js/agc/render.js", "js/agc/models3d.js", "js/agc/render3d.js", "js/agc/ui.js"];
+  const FILES = ["js/agc/world.js", "js/agc/sim.js", "js/agc/net.js", "js/agc/render.js", "js/agc/models3d.js", "js/agc/render3d.js", "js/agc/ui.js", "js/agc/mpclient.js", "js/agc/mpui.js"];
   let loading = null;
   AGC.load = function () {
     if (AGC.UI) return Promise.resolve();

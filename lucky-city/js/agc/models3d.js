@@ -544,12 +544,27 @@
     const M = new Mesh(7);
     const walls = ["#d8d2c4", "#cbbfa6", "#e3dccd", "#b9b3a8", "#d6c3a3", "#c9cdd0"].map(lin);
     const roofs = ["#8f3f2c", "#6d4a3a", "#555a5e", "#7a3a2a", "#4d5258"].map(lin);
+    const sheds = ["#8e9499", "#a39a88", "#7f8a86", "#9c8f7c"].map(lin), brick = lin("#7d4a3a");
     towns.forEach((t) => {
-      const wc = walls[Math.floor(t.hue * walls.length) % walls.length], rc = roofs[Math.floor(t.hue * 97) % roofs.length];
+      const ind = t.kind === "industry";
+      const wc = ind ? sheds[Math.floor(t.hue * sheds.length) % sheds.length] : walls[Math.floor(t.hue * walls.length) % walls.length], rc = roofs[Math.floor(t.hue * 97) % roofs.length];
       const from = M.n, z0 = -0.4, hw = t.w / 2, hl = t.l / 2, H = t.hgt;
       // walls as four quads (kind 2: windows), a floor-less box
       const P = (x, y, z) => [x, y, z];
       const q = (a, b, c, d, n) => { M.tri(a, b, c, n, n, n, L(wc, 2, z0)); M.tri(a, c, d, n, n, n, L(wc, 2, z0)); };
+      if (ind) {
+        // works sheds: plain walls (no window rows), a sawtooth hint on the roof, sometimes a tall chimney
+        const qp = (a, b, c, d, n) => { M.tri(a, b, c, n, n, n, L(wc)); M.tri(a, c, d, n, n, n, L(wc)); };
+        qp(P(-hl, -hw, z0), P(hl, -hw, z0), P(hl, -hw, H), P(-hl, -hw, H), [0, -1, 0]);
+        qp(P(hl, hw, z0), P(-hl, hw, z0), P(-hl, hw, H), P(hl, hw, H), [0, 1, 0]);
+        qp(P(-hl, hw, z0), P(-hl, -hw, z0), P(-hl, -hw, H), P(-hl, hw, H), [-1, 0, 0]);
+        qp(P(hl, -hw, z0), P(hl, hw, z0), P(hl, hw, H), P(hl, -hw, H), [1, 0, 0]);
+        M.poly([P(-hl, -hw, H), P(hl, -hw, H), P(hl, hw, H), P(-hl, hw, H)], L(lin("#5e6366")), [0, 0, 1]);
+        for (let k = 0; k < 3; k++) { const x0 = -hl + (k + 0.15) * (2 * hl / 3), x1 = x0 + 0.7 * (2 * hl / 3); M.poly([P(x0, -hw * 0.9, H), P(x1, -hw * 0.9, H + 0.9), P(x1, hw * 0.9, H + 0.9), P(x0, hw * 0.9, H)], L(lin("#6f7578")), [-0.6, 0, 0.8]); }
+        if (t.chimney) box(M, [hl * 0.55, hw * 0.4, H + t.chimney / 2], 0.45, 0.45, t.chimney / 2, L(brick));
+        M.place(from, [t.x, t.y, t.z], t.ang, 1, 0);
+        return;
+      }
       q(P(-hl, -hw, z0), P(hl, -hw, z0), P(hl, -hw, H), P(-hl, -hw, H), [0, -1, 0]);
       q(P(hl, hw, z0), P(-hl, hw, z0), P(-hl, hw, H), P(hl, hw, H), [0, 1, 0]);
       q(P(-hl, hw, z0), P(-hl, -hw, z0), P(-hl, -hw, H), P(-hl, hw, H), [-1, 0, 0]);
@@ -590,7 +605,7 @@
         M.poly([[-Ln / 2, -R, 0], [-Ln / 2, R, 0], [-Ln / 2, R * 0.6, R * 0.7], [-Ln / 2, 0, R * 0.95], [-Ln / 2, -R * 0.6, R * 0.7]], L(door), [-1, 0, 0]);
         M.poly([[Ln / 2, R, 0], [Ln / 2, -R, 0], [Ln / 2, -R * 0.6, R * 0.7], [Ln / 2, 0, R * 0.95], [Ln / 2, R * 0.6, R * 0.7]], L(steelD), [1, 0, 0]);
         M.place(from, at(along, across), f.ang - Math.PI / 2 + Math.PI, 1, 0);
-        parked.push({ team, x: at(along, across - 6.2)[0], y: at(along, across - 6.2)[1], z, yaw: f.ang - Math.PI / 2 });
+        parked.push({ team: f.team || team, x: at(along, across - 6.2)[0], y: at(along, across - 6.2)[1], z, yaw: f.ang - Math.PI / 2 });
       }
       // control tower
       {
