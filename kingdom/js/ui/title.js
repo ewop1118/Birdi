@@ -12,6 +12,8 @@ import { h, btn, clear, modal, toast } from "./dom.js";
 import { portraitSVG } from "./portrait.js";
 import { armsURL } from "./heraldry.js";
 import { startGame, loadGame, listSaves } from "../main.js";
+import { graphicsBlock } from "./graphics.js";
+import { PROFILES } from "../render/quality.js";
 
 const BIOME_COL = ["#1d3550", "#2c5a7a", "#d8c890", "#8aa65a", "#a6b25e", "#4a7a3a", "#3a6040", "#8a8a5a", "#7a7068", "#eeeeee", "#5a7a5a", "#b8b070", "#a8b0a0", "#c8a870"];
 const LAYOUT_INFO = { continents: "Two or three great continents divided by seas.", archipelago: "Many islands: a world of fleets.", inland: "One vast land with inland seas.", pangaea: "A single supercontinent.", isles: "A great isle and its neighbours." };
@@ -21,6 +23,9 @@ const START_INFO = {
   pretender: ["Pretender", "Landless, with a fleet and a claim: take a throne by sea."],
 };
 
+function graphicsMenu(app, button) {
+  const m = modal(graphicsBlock(app, () => { m.close(); graphicsMenu(app, button); }), { title: "Graphics", cls: "wide", onclose: () => { if (button) button.textContent = "Graphics: " + PROFILES[app.prefs.quality].label; } });
+}
 export async function showTitle(app) {
   // a living world behind the title
   const seed = Math.floor(Math.random() * 1e6);
@@ -40,6 +45,7 @@ export async function showTitle(app) {
       btn("New Kingdom", () => { clearInterval(spin); setup(app); }, { cls: "gold big" }),
       saves.length ? btn("Continue", () => { clearInterval(spin); if (!loadGame(saves[0].slot)) setup(app); }, { tip: `${saves[0].name} · day ${saves[0].day}` }) : null,
       saves.length ? btn("Load Game", () => loadMenu(app, spin)) : null,
+      btn("Graphics: " + PROFILES[app.prefs.quality].label, (e) => graphicsMenu(app, e.currentTarget), { tip: "Low (Chromebook), Medium or High" }),
       btn("How to Play", () => help())),
     h("div.title-foot", {}, "Drag to pan · right-drag or Q/E to rotate · wheel to zoom · ", h("a", { href: "../" }, "back to the arcade")));
   ui.appendChild(scr);

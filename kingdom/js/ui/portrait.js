@@ -24,14 +24,14 @@ export function portraitSVG(c, opts = {}) {
 <linearGradient id="${id}sk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${shade(skin, 1.06)}"/><stop offset="1" stop-color="${shade(skin, 0.86)}"/></linearGradient></defs>
 <rect width="120" height="140" fill="url(#${id}bg)"/>
 <g transform="translate(60 0) scale(${sc}) translate(-60 ${child ? 22 : 0})" ${dead ? 'filter="grayscale(1)" opacity="0.7"' : ""}>`;
+  // long hair falls behind the neck and onto the shoulders (drawn first, so it never covers the chin)
+  if (fem || L.hairStyle === 3) s += `<path d="M30 50 Q26 92 34 112 L50 112 L50 84 L70 84 L70 112 L86 112 Q94 92 90 50 Z" fill="${shade(hair, 0.85)}"/>`;
   // shoulders & robe
   s += `<path d="M8 140 Q12 104 40 98 L80 98 Q108 104 112 140 Z" fill="${robe}"/>`;
   s += `<path d="M40 98 L60 122 L80 98" fill="none" stroke="${trim}" stroke-width="4"/>`;
   if (opts.armor) s += `<path d="M14 140 Q18 110 42 103 L78 103 Q102 110 106 140 Z" fill="#8a9098" opacity="0.85"/><path d="M42 103 L60 118 L78 103" fill="none" stroke="#c8ccd0" stroke-width="2"/>`;
   // neck
   s += `<rect x="50" y="80" width="20" height="22" rx="6" fill="${shade(skin, 0.85)}"/>`;
-  // back hair (long)
-  if (fem || L.hairStyle === 3) s += `<path d="M30 52 Q28 96 40 104 L80 104 Q92 96 90 52 Z" fill="${shade(hair, 0.85)}"/>`;
   // head
   s += `<path d="M34 50 Q34 22 60 22 Q86 22 86 50 Q86 ${62 + jaw * 0.4} 60 ${66 + jaw * 0.5} Q34 ${62 + jaw * 0.4} 34 50 Z" fill="url(#${id}sk)"/>`;
   s += `<ellipse cx="33.5" cy="52" rx="3.5" ry="6" fill="${shade(skin, 0.9)}"/><ellipse cx="86.5" cy="52" rx="3.5" ry="6" fill="${shade(skin, 0.9)}"/>`;

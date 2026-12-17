@@ -18,6 +18,7 @@ import { save, setPref } from "../sim/save.js";
 import { openPanel, closePanel, currentPanel, refreshPanel } from "./panels.js";
 import { inspect, refreshInspector, closeInspector } from "./inspector.js";
 import { help } from "./title.js";
+import { graphicsBlock } from "./graphics.js";
 
 const SIDE = [
   ["realm", "👑", "Realm"], ["court", "⚜", "Court"], ["economy", "⚖", "Economy"], ["military", "⚔", "Army"],
@@ -370,14 +371,13 @@ function saveMenu() {
 function settings(app) {
   {
     const m = modal(h("div.col", {},
-      h("label", {}, "Graphics quality (applies after reload)"),
-      h("div.row", {}, ["low", "medium", "high"].map((q) => btn(q, () => { setPref("quality", q); app.prefs.quality = q; m.close(); toast("Quality will change when you reload.", "info"); }, { cls: app.prefs.quality === q ? "gold" : "" }))),
+      graphicsBlock(app, () => { m.close(); settings(app); }),
       h("label", {}, "Length of a day and night on the map"),
       h("div.row", {}, [[120, "2 min"], [360, "6 min"], [900, "15 min"], [1e9, "Always day"]].map(([v, l]) => btn(l, () => { setPref("dayLength", v); app.prefs.dayLength = v; app.world3d.dayLength = v; if (v > 1e8) app.world3d.tod = 0.42; m.close(); }, { cls: app.prefs.dayLength === v ? "gold" : "" }))),
       h("label", {}, "Autosave every three months"),
       h("div.row", {}, btn(app.prefs.autosave ? "On" : "Off", () => { app.prefs.autosave = app.prefs.autosave ? 0 : 1; setPref("autosave", app.prefs.autosave); m.close(); })),
       h("label", {}, "Map labels (L)"),
-      h("div.row", {}, btn(app.world3d.labelsOn ? "Shown" : "Hidden", () => { app.world3d.labelsOn = !app.world3d.labelsOn; setPref("labels", app.world3d.labelsOn); m.close(); }))), { title: "Settings" });
+      h("div.row", {}, btn(app.world3d.labelsOn ? "Shown" : "Hidden", () => { app.world3d.labelsOn = !app.world3d.labelsOn; setPref("labels", app.world3d.labelsOn); m.close(); }))), { title: "Settings", cls: "wide" });
   }
 }
 export { portraitSVG, landError, embarkError, capacity, loaded };
