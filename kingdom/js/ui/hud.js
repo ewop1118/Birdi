@@ -1,0 +1,383 @@
+/* Sovereign · ui/hud.js
+   The in-game interface on the world map: top bar (realm, goods, date, speed), sidebar of panels,
+   map modes, labels, selection and orders, toasts, events and battle prompts. */
+import { G, K, ST, CH, AR, FL, PK, PC, ctrl, hostile, isPlayer, dateStr, season, kname, cname, atWar } from "../sim/state.js";
+import { RES, RES_INFO, UNITS } from "../data/defs.js";
+import { realmStock, balance } from "../sim/economy.js";
+import { armySize, orderMove, avgMorale, estimate, UNIT_ICON } from "../sim/military.js";
+import { fleetSize, orderSail, landError, embarkError, capacity, loaded } from "../sim/naval.js";
+import { eventDef, resolveEvent } from "../sim/events.js";
+import { resolvePendingBattle } from "../sim/sim.js";
+import { siegeOf } from "../sim/siege.js";
+import { W, idx, inb } from "../world/worldgen.js";
+import { h, btn, clear, num, signed, toast, modal, showTip } from "./dom.js";
+import { armsURL } from "./heraldry.js";
+import { portraitSVG } from "./portrait.js";
+import { setSpeed, togglePause, quickSave } from "../main.js";
+import { save, setPref } from "../sim/save.js";
+import { openPanel, closePanel, currentPanel, refreshPanel } from "./panels.js";
+import { inspect, refreshInspector, closeInspector } from "./inspector.js";
+import { help } from "./title.js";
+
+const SIDE = [
+  ["realm", "👑", "Realm"], ["court", "⚜", "Court"], ["economy", "⚖", "Economy"], ["military", "⚔", "Army"],
+  ["navy", "⛵", "Navy"], ["diplomacy", "🕊", "Diplomacy"], ["war", "🗺", "War"], ["chronicle", "📜", "Chronicle"],
+];
+const WEATHER = { clear: ["☀", "Clear"], rain: ["🌧", "Rain"], fog: ["🌫", "Fog"], storm: ["⛈", "Storm"], snow: ["❄", "Snow"] };
+
+export class Hud {
+  constructor(app) {
+    this.app = app;
+    this.w3 = app.world3d;
+    this.root = clear(document.getElementById("ui"));
+    this.modalOpen = false;
+    this.seenToast = G.s.toastSeq || 0;
+    this._build();
+    this.w3.handlers.click = (hit) => this.onClick(hit);
+    this.w3.handlers.order = (hit) => this.onOrder(hit);
+    this.w3.handlers.hover = (hit, e) => this.onHover(hit, e);
+    this.w3.handlers.labels = () => this.labels();
+    this.w3.handlers.labelClick = (obj) => this.select(obj);
+    this._key = (e) => this.onKey(e);
+    window.addEventListener("keydown", this._key);
+  }
+  destroy() { window.removeEventListener("keydown", this._key); clear(this.root); }
+
+  _build() {
+    const k = PK();
+    this.badge = h("div.realm-badge", { onclick: () => openPanel("realm"), tip: "Your realm" });
+    this.resStrip = h("div.res-strip");
+    this.dateEl = h("div.date");
+    this.speedEl = h("div.speed");
+    const sp = [["⏸", 0, "Pause (Space)"], ["▶", 1, "Normal (1)"], ["▶▶", 2, "Fast (2)"], ["▶▶▶", 3, "Faster (3)"], ["⏩", 4, "Fastest (4)"]];
+    this.speedBtns = sp.map(([l, v, t]) => h("button", { onclick: () => setSpeed(v), tip: t, type: "button" }, l));
+    this.speedEl.append(...this.speedBtns);
+    this.top = h("div.topbar", {}, this.badge, this.resStrip, h("div.clock", {}, this.dateEl, this.speedEl), h("button.menu-btn", { onclick: () => this.menu(), tip: "Menu (Esc)" }, "☰"));
+    this.side = h("div.sidebar", {}, SIDE.map(([id, ic, label]) => h("button.sbtn", { "data-p": id, onclick: () => (currentPanel() === id ? closePanel() : openPanel(id)), tip: label, type: "button" }, ic, h("span", {}, label))));
+    this.modes = h("div.mapmodes", {}, [["terrain", "Terrain"], ["political", "Realms"], ["realm", "My Realm"], ["prosperity", "Prosperity"], ["unrest", "Unrest"]].map(([m, l]) =>
+      h("button" + (this.w3.mapMode === m ? ".on" : ""), { onclick: (e) => { this.w3.setMapMode(m); for (const b of this.modes.children) b.classList.toggle("on", b === e.target); }, type: "button" }, l)));
+    this.weatherEl = h("div.weather-chip");
+    this.root.append(this.top, this.side, this.modes, this.weatherEl);
+    this.refresh();
+  }
+
+  refresh() {
+    const k = PK(), c = PC();
+    clear(this.badge).append(h("img", { src: armsURL(k.arms, 44, 52) }), h("div", {}, h("div.rn", {}, k.name), h("div.rr", {}, `${c.name} ${c.dynasty || ""} · ${titleOf(k, c)}`)));
+    this.updateRes();
+    this.updateClock();
+  }
+  updateRes() {
+    const k = PK();
+    const bal = balance(k);
+    const items = [h("div.res.gold", { tip: `<b>Treasury</b><br>Average monthly balance: ${signed(bal)}<br>Open the Economy panel for the ledger.`, onclick: () => openPanel("economy") }, h("span.ri", {}, "🪙"), h("span.rv", {}, num(k.gold)), h("span.rd" + (bal >= 0 ? ".good" : ".bad"), {}, signed(bal) + "/mo"))];
+    for (const r of ["food", "wood", "stone", "iron", "steel", "tools", "weapons", "armor", "horses", "livestock", "luxury", "naval"]) {
+      const v = realmStock(k.id, r);
+      items.push(h("div.res", { tip: `<b>${RES_INFO[r].name}</b><br>${RES_INFO[r].desc}<br>In your towns: ${num(v)}` }, h("span.ri", {}, RES_INFO[r].icon), h("span.rv", {}, num(v))));
+    }
+    let mp = 0; for (const st of G.s.settlements) if (st.owner === k.id) mp += st.manpower || 0;
+    items.push(h("div.res", { tip: "<b>Manpower</b><br>Men of fighting age ready to be recruited." }, h("span.ri", {}, "🧍"), h("span.rv", {}, num(mp))));
+    clear(this.resStrip).append(...items);
+  }
+  updateClock() {
+    const s = G.s;
+    clear(this.dateEl).append(dateStr(s.day), h("small", {}, season(s.day) + (this.app.speed ? "" : " · paused")));
+    this.speedBtns.forEach((b, i) => b.classList.toggle("on", i === this.app.speed));
+    const [ic, nm] = WEATHER[s.weather.type] || WEATHER.clear;
+    this.weatherEl.textContent = `${ic} ${nm}`;
+    this.weatherEl.dataset.tip = `<b>${nm}</b><br>${s.weather.type === "storm" ? "Ships risk damage at sea; armies march slower." : s.weather.type === "rain" ? "Roads turn to mud: slower marches." : s.weather.type === "snow" ? "Winter attrition for armies in the field." : s.weather.type === "fog" ? "Scouts see less; ambushes are easier." : "Good weather for marching and sailing."}<br>Wind: ${Math.round(s.weather.wind * 100)}%`;
+  }
+
+  /* called every animation frame */
+  frame() {
+    const s = G.s;
+    if (s.day !== this._day) { this._day = s.day; this.updateClock(); if (s.day % 3 === 0) this.updateRes(); if (s.day % 5 === 0) { refreshPanel(); refreshInspector(); } }
+    // toasts from the simulation
+    if ((s.toastSeq || 0) > this.seenToast) {
+      for (const t of s.toasts) if (t.id > this.seenToast) toast(t.text, t.kind, t.focus ? () => this.focus(t.focus) : null);
+      this.seenToast = s.toastSeq;
+    }
+    if (!this.modalOpen) {
+      if (s.pendingBattle) this.battlePrompt();
+      else if (s.events.pending.length) this.showEvent();
+      else if (s.gameOver && !this._goShown) this.gameOver();
+    }
+    // the selection may have died
+    const sel = this.w3.selection;
+    if (sel && ((sel.type === "army" && !AR(sel.id)) || (sel.type === "fleet" && !FL(sel.id)))) this.select(null);
+  }
+  onSim(what) {
+    if (what === "realm" || what === "borders" || what === "rank") { this.refresh(); refreshPanel(); }
+    if (what === "navalReport" && G.s.lastNaval) { const n = G.s.lastNaval; toast(`Sea battle: ${n.winnerName} defeats ${n.loserName}. Ships lost ${n.lostA}/${n.lostB}${n.prizes ? `, ${n.prizes} taken as prizes` : ""}.`, n.playerWon ? "good" : "bad"); }
+    if (what === "battle") this._battleFx = true;
+  }
+
+  /* ---------- selection & orders ---------- */
+  select(obj) {
+    this.w3.selection = obj;
+    if (obj) inspect(obj, this); else closeInspector();
+  }
+  focus(f) {
+    if (f.sid != null) { const st = ST(f.sid); this.w3.lookAt(st.x + 0.5, st.y + 0.5, 22); this.select({ type: "settlement", id: st.id }); }
+    else if (f.army != null) { const a = AR(f.army); if (a) { this.w3.lookAt(a.x, a.y, 20); this.select({ type: "army", id: a.id }); } }
+    else if (f.fleet != null) { const fl = FL(f.fleet); if (fl) { this.w3.lookAt(fl.x, fl.y, 22); this.select({ type: "fleet", id: fl.id }); } }
+    else if (f.x != null) this.w3.lookAt(f.x, f.y, 22);
+  }
+  onClick(hit) {
+    if (this.pendingOrder) { const p = this.pendingOrder; this.pendingOrder = null; this.hint(null); if (hit) p(hit); return; }
+    if (!hit) return;
+    this.select(hit.obj || null);
+  }
+  hint(text) {
+    if (this._hint) this._hint.remove();
+    this._hint = text ? h("div.order-hint", {}, text) : null;
+    if (this._hint) this.root.appendChild(this._hint);
+  }
+  /* Ask the player to click a target on the map. */
+  pickTarget(text, cb) { this.pendingOrder = cb; this.hint(text + " (click the map · Esc to cancel)"); }
+
+  onOrder(hit) {
+    const sel = this.w3.selection;
+    if (!sel || !hit) return;
+    if (sel.type === "army") {
+      const a = AR(sel.id);
+      if (!a || !isPlayer(a.kingdom)) return;
+      const msg = armyOrder(a, hit);
+      if (msg) toast(msg, "bad");
+      refreshInspector();
+    } else if (sel.type === "fleet") {
+      const f = FL(sel.id);
+      if (!f || !isPlayer(f.kingdom)) return;
+      const msg = fleetOrder(f, hit);
+      if (msg) toast(msg, "bad");
+      refreshInspector();
+    }
+  }
+  onHover(hit, e) {
+    if (!hit || !hit.obj || this.modalOpen) { showTip(null); return; }
+    const o = hit.obj;
+    let html = "";
+    if (o.type === "settlement") { const st = ST(o.id); html = `<b>${st.name}</b> · ${st.type}<br>${kname(ctrl(st))}${st.occ != null ? ` (occupied, owner ${kname(st.owner)})` : ""}<br>Population ${num(st.pop)}`; }
+    else if (o.type === "army") { const a = AR(o.id); if (a) { const est = estimate(armySize(a), isPlayer(a.kingdom) || a.seen); html = `<b>${a.name}</b><br>${kname(a.kingdom)} · ${est.text} men`; } }
+    else if (o.type === "fleet") { const f = FL(o.id); if (f) html = `<b>${f.name}</b><br>${kname(f.kingdom)} · ${fleetSize(f)} ships`; }
+    const sel = this.w3.selection;
+    if (sel && (sel.type === "army" || sel.type === "fleet")) html += `<br><i>Right-click to order</i>`;
+    showTip(html, e.clientX, e.clientY);
+  }
+
+  /* ---------- map labels ---------- */
+  labels() {
+    const s = G.s, out = [], pk = s.player.kid, d = this.w3.cam.dist;
+    for (const st of s.settlements) {
+      const spot = this.w3.townSpots[st.id];
+      const k = K(ctrl(st));
+      const cap = k.capital === st.id;
+      const sg = siegeOf(st.id);
+      out.push({
+        key: "t" + st.id, x: spot.x, y: spot.h + (st.type === "city" ? 1.0 : 0.7), z: spot.y,
+        maxDist: st.type === "city" || cap ? 160 : st.type === "castle" ? 90 : 60,
+        cls: "town" + (cap ? " capital" : ""), obj: { type: "settlement", id: st.id },
+        html: `<div class="tl" style="--kc:${k.color}"><img src="${armsURL(k.arms, 16, 19)}">${cap ? "♛ " : ""}${st.name}${sg ? ' <span class="sg">⚔</span>' : ""}</div>` + (d < 45 ? `<div class="tp">${num(st.pop)}${st.occ != null ? " · occupied" : ""}</div>` : ""),
+      });
+    }
+    for (const a of s.armies) {
+      if (a.fleet != null || !(a.seen || a.kingdom === pk)) continue;
+      const k = K(a.kingdom), mine = a.kingdom === pk, foe = hostile(pk, a.kingdom);
+      const est = estimate(armySize(a), mine || a.seen);
+      out.push({
+        key: "a" + a.id, x: a.x, y: this.w3.groundAt(a.x, a.y) + 0.75, z: a.y, maxDist: 70, obj: { type: "army", id: a.id },
+        cls: "army" + (mine ? " mine" : foe ? " foe" : ""),
+        html: `<span class="unitchip${a.path && a.pathI < a.path.length - 1 ? " moving" : ""}" style="--kc:${k.color}">${a.siegeId != null ? "⛺" : "⚔"} ${est.text}</span>`,
+      });
+    }
+    for (const f of s.fleets) {
+      if (!(f.seen || f.kingdom === pk)) continue;
+      const k = K(f.kingdom), mine = f.kingdom === pk, foe = hostile(pk, f.kingdom);
+      const troops = f.cargo.reduce((n, id) => n + (AR(id) ? armySize(AR(id)) : 0), 0);
+      out.push({
+        key: "f" + f.id, x: f.x, y: 0.9, z: f.y, maxDist: 80, obj: { type: "fleet", id: f.id },
+        cls: "fleet" + (mine ? " mine" : foe ? " foe" : ""),
+        html: `<span class="unitchip" style="--kc:${k.color}">⛵ ${fleetSize(f)}${troops ? ` · ⚔ ${num(troops)}` : ""}</span>`,
+      });
+    }
+    return out;
+  }
+
+  /* ---------- keyboard ---------- */
+  onKey(e) {
+    if (e.target.closest && e.target.closest("input,textarea,select")) return;
+    if (this.app.mode !== "map") return;
+    if (e.key === " ") { e.preventDefault(); togglePause(); }
+    else if (/^[0-4]$/.test(e.key)) setSpeed(+e.key);
+    else if (e.key === "Escape") { if (this.pendingOrder) { this.pendingOrder = null; this.hint(null); } else if (currentPanel()) closePanel(); else if (this.w3.selection) this.select(null); else this.menu(); }
+    else if (e.key === "F5" || (e.key === "s" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); quickSave(); }
+    else if (e.key === "Tab") { e.preventDefault(); this.cycleArmies(); }
+    else if (e.key === "h" || e.key === "H") { const k = PK(); if (k.capital != null) this.focus({ sid: k.capital }); }
+    else if (e.key === "l" || e.key === "L") { this.w3.labelsOn = !this.w3.labelsOn; }
+  }
+  cycleArmies() {
+    const mine = G.s.armies.filter((a) => isPlayer(a.kingdom));
+    if (!mine.length) return;
+    const cur = this.w3.selection && this.w3.selection.type === "army" ? mine.findIndex((a) => a.id === this.w3.selection.id) : -1;
+    const a = mine[(cur + 1) % mine.length];
+    this.focus(a.fleet != null ? { fleet: a.fleet } : { army: a.id });
+  }
+
+  /* ---------- modals ---------- */
+  showEvent() {
+    const p = G.s.events.pending[0];
+    const e = eventDef(p.id);
+    if (!e) { G.s.events.pending.shift(); return; }
+    this.modalOpen = true;
+    let text;
+    try { text = e.text(p.ctx); } catch (err) { console.error(err); G.s.events.pending.shift(); this.modalOpen = false; return; }
+    const m = modal(h("div", {},
+      h("div.event-cat", {}, e.cat),
+      h("div.event-art", {}, e.icon || "📜"),
+      h("div.event-text", {}, text),
+      h("div.event-opts", {}, e.options.map((o, i) => {
+        const allowed = !o.ok || o.ok(p.ctx);
+        const b = h("button.opt", { type: "button", disabled: !allowed, onclick: () => {
+          const out = resolveEvent(i);
+          m.close();
+          if (out) toast(out, "info");
+          this.refresh();
+        } }, o.t, o.tip ? h("small", {}, o.tip) : null);
+        return b;
+      }))), { title: e.title, close: false, onclose: () => { this.modalOpen = false; } });
+  }
+  battlePrompt() {
+    const s = G.s, p = s.pendingBattle;
+    const att = p.attackers.map(AR).filter(Boolean), def = p.defenders.map(AR).filter(Boolean);
+    if (!att.length || !def.length) { s.pendingBattle = null; return; }
+    this.modalOpen = true;
+    const mineAtt = att.some((a) => isPlayer(a.kingdom));
+    const me = mineAtt ? att : def, foe = mineAtt ? def : att;
+    const size = (l) => l.reduce((n, a) => n + armySize(a), 0);
+    const pw = (l) => l.reduce((n, a) => { let v = 0; for (const u in a.units) { const U = UNITS[u]; v += a.units[u].n * (U.atk + U.def + U.chg * 0.5) * (0.6 + a.units[u].xp * 0.6); } return n + v * avgMorale(a); }, 0);
+    const pm = pw(me), pf = pw(foe), share = pm / (pm + pf);
+    const side = (l) => h("div.side", {}, h("img", { src: armsURL(K(l[0].kingdom).arms, 56, 66) }), h("h4", {}, kname(l[0].kingdom)), h("div", {}, l.map((a) => a.name).join(", ")), h("b", {}, num(size(l)) + " men"),
+      h("div.small", {}, compText(l)), h("div.small", {}, "Commander: " + (l[0].commander != null ? cname(l[0].commander) : "none")));
+    const m = modal(h("div.battle-prompt", {},
+      h("p", { style: { textAlign: "center" } }, `${mineAtt ? "Your forces have caught the enemy" : "The enemy is upon you"} near ${p.where || "the field"}.`),
+      h("div.vs", {}, side(me), h("div.big", {}, "VS"), side(foe)),
+      h("div.odds", { tip: "Estimated strength from numbers, quality, experience and morale" }, h("i", { style: { width: share * 100 + "%", background: K(me[0].kingdom).color } }), h("i", { style: { flex: 1, background: K(foe[0].kingdom).color } })),
+      h("p.small", { style: { textAlign: "center" } }, `Odds: ${share > 0.65 ? "strongly in your favour" : share > 0.53 ? "in your favour" : share > 0.47 ? "even" : share > 0.35 ? "against you" : "grim"}.`),
+      h("div.row", { style: { justifyContent: "center" } },
+        btn("⚔ Command the battle", () => { m.close(); this.app.startBattle(); }, { cls: "gold", tip: "Fight it yourself on the 3D battlefield" }),
+        btn("Let the general fight", () => { m.close(); const r = resolvePendingBattle("auto"); this.battleReport(r, mineAtt); }, { tip: "Resolve the battle at once" }),
+        btn("Retreat", () => { m.close(); resolvePendingBattle("retreat"); toast("Your army falls back, losing stragglers.", "warn"); }, { cls: "red", tip: "Lose about a tenth of the army and some morale, but escape" }))),
+      { title: "Battle!", close: false, onclose: () => { this.modalOpen = false; } });
+  }
+  battleReport(r, mineAtt) {
+    if (!r || !r.winner) return;
+    const sum = (o) => Object.values(o || {}).reduce((x, y) => x + y, 0);
+    const won = (r.winner === "a") === mineAtt;
+    const ours = sum(mineAtt ? r.aLoss : r.bLoss), theirs = sum(mineAtt ? r.bLoss : r.aLoss);
+    modal(h("div", { style: { textAlign: "center" } }, h("div.event-art", {}, won ? "🏆" : "🏳"), h("p.event-text", {}, won ? "The enemy breaks and flees the field!" : "Our lines buckle and the army is driven from the field."),
+      h("p", {}, `Our losses: ${num(ours)} · Enemy losses: ${num(theirs)}`)), { title: won ? "Victory" : "Defeat" });
+  }
+  gameOver() {
+    this._goShown = true;
+    this.modalOpen = true;
+    const s = G.s, go = s.gameOver;
+    modal(h("div.gameover", {}, h("p", {}, typeof go === "string" ? go : go.text || "Your house has fallen."),
+      h("p.small", {}, `Battles won ${s.stats.battlesWon}, lost ${s.stats.battlesLost}. Towns taken ${s.stats.sieges}. Days ruled: ${s.day}.`),
+      h("div.row", { style: { justifyContent: "center" } }, btn("Return to title", () => location.reload(), { cls: "gold" }))), { title: "The End of a Reign", close: false });
+  }
+  menu() {
+    const app = this.app;
+    setSpeed(0);
+    const m = modal(h("div.col", {},
+      btn("Resume", () => m.close(), { cls: "gold" }),
+      btn("Save", () => { m.close(); saveMenu(); }),
+      btn("Settings", () => { m.close(); settings(app); }),
+      btn("How to play", () => { m.close(); help(); }),
+      btn("Quit to title", () => location.reload(), { cls: "red" })), { title: "Sovereign" });
+  }
+}
+
+/* ---------- order logic shared with the inspector ---------- */
+export function armyOrder(a, hit) {
+  const s = G.s, o = hit.obj;
+  if (a.fleet != null) { const f = FL(a.fleet); return f ? fleetOrder(f, hit) : "The army is at sea"; }
+  if (o && o.type === "settlement") {
+    const st = ST(o.id);
+    if (hostile(a.kingdom, ctrl(st))) return orderMove(a, st.x, st.y, { type: "siege", sid: st.id }) || void toast(`${a.name} marches to besiege ${st.name}.`, "war");
+    if (!atWar(a.kingdom, ctrl(st)) && ctrl(st) !== a.kingdom && !K(a.kingdom).allies.includes(ctrl(st))) return `You are not at war with ${kname(ctrl(st))}. Declare war first (Diplomacy).`;
+    return orderMove(a, st.x, st.y, { type: "station", sid: st.id }) || void toast(`${a.name} marches to ${st.name}.`);
+  }
+  if (o && o.type === "army") {
+    const t = AR(o.id);
+    if (t && hostile(a.kingdom, t.kingdom)) return orderMove(a, t.x, t.y, { type: "intercept", target: t.id }) || void toast(`${a.name} moves to attack ${t.name}.`, "war");
+    if (t && t.kingdom === a.kingdom) return orderMove(a, t.x, t.y, { type: "move" });
+  }
+  if (o && o.type === "fleet") {
+    const f = FL(o.id);
+    if (f && f.kingdom === a.kingdom) {
+      const land = nearestLand(f.x, f.y);
+      if (!land) return "That fleet is too far from any shore";
+      return orderMove(a, land.x, land.y, { type: "embark", fleet: f.id }) || void toast(`${a.name} marches to board ${f.name}.`);
+    }
+  }
+  if (hit.water) return "Armies can't walk on water: embark them on a fleet (right-click one of your fleets).";
+  return orderMove(a, hit.x, hit.z, { type: "move" });
+}
+export function fleetOrder(f, hit) {
+  const o = hit.obj;
+  if (o && o.type === "settlement") {
+    const st = ST(o.id);
+    if (!st.coastal || !st.dock) return `${st.name} has no harbour`;
+    if (hostile(f.kingdom, ctrl(st))) return orderSail(f, st.dock.x, st.dock.y, { type: "blockade", sid: st.id }) || void toast(`${f.name} sails to blockade ${st.name}.`, "war");
+    return orderSail(f, st.dock.x, st.dock.y, { type: "dock", sid: st.id }) || void toast(`${f.name} sails for ${st.name}.`);
+  }
+  if (o && o.type === "fleet") {
+    const t = FL(o.id);
+    if (t && hostile(f.kingdom, t.kingdom)) return orderSail(f, t.x, t.y, { type: "intercept", target: t.id }) || void toast(`${f.name} gives chase to ${t.name}.`, "war");
+  }
+  if (!hit.water) {
+    if (f.cargo.length) return orderSail(f, hit.x, hit.z, { type: "land", x: Math.floor(hit.x), y: Math.floor(hit.z) }) || void toast(`${f.name} sails to put the army ashore.`, "war");
+    return orderSail(f, hit.x, hit.z, { type: "move" });
+  }
+  return orderSail(f, hit.x, hit.z, { type: "move" });
+}
+function nearestLand(x, y) {
+  const w = G.world;
+  let best = null, bd = 9;
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+    const nx = Math.floor(x) + dx, ny = Math.floor(y) + dy;
+    if (!inb(nx, ny) || w.h[idx(nx, ny)] <= 0) continue;
+    const d = dx * dx + dy * dy;
+    if (d < bd) { bd = d; best = { x: nx, y: ny }; }
+  }
+  return best;
+}
+export function compText(list) {
+  const c = { inf: 0, rng: 0, cav: 0, sup: 0 };
+  for (const a of list) for (const u in a.units) c[UNITS[u].cls] += a.units[u].n;
+  return Object.entries(c).filter(([, n]) => n > 0).map(([k, n]) => `${UNIT_ICON[k]} ${num(n)}`).join("  ");
+}
+export function titleOf(k, c) {
+  const f = c.female;
+  const t = { count: f ? "Countess" : "Count", duke: f ? "Duchess" : "Duke", king: f ? "Queen" : "King", emperor: f ? "Empress" : "Emperor" }[k.rank] || "Lord";
+  return k.landless ? (f ? "Pretender Queen" : "Pretender King") : t;
+}
+function saveMenu() {
+  const m = modal(h("div.col", {},
+    h("p.small", {}, "Choose a slot to save into."),
+    ["quick", "slot1", "slot2", "slot3"].map((slot) => btn("Save to " + slot, () => { const r = save(slot); toast(r || "Saved to " + slot + ".", r ? "bad" : "good"); m.close(); }))), { title: "Save Game" });
+}
+function settings(app) {
+  {
+    const m = modal(h("div.col", {},
+      h("label", {}, "Graphics quality (applies after reload)"),
+      h("div.row", {}, ["low", "medium", "high"].map((q) => btn(q, () => { setPref("quality", q); app.prefs.quality = q; m.close(); toast("Quality will change when you reload.", "info"); }, { cls: app.prefs.quality === q ? "gold" : "" }))),
+      h("label", {}, "Length of a day and night on the map"),
+      h("div.row", {}, [[120, "2 min"], [360, "6 min"], [900, "15 min"], [1e9, "Always day"]].map(([v, l]) => btn(l, () => { setPref("dayLength", v); app.prefs.dayLength = v; app.world3d.dayLength = v; if (v > 1e8) app.world3d.tod = 0.42; m.close(); }, { cls: app.prefs.dayLength === v ? "gold" : "" }))),
+      h("label", {}, "Autosave every three months"),
+      h("div.row", {}, btn(app.prefs.autosave ? "On" : "Off", () => { app.prefs.autosave = app.prefs.autosave ? 0 : 1; setPref("autosave", app.prefs.autosave); m.close(); })),
+      h("label", {}, "Map labels (L)"),
+      h("div.row", {}, btn(app.world3d.labelsOn ? "Shown" : "Hidden", () => { app.world3d.labelsOn = !app.world3d.labelsOn; setPref("labels", app.world3d.labelsOn); m.close(); }))), { title: "Settings" });
+  }
+}
+export { portraitSVG, landError, embarkError, capacity, loaded };

@@ -1,0 +1,178 @@
+/* Sovereign · sim/city.js
+   Every settlement has a tile grid (its town plan). Buildings sit on tiles; a building only works
+   when it touches a road. Coast tiles hold harbours, docks, shipyards and fishing villages; river
+   tiles need a bridge for a road to cross. Defences (walls, towers, gatehouse) stand on the
+   perimeter. This module answers "what can be built where" and "what do the buildings add up to". */
+import { BUILDINGS } from "../data/defs.js";
+import { RNG } from "../core/util.js";
+import { G, K } from "./state.js";
+
+export const T_LAND = 0, T_WATER = 1, T_RIVER = 2;
+const PERIM = new Set(["walls", "tower", "gatehouse"]);
+export const isPerimeter = (t) => PERIM.has(t);
+
+const gridCache = new Map();
+export function grid(st) {
+  let g = gridCache.get(st.id);
+  if (g && g.seed === G.s.seed) return g;
+  const size = st.type === "city" ? 16 : st.type === "castle" ? 12 : 12;
+  const tiles = new Uint8Array(size * size);
+  const rng = new RNG(G.s.seed * 31 + st.id * 977);
+  let waterDir = null;
+  if (st.coastal && st.dock) {
+    const dx = st.dock.x - st.x, dy = st.dock.y - st.y;
+    waterDir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "E" : "W") : (dy > 0 ? "S" : "N");
+    const depth = 3;
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const wob = Math.round(Math.sin((waterDir === "N" || waterDir === "S" ? x : y) * 0.9 + st.id) * 0.8);
+      const d = waterDir === "E" ? size - 1 - x : waterDir === "W" ? x : waterDir === "S" ? size - 1 - y : y;
+      if (d < depth + wob) tiles[y * size + x] = T_WATER;
+    }
+  }
+  let riverAxis = null;
+  if (st.onRiver) {
+    // a river crosses the town plan, flowing towards the coast if there is one
+    riverAxis = waterDir === "E" || waterDir === "W" ? "H" : "V";
+    const off = Math.floor(size / 2) + rng.int(2, 3) * (rng.chance(0.5) ? 1 : -1);
+    for (let k = 0; k < size; k++) {
+      const wig = Math.round(Math.sin(k * 0.5 + st.id) * 1.2);
+      const x = riverAxis === "V" ? off + wig : k, y = riverAxis === "V" ? k : off + wig;
+      if (x >= 0 && y >= 0 && x < size && y < size && tiles[y * size + x] === T_LAND) tiles[y * size + x] = T_RIVER;
+    }
+  }
+  // the plaza: nearest land tile to the centre
+  let cx = size >> 1, cy = size >> 1;
+  outer: for (let r = 0; r < size; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+    const x = (size >> 1) + dx, y = (size >> 1) + dy;
+    if (x >= 1 && y >= 1 && x < size - 1 && y < size - 1 && tiles[y * size + x] === T_LAND) { cx = x; cy = y; break outer; }
+  }
+  g = { seed: G.s.seed, size, tiles, waterDir, riverAxis, cx, cy };
+  gridCache.set(st.id, g);
+  return g;
+}
+export function clearGridCache() { gridCache.clear(); }
+
+export function tileAt(st, x, y) {
+  const g = grid(st);
+  if (x < 0 || y < 0 || x >= g.size || y >= g.size) return -1;
+  return g.tiles[y * g.size + x];
+}
+export function occupant(st, x, y) {
+  const g = grid(st);
+  if (x === g.cx && y === g.cy) return { t: "plaza" };
+  for (const b of st.b) {
+    if (b.x < 0) continue;
+    const sz = BUILDINGS[b.t].size || 1;
+    if (x >= b.x && y >= b.y && x < b.x + sz && y < b.y + sz) return b;
+  }
+  return null;
+}
+const isRoadTile = (st, x, y) => {
+  const o = occupant(st, x, y);
+  return o && (o.t === "plaza" || (BUILDINGS[o.t] && BUILDINGS[o.t].isRoad && !o.prog));
+};
+export function nearCoast(st, x, y) {
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (tileAt(st, x + dx, y + dy) === T_WATER) return true;
+  return false;
+}
+export function connected(st, b) {
+  if (b.x < 0) return true;
+  const sz = BUILDINGS[b.t].size || 1;
+  if (BUILDINGS[b.t].isRoad) return true;
+  for (let y = b.y - 1; y <= b.y + sz; y++) for (let x = b.x - 1; x <= b.x + sz; x++) {
+    const edge = (x === b.x - 1 || x === b.x + sz) !== (y === b.y - 1 || y === b.y + sz);
+    if (edge && isRoadTile(st, x, y)) return true;
+  }
+  return false;
+}
+
+/* Can building type t be placed at (x, y)? Returns null if fine, or the reason it can't. */
+export function placeError(st, t, x, y) {
+  const d = BUILDINGS[t];
+  if (!d) return "Unknown building";
+  if (d.capitalOnly && K(st.owner).capital !== st.id) return "Only in your capital";
+  if (d.capitalOnly && !["king", "emperor"].includes(K(st.owner).rank)) return "Only a crowned ruler can build a palace";
+  if (isPerimeter(t)) return null;
+  const sz = d.size || 1, g = grid(st);
+  for (let yy = y; yy < y + sz; yy++) for (let xx = x; xx < x + sz; xx++) {
+    const tt = tileAt(st, xx, yy);
+    if (tt < 0) return "Outside the town";
+    if (occupant(st, xx, yy)) return "Tile taken";
+    if (d.river) { if (tt !== T_RIVER) return "Bridges go on the river"; }
+    else if (tt === T_RIVER) return "Needs a bridge: that's the river";
+    else if (tt === T_WATER) return "That's water";
+  }
+  if (d.coast && !nearCoast(st, x, y)) return "Must be on the shore";
+  if (d.isRoad || d.river) return null;
+  if (x === g.cx && y === g.cy) return "That's the town square";
+  return null;
+}
+
+/* Completed levels of a building type that touch a road. */
+export function bcount(st, t) {
+  let n = 0;
+  for (const b of st.b) if (b.t === t && !b.prog && connected(st, b)) n += b.lvl;
+  return n;
+}
+export const has = (st, t) => bcount(st, t) > 0;
+export function hasDeposit(st, d) { return st.deposits.includes(d); }
+
+export function wallLevel(st) { return Math.min(4, bcount(st, "walls") + bcount(st, "keep") + (st.type === "castle" ? 1 : 0)); }
+export function housing(st) {
+  const base = st.type === "city" ? 1800 : st.type === "castle" ? 350 : 450;
+  return base + bcount(st, "house") * BUILDINGS.house.housing;
+}
+export function storage(st) { return 400 + (st.type === "city" ? 600 : 0) + bcount(st, "warehouse") * BUILDINGS.warehouse.storage; }
+export function garrisonCap(st) { return (st.type === "city" ? 600 : st.type === "castle" ? 450 : 150) + bcount(st, "keep") * 150 + bcount(st, "barracks") * 100; }
+
+export function unlocks(st) {
+  const u = new Set();
+  for (const b of st.b) {
+    if (b.prog || !connected(st, b)) continue;
+    const d = BUILDINGS[b.t];
+    if (d.unlocks) u.add(d.unlocks);
+  }
+  if (st.type === "castle") u.add("infantry");
+  return u;
+}
+
+/* Find a free tile for building t (used by the AI and the "auto-place" button). */
+export function autoSpot(st, t) {
+  const g = grid(st), d = BUILDINGS[t];
+  if (isPerimeter(t)) return { x: -1, y: -1 };
+  let best = null, bd = 1e9;
+  for (let y = 0; y < g.size; y++) for (let x = 0; x < g.size; x++) {
+    if (placeError(st, t, x, y)) continue;
+    const fake = { t, x, y, lvl: 1 };
+    if (!d.isRoad && !connected(st, fake)) continue;
+    let dd = Math.hypot(x - g.cx, y - g.cy);
+    if (t === "farm" || t === "pasture" || t === "lumber" || t === "quarry" || t === "mine") dd = -dd; // fields on the outskirts
+    if (dd < bd) { bd = dd; best = { x, y }; }
+  }
+  if (best || d.isRoad) return best;
+  // no spot next to a road: lay a road towards the nearest free tile first
+  for (let y = 0; y < g.size; y++) for (let x = 0; x < g.size; x++) {
+    if (placeError(st, "road", x, y)) continue;
+    if (!connected(st, { t: "house", x, y, lvl: 1 })) continue;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      if (!placeError(st, t, x + dx, y + dy)) return { x: x + dx, y: y + dy, road: { x, y } };
+    }
+  }
+  return null;
+}
+
+/* Initial town plan: roads in a cross from the plaza, then buildings around them. */
+export function seedTown(st, list) {
+  const g = grid(st);
+  st.b = [];
+  const lay = (x, y) => { if (!placeError(st, "road", x, y)) st.b.push({ t: "road", x, y, lvl: 1, prog: 0 }); else if (tileAt(st, x, y) === T_RIVER && !occupant(st, x, y)) st.b.push({ t: "bridge", x, y, lvl: 1, prog: 0 }); };
+  const arm = st.type === "city" ? 6 : 4;
+  for (let k = 1; k <= arm; k++) { lay(g.cx + k, g.cy); lay(g.cx - k, g.cy); lay(g.cx, g.cy + k); lay(g.cx, g.cy - k); }
+  if (st.type === "city") for (let k = -3; k <= 3; k++) { lay(g.cx + k, g.cy + 3); lay(g.cx + k, g.cy - 3); lay(g.cx + 3, g.cy + k); lay(g.cx - 3, g.cy + k); }
+  for (const [t, lvl] of list) {
+    const spot = autoSpot(st, t);
+    if (!spot) continue;
+    if (spot.road) st.b.push({ t: "road", x: spot.road.x, y: spot.road.y, lvl: 1, prog: 0 });
+    st.b.push({ t, x: spot.x, y: spot.y, lvl, prog: 0 });
+  }
+}
