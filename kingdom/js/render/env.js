@@ -8,6 +8,7 @@
    - Lighting: a shadow-casting sun (or moon) that follows the camera, sky/ground ambient. */
 import * as THREE from "three";
 import { W, H } from "../world/worldgen.js";
+import { noiseTexture } from "./quality.js";
 
 export function buildSky() {
   const u = { uSun: { value: new THREE.Vector3(0, 1, 0) }, uNight: { value: 0 }, uTime: { value: 0 }, uStorm: { value: 0 } };
@@ -48,7 +49,7 @@ void main(){
   return { mesh, u };
 }
 
-export function buildWater(world) {
+export function buildWater(world, opts = {}) {
   // depth texture from the heightmap
   const data = new Uint8Array(W * H * 4);
   for (let i = 0; i < W * H; i++) {
@@ -62,9 +63,11 @@ export function buildWater(world) {
     uTime: { value: 0 }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color(1, 1, 1) }, uSky: { value: new THREE.Color(0.6, 0.75, 0.9) },
     uDepth: { value: depthTex }, uMap: { value: new THREE.Vector2(W, H) }, uWave: { value: 0.5 }, uNight: { value: 0 },
     fogColor: { value: new THREE.Color() }, fogDensity: { value: 0.003 }, fogNear: { value: 1 }, fogFar: { value: 1000 },
+    uNoise: { value: noiseTexture() },
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: u, transparent: true, fog: true, depthWrite: true,
+    defines: opts.lite ? { LITE: 1 } : {},
     vertexShader: `uniform float uTime; uniform float uWave; varying vec3 vW; varying vec2 vUv;
 #include <fog_pars_vertex>
 void main(){
@@ -76,18 +79,22 @@ void main(){
   gl_Position = projectionMatrix * mvPosition;
   #include <fog_vertex>
 }`,
-    fragmentShader: `uniform float uTime; uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uSky; uniform sampler2D uDepth; uniform vec2 uMap; uniform float uWave; uniform float uNight;
+    fragmentShader: `uniform float uTime; uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uSky; uniform sampler2D uDepth; uniform vec2 uMap; uniform float uWave; uniform float uNight; uniform sampler2D uNoise;
 varying vec3 vW;
 #include <fog_pars_fragment>
-float hh(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
-float nn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hh(i),hh(i+vec2(1,0)),f.x), mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x), f.y); }
-vec2 grad(vec2 p){ float e=0.05; return vec2(nn(p+vec2(e,0))-nn(p-vec2(e,0)), nn(p+vec2(0,e))-nn(p-vec2(0,e)))/(2.0*e); }
+// wave slopes from the baked noise texture: a few texture reads instead of a dozen noise evaluations
+vec2 wv(vec2 p){ return (texture2D(uNoise, p).gb - 0.5) * 2.0; }
 void main(){
   vec2 uv = vW.xz / uMap;
   vec4 dt = texture2D(uDepth, uv);
+  float edge = max(max(-uv.x, uv.x - 1.0), max(-uv.y, uv.y - 1.0));
+  dt = mix(dt, vec4(1.0, 0.0, 1.0, 1.0), smoothstep(-0.12, 0.2, edge)); // fade gently into open sea at the map's rim
   float depth = dt.r;
   float landNear = dt.g;
-  vec2 g = grad(vW.xz*1.6 + vec2(uTime*0.25, uTime*0.18)) * 0.45 + grad(vW.xz*4.3 - vec2(uTime*0.4, -uTime*0.3)) * 0.25 + grad(vW.xz*0.35 + vec2(uTime*0.05,0.0)) * 0.6;
+  vec2 g = wv(vW.xz*0.2 + vec2(uTime*0.031, uTime*0.022)) * 0.55 + wv(vW.xz*0.044 + vec2(uTime*0.006, 0.0)) * 0.5;
+  #ifndef LITE
+  g += wv(vW.xz*0.54 - vec2(uTime*0.05, -uTime*0.037)) * 0.3;
+  #endif
   vec3 n = normalize(vec3(-g.x*uWave*0.5, 1.0, -g.y*uWave*0.5));
   vec3 v = normalize(cameraPosition - vW);
   float fres = pow(1.0 - max(dot(n, v), 0.0), 4.0);
@@ -100,9 +107,9 @@ void main(){
   col += uSunCol * spec * 2.2 * (1.0 - uNight*0.7);
   // foam along the shore
   float shore = smoothstep(0.12, 0.0, depth) * (1.0 - step(0.99, landNear));
-  float foam = shore * smoothstep(0.35, 0.85, nn(vW.xz*7.0 + vec2(uTime*0.6, 0.0)) * (0.6 + 0.4*sin(uTime*1.5 + depth*40.0)));
+  float foam = shore * smoothstep(0.35, 0.85, texture2D(uNoise, vW.xz*0.22 + vec2(uTime*0.02, 0.0)).b * (0.6 + 0.4*sin(uTime*1.5 + depth*40.0)));
   col = mix(col, vec3(0.92,0.95,0.95)*(1.0-uNight*0.7), foam*0.7);
-  float a = mix(0.78, 0.96, smoothstep(0.0, 0.15, depth));
+  float a = mix(0.8, 1.0, smoothstep(0.0, 0.3, depth));
   gl_FragColor = vec4(col, a);
   #include <fog_fragment>
 }`,
@@ -116,25 +123,28 @@ void main(){
   return { mesh, u };
 }
 
-export function buildClouds() {
-  const u = { uTime: { value: 0 }, uCover: { value: 0.3 }, uNight: { value: 0 }, uSunCol: { value: new THREE.Color(1, 1, 1) }, uDark: { value: 0 } };
+export function buildClouds(opts = {}) {
+  const u = { uTime: { value: 0 }, uCover: { value: 0.3 }, uNight: { value: 0 }, uSunCol: { value: new THREE.Color(1, 1, 1) }, uDark: { value: 0 }, uNoise: { value: noiseTexture() } };
   const mat = new THREE.ShaderMaterial({
     uniforms: u, transparent: true, depthWrite: false, fog: false,
+    defines: opts.lite ? { LITE: 1 } : {},
     vertexShader: "varying vec2 vP; varying float vD; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vP = w.xz; vec4 mv = viewMatrix*w; vD = -mv.z; gl_Position = projectionMatrix*mv; }",
-    fragmentShader: `uniform float uTime; uniform float uCover; uniform float uNight; uniform vec3 uSunCol; uniform float uDark; varying vec2 vP; varying float vD;
-float hh(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
-float nn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hh(i),hh(i+vec2(1,0)),f.x), mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x), f.y); }
-float fb(vec2 p){ float s=0.0,a=0.5; for(int i=0;i<5;i++){ s+=nn(p)*a; p*=2.07; a*=0.5; } return s; }
+    // two lookups in a baked noise texture instead of ten octaves of procedural noise per pixel
+    fragmentShader: `uniform float uTime; uniform float uCover; uniform float uNight; uniform vec3 uSunCol; uniform float uDark; uniform sampler2D uNoise; varying vec2 vP; varying float vD;
 void main(){
-  vec2 p = vP*0.03 + vec2(uTime*0.006, uTime*0.0025);
-  float c = fb(p);
+  float fade = smoothstep(14.0, 45.0, vD) * smoothstep(40.0, 70.0, cameraPosition.y);
+  if (fade < 0.01) discard;
+  vec2 p = vP*0.0075 + vec2(uTime*0.0015, uTime*0.0006);
+  vec4 n1 = texture2D(uNoise, p);
+  float c = n1.r * 1.05;
+  #ifndef LITE
+  c = c*0.8 + texture2D(uNoise, p*2.7 + 0.37).r*0.25;
+  #endif
   float a = smoothstep(1.0 - uCover, 1.0 - uCover + 0.3, c);
-  float shade = 0.75 + 0.25*fb(p*2.0 + 3.0);
+  float shade = 0.72 + 0.28*n1.g;
   vec3 col = mix(vec3(1.0), uSunCol, 0.35) * shade;
   col = mix(col, vec3(0.35,0.37,0.42), uDark);
   col *= mix(1.0, 0.18, uNight);
-  // fade out when the camera is close to the ground under the cloud layer
-  float fade = smoothstep(14.0, 45.0, vD) * smoothstep(40.0, 70.0, cameraPosition.y);
   gl_FragColor = vec4(col, a*0.85*fade);
 }`,
   });
@@ -146,53 +156,56 @@ void main(){
   return { mesh, u };
 }
 
-/* Rain, snow and lightning around the camera target. */
-export function buildWeather() {
-  const N = 5000;
-  const rainPos = new Float32Array(N * 6), snowPos = new Float32Array(N * 3), speeds = new Float32Array(N);
+/* Rain, snow and lightning around the camera target. Every drop and flake is animated on the
+   GPU from its seed and the clock, so weather costs no JavaScript per particle. */
+export function buildWeather(opts = {}) {
+  const N = opts.count || 5000;
+  const seeds = new Float32Array(N * 4), rainPos = new Float32Array(N * 2 * 3), rainSeed = new Float32Array(N * 2 * 4), rainEnd = new Float32Array(N * 2);
   for (let i = 0; i < N; i++) {
-    const x = (Math.random() - 0.5) * 60, y = Math.random() * 30, z = (Math.random() - 0.5) * 60;
-    rainPos.set([x, y, z, x + 0.05, y - 0.6, z], i * 6);
-    snowPos.set([x, y, z], i * 3);
-    speeds[i] = 0.7 + Math.random() * 0.6;
+    const x = (Math.random() - 0.5) * 60, y = Math.random() * 32, z = (Math.random() - 0.5) * 60, sp = 0.7 + Math.random() * 0.6;
+    seeds.set([x, y, z, sp], i * 4);
+    for (let e = 0; e < 2; e++) { rainSeed.set([x, y, z, sp], (i * 2 + e) * 4); rainEnd[i * 2 + e] = e; }
   }
-  const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.BufferAttribute(rainPos, 3));
-  const rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0xaab8c8, transparent: true, opacity: 0.35, fog: true }));
-  const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(snowPos, 3));
-  const snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.12, transparent: true, opacity: 0.85, sizeAttenuation: true, depthWrite: false }));
+  const u = { uTime: { value: 0 }, uWind: { value: 0 } };
+  const common = `uniform float uTime; uniform float uWind; attribute vec4 aSeed;`;
+  const rg = new THREE.BufferGeometry();
+  rg.setAttribute("position", new THREE.BufferAttribute(rainPos, 3));
+  rg.setAttribute("aSeed", new THREE.BufferAttribute(rainSeed, 4));
+  rg.setAttribute("aEnd", new THREE.BufferAttribute(rainEnd, 1));
+  const rainMat = new THREE.ShaderMaterial({
+    uniforms: u, transparent: true, depthWrite: false,
+    vertexShader: `${common} attribute float aEnd;
+void main(){ float y = mod(aSeed.y - uTime*28.0*aSeed.w, 32.0) - 4.0; vec3 p = vec3(aSeed.x + uWind*(y*0.08) + aEnd*0.05, y - aEnd*0.6, aSeed.z);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }`,
+    fragmentShader: "void main(){ gl_FragColor = vec4(0.67,0.72,0.78,0.35); }",
+  });
+  const rain = new THREE.LineSegments(rg, rainMat);
+  const sg = new THREE.BufferGeometry();
+  sg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+  sg.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 4));
+  const snowMat = new THREE.ShaderMaterial({
+    uniforms: u, transparent: true, depthWrite: false,
+    vertexShader: `${common}
+void main(){ float y = mod(aSeed.y - uTime*1.6*aSeed.w, 32.0) - 4.0; vec3 p = vec3(aSeed.x + sin(uTime*0.9 + aSeed.z)*0.4 + uWind*y*0.05, y, aSeed.z + cos(uTime*0.7 + aSeed.x)*0.3);
+  vec4 mv = modelViewMatrix * vec4(p,1.0); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(60.0 / -mv.z, 1.0, 6.0); }`,
+    fragmentShader: "void main(){ vec2 c = gl_PointCoord - 0.5; if (dot(c,c) > 0.25) discard; gl_FragColor = vec4(1.0,1.0,1.0,0.85); }",
+  });
+  const snow = new THREE.Points(sg, snowMat);
   rain.frustumCulled = false; snow.frustumCulled = false;
   const group = new THREE.Group();
   group.add(rain, snow);
+  let t = 0;
   return {
-    group, rain, snow, flash: 0,
-    update(dt, type, center, intensity) {
+    group, rain, snow, flash: 0, u,
+    update(dt, type, center, intensity, wind = 0) {
+      t += dt;
+      u.uTime.value = t; u.uWind.value = wind;
       rain.visible = type === "rain" || type === "storm";
       snow.visible = type === "snow";
       group.position.set(center.x, center.y, center.z);
       const count = Math.floor(N * Math.min(1, intensity));
-      if (rain.visible) {
-        rg.setDrawRange(0, count * 2);
-        const p = rg.attributes.position.array;
-        const fall = dt * 28;
-        for (let i = 0; i < count; i++) {
-          const o = i * 6;
-          p[o + 1] -= fall * speeds[i]; p[o + 4] -= fall * speeds[i];
-          if (p[o + 4] < -4) { p[o + 1] += 32; p[o + 4] += 32; }
-        }
-        rg.attributes.position.needsUpdate = true;
-      }
-      if (snow.visible) {
-        sg.setDrawRange(0, count);
-        const p = sg.attributes.position.array;
-        const t = performance.now() * 0.001;
-        for (let i = 0; i < count; i++) {
-          const o = i * 3;
-          p[o + 1] -= dt * 1.6 * speeds[i];
-          p[o] += Math.sin(t + i) * dt * 0.3;
-          if (p[o + 1] < -4) p[o + 1] += 32;
-        }
-        sg.attributes.position.needsUpdate = true;
-      }
+      rg.setDrawRange(0, count * 2);
+      sg.setDrawRange(0, count);
       if (type === "storm" && Math.random() < dt * 0.25) this.flash = 1;
       this.flash = Math.max(0, this.flash - dt * 3);
     },

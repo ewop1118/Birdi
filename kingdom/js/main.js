@@ -9,12 +9,30 @@ import { World3D } from "./render/world3d.js";
 import { initTips, toast } from "./ui/dom.js";
 import { showTitle } from "./ui/title.js";
 import { Hud } from "./ui/hud.js";
+import { detectQuality, PROFILES } from "./render/quality.js";
 
 export const app = {
   world3d: null, hud: null, speed: 0, lastSpeed: 1, acc: 0, mode: "title", cityView: null, battleView: null,
-  prefs: { quality: getPref("quality", "high"), dayLength: getPref("dayLength", 360), autosave: getPref("autosave", 1), labels: getPref("labels", true) },
+  prefs: { quality: getPref("quality", null), fpsCap: getPref("fpsCap", 0), showFps: getPref("showFps", false), dayLength: getPref("dayLength", 360), autosave: getPref("autosave", 1), labels: getPref("labels", true) },
 };
 window.__sov = app; window.__G = G; // handy for debugging and automated screenshots
+// graphics: first visit picks a profile from the device; the player can change it any time
+app.detected = detectQuality();
+{ const forced = new URLSearchParams(location.search).get("gfx"); if (PROFILES[forced]) app.prefs.quality = forced; }
+if (!PROFILES[app.prefs.quality]) { app.prefs.quality = app.detected.id; setPref("quality", app.prefs.quality); }
+app.setQuality = (id) => {
+  if (!PROFILES[id]) return;
+  app.prefs.quality = id; setPref("quality", id);
+  app.world3d?.setQuality(id);
+  app.cityView?.setQuality?.(id);
+  app.battleView?.setQuality?.(id);
+};
+app.setFpsCap = (v) => { app.prefs.fpsCap = v; setPref("fpsCap", v); };
+app.setShowFps = (v) => { app.prefs.showFps = v; setPref("showFps", v); fpsEl.style.display = v ? "" : "none"; };
+const fpsEl = document.createElement("div");
+fpsEl.className = "fps-meter";
+fpsEl.style.display = app.prefs.showFps ? "" : "none";
+document.body.appendChild(fpsEl);
 const MS_PER_DAY = [Infinity, 1400, 650, 260, 90];
 
 function bootMsg(t) { const el = document.getElementById("bootMsg"); if (el) el.textContent = t; }
@@ -31,6 +49,7 @@ async function boot() {
   }
   app.world3d = new World3D(document.getElementById("view"), { quality: app.prefs.quality, dayLength: app.prefs.dayLength, preserve: /shot/.test(location.search) });
   app.world3d.labelsOn = app.prefs.labels;
+  app.world3d.gov.enabled = getPref("dynRes", true);
   requestAnimationFrame(loop);
   const q = new URLSearchParams(location.search);
   if (q.get("quick")) { // ?quick=seed : straight into a game (used for testing and screenshots)
@@ -81,11 +100,46 @@ export function quickSave() {
 export { listSaves, setPref };
 
 /* ---------- the loop ---------- */
-let last = performance.now();
+let last = performance.now(), fpsN = 0, lastInput = performance.now();
+for (const ev of ["pointerdown", "pointermove", "wheel", "keydown", "touchstart"]) window.addEventListener(ev, () => { lastInput = performance.now(); }, { passive: true, capture: true });
+/* How often to draw. Normally every display frame (or 30 fps with the battery saver). When the
+   map is paused and nobody has touched anything for a few seconds, only the water and flags are
+   moving, so drop to ~20 fps; the title screen's slow camera orbit runs at 30. */
+let idle = false;
+function frameBudget(now) {
+  let cap = app.prefs.fpsCap || 0;
+  const w = app.world3d;
+  idle = app.mode === "title" || (app.mode === "map" && app.speed === 0 && now - lastInput > 4000 && !!w && w.settled());
+  if (app.mode === "title") cap = cap ? Math.min(cap, 30) : 30;
+  else if (idle) cap = 20;
+  return cap ? 1000 / cap - 4 : 0;
+}
 function loop(now) {
   requestAnimationFrame(loop);
+  const budget = frameBudget(now);
+  if (now - last < budget) return;
   const dt = Math.min(250, now - last);
   last = now;
+  const t0 = performance.now();
+  frameWork(dt);
+  // main-thread cost of a frame (simulation + scene updates + issuing draw calls), smoothed
+  app._perf = (app._perf || 0) * 0.92 + (performance.now() - t0) * 0.08;
+  const gov = app.world3d?.gov;
+  if (gov) {
+    // judge speed against the frame rate we are aiming for; idle throttling is not slowness
+    if (!idle) gov.tick(dt, app.prefs.fpsCap || 60);
+    if (gov.slow >= 4 && !app._suggested && app.prefs.quality !== "low" && app.mode !== "title") {
+      app._suggested = true;
+      const lower = app.prefs.quality === "high" ? "medium" : "low";
+      toast(`The game is running slowly on this device. Click here to switch to ${PROFILES[lower].label} graphics${lower === "low" ? " (Chromebook mode)" : ""}.`, "info", () => app.setQuality(lower));
+    }
+    if (app.prefs.showFps && ++fpsN % 20 === 0) {
+      const info = app.world3d.renderer.info.render;
+      fpsEl.textContent = `${Math.round(gov.fps)} fps · ${gov.pct}% res · ${PROFILES[app.prefs.quality].label} · ${(info.triangles / 1000).toFixed(0)}k tris · ${info.calls} draws · cpu ${app._perf.toFixed(1)} ms`;
+    }
+  }
+}
+function frameWork(dt) {
   if (app.mode === "map" && G.s && !G.s.gameOver) {
     if (app.speed > 0 && !app.blocked()) {
       app.acc += dt;

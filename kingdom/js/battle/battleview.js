@@ -14,7 +14,7 @@ import { skill } from "../sim/chars.js";
 import { wallLevel, bcount } from "../sim/city.js";
 import { W, idx, B as BI } from "../world/worldgen.js";
 import { Mesher } from "../render/mesher.js";
-import { soldier, knight, treeGeo } from "../render/models.js";
+import { soldier, knight, treeGeo, treeGeoLow } from "../render/models.js";
 import { h, btn, clear, num, bar, toast, modal } from "../ui/dom.js";
 import { armsURL } from "../ui/heraldry.js";
 import { makeNoise } from "../core/util.js";
@@ -26,6 +26,8 @@ export class BattleView {
   constructor(app, opts, onExit) {
     this.app = app; this.opts = opts; this.onExit = onExit;
     this.r = app.world3d.renderer;
+    this.Q = app.world3d.Q;
+    this.r.shadowMap.enabled = !!this.Q.battleShadow;
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(45, 1, 0.3, 900);
     this.time = 0; this.speed = 1; this.over = false; this.follow = false;
@@ -66,7 +68,7 @@ export class BattleView {
     this.pSign = this.pSide === 0 ? -1 : 1; // the player's deployment edge (z sign)
     // one figure stands for several men so that big battles stay smooth
     const total = Math.max(armyMen(this.A), armyMen(this.D));
-    this.perFig = Math.max(1, Math.ceil(total / 420));
+    this.perFig = Math.max(1, Math.ceil(total / (this.Q?.battleFigs || 420)));
     this.regs = [];
     this.sides.forEach((sd, si) => {
       const sign = si === 0 ? -1 : 1;
@@ -113,7 +115,7 @@ export class BattleView {
       if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 4) y -= 1.2;
       return y;
     };
-    const S = 2, gw = FIELD_W * 2.4, gd = FIELD_D * 2.4;
+    const S = this.Q.shaderLow ? 3 : 2, gw = FIELD_W * 2.4, gd = FIELD_D * 2.4;
     const geo = new THREE.PlaneGeometry(gw, gd, gw / S, gd / S);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position, col = [];
@@ -139,8 +141,8 @@ export class BattleView {
     this.scene.fog = new THREE.Fog(this.scene.background, 120, 330);
     this.scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x5a4a30, 0.9 - night * 0.5));
     const sun = new THREE.DirectionalLight(0xfff0d8, 2.4 - night * 1.6);
-    sun.position.set(60, 90, 40); sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.position.set(60, 90, 40); sun.castShadow = !!this.Q.battleShadow;
+    sun.shadow.mapSize.set(this.Q.shadow || 1024, this.Q.shadow || 1024);
     Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 260 });
     sun.shadow.camera.updateProjectionMatrix();
     this.scene.add(sun);
@@ -154,19 +156,23 @@ export class BattleView {
     }
     // woods round the edges (and in the field when it is forest)
     const trees = [];
-    for (let k = 0; k < 900 * this.forest + 120; k++) {
+    for (let k = 0; k < (900 * this.forest + 120) * (this.Q.trees || 1); k++) {
       const x = (Math.random() - 0.5) * gw * 0.9, z = (Math.random() - 0.5) * gd * 0.9;
       const inField = Math.abs(x) < FIELD_W / 2 && Math.abs(z) < FIELD_D / 2;
       if (inField && (Math.random() > this.forest * 0.25 || Math.abs(z) < 44 && Math.abs(x) < 60)) continue;
       if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 6) continue;
       trees.push([x, z]);
     }
-    for (const kind of ["pine", "oak"]) {
-      const list = trees.filter((_, i) => (i % 2 === 0) === (kind === "pine"));
-      const im = new THREE.InstancedMesh(treeGeo(kind), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }), list.length);
+    // trees in and around the field get full models; the distant woods are low-poly
+    const treeMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
+    for (const kind of ["pine", "oak"]) for (const nearField of [true, false]) {
+      const list = trees.filter(([x, z], i) => (i % 2 === 0) === (kind === "pine") && (Math.abs(x) < FIELD_W * 0.6 && Math.abs(z) < FIELD_D * 0.6) === nearField);
+      if (!list.length) continue;
+      const im = new THREE.InstancedMesh(nearField ? treeGeo(kind) : treeGeoLow(kind), treeMat, list.length);
       const d = new THREE.Object3D();
       list.forEach(([x, z], i) => { d.position.set(x, this.hAt(x, z), z); d.scale.setScalar(9 + Math.random() * 5); d.rotation.y = Math.random() * 6; d.updateMatrix(); im.setMatrixAt(i, d.matrix); });
-      im.castShadow = true;
+      im.castShadow = !!this.Q.battleShadow && nearField;
+      im.computeBoundingSphere();
       this.scene.add(im);
     }
     if (this.assault) this._walls();
@@ -212,16 +218,37 @@ export class BattleView {
       const counts = { inf: 0, rng: 0, cav: 0 };
       for (const r of this.regs) if (r.side === si) counts[r.cls] += r.figs0;
       sd.mesh = {};
+      const figMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0.1 });
       for (const cls of SHAPES) {
         if (!counts[cls]) continue;
-        const m = new Mesher();
-        if (cls === "cav") knight(m, 0, 0, 0, 3.2, tunic, -Math.PI / 2);
-        else soldier(m, 0, 0, 0, 3.2, tunic, -Math.PI / 2, cls === "inf", cls);
-        const im = new THREE.InstancedMesh(m.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0.1 }), counts[cls]);
-        im.castShadow = true;
-        im.frustumCulled = false;
-        sd.mesh[cls] = im;
-        this.scene.add(im);
+        // two versions of every soldier: detailed for regiments near the camera, simple for the rest
+        const pair = {};
+        for (const lod of ["hi", "lo"]) {
+          const m = new Mesher(lod === "lo" ? 1 : 0);
+          if (lod === "lo") m.minSize = 0.2;
+          if (cls === "cav") knight(m, 0, 0, 0, 3.2, tunic, -Math.PI / 2);
+          else soldier(m, 0, 0, 0, 3.2, tunic, -Math.PI / 2, cls === "inf", cls);
+          const im = new THREE.InstancedMesh(m.build(), figMat, counts[cls]);
+          im.castShadow = !!this.Q.battleShadow;
+          im.frustumCulled = false;
+          const hide = new THREE.Matrix4().makeScale(0, 0, 0);
+          for (let i = 0; i < counts[cls]; i++) im.setMatrixAt(i, hide);
+          pair[lod] = im;
+          this.scene.add(im);
+        }
+        sd.mesh[cls] = pair;
+      }
+      // fixed slice of instances per regiment, so a regiment that stands still costs nothing
+      const at = { inf: 0, rng: 0, cav: 0 };
+      for (const r of this.regs) if (r.side === si) { r.slice = at[r.cls]; at[r.cls] += r.figs0; r.lod = null; r.sig = ""; }
+      // Low: a soft ground shadow under each regiment instead of a shadow map
+      if (!this.Q.battleShadow) {
+        if (!this.blobTex) this.blobTex = blobTexture();
+        for (const r of this.regs) if (r.side === si) {
+          const b = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: this.blobTex, transparent: true, depthWrite: false, color: 0x000000, opacity: 0.38 }));
+          b.renderOrder = 1;
+          r.blob = b; this.scene.add(b);
+        }
       }
       // standards over each regiment
       for (const r of this.regs) if (r.side === si) {
@@ -246,19 +273,33 @@ export class BattleView {
     this.dustTex = this.app.world3d.smokeTex;
   }
   _layout() {
-    const d = new THREE.Object3D(), idxs = {};
-    this.sides.forEach((sd) => { for (const c in sd.mesh) { idxs[sd.kid + c] = 0; } });
+    const d = this._d || (this._d = new THREE.Object3D());
+    const hide = this._hide || (this._hide = new THREE.Matrix4().makeScale(0, 0, 0));
+    const cp = this.camera.position, lodDist = this.Q.townLod * 2.4 + 20;
+    const dirty = new Set();
     for (const r of this.regs) {
-      const sd = this.sides[r.side], im = sd.mesh[r.cls];
-      if (!im) continue;
+      const sd = this.sides[r.side], pair = sd.mesh[r.cls];
+      if (!pair) continue;
       const alive = Math.max(0, Math.ceil((r.men - r.dead) / this.perFig));
+      const lod = this.followReg || Math.hypot(r.x - cp.x, r.z - cp.z) < lodDist ? "hi" : "lo";
+      if (lod !== r.lod) {
+        if (r.lod) { const old = pair[r.lod]; for (let k = 0; k < r.figs0; k++) old.setMatrixAt(r.slice + k, hide); dirty.add(old); }
+        r.lod = lod; r.sig = "";
+      }
+      const im = pair[lod];
       const cols = r.formation === "deep" ? Math.max(3, Math.ceil(r.cols * 0.6)) : r.formation === "square" ? Math.ceil(Math.sqrt(alive)) : r.cols;
       const sp = r.cls === "cav" ? 1.5 : 1.0;
       const cs = Math.cos(r.face), sn = Math.sin(r.face);
       const moving = r.moving > 0 && r.state !== "melee";
+      // skip the regiment when nothing about it has changed since last frame
+      const animated = moving || r.state === "melee" || r.state === "rout";
+      const sig = animated ? "" : `${r.x.toFixed(2)},${r.z.toFixed(2)},${r.face.toFixed(3)},${alive},${r.state},${cols},${r.onWall ? 1 : 0}`;
+      if (!animated && sig === r.sig) { this._decor(r, alive, cols, sp, cs, sn); continue; }
+      r.sig = sig;
+      dirty.add(im);
       for (let k = 0; k < r.figs0; k++) {
-        const i = idxs[sd.kid + r.cls]++;
-        if (k >= alive) { d.position.set(0, -50, 0); d.scale.setScalar(0.001); d.updateMatrix(); im.setMatrixAt(i, d.matrix); continue; }
+        const i = r.slice + k;
+        if (k >= alive) { im.setMatrixAt(i, hide); continue; }
         const row = Math.floor(k / cols), col = k % cols;
         let lx = (col - (cols - 1) / 2) * sp + (row % 2) * 0.3, lz = -row * sp * 1.1;
         if (r.state === "rout") { lx += Math.sin(k * 7.1) * 3; lz += Math.cos(k * 3.3) * 3; }
@@ -273,16 +314,28 @@ export class BattleView {
         d.updateMatrix();
         im.setMatrixAt(i, d.matrix);
       }
-      // banner and selection ring
-      const back = (Math.ceil(alive / cols) * sp * 1.1) / 2;
-      const fx = r.x - sn * back, fz = r.z - cs * back;
-      r.flag.position.set(fx, this.hAt(fx, fz) + 5.5 + (r.onWall ? this.wallH : 0), fz);
-      r.flag.rotation.y = r.face - Math.PI / 2;
-      r.flag.visible = r.state !== "dead";
-      r.ring.visible = this.sel.has(r) && r.state !== "dead";
-      if (r.ring.visible) { r.ring.position.set(fx, this.hAt(fx, fz) + 0.3, fz); r.ring.scale.setScalar(r.width * 0.6); }
+      this._decor(r, alive, cols, sp, cs, sn);
     }
-    for (const sd of this.sides) for (const c in sd.mesh) sd.mesh[c].instanceMatrix.needsUpdate = true;
+    for (const im of dirty) im.instanceMatrix.needsUpdate = true;
+  }
+  /* banner, selection ring and (on Low) the ground shadow of a regiment */
+  _decor(r, alive, cols, sp, cs, sn) {
+    const rows = Math.ceil(alive / Math.max(1, cols));
+    const back = (rows * sp * 1.1) / 2;
+    const fx = r.x - sn * back, fz = r.z - cs * back;
+    r.flag.position.set(fx, this.hAt(fx, fz) + 5.5 + (r.onWall ? this.wallH : 0), fz);
+    r.flag.rotation.y = r.face - Math.PI / 2;
+    r.flag.visible = r.state !== "dead";
+    r.ring.visible = this.sel.has(r) && r.state !== "dead";
+    if (r.ring.visible) { r.ring.position.set(fx, this.hAt(fx, fz) + 0.3, fz); r.ring.scale.setScalar(r.width * 0.6); }
+    if (r.blob) {
+      r.blob.visible = alive > 0 && r.state !== "rout" && !r.onWall;
+      if (r.blob.visible) {
+        r.blob.position.set(fx, this.hAt(fx, fz) + 0.25, fz);
+        r.blob.rotation.y = r.face;
+        r.blob.scale.set(cols * sp + 2.5, 1, rows * sp * 1.1 + 2.5);
+      }
+    }
   }
 
   /* ---------------- the fighting ---------------- */
@@ -623,6 +676,10 @@ export class BattleView {
     return hit ? { x: hit.point.x, z: hit.point.z } : null;
   }
   _dust(x, z, n = 2) {
+    const sm = this.Q.smoke ?? 1;
+    if (this.effects.length > 160 * sm) return;
+    n = Math.max(1, Math.round(n * sm));
+    if (sm < 1 && Math.random() > sm) return;
     for (let i = 0; i < n; i++) {
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.dustTex, color: 0xb8a888, transparent: true, opacity: 0.45, depthWrite: false }));
       sp.position.set(x + (Math.random() - 0.5) * 6, this.hAt(x, z) + 1, z + (Math.random() - 0.5) * 6);
@@ -692,7 +749,13 @@ export class BattleView {
     this.ui.remove();
     for (const e of document.querySelectorAll(".hidden")) e.classList.remove("hidden");
     this.app.world3d.labelLayer.style.display = "";
-    this.scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+    // free GPU memory: geometry and this view's own materials (the realm flag materials are shared)
+    const shared = new Set(this.app.world3d.flagMats.values());
+    this.scene.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      for (const m of [].concat(o.material || [])) if (!shared.has(m)) { if (m.map && !m.map.isCanvasTexture) m.map.dispose(); m.dispose(); }
+    });
+    this.r.shadowMap.enabled = this.app.world3d.Q.shadow > 0;
     this.onExit();
   }
 }
@@ -701,3 +764,13 @@ const avg = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0.8);
 const clsOrder = (c) => ({ inf: 0, sup: 1, rng: 2, cav: 3 })[c];
 const angDiff = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
 const turn = (a, b, k) => a + angDiff(a, b) * Math.min(1, k);
+
+function blobTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const ctx = c.getContext("2d");
+  const g = ctx.createRadialGradient(32, 32, 4, 32, 32, 31);
+  g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.55, "rgba(255,255,255,0.6)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}

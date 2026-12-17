@@ -25,18 +25,19 @@ export function palette(culture, rng) {
 /* ---------- houses ---------- */
 function house(m, win, x, z, w, d, h, roofH, wallC, roofC, rng, ry = 0, timber = true) {
   m.box(x, 0, z, w, h, d, wallC, ry, 0.06);
-  if (timber) {
+  if (timber && !m.lod) {
     // dark timber beams on the corners and a jettied upper floor line
     const c = Math.cos(ry), s = Math.sin(ry);
     for (const [ox, oz] of [[w / 2, d / 2], [-w / 2, d / 2], [w / 2, -d / 2], [-w / 2, -d / 2]]) m.box(x + c * ox + s * oz, 0, z - s * ox + c * oz, 0.04, h, 0.04, WOOD, ry);
     m.box(x, h * 0.5, z, w + 0.02, 0.03, d + 0.02, WOOD, ry);
   }
   m.gable(x, h, z, w + 0.08, roofH, d + 0.1, roofC, ry);
-  if (rng.chance(0.5)) m.box(x + Math.cos(ry) * w * 0.3, h + roofH * 0.3, z - Math.sin(ry) * w * 0.3, 0.07, roofH * 0.9, 0.07, STONE_D, ry);
+  if (rng.chance(0.5) && !m.lod) m.box(x + Math.cos(ry) * w * 0.3, h + roofH * 0.3, z - Math.sin(ry) * w * 0.3, 0.07, roofH * 0.9, 0.07, STONE_D, ry);
   // windows (lit at night)
   const floors = h > 0.5 ? 2 : 1;
   for (let f = 0; f < floors; f++) for (const side of [1, -1]) {
     const c = Math.cos(ry), s = Math.sin(ry), oz = (d / 2 + 0.005) * side;
+    if (win.lod) { win.quadV(x + s * oz, 0.12 + f * h * 0.5, z + c * oz, w * 0.6, 0.08, 0xffc070, ry + (side < 0 ? Math.PI : 0)); continue; }
     for (const ox of [-w * 0.25, w * 0.25]) win.quadV(x + c * ox + s * oz, 0.12 + f * h * 0.5, z - s * ox + c * oz, 0.07, 0.09, 0xffc070, ry + (side < 0 ? Math.PI : 0));
   }
 }
@@ -259,7 +260,8 @@ export function buildTown(st, opts = {}) {
   const g = grid(st);
   const rng = new RNG(st.id * 7717 + 3);
   const P = palette(st.culture, rng);
-  const m = new Mesher(), win = new Mesher(), glow = new Mesher(), scaf = new Mesher();
+  const L = opts.lod ? 1 : 0;
+  const m = new Mesher(L), win = new Mesher(L), glow = new Mesher(L), scaf = new Mesher(L);
   const extra = { mills: [], flags: [], moor: [], wx: 0, wz: 0, city: opts.city, riverAxis: g.riverAxis };
   if (g.waterDir) { extra.wx = g.waterDir === "E" ? 1 : g.waterDir === "W" ? -1 : 0; extra.wz = g.waterDir === "S" ? 1 : g.waterDir === "N" ? -1 : 0; }
   const half = g.size / 2;
@@ -417,6 +419,20 @@ export function buildCamp(tents = 8, color = 0xd8ccb0, engines = {}, palisade = 
 }
 
 /* ---------- Trees ---------- */
+/* Distant trees: the same silhouettes from a handful of triangles. */
+export function treeGeoLow(kind) {
+  // open cones and a 20-sided ball: 8 to 23 triangles a tree, no hidden caps
+  const m = new Mesher();
+  const cone = (seg) => new THREE.ConeGeometry(1, 1, seg, 1, true).translate(0, 0.5, 0).toNonIndexed();
+  const ball = new THREE.IcosahedronGeometry(1, 0);
+  const trunk = (r, h, c) => m.addGeo(cone(3), c, 0, 0, 0, r, h, r);
+  if (kind === "pine") { trunk(0.035, 0.16, 0x4a3020); m.addGeo(cone(5), 0x2e5230, 0, 0.08, 0, 0.17, 0.44, 0.17); }
+  else if (kind === "oak") { trunk(0.04, 0.2, 0x5a3e26); m.addGeo(ball, 0x3e6a2a, 0, 0.25, 0, 0.18, 0.15, 0.18); }
+  else if (kind === "birch") { trunk(0.025, 0.24, 0xd8d0c0); m.addGeo(cone(5), 0x6a8a3a, 0, 0.12, 0, 0.1, 0.3, 0.1); }
+  else if (kind === "palm") { trunk(0.025, 0.36, 0x7a6040); m.addGeo(cone(5), 0x4a7a2a, 0, 0.27, 0, 0.18, 0.08, 0.18); }
+  else m.addGeo(new THREE.OctahedronGeometry(1, 0), 0x4a6a2a, 0, 0.04, 0, 0.08, 0.06, 0.08);
+  return m.build();
+}
 export function treeGeo(kind) {
   const m = new Mesher();
   if (kind === "pine") {

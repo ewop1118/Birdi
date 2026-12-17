@@ -10,7 +10,8 @@ import { G, K, ST, ctrl, hostile, seasonIdx, on } from "../sim/state.js";
 import { W, H, idx, B as BI } from "../world/worldgen.js";
 import { buildTerrain, buildRivers, paintOverlay, meshHeight } from "./terrain.js";
 import { buildSky, buildWater, buildClouds, buildWeather } from "./env.js";
-import { buildTown, buildShip, buildArmy, buildCamp, treeGeo } from "./models.js";
+import { buildTown, buildShip, buildArmy, buildCamp, treeGeo, treeGeoLow } from "./models.js";
+import { Q as profile, Governor } from "./quality.js";
 import { armsCanvas } from "../ui/heraldry.js";
 import { armySize } from "../sim/military.js";
 import { fleetSize } from "../sim/naval.js";
@@ -19,19 +20,14 @@ import { UNITS } from "../data/defs.js";
 import { RNG, clamp } from "../core/util.js";
 
 export const TILE = 0.28;
-const QUALITY = {
-  low: { pr: 0.75, shadow: 0, trees: 0.35, aa: false },
-  medium: { pr: 1, shadow: 1024, trees: 0.7, aa: true },
-  high: { pr: Math.min(2, window.devicePixelRatio || 1), shadow: 2048, trees: 1, aa: true },
-};
 
 export class World3D {
   constructor(container, opts = {}) {
     this.container = container;
-    this.quality = opts.quality || "high";
-    const Q = QUALITY[this.quality];
+    this.quality = opts.quality || "medium";
+    const Q = (this.Q = profile(this.quality));
     const r = (this.renderer = new THREE.WebGLRenderer({ antialias: Q.aa, powerPreference: "high-performance", preserveDrawingBuffer: !!opts.preserve }));
-    r.setPixelRatio(Q.pr);
+    this.gov = new Governor(r, Q);
     r.shadowMap.enabled = Q.shadow > 0;
     r.shadowMap.type = THREE.PCFShadowMap;
     r.toneMapping = THREE.ACESFilmicToneMapping;
@@ -72,16 +68,32 @@ export class World3D {
     this.hemi = new THREE.HemisphereLight(0xbfd6ff, 0x5a4a30, 0.55);
     s.add(this.hemi);
     this.sun = new THREE.DirectionalLight(0xfff0d8, 2.4);
-    const Q = QUALITY[this.quality];
+    this._applyShadows();
+    s.add(this.sun, this.sun.target);
+    this.fill = new THREE.DirectionalLight(0x8aa0c0, 0.25);
+    s.add(this.fill);
+  }
+  _applyShadows() {
+    const Q = this.Q;
+    this.renderer.shadowMap.enabled = Q.shadow > 0;
+    this.sun.castShadow = Q.shadow > 0;
+    if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; }
     if (Q.shadow) {
-      this.sun.castShadow = true;
       this.sun.shadow.mapSize.set(Q.shadow, Q.shadow);
       this.sun.shadow.bias = -0.0004;
       this.sun.shadow.normalBias = 0.02;
     }
-    s.add(this.sun, this.sun.target);
-    this.fill = new THREE.DirectionalLight(0x8aa0c0, 0.25);
-    s.add(this.fill);
+  }
+  /* Switch graphics profile live: resolution, shadows and the level-of-detail ranges change at
+     once; the world is rebuilt so terrain resolution and forest density follow too. */
+  setQuality(id) {
+    if (id === this.quality) return;
+    this.quality = id;
+    this.Q = profile(id);
+    this.gov.setProfile(this.Q);
+    this._applyShadows();
+    this.scene.traverse((o) => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; });
+    if (this.T) { const c = { ...this.cam }; this.buildWorld(); Object.assign(this.cam, c); }
   }
   _initMaterials() {
     const snowPatch = (mat) => {
@@ -138,17 +150,18 @@ export class World3D {
       const h0 = Math.max(0.18, heightAtCell(world, st.x + 0.5, st.y + 0.5));
       return { x: st.x + 0.5, y: st.y + 0.5, r: g.size * TILE * 0.74 + 0.1, h: h0, sid: st.id };
     });
-    this.T = buildTerrain(world, this.townSpots);
+    const Q = this.Q;
+    this.T = buildTerrain(world, this.townSpots, { res: Q.terrainRes, texScale: Q.texScale, low: Q.shaderLow, castShadow: Q.terrainShadow });
     this.scene.add(this.T.mesh);
     this.rivers = buildRivers(world, this.T);
     this.scene.add(this.rivers.mesh);
     this.sky = buildSky();
     this.scene.add(this.sky.mesh);
-    this.water = buildWater(world);
+    this.water = buildWater(world, { lite: Q.shaderLow });
     this.scene.add(this.water.mesh);
-    this.clouds = buildClouds();
+    this.clouds = buildClouds({ lite: Q.clouds === "lite" });
     this.scene.add(this.clouds.mesh);
-    this.weather = buildWeather();
+    this.weather = buildWeather({ count: Q.weather });
     this.scene.add(this.weather.group);
     this._buildTrees();
     this._buildRing();
@@ -160,12 +173,18 @@ export class World3D {
     for (const m of Object.values(this.objects)) if (m instanceof Map) m.clear();
     this.objects.effects = [];
     this.labelLayer.innerHTML = "";
+    this._labelEls = null; this._labelItems = null;
   }
+  /* Forests: instanced trees in square chunks, so the camera skips chunks it cannot see,
+     distant chunks switch to low-poly trees and thin out gradually (instances are shuffled, so
+     drawing fewer of them removes trees evenly rather than in rows), and only chunks near
+     the camera cast shadows. */
   _buildTrees() {
-    const world = G.world, Q = QUALITY[this.quality];
-    const kinds = { pine: [], oak: [], birch: [], palm: [], bush: [] };
+    const world = G.world, Q = this.Q;
+    const CH = 16, NX = Math.ceil(W / CH);
+    const chunks = new Map();
     const rng = new RNG(world.seed + 77);
-    const near = (x, y) => this.townSpots.some((t) => Math.hypot(t.x - x, t.y - y) < t.r + 0.5);
+    const near = (x, y) => this.townSpots.some((t) => Math.abs(t.x - x) < t.r + 0.5 && Math.hypot(t.x - x, t.y - y) < t.r + 0.5);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = idx(x, y), b = world.biome[i];
       if (world.h[i] <= 0.02 || world.road[i] || world.river[i]) continue;
@@ -179,31 +198,41 @@ export class World3D {
       else if (b === BI.ARID) { n = rng.chance(0.15) ? 1 : 0; kind = world.coast[i] ? "palm" : "bush"; }
       else if (b === BI.STEPPE) { n = rng.chance(0.1) ? 1 : 0; kind = "bush"; }
       else if (b === BI.TUNDRA) { n = rng.chance(0.25) ? 1 : 0; kind = "pine"; }
-      n = Math.round(n * Q.trees);
+      // fractional densities: keep the expected count, not a rounded one
+      const want = n * Q.trees;
+      n = Math.floor(want) + (rng.next() < want % 1 ? 1 : 0);
       for (let k = 0; k < n; k++) {
         const fx = x + rng.next(), fz = y + rng.next();
         if (near(fx, fz)) continue;
         const kk = kind === "oak" && b === BI.FOREST && rng.chance(0.25) ? "pine" : kind;
-        kinds[kk].push([fx, fz, rng.range(0.7, 1.35), rng.next() * 6.28, rng.range(-0.08, 0.08)]);
+        const key = Math.floor(fx / CH) + Math.floor(fz / CH) * NX;
+        let c = chunks.get(key);
+        if (!c) chunks.set(key, (c = { cx: (Math.floor(fx / CH) + 0.5) * CH, cz: (Math.floor(fz / CH) + 0.5) * CH, kinds: {} }));
+        (c.kinds[kk] = c.kinds[kk] || []).push([fx, fz, rng.range(0.7, 1.35), rng.next() * 6.28, rng.range(-0.08, 0.08)]);
       }
     }
     this.trees = [];
+    this.treeGeos = {};
+    for (const kind of ["pine", "oak", "birch", "palm", "bush"]) this.treeGeos[kind] = { hi: treeGeo(kind), lo: treeGeoLow(kind) };
     const dummy = new THREE.Object3D(), col = new THREE.Color();
-    for (const kind in kinds) {
-      const list = kinds[kind];
-      if (!list.length) continue;
-      const mesh = new THREE.InstancedMesh(treeGeo(kind), this.treeMat, list.length);
-      list.forEach(([x, z, s, r, c], i) => {
-        dummy.position.set(x, meshHeight(this.T, x, z) - 0.02, z);
+    for (const c of chunks.values()) for (const kind in c.kinds) {
+      const list = c.kinds[kind];
+      for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(rng.next() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+      const mesh = new THREE.InstancedMesh(this.treeGeos[kind].lo, this.treeMat, list.length);
+      let ymax = 0;
+      list.forEach(([x, z, s, r, cc], i) => {
+        const y = meshHeight(this.T, x, z) - 0.02;
+        ymax = Math.max(ymax, y);
+        dummy.position.set(x, y, z);
         dummy.rotation.set(0, r, 0);
         dummy.scale.setScalar(s * 0.42);
         dummy.updateMatrix();
         mesh.setMatrixAt(i, dummy.matrix);
-        mesh.setColorAt(i, col.setRGB(1 + c, 1 + c * 0.5, 1 - c * 0.3));
+        mesh.setColorAt(i, col.setRGB(1 + cc, 1 + cc * 0.5, 1 - cc * 0.3));
       });
-      mesh.castShadow = true; mesh.receiveShadow = true;
-      mesh.userData.kind = kind;
-      mesh.userData.base = list.map((l) => l[4]);
+      mesh.computeBoundingSphere();
+      mesh.castShadow = false; mesh.receiveShadow = !!this.Q.shadow;
+      mesh.userData = { kind, base: list.map((l) => l[4]), n: list.length, cx: c.cx, cz: c.cz, cy: ymax * 0.6, lod: "lo" };
       this.scene.add(mesh);
       this.trees.push(mesh);
     }
@@ -225,6 +254,45 @@ export class World3D {
         mesh.setColorAt(i, col);
       });
       mesh.instanceColor.needsUpdate = true;
+    }
+  }
+  /* Level of detail for forests and towns, refreshed a few times a second. */
+  _updateLod() {
+    const Q = this.Q, cp = this.camera.position;
+    const cd = this.cam.dist, hiOK = cd < Q.treeFull * 1.6;
+    const shadowR = Q.shadow ? clamp(this.cam.dist * 0.9, 12, Q.shadowSpan) : 0;
+    // zoomed right out, single trees are smaller than a pixel: the canopy painted into the
+    // ground carries the forests, and Low/Medium skip the 3D trees entirely
+    const treesOn = cd < Q.treeHide;
+    for (const m of this.trees) {
+      const u = m.userData;
+      m.visible = treesOn;
+      if (!treesOn) continue;
+      const d = Math.hypot(u.cx - cp.x, u.cy - cp.y, u.cz - cp.z);
+      const dh = Math.hypot(u.cx - this.cam.x, u.cz - this.cam.z);
+      const lod = hiOK && dh < Q.treeFull * 0.6 + 12 && d < cd + Q.treeFull ? "hi" : "lo";
+      if (lod !== u.lod) { m.geometry = this.treeGeos[u.kind][lod]; u.lod = lod; }
+      // thin out smoothly between the full and far ranges, never below the profile floor
+      const t = clamp((d - cd - Q.treeFull) / Q.treeFar, 0, 1);
+      const frac = 1 - t * (1 - Q.treeThin);
+      m.count = Math.max(1, Math.round(u.n * frac));
+      m.castShadow = shadowR > 0 && dh < shadowR + 17;
+    }
+    // nearest towns first, and at most a few new models per update so nothing stalls
+    const towns = [...this.objects.towns.values()].map((t) => { const sp = this.townSpots[t.userData.sid]; return [t, Math.hypot(sp.x - cp.x, sp.h - cp.y, sp.y - cp.z)]; }).sort((a, b) => a[1] - b[1]);
+    let builds = 0;
+    for (const [t, d] of towns) {
+      const u = t.userData;
+      const lod = d < Q.townLod ? "hi" : "lo";
+      if (lod !== u.lod) {
+        const ready = lod === "hi" ? u.near : u.far;
+        if (!ready) { if (builds >= 4) { this._lodDirty = true; continue; } builds++; }
+        if (lod === "hi") this._townNear(t); else this._townFar(t);
+        u.lod = lod;
+        if (u.near) u.near.visible = lod === "hi";
+        if (u.far) u.far.visible = lod === "lo";
+      }
+      if (u.main) u.main.castShadow = !!Q.shadow && d < Q.townShadowDist + cd * 0.3;
     }
   }
   _buildRing() {
@@ -267,17 +335,27 @@ export class World3D {
       o.userData.key = key;
       this.objects.towns.set(st.id, o);
       this.scene.add(o);
+      this._lodDirty = true;
     }
   }
+  /* A town is an empty group at first: its detailed (near) or simplified (far) model is built
+     when the camera first needs it, a few towns per frame, so loading stays quick. */
   _makeTown(st) {
     const spot = this.townSpots[st.id];
-    const t = buildTown(st, { season: seasonIdx(G.s.day) });
     const grp = new THREE.Group();
     grp.position.set(spot.x, spot.h, spot.y);
+    grp.userData = { sid: st.id, mills: [], lod: null, near: null, far: null };
+    return grp;
+  }
+  _townNear(grp) {
+    if (grp.userData.near) return grp.userData.near;
+    const st = G.s.settlements[grp.userData.sid];
+    const spot = this.townSpots[st.id];
+    const t = buildTown(st, { season: seasonIdx(G.s.day) });
     const inner = new THREE.Group();
     inner.scale.setScalar(TILE);
     grp.add(inner);
-    if (t.geo) { const m = new THREE.Mesh(t.geo, this.townMat); m.castShadow = true; m.receiveShadow = true; inner.add(m); }
+    if (t.geo) { const m = new THREE.Mesh(t.geo, this.townMat); m.castShadow = !!this.Q.shadow; m.receiveShadow = !!this.Q.shadow; inner.add(m); grp.userData.main = m; }
     if (t.win) inner.add(new THREE.Mesh(t.win, this.winMat));
     if (t.glow) inner.add(new THREE.Mesh(t.glow, this.glowMat));
     if (t.scaf) { const m = new THREE.Mesh(t.scaf, this.scafMat); m.castShadow = true; inner.add(m); }
@@ -311,8 +389,29 @@ export class World3D {
       inner.add(ship);
       (grp.userData.ships = grp.userData.ships || []).push(ship);
     }
-    grp.userData.sid = st.id;
-    return grp;
+    grp.userData.near = inner;
+    return inner;
+  }
+  /* The distant version of a town: one simplified mesh plus its windows, built when first needed. */
+  _townFar(grp) {
+    const u = grp.userData;
+    if (u.far) return u.far;
+    const st = G.s.settlements[u.sid];
+    const t = buildTown(st, { season: seasonIdx(G.s.day), lod: true, ground: false });
+    const far = new THREE.Group();
+    far.scale.setScalar(TILE);
+    if (t.geo) far.add(new THREE.Mesh(t.geo, this.townMat));
+    if (t.win) far.add(new THREE.Mesh(t.win, this.winMat));
+    if (t.glow) far.add(new THREE.Mesh(t.glow, this.glowMat));
+    for (const f of t.flags.slice(0, 1)) {
+      const flag = new THREE.Mesh(new THREE.PlaneGeometry(f.h * 1.3, f.h * 1.6), this.flagMaterial(ctrl(st)));
+      flag.geometry.translate(f.h * 0.65, 0, 0);
+      flag.position.set(f.x, f.y + (f.pole ? f.h * 0.3 : 0), f.z);
+      far.add(flag);
+    }
+    grp.add(far);
+    u.far = far;
+    return far;
   }
   _shipMesh(type, kid) {
     const k = K(kid);
@@ -439,6 +538,7 @@ export class World3D {
     for (let i = 0; i < n; i++) this._smoke(x + (Math.random() - 0.5) * 1.2, meshHeight(this.T, x, z) + 0.1, z + (Math.random() - 0.5) * 1.2, big ? 0xb8a890 : 0x9a9a9a, 3 + Math.random() * 2, 0.9);
   }
   _smoke(x, y, z, color, life = 3, size = 0.6, vy = 0.35) {
+    if (Math.random() > this.Q.smoke || this.objects.effects.length > 120 * this.Q.smoke) return;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color, transparent: true, opacity: 0.6, depthWrite: false }));
     sp.position.set(x, y, z);
     sp.scale.setScalar(size);
@@ -460,6 +560,7 @@ export class World3D {
     this._frameN = (this._frameN || 0) + 1;
     if (this._townsDirty || this._frameN % 30 === 0) { this._townsDirty = false; this._syncTowns(false); }
     if (this._frameN % 10 === 0) { this._syncArmies(); this._syncFleets(); this._syncCamps(); }
+    if (this._frameN % 6 === 1 || this._lodDirty) { this._lodDirty = false; this._updateLod(); }
     // armies glide towards their simulated positions
     for (const o of this.objects.armies.values()) {
       const a = G.s.armies.find((x) => x.id === o.userData.aid);
@@ -541,7 +642,7 @@ export class World3D {
     const light = new THREE.Vector3().copy(night > 0.5 ? sunDir.clone().negate() : sunDir);
     if (light.y < 0.08) light.y = 0.08;
     const t = new THREE.Vector3(this.cam.x, 0, this.cam.z);
-    const span = clamp(this.cam.dist * 0.9, 12, 90);
+    const span = clamp(this.cam.dist * 0.9, 12, this.Q.shadowSpan || 90);
     this.sun.position.copy(t).addScaledVector(light.normalize(), 120);
     this.sun.target.position.copy(t);
     if (this.sun.castShadow) {
@@ -584,7 +685,7 @@ export class World3D {
     const glow = clamp(night * 1.4 + dusk * 0.4, 0, 1);
     this.winMat.color.setRGB(0.23 + glow * 0.9, 0.16 + glow * 0.62, 0.1 + glow * 0.25);
     this.renderer.toneMappingExposure = 1.05 + night * 0.25;
-    this.weather.update(dt, wt, new THREE.Vector3(this.cam.x, 0, this.cam.z), (s.weather.intensity || 0.8) * (this.cam.dist < 80 ? 1 : 0.3));
+    this.weather.update(dt, wt, new THREE.Vector3(this.cam.x, 0, this.cam.z), (s.weather.intensity || 0.8) * (this.cam.dist < 80 ? 1 : 0.3), s.weather.wind || 0);
     this.night = night;
   }
 
@@ -612,6 +713,8 @@ export class World3D {
     if (this.camera.position.y < under + 1) this.camera.position.y = under + 1;
     this.camera.lookAt(tgt);
   }
+  /* true when the camera has come to rest (used to idle the frame rate) */
+  settled() { const c = this.cam; return Math.abs(c.tx - c.x) + Math.abs(c.tz - c.z) + Math.abs(c.tdist - c.dist) + Math.abs(c.tyaw - c.yaw) < 0.01 && !(this._keys && this._keys.size); }
   lookAt(x, z, dist = null) { this.cam.tx = x; this.cam.tz = z; if (dist != null) this.cam.tdist = dist; }
   jumpTo(x, z, dist = null) { this.lookAt(x, z, dist); this.cam.x = x; this.cam.z = z; if (dist != null) this.cam.dist = dist; }
 
@@ -710,26 +813,38 @@ export class World3D {
   _updateLabels() {
     if (!this.handlers.labels || !this.labelsOn) { this.labelLayer.style.display = "none"; return; }
     this.labelLayer.style.display = "";
+    // the label list (HTML strings) is rebuilt a few times a second; positions follow every frame
+    if (!this._labelItems || this._frameN % 8 === 0) this._labelItems = this.handlers.labels();
     const w = this.renderer.domElement.clientWidth, h = this.renderer.domElement.clientHeight;
-    const v = new THREE.Vector3();
-    const items = this.handlers.labels();
-    const used = new Set();
-    for (const it of items) {
+    const v = this._lv || (this._lv = new THREE.Vector3());
+    const cp = this.camera.position;
+    const vis = [];
+    for (const it of this._labelItems) {
+      const dist = Math.hypot(it.x - cp.x, it.y - cp.y, it.z - cp.z);
+      if (dist > it.maxDist) continue;
       v.set(it.x, it.y, it.z).project(this.camera);
-      const visible = v.z < 1 && v.x > -1.1 && v.x < 1.1 && v.y > -1.1 && v.y < 1.1;
-      const dist = this.camera.position.distanceTo(new THREE.Vector3(it.x, it.y, it.z));
-      if (!visible || dist > it.maxDist) continue;
+      if (!(v.z < 1 && v.x > -1.1 && v.x < 1.1 && v.y > -1.1 && v.y < 1.1)) continue;
+      vis.push([it, dist, v.x, v.y]);
+    }
+    if (vis.length > this.Q.labelsMax) { vis.sort((a, b) => a[1] - b[1]); vis.length = this.Q.labelsMax; }
+    const used = this._labelUsed || (this._labelUsed = new Set());
+    used.clear();
+    for (const [it, dist, px, py] of vis) {
       let el = this._labelEls?.get(it.key);
-      if (!el) { el = document.createElement("div"); el.className = "lbl " + it.cls; el.dataset.key = it.key; this.labelLayer.appendChild(el); (this._labelEls = this._labelEls || new Map()).set(it.key, el); el.addEventListener("click", (e) => { e.stopPropagation(); if (this.handlers.labelClick) this.handlers.labelClick(it.obj); }); }
+      if (!el) { el = document.createElement("div"); el.dataset.key = it.key; this.labelLayer.appendChild(el); (this._labelEls = this._labelEls || new Map()).set(it.key, el); el.addEventListener("click", (e) => { e.stopPropagation(); if (this.handlers.labelClick) this.handlers.labelClick(el._obj); }); }
+      el._obj = it.obj;
       if (el._html !== it.html) { el.innerHTML = it.html; el._html = it.html; }
-      el.className = "lbl " + it.cls;
+      const cls = "lbl " + it.cls;
+      if (el._cls !== cls) { el.className = cls; el._cls = cls; }
       const sc = clamp(32 / dist, 0.55, 1.15);
-      el.style.transform = `translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * h}px) translate(-50%, -100%) scale(${sc})`;
-      el.style.zIndex = String(1000 - Math.round(dist));
-      el.style.display = "";
+      const tf = `translate(${Math.round(((px + 1) / 2) * w)}px, ${Math.round(((1 - py) / 2) * h)}px) translate(-50%, -100%) scale(${sc.toFixed(2)})`;
+      if (el._tf !== tf) { el.style.transform = tf; el._tf = tf; }
+      const z = String(1000 - Math.round(dist));
+      if (el._z !== z) { el.style.zIndex = z; el._z = z; }
+      if (el._hid) { el.style.display = ""; el._hid = false; }
       used.add(it.key);
     }
-    if (this._labelEls) for (const [k, el] of this._labelEls) if (!used.has(k)) el.style.display = "none";
+    if (this._labelEls) for (const [k, el] of this._labelEls) if (!used.has(k) && !el._hid) { el.style.display = "none"; el._hid = true; }
   }
 
   setMapMode(m) { this.mapMode = m; this.T.uniforms.uOverlayAmt.value = m === "terrain" ? 0.0 : 0.55; paintOverlay(this.T, m); }

@@ -3,6 +3,7 @@
    townsfolk walking the streets, ships at the quay, construction scaffolding, and a builder's
    palette to lay out new buildings (ghost preview, validity, cost) or upgrade and pull down old ones. */
 import * as THREE from "three";
+import { noiseTexture } from "../render/quality.js";
 import { G, K, ST, ctrl, isPlayer, seasonIdx, kname } from "../sim/state.js";
 import { BUILDINGS, BUILD_ORDER, RES_INFO } from "../data/defs.js";
 import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, demolish } from "../sim/economy.js";
@@ -18,6 +19,9 @@ export class CityView {
   constructor(app, sid, onExit) {
     this.app = app; this.st = ST(sid); this.onExit = onExit;
     this.r = app.world3d.renderer;
+    this.Q = app.world3d.Q;
+    // the city is a small scene, so even Low gets (modest) real shadows here
+    this.r.shadowMap.enabled = !!this.Q.cityShadow;
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 400);
     this.g = grid(this.st);
@@ -42,8 +46,8 @@ export class CityView {
     s.add(new THREE.HemisphereLight(0xcfe0ff, 0x6a5a3a, 0.9));
     const sun = (this.sun = new THREE.DirectionalLight(0xfff0d8, 2.4));
     sun.position.set(this.g.size * 0.8, this.g.size * 1.4, this.g.size * 0.5);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.castShadow = !!this.Q.cityShadow;
+    sun.shadow.mapSize.set(this.Q.cityShadow || 1024, this.Q.cityShadow || 1024);
     const c = sun.shadow.camera, R = this.g.size;
     c.left = -R; c.right = R; c.top = R; c.bottom = -R; c.near = 1; c.far = R * 5;
     sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03;
@@ -68,7 +72,7 @@ export class CityView {
       const px = x - half + 0.5, pz = y - half + 0.5;
       if (t === T_WATER || t === T_RIVER) { m.box(px, -0.35, pz, 1, 0.2, 1, 0x8a7a5a); continue; }
       const shadeV = 0.9 + rng() * 0.15;
-      m.box(px, -0.3, pz, 1, 0.3, 1, mulHex(grass, shadeV));
+      m.plane(px, 0, pz, 1, 1, mulHex(grass, shadeV)); // the top is all that shows: 2 triangles, not 12
       if (!inside && rng() < 0.08) { // trees around the town
         const tx = px + rng() * 0.6 - 0.3, tz = pz + rng() * 0.6 - 0.3, s = 0.7 + rng() * 0.6;
         m.cyl(tx, 0, tz, 0.06 * s, 0.4 * s, 0x5a3e26, 5);
@@ -83,11 +87,11 @@ export class CityView {
     const wg = new THREE.PlaneGeometry(N + out * 2, N + out * 2);
     wg.rotateX(-Math.PI / 2);
     this.waterMat = new THREE.MeshStandardMaterial({ color: 0x2c6a88, roughness: 0.15, metalness: 0.2, transparent: true, opacity: 0.85 });
-    this.waterU = { uTime: { value: 0 } };
+    this.waterU = { uTime: { value: 0 }, uNoise: { value: noiseTexture() } };
     this.waterMat.onBeforeCompile = (sh) => {
-      sh.uniforms.uTime = this.waterU.uTime;
+      sh.uniforms.uTime = this.waterU.uTime; sh.uniforms.uNoise = this.waterU.uNoise;
       sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime; varying vec2 vWp;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWp = position.xz;");
-      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime; varying vec2 vWp;").replace("#include <color_fragment>", "#include <color_fragment>\nfloat w = sin(vWp.x*3.1 + uTime*1.3)*sin(vWp.y*2.7 - uTime*1.1); diffuseColor.rgb += vec3(0.08,0.11,0.12)*smoothstep(0.6,1.0,w);");
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime; uniform sampler2D uNoise; varying vec2 vWp;").replace("#include <color_fragment>", "#include <color_fragment>\nfloat w = texture2D(uNoise, vWp*0.09 + vec2(uTime*0.012, uTime*0.007)).b + texture2D(uNoise, vWp*0.05 - vec2(uTime*0.009, -uTime*0.004)).g; diffuseColor.rgb += vec3(0.07,0.1,0.11)*smoothstep(1.05,1.45,w) - vec3(0.03,0.03,0.02)*smoothstep(0.9,0.5,w);");
     };
     const water = new THREE.Mesh(wg, this.waterMat);
     water.position.y = -0.12;
@@ -154,7 +158,7 @@ export class CityView {
     const roads = this.st.b.filter((b) => b.t === "road" && !b.prog).map((b) => [b.x, b.y]);
     roads.push([this.g.cx, this.g.cy]);
     this.roads = roads;
-    const n = Math.min(70, Math.max(6, Math.round(this.st.pop / 90)));
+    const n = Math.min(this.Q.cityWalkers || 70, Math.max(6, Math.round(this.st.pop / 90)));
     const m = new Mesher();
     m.cyl(0, 0, 0, 0.055, 0.2, 0xffffff, 6).sphere(0, 0.25, 0, 0.05, 0xe8c3a4, 6);
     const geo = m.build();
@@ -336,7 +340,13 @@ export class CityView {
     this.ui.remove();
     this.app.world3d.labelLayer.style.display = "";
     for (const e of document.querySelectorAll(".hidden")) e.classList.remove("hidden");
-    this.scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+    // free GPU memory: geometry and this view's own materials (the realm flag materials are shared)
+    const shared = new Set(this.app.world3d.flagMats.values());
+    this.scene.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      for (const m of [].concat(o.material || [])) if (!shared.has(m)) { if (m.map && !m.map.isCanvasTexture) m.map.dispose(); m.dispose(); }
+    });
+    this.r.shadowMap.enabled = this.app.world3d.Q.shadow > 0;
     this.onExit();
   }
 }
