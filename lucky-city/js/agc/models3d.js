@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · models3d.js
+/* Lucky City · Pilot · models3d.js
    Procedural 3D models for the WebGL renderer, built from a handful of parameters at load time.
    Nothing is downloaded and every shape is original.
    - Aircraft: a lofted fuselage, airfoil wings with taper, sweep and dihedral, tail surfaces,

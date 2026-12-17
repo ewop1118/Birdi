@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · data.js
+/* Lucky City · Pilot · data.js
    A separate game mode with its own progression and its own fictional currency (Merit), which
    can't be bought and never touches the Lucky City wallet. This file is small and loads with the
    rest of Lucky City so the mode's save section is validated like everything else; the heavy parts
@@ -413,8 +413,8 @@
       onShow(el) {
         document.body.classList.add("agc-mode");
         if (AGC.UI) { AGC.UI.show(el); return; }
-        el.innerHTML = '<div class="agc-loading"><div class="agc-load-ring"></div><b>AIR &amp; GROUND COMMAND</b><span>Loading the hangar…</span></div>';
-        AGC.load().then(() => AGC.UI.show(el)).catch((e) => { el.innerHTML = '<div class="agc-loading"><b>Couldn\'t load Air &amp; Ground Command.</b><span>' + U.esc(e.message) + '</span><a class="btn btn-gold" href="#/lobby">Back to Lucky City</a></div>'; });
+        el.innerHTML = '<div class="agc-loading"><div class="agc-load-ring"></div><b>PILOT</b><span>Loading the hangar…</span></div>';
+        AGC.load().then(() => AGC.UI.show(el)).catch((e) => { el.innerHTML = '<div class="agc-loading"><b>Couldn\'t load Pilot.</b><span>' + U.esc(e.message) + '</span><a class="btn btn-gold" href="#/lobby">Back to Lucky City</a></div>'; });
       },
       onHide() { document.body.classList.remove("agc-mode"); if (AGC.UI) AGC.UI.hide(); },
       canLeave() { return AGC.UI && AGC.UI.canLeave ? AGC.UI.canLeave() : Promise.resolve(true); },

@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · render.js
+/* Lucky City · Pilot · render.js
    Drawing, kept light enough for an ordinary Chromebook:
    - the terrain is a "voxel space" heightmap renderer drawn into a small buffer (256–480 pixels
      wide, by graphics setting) and scaled up to the screen, rotated for the camera's bank;

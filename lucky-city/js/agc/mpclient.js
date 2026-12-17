@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · mpclient.js
+/* Lucky City · Pilot · mpclient.js
    The multiplayer client.
    - Conn: the WebSocket link to the game server, with a session token kept for this browser tab so a dropped
      connection (school Wi-Fi) rejoins the same seat automatically.

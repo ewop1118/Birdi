@@ -18,7 +18,7 @@
     { id: "sports", label: "Sports Exchange", icon: "ball" },
     { id: "holdings", label: "Holdings", icon: "building" },
     { id: "empire", label: "My Empire", icon: "map" },
-    { id: "command", label: "Air & Ground Command", icon: "jet" },
+    { id: "command", label: "Pilot", icon: "jet" },
     { id: "vault", label: "Vault", icon: "vault" },
     { id: "rewards", label: "Rewards", icon: "gift", badge: true },
     { id: "leaderboard", label: "Leaderboard", icon: "crown" },

@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · render3d.js
+/* Lucky City · Pilot · render3d.js
    The WebGL renderer (WebGL 1, no libraries, nothing downloaded). Used whenever the browser offers
    WebGL; otherwise the game falls back to the canvas renderer in render.js.
    - Terrain: chunked level-of-detail meshes (64 cells, steps 1–16) with skirts against cracks, lit
