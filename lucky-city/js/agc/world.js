@@ -74,7 +74,7 @@
     return h;
   }
 
-  /** The Frontier: open ocean and an archipelago to the west, a coast with farmland, a river valley with lakes,
+  /** Frontier: open ocean and an archipelago to the west, a coast with farmland, a river valley with lakes,
       a city with an industrial district, forested hills to the east and a snow-capped range along the north. */
   function frontierHeight(def, u, v, n, nz) {
     const F = def.frontier;

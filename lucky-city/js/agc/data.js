@@ -77,7 +77,7 @@
       blue: { base: [0.5, 0.86], field: [0.42, 0.9, 1] }, red: { base: [0.55, 0.14], field: [0.62, 0.1, 1] },
       points: [["A", 0.4, 0.66], ["B", 0.66, 0.6], ["C", 0.5, 0.48], ["D", 0.38, 0.32], ["E", 0.7, 0.34]],
       supply: [[0.28, 0.5], [0.8, 0.5], [0.55, 0.22]] },
-    { id: "frontier", name: "The Frontier", rank: 0, seed: 5821, gen: "frontier", time: "day", size: 1536,
+    { id: "frontier", name: "Frontier", rank: 0, seed: 5821, gen: "frontier", time: "day", size: 1536,
       desc: "A whole region 15 km across: an archipelago and open ocean, a river valley with lakes, the city of Port Halden and its works, eastern forests and a snow-capped northern range. Four airfields; pick where you take off.",
       blue: { base: [0.27, 0.8], field: [0.3, 0.88, 2] }, red: { base: [0.8, 0.3], field: [0.88, 0.28, 1] },
       extraFields: [{ key: "blue2", team: "blue", at: [0.36, 0.46, 1], name: "Westvale field" }, { key: "red2", team: "red", at: [0.74, 0.52, 1], name: "Eastwood field" }],
