@@ -122,7 +122,7 @@
     { id: "brandlab", name: "Brand lab", cost: 110000, days: 25, tier: 4, txt: "+10 reputation now and the brand grows faster", fx: { brandNow: 10, brand: 0.03 } },
   ];
   const REGION_PRICE = 60000, REGION_DAILY = 90;
-  const FOUND_FEE = 5000, FOUND_NW = 25000, FOUND_ASSETS = 2;
+  const FOUND_FEE = 1000, FOUND_NW = 5000, FOUND_ASSETS = 1;
 
   /* ---------- Seeded random ---------- */
   function rng(seed) {
@@ -296,7 +296,7 @@
   function canFound() {
     const nw = LC.Economy.netWorth(), n = S().holdings ? S().holdings.assets.length : 0;
     if (founded()) return { ok: false, reason: "Already founded." };
-    if (n < FOUND_ASSETS) return { ok: false, reason: "Own at least " + FOUND_ASSETS + " businesses or properties (" + n + " now).", nw, n };
+    if (n < FOUND_ASSETS) return { ok: false, reason: "Own at least " + FOUND_ASSETS + (FOUND_ASSETS === 1 ? " business or property" : " businesses or properties") + " (" + n + " now).", nw, n };
     if (nw < FOUND_NW) return { ok: false, reason: "Reach " + U.fmt(FOUND_NW) + " net worth (" + U.fmt(Math.round(nw)) + " now).", nw, n };
     if (LC.state.wallet.balance < FOUND_FEE) return { ok: false, reason: "The founding fee is " + U.fmt(FOUND_FEE) + ".", nw, n };
     return { ok: true, nw, n };
