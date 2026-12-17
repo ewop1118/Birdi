@@ -22,7 +22,7 @@
      Moving money to and from the vault is internal and isn't recorded. So at any time:
      wallet + vault = ledger.opening + sum(in) - sum(out). Tests check this identity. */
   const LEDGER_IN = ["wages", "rewards", "casino", "income", "dividends", "sales", "stockSales", "refund"];
-  const LEDGER_OUT = ["casino", "stocks", "businesses", "property", "upkeep", "loans"];
+  const LEDGER_OUT = ["casino", "stocks", "businesses", "property", "upkeep", "loans", "payroll"];
   function record(dir, cat, amount) {
     const L = S().ledger;
     if (!L || !(amount > 0)) return;

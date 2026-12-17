@@ -314,16 +314,17 @@
   function estimate(a) {
     const t = TYPES[a.type], d = day();
     if (a.ready && building(a)) return { rev: 0, exp: 0, net: 0, interest: 0, building: true };
+    const fx = LC.Corp ? LC.Corp.effects(a) : null; // the company's executives and staff (null without a company)
     if (t.kind === "business") {
       const spot = t.placeSet[a.place], tier = PRICE_TIERS[a.tier], on = a.broken ? 0 : 1;
       const demand = spot.traffic * busyness(d, a) * tier.demand;
-      const sales = ((t.rev[0] + t.rev[1]) / 2) * demand * tier.rev * (1 + (spot.premium || 0)) * (1 + upg(a, "rev")) * (0.75 + 0.25 * (a.cond / 100)) * on;
-      const exp = costsPerDay(a) + demand * t.supplyPerSale * 100 * restockPerPct(a) * on;
+      const sales = ((t.rev[0] + t.rev[1]) / 2) * demand * tier.rev * (1 + (spot.premium || 0)) * (1 + upg(a, "rev")) * (0.75 + 0.25 * (a.cond / 100)) * on * (fx ? fx.rev : 1);
+      const exp = costsPerDay(a) + (fx ? fx.cost : 0) + demand * t.supplyPerSale * 100 * restockPerPct(a) * on;
       return { rev: Math.round(sales), exp: Math.round(exp), net: Math.round(sales - exp) };
     }
-    const book = a.type === "str" ? strBookChance(a, d) : 0;
-    const rev = a.type === "str" ? a.nightly * book : rentIn(a) / 30;
-    const exp = costsPerDay(a) + book * TYPES.str.clean + (a.loan > 0 ? a.pay : 0);
+    const book = a.type === "str" ? Math.min(0.97, strBookChance(a, d) * (fx ? fx.book : 1)) : 0;
+    const rev = a.type === "str" ? a.nightly * book : rentIn(a) / 30 * (fx ? fx.rent : 1);
+    const exp = costsPerDay(a) * (fx ? fx.cost : 1) + book * TYPES.str.clean + (a.loan > 0 ? a.pay : 0);
     return { rev: Math.round(rev), exp: Math.round(exp), net: Math.round(rev - exp), interest: Math.round(interestPerDay(a)) };
   }
   function restockPerPct(a) { return TYPES[a.type].supplyCostPct; }
@@ -493,9 +494,11 @@
     // still a building site: no sales, no rent, no bills and no wear until it opens
     if (a.ready && building(a)) return 0;
     let r = 0, e = 0; const notes = [];
+    // the company (executives, staff, research) changes sales and costs; null and no change without one
+    const fx = LC.Corp ? LC.Corp.effects(a) : null;
     if (t.kind === "business") {
       const spot = t.placeSet[a.place], tier = PRICE_TIERS[a.tier];
-      e += costsPerDay(a);
+      e += costsPerDay(a) + (fx ? fx.cost : 0);
       if (a.broken) notes.push("Out of order: no sales");
       else {
         let weather = 1;
@@ -507,22 +510,22 @@
         const sold = Math.min(1, a.stock / Math.max(1, stockNeed));
         if (sold < 1) notes.push("Ran out of stock");
         const base = t.rev[0] + rnd() * (t.rev[1] - t.rev[0]);
-        r = base * demand * tier.rev * (1 + (spot.premium || 0)) * (1 + upg(a, "rev")) * sold * (0.75 + 0.25 * (a.cond / 100));
+        r = base * demand * tier.rev * (1 + (spot.premium || 0)) * (1 + upg(a, "rev")) * sold * (0.75 + 0.25 * (a.cond / 100)) * (fx ? fx.rev : 1);
         a.stock = Math.max(0, a.stock - stockNeed * sold);
         // condition wear and the chance of breaking down
-        a.cond = Math.max(0, a.cond - t.wear * (spot.wear || 1) * (1 + (t.upgrades.some((u) => u.wear && a.ups.includes(u.id)) ? -0.3 : 0)) * (0.6 + rnd() * 0.8));
-        if (a.cond < 45 && rnd() < (45 - a.cond) / 160) { a.broken = true; notes.push("Broke down!"); }
+        a.cond = Math.max(0, a.cond - t.wear * (spot.wear || 1) * (1 + (t.upgrades.some((u) => u.wear && a.ups.includes(u.id)) ? -0.3 : 0)) * (0.6 + rnd() * 0.8) * (fx ? fx.wear : 1));
+        if (a.cond < 45 && rnd() < ((45 - a.cond) / 160) * (fx ? fx.bkd : 1)) { a.broken = true; notes.push("Broke down!"); }
       }
       // automatic restock from the till keeps a business running when the owner is away
       if (a.stock < 15 && a.till > 0) { const c = Math.min(a.till, restockCost(a)); const pct = c / (restockPerPct(a) * (capacity(a) / 100)); a.stock = Math.min(100, a.stock + pct); e += c; notes.push("Auto-restocked"); }
     } else {
       const ar = AREAS[a.place];
       // appreciation with a little noise
-      a.value *= 1 + (t.app + ar.app) / YEAR + (rnd() - 0.5) * 0.004;
+      a.value *= 1 + (t.app + ar.app + (fx ? fx.app : 0)) / YEAR + (rnd() - 0.5) * 0.004;
       a.cond = Math.max(20, a.cond - t.wear * (0.5 + rnd()));
-      e += costsPerDay(a);
+      e += fx ? Math.round(costsPerDay(a) * fx.cost) : costsPerDay(a);
       if (a.type === "str") {
-        const p = strBookChance(a, d);
+        const p = fx ? Math.min(0.97, strBookChance(a, d) * fx.book) : strBookChance(a, d);
         if (rnd() < p) {
           r = a.nightly; e += TYPES.str.clean; a.nights++;
           a.cond = Math.max(20, a.cond - 0.3);
@@ -530,9 +533,9 @@
         } else notes.push("No booking");
       } else if (t.units) {
         // a building of many units: each one is leased or empty on its own
-        r = rentIn(a) / 30;
-        const leaveP = t.leave * (1 + Math.max(0, a.rentLvl - 1) * 5) * (1 - upg(a, "stay")) * (a.cond < 60 ? 1.5 : 1);
-        const fillP = t.fill * Math.pow(a.rentLvl, -3) * (0.6 + 0.4 * (a.cond / 100)) * (1 + upg(a, "find")) * ar.traffic;
+        r = rentIn(a) / 30 * (fx ? fx.rent : 1);
+        const leaveP = t.leave * (1 + Math.max(0, a.rentLvl - 1) * 5) * (1 - upg(a, "stay")) * (a.cond < 60 ? 1.5 : 1) * (fx ? Math.max(0.3, 1 - fx.stay * 2) : 1);
+        const fillP = t.fill * Math.pow(a.rentLvl, -3) * (0.6 + 0.4 * (a.cond / 100)) * (1 + upg(a, "find")) * ar.traffic * (fx ? fx.find : 1);
         let gone = 0, came = 0;
         for (let i = 0; i < a.occ; i++) if (rnd() < leaveP) gone++;
         for (let i = 0; i < t.units - a.occ; i++) if (rnd() < fillP) came++;
@@ -543,15 +546,15 @@
         if (!came && !gone) notes.push(a.occ + "/" + t.units + " " + t.unitWord + "s leased");
       } else {
         if (a.tenant) {
-          r = rent(a) / 30; a.lease--;
+          r = rent(a) / 30 * (fx ? fx.rent : 1); a.lease--;
           if (a.lease <= 0) {
-            const stay = (t.stayBase || 0.6) + upg(a, "stay") - (a.rentLvl - 1) * 1.2 + (a.cond - 70) / 300;
+            const stay = (t.stayBase || 0.6) + upg(a, "stay") + (fx ? fx.stay : 0) - (a.rentLvl - 1) * 1.2 + (a.cond - 70) / 300;
             if (rnd() < U.clamp(stay, 0.1, 0.92)) { a.lease = t.lease || 90; notes.push("Tenant renewed the lease"); }
             else { a.tenant = false; a.vacant = 0; notes.push("Tenant moved out"); }
           }
         } else {
           a.vacant++;
-          const find = (t.findRate || 0.22) * Math.pow(a.rentLvl, -3) * (0.6 + 0.4 * (a.cond / 100)) * (1 + upg(a, "find")) * ar.traffic;
+          const find = (t.findRate || 0.22) * Math.pow(a.rentLvl, -3) * (0.6 + 0.4 * (a.cond / 100)) * (1 + upg(a, "find")) * ar.traffic * (fx ? fx.find : 1);
           if (rnd() < find) { a.tenant = true; a.lease = t.lease || 90 + Math.floor(rnd() * 90); notes.push("New tenant moved in"); }
           else notes.push("Vacant");
         }
@@ -785,6 +788,10 @@
     // manage panel
     const m = U.$("[data-manage]", el);
     let h = '<h3 class="section-title">' + ic("gear") + "Manage</h3>";
+    if (t.kind === "business" && LC.Corp && LC.Corp.founded() && (LC.Corp.STAFF[a.type] || []).length) {
+      const st = LC.Corp.staffOf(a), fx = st && LC.Corp.staffFx(a.type, st, LC.Corp.bonus());
+      if (fx) h += '<div class="hd-row"><div><b>Staff</b><small>' + LC.Corp.headcount(st) + " employees · " + Math.round(st.sat) + "% satisfied · productivity " + Math.round(fx.rev * 100) + '%</small></div><a class="btn btn-ghost btn-sm" href="#/corp/staff/' + a.uid + '">' + ic("users") + "Manage staff</a></div>";
+    }
     if (t.kind === "business") {
       h += '<div class="hd-row"><div><b>Restock</b><small>Stock ' + Math.round(a.stock) + "% · it refills itself from earnings when very low</small></div><button type=\"button\" class=\"btn btn-ghost btn-sm\" data-act=\"restock\"" + (a.stock >= 99.5 ? " disabled" : "") + ">Restock " + U.fmt(restockCost(a)) + "</button></div>";
       h += '<div class="hd-row"><div><b>' + (a.broken ? "Repair" : "Maintenance") + "</b><small>" + (a.broken ? "Out of order: no sales until it's fixed" : "Condition " + Math.round(a.cond) + "%. Below 45% it can break down") + "</small></div><button type=\"button\" class=\"btn " + (a.broken ? "btn-gold" : "btn-ghost") + ' btn-sm" data-act="repair"' + (repairCost(a) ? "" : " disabled") + ">" + (a.broken ? "Repair " : "Service ") + U.fmt(repairCost(a)) + "</button></div>";

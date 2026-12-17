@@ -229,7 +229,7 @@
       '<h3 class="section-title">' + ic("chart") + "Money in and out <small>" + U.num(M.transactions) + " transactions recorded" + (M.lastAt ? " · last " + U.timeAgo(M.lastAt) : "") + "</small></h3>" +
       '<div class="stat-grid">' +
       LC.UI.stat("Money earned", U.fmt(M.earned), "pos") + LC.UI.stat("Wages", U.fmt(M.wages)) + LC.UI.stat("Rewards", U.fmt(M.rewards)) + LC.UI.stat("Business &amp; rent profits", U.fmt(M.income)) + LC.UI.stat("Dividends", U.fmt(M.dividends)) +
-      LC.UI.stat("Money spent", U.fmt(M.spent), "neg") + LC.UI.stat("Upkeep &amp; upgrades", U.fmt(M.upkeep)) + LC.UI.stat("Loan payments", U.fmt(M.loans)) +
+      LC.UI.stat("Money spent", U.fmt(M.spent), "neg") + LC.UI.stat("Upkeep &amp; upgrades", U.fmt(M.upkeep)) + LC.UI.stat("Loan payments", U.fmt(M.loans)) + (M.payroll ? LC.UI.stat("Company payroll", U.fmt(M.payroll)) : "") +
       LC.UI.stat("Invested", U.fmt(M.invested)) + LC.UI.stat("Back from sales", U.fmt(M.returned)) + "</div>" +
       '<p class="muted small">Buying shares, a business or property moves money into an asset, so it counts as invested, not spent. Casino results are listed separately below.' +
       (M.migrated ? " Detailed tracking started " + new Date(M.since).toLocaleDateString() + "; wages, rewards and casino totals from before then are included." : "") +

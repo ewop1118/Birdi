@@ -1113,5 +1113,212 @@ test("agc: 3D renderer loads in Node, reports no WebGL and builds sane environme
   ["low", "medium", "high"].forEach((q, i, arr) => { if (i) assert.ok(R3.QUALITY[q].far >= R3.QUALITY[arr[i - 1]].far); });
 });
 
+/* ---------- Corporate Empire ---------- */
+console.log("Corporate Empire");
+const Corp = require(js("corp.js"));
+if (!LC.UI) LC.UI = { toast() {} }; // corp achievements and events toast; Node has no screen
+const seeded = (seed) => Corp.rng(seed);
+// a business owner ready to found a company: a restaurant and a carwash, plenty of cash
+const company = (bal) => {
+  rich(bal || 5e6);
+  for (let i = 0; i < 8; i++) Hold.buy("vending", "mall"); // reach the level where restaurants unlock
+  assert.ok(Hold.buy("restaurant", Hold.TYPES.restaurant.places[0]).ok);
+  assert.ok(Hold.buy("carwash", Hold.TYPES.carwash.places[0]).ok);
+  LC.state.holdings.assets = LC.state.holdings.assets.filter((a) => a.type !== "vending");
+  LC.state.holdings.assets.forEach((a) => { a.ready = 0; });
+  return LC.state;
+};
+const simBoth = (seed, withCorp) => {
+  // run the same seeded day for every asset and return the results
+  const out = [];
+  LC.state.holdings.assets.forEach((a) => { const r = seeded(seed); out.push(Hold.simDay(JSON.parse(JSON.stringify(a)), 40, r)); });
+  return out;
+};
+test("corp: a new save has an empty, valid corporate section", () => {
+  const s = fresh();
+  assert.ok(s.corp && s.corp.founded === 0 && Array.isArray(s.corp.execs));
+  assert.strictEqual(Corp.effects({ type: "restaurant", uid: "z" }), null, "no company: holdings run exactly as before");
+});
+test("corp: founding needs holdings and net worth, costs the fee once", () => {
+  fresh(1e6); assert.ok(!Corp.canFound().ok);
+  company(1e6);
+  const before = LC.state.wallet.balance;
+  const r = Corp.found("Testco"); assert.ok(r.ok, r.reason);
+  assert.strictEqual(LC.state.wallet.balance, before - Corp.FOUND_FEE);
+  assert.ok(!Corp.found("Again").ok);
+  assert.strictEqual(LC.state.corp.pool.length, 24, "three candidates per role");
+  assert.ok(Object.keys(LC.state.corp.staff).length === 2, "staff for both businesses");
+});
+test("corp: a company with default staff and no executives earns exactly what it did before", () => {
+  company();
+  const plain = simBoth(77);
+  const est0 = LC.state.holdings.assets.map((a) => Hold.estimate(a));
+  assert.ok(Corp.found("Same").ok);
+  assert.deepStrictEqual(simBoth(77), plain);
+  assert.deepStrictEqual(LC.state.holdings.assets.map((a) => Hold.estimate(a)), est0);
+  // properties too
+  rich(5e6); for (let i = 0; i < 8; i++) Hold.buy("vending", "mall");
+  const pl = Hold.buy("rental", "suburbs", Hold.listPrice("rental", "suburbs")); assert.ok(pl.ok, pl.reason); LC.state.holdings.assets.forEach((a) => { a.ready = 0; });
+  const p0 = simBoth(5);
+  assert.ok(Corp.found("Same2").ok);
+  assert.deepStrictEqual(simBoth(5), p0);
+});
+test("corp: candidates are complete, varied and priced by ability", () => {
+  company(); Corp.found("Pool");
+  const pool = LC.state.corp.pool;
+  Corp.ROLE_ORDER.forEach((role) => assert.strictEqual(pool.filter((p) => p.role === role).length, 3, role));
+  pool.forEach((p) => {
+    assert.ok(p.first && p.last && p.age >= 22 && p.bg && p.traits.length >= 1 && p.salary > 0 && p.sign > 0, "fields " + p.id);
+    const sw = Corp.strengths(p); assert.ok(sw.good.length && sw.bad.length);
+    assert.ok(Corp.stars(p) >= 1 && Corp.stars(p) <= 5);
+  });
+  const sorted = pool.filter((p) => p.role === "cfo").sort((a, b) => Corp.score(a) - Corp.score(b));
+  assert.ok(Corp.marketPay(sorted[2]) >= Corp.marketPay(sorted[0]), "better people cost more");
+  // the same seed gives the same people
+  const ids = pool.map((p) => p.first + p.last + p.salary).join();
+  LC.state.corp.seq = 1; Corp.refreshPool(LC.state.corp.poolSeed);
+  assert.strictEqual(LC.state.corp.pool.map((p) => p.first + p.last + p.salary).join(), ids);
+});
+test("corp: hiring takes a seat and the signing bonus; seats are limited by the office", () => {
+  company(); Corp.found("Seats");
+  const pool = LC.state.corp.pool, cmo = pool.find((p) => p.role === "cmo"), cfo = pool.find((p) => p.role === "cfo");
+  const bal = LC.state.wallet.balance;
+  assert.ok(Corp.hire(cmo.id).ok);
+  assert.strictEqual(LC.state.wallet.balance, bal - cmo.sign);
+  assert.ok(!Corp.hire(cfo.id).ok, "the home office has one seat");
+  assert.ok(Corp.upgradeOffice().ok);
+  assert.ok(Corp.hire(cfo.id).ok);
+  assert.ok(!Corp.hire(pool.find((p) => p.role === "cmo").id).ok, "one per role");
+});
+test("corp: executives really change the numbers, in the direction of their role", () => {
+  company(); Corp.found("Effects"); Corp.upgradeOffice(); Corp.upgradeOffice();
+  const a = LC.state.holdings.assets.find((x) => x.type === "restaurant");
+  const e0 = Hold.estimate(a);
+  const best = (role) => LC.state.corp.pool.filter((p) => p.role === role).sort((x, y) => Corp.score(y) - Corp.score(x))[0];
+  const cmo = best("cmo"); Corp.hire(cmo.id);
+  const e1 = Hold.estimate(a);
+  assert.ok(e1.rev > e0.rev, "CMO raises sales");
+  const cfo = best("cfo"); Corp.hire(cfo.id);
+  const e2 = Hold.estimate(a);
+  assert.ok(e2.exp < e1.exp + (e2.rev - e1.rev), "CFO cuts costs");
+  const fx = Corp.effects(a); assert.ok(fx.rev > 1 && fx.cost < 0);
+  const imp = Corp.impactOf(Corp.findExec(cmo.id)); assert.ok(imp.gain > 0 && typeof imp.net === "number");
+});
+test("corp: executives are not free: a small company loses money on a big salary", () => {
+  company(); Corp.found("Small");
+  const ceo = LC.state.corp.pool.filter((p) => p.role === "ceo").sort((x, y) => Corp.score(y) - Corp.score(x))[0];
+  const imp = Corp.impactOf(ceo);
+  assert.ok(imp.net < 0, "a CEO for two small businesses costs more than they add (" + imp.gain + " vs " + ceo.salary + ")");
+});
+test("corp: salaries are paid every city day, from the corporate account first", () => {
+  company(); Corp.found("Payroll");
+  const p = LC.state.corp.pool.find((x) => x.role === "hr"); Corp.hire(p.id);
+  const e = Corp.findExec(p.id), bal = LC.state.wallet.balance;
+  LC.state.corp.till = 100;
+  Corp.runDay(41, true, seeded(1));
+  assert.strictEqual(LC.state.wallet.balance, bal - (e.salary - 100));
+  assert.strictEqual(LC.state.corp.till, 0);
+  Corp.runDay(42, true, seeded(2));
+  assert.strictEqual(LC.state.wallet.balance, bal - (e.salary - 100) - e.salary);
+  // broke: the shortfall becomes unpaid payroll (a debt) and morale falls
+  LC.state.wallet.balance = 0; const m = e.mor;
+  Corp.runDay(43, true, seeded(3));
+  assert.strictEqual(LC.state.corp.owed, e.salary);
+  assert.ok(LC.Economy.netWorthParts().parts.find((x) => x.id === "corp").debt === e.salary);
+  Corp.runDay(44, true, seeded(4)); assert.ok(e.mor < m || !Corp.findExec(p.id), "unpaid executives get unhappy");
+  LC.state.wallet.balance = 1e6; Corp.runDay(45, true, seeded(5)); assert.strictEqual(LC.state.corp.owed, 0, "back pay is paid first");
+});
+test("corp: staffing: under-staffing loses sales, over-staffing only adds cost", () => {
+  company(); Corp.found("Staff");
+  const a = LC.state.holdings.assets.find((x) => x.type === "restaurant"), st = Corp.staffOf(a);
+  const base = Hold.estimate(a);
+  Corp.setStaff(a.uid, "cook", 1); Corp.setStaff(a.uid, "srv", 2);
+  const low = Hold.estimate(a);
+  assert.ok(low.rev < base.rev * 0.8, "short-staffed sales fall");
+  assert.ok(low.exp < base.exp, "fewer wages");
+  Corp.setStaff(a.uid, "cook", 6); Corp.setStaff(a.uid, "srv", 8);
+  const hi = Hold.estimate(a);
+  assert.ok(hi.exp - base.exp > 400, "double staff costs a lot more");
+  assert.ok(hi.rev < base.rev * 1.05, "but barely sells more");
+  assert.ok(hi.net < base.net, "over-staffing loses money");
+  assert.strictEqual(st.r.cook, 6);
+});
+test("corp: low wages make staff unhappy and they quit; good wages bring them back", () => {
+  company(); Corp.found("Wages");
+  const a = LC.state.holdings.assets.find((x) => x.type === "restaurant"), st = Corp.staffOf(a);
+  Corp.setWage(a.uid, 0.8);
+  const n0 = Corp.headcount(st);
+  for (let d = 50; d < 90; d++) Corp.runDay(d, true, seeded(d));
+  assert.ok(st.sat < 55, "satisfaction fell to " + st.sat);
+  assert.ok(Corp.headcount(st) < n0, "some staff quit");
+  Corp.setWage(a.uid, 1.15);
+  for (let d = 90; d < 140; d++) Corp.runDay(d, true, seeded(d));
+  assert.ok(st.sat > 70 && Corp.coverage(a.type, st) >= 0.95, "better pay fills the team again");
+});
+test("corp: books read the holdings logs without double counting, and the ledger still balances", () => {
+  company(); Corp.found("Books");
+  const p = LC.state.corp.pool.find((x) => x.role === "coo"); Corp.hire(p.id);
+  const L = LC.state.ledger;
+  for (let d = 60; d < 75; d++) { LC.state.city.day = d; Hold.runDay(d, true); Corp.runDay(d, true, seeded(d)); }
+  const h = LC.state.corp.hist[LC.state.corp.hist.length - 1];
+  const sumR = LC.state.holdings.assets.reduce((s, a) => s + a.log[a.log.length - 1].r, 0);
+  const sumE = LC.state.holdings.assets.reduce((s, a) => s + a.log[a.log.length - 1].e, 0);
+  assert.strictEqual(h.rev, sumR, "revenue = the holdings' own revenue");
+  assert.ok(Math.abs(h.opex + h.sp - sumE) <= 2, "operating costs + staff wages = the holdings' own costs");
+  assert.strictEqual(h.noi, h.rev - h.opex - h.sp - h.ep);
+  Hold.collectAll(); Corp.collect();
+  const sum = (b) => Object.values(b).reduce((s, v) => s + v, 0);
+  const w = LC.state.wallet;
+  assert.strictEqual(w.balance + w.vault, L.opening + sum(L.in) - sum(L.out), "ledger identity");
+  assert.ok(L.out.payroll > 0, "payroll is its own ledger line");
+});
+test("corp: acquisitions are real assets with their own income, counted once in net worth", () => {
+  company(5e7); Corp.found("Deals");
+  for (let i = 0; i < 4; i++) Corp.upgradeOffice();
+  const def = Corp.COMPANIES[0];
+  const nw0 = LC.Economy.netWorth();
+  const r = Corp.acquire(def.id); assert.ok(r.ok, r.reason);
+  const nw1 = LC.Economy.netWorth();
+  assert.ok(nw0 - nw1 < def.price * 0.3, "buying a company converts cash into a company, not into nothing");
+  assert.ok(!Corp.acquire(def.id).ok, "only once");
+  for (let d = 100; d < 110; d++) Corp.runDay(d, true, seeded(d));
+  const co = LC.state.corp.cos[0];
+  assert.strictEqual(co.log.length, 10);
+  assert.ok(LC.state.corp.till > -1e9);
+  const corpPart = LC.Economy.netWorthParts().parts.find((x) => x.id === "corp").value;
+  assert.strictEqual(corpPart, Corp.officeValue() + Corp.coValue(co) + LC.state.corp.till);
+  const locked = Corp.COMPANIES.find((x) => x.region); assert.ok(!Corp.canAcquire(locked).ok, "some deals need a regional office");
+  assert.ok(Corp.openRegion(locked.region).ok); assert.ok(Corp.canAcquire(locked).ok || LC.state.corp.brand < locked.brand);
+});
+test("corp: events offer choices with real consequences", () => {
+  company(); Corp.found("Events"); Corp.upgradeOffice();
+  const p = LC.state.corp.pool.find((x) => x.role === "cmo"); Corp.hire(p.id);
+  const e = Corp.findExec(p.id); e.mor = 50;
+  const ev = { id: "t1", kind: "raise", d: 1, exp: 99, data: { exec: e.id, pct: 10 } };
+  LC.state.corp.events.push(ev);
+  const view = Corp.events()[0]; assert.ok(view.title && view.choices.length === 3);
+  const sal = e.salary; const r = Corp.decide("t1", "yes"); assert.ok(r.ok);
+  assert.strictEqual(e.salary, Math.round(sal * 1.1 / 10) * 10);
+  const a = LC.state.holdings.assets[0];
+  LC.state.corp.events.push({ id: "t2", kind: "surge", d: 1, exp: 99, data: { uid: a.uid, cost: 500 } });
+  const before = Hold.estimate(a).rev;
+  Corp.decide("t2", "temp"); assert.ok(Hold.estimate(a).rev > before, "temps lift sales");
+  // many random days never throw and never leave more than three open decisions
+  for (let d = 200; d < 320; d++) { LC.state.city.day = d; Corp.runDay(d, false, seeded(d)); }
+  assert.ok(LC.state.corp.events.length <= 3);
+  assert.ok(LC.state.corp.reports.length >= 3, "monthly reports");
+});
+test("corp: save round trip keeps everything and cleans bad data", () => {
+  company(); Corp.found("Saved"); Corp.upgradeOffice();
+  Corp.hire(LC.state.corp.pool.find((x) => x.role === "hr").id);
+  const raw = JSON.parse(JSON.stringify(LC.state));
+  const s = LC.Storage.validate(raw);
+  assert.deepStrictEqual(s.corp.execs, LC.state.corp.execs);
+  assert.strictEqual(s.corp.name, "Saved");
+  const bad = LC.Storage.validate({ corp: { founded: "x", execs: [{ id: "a", role: "king" }, null], staff: { u1: { r: { cook: -5 }, w: 9 } }, cos: [{ id: "nope" }], tier: 99, brand: 500 } });
+  assert.strictEqual(bad.corp.execs.length, 0); assert.strictEqual(bad.corp.tier, Corp.OFFICES.length - 1); assert.strictEqual(bad.corp.brand, 100);
+  assert.strictEqual(bad.corp.staff.u1.r.cook, 0); assert.strictEqual(bad.corp.staff.u1.w, 1.5); assert.strictEqual(bad.corp.cos.length, 0);
+});
+
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

@@ -16,7 +16,7 @@
   function money() {
     const L = S().ledger, i = L.in, o = L.out;
     const earned = fin(i.wages) + fin(i.rewards) + fin(i.income) + fin(i.dividends);
-    const spent = fin(o.upkeep) + fin(o.loans);
+    const spent = fin(o.upkeep) + fin(o.loans) + fin(o.payroll);
     const invested = Math.max(0, fin(o.stocks) - fin(i.refund)) + fin(o.businesses) + fin(o.property);
     const returned = fin(i.sales) + fin(i.stockSales);
     const casinoNet = fin(i.casino) - fin(o.casino);
@@ -27,7 +27,7 @@
     return {
       earned, spent, invested, returned, casinoNet,
       wages: fin(i.wages), rewards: fin(i.rewards), income: fin(i.income), dividends: fin(i.dividends),
-      upkeep: fin(o.upkeep), loans: fin(o.loans),
+      upkeep: fin(o.upkeep), loans: fin(o.loans), payroll: fin(o.payroll),
       stocksIn: Math.max(0, fin(o.stocks) - fin(i.refund)), businessesIn: fin(o.businesses), propertyIn: fin(o.property),
       opening: L.opening, migrated: L.migrated, since: L.since, transactions: L.n, lastAt: L.last,
       cash, balanced: Math.abs(cash - expected) < 1, drift: cash - expected,
