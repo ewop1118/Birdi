@@ -916,7 +916,7 @@ test("board: every category ranks from the snapshot", () => {
   assert.deepStrictEqual(Board.CATEGORIES.map((c) => lead(c.id)), ["Ben", "Ben", "Ana", "Ben", "Ana", "Ben", "Ana"]);
 });
 
-console.log("\nAir & Ground Command");
+console.log("\nPilot");
 const AGC = require(js("agc/data.js"));
 require(js("agc/world.js"));
 const Sim = require(js("agc/sim.js"));

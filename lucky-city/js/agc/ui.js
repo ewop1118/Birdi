@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · ui.js
+/* Lucky City · Pilot · ui.js
    The mode's own interface: hangar (aircraft, ground forces, maps, career, settings), matchmaking,
    briefing, the battle (flight view with HUD and radar, tactical map with unit commands, touch
    controls, pause menu) and the results screen. Keyboard, mouse and touch all work. */
@@ -38,7 +38,7 @@
       rootEl = U.h("div.agc");
       host.append(rootEl);
     }
-    if (AGC.abandonStale()) LC.UI.toast("Your last battle wasn't finished, so it ended without rewards.", { title: "Air & Ground Command", icon: "info" });
+    if (AGC.abandonStale()) LC.UI.toast("Your last battle wasn't finished, so it ended without rewards.", { title: "Pilot", icon: "info" });
     AGC.ensureDaily();
     if (battle) return; // coming back to a running battle (shouldn't happen: leaving asks first)
     renderHangar();
@@ -68,7 +68,7 @@
   /* ================= Hangar ================= */
   function topbar() {
     const r = AGC.rankInfo();
-    return '<header class="agc-top"><div class="agc-brand">' + ICON.logo + '<div><b>AIR &amp; GROUND</b><span>COMMAND</span></div></div>' +
+    return '<header class="agc-top"><div class="agc-brand">' + ICON.logo + '<div><b>PILOT</b></div></div>' +
       '<div class="agc-rank">' + rankBadge(r.index) + '<div><b>' + esc(r.name) + "</b><span>" + U.num(r.xp) + (r.next ? " / " + U.num(r.next.xp) + " XP" : " XP · top rank") + '</span><div class="agc-bar"><i style="width:' + Math.round(r.pct * 100) + '%"></i></div></div></div>' +
       '<div class="agc-wallet" title="Merit is earned in battle only. It can\'t be bought and isn\'t Lucky City money.">' + merit(st().merit) + "<small>Merit</small></div>" +
       '<a class="agc-exit" href="#/lobby">Exit to Lucky City</a></header>';

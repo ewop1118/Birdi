@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · world.js
+/* Lucky City · Pilot · world.js
    Procedural terrain for each map: a heightmap and a colour map (sea, beaches, grass, forest, rock,
    snow, roads and airfields), a small top-down image for the tactical map, and a road network the
    ground units travel on. Deterministic from the map's seed, so every player sees the same map.

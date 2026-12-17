@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · net.js
+/* Lucky City · Pilot · net.js
    The multiplayer protocol, shared by the game server (Node) and the browser: limits, room codes, display-name
    rules, and the compact snapshot format. Snapshots carry rounded numbers in arrays so a classroom of 20
    pilots stays light on school Wi-Fi. No DOM. */
