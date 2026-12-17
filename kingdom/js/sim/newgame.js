@@ -9,6 +9,8 @@ import { RES, RES_INFO } from "../data/defs.js";
 import { G, K, ST, CH } from "./state.js";
 import { makeChar, marry, randomLook } from "./chars.js";
 import { seedTown, clearGridCache } from "./city.js";
+import { ensureAdventure } from "./poi.js";
+import { initExplore } from "./explore.js";
 
 export function randomArms(rng) {
   const metalFirst = rng.chance(0.4);
@@ -326,6 +328,9 @@ export function newGame(o) {
   setupPlayer(o, s, rng);
   s.playerName = o.ruler && o.ruler.name;
   setUid(1);
+  // the world beyond the towns: ruins, outlaws, monasteries, caravans; and what the player knows of it
+  ensureAdventure();
+  initExplore(true);
   return s;
 }
 

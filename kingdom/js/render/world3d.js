@@ -8,9 +8,12 @@
 import * as THREE from "three";
 import { G, K, ST, ctrl, hostile, seasonIdx, on } from "../sim/state.js";
 import { W, H, idx, B as BI } from "../world/worldgen.js";
-import { buildTerrain, buildRivers, paintOverlay, meshHeight } from "./terrain.js";
+import { buildTerrain, buildRivers, paintOverlay, meshHeight, updateFog } from "./terrain.js";
 import { buildSky, buildWater, buildClouds, buildWeather } from "./env.js";
-import { buildTown, buildShip, buildArmy, buildCamp, treeGeo, treeGeoLow } from "./models.js";
+import { buildTown, buildShip, buildArmy, buildCamp, buildPOI, buildCaravan, treeGeo, treeGeoLow } from "./models.js";
+import { knownSettlement } from "../sim/explore.js";
+import { bandOf } from "../sim/poi.js";
+import { Life } from "./life.js";
 import { Q as profile, Governor } from "./quality.js";
 import { armsCanvas } from "../ui/heraldry.js";
 import { armySize } from "../sim/military.js";
@@ -44,9 +47,9 @@ export class World3D {
     this.dayLength = opts.dayLength || 360; // seconds per visual day
     this.cam = { x: W / 2, z: H / 2, dist: 60, yaw: 0, tx: W / 2, tz: H / 2, tdist: 60, tyaw: 0 };
     this.mapMode = "terrain";
-    this.objects = { towns: new Map(), armies: new Map(), fleets: new Map(), camps: new Map(), sieges: new Map(), effects: [] };
+    this.objects = { towns: new Map(), armies: new Map(), fleets: new Map(), camps: new Map(), sieges: new Map(), pois: new Map(), effects: [] };
     this.flagMats = new Map();
-    this.shared = { uTime: { value: 0 }, uSnow: { value: 0 } };
+    this.shared = { uTime: { value: 0 }, uSnow: { value: 0 }, uFog: { value: null }, uMapSize: { value: new THREE.Vector2(W, H) } };
     this.selection = null;
     this.labelsOn = true;
     this.handlers = {};
@@ -115,7 +118,9 @@ export class World3D {
     this.treeMat.onBeforeCompile = (sh) => {
       sway(sh);
       sh.uniforms.uTime = this.shared.uTime;
-      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 ip = instanceMatrix * vec4(0.0,0.0,0.0,1.0); float sw = sin(uTime*1.3 + ip.x*0.7 + ip.z*0.5) * 0.04 * position.y; transformed.x += sw; transformed.z += sw*0.6;");
+      sh.uniforms.uFog = this.shared.uFog; sh.uniforms.uMapSize = this.shared.uMapSize;
+      // trees stand only on explored land: elsewhere they collapse to nothing in the vertex shader
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime; uniform sampler2D uFog; uniform vec2 uMapSize;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 ip = instanceMatrix * vec4(0.0,0.0,0.0,1.0); float sw = sin(uTime*1.3 + ip.x*0.7 + ip.z*0.5) * 0.04 * position.y; transformed.x += sw; transformed.z += sw*0.6; transformed *= smoothstep(0.45, 0.6, texture2D(uFog, ip.xz / uMapSize).r);");
     };
     this.campMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
     this.ringMat = new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, opacity: 0.85, depthWrite: false });
@@ -153,11 +158,14 @@ export class World3D {
     const Q = this.Q;
     this.T = buildTerrain(world, this.townSpots, { res: Q.terrainRes, texScale: Q.texScale, low: Q.shaderLow, castShadow: Q.terrainShadow });
     this.scene.add(this.T.mesh);
+    this.shared.uFog.value = this.T.fogTex;
+    updateFog(this.T, G.explored);
+    G.exploreDirty = false;
     this.rivers = buildRivers(world, this.T);
     this.scene.add(this.rivers.mesh);
     this.sky = buildSky();
     this.scene.add(this.sky.mesh);
-    this.water = buildWater(world, { lite: Q.shaderLow });
+    this.water = buildWater(world, { lite: Q.shaderLow, fogTex: this.T.fogTex });
     this.scene.add(this.water.mesh);
     this.clouds = buildClouds({ lite: Q.clouds === "lite" });
     this.scene.add(this.clouds.mesh);
@@ -165,10 +173,13 @@ export class World3D {
     this.scene.add(this.weather.group);
     this._buildTrees();
     this._buildRing();
-    paintOverlay(this.T, this.mapMode);
+    this.setMapMode(this.mapMode);
+    this._buildSiteObjects();
+    this.life = new Life(this);
     this.syncAll(true);
   }
   clearWorld() {
+    if (this.life) { this.life.dispose(); this.life = null; }
     for (const o of [...this.scene.children]) if (o !== this.hemi && o !== this.sun && o !== this.sun.target && o !== this.fill) { this.scene.remove(o); disposeDeep(o); }
     for (const m of Object.values(this.objects)) if (m instanceof Map) m.clear();
     this.objects.effects = [];
@@ -281,8 +292,12 @@ export class World3D {
     // nearest towns first, and at most a few new models per update so nothing stalls
     const towns = [...this.objects.towns.values()].map((t) => { const sp = this.townSpots[t.userData.sid]; return [t, Math.hypot(sp.x - cp.x, sp.h - cp.y, sp.y - cp.z)]; }).sort((a, b) => a[1] - b[1]);
     let builds = 0;
+    this._nearTowns = [];
     for (const [t, d] of towns) {
       const u = t.userData;
+      t.visible = knownSettlement(G.s.settlements[u.sid]);
+      if (!t.visible) continue;
+      if (d < 60) this._nearTowns.push(this.townSpots[u.sid]);
       const lod = d < Q.townLod ? "hi" : "lo";
       if (lod !== u.lod) {
         const ready = lod === "hi" ? u.near : u.far;
@@ -306,6 +321,73 @@ export class World3D {
     this.pathLine.visible = false;
     this.pathLine.renderOrder = 6;
     this.scene.add(this.pathLine);
+  }
+
+  /* Sites in the wild and the caravans on the roads. Each found site is one merged mesh (rebuilt
+     only when it changes state); all caravans share two instanced meshes. */
+  _buildSiteObjects() {
+    this.objects.pois = new Map();
+    const mk = (peddler) => { const m = new THREE.InstancedMesh(buildCaravan(peddler), this.figMat, 48); m.count = 0; m.castShadow = !!this.Q.shadow; m.frustumCulled = false; this.scene.add(m); return m; };
+    this.cvMesh = { caravan: mk(false), peddler: mk(true) };
+    this.cvPos = new Map();
+    this._dummy = new THREE.Object3D();
+  }
+  _syncPOIs() {
+    const s = G.s, seen = new Set();
+    for (const p of s.pois || []) {
+      if (!p.found || p.hidden) continue;
+      seen.add(p.id);
+      const cleared = !!p.cleared || (p.type === "bandits" && !bandOf(p));
+      const key = p.type + (cleared ? "c" : "") + (p.garrison != null ? "g" : "");
+      let o = this.objects.pois.get(p.id);
+      if (o && o.userData.key === key) continue;
+      if (o) this._dropPOI(o);
+      const b = buildPOI(p.type, p.id, { cleared, garrison: p.garrison != null });
+      o = new THREE.Group();
+      const inner = new THREE.Group();
+      inner.scale.setScalar(0.72);
+      if (b.geo) { const m = new THREE.Mesh(b.geo, this.campMat); m.castShadow = !!this.Q.shadow; m.receiveShadow = !!this.Q.shadow; inner.add(m); }
+      if (b.win) inner.add(new THREE.Mesh(b.win, this.winMat));
+      o.add(inner);
+      o.position.set(p.x, meshHeight(this.T, p.x, p.y), p.y);
+      o.rotation.y = (p.id * 1.7) % 6.28;
+      o.userData = { key, pid: p.id, smokeT: Math.random() * 3 };
+      if ((p.type === "bandits" && !cleared) || p.type === "outpost" || p.type === "hunting") {
+        const fire = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color: 0xffa040, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+        fire.position.set(0, 0.12, 0);
+        fire.scale.setScalar(0.35);
+        o.add(fire);
+        o.userData.fire = fire;
+      }
+      this.objects.pois.set(p.id, o);
+      this.scene.add(o);
+    }
+    for (const [id, o] of this.objects.pois) if (!seen.has(id)) { this._dropPOI(o); this.objects.pois.delete(id); }
+  }
+  _dropPOI(o) { this.scene.remove(o); disposeDeep(o, true); if (o.userData.fire) o.userData.fire.material.dispose(); }
+  _updateCaravans(dt) {
+    const list = G.s.caravans || [], d = this._dummy, n = { caravan: 0, peddler: 0 };
+    const live = new Set();
+    for (const c of list) {
+      if (!c.seen) continue;
+      const kind = c.kind === "peddler" ? "peddler" : "caravan", m = this.cvMesh[kind];
+      if (n[kind] >= 48) continue;
+      live.add(c.id);
+      let u = this.cvPos.get(c.id);
+      if (!u) this.cvPos.set(c.id, (u = { x: c.x, z: c.y, face: 0 }));
+      const dx = c.x - u.x, dz = c.y - u.z, dd = Math.hypot(dx, dz);
+      const k = Math.min(1, dt * 1.5);
+      if (dd > 6) { u.x = c.x; u.z = c.y; } else { u.x += dx * k; u.z += dz * k; }
+      if (dd > 0.02) u.face += angDiff(u.face, Math.atan2(-dz, dx)) * Math.min(1, dt * 3);
+      const moving = dd > 0.03 && c.state !== "attacked";
+      d.position.set(u.x, Math.max(0, meshHeight(this.T, u.x, u.z)) + (moving ? Math.abs(Math.sin(this.time * 7 + c.id)) * 0.012 : 0), u.z);
+      d.rotation.set(0, u.face, 0);
+      d.scale.setScalar(0.9);
+      d.updateMatrix();
+      m.setMatrixAt(n[kind]++, d.matrix);
+    }
+    for (const kind in this.cvMesh) { const m = this.cvMesh[kind]; m.count = n[kind]; m.instanceMatrix.needsUpdate = true; }
+    if (this._frameN % 120 === 0) for (const id of this.cvPos.keys()) if (!live.has(id)) this.cvPos.delete(id);
   }
 
   /* ---------------- sync with the simulation ---------------- */
@@ -559,7 +641,10 @@ export class World3D {
     if (this._overlayDirty) { this._overlayDirty = false; paintOverlay(this.T, this.mapMode); }
     this._frameN = (this._frameN || 0) + 1;
     if (this._townsDirty || this._frameN % 30 === 0) { this._townsDirty = false; this._syncTowns(false); }
-    if (this._frameN % 10 === 0) { this._syncArmies(); this._syncFleets(); this._syncCamps(); }
+    if (this._frameN % 10 === 0) { this._syncArmies(); this._syncFleets(); this._syncCamps(); this._syncPOIs(); }
+    if (G.exploreDirty && this._frameN % 4 === 0) { G.exploreDirty = false; updateFog(this.T, G.explored); this._lodDirty = true; }
+    this._updateCaravans(dt);
+    if (this.life) this.life.update(dt);
     if (this._frameN % 6 === 1 || this._lodDirty) { this._lodDirty = false; this._updateLod(); }
     // armies glide towards their simulated positions
     for (const o of this.objects.armies.values()) {
@@ -602,11 +687,21 @@ export class World3D {
         this._smoke(sp.x + (Math.random() - 0.5) * sp.r, sp.h + 0.3, sp.y + (Math.random() - 0.5) * sp.r, Math.random() < 0.3 ? 0xff9040 : 0x5a5550, 4, 0.5, 0.5);
       }
     }
-    // chimney smoke from big towns in the cold season
-    if (this._frameN % 20 === 0 && seasonIdx(s.day) === 3) {
-      const st = s.settlements[Math.floor(Math.random() * s.settlements.length)];
-      const sp = this.townSpots[st.id];
-      if (this._near(sp.x, sp.y, 30)) this._smoke(sp.x + (Math.random() - 0.5) * sp.r, sp.h + 0.2, sp.y + (Math.random() - 0.5) * sp.r, 0xc8c8c8, 4, 0.25, 0.2);
+    // chimney smoke from the towns in view: thick in winter, a few wisps the rest of the year
+    const nearT = this._nearTowns || [];
+    if (nearT.length && this._frameN % (seasonIdx(s.day) === 3 ? 12 : 30) === 0 && this.cam.dist < 70) {
+      const sp = nearT[Math.floor(Math.random() * nearT.length)];
+      const a = Math.random() * 6.28, r = Math.random() * sp.r * 0.7;
+      this._smoke(sp.x + Math.cos(a) * r, sp.h + 0.25, sp.y + Math.sin(a) * r, 0xcfcac2, 4.5, 0.22, 0.18);
+    }
+    // camp fires flicker; outlaw camps and lodges send up a thread of smoke
+    for (const o of this.objects.pois.values()) {
+      const u = o.userData;
+      if (!u.fire) continue;
+      u.fire.scale.setScalar(0.3 + Math.sin(this.time * 13 + u.pid) * 0.04 + Math.sin(this.time * 7.3 + u.pid * 2) * 0.05);
+      u.fire.material.opacity = 0.55 + 0.35 * (this.night || 0);
+      u.smokeT -= dt;
+      if (u.smokeT <= 0) { u.smokeT = 1.4 + Math.random(); if (this._near(o.position.x, o.position.z, 45)) this._smoke(o.position.x, o.position.y + 0.25, o.position.z, 0x8a8680, 4, 0.18, 0.25); }
     }
     this.objects.effects = this.objects.effects.filter((sp) => {
       const u = sp.userData;
@@ -653,15 +748,15 @@ export class World3D {
     const sunCol = new THREE.Color().setRGB(1, 0.94 - dusk * 0.25, 0.85 - dusk * 0.45);
     const moonCol = new THREE.Color(0.55, 0.65, 0.9);
     this.sun.color.copy(sunCol).lerp(moonCol, night);
-    this.sun.intensity = (2.6 * (1 - night) + 0.55 * night) * (1 - st * 0.6) + this.weather.flash * 4;
-    this.hemi.intensity = (0.62 * (1 - night) + 0.22 * night) * (1 - st * 0.3) + this.weather.flash * 1.5;
-    this.hemi.color.setRGB(0.75 - night * 0.45, 0.84 - night * 0.45, 1.0 - night * 0.3);
+    this.sun.intensity = (2.6 * (1 - night) + 1.05 * night) * (1 - st * 0.4) + this.weather.flash * 4;
+    this.hemi.intensity = (0.62 * (1 - night) + 0.46 * night) * (1 - st * 0.15) + this.weather.flash * 1.5;
+    this.hemi.color.setRGB(0.75 - night * 0.35, 0.84 - night * 0.32, 1.0 - night * 0.15);
     this.fill.position.copy(t).add(new THREE.Vector3(-sunDir.x, 0.6, -sunDir.z).multiplyScalar(50));
     this.fill.target = this.sun.target;
     // fog follows weather and zoom
-    const fogCol = new THREE.Color(0.62, 0.72, 0.82).lerp(new THREE.Color(0.95, 0.66, 0.45), dusk * 0.5).lerp(new THREE.Color(0.04, 0.06, 0.12), night).lerp(new THREE.Color(0.45, 0.47, 0.5).multiplyScalar(1 - night * 0.8), st * 0.8);
+    const fogCol = new THREE.Color(0.62, 0.72, 0.82).lerp(new THREE.Color(0.95, 0.66, 0.45), dusk * 0.5).lerp(new THREE.Color(0.10, 0.14, 0.24), night).lerp(new THREE.Color(0.5, 0.53, 0.57).multiplyScalar(1 - night * 0.7), st * 0.5);
     this.scene.fog.color.copy(fogCol);
-    const fogD = (wt === "fog" ? 0.028 : wt === "storm" ? 0.016 : wt === "rain" || wt === "snow" ? 0.011 : 0.0035) * (60 / Math.max(25, this.cam.dist)) ** 0.5;
+    const fogD = (wt === "fog" ? 0.017 : wt === "storm" ? 0.009 : wt === "rain" || wt === "snow" ? 0.0065 : 0.0032) * (60 / Math.max(25, this.cam.dist)) ** 0.5;
     this.scene.fog.density += (fogD - this.scene.fog.density) * Math.min(1, dt * 0.8);
     // water
     const wu = this.water.u;
@@ -675,6 +770,7 @@ export class World3D {
     this.clouds.u.uTime.value = this.time; this.clouds.u.uNight.value = night; this.clouds.u.uDark.value = st; this.clouds.u.uSunCol.value.copy(sunCol);
     this.T.uniforms.uTime.value = this.time;
     this.T.uniforms.uCloud.value = this.clouds.u.uCover.value * (1 - night);
+    this.T.uniforms.uPaperGlow.value = 0.03 + night * 0.1;
     this.T.uniforms.uWind.value.set(0.4 + s.weather.wind, 0.2);
     const snowT = seasonIdx(s.day) === 3 ? (wt === "snow" ? 1 : 0.75) : 0;
     this.shared.uSnow.value += (snowT - this.shared.uSnow.value) * Math.min(1, dt * 0.3);
@@ -782,7 +878,9 @@ export class World3D {
     const consider = (type, id, ox, oz, r) => { const d = Math.hypot(ox - x, oz - z); if (d < r && d < bd) { bd = d; best = { type, id }; } };
     for (const a of G.s.armies) if (a.fleet == null && (a.seen || a.kingdom === G.s.player.kid)) consider("army", a.id, a.x, a.y, 1.1);
     for (const f of G.s.fleets) if (f.seen) consider("fleet", f.id, f.x, f.y, 1.4);
-    if (!best) for (const st of G.s.settlements) consider("settlement", st.id, st.x + 0.5, st.y + 0.5, this.townSpots[st.id].r + 0.6);
+    for (const c of G.s.caravans || []) if (c.seen) consider("caravan", c.id, c.x, c.y, 0.7);
+    for (const p of G.s.pois || []) if (p.found && !p.hidden) consider("poi", p.id, p.x, p.y, 0.95);
+    if (!best) for (const st of G.s.settlements) if (knownSettlement(st)) consider("settlement", st.id, st.x + 0.5, st.y + 0.5, this.townSpots[st.id].r + 0.6);
     out.obj = best;
     return out;
   }
@@ -793,9 +891,11 @@ export class World3D {
       if (sel.type === "army") { const a = G.s.armies.find((x) => x.id === sel.id); const o = this.objects.armies.get(sel.id); if (a) { p = o ? o.position : new THREE.Vector3(a.x, meshHeight(this.T, a.x, a.y), a.y); if (a.path && a.pathI < a.path.length - 1) path = a.path.slice(a.pathI); if (a.fleet != null) { const f = G.s.fleets.find((x) => x.id === a.fleet); if (f) p = new THREE.Vector3(f.x, 0.05, f.y); } } }
       else if (sel.type === "fleet") { const f = G.s.fleets.find((x) => x.id === sel.id); const o = this.objects.fleets.get(sel.id); if (f) { p = o ? o.position : new THREE.Vector3(f.x, 0.02, f.y); r = 0.9; if (f.path && f.pathI < f.path.length - 1) path = f.path.slice(f.pathI); } }
       else if (sel.type === "settlement") { const sp = this.townSpots[sel.id]; p = new THREE.Vector3(sp.x, sp.h, sp.y); r = sp.r + 0.3; }
+      else if (sel.type === "poi") { const o = this.objects.pois?.get(sel.id); if (o) { p = o.position; r = 0.95; } }
+      else if (sel.type === "caravan") { const u = this.cvPos?.get(sel.id); if (u) { p = new THREE.Vector3(u.x, Math.max(0, meshHeight(this.T, u.x, u.z)), u.z); r = 0.45; } }
     }
     this.ring.visible = !!p;
-    if (p) { this.ring.position.set(p.x, p.y + 0.04, p.z); this.ring.scale.setScalar(r / 0.6 * (1 + Math.sin(this.time * 3) * 0.04)); }
+    if (p) { this.ring.position.set(p.x, Math.max(p.y, 0.05) + 0.06, p.z); this.ring.scale.setScalar(r / 0.6 * (1 + Math.sin(this.time * 3) * 0.04)); }
     if (path && path.length > 1) {
       const key = path.length + ":" + path[0];
       if (this._pathKey !== key) {
@@ -847,7 +947,7 @@ export class World3D {
     if (this._labelEls) for (const [k, el] of this._labelEls) if (!used.has(k) && !el._hid) { el.style.display = "none"; el._hid = true; }
   }
 
-  setMapMode(m) { this.mapMode = m; this.T.uniforms.uOverlayAmt.value = m === "terrain" ? 0.0 : 0.55; paintOverlay(this.T, m); }
+  setMapMode(m) { this.mapMode = m; this.T.uniforms.uOverlayAmt.value = m === "terrain" ? 0.85 : 0.55; paintOverlay(this.T, m); }
   resize() {
     const w = this.container.clientWidth || 800, h = this.container.clientHeight || 600;
     this.renderer.setSize(w, h, false);

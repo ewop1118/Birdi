@@ -1,0 +1,244 @@
+/* Sovereign · render/life.js
+   The small life of the world map, all of it decorative and cheap:
+   - townsfolk walking the streets of towns near the camera, and guards pacing inside the walls
+     (two instanced meshes for every person in the world: bodies, tinted per person, and heads);
+   - flocks of birds wheeling over the land by day;
+   - merchant cogs sailing between known harbours along real sea lanes.
+   Nothing here touches the simulation, and the counts follow the graphics profile. */
+import * as THREE from "three";
+import { G, ctrl, K } from "../sim/state.js";
+import { W, idx } from "../world/worldgen.js";
+import { findPath } from "../world/path.js";
+import { seaCost } from "../sim/naval.js";
+import { grid, T_LAND } from "../sim/city.js";
+import { knownSettlement } from "../sim/explore.js";
+import { Mesher } from "./mesher.js";
+import { clamp, dist } from "../core/util.js";
+
+const TILE = 0.28;
+const TUNICS = [0x8a3a2a, 0x3a5a8a, 0x5a7a3a, 0x8a7a4a, 0x6a4a7a, 0xa08060, 0x7a2a2a, 0x4a6a6a, 0xb0a080, 0x5a4a3a];
+const angDiff = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
+
+export class Life {
+  constructor(w3) {
+    this.w3 = w3;
+    const Q = w3.Q;
+    this.maxPeople = Q.id === "low" ? 90 : Q.id === "high" ? 420 : 220;
+    this.maxShips = Q.id === "low" ? 3 : Q.id === "high" ? 10 : 6;
+    this.flocks = Q.id === "low" ? 1 : Q.id === "high" ? 4 : 2;
+    // people: legs and tunic in one mesh (tinted per instance), the head in another
+    const b = new Mesher();
+    b.box(-0.012, 0, 0, 0.014, 0.026, 0.014, 0x9a9a9a).box(0.012, 0, 0, 0.014, 0.026, 0.014, 0x9a9a9a).box(0, 0.024, 0, 0.042, 0.03, 0.024, 0xffffff);
+    const hd = new Mesher();
+    hd.sphere(0, 0.064, 0, 0.012, 0xe0b890, 5);
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
+    this.bodies = new THREE.InstancedMesh(b.build(), mat, this.maxPeople);
+    this.heads = new THREE.InstancedMesh(hd.build(), mat, this.maxPeople);
+    for (const m of [this.bodies, this.heads]) { m.count = 0; m.frustumCulled = false; w3.scene.add(m); }
+    const c = new THREE.Color();
+    for (let i = 0; i < this.maxPeople; i++) this.bodies.setColorAt(i, c.setHex(TUNICS[i % TUNICS.length]));
+    this.people = [];
+    // birds: a shallow V, flapped by squashing the instance
+    const bm = new Mesher();
+    bm.box(-0.09, 0, 0, 0.18, 0.012, 0.05, 0x2a2420, 0).box(0.09, 0, 0, 0.18, 0.012, 0.05, 0x2a2420, 0);
+    const bg = bm.build();
+    // tilt the wings up into a V
+    const p = bg.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + Math.abs(p.getX(i)) * 0.35);
+    this.birdMesh = new THREE.InstancedMesh(bg, new THREE.MeshBasicMaterial({ color: 0x2a2420 }), this.flocks * 9);
+    this.birdMesh.count = 0; this.birdMesh.frustumCulled = false;
+    w3.scene.add(this.birdMesh);
+    this.birds = [];
+    for (let f = 0; f < this.flocks; f++) {
+      const fl = { cx: w3.cam.x + (Math.random() - 0.5) * 30, cz: w3.cam.z + (Math.random() - 0.5) * 30, r: 5 + Math.random() * 6, h: 5 + Math.random() * 4, sp: (0.18 + Math.random() * 0.12) * (Math.random() < 0.5 ? -1 : 1), a: Math.random() * 6.28 };
+      for (let k = 0; k < 9; k++) this.birds.push({ fl, da: (k - 4) * 0.05 + Math.random() * 0.03, dr: (Math.random() - 0.5) * 1.2, dh: (Math.random() - 0.5) * 0.8, ph: Math.random() * 6.28 });
+    }
+    // merchant ships
+    this.ships = [];
+    this.routeT = 0;
+    this._assignT = 0;
+    this.d = new THREE.Object3D();
+    this.t = 0;
+  }
+  dispose() {
+    for (const m of [this.bodies, this.heads, this.birdMesh]) { this.w3.scene.remove(m); m.geometry.dispose(); }
+    for (const sh of this.ships) this._drop(sh);
+  }
+
+  update(dt) {
+    this.t += dt;
+    const w3 = this.w3;
+    this._people(dt, w3);
+    this._birds(dt, w3);
+    this._ships(dt, w3);
+  }
+
+  /* ---------- townsfolk ---------- */
+  _people(dt, w3) {
+    const close = w3.cam.dist < 34;
+    if (!close) { this.bodies.count = 0; this.heads.count = 0; this.people.length = 0; this._assignT = 0; return; }
+    this._assignT -= dt;
+    if (this._assignT <= 0) { this._assignT = 1.2; this._assign(w3); }
+    const d = this.d, n = this.people.length;
+    for (let i = 0; i < n; i++) {
+      const p = this.people[i];
+      this._walk(p, dt);
+      const sp = p.spot, half = p.g.size / 2;
+      const wx = sp.x + (p.x - half + 0.5) * TILE, wz = sp.y + (p.z - half + 0.5) * TILE;
+      const moving = p.wait <= 0;
+      d.position.set(wx, sp.h + (moving ? Math.abs(Math.sin(this.t * 9 + p.ph)) * 0.006 : 0), wz);
+      d.rotation.set(0, p.face, 0);
+      d.scale.setScalar(p.guard ? 1.8 : 1.6);
+      d.updateMatrix();
+      this.bodies.setMatrixAt(i, d.matrix);
+      this.heads.setMatrixAt(i, d.matrix);
+    }
+    this.bodies.count = n; this.heads.count = n;
+    this.bodies.instanceMatrix.needsUpdate = true; this.heads.instanceMatrix.needsUpdate = true;
+    if (this._colDirty) { this._colDirty = false; this.bodies.instanceColor.needsUpdate = true; }
+  }
+  _assign(w3) {
+    const s = G.s, cp = w3.camera.position;
+    // the towns in view, nearest first, each with a crowd that grows with its population
+    const towns = [];
+    for (const st of s.settlements) {
+      const sp = w3.townSpots[st.id];
+      const dd = Math.hypot(sp.x - w3.cam.x, sp.y - w3.cam.z);
+      if (dd > w3.cam.dist * 0.9 + 6 || !knownSettlement(st)) continue;
+      towns.push([st, sp, Math.hypot(sp.x - cp.x, sp.h - cp.y, sp.y - cp.z)]);
+    }
+    towns.sort((a, b) => a[2] - b[2]);
+    const want = new Map();
+    let total = 0;
+    for (const [st] of towns) {
+      if (st.siege) continue;
+      const n = Math.min(this.maxPeople - total, clamp(Math.round(st.pop / 90), 4, st.type === "city" ? 46 : 26));
+      if (n <= 0) break;
+      want.set(st.id, n); total += n;
+    }
+    // keep people who still belong to a wanted town, then top up or trim
+    const have = new Map();
+    this.people = this.people.filter((p) => { const w = want.get(p.sid) || 0, h = have.get(p.sid) || 0; if (h >= w) return false; have.set(p.sid, h + 1); return true; });
+    for (const [sid, n] of want) {
+      const st = s.settlements[sid], g = grid(st), sp = w3.townSpots[sid];
+      const land = [];
+      for (let y = 1; y < g.size - 1; y++) for (let x = 1; x < g.size - 1; x++) if (g.tiles[y * g.size + x] === T_LAND) land.push([x, y]);
+      if (!land.length) continue;
+      const walled = st.type !== "village";
+      for (let k = have.get(sid) || 0; k < n; k++) {
+        const guard = walled && k % 7 === 0;
+        const [x, y] = guard ? [0.6, 0.6 + Math.random() * (g.size - 2.2)] : land[Math.floor(Math.random() * land.length)];
+        const p = { sid, spot: sp, g, land, x: x + (Math.random() - 0.5) * 0.5, z: y + (Math.random() - 0.5) * 0.5, tx: 0, tz: 0, axis: 0, face: 0, wait: Math.random() * 3, ph: Math.random() * 6.28, guard, sp: guard ? 0.55 : 0.4 + Math.random() * 0.35 };
+        this._target(p);
+        this.people.push(p);
+      }
+    }
+    // guards wear their lord's colours
+    const c = new THREE.Color();
+    this.people.forEach((p, i) => {
+      if (p.guard) { const k = K(ctrl(G.s.settlements[p.sid])); c.set(k ? k.color : "#7a2a2a"); }
+      else c.setHex(TUNICS[(p.sid * 7 + i) % TUNICS.length]);
+      this.bodies.setColorAt(i, c);
+    });
+    this._colDirty = true;
+  }
+  _target(p) {
+    if (p.guard) {
+      // pace the inside of the walls, corner to corner
+      const m = 0.6, M = p.g.size - 1.6;
+      const corners = [[m, m], [M, m], [M, M], [m, M]];
+      p.ci = ((p.ci ?? Math.floor(Math.random() * 4)) + 1) % 4;
+      [p.tx, p.tz] = corners[p.ci];
+      p.axis = Math.abs(p.tx - p.x) > Math.abs(p.tz - p.z) ? 0 : 1;
+      return;
+    }
+    const [x, y] = p.land[Math.floor(Math.random() * p.land.length)];
+    p.tx = x + (Math.random() - 0.5) * 0.4; p.tz = y + (Math.random() - 0.5) * 0.4;
+    p.axis = Math.random() < 0.5 ? 0 : 1; // walk along one street, then turn down the other
+  }
+  _walk(p, dt) {
+    if (p.wait > 0) { p.wait -= dt; return; }
+    const step = p.sp * dt;
+    const dx = p.tx - p.x, dz = p.tz - p.z;
+    if (Math.abs(dx) < 0.03 && Math.abs(dz) < 0.03) { p.wait = p.guard ? 0.8 + Math.random() : 1 + Math.random() * 5; this._target(p); return; }
+    let mx = 0, mz = 0;
+    if ((p.axis === 0 && Math.abs(dx) >= 0.03) || Math.abs(dz) < 0.03) mx = Math.sign(dx) * Math.min(step, Math.abs(dx));
+    else mz = Math.sign(dz) * Math.min(step, Math.abs(dz));
+    p.x += mx; p.z += mz;
+    const f = Math.atan2(mx, mz);
+    p.face += angDiff(p.face, f) * Math.min(1, dt * 10);
+  }
+
+  /* ---------- birds ---------- */
+  _birds(dt, w3) {
+    const on = w3.cam.dist > 8 && w3.cam.dist < 130 && (w3.night || 0) < 0.5 && G.s.weather.type !== "storm";
+    if (!on) { this.birdMesh.count = 0; return; }
+    const d = this.d;
+    for (const b of this.birds) {
+      const fl = b.fl;
+      if (b === this.birds.find((x) => x.fl === fl)) {
+        fl.a += fl.sp * dt;
+        // drift the flock to stay near the view
+        if (Math.hypot(fl.cx - w3.cam.x, fl.cz - w3.cam.z) > w3.cam.dist * 0.8 + 20) { fl.cx = w3.cam.x + (Math.random() - 0.5) * w3.cam.dist; fl.cz = w3.cam.z + (Math.random() - 0.5) * w3.cam.dist; }
+        fl.cx += Math.cos(this.t * 0.05 + fl.r) * dt * 0.4; fl.cz += Math.sin(this.t * 0.04 + fl.h) * dt * 0.4;
+      }
+    }
+    let i = 0;
+    for (const b of this.birds) {
+      const fl = b.fl, a = fl.a + b.da, r = fl.r + b.dr;
+      const x = fl.cx + Math.cos(a) * r, z = fl.cz + Math.sin(a) * r;
+      const g = Math.max(0, w3.groundAt(clamp(x, 0, W - 1), clamp(z, 0, G.world.H - 1)));
+      d.position.set(x, g + fl.h + b.dh + Math.sin(this.t * 0.7 + b.ph) * 0.3, z);
+      d.rotation.set(0, -a + (fl.sp > 0 ? 0 : Math.PI), 0);
+      const flap = 0.35 + Math.abs(Math.sin(this.t * 7 + b.ph)) * 0.9;
+      d.scale.set(1, flap, 1);
+      d.updateMatrix();
+      this.birdMesh.setMatrixAt(i++, d.matrix);
+    }
+    this.birdMesh.count = i;
+    this.birdMesh.instanceMatrix.needsUpdate = true;
+  }
+
+  /* ---------- merchant shipping ---------- */
+  _ships(dt, w3) {
+    this.routeT -= dt;
+    if (this.routeT <= 0) { this.routeT = 2.5; if (this.ships.length < this.maxShips) this._newShip(w3); }
+    const ex = G.explored;
+    for (let i = this.ships.length - 1; i >= 0; i--) {
+      const sh = this.ships[i];
+      sh.u += dt * 1.1 * sh.dir;
+      if (sh.u >= sh.path.length - 1 || sh.u <= 0) {
+        sh.u = clamp(sh.u, 0, sh.path.length - 1);
+        sh.dir *= -1; sh.trips++;
+        if (sh.trips > 3) { this._drop(sh); this.ships.splice(i, 1); continue; }
+      }
+      const k = Math.floor(sh.u), f = sh.u - k, a = sh.path[k], b = sh.path[Math.min(sh.path.length - 1, k + 1)];
+      const ax = (a % W) + 0.5, az = Math.floor(a / W) + 0.5, bx = (b % W) + 0.5, bz = Math.floor(b / W) + 0.5;
+      const x = ax + (bx - ax) * f, z = az + (bz - az) * f;
+      const hd = Math.atan2(-(bz - az) * sh.dir, (bx - ax) * sh.dir);
+      sh.face += angDiff(sh.face, hd) * Math.min(1, dt * 2);
+      sh.o.position.set(x, 0.02, z);
+      sh.o.rotation.set(Math.sin(this.t * 1.3 + sh.ph) * 0.04, sh.face, 0);
+      sh.o.visible = !ex || !!ex[idx(Math.floor(x), Math.floor(z))];
+    }
+  }
+  _drop(sh) { this.w3.scene.remove(sh.o); sh.o.traverse((c) => { if (c.geometry) c.geometry.dispose(); }); }
+  _newShip(w3) {
+    const s = G.s;
+    const ports = s.settlements.filter((st) => st.coastal && st.dock && knownSettlement(st) && !st.blockaded);
+    if (ports.length < 2) return;
+    // prefer harbours near the camera so the sea in view has traffic
+    ports.sort((a, b) => dist(a.x, a.y, w3.cam.x, w3.cam.z) - dist(b.x, b.y, w3.cam.x, w3.cam.z));
+    const from = ports[Math.floor(Math.random() * Math.min(4, ports.length))];
+    const cands = ports.filter((p) => p !== from && dist(p.x, p.y, from.x, from.y) < 70 && dist(p.x, p.y, from.x, from.y) > 6);
+    if (!cands.length) return;
+    const to = cands[Math.floor(Math.random() * cands.length)];
+    const path = findPath(W, G.world.H, idx(from.dock.x, from.dock.y), idx(to.dock.x, to.dock.y), seaCost, 30000, 1);
+    if (!path || path.length < 4) return;
+    const kid = ctrl(from);
+    const o = w3._shipMesh(Math.random() < 0.7 ? "cog" : "longship", kid);
+    o.scale.setScalar(0.3);
+    w3.scene.add(o);
+    this.ships.push({ o, path, u: 0, dir: 1, face: 0, ph: Math.random() * 6, trips: 0 });
+  }
+}

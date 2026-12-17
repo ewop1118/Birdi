@@ -296,6 +296,8 @@ export function buildTown(st, opts = {}) {
     }
     fn(m, win, glow, cx, cz, b.lvl, P, rng, season, extra);
   }
+  // ---- the life between the great buildings (world map only; the city view leaves room to build)
+  if (!opts.city) fillTown(st, g, m, win, P, rng, tx, extra, season);
   // ---- defences on the perimeter
   const walls = st.b.filter((b) => b.t === "walls" && !b.prog).reduce((a, b) => a + b.lvl, 0) + (st.type === "castle" ? 1 : 0);
   const towers = st.b.filter((b) => b.t === "tower" && !b.prog).reduce((a, b) => a + b.lvl, 0);
@@ -342,6 +344,76 @@ export function buildTown(st, opts = {}) {
   if (!keepB && st.type !== "village") extra.flags.push({ x: tx(g.cx), y: 0.9, z: tx(g.cy), h: 0.22, pole: true });
   if (st.type === "village") extra.flags.push({ x: tx(g.cx) + 0.3, y: 0.7, z: tx(g.cy), h: 0.18, pole: true });
   return { geo: m.count ? m.build() : null, win: win.count ? win.build() : null, glow: glow.count ? glow.build() : null, scaf: scaf.count ? scaf.build() : null, ...extra, size: g.size, grid: g };
+}
+
+/* Residential lanes, market stalls, gardens, orchards, haystacks and pens fill the empty tiles of
+   a town plan on the world map, so a busy city reads as a city and a poor village as a village.
+   Density follows population and prosperity; rich towns build in stone, poor ones in wattle. */
+function fillTown(st, g, m, win, P, rng, tx, extra, season) {
+  const S = g.size, used = new Uint8Array(S * S);
+  for (const b of st.b) { const sz = (BUILDINGS[b.t] && BUILDINGS[b.t].size) || 1; for (let dy = 0; dy < sz; dy++) for (let dx = 0; dx < sz; dx++) { const x = b.x + dx, y = b.y + dy; if (x < S && y < S) used[y * S + x] = 1; } }
+  used[g.cy * S + g.cx] = 1;
+  const city = st.type === "city", castle = st.type === "castle", village = st.type === "village";
+  const walls = st.b.some((b) => b.t === "walls") || castle;
+  const wealth = Math.max(0, Math.min(1, (st.prosperity || 50) / 100));
+  const crowd = Math.max(0.12, Math.min(1, st.pop / (city ? 4200 : 1400)));
+  const R = S / 2;
+  const fr = new RNG(st.id * 4099 + 11);
+  const stalls = [0xb03030, 0x2a5a9a, 0xd0a030, 0x3a7a3a, 0xe8e0d0, 0x7a3a8a];
+  let houses = 0;
+  const maxHouses = city ? 70 : castle ? 22 : 18;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const i = y * S + x;
+    if (used[i] || g.tiles[i] !== T_LAND) continue;
+    if (walls && (x === 0 || y === 0 || x === S - 1 || y === S - 1)) continue;
+    const dc = Math.hypot(x - g.cx, y - g.cy);
+    const cx = tx(x), cz = tx(y);
+    // market stalls ring the square of towns
+    if (!village && dc < 2.2 && fr.chance(0.75)) {
+      for (let k = 0; k < 2; k++) {
+        const sx = cx + fr.range(-0.3, 0.3), sz = cz + fr.range(-0.3, 0.3), ry = Math.round(fr.next() * 4) * Math.PI / 2;
+        m.box(sx, 0, sz, 0.26, 0.12, 0.18, WOOD_L, ry).gable(sx, 0.16, sz, 0.32, 0.07, 0.24, fr.pick(stalls), ry);
+      }
+      continue;
+    }
+    const near = dc / R;
+    const p = (city ? 0.95 : castle ? 0.55 : 0.5) * crowd * (1.25 - near * (village ? 1.0 : 0.55));
+    if (houses < maxHouses && fr.next() < p) {
+      // a lane of one to three houses on the tile, facing the square
+      const n = city ? fr.int(2, 3) : fr.int(1, 2);
+      const face = Math.abs(x - g.cx) > Math.abs(y - g.cy) ? Math.PI / 2 : 0;
+      for (let k = 0; k < n && houses < maxHouses; k++) {
+        const stone = city ? fr.chance(0.25 + wealth * 0.5) : fr.chance(wealth * 0.25);
+        const w = fr.range(0.26, 0.38) * (city ? 1 : 0.9), d = fr.range(0.24, 0.34);
+        const hgt = (city ? fr.range(0.28, 0.5) : fr.range(0.2, 0.3)) * (0.85 + wealth * 0.3);
+        const off = (k - (n - 1) / 2) * 0.33;
+        const hx = cx + (face ? fr.range(-0.12, 0.12) : off), hz = cz + (face ? off : fr.range(-0.12, 0.12));
+        const wallC = stone ? mixHex(STONE, P.pick(P.wall), 0.35) : village && wealth < 0.45 ? mixHex(P.pick(P.wall), 0x9a8058, 0.4) : P.pick(P.wall);
+        const roofC = village && wealth < 0.55 ? mixHex(THATCH, P.pick(P.roof), 0.25) : P.pick(P.roof);
+        house(m, win, hx, hz, w, d, hgt, hgt * 0.6, wallC, roofC, fr, face + (fr.chance(0.5) ? Math.PI : 0), !stone);
+        houses++;
+      }
+      continue;
+    }
+    // the rest: kitchen gardens, orchards, hay and wood stacks, pens with animals
+    const r = fr.next();
+    if (m.lod) { if (r < 0.3) m.plane(cx, 0.008, cz, 0.8, 0.8, season === 3 ? 0xd8dce0 : 0x6a8a3a); continue; }
+    if (r < 0.28) { // vegetable garden in rows
+      const gc = season === 3 ? 0xd8dce0 : season === 2 ? 0x8a7a3a : 0x5a8a34;
+      for (let k = 0; k < 4; k++) m.box(cx - 0.3 + k * 0.2, 0, cz, 0.1, 0.035, 0.7, k % 2 ? gc : mixHex(gc, DIRT, 0.5));
+    } else if (r < 0.48) { // orchard
+      for (let k = 0; k < 3; k++) { const ox = cx + fr.range(-0.35, 0.35), oz = cz + fr.range(-0.35, 0.35); m.cyl(ox, 0, oz, 0.025, 0.14, WOOD, 4).sphere(ox, 0.2, oz, 0.11, season === 3 ? 0xc8ccc8 : season === 2 ? 0xc08a30 : 0x4a7a2a, 5); }
+    } else if (r < 0.6) { // hay ricks and a woodpile
+      m.cone(cx - 0.15, 0, cz, 0.13, 0.2, THATCH, 6).cyl(cx - 0.15, 0, cz, 0.13, 0.06, THATCH, 6).box(cx + 0.2, 0, cz + 0.1, 0.24, 0.08, 0.1, WOOD_L);
+    } else if (r < 0.74 && !city) { // a pen with sheep or cattle
+      for (const [ax, az, w2, d2] of [[0, -0.32, 0.7, 0.03], [0, 0.32, 0.7, 0.03], [-0.35, 0, 0.03, 0.64], [0.35, 0, 0.03, 0.64]]) m.box(cx + ax, 0, cz + az, w2, 0.07, d2, WOOD_L);
+      const sheep = fr.chance(0.6);
+      for (let k = 0; k < 3; k++) { const ox = cx + fr.range(-0.2, 0.2), oz = cz + fr.range(-0.2, 0.2); m.sphere(ox, 0.05, oz, sheep ? 0.05 : 0.06, sheep ? 0xe8e4d8 : fr.pick([0x5a3a22, 0x2a2420, 0xd8d0c0]), 4, 0.8); }
+    } else if (r < 0.8) { // a cart
+      m.box(cx, 0.04, cz, 0.24, 0.06, 0.14, WOOD_L).cyl(cx - 0.08, 0, cz + 0.08, 0.04, 0.02, WOOD, 6);
+    }
+  }
+  extra.houses = houses;
 }
 
 /* ---------- Ships ---------- */
@@ -415,6 +487,101 @@ export function buildCamp(tents = 8, color = 0xd8ccb0, engines = {}, palisade = 
     else if (t === "ram") { m.box(x, 0, z, 0.36, 0.14, 0.16, WOOD).gable(x, 0.14, z, 0.38, 0.1, 0.2, 0x6a5a3a); }
     else if (t === "ladders") { for (let j = 0; j < 3; j++) m.box(x + j * 0.06, 0.02, z, 0.04, 0.02, 0.5, WOOD_L, 0); }
   }
+  return m.build();
+}
+
+/* ---------- Sites in the wild (town-tile units, centred on 0,0) ---------- */
+const RUIN = 0x8a857a, RUIN_D = 0x6a665e, MOSS = 0x5a6a3a, CANVAS = 0xcfc3a0, ASH = 0x3a3430;
+export function buildPOI(type, seed, state = {}) {
+  const m = new Mesher(), win = new Mesher();
+  const r = new RNG(seed * 131 + 7);
+  const P = { roof: [0x6b4a3a, 0x7a5236, 0x5a4636], wall: [0xd8cdb4, 0xcfc2a1], pick: (a) => a[Math.floor(r.next() * a.length)] };
+  const brokenWall = (x, z, len, ry, h) => { const n = Math.max(2, Math.round(len / 0.3)); const c = Math.cos(ry), s = Math.sin(ry); for (let i = 0; i < n; i++) { const t = (i + 0.5) / n * len - len / 2; const hh = h * r.range(0.3, 1); m.box(x + c * t, 0, z - s * t, len / n * 0.95, hh, 0.12, r.chance(0.3) ? MOSS : RUIN, ry, 0.05); } };
+  switch (type) {
+    case "ruins":
+      for (let i = 0; i < 4; i++) { const a = i * 1.6 + r.next(), d = r.range(0.4, 1.1), x = Math.cos(a) * d, z = Math.sin(a) * d, ry = r.next() * 3; brokenWall(x, z, 0.5, ry, 0.3); brokenWall(x + Math.sin(ry) * 0.25, z + Math.cos(ry) * 0.25, 0.4, ry + Math.PI / 2, 0.25); m.box(x, 0, z, 0.08, 0.05, 0.4, WOOD, ry + 0.7); }
+      m.cyl(0, 0, 0, 0.12, 0.12, RUIN_D, 8);
+      break;
+    case "castle_ruin":
+      brokenWall(0, -0.9, 1.8, 0, 0.7); brokenWall(0.9, 0, 1.8, Math.PI / 2, 0.6); brokenWall(-0.9, 0, 1.6, Math.PI / 2, 0.5); brokenWall(-0.2, 0.9, 1.2, 0, 0.45);
+      m.cyl(0.9, 0, -0.9, 0.26, 1.0, RUIN, 8).cyl(-0.9, 0, -0.9, 0.24, 0.6, RUIN_D, 8).box(-0.1, 0, -0.1, 0.7, 0.9, 0.6, RUIN, 0, 0.05).box(0.1, 0.9, -0.2, 0.3, 0.25, 0.2, RUIN_D);
+      for (let i = 0; i < 8; i++) m.box(r.range(-0.8, 0.8), 0, r.range(-0.8, 0.8), 0.12, 0.08, 0.1, RUIN_D, r.next() * 3);
+      break;
+    case "battlefield":
+      for (let i = 0; i < 5; i++) { const x = r.range(-1, 1), z = r.range(-1, 1); m.sphere(x, -0.05, z, 0.28, 0x6a7a3a, 6, 0.4); }
+      for (let i = 0; i < 9; i++) { const x = r.range(-1.1, 1.1), z = r.range(-1.1, 1.1); m.box(x, 0, z, 0.02, 0.35, 0.02, 0x5a4a3a, 0, 0); m.box(x, 0.28, z, 0.14, 0.02, 0.02, 0x5a4a3a, r.next() * 3); }
+      m.box(0, 0, 0, 0.03, 0.6, 0.03, WOOD).box(0.1, 0.42, 0, 0.18, 0.14, 0.01, 0x7a2a2a);
+      break;
+    case "bandits":
+      for (let i = 0; i < (state.cleared ? 2 : 5); i++) { const a = (i / 5) * Math.PI * 2, x = Math.cos(a) * 0.6, z = Math.sin(a) * 0.6; m.cone(x, 0, z, 0.2, 0.32, i % 2 ? 0x6a5a3a : 0x5a4a32, 5); }
+      m.cyl(0, 0, 0, 0.12, 0.04, state.cleared ? ASH : 0x4a3a2a, 8);
+      if (!state.cleared) for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; m.cyl(Math.cos(a) * 1.05, 0, Math.sin(a) * 1.05, 0.035, r.range(0.25, 0.4), WOOD, 4); }
+      m.box(0.3, 0, 0.25, 0.2, 0.06, 0.12, WOOD_L).box(-0.35, 0, 0.3, 0.14, 0.14, 0.14, 0x7a6040);
+      break;
+    case "hunting":
+      house(m, win, 0, 0, 0.5, 0.4, 0.3, 0.25, 0x8a6a44, 0x5a4636, r, 0.3, true);
+      m.box(0.45, 0, 0.2, 0.03, 0.35, 0.03, WOOD).box(0.6, 0, 0.2, 0.03, 0.35, 0.03, WOOD).box(0.525, 0.32, 0.2, 0.2, 0.03, 0.03, WOOD).box(0.5, 0.18, 0.2, 0.05, 0.12, 0.08, 0x7a5a3a);
+      m.cone(-0.4, 0, 0.3, 0.12, 0.2, THATCH, 6);
+      break;
+    case "fishing":
+      house(m, win, 0, 0, 0.42, 0.34, 0.22, 0.2, 0xb0a080, THATCH, r, 0, true);
+      m.box(0.5, 0.02, 0.1, 0.7, 0.03, 0.14, WOOD_L).box(0.85, -0.1, 0.03, 0.03, 0.16, 0.03, WOOD).box(0.85, -0.1, 0.17, 0.03, 0.16, 0.03, WOOD);
+      m.hull(0.65, 0.02, -0.3, 0.45, 0.16, 0.08, 0x5a3a20, 0.3);
+      for (let i = 0; i < 3; i++) m.box(-0.35 + i * 0.12, 0, 0.35, 0.02, 0.25, 0.02, WOOD);
+      m.box(-0.23, 0.2, 0.35, 0.26, 0.04, 0.005, 0x8a8a6a);
+      break;
+    case "monastery":
+      m.box(0, 0, 0, 1.0, 0.45, 0.45, 0xd8d0c0, 0, 0.03).gable(0, 0.45, 0, 1.06, 0.3, 0.5, 0x6a4a3a);
+      m.box(0.55, 0, 0, 0.26, 0.9, 0.26, 0xd0c8b8).cone(0.55, 0.9, 0, 0.2, 0.45, 0x5a4636, 4, Math.PI / 4);
+      house(m, win, -0.25, 0.6, 0.7, 0.3, 0.3, 0.22, 0xcfc4ad, 0x7a5236, r, 0, false);
+      for (const [x, z, w, d] of [[0, -0.7, 1.7, 0.06], [-0.85, 0, 0.06, 1.4], [0.85, 0.15, 0.06, 1.1]]) m.box(x, 0, z, w, 0.18, d, STONE);
+      for (let k = 0; k < 4; k++) m.box(-0.5 + k * 0.12, 0, -0.45, 0.06, 0.03, 0.3, 0x5a8a34);
+      win.quadV(0, 0.15, 0.226, 0.08, 0.14, 0xffc070); win.quadV(0.3, 0.15, 0.226, 0.08, 0.14, 0xffc070);
+      break;
+    case "hamlet":
+      for (let i = 0; i < 3; i++) { const a = i * 2.1 + r.next(), x = Math.cos(a) * 0.5, z = Math.sin(a) * 0.5; house(m, win, x, z, r.range(0.3, 0.4), 0.28, 0.22, 0.2, P.pick(P.wall), THATCH, r, a, true); }
+      for (let k = 0; k < 5; k++) m.box(-0.9 + k * 0.16, 0, 0.75, 0.12, 0.03, 0.5, k % 2 ? 0xa89a50 : 0x6a8a3a);
+      m.cyl(0, 0, 0, 0.07, 0.1, STONE, 6);
+      break;
+    case "tower":
+      roundTower(m, win, 0, 0, 0.26, 1.3, 0x5a4636, state.garrison ? STONE : RUIN, !state.ruined);
+      m.box(0.3, 0, 0.2, 0.3, 0.12, 0.2, RUIN_D);
+      break;
+    case "outpost":
+      for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2; m.cyl(Math.cos(a) * 0.75, 0, Math.sin(a) * 0.75, 0.04, 0.32, WOOD, 4); }
+      m.box(0, 0, 0, 0.28, 0.7, 0.28, WOOD).box(0, 0.7, 0, 0.38, 0.05, 0.38, WOOD_L).gable(0, 0.75, 0, 0.36, 0.18, 0.36, 0x5a4636);
+      for (let i = 0; i < 3; i++) m.cone(-0.35 + i * 0.3, 0, 0.35, 0.13, 0.22, CANVAS, 6);
+      break;
+    case "den":
+      m.sphere(0, 0, 0, 0.5, 0x6a6458, 6, 0.6).sphere(0.35, 0, 0.2, 0.3, 0x5a5650, 5, 0.7);
+      m.box(0, 0, 0.42, 0.28, 0.22, 0.1, 0x1a1612);
+      for (let i = 0; i < 5; i++) m.box(r.range(-0.6, 0.6), 0, r.range(0.4, 0.8), 0.08, 0.02, 0.02, 0xe8e0d0, r.next() * 3);
+      break;
+    case "mine":
+      m.sphere(0, 0, 0, 0.55, 0x7a7068, 6, 0.55);
+      m.box(0, 0, 0.45, 0.32, 0.3, 0.12, 0x1a1612).box(-0.17, 0, 0.5, 0.05, 0.34, 0.05, WOOD).box(0.17, 0, 0.5, 0.05, 0.34, 0.05, WOOD).box(0, 0.32, 0.5, 0.42, 0.05, 0.06, WOOD);
+      m.box(0.45, 0, 0.6, 0.25, 0.12, 0.16, WOOD_L).sphere(-0.5, 0, 0.6, 0.18, 0x6a6058, 5, 0.6);
+      break;
+    case "hoard":
+      m.cone(0, 0, 0, 0.3, 0.3, RUIN_D, 6).box(0.3, 0, 0.1, 0.18, 0.12, 0.12, 0x7a5a2a).box(0.3, 0.12, 0.1, 0.18, 0.02, 0.12, 0xd0a030);
+      break;
+    case "shrine":
+      for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI * 2; m.box(Math.cos(a) * 0.65, 0, Math.sin(a) * 0.65, 0.14, r.range(0.35, 0.55), 0.09, 0x8a8a84, -a); }
+      m.box(0, 0, 0, 0.3, 0.12, 0.18, 0x7a7a74);
+      break;
+  }
+  return { geo: m.count ? m.build() : null, win: win.count ? win.build() : null };
+}
+/* A merchant caravan on the road: an ox, a covered wagon and two guards (world units). */
+export function buildCaravan(peddler = false) {
+  const m = new Mesher();
+  const s = peddler ? 0.8 : 1;
+  m.box(0, 0.05 * s, 0, 0.34 * s, 0.07 * s, 0.18 * s, WOOD_L);
+  m.box(0, 0.12 * s, 0, peddler ? 0.2 : 0.3 * s, peddler ? 0.1 : 0.12 * s, 0.16 * s, peddler ? 0x8a3a2a : 0xf0e8d8);
+  for (const [x, z] of [[-0.11, 0.1], [0.11, 0.1], [-0.11, -0.1], [0.11, -0.1]]) m.cyl(x * s, 0, z * s, 0.045 * s, 0.015 * s, WOOD, 6);
+  horse(m, 0.32 * s, 0, 0, 0.55 * s, peddler ? 0x6a5040 : 0x8a7a68, Math.PI / 2);
+  if (!peddler) { soldier(m, -0.28, 0, 0.14, 0.42, 0x8a7a60, Math.PI / 2, true); soldier(m, 0.12, 0, -0.18, 0.42, 0x8a7a60, Math.PI / 2, true); }
+  else soldier(m, 0.0, 0, 0.16, 0.42, 0x6a4a8a, Math.PI / 2, false);
   return m.build();
 }
 

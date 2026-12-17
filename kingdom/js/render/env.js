@@ -23,7 +23,7 @@ void main(){
   float sunH = uSun.y;
   vec3 dayTop = vec3(0.28,0.5,0.82), dayHor = vec3(0.72,0.82,0.9);
   vec3 setTop = vec3(0.25,0.3,0.55), setHor = vec3(0.98,0.6,0.35);
-  vec3 nightTop = vec3(0.01,0.02,0.06), nightHor = vec3(0.06,0.09,0.16);
+  vec3 nightTop = vec3(0.02,0.04,0.10), nightHor = vec3(0.10,0.14,0.24);
   float dusk = smoothstep(0.35, 0.0, abs(sunH - 0.05));
   vec3 top = mix(dayTop, setTop, dusk); vec3 hor = mix(dayHor, setHor, dusk);
   top = mix(top, nightTop, uNight); hor = mix(hor, nightHor, uNight);
@@ -63,7 +63,7 @@ export function buildWater(world, opts = {}) {
     uTime: { value: 0 }, uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color(1, 1, 1) }, uSky: { value: new THREE.Color(0.6, 0.75, 0.9) },
     uDepth: { value: depthTex }, uMap: { value: new THREE.Vector2(W, H) }, uWave: { value: 0.5 }, uNight: { value: 0 },
     fogColor: { value: new THREE.Color() }, fogDensity: { value: 0.003 }, fogNear: { value: 1 }, fogFar: { value: 1000 },
-    uNoise: { value: noiseTexture() },
+    uNoise: { value: noiseTexture() }, uFog: { value: opts.fogTex || null },
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: u, transparent: true, fog: true, depthWrite: true,
@@ -79,14 +79,16 @@ void main(){
   gl_Position = projectionMatrix * mvPosition;
   #include <fog_vertex>
 }`,
-    fragmentShader: `uniform float uTime; uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uSky; uniform sampler2D uDepth; uniform vec2 uMap; uniform float uWave; uniform float uNight; uniform sampler2D uNoise;
+    fragmentShader: `uniform float uTime; uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uSky; uniform sampler2D uDepth; uniform vec2 uMap; uniform float uWave; uniform float uNight; uniform sampler2D uNoise; uniform sampler2D uFog;
 varying vec3 vW;
 #include <fog_pars_fragment>
 // wave slopes from the baked noise texture: a few texture reads instead of a dozen noise evaluations
 vec2 wv(vec2 p){ return (texture2D(uNoise, p).gb - 0.5) * 2.0; }
 void main(){
   vec2 uv = vW.xz / uMap;
-  vec4 dt = texture2D(uDepth, uv);
+  // warp the lookup a little so depth contours and foam follow organic lines, not the cell grid
+  vec2 uvw = uv + (texture2D(uNoise, vW.xz * 0.05).gb - 0.5) * 1.4 / uMap;
+  vec4 dt = texture2D(uDepth, uvw);
   float edge = max(max(-uv.x, uv.x - 1.0), max(-uv.y, uv.y - 1.0));
   dt = mix(dt, vec4(1.0, 0.0, 1.0, 1.0), smoothstep(-0.12, 0.2, edge)); // fade gently into open sea at the map's rim
   float depth = dt.r;
@@ -100,16 +102,31 @@ void main(){
   float fres = pow(1.0 - max(dot(n, v), 0.0), 4.0);
   vec3 deep = vec3(0.03,0.13,0.2), shallow = vec3(0.12,0.38,0.4);
   vec3 col = mix(shallow, deep, smoothstep(0.0, 0.55, depth));
-  col *= mix(1.0, 0.25, uNight);
+  col *= mix(1.0, 0.5, uNight);
   col = mix(col, uSky, fres*0.65);
   vec3 r = reflect(-normalize(uSun), n);
   float spec = pow(max(dot(r, v), 0.0), 180.0);
   col += uSunCol * spec * 2.2 * (1.0 - uNight*0.7);
   // foam along the shore
-  float shore = smoothstep(0.12, 0.0, depth) * (1.0 - step(0.99, landNear));
+  float shore = smoothstep(0.1, 0.0, depth) * smoothstep(0.08, 0.45, landNear) * (1.0 - step(0.99, landNear));
   float foam = shore * smoothstep(0.35, 0.85, texture2D(uNoise, vW.xz*0.22 + vec2(uTime*0.02, 0.0)).b * (0.6 + 0.4*sin(uTime*1.5 + depth*40.0)));
   col = mix(col, vec3(0.92,0.95,0.95)*(1.0-uNight*0.7), foam*0.7);
   float a = mix(0.8, 1.0, smoothstep(0.0, 0.3, depth));
+  // uncharted waters: a pale engraved sea with ripple lines following the coast
+  float kn = smoothstep(0.38, 0.62, texture2D(uFog, clamp(uv, 0.0, 1.0)).r);
+  if (kn < 0.998) {
+    float pn = texture2D(uNoise, vW.xz * 0.03).r;
+    vec3 sea = mix(vec3(0.60, 0.67, 0.64), vec3(0.53, 0.61, 0.60), pn);
+    float dc = depth * 16.0; float fwd = fwidth(dc) + 1e-4; float cf = fract(dc);
+    float rip = (1.0 - smoothstep(0.0, fwd * 1.4, min(cf, 1.0 - cf))) * (1.0 - smoothstep(0.15, 0.45, depth)) * (1.0 - smoothstep(0.35, 0.8, fwd));
+    sea = mix(sea, vec3(0.36, 0.42, 0.44), rip * 0.5);
+    float wl = vW.z * 1.6 + sin(vW.x * 0.5) * 0.6; float fww = fwidth(wl) + 1e-4; float wf = fract(wl);
+    float wave = (1.0 - smoothstep(0.0, fww * 1.2, min(wf, 1.0 - wf))) * step(0.82, texture2D(uNoise, vW.xz * 0.06).g) * (1.0 - smoothstep(0.3, 0.7, fww));
+    sea = mix(sea, vec3(0.40, 0.46, 0.48), wave * 0.45);
+    sea *= mix(1.0, 0.62, uNight);
+    col = mix(sea, col, kn);
+    a = mix(1.0, a, kn);
+  }
   gl_FragColor = vec4(col, a);
   #include <fog_fragment>
 }`,
@@ -132,7 +149,7 @@ export function buildClouds(opts = {}) {
     // two lookups in a baked noise texture instead of ten octaves of procedural noise per pixel
     fragmentShader: `uniform float uTime; uniform float uCover; uniform float uNight; uniform vec3 uSunCol; uniform float uDark; uniform sampler2D uNoise; varying vec2 vP; varying float vD;
 void main(){
-  float fade = smoothstep(14.0, 45.0, vD) * smoothstep(40.0, 70.0, cameraPosition.y);
+  float fade = smoothstep(14.0, 45.0, vD) * smoothstep(120.0, 190.0, cameraPosition.y);
   if (fade < 0.01) discard;
   vec2 p = vP*0.0075 + vec2(uTime*0.0015, uTime*0.0006);
   vec4 n1 = texture2D(uNoise, p);
@@ -145,7 +162,7 @@ void main(){
   vec3 col = mix(vec3(1.0), uSunCol, 0.35) * shade;
   col = mix(col, vec3(0.35,0.37,0.42), uDark);
   col *= mix(1.0, 0.18, uNight);
-  gl_FragColor = vec4(col, a*0.85*fade);
+  gl_FragColor = vec4(col, a*0.5*fade);
 }`,
   });
   const geo = new THREE.PlaneGeometry(W * 4, H * 4, 1, 1);
@@ -177,7 +194,7 @@ export function buildWeather(opts = {}) {
     vertexShader: `${common} attribute float aEnd;
 void main(){ float y = mod(aSeed.y - uTime*28.0*aSeed.w, 32.0) - 4.0; vec3 p = vec3(aSeed.x + uWind*(y*0.08) + aEnd*0.05, y - aEnd*0.6, aSeed.z);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }`,
-    fragmentShader: "void main(){ gl_FragColor = vec4(0.67,0.72,0.78,0.35); }",
+    fragmentShader: "void main(){ gl_FragColor = vec4(0.7,0.75,0.82,0.2); }",
   });
   const rain = new THREE.LineSegments(rg, rainMat);
   const sg = new THREE.BufferGeometry();

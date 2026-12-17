@@ -4,7 +4,12 @@
 import { newGame } from "../js/sim/newgame.js";
 import { tick, resolvePendingBattle } from "../js/sim/sim.js";
 import { G } from "../js/sim/state.js";
-import { resolveEvent, eventDef } from "../js/sim/events.js";
+import { resolveEvent, eventDef, eventOptions } from "../js/sim/events.js";
+import { poiActions, doPoiAction, bandOf } from "../js/sim/poi.js";
+import { makeQuest, acceptQuest, activeQuests } from "../js/sim/quests.js";
+import { caravanActions } from "../js/sim/caravans.js";
+import { settlementActivities, tavernRumour, startTournament, tourneyRound, hunt, fish, marketBuy, holdFestival, upgradeGear } from "../js/sim/activities.js";
+import { exploredShare, isExplored } from "../js/sim/explore.js";
 import { generateWorld, LAYOUTS } from "../js/world/worldgen.js";
 import { save, load } from "../js/sim/save.js";
 import { startBuild, canBuild } from "../js/sim/economy.js";
@@ -32,15 +37,57 @@ function run(startType, seed, years) {
     if (spot) startBuild(s.player.kid, st, "farm", spot.x, spot.y);
     recruit(s.player.kid, st, "levy", 30);
   }
+  // exploration and the world beyond the towns
+  ok(s.pois.length > 40, `${startType}: ${s.pois.length} sites generated`);
+  ok(s.pois.filter((p) => p.type === "bandits").every((p) => bandOf(p)), `${startType}: every outlaw camp has its band`);
+  const share = exploredShare();
+  ok(share > 0.01 && share < 0.6, `${startType}: start knows ${(share * 100).toFixed(1)}% of the land`);
+  const pk = s.kingdoms[s.player.kid];
+  if (pk.capital != null) {
+    const st = s.settlements[pk.capital];
+    ok(isExplored(st.x + 0.5, st.y + 0.5), `${startType}: capital is explored`);
+    const acts = settlementActivities(st);
+    ok(acts.length >= 5, `${startType}: ${acts.filter((a) => a.ok === true).length}/${acts.length} activities open in the capital`);
+    const q = makeQuest({ x: st.x + 0.5, y: st.y + 0.5, name: st.name, sid: st.id });
+    ok(q && !acceptQuest(q), `${startType}: a quest (${q && q.type}) is offered and accepted`);
+    const r1 = tavernRumour(st); ok(r1 && (r1.text || r1.err), `${startType}: tavern rumour: ${(r1.text || r1.err).slice(0, 60)}`);
+    const t = startTournament(st).t;
+    if (t) { tourneyRound(t, 0); tourneyRound(t, 1); tourneyRound(t, 2); ok(!!t.result, `${startType}: tournament: ${t.result.slice(0, 50)}`); }
+    const hr = hunt("deer", null); ok(hr.text || hr.err, `${startType}: hunt`);
+    const fr = fish("nets", st); ok(fr.text || fr.err, `${startType}: fishing`);
+    const mb = marketBuy(st, "wood", 5); ok(mb.text || mb.err, `${startType}: market: ${mb.text || mb.err}`);
+    const fe = holdFestival(st, "feast"); ok(fe.text || fe.err, `${startType}: festival`);
+    const ug = upgradeGear("weapon"); ok(ug.text || ug.err, `${startType}: smith: ${ug.text || ug.err}`);
+  }
+  // every site's actions can be listed and tried without errors
+  for (const p of s.pois) { const L = poiActions(p); for (let i = 0; i < L.length; i++) { const r = L[i].ok(); if (r === true && !/Attack|Hunt here|Fish here|Listen/.test(L[i].t)) doPoiAction(p, i); } }
+  ok(true, `${startType}: site actions run`);
+  // the world events: every option of each one runs against a real town of the player's
+  {
+    const st = s.settlements.find((x) => x.owner === s.player.kid);
+    if (st) {
+      const foe = s.armies.find((a) => a.kingdom !== s.player.kid) || s.armies[0];
+      for (const id of ["famine", "host_sighted", "guild_charter", "fair_on_the_road"]) {
+        const e = eventDef(id), ctx = { sid: st.id, aid: foe.id, n: 300, kid: foe.kingdom };
+        const tx = e.text(ctx), ti = typeof e.title === "function" ? e.title(ctx) : e.title;
+        let n = 0; for (const o of eventOptions(e, ctx)) { const out = o.fx(ctx); if (typeof out === "string" && out.length) n++; }
+        try { e.when(); } catch (err) { ok(false, id + " when() threw " + err.message); }
+        ok(tx.length > 40 && ti && n === eventOptions(e, ctx).length, `${startType}: event ${id}: ${n} options work`);
+      }
+    }
+  }
   const t0 = Date.now();
   let battles = 0, events = 0;
   for (let d = 0; d < years * 360; d++) {
     if (s.gameOver) break;
     if (s.pendingBattle) { resolvePendingBattle("auto"); battles++; }
-    while (s.events.pending.length) { const p = s.events.pending[0], e = eventDef(p.id); const i = e.options.findIndex((o) => !o.ok || o.ok(p.ctx)); if (i < 0) s.events.pending.shift(); else resolveEvent(i); events++; }
+    while (s.events.pending.length) { const p = s.events.pending[0], e = eventDef(p.id); const i = eventOptions(e, p.ctx).findIndex((o) => !o.ok || o.ok(p.ctx)); if (i < 0) s.events.pending.shift(); else resolveEvent(i); events++; }
     tick();
   }
   const ms = Date.now() - t0;
+  ok(s.caravans.length > 0, `${startType}: ${s.caravans.length} caravans on the roads`);
+  ok(exploredShare() >= share, `${startType}: exploration grew to ${(exploredShare() * 100).toFixed(1)}%`);
+  console.log(`  quests: ${activeQuests().length} active, ${s.questLog.length} finished (${s.questLog.filter((q) => q.status === "done").length} done)`);
   const alive = s.kingdoms.filter((k) => k.alive).length;
   console.log(`  ${startType}: ${years}y in ${ms}ms · wars ${s.wars.length} · armies ${s.armies.length} · fleets ${s.fleets.length} · alive realms ${alive} · player battles ${battles} · events ${events} · chronicle ${s.chronicle.length}${s.gameOver ? " · GAME OVER: " + s.gameOver.reason : ""}`);
   ok(s.armies.every((a) => Number.isFinite(a.x) && Number.isFinite(a.y)), `${startType}: army positions finite`);

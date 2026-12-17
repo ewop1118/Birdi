@@ -12,6 +12,7 @@ import { canAfford, missing, pay, councilSkill, lawVal, garrisonSize, income } f
 import { unlocks, bcount, has, garrisonCap } from "./city.js";
 import { skill, remember, die } from "./chars.js";
 import { makeArmy } from "./newgame.js";
+import { poiEyes } from "./poi.js";
 
 export const armySize = (a) => { let n = 0; for (const u in a.units) n += a.units[u].n; return n; };
 export const unitsSize = (units) => { let n = 0; for (const u in units) n += units[u].n; return n; };
@@ -194,6 +195,7 @@ function arrive(a) {
   else if (t.type === "embark") G.s.embarkRequests.push([a.id, t.fleet]);
   else if (t.type !== "intercept" && t.type !== "campaign") a.task = { type: "idle" };
   if (isPlayer(a.kingdom) && t.type === "move") notify(`${a.name} has arrived.`, "military", { army: a.id });
+  if (isPlayer(a.kingdom) && t.type === "visit") { if (t.sid != null) a.inTown = t.sid; notify(`${a.name} has reached ${t.label}.`, "discover", t.poi != null ? { poi: t.poi } : t.sid != null ? { sid: t.sid } : { army: a.id }); }
 }
 
 /* ---------------- Supply ---------------- */
@@ -211,6 +213,7 @@ export function supplyStatus(a) {
 function supply(a) {
   const n = armySize(a);
   if (!n) { disband(a, true); return; }
+  if (a.bandit != null) { a.supply = "camp"; return; } // outlaws live off their camp (and the country around: see poi.js)
   const status = supplyStatus(a);
   a.supply = status;
   const k = K(a.kingdom);
@@ -292,6 +295,7 @@ export function eyes(kid) {
   }
   for (const f of G.s.fleets) if (f.kingdom === kid) out.push([f.x, f.y, 9]);
   for (const sc of G.s.scouts || []) if (sc.kingdom === kid) out.push([sc.x, sc.y, 10]);
+  for (const e of poiEyes(kid)) out.push(e);
   return out;
 }
 export function computeVisibility() {

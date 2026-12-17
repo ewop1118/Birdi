@@ -6,7 +6,7 @@ import { RES, RES_INFO, UNITS } from "../data/defs.js";
 import { realmStock, balance } from "../sim/economy.js";
 import { armySize, orderMove, avgMorale, estimate, UNIT_ICON } from "../sim/military.js";
 import { fleetSize, orderSail, landError, embarkError, capacity, loaded } from "../sim/naval.js";
-import { eventDef, resolveEvent } from "../sim/events.js";
+import { eventDef, resolveEvent, eventOptions } from "../sim/events.js";
 import { resolvePendingBattle } from "../sim/sim.js";
 import { siegeOf } from "../sim/siege.js";
 import { W, idx, inb } from "../world/worldgen.js";
@@ -19,10 +19,16 @@ import { openPanel, closePanel, currentPanel, refreshPanel } from "./panels.js";
 import { inspect, refreshInspector, closeInspector } from "./inspector.js";
 import { help } from "./title.js";
 import { graphicsBlock } from "./graphics.js";
+import { Tracker, GuideCard, openSearch, offerQuestFrom, huntDialog, fishDialog, travelTo } from "./adventure.js";
+import { POI_TYPES, poi, bandOf } from "../sim/poi.js";
+import { CV } from "../sim/caravans.js";
+import { activeQuests, questTarget } from "../sim/quests.js";
+import { knownSettlement, isExplored } from "../sim/explore.js";
+import { rulerPos } from "../sim/adventure.js";
 
 const SIDE = [
   ["realm", "👑", "Realm"], ["court", "⚜", "Court"], ["economy", "⚖", "Economy"], ["military", "⚔", "Army"],
-  ["navy", "⛵", "Navy"], ["diplomacy", "🕊", "Diplomacy"], ["war", "🗺", "War"], ["chronicle", "📜", "Chronicle"],
+  ["navy", "⛵", "Navy"], ["diplomacy", "🕊", "Diplomacy"], ["war", "🗺", "War"], ["journal", "📖", "Journal"], ["chronicle", "📜", "Chronicle"],
 ];
 const WEATHER = { clear: ["☀", "Clear"], rain: ["🌧", "Rain"], fog: ["🌫", "Fog"], storm: ["⛈", "Storm"], snow: ["❄", "Snow"] };
 
@@ -41,6 +47,7 @@ export class Hud {
     this.w3.handlers.labelClick = (obj) => this.select(obj);
     this._key = (e) => this.onKey(e);
     window.addEventListener("keydown", this._key);
+    app.openJournal = (tab) => openPanel("journal", { journal: tab || "quests" });
   }
   destroy() { window.removeEventListener("keydown", this._key); clear(this.root); }
 
@@ -53,12 +60,18 @@ export class Hud {
     const sp = [["⏸", 0, "Pause (Space)"], ["▶", 1, "Normal (1)"], ["▶▶", 2, "Fast (2)"], ["▶▶▶", 3, "Faster (3)"], ["⏩", 4, "Fastest (4)"]];
     this.speedBtns = sp.map(([l, v, t]) => h("button", { onclick: () => setSpeed(v), tip: t, type: "button" }, l));
     this.speedEl.append(...this.speedBtns);
-    this.top = h("div.topbar", {}, this.badge, this.resStrip, h("div.clock", {}, this.dateEl, this.speedEl), h("button.menu-btn", { onclick: () => this.menu(), tip: "Menu (Esc)" }, "☰"));
+    this.top = h("div.topbar", {}, this.badge, this.resStrip, h("div.clock", {}, this.dateEl, this.speedEl),
+      h("button.menu-btn", { onclick: () => openSearch(), tip: "Find a town, realm, person or place (/ or Ctrl+F)" }, "🔍"),
+      h("button.menu-btn", { onclick: () => this.menu(), tip: "Menu (Esc)" }, "☰"));
     this.side = h("div.sidebar", {}, SIDE.map(([id, ic, label]) => h("button.sbtn", { "data-p": id, onclick: () => (currentPanel() === id ? closePanel() : openPanel(id)), tip: label, type: "button" }, ic, h("span", {}, label))));
     this.modes = h("div.mapmodes", {}, [["terrain", "Terrain"], ["political", "Realms"], ["realm", "My Realm"], ["prosperity", "Prosperity"], ["unrest", "Unrest"]].map(([m, l]) =>
       h("button" + (this.w3.mapMode === m ? ".on" : ""), { onclick: (e) => { this.w3.setMapMode(m); for (const b of this.modes.children) b.classList.toggle("on", b === e.target); }, type: "button" }, l)));
     this.weatherEl = h("div.weather-chip");
-    this.root.append(this.top, this.side, this.modes, this.weatherEl);
+    this.whereBtn = h("button.where-btn", { onclick: () => this.findRuler(), tip: "Where is my ruler? (F)" }, "👑 ", h("span", {}, "Find me"));
+    this.legend = h("div.map-legend", {}, h("span.lg.unk", {}, "Unexplored"), h("span.lg.exp", {}, "Explored"), h("span.lg.road", {}, "Road"), h("span.lg.brd", {}, "Border"));
+    this.root.append(this.top, this.side, this.modes, this.weatherEl, this.whereBtn, this.legend);
+    this.tracker = new Tracker(this.root);
+    this.guide = new GuideCard(this.root);
     this.refresh();
   }
 
@@ -92,7 +105,7 @@ export class Hud {
   /* called every animation frame */
   frame() {
     const s = G.s;
-    if (s.day !== this._day) { this._day = s.day; this.updateClock(); if (s.day % 3 === 0) this.updateRes(); if (s.day % 5 === 0) { refreshPanel(); refreshInspector(); } }
+    if (s.day !== this._day) { this._day = s.day; this.updateClock(); if (s.day % 3 === 0) this.updateRes(); if (s.day % 5 === 0) { refreshPanel(); refreshInspector(); } this.tracker.update(); if (s.day % 2 === 0) this.guide.update(); }
     // toasts from the simulation
     if ((s.toastSeq || 0) > this.seenToast) {
       for (const t of s.toasts) if (t.id > this.seenToast) toast(t.text, t.kind, t.focus ? () => this.focus(t.focus) : null);
@@ -107,21 +120,34 @@ export class Hud {
     const sel = this.w3.selection;
     if (sel && ((sel.type === "army" && !AR(sel.id)) || (sel.type === "fleet" && !FL(sel.id)))) this.select(null);
   }
-  onSim(what) {
+  onSim(what, data) {
     if (what === "realm" || what === "borders" || what === "rank") { this.refresh(); refreshPanel(); }
     if (what === "navalReport" && G.s.lastNaval) { const n = G.s.lastNaval; toast(`Sea battle: ${n.winnerName} defeats ${n.loserName}. Ships lost ${n.lostA}/${n.lostB}${n.prizes ? `, ${n.prizes} taken as prizes` : ""}.`, n.playerWon ? "good" : "bad"); }
     if (what === "battle") this._battleFx = true;
+    if (what === "quest") { this.tracker.update(true); this.guide.update(); }
+    if (what === "activity" && G.s) { this.select(null); if (G.s.pendingBattle) return; if (window.__sov) { const d = data; if (d && d.act === "hunt") huntDialog({ poi: d.poi }); else if (d && d.act === "fish") fishDialog(null); } }
+    if (what === "questOffer") { const d = data; const p = d && poi(d.poi); if (p) offerQuestFrom(p); }
+  }
+  findRuler() {
+    const p = rulerPos();
+    if (!p) { toast("Your ruler has no home and no army.", "bad"); return; }
+    if (p.army) this.focus(p.army.fleet != null ? { fleet: p.army.fleet } : { army: p.army.id });
+    else this.focus({ sid: p.sid });
   }
 
   /* ---------- selection & orders ---------- */
   select(obj) {
     this.w3.selection = obj;
+    if (obj && obj.type === "settlement" && G.s.guide) G.s.guide.select = true;
     if (obj) inspect(obj, this); else closeInspector();
+    this.guide.update();
   }
   focus(f) {
     if (f.sid != null) { const st = ST(f.sid); this.w3.lookAt(st.x + 0.5, st.y + 0.5, 22); this.select({ type: "settlement", id: st.id }); }
     else if (f.army != null) { const a = AR(f.army); if (a) { this.w3.lookAt(a.x, a.y, 20); this.select({ type: "army", id: a.id }); } }
     else if (f.fleet != null) { const fl = FL(f.fleet); if (fl) { this.w3.lookAt(fl.x, fl.y, 22); this.select({ type: "fleet", id: fl.id }); } }
+    else if (f.poi != null) { const p = poi(f.poi); if (p) { this.w3.lookAt(p.x, p.y, 20); this.select({ type: "poi", id: p.id }); } }
+    else if (f.caravan != null) { const c = CV(f.caravan); if (c) { this.w3.lookAt(c.x, c.y, 18); this.select({ type: "caravan", id: c.id }); } }
     else if (f.x != null) this.w3.lookAt(f.x, f.y, 22);
   }
   onClick(hit) {
@@ -158,9 +184,11 @@ export class Hud {
     if (!hit || !hit.obj || this.modalOpen) { showTip(null); return; }
     const o = hit.obj;
     let html = "";
-    if (o.type === "settlement") { const st = ST(o.id); html = `<b>${st.name}</b> · ${st.type}<br>${kname(ctrl(st))}${st.occ != null ? ` (occupied, owner ${kname(st.owner)})` : ""}<br>Population ${num(st.pop)}`; }
+    if (o.type === "settlement") { const st = ST(o.id); const pk = G.s.player.kid, c = ctrl(st); const rel = c === pk ? "your realm" : hostile(pk, c) ? "⚔ at war with you" : K(pk).allies.includes(c) ? "allied" : "neutral"; html = `<b>${st.name}</b> · ${st.type}${K(c).capital === st.id ? " · capital" : ""}<br>${kname(c)} (${rel})${st.occ != null ? ` · occupied, owner ${kname(st.owner)}` : ""}<br>Population ${num(st.pop)}<br><i>Click for details and things to do</i>`; }
     else if (o.type === "army") { const a = AR(o.id); if (a) { const est = estimate(armySize(a), isPlayer(a.kingdom) || a.seen); html = `<b>${a.name}</b><br>${kname(a.kingdom)} · ${est.text} men`; } }
     else if (o.type === "fleet") { const f = FL(o.id); if (f) html = `<b>${f.name}</b><br>${kname(f.kingdom)} · ${fleetSize(f)} ships`; }
+    else if (o.type === "poi") { const p = poi(o.id); if (p) { const T = POI_TYPES[p.type]; html = `<b>${T.icon} ${p.name}</b><br>${T.name}${p.type === "bandits" ? (bandOf(p) ? " · dangerous" : " · cleared") : ""}<br><i>Click to see what you can do here</i>`; } }
+    else if (o.type === "caravan") { const c = CV(o.id); if (c) html = `<b>${c.kind === "peddler" ? "🎒 " + c.master + ", peddler" : "🐂 " + c.master + "'s caravan"}</b><br>${kname(c.kid)} · to ${ST(c.to)?.name || "?"}<br><i>Click to trade</i>`; }
     const sel = this.w3.selection;
     if (sel && (sel.type === "army" || sel.type === "fleet")) html += `<br><i>Right-click to order</i>`;
     showTip(html, e.clientX, e.clientY);
@@ -170,6 +198,7 @@ export class Hud {
   labels() {
     const s = G.s, out = [], pk = s.player.kid, d = this.w3.cam.dist;
     for (const st of s.settlements) {
+      if (!knownSettlement(st)) continue;
       const spot = this.w3.townSpots[st.id];
       const k = K(ctrl(st));
       const cap = k.capital === st.id;
@@ -191,6 +220,29 @@ export class Hud {
         html: `<span class="unitchip${a.path && a.pathI < a.path.length - 1 ? " moving" : ""}" style="--kc:${k.color}">${a.siegeId != null ? "⛺" : "⚔"} ${est.text}</span>`,
       });
     }
+    // sites, caravans, quest targets and the ruler's own position
+    const qpois = new Set(activeQuests().map((q) => q.poi).filter((x) => x != null));
+    for (const p of s.pois || []) {
+      if (!p.found || p.hidden) continue;
+      const T = POI_TYPES[p.type];
+      const cleared = (p.type === "bandits" && !bandOf(p)) || (p.type === "den" && p.cleared);
+      out.push({ key: "p" + p.id, x: p.x, y: this.w3.groundAt(p.x, p.y) + 0.65, z: p.y, maxDist: qpois.has(p.id) ? 200 : 75, obj: { type: "poi", id: p.id },
+        cls: "poi" + (p.type === "bandits" && !cleared ? " danger" : "") + (cleared ? " cleared" : "") + (qpois.has(p.id) ? " quest" : ""),
+        html: `<span class="pchip">${qpois.has(p.id) ? '<i class="qm">!</i>' : ""}${T.icon}${d < 70 ? " " + p.name : ""}${cleared ? " ✔" : ""}</span>` });
+    }
+    for (const c of s.caravans || []) {
+      if (!c.seen) continue;
+      out.push({ key: "c" + c.id, x: c.x, y: this.w3.groundAt(c.x, c.y) + 0.5, z: c.y, maxDist: c.escort != null ? 120 : 45, obj: { type: "caravan", id: c.id },
+        cls: "caravan" + (c.state === "attacked" ? " danger" : "") + (c.escort != null ? " quest" : ""), html: `<span class="pchip">${c.state === "attacked" ? "🔥" : c.kind === "peddler" ? "🎒" : "🐂"}${d < 40 ? " " + c.master : ""}</span>` });
+    }
+    for (const q of activeQuests()) {
+      if (q.poi != null) continue;
+      const t = questTarget(q);
+      if (!t || (q.type === "escort")) continue;
+      out.push({ key: "q" + q.id, x: t.x, y: this.w3.groundAt(t.x, t.y) + 1.5, z: t.y, maxDist: 400, obj: t.sid != null ? { type: "settlement", id: t.sid } : null, cls: "qmark", html: `<span class="qpin" title="${q.title}">!</span>` });
+    }
+    const rp = rulerPos();
+    if (rp) out.push({ key: "me", x: rp.x, y: this.w3.groundAt(rp.x, rp.y) + (rp.army ? 1.15 : 1.9), z: rp.y, maxDist: 1000, obj: rp.army ? { type: "army", id: rp.army.id } : { type: "settlement", id: rp.sid }, cls: "me", html: `<span class="mepin" style="--kc:${K(pk).color}">👑<b>${PC().name}</b></span>` });
     for (const f of s.fleets) {
       if (!(f.seen || f.kingdom === pk)) continue;
       const k = K(f.kingdom), mine = f.kingdom === pk, foe = hostile(pk, f.kingdom);
@@ -215,6 +267,9 @@ export class Hud {
     else if (e.key === "Tab") { e.preventDefault(); this.cycleArmies(); }
     else if (e.key === "h" || e.key === "H") { const k = PK(); if (k.capital != null) this.focus({ sid: k.capital }); }
     else if (e.key === "l" || e.key === "L") { this.w3.labelsOn = !this.w3.labelsOn; }
+    else if (e.key === "/" || (e.key === "f" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); openSearch(); }
+    else if (e.key === "j" || e.key === "J") { currentPanel() === "journal" ? closePanel() : openPanel("journal"); }
+    else if (e.key === "f" || e.key === "F") this.findRuler();
   }
   cycleArmies() {
     const mine = G.s.armies.filter((a) => isPlayer(a.kingdom));
@@ -234,9 +289,9 @@ export class Hud {
     try { text = e.text(p.ctx); } catch (err) { console.error(err); G.s.events.pending.shift(); this.modalOpen = false; return; }
     const m = modal(h("div", {},
       h("div.event-cat", {}, e.cat),
-      h("div.event-art", {}, e.icon || "📜"),
+      h("div.event-art", {}, (typeof e.icon === "function" ? e.icon(p.ctx) : e.icon) || "📜"),
       h("div.event-text", {}, text),
-      h("div.event-opts", {}, e.options.map((o, i) => {
+      h("div.event-opts", {}, eventOptions(e, p.ctx).map((o, i) => {
         const allowed = !o.ok || o.ok(p.ctx);
         const b = h("button.opt", { type: "button", disabled: !allowed, onclick: () => {
           const out = resolveEvent(i);
@@ -245,7 +300,7 @@ export class Hud {
           this.refresh();
         } }, o.t, o.tip ? h("small", {}, o.tip) : null);
         return b;
-      }))), { title: e.title, close: false, onclose: () => { this.modalOpen = false; } });
+      }))), { title: typeof e.title === "function" ? e.title(p.ctx) : e.title, close: false, onclose: () => { this.modalOpen = false; } });
   }
   battlePrompt() {
     const s = G.s, p = s.pendingBattle;
@@ -321,6 +376,8 @@ export function armyOrder(a, hit) {
       return orderMove(a, land.x, land.y, { type: "embark", fleet: f.id }) || void toast(`${a.name} marches to board ${f.name}.`);
     }
   }
+  if (o && o.type === "poi") { const p = poi(o.id); if (p) return orderMove(a, p.x, p.y, { type: "visit", label: p.name, poi: p.id }) || void toast(`${a.name} sets out for ${p.name}.`); }
+  if (o && o.type === "caravan") { const c = CV(o.id); if (c) return orderMove(a, c.x, c.y, { type: "move" }) || void toast(`${a.name} rides to meet the caravan.`); }
   if (hit.water) return "Armies can't walk on water: embark them on a fleet (right-click one of your fleets).";
   return orderMove(a, hit.x, hit.z, { type: "move" });
 }
