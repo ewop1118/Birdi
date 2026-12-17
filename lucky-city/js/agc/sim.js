@@ -29,7 +29,7 @@
 
   /* ================= Match setup ================= */
   function create(opts) {
-    const world = opts.world, def = opts.map, N = world.N, S = N / 1024; // S scales distances on small test maps
+    const world = opts.world, def = opts.map, N = world.N, S = N / (def.size || 1024); // S scales distances on small test maps
     const seed = opts.seed >>> 0 || 1;
     const rnd = rng(seed);
     const rank = opts.rank || 0;
@@ -55,11 +55,11 @@
     start("red", ["armor", "armor", "recon", "recon", "transport", "support"].concat(rank >= 3 ? ["armor"] : []).concat(rank >= 4 ? ["defense"] : []));
     // enemy air: fighters by rank, plus friendly wingmen
     const redFighters = Math.min(5, 2 + Math.floor(rank / 2));
-    for (let i = 0; i < redFighters; i++) spawnAircraft(M, "red", redFighterDef(M), { role: "fighter", name: "Red " + (i + 1) });
-    spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: "Red Bomber" });
-    spawnAircraft(M, "blue", AGC.aircraft("kestrel"), { role: "fighter", name: "Wingman", wing: true });
+    for (let i = 0; i < redFighters; i++) spawnAircraft(M, "red", redFighterDef(M), { role: "fighter", name: callsign(M, "red", "fighter") });
+    spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: callsign(M, "red", "attack") });
+    spawnAircraft(M, "blue", AGC.aircraft("kestrel"), { role: "fighter", name: callsign(M, "blue", "fighter"), wing: true });
     // red base air defense
-    M.flak = [{ team: "red", x: world.fields.red.x, y: world.fields.red.y, r: 90 * S, cd: 0 }, { team: "blue", x: world.fields.blue.x, y: world.fields.blue.y, r: 90 * S, cd: 0 }];
+    M.flak = flakSites(M);
     // objectives: always open with a push for the line, then three different operations
     const pool = ["escort", "airfield", "supply", "recon", "protect", "skies"];
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
@@ -71,18 +71,27 @@
     note(M, "Battle begins on " + def.name + ". Enemy commander: " + personality + ".", "info");
     return M;
   }
+  const flakSites = (M) => Object.values(M.world.fields).map((f) => ({ team: f.team, x: f.x, y: f.y, r: 90 * M.S, cd: 0 }));
   function redFighterDef(M) {
     const pool = M.rank >= 5 ? ["kestrel", "swiftlet", "vantor"] : M.rank >= 2 ? ["kestrel", "swiftlet"] : ["kestrel"];
     return AGC.aircraft(pool[Math.floor(M.rnd() * pool.length)]);
   }
 
+  /** AI pilots fly under callsigns (always shown as bots on the scoreboard). */
+  const CALLSIGNS = { blue: { fighter: "Falcon", attack: "Hammer" }, red: { fighter: "Raven", attack: "Anvil" } };
+  function callsign(M, team, role) {
+    M.cs = M.cs || {};
+    const pre = (CALLSIGNS[team] || CALLSIGNS.red)[role] || "Raven";
+    M.cs[pre] = (M.cs[pre] || (team === "blue" && pre === "Falcon" ? 1 : 0)) + 1;
+    return pre + " " + M.cs[pre];
+  }
   function spawnAircraft(M, team, def, o) {
     o = o || {};
-    const f = M.world.fields[team], N = M.N;
+    const f = (o.field && M.world.fields[o.field] && M.world.fields[o.field].team === team ? M.world.fields[o.field] : null) || M.world.fields[team], N = M.N;
     const toward = Math.atan2(N / 2 - f.y, N / 2 - f.x);
     const off = (M.rnd() - 0.5) * 40 * M.S;
     const a = {
-      id: M.seq++, team, def, isPlayer: !!o.isPlayer, role: o.role || "fighter", name: o.name || def.name, wing: !!o.wing,
+      id: M.seq++, team, def, isPlayer: !!o.isPlayer, human: !!o.human, pid: o.pid || null, role: o.role || "fighter", name: o.name || def.name, wing: !!o.wing,
       x: f.x + Math.cos(toward + 1.57) * off - Math.cos(toward) * 20 * M.S, y: f.y + Math.sin(toward + 1.57) * off - Math.sin(toward) * 20 * M.S,
       z: f.level + 70 + M.rnd() * 30, yaw: toward, pitch: 0.05, roll: 0, speed: def.cruise, throttle: 0.7,
       hp: def.hp, alive: true, downT: 0, respawn: 0, gunCd: 0, heat: 0, over: false, ord: def.ord.count, ordT: 0, ordCd: 0,
@@ -116,7 +125,9 @@
   function score(M, n) { M.stats.score += n; }
 
   /* ================= Flight ================= */
-  function fly(M, a, dt) {
+  function fly(M, a, dt) { flyMove(M, a, dt); flyWeapons(M, a, dt); }
+  /** Movement only. On a multiplayer client (M.client) the ground never destroys an aircraft: the server decides. */
+  function flyMove(M, a, dt) {
     const d = a.def, c = a.ctrl, w = M.world;
     a.throttle += clamp(c.throttle - a.throttle, -dt * 0.7, dt * 0.7);
     const dmgMul = a.hp < d.hp * 0.35 ? 0.82 : 1; // a damaged aircraft handles worse
@@ -150,7 +161,7 @@
     const N = M.N, m = 0.04 * N;
     const out = a.x < m || a.y < m || a.x > N - m || a.y > N - m;
     a.outT = out ? a.outT + dt : 0;
-    if (out && (!a.isPlayer || a.outT > 6 || a.x < 0 || a.y < 0 || a.x > N || a.y > N)) {
+    if (out && (!(a.isPlayer || a.human) || a.outT > 6 || a.x < 0 || a.y < 0 || a.x > N || a.y > N)) {
       const back = Math.atan2(N / 2 - a.y, N / 2 - a.x), e = wrap(back - a.yaw);
       a.yaw = wrap(a.yaw + clamp(e, -1, 1) * 0.9 * dt);
       a.roll += (Math.sign(e) * 0.8 - a.roll) * Math.min(1, 2 * dt);
@@ -158,9 +169,14 @@
     // the ground
     const gh = w.heightAt(a.x, a.y);
     a.agl = a.z - gh;
-    if (a.agl < 0.8) crash(M, a);
+    if (a.agl < 0.8) { if (M.client) { a.z = gh + 0.8; a.agl = 0.8; a.pitch = Math.max(a.pitch, 0.1); } else crash(M, a); }
     // smoke from a damaged aircraft
     if (a.hp < d.hp * 0.4 && M.rnd() < dt * 12) fx(M, "smoke", a.x - a.vx * 0.1, a.y - a.vy * 0.1, a.z, 1 + (1 - a.hp / d.hp), 2.2);
+  }
+  /** Guns and ordnance: cooldowns, heat, firing and the rack refilling. */
+  function flyWeapons(M, a, dt) {
+    const d = a.def, c = a.ctrl;
+    if (!a.alive) return;
     // guns
     a.gunCd -= dt; a.ordCd -= dt;
     if (a.over) { a.heat -= dt * 0.35; if (a.heat < 0.35) a.over = false; }
@@ -179,7 +195,7 @@
   }
   function fwd(a) { return [Math.cos(a.pitch) * Math.cos(a.yaw), Math.cos(a.pitch) * Math.sin(a.yaw), Math.sin(a.pitch)]; }
   function shoot(M, a, g) {
-    const f = fwd(a), sp = g.spread * (a.isPlayer ? 1 : 1.6 - M.skill);
+    const f = fwd(a), sp = g.spread * (a.isPlayer || a.human ? 1 : 1.6 - M.skill);
     const jx = (M.rnd() - 0.5) * sp, jy = (M.rnd() - 0.5) * sp, jz = (M.rnd() - 0.5) * sp;
     const v = a.speed + g.speed;
     M.shots.push({ kind: "bullet", team: a.team, owner: a, x: a.x + f[0] * 2, y: a.y + f[1] * 2, z: a.z + f[2] * 2, vx: (f[0] + jx) * v, vy: (f[1] + jy) * v, vz: (f[2] + jz) * v, life: g.life, dmg: g.dmg, t: 0 });
@@ -196,19 +212,23 @@
     const z = ["engine", "wingL", "wingR", "tail"][Math.floor(M.rnd() * 4)];
     a.zones[z] = Math.min(3, a.zones[z] + dmg / (a.def.hp * 0.25));
     if (by && by.isPlayer) { M.stats.hits++; M.lastHit = M.t; }
+    if (by && by.human && by.team !== a.team) { by.st.hits++; by.lastHit = M.t; }
     if (a.hp <= 0) shotDown(M, a, by);
   }
   function shotDown(M, a, by) {
-    a.hp = 0; a.downT = M.t; a.ctrl.fire = false;
+    a.hp = 0; a.downT = M.t; a.ctrl.fire = false; a.deaths = (a.deaths || 0) + 1;
     fx(M, "flash", a.x, a.y, a.z, 3, 0.5); fx(M, "puff", a.x, a.y, a.z, 3, 2.5);
     fx(M, "chute", a.x, a.y, a.z - 2, 1, 9, { vz: -1.2 });
     const credit = by && by.team !== a.team ? by : null;
     if (credit) {
       credit.kills++;
       if (credit.isPlayer) { M.stats.kills++; score(M, 100); }
+      if (credit.human) { credit.st.kills++; credit.st.score += 100; }
+      if (M.mp) M.airKills[credit.team] = (M.airKills[credit.team] || 0) + 1;
       feed(M, credit.name + " shot down " + a.name + ". The pilot bailed out.", credit.team);
     } else feed(M, a.name + " went down. The pilot bailed out.", a.team === "blue" ? "red" : "blue");
-    M.strength[a.team] = Math.max(0, M.strength[a.team] - (a.isPlayer ? 30 : 20));
+    M.strength[a.team] = Math.max(0, M.strength[a.team] - (a.isPlayer || a.human ? 30 : 20));
+    if (a.human) a.st.deaths++;
     if (M.op && M.op.type === "skies" && a.team === "red") M.op.count++;
     if (a.isPlayer) { M.stats.deaths++; note(M, "Aircraft lost. You bailed out safely; a fresh aircraft is being prepared.", "bad"); }
   }
@@ -234,7 +254,7 @@
         for (const a of M.aircraft) {
           if (!a.alive || a.downT || a.team === s.team) continue;
           if (Math.abs(a.x - s.x) > 30 || Math.abs(a.y - s.y) > 30) continue;
-          const r = (s.kind === "flak" ? 4 : 1.9) * a.def.wing;
+          const r = (s.kind === "flak" ? 4 : 1.9) * a.def.wing * (s.owner && s.owner.human ? 1.3 : 1);
           if (segHit(px, py, pz, s.x, s.y, s.z, a.x, a.y, a.z, r)) {
             damageAircraft(M, a, s.kind === "rocket" ? s.dmg * 0.6 : s.dmg, s.owner);
             fx(M, "spark", a.x, a.y, a.z, 1, 0.25);
@@ -288,6 +308,7 @@
       M.strength[u.team] = Math.max(0, M.strength[u.team] - (u.cls === "armor" ? 15 : 10));
       const air = by && by.def && by.def.gun;
       if (air && by.isPlayer) { M.stats.groundKills++; score(M, 40); }
+      if (air && by.human && by.team !== u.team) { by.st.groundKills++; by.st.score += 40; }
       feed(M, (u.team === "blue" ? "Our " : "Enemy ") + u.def.short.toLowerCase() + " unit was knocked out" + (air ? " from the air" : "") + ".", u.team === "blue" ? "red" : "blue");
     }
   }
@@ -314,7 +335,7 @@
     return { x: o.x, y: o.y }; // hold, regroup, escort
   }
   function visibleTo(M, team, u) {
-    if (u.team === team) return true;
+    if (u.team === team || M.client) return true;
     if (team === "blue") return M.t - u.seenT < 4 || M.t < M.revealUntil;
     return M.t - u.redSeenT < 4;
   }
@@ -329,7 +350,8 @@
       }
     });
     const p = M.player;
-    if (p.alive && !p.downT) live.forEach((v) => { if (v.team === "red" && Math.hypot(v.x - p.x, v.y - p.y) < 85 * S) v.seenT = M.t; });
+    if (p && p.alive && !p.downT) live.forEach((v) => { if (v.team === "red" && Math.hypot(v.x - p.x, v.y - p.y) < 85 * S) v.seenT = M.t; });
+    if (M.mp) M.aircraft.forEach((a) => { if (a.human && a.alive && !a.downT && a.team === "blue") live.forEach((v) => { if (v.team === "red" && Math.hypot(v.x - a.x, v.y - a.y) < 85 * S) v.seenT = M.t; }); });
     M.aircraft.forEach((a) => { if (a.team === "red" && a.alive) live.forEach((v) => { if (v.team === "blue" && Math.hypot(v.x - a.x, v.y - a.y) < 70 * S) v.redSeenT = M.t; }); });
 
     for (const u of live) {
@@ -439,6 +461,13 @@
         const w = u.cls === "transport" ? 2 : u.cls === "recon" ? 1.5 : 1;
         if (u.team === "blue") b += w; else r += w;
       }
+      // multiplayer: pilots flying low over a point (under 90 m) count toward its capture
+      p.fly = null;
+      if (M.mp) for (const a of M.aircraft) {
+        if (!a.human || !a.alive || a.downT || a.agl > 9 || Math.hypot(a.x - p.x, a.y - p.y) > p.r * 1.3) continue;
+        if (a.team === "blue") b += 1; else r += 1;
+        (p.fly = p.fly || []).push(a);
+      }
       p.contested = b > 0 && r > 0;
       p.present = { blue: b, red: r };
       if (p.contested || (!b && !r)) return;
@@ -454,6 +483,12 @@
   const nameOf = (p) => (p.kind === "point" ? "Point " + p.id : p.kind === "airfield" ? "Our airfield" : "Supply cache " + p.id.slice(1));
   function capture(M, p, team) {
     p.owner = team;
+    if (M.mp) {
+      (p.fly || []).forEach((a) => { if (a.team === team) { a.st.captures++; a.st.score += 50; } });
+      M.capT = M.capT || []; M.capT.push({ t: M.t, id: p.id, team, by: (p.fly || []).filter((a) => a.team === team).map((a) => a.pid) });
+      feed(M, nameOf(p) + " captured by " + (team === "blue" ? "Blue" : "Red") + ".", team);
+      return;
+    }
     if (team === "blue") { if (p.kind !== "airfield") { M.stats.captures++; score(M, 50); } note(M, nameOf(p) + " captured.", "good"); }
     else note(M, nameOf(p) + " was captured by the enemy.", "bad");
     feed(M, nameOf(p) + (team === "blue" ? " is ours." : " fell to the enemy."), team);
@@ -501,7 +536,7 @@
     if (def.air) {
       if (M.aircraft.filter((a) => a.team === team && a.alive && !a.isPlayer && a.wing).length >= 3) return { ok: false, reason: "Three air wings are already flying." };
       M.cp[team] -= def.deploy;
-      spawnAircraft(M, team, AGC.aircraft(team === "blue" ? "kestrel" : "kestrel"), { role: "fighter", name: team === "blue" ? "Air wing " + (M.seq % 9 + 1) : "Red wing", wing: true });
+      spawnAircraft(M, team, AGC.aircraft(team === "blue" ? "kestrel" : "kestrel"), { role: "fighter", name: callsign(M, team, "fighter"), wing: true });
     } else {
       if (M.units.filter((u) => u.alive && u.team === team).length >= 16) return { ok: false, reason: "Your army is at full strength (16 units)." };
       M.cp[team] -= def.deploy;
@@ -517,17 +552,28 @@
     M.cmdT -= dt;
     if (M.cmdT > 0) return;
     M.cmdT = 10 + M.rnd() * 5;
-    const reds = M.units.filter((u) => u.alive && u.team === "red" && !u.tag);
+    if (M.mp) { commanderFor(M, "red", M.personality); commanderFor(M, "blue", M.personalityBlue); return; }
+    commanderFor(M, "red", M.personality);
+    // our HQ sends reinforcements on its own while auto-reinforce is on (the player can switch it off)
+    if (M.autoDeploy) {
+      const nb = M.units.filter((u) => u.alive && u.team === "blue").length;
+      const pick = ["armor", "recon", "armor", "transport"].concat(M.allowed.support ? ["support"] : []).concat(M.allowed.defense ? ["defense"] : []);
+      if (nb < 8 && M.cp.blue >= 150) deploy(M, pick[Math.floor(M.rnd() * pick.length)], "blue");
+    }
+  }
+  /** An AI commander: orders for one side's ground army by personality, and reinforcements. */
+  function commanderFor(M, team, personality) {
+    const reds = M.units.filter((u) => u.alive && u.team === team && !u.tag);
     const pts = M.points.filter((p) => p.kind === "point");
-    const notOurs = pts.filter((p) => p.owner !== "red" || p.contested);
+    const notOurs = pts.filter((p) => p.owner !== team || p.contested);
     const byDist = (list, from) => list.slice().sort((a, b) => dist2(a, from) - dist2(b, from));
-    const rb = M.world.bases.red;
+    const rb = M.world.bases[team];
     reds.forEach((u, i) => {
       if (u.order.type === "hunt" && M.units.some((x) => x.id === u.order.unit && x.alive)) return;
       let o;
-      if (M.personality === "aggressive") o = notOurs.length ? { type: "capture", point: byDist(notOurs, u)[i % 2 === 0 ? 0 : Math.min(1, notOurs.length - 1)].id } : { type: "advance" };
-      else if (M.personality === "defensive") {
-        const mine = pts.filter((p) => p.owner === "red");
+      if (personality === "aggressive") o = notOurs.length ? { type: "capture", point: byDist(notOurs, u)[i % 2 === 0 ? 0 : Math.min(1, notOurs.length - 1)].id } : { type: "advance" };
+      else if (personality === "defensive") {
+        const mine = pts.filter((p) => p.owner === team);
         o = mine.length && i % 3 !== 0 ? { type: "defend", point: byDist(mine, rb)[i % mine.length].id } : notOurs.length ? { type: "capture", point: byDist(notOurs, rb)[0].id } : { type: "advance" };
       } else { // flanking: two groups go wide
         const sorted = notOurs.slice().sort((a, b) => (a.x - a.y) - (b.x - b.y));
@@ -538,15 +584,9 @@
       if (u.order.type !== o.type || u.order.point !== o.point || u.order.unit !== o.unit) order(M, u, o);
     });
     // reinforcements: keep an army in the field, mostly armor
-    const n = M.units.filter((u) => u.alive && u.team === "red").length;
+    const n = M.units.filter((u) => u.alive && u.team === team).length;
     const want = n < 6 ? "armor" : M.rnd() < 0.3 ? "recon" : M.rnd() < 0.5 ? "armor" : M.rank >= 4 && M.rnd() < 0.4 ? "defense" : "transport";
-    if (n < Math.min(15, 9 + M.rank)) deploy(M, want, "red");
-    // our HQ sends reinforcements on its own while auto-reinforce is on (the player can switch it off)
-    if (M.autoDeploy) {
-      const nb = M.units.filter((u) => u.alive && u.team === "blue").length;
-      const pick = ["armor", "recon", "armor", "transport"].concat(M.allowed.support ? ["support"] : []).concat(M.allowed.defense ? ["defense"] : []);
-      if (nb < 8 && M.cp.blue >= 150) deploy(M, pick[Math.floor(M.rnd() * pick.length)], "blue");
-    }
+    if (n < Math.min(15, 9 + M.rank)) deploy(M, want, team);
   }
 
   /* ================= AI pilots ================= */
@@ -583,7 +623,7 @@
     if (ai.t <= 0 || !ai.target || !ai.target.alive || ai.target.downT || holding(M, ai.target)) {
       ai.t = 3 + M.rnd() * 3;
       let best = null, bd = Infinity;
-      enemies.forEach((e) => { if (holding(M, e)) return; let d = Math.hypot(e.x - a.x, e.y - a.y); if (e.isPlayer) d *= 0.75 - M.skill * 0.2; if (e.role === "attack") d *= 0.8; if (d < bd) { bd = d; best = e; } });
+      enemies.forEach((e) => { if (holding(M, e)) return; let d = Math.hypot(e.x - a.x, e.y - a.y); if (e.isPlayer || e.human) d *= 0.75 - M.skill * 0.2; if (e.role === "attack") d *= 0.8; if (d < bd) { bd = d; best = e; } });
       ai.target = bd < 650 * S ? best : null;
     }
     const t = ai.target;
@@ -659,15 +699,15 @@
       const mid = { x: (w.bases.blue.x + dest.x) / 2, y: (w.bases.blue.y + dest.y) / 2 };
       const amb = w.nodes.slice().sort((a, b) => dist2(a, mid) - dist2(b, mid))[0];
       for (let i = 0; i < 2; i++) { const r = spawnUnit(M, "red", i ? "recon" : "armor", { x: amb.x + 15 * S, y: amb.y - 10 * S, tag: "ambush" }); const c = M.units.find((x) => x.tag === "escort" && x.alive); if (r && c) order(M, r, { type: "hunt", unit: c.id }); }
-      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: "Red Bomber" });
+      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: callsign(M, "red", "attack") });
       op.text = "Get at least one transport to the supply depot. Enemy ambush expected.";
     } else if (type === "airfield") {
       const f = w.fields.blue;
       op.zone = { id: "AF", kind: "airfield", x: f.x, y: f.y, r: 26 * S, owner: "blue", prog: 100, contested: false };
       M.points.push(op.zone); op.dur = 150;
       for (let i = 0; i < 3; i++) { const r = spawnUnit(M, "red", i === 0 ? "armor" : "recon", { x: M.N / 2 + (rnd() - 0.5) * 40 * S, y: M.N / 2 + (rnd() - 0.5) * 40 * S, tag: "assault" }); order(M, r, { type: "attack", x: f.x, y: f.y }); }
-      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: "Red Bomber" });
-      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: "Red Bomber" });
+      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: callsign(M, "red", "attack") });
+      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: callsign(M, "red", "attack") });
       op.text = "An assault is heading for our airfield. Don't let it be captured for 2½ minutes.";
     } else if (type === "supply") {
       op.need = 2; op.dur = 210;
@@ -682,7 +722,7 @@
       const at = { x: p.x - 18 * S, y: p.y + 10 * S };
       for (let i = 0; i < 2; i++) { const u = spawnUnit(M, "blue", "armor", { x: at.x + i * 5 * S, y: at.y, tag: "protect" }); u.hp = u.maxHp * 0.45; order(M, u, { type: "hold" }); }
       for (let i = 0; i < 3; i++) { const r = spawnUnit(M, "red", i ? "recon" : "armor", { x: at.x + 70 * S, y: at.y - 50 * S, tag: "hunter" }); const c = M.units.find((x) => x.tag === "protect" && x.alive); if (r && c) order(M, r, { type: "hunt", unit: c.id }); }
-      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: "Red Bomber" });
+      spawnAircraft(M, "red", AGC.aircraft("halberd"), { role: "attack", name: callsign(M, "red", "attack") });
       op.dur = 120; op.at = at;
       op.text = "A damaged column is stranded. Keep at least one of its two units alive for 2 minutes. Support teams can repair it.";
     } else if (type === "skies") {
@@ -743,7 +783,7 @@
     M.t += dt;
     const p = M.player;
     // the player's aircraft: respawn after a short wait
-    if (!p.alive || p.downT) {
+    if (p && (!p.alive || p.downT)) {
       if (p.downT && M.t - p.downT > 2.5) p.alive = false;
       if (!p.alive) {
         p.respawn = p.respawn || M.t + 5;
@@ -752,6 +792,13 @@
     }
     M.aircraft.forEach((a) => {
       if (!a.alive) {
+        if (a.human) {
+          if (a.left) return;
+          // a pilot in multiplayer: back in the air 5 seconds later, at the airfield they picked
+          a.respawn = a.respawn || M.t + 5;
+          if (M.t >= a.respawn && M.strength[a.team] > 0) respawnAircraft(M, a);
+          return;
+        }
         if (!a.isPlayer && !a.gone) {
           // enemy fighters return after a while; friendly air wings don't
           if (a.wing) { a.gone = true; return; }
@@ -765,7 +812,12 @@
         a.ctrl.pitch = -0.6; a.ctrl.roll = 0.8; a.ctrl.throttle = 0; a.ctrl.fire = false; a.ctrl.drop = false;
         if (M.rnd() < dt * 20) fx(M, "smoke", a.x, a.y, a.z, 2.2, 2.6);
         fly(M, a, dt);
-        if (M.t - a.downT > 6) a.alive = false;
+        if (M.t - a.downT > (a.human ? 3 : 6)) a.alive = false;
+        return;
+      }
+      if (a.human) {
+        // its pilot flies it from their own device; while they are disconnected it circles over its airfield
+        if (a.lost) { autopilot(M, a); fly(M, a, dt); } else stepHuman(M, a, dt);
         return;
       }
       if (a.isPlayer) { if (M.view !== "air" || a.autopilot) autopilot(M, a); else M.stats.flightSecs += dt; }
@@ -777,12 +829,12 @@
     stepPoints(M, dt);
     stepEconomy(M, dt);
     stepCommander(M, dt);
-    stepOps(M, dt);
+    if (M.mp) stepEvents(M, dt); else stepOps(M, dt);
     // the record of what happened: drop old effects
     for (let i = M.fx.length - 1; i >= 0; i--) if (M.t - M.fx[i].t > M.fx[i].life) M.fx.splice(i, 1);
     if (M.units.length > 80) M.units = M.units.filter((u) => u.alive || M.t - u.deadT < 8);
     // the end
-    if (M.strength.blue <= 0 || M.strength.red <= 0 || M.t >= M.timeLimit) finish(M);
+    if (M.strength.blue <= 0 || M.strength.red <= 0 || M.t >= M.timeLimit) (M.mp ? finishMP : finish)(M);
   }
   /** While the player is looking at the tactical map, their aircraft circles safely on its own. */
   /** While the player commands from the map, their aircraft holds over the home airfield under
@@ -796,11 +848,12 @@
     steer(M, a, f.x + Math.cos(ang) * 60 * M.S, f.y + Math.sin(ang) * 60 * M.S, g + 90, { throttle: 0.6 });
   }
   function respawnAircraft(M, a) {
-    const fresh = spawnAircraft(M, a.team, a.def, { isPlayer: a.isPlayer, role: a.role, name: a.name });
-    const keep = { id: a.id, kills: a.kills };
+    const fresh = spawnAircraft(M, a.team, a.def, { isPlayer: a.isPlayer, human: a.human, pid: a.pid, role: a.role, name: a.name, field: a.spawnField });
+    const keep = { id: a.id, kills: a.kills, deaths: a.deaths || 0, st: a.st, spawnField: a.spawnField, look: a.look, lost: a.lost, life: (a.life || 0) + 1 };
     Object.assign(a, fresh, keep);
     M.aircraft.splice(M.aircraft.indexOf(fresh), 1);
     a.respawn = 0; a.alive = true; a.downT = 0; a.apx = null; a.apy = null;
+    if (a.human) { a.netT = M.t; a.netAt = null; }
     if (a.isPlayer) note(M, "New aircraft ready over the airfield.", "info");
   }
   function finish(M) {
@@ -813,6 +866,150 @@
     note(M, win ? "Victory!" : "Defeat.", win ? "good" : "bad");
   }
 
-  AGC.Sim = { create, step, command, deploy, order, spawnUnit, spawnAircraft, fly, fwd, visibleTo, finish, damageAircraft, damageUnit, startOp, MATCH_SECS, OP_NAMES, wrap };
+  /* ================= Multiplayer ================= */
+  /** A team match between real pilots (and optional AI pilots, always marked as bots). Both ground armies are
+      AI-commanded; pilots fight in the air, strike ground units and capture points by flying low over them.
+      opts.players: [{ pid, name, team, def, field, look }]. */
+  function createMP(opts) {
+    const world = opts.world, def = opts.map, N = world.N, S = N / (def.size || 1024);
+    const seed = opts.seed >>> 0 || 1, rnd = rng(seed);
+    const pers = ["aggressive", "defensive", "flanking"];
+    const M = {
+      id: opts.id || 1, map: def, world, N, S, t: 0, rnd, seed, rank: 3, mp: true, player: null,
+      personality: pers[Math.floor(rnd() * 3)], personalityBlue: pers[Math.floor(rnd() * 3)], skill: 0.62,
+      strength: { blue: START_STRENGTH, red: START_STRENGTH }, cp: { blue: 60, red: 60 },
+      aircraft: [], units: [], shots: [], fx: [], feed: [], notes: [], points: [], ops: [], op: null, revealUntil: 0,
+      stats: { kills: 0, groundKills: 0, deaths: 0, captures: 0, objectives: 0, objTotal: 0, recon: 0, deployed: 0, flightSecs: 0, score: 0, hits: 0 },
+      over: false, result: null, seq: 1, timeLimit: opts.timeLimit || 600, view: "air", autoDeploy: false,
+      allowed: { recon: 1, armor: 1, transport: 1, support: 1, defense: 1 }, airKills: { blue: 0, red: 0 }, event: null, events: [], evGap: 50,
+    };
+    world.points.forEach((p) => M.points.push({ id: p.id, kind: "point", x: p.x, y: p.y, r: 20 * S, owner: null, prog: 0, contested: false, node: p }));
+    world.supply.forEach((p) => M.points.push({ id: p.id, kind: "supply", x: p.x, y: p.y, r: 15 * S, owner: null, prog: 0, contested: false, node: p }));
+    (opts.players || []).forEach((pl) => addPilot(M, pl));
+    const army = ["armor", "armor", "recon", "recon", "transport", "support"];
+    ["blue", "red"].forEach((team) => army.forEach((c, i) => spawnUnit(M, team, c, { spread: i })));
+    const bots = opts.bots || { blue: 0, red: 0 };
+    ["blue", "red"].forEach((team) => {
+      for (let i = 0; i < (bots[team] || 0); i++) {
+        const role = i === 1 ? "attack" : "fighter";
+        spawnAircraft(M, team, AGC.aircraft(role === "attack" ? "halberd" : ["kestrel", "swiftlet"][i % 2]), { role, name: callsign(M, team, role), bot: true });
+      }
+    });
+    M.flak = flakSites(M);
+    M.units.forEach((u) => order(M, u, { type: "advance" }));
+    M.cmdT = 2;
+    note(M, "Battle begins on " + def.name + ". Capture points by flying low over them, or with your ground army.", "info");
+    return M;
+  }
+  function addPilot(M, pl) {
+    const a = spawnAircraft(M, pl.team, pl.def, { human: true, pid: pl.pid, name: pl.name, field: pl.field });
+    a.st = { kills: 0, deaths: 0, groundKills: 0, captures: 0, score: 0, hits: 0 };
+    a.spawnField = pl.field || pl.team; a.look = pl.look || null; a.netT = M.t;
+    return a;
+  }
+  /** A pilot's aircraft between their position reports: coast along the last velocity briefly, check the ground,
+      and run the guns and ordnance on the server. */
+  function stepHuman(M, a, dt) {
+    if (M.t - (a.netT || 0) < 0.3) { a.x += a.vx * dt; a.y += a.vy * dt; a.z += a.vz * dt; }
+    const gh = M.world.heightAt(a.x, a.y);
+    a.agl = a.z - gh;
+    if (a.agl < 0.6) { crash(M, a); return; }
+    if (a.hp < a.def.hp * 0.4 && M.rnd() < dt * 12) fx(M, "smoke", a.x, a.y, a.z, 1 + (1 - a.hp / a.def.hp), 2.2);
+    flyWeapons(M, a, dt);
+  }
+  /** Check a pilot's reported position against what their aircraft can do, then take it. Returns false (and
+      changes nothing) when it can't be right: too far since the last report, too fast, out of the world. */
+  function netPose(M, a, p, clientDt) {
+    if (!a.alive || a.downT || a.lost) return false;
+    const nums = [p.x, p.y, p.z, p.yaw, p.pitch, p.roll, p.speed, p.thr];
+    if (!nums.every((n) => typeof n === "number" && isFinite(n))) return false;
+    const N = M.N, d = a.def;
+    if (p.x < -0.1 * N || p.y < -0.1 * N || p.x > 1.1 * N || p.y > 1.1 * N || p.z > 430 || p.speed < 0 || p.speed > d.max * 1.32 + 1) return false;
+    const since = a.netT ? M.t - a.netT : 1;
+    const dtc = clamp(clientDt || since, 0, since + 1);
+    const allowed = (d.max * 1.32 + 2) * Math.max(since, dtc) + 8;
+    const ref = a.netAt || a;
+    if (Math.hypot(p.x - ref.x, p.y - ref.y, p.z - ref.z) > allowed) return false;
+    a.x = p.x; a.y = p.y; a.z = p.z; a.yaw = wrap(p.yaw); a.pitch = clamp(p.pitch, -1.4, 1.4); a.roll = clamp(p.roll, -1.6, 1.6);
+    a.speed = p.speed; a.throttle = clamp(p.thr, 0, 1); a.ctrl.throttle = a.throttle;
+    a.vx = Math.cos(a.pitch) * Math.cos(a.yaw) * a.speed; a.vy = Math.cos(a.pitch) * Math.sin(a.yaw) * a.speed; a.vz = Math.sin(a.pitch) * a.speed;
+    a.ctrl.fire = !!p.fire; a.ctrl.drop = !!p.drop;
+    a.netT = M.t; a.netAt = { x: a.x, y: a.y, z: a.z };
+    return true;
+  }
+
+  /** Shared map events, one at a time, open to both teams. */
+  const EVENTS = { drop: "Supply drop", skies: "Air superiority", convoy: "Convoy strike" };
+  function startEvent(M) {
+    const rnd = M.rnd, kinds = Object.keys(EVENTS);
+    const type = kinds[(M.events.length + Math.floor(rnd() * 3)) % kinds.length];
+    const ev = { type, name: EVENTS[type], t0: M.t, dur: 100, state: "active", text: "" };
+    if (type === "drop") {
+      const sp = M.points.filter((p) => p.kind === "supply"); const t = sp[Math.floor(rnd() * sp.length)];
+      ev.target = t.id; ev.x = t.x; ev.y = t.y;
+      ev.text = "A supply drop is landing at cache " + t.id.slice(1) + ". Whoever holds it when the timer runs out takes 120 strength from the other side.";
+    } else if (type === "skies") {
+      ev.dur = 120; ev.base = { blue: M.airKills.blue, red: M.airKills.red };
+      ev.text = "Air superiority: the team with more aircraft shot down in the next 2 minutes takes 120 strength from the other side.";
+    } else {
+      const team = rnd() < 0.5 ? "blue" : "red", other = team === "blue" ? "red" : "blue";
+      const dest = M.world.supply.slice().sort((a, b) => dist2(a, M.world.bases[other]) - dist2(b, M.world.bases[other]))[0];
+      ev.team = team; ev.dest = { x: dest.x, y: dest.y }; ev.dur = 150;
+      for (let i = 0; i < 2; i++) { const u = spawnUnit(M, team, "transport", { tag: "convoy", spread: i + 6 }); u.hp = u.maxHp = 160; order(M, u, { type: "escort", x: dest.x, y: dest.y }); }
+      ev.text = (team === "blue" ? "Blue" : "Red") + " is running a supply convoy to the forward depot. " + (team === "blue" ? "Red" : "Blue") + " pilots: stop it. Each side's prize is 120 strength.";
+    }
+    M.event = ev; M.events.push(ev);
+    note(M, "Map event: " + ev.name + ". " + ev.text, "objective");
+  }
+  function stepEvents(M, dt) {
+    const ev = M.event;
+    if (!ev || ev.state !== "active") {
+      M.evGap -= dt;
+      if (M.evGap <= 0 && M.t < M.timeLimit - 70) startEvent(M);
+      return;
+    }
+    const el = M.t - ev.t0, S = M.S;
+    let winner;
+    if (ev.type === "drop") { if (el >= ev.dur) winner = (pointById(M, ev.target) || {}).owner || "none"; }
+    else if (ev.type === "skies") {
+      ev.count = { blue: M.airKills.blue - ev.base.blue, red: M.airKills.red - ev.base.red };
+      if (el >= ev.dur) winner = ev.count.blue > ev.count.red ? "blue" : ev.count.red > ev.count.blue ? "red" : "none";
+    } else {
+      const cs = M.units.filter((u) => u.tag === "convoy");
+      if (cs.some((u) => u.alive && Math.hypot(u.x - ev.dest.x, u.y - ev.dest.y) < 14 * S)) winner = ev.team;
+      else if (!cs.some((u) => u.alive)) winner = ev.team === "blue" ? "red" : "blue";
+      else if (el >= ev.dur) winner = "none";
+    }
+    if (!winner) return;
+    ev.state = "done"; ev.winner = winner;
+    if (winner === "blue" || winner === "red") {
+      const loser = winner === "blue" ? "red" : "blue";
+      M.strength[loser] = Math.max(0, M.strength[loser] - 120);
+      M.aircraft.forEach((a) => { if (a.human && a.team === winner) a.st.score += 75; });
+      note(M, ev.name + " won by " + (winner === "blue" ? "Blue" : "Red") + ". " + (loser === "blue" ? "Blue" : "Red") + " loses 120 strength.", "objective");
+    } else note(M, ev.name + " ended with no winner.", "info");
+    if (ev.type === "convoy") M.units.forEach((u) => { if (u.tag === "convoy" && u.alive) { u.tag = null; order(M, u, { type: "advance" }); } });
+    M.evGap = 40;
+  }
+  function finishMP(M) {
+    M.over = true;
+    const s = M.strength, winner = s.blue > s.red ? "blue" : s.red > s.blue ? "red" : "draw";
+    const pilots = M.aircraft.filter((a) => a.human);
+    const team = (t) => ({
+      strength: Math.round(s[t]), points: M.points.filter((p) => p.kind === "point" && p.owner === t).length,
+      kills: pilots.filter((a) => a.team === t).reduce((n, a) => n + a.st.kills, 0), airKills: M.airKills[t],
+      captures: pilots.filter((a) => a.team === t).reduce((n, a) => n + a.st.captures, 0),
+      score: pilots.filter((a) => a.team === t).reduce((n, a) => n + a.st.score, 0),
+    });
+    M.result = {
+      mp: true, id: M.id, map: M.map.id, winner, secs: Math.round(M.t),
+      reason: s.red <= 0 ? "Red's strength was broken" : s.blue <= 0 ? "Blue's strength was broken" : "Time is up",
+      teams: { blue: team("blue"), red: team("red") },
+      players: pilots.map((a) => Object.assign({ pid: a.pid, name: a.name, team: a.team, ac: a.def.id, win: a.team === winner }, a.st, { score: a.st.score + (a.team === winner ? 200 : 0) })),
+    };
+    note(M, winner === "draw" ? "The battle ends in a draw." : (winner === "blue" ? "Blue" : "Red") + " wins the battle.", "info");
+  }
+
+  AGC.Sim = { create, createMP, addPilot, netPose, flyMove, flyWeapons, EVENTS, step, command, deploy, order, spawnUnit, spawnAircraft, fly, fwd, visibleTo, finish, damageAircraft, damageUnit, startOp, MATCH_SECS, OP_NAMES, wrap };
   if (typeof module !== "undefined" && module.exports) module.exports = AGC.Sim;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -30,7 +30,7 @@ It's plain HTML, CSS and vanilla JavaScript with no build step and no dependenci
 | **Holdings** | Vending machines ($500, at a school, mall, hotel, gym, office or train station), laundromats, car washes, restaurants, hotels, rental houses, short-term rentals, apartment buildings, warehouses, commercial units, office towers and shopping centers (multi-unit buildings lease unit by unit). Each has its own management page: restock, pricing, maintenance and breakdowns, upgrades and renovations, rent and tenants, nightly prices, interiors and reviews, seasons, mortgages with a minimum 20% down, appreciation, collecting profits and selling. Ownership levels run Beginner → Entrepreneur → Investor → Business Owner → Tycoon |
 | **My Empire** | An isometric, living map of Lucky City drawn on a canvas (no images or libraries). Six districts (Downtown, Shopping, University, Suburbs, Boardwalk, Industrial), each with its own look and economics. Every building you own stands on its saved lot and changes appearance with each upgrade. Click a dotted gold for-sale lot to construct something new (cheaper than buying one already open, but it takes city hours, and bigger buildings take longer), click a landmark to install vending machines, and click your own buildings to manage, upgrade, see finances or sell them. Drag, scroll or pinch to move and zoom. Cars, pedestrians going in and out of businesses, smoke, signs, the Ferris wheel and a day/night cycle with lit windows and street lights, plus seasons. The rest of the city fills in as your empire grows. Empire stats, district breakdown and growth charts sit in a side panel |
 | **City clock** | One in-game clock for the whole game, always in the top bar: 12-hour time, day of the week, date (day 1 is Monday, January 1, Year 1) and the part of the day (morning, afternoon, evening, night). Click it for a sky timeline, upcoming city events and speed controls (pause, 1×, 2×). The lobby shows a live City Clock card. Light, sky, windows, streetlights, neon, traffic and crowds on the My Empire map change smoothly through the day. Businesses keep opening hours (choose standard, extended or 24-hour where offered: more late customers, more wages), customers follow hourly and weekday rhythms, hotels and rentals show tonight's guests, the casino earns +25% XP on Night Owl hours (+50% on Friday and Saturday nights; odds never change), rush-hour and night shifts pay extra at the right time, the daily reward resets at city midnight and challenges run for a city week |
-| **Air & Ground Command** | A separate game mode (More → Air & Ground Command). Fly a fictional aircraft in third person over large generated maps (islands, mountain passes, a coastline) with clouds, airfields and capture points, and command an army on an overhead tactical map. 5 aircraft with their own handling (multirole, light dogfighter, heavy ground attacker, interceptor, experimental jet), 6 unit classes (recon, armor, transport, support, air support wing, defensive battery) and 7 commands (advance, hold, defend, capture, retreat, regroup, support). Every battle opens with a push for the line, then 3 of 6 objectives drawn at random (escort a convoy, defend the airfield, hold supply caches, reconnaissance sweep, protect a stranded column, clear the skies) against an AI commander that is aggressive, defensive or flanking. Opponents are computer-controlled and the game says so. Ranks, XP and **Merit** (a fictional currency earned only in battle, never bought and never Lucky City money) unlock aircraft, units, maps, paint schemes and tail emblems. Daily challenges, 12 achievements, a service record, match history and a results screen. Keyboard, mouse or touch controls, and a graphics setting (auto lowers the detail when frames slow down) |
+| **Air & Ground Command** | A separate game mode (More → Air & Ground Command). Fly a fictional aircraft in third person over large generated maps (islands, mountain passes, a coastline) with clouds, airfields and capture points, and command an army on an overhead tactical map. 5 aircraft with their own handling (multirole, light dogfighter, heavy ground attacker, interceptor, experimental jet), 6 unit classes (recon, armor, transport, support, air support wing, defensive battery) and 7 commands (advance, hold, defend, capture, retreat, regroup, support). Every battle opens with a push for the line, then 3 of 6 objectives drawn at random (escort a convoy, defend the airfield, hold supply caches, reconnaissance sweep, protect a stranded column, clear the skies) against an AI commander that is aggressive, defensive or flanking. Opponents are computer-controlled and the game says so. Ranks, XP and **Merit** (a fictional currency earned only in battle, never bought and never Lucky City money) unlock aircraft, units, maps, paint schemes and tail emblems. Daily challenges, 12 achievements, a service record, match history and a results screen. Keyboard, mouse or touch controls, and a graphics setting (auto lowers the detail when frames slow down). **Multiplayer**: classroom team battles (Blue against Red, up to 20 pilots in a room, 32 at most) on a small included game server, joined with a 5-letter room code |
 | **Net worth** | Cash + vault + stocks + businesses + property − loans, each counted once, with a daily chart and combined transaction histories |
 | **Progression** | XP and levels, 27 achievements, daily login streak, 3 daily challenges, VIP tiers (which raise table limits), 6 themes, 10 titles |
 | **Economy** | One shared wallet, City Vault savings, a ledger that records every dollar in and out by category (earned, spent, invested, back from sales, casino kept separate), playtime, history of the last 120 rounds |
@@ -83,8 +83,17 @@ js/leaderboard-ui.js  the Leaderboard screen and the players-on-this-device pane
 js/agc/data.js        Air & Ground Command: aircraft, units, maps, ranks, cosmetics, challenges, achievements, its save section, rewards (paid once per battle id) and the lazy loader
 js/agc/world.js       terrain generation (value noise heightmaps, islands, ridges, coast), colours, airfields, capture points, roads and path finding (no DOM)
 js/agc/sim.js         the battle simulation: flight model, guns and ordnance, AI pilots, ground units and orders, capture, objectives, strength and the result (no DOM)
-js/agc/render.js      the 3D view (a small voxel-style terrain renderer, scaled up), flat-shaded aircraft, HUD, radar, tactical map, hangar preview
-js/agc/ui.js          hangar, matchmaking, briefing, battle loop and controls, tactical commands, pause and results
+js/agc/models3d.js    procedural 3D models built in code: 5 aircraft (lofted fuselages, airfoil wings with hinged ailerons, elevators and rudders, propellers, gear, ordnance), ground units, trees, town buildings and airfield hangars
+js/agc/render3d.js    the WebGL renderer: terrain with level of detail, sun shadows and occlusion, water, sky, clouds and cloud shadows, fog, weather and time of day, trees, towns, airfields, aircraft with liveries and markings, particles; also the hangar viewer
+js/agc/render.js      the 2D-canvas fallback view (used when WebGL is missing), plus the HUD, radar and tactical map drawn on the overlay
+js/agc/ui.js          hangar, matchmaking, briefing, battle loop and controls, tactical commands, pause and results (solo and multiplayer)
+js/agc/net.js         the multiplayer protocol shared by server and browser: limits, room codes, display-name rules, compact snapshots
+js/agc/mpclient.js    the multiplayer client: the connection (with automatic reconnection) and the battle as this device sees it
+js/agc/mpui.js        the multiplayer screens: call sign, join with a code, host a room, the room (teams, ready-up, host settings)
+server/server.js      the game server (Node 18+, no dependencies): serves the game and runs rooms over WebSocket at /mp
+server/rooms.js       rooms, lobby and the server-run battle (uses sim.js); everything that decides a score happens here
+server/ws.js          a small WebSocket implementation (RFC 6455) so the server needs no packages
+tests/mp.test.js      Node tests: a real server and real WebSocket clients, including a 20-pilot load test
 js/screens.js         lobby, casino floor, vault, rewards, stats, profile, settings
 js/tutorial.js        first-visit welcome and spotlight tour
 js/main.js            boot
@@ -114,13 +123,48 @@ Scripts are classic `<script>` tags that share `window.LC`, so the game works fr
 
 ## Air & Ground Command
 
-- Everything is drawn on one canvas with no images or libraries. The terrain renders into a small buffer (240, 340 or 460 pixels wide for low, medium and high) that is scaled up, so it runs on ordinary Chromebooks. The mode's code and styles (about 220 KB, uncompressed) load only when it is opened.
+- The 3D view is plain WebGL 1 with no libraries, images or downloads: every model, texture and sound is generated in code. The mode's code and styles (about 390 KB, uncompressed) load only when it is opened. Without WebGL the game falls back to the older 2D-canvas renderer.
+- Graphics settings: **low**, **medium**, **high** or **auto**. They change the render resolution, view distance, terrain detail, tree density, cloud count, particle budget and shadows. Auto starts from the device's size and drops the render resolution, then the preset, when frames run slow. On low the hangar uses a lightweight 2D preview.
+- Each battle draws its weather (clear, fair, hazy, overcast or rain showers) and uses the map's time of day; the briefing shows the conditions. Your first battles on Saltmere are always clear or fair.
+- The hangar shows your aircraft in 3D: drag to rotate, scroll or pinch to zoom; paint schemes and tail emblems apply live. Owned aircraft take three upgrades (engine, airframe, guns), three levels each, bought with Merit. Upgrades are modest so a new aircraft still feels different.
+- Battles open and close with a short cinematic. Hold <kbd>Tab</kbd> (or tap ≡) for the scoreboard; every AI pilot has a callsign and is marked BOT.
 - The simulation runs in fixed 1/30 s steps and never touches the page, so the tests play whole battles in Node.
 - Rewards are paid once: a battle gets an id when it launches, and `finishBattle` pays only while that id is the active battle. Leaving or abandoning a battle pays nothing, and a battle left open when the tab closed is cleared on the next visit.
 - While you command from the map, your aircraft holds over the home airfield and enemy pilots leave it alone.
+
+## Multiplayer (classroom battles)
+
+A web page on its own (GitHub Pages, `file://`) can't connect players to each other, so multiplayer uses a small game server that is part of this repository. It needs only Node 18 or newer, with no packages to install.
+
+**Play in a classroom (one computer runs the server):**
+
+```
+node lucky-city/server/server.js
+```
+
+It prints addresses such as `http://192.168.1.20:8787/lucky-city/#/command`. Everyone on the same network opens that address, goes to **Multiplayer**, and either hosts a room or types the room code. The same server also serves the game, so nothing else is needed. Options: `--port 8787`, `--no-static` (rooms only), `--origins https://you.github.io` (only accept game pages from these sites). Environment: `PORT`, `ALLOWED_ORIGINS`, `MAX_ROOMS`, `TRUST_PROXY=1` (behind a reverse proxy that sets `X-Forwarded-For`), `DEV=1` (allows 20-second test battles).
+
+**Hosted:** run the server on any Node host behind HTTPS (so the address is `wss://`). Players either type the server's address under *Game server* on the Multiplayer screen (it's remembered), or a build sets `AGC.MP_SERVER` in `js/agc/mpclient.js`. Set `ALLOWED_ORIGINS` to the site that serves the game. The server holds no secrets and the game page contains no keys.
+
+**How a battle works**
+
+- The server runs the battle (the same `sim.js` as solo play) at 30 steps a second: bullets, hits, damage, shoot-downs, ground armies on both sides (AI-commanded), capture points, map events, team strength, the clock and the result. Scores are only ever counted from that record.
+- Each pilot's own device flies their aircraft so the controls feel instant, and reports its position 20 times a second. The server checks each report against what that aircraft can do (top speed, distance since the last report, the map, finite numbers) and refuses anything impossible, sending the pilot a correction.
+- Other aircraft are drawn 0.12 s in the past and smoothly interpolated between the server's snapshots (15 a second for aircraft; ground units, points and the event 5 a second). Snapshots are compact arrays with rounded numbers. With 20 pilots and AI pilots in one battle a device receives about 20 KB/s and sends about 2 KB/s.
+- Victory: break the other team's strength (1,000) or have more when time runs out. Held points drain it; so do shoot-downs and map events (supply drop, air superiority, convoy strike), which take 120 strength from the losing side. Pilots capture points by flying low over them. Scores: 100 for an aircraft shot down, 40 for a ground unit, 50 for a capture, 75 to each pilot on the side that wins a map event, 200 for winning.
+- Pick your airfield before the battle and again each time you respawn (the Frontier has two per side). Upgrades are switched off in multiplayer so every aircraft flies the same for everyone. AI pilots (0, 1 or 2 per team, the host's choice) are always marked BOT and don't score.
+- XP and Merit for a multiplayer battle are paid once, on this device, from the server's numbers for you.
+
+**Rooms, safety and limits**
+
+- Room codes are 5 characters from a 32-character set without look-alikes (no 0/O, 1/I/L), made with a cryptographic random generator. Rooms are private by default; public rooms are listed on that server only. The host can lock the room, move pilots between teams and remove a pilot.
+- Pilots are known only by a call sign: a generated one (e.g. *SwiftHeron42*) or one they choose, 2–16 letters and numbers, filtered for rude words. No accounts, emails or other personal details are asked for or stored, and the server keeps nothing on disk.
+- Each connection may send 50 messages a second (bursts of 100), messages are capped at 4 KB, and flooding closes the connection. Each address may hold 80 connections (enough for a classroom behind one school router) and create 40 rooms per 10 minutes. Eight wrong room codes in a row lock joining for 30 seconds. Every message is checked for type and range before anything uses it; a player can only act inside their own room and only the host can change it.
+- A dropped connection (school Wi-Fi) reconnects automatically within seconds and rejoins the same seat and aircraft: the browser tab keeps a session token, and the seat is held for 90 seconds in a battle (30 in the lobby). While a pilot is disconnected, or their tab is hidden, an autopilot circles their aircraft over its airfield. If the host leaves, another pilot becomes host. An empty room closes after a minute.
 
 ## Tests
 
 ```
 node lucky-city/tests/logic.test.js   # or `npm test` from the repo root (runs Birdi's tests too)
+node lucky-city/tests/mp.test.js      # multiplayer: a real server and WebSocket clients (Node 22+)
 ```

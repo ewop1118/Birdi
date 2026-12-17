@@ -981,7 +981,8 @@ test("agc: daily challenges progress from battles and claim once", () => {
 test("agc: terrain, points and roads are generated and connected", () => {
   AGC.MAPS.forEach((m) => {
     const w = smallWorld(m.id);
-    assert.strictEqual(w.points.length, 5); assert.strictEqual(w.supply.length, 3);
+    assert.strictEqual(w.points.length, m.points.length); assert.ok(w.points.length >= 5); assert.strictEqual(w.supply.length, 3);
+    Object.values(w.fields).forEach((f) => assert.ok(!w.isWater(f.x, f.y) && (f.team === "blue" || f.team === "red"), m.id + " airfield " + f.key + " on land"));
     assert.ok(!w.isWater(w.bases.blue.x, w.bases.blue.y) && !w.isWater(w.bases.red.x, w.bases.red.y), m.id + " bases on land");
     const path = w.path(w.bases.blue.x, w.bases.blue.y, w.bases.red.x, w.bases.red.y);
     assert.ok(path.length >= 1, m.id + " road from base to base");
@@ -1034,6 +1035,82 @@ test("agc: the aircraft model flies, stalls and keeps its values finite", () => 
   for (let i = 0; i < 300 && !p.stall; i++) Sim.step(M, 1 / 30);
   assert.ok(p.stall || p.downT || p.speed < p.def.cruise, "pulling up at idle bleeds speed");
   assert.ok(isFinite(p.x + p.y + p.z + p.speed));
+});
+
+test("agc: upgrades spend Merit, change stats on a copy and survive validation", () => {
+  const a = agcFresh();
+  const base = AGC.aircraft("kestrel"), before = JSON.stringify(base);
+  assert.ok(!AGC.buyUpgrade("swiftlet", "engine").ok, "not owned");
+  assert.ok(!AGC.buyUpgrade("kestrel", "warp").ok, "unknown upgrade");
+  a.merit = 100;
+  assert.ok(!AGC.buyUpgrade("kestrel", "engine").ok, "too poor");
+  a.merit = 5000;
+  const bal = LC.state.wallet.balance;
+  assert.deepStrictEqual(AGC.buyUpgrade("kestrel", "engine"), { ok: true, level: 1 });
+  assert.strictEqual(a.merit, 5000 - AGC.UPGRADES.find((g) => g.id === "engine").costs[0]);
+  AGC.buyUpgrade("kestrel", "engine"); AGC.buyUpgrade("kestrel", "engine");
+  assert.strictEqual(AGC.upgLevel("kestrel", "engine"), 3);
+  assert.ok(!AGC.buyUpgrade("kestrel", "engine").ok, "capped at 3");
+  AGC.buyUpgrade("kestrel", "airframe");
+  const u = AGC.upgraded(base);
+  assert.ok(u.max > base.max && u.accel > base.accel && u.hp > base.hp);
+  assert.strictEqual(u.gun.dmg, base.gun.dmg);
+  assert.strictEqual(JSON.stringify(AGC.aircraft("kestrel")), before, "the catalogue is never changed");
+  assert.strictEqual(LC.state.wallet.balance, bal, "upgrades never touch the casino wallet");
+  const raw = JSON.parse(JSON.stringify(LC.state));
+  raw.agc.upg = { kestrel: { engine: 9, guns: -2, warp: 2 }, ghost: { engine: 1 }, swiftlet: { engine: 1 } };
+  const v = LC.Storage.validate(raw).agc.upg;
+  assert.deepStrictEqual(v.kestrel, { engine: 3 });
+  assert.ok(!v.ghost && !v.swiftlet, "only owned, known aircraft keep upgrades");
+});
+test("agc: AI pilots get callsigns and deaths are counted", () => {
+  agcFresh();
+  const def = AGC.mapDef("saltmere"), w = smallWorld("saltmere");
+  const M = Sim.create({ world: w, map: def, aircraft: AGC.aircraft("kestrel"), seed: 3, units: {} });
+  const names = M.aircraft.filter((x) => !x.isPlayer).map((x) => x.name);
+  assert.ok(names.length >= 2);
+  names.forEach((n) => assert.ok(/^(Falcon|Raven|Anvil|Hammer) \d+$/.test(n), "callsign " + n));
+  assert.strictEqual(new Set(names).size, names.length, "callsigns are unique");
+  for (let i = 0; i < 30 * 200 && !M.over; i++) Sim.step(M, 1 / 30);
+  M.aircraft.forEach((x) => assert.ok((x.deaths || 0) >= 0 && Number.isInteger(x.deaths || 0)));
+  const kills = M.aircraft.reduce((t, x) => t + x.kills, 0), deaths = M.aircraft.reduce((t, x) => t + (x.deaths || 0), 0);
+  assert.ok(deaths >= kills, "every kill is someone's death");
+});
+test("agc: world exports colours, materials and town buildings for the 3D view", () => {
+  const w = smallWorld("saltmere"), N = w.N;
+  assert.strictEqual(w.alb.length, N * N); // packed RGBA assert.strictEqual(w.mat.length, N * N);
+  for (let i = 0; i < N * N; i += 97) assert.ok(w.mat[i] >= 0 && w.mat[i] <= 8);
+  assert.ok(w.towns.length > 0);
+  w.towns.forEach((t) => assert.ok(isFinite(t.x + t.y + t.z + t.w + t.l + t.hgt + t.ang) && t.w > 0 && t.hgt > 0));
+});
+test("agc: 3D models are finite, distinct and stand on their gear", () => {
+  require(js("agc/models3d.js"));
+  const Mo = AGC.Models;
+  const fin = (d) => { for (let i = 0; i < d.length; i++) if (!isFinite(d[i])) return false; return true; };
+  const sizes = new Set();
+  AGC.AIRCRAFT.forEach((ac) => {
+    const m = Mo.aircraft(ac.shape);
+    assert.ok(m.count > 1000 && m.count % 3 === 0, ac.id + " has a real mesh");
+    assert.ok(fin(m.data), ac.id + " data is finite");
+    assert.ok(m.opaqueCount + m.glassCount + m.discCount <= m.count);
+    assert.ok(m.span > 5 && m.length > 5 && m.guns.length > 0 && m.lights.length >= 3);
+    assert.ok(Math.abs(m.stance.pitch) < 0.35 && m.stance.ground > 0, ac.id + " gear stance");
+    sizes.add(m.count);
+  });
+  assert.ok(sizes.size >= 4, "aircraft are visibly different models");
+  ["armor", "transport", "support", "recon", "defense"].forEach((k) => { const u = Mo.unit(k); assert.ok(u.count > 50 && fin(u.data), k); });
+  const w = smallWorld("granite");
+  const t = Mo.buildTowns(w.towns), f = Mo.buildAirfields(w.fields);
+  assert.ok(t.count > 0 && fin(t.data) && f.count > 0 && fin(f.data));
+});
+test("agc: 3D renderer loads in Node, reports no WebGL and builds sane environments", () => {
+  require(js("agc/render3d.js")); const R3 = AGC.Render3D;
+  assert.strictEqual(typeof R3.create, "function");
+  Object.keys(R3.TIMES).forEach((t) => Object.keys(R3.WEATHER).forEach((wid) => {
+    const E = R3.environment(t, wid);
+    assert.ok(E.sunDir[2] > 0 && E.fogDen > 0 && E.sunCol.every(isFinite), t + "/" + wid);
+  }));
+  ["low", "medium", "high"].forEach((q, i, arr) => { if (i) assert.ok(R3.QUALITY[q].far >= R3.QUALITY[arr[i - 1]].far); });
 });
 
 console.log("\n" + passed + " passed, " + failed + " failed");
