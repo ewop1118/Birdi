@@ -770,7 +770,7 @@ export class World3D {
     this.clouds.u.uTime.value = this.time; this.clouds.u.uNight.value = night; this.clouds.u.uDark.value = st; this.clouds.u.uSunCol.value.copy(sunCol);
     this.T.uniforms.uTime.value = this.time;
     this.T.uniforms.uCloud.value = this.clouds.u.uCover.value * (1 - night);
-    this.T.uniforms.uPaperGlow.value = 0.04 + night * 0.3;
+    this.T.uniforms.uPaperGlow.value = 0.03 + night * 0.1;
     this.T.uniforms.uWind.value.set(0.4 + s.weather.wind, 0.2);
     const snowT = seasonIdx(s.day) === 3 ? (wt === "snow" ? 1 : 0.75) : 0;
     this.shared.uSnow.value += (snowT - this.shared.uSnow.value) * Math.min(1, dt * 0.3);

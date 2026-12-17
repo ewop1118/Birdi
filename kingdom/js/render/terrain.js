@@ -377,7 +377,7 @@ export function buildRivers(world, T) {
     sh.uniforms.uTime = u.uTime; sh.uniforms.uFog = u.uFog; sh.uniforms.uMapSize = u.uMapSize;
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vRUv; varying vec2 vRW;").replace("#include <uv_vertex>", "#include <uv_vertex>\nvRUv = uv; vRW = (modelMatrix * vec4(position, 1.0)).xz;");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vRUv; varying vec2 vRW; uniform float uTime; uniform sampler2D uFog; uniform vec2 uMapSize;")
-      .replace("#include <color_fragment>", "#include <color_fragment>\nfloat fl = sin(vRUv.y*9.0 - uTime*2.5 + vRUv.x*3.0)*0.5+0.5; diffuseColor.rgb += vec3(0.08,0.1,0.1)*fl; float edge = smoothstep(0.0,0.25,vRUv.x)*smoothstep(1.0,0.75,vRUv.x); float kn = smoothstep(0.38, 0.62, texture2D(uFog, vRW / uMapSize).r); diffuseColor.rgb = mix(vec3(0.40,0.46,0.48), diffuseColor.rgb, kn); diffuseColor.a *= edge * mix(0.55, 1.0, kn);");
+      .replace("#include <color_fragment>", "#include <color_fragment>\nfloat fl = sin(vRUv.y*9.0 - uTime*2.5 + vRUv.x*3.0)*0.5+0.5; diffuseColor.rgb += vec3(0.08,0.1,0.1)*fl; float edge = smoothstep(0.0,0.25,vRUv.x)*smoothstep(1.0,0.75,vRUv.x); float kn = smoothstep(0.38, 0.62, texture2D(uFog, vRW / uMapSize).r); diffuseColor.rgb = mix(vec3(0.40,0.46,0.48), diffuseColor.rgb, kn); diffuseColor.a *= edge * mix(0.12, 1.0, kn);");
   };
   const mesh = new THREE.Mesh(g, mat);
   mesh.receiveShadow = true;
