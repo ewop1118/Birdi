@@ -37,6 +37,8 @@ If the address changes, update the 4 `og:`/`twitter:` URLs near the top of `inde
 
 `lucky-city/` holds a separate, self-contained casino & life simulator played only with fictional currency (no real money of any kind). It is served at https://ewop1118.github.io/Birdi/lucky-city/ and has its own saves, so it doesn't touch birdi's. See [lucky-city/README.md](lucky-city/README.md).
 
+`kingdom/` holds **Sovereign**, a 3D medieval kingdom sandbox (three.js, ES modules, no build step): rule a realm, build cities, raise armies, fight battles in person, besiege castles, sail invasion fleets and deal with rival AI kingdoms. It is served at https://ewop1118.github.io/Birdi/kingdom/ and keeps its own saves. See [kingdom/README.md](kingdom/README.md).
+
 ## Project structure
 
 ```

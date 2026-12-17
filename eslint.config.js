@@ -3,7 +3,7 @@ const js = require("@eslint/js");
 const globals = require("globals");
 
 module.exports = [
-  { ignores: ["node_modules/", "dist/", "archive/"] },
+  { ignores: ["node_modules/", "dist/", "archive/", "kingdom/vendor/"] },
   js.configs.recommended,
   {
     // Browser scripts: plain <script> files sharing window.B
@@ -28,6 +28,15 @@ module.exports = [
     },
     rules: {
       "no-unused-vars": ["error", { args: "none", caughtErrors: "none", ignoreRestSiblings: true }],
+      "no-empty": ["error", { allowEmptyCatch: true }],
+    },
+  },
+  {
+    // Sovereign (medieval kingdom sandbox in kingdom/): ES modules, three.js vendored
+    files: ["kingdom/**/*.js"],
+    languageOptions: { ecmaVersion: 2023, sourceType: "module", globals: { ...globals.browser, ...globals.node } },
+    rules: {
+      "no-unused-vars": ["warn", { args: "none", caughtErrors: "none", ignoreRestSiblings: true }],
       "no-empty": ["error", { allowEmptyCatch: true }],
     },
   },

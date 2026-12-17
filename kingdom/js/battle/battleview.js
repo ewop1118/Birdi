@@ -1,0 +1,703 @@
+/* Sovereign · battle/battleview.js
+   The tactical battlefield. Both hosts deploy as regiments in formation on ground shaped by where
+   the battle happens (hills, forest, river). You command your regiments (move, attack, hold, charge,
+   formations) or ride with your general's guard in third person; the enemy is led by its own AI.
+   Missiles fly, cavalry charges, flanks and rears break, morale fails, regiments rout and are cut
+   down in the pursuit. Field battles and assaults on town walls both end by writing their losses
+   back into the simulation. */
+import * as THREE from "three";
+import { G, K, ST, CH, AR, ctrl, isPlayer, kname, cname } from "../sim/state.js";
+import { UNITS } from "../data/defs.js";
+import { applyResult, afterBattle, armySize } from "../sim/military.js";
+import { siegeForces, defenders, finishAssault } from "../sim/siege.js";
+import { skill } from "../sim/chars.js";
+import { wallLevel, bcount } from "../sim/city.js";
+import { W, idx, B as BI } from "../world/worldgen.js";
+import { Mesher } from "../render/mesher.js";
+import { soldier, knight, treeGeo } from "../render/models.js";
+import { h, btn, clear, num, bar, toast, modal } from "../ui/dom.js";
+import { armsURL } from "../ui/heraldry.js";
+import { makeNoise } from "../core/util.js";
+
+const FIELD_W = 150, FIELD_D = 110;
+const SHAPES = ["inf", "rng", "cav"];
+
+export class BattleView {
+  constructor(app, opts, onExit) {
+    this.app = app; this.opts = opts; this.onExit = onExit;
+    this.r = app.world3d.renderer;
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(45, 1, 0.3, 900);
+    this.time = 0; this.speed = 1; this.over = false; this.follow = false;
+    this.sel = new Set();
+    this.effects = [];
+    this._setupSides();
+    this._terrain();
+    this._figures();
+    this._ui();
+    this._input();
+    this.cam = { x: 0, z: this.pSign * 12, dist: 58, yaw: this.pSign > 0 ? 0 : Math.PI, pitch: 0.62 };
+    this.banner(this.assault ? `The Assault on ${this.town.name}` : "Battle!", this.assault ? "Take the walls" : `${kname(this.sides[0].kid)} against ${kname(this.sides[1].kid)}`);
+  }
+
+  /* ---------------- forces ---------------- */
+  _setupSides() {
+    const s = G.s;
+    if (this.opts.kind === "assault") {
+      const sg = s.sieges.find((x) => x.id === this.opts.siege);
+      this.sg = sg; this.town = ST(sg.sid); this.assault = true;
+      this.wallLvl = sg.breach ? Math.max(0, wallLevel(this.town) - 2) : wallLevel(this.town);
+      this.armiesA = sg.armies.map(AR).filter(Boolean);
+      this.A = siegeForces(sg); this.D = defenders(this.town);
+      this.sides = [{ kid: sg.kingdom, units: this.A, cmd: Math.max(0, ...this.armiesA.map((a) => skill(CH(a.commander), "mar"))), commander: this.armiesA[0] && this.armiesA[0].commander },
+        { kid: ctrl(this.town), units: this.D, cmd: this.town.holder != null ? skill(CH(this.town.holder), "mar") : 5, commander: this.town.holder }];
+      this.where = { x: this.town.x, y: this.town.y };
+    } else {
+      const p = s.pendingBattle;
+      this.att = p.attackers.map(AR).filter(Boolean); this.def = p.defenders.map(AR).filter(Boolean);
+      this.where = p.where || { x: this.att[0].x, y: this.att[0].y };
+      const merge = (list) => { const u = {}; for (const a of list) for (const k in a.units) { u[k] = u[k] || { n: 0, xp: 0 }; u[k].xp = (u[k].xp * u[k].n + a.units[k].xp * a.units[k].n) / Math.max(1, u[k].n + a.units[k].n); u[k].n += a.units[k].n; } return u; };
+      this.A = merge(this.att); this.D = merge(this.def);
+      const cmd = (l) => Math.max(0, ...l.map((a) => skill(CH(a.commander), "mar")));
+      this.sides = [{ kid: this.att[0].kingdom, units: this.A, cmd: cmd(this.att), commander: this.att[0].commander, mor: avg(this.att.map((a) => a.morale)) },
+        { kid: this.def[0].kingdom, units: this.D, cmd: cmd(this.def), commander: this.def[0].commander, mor: avg(this.def.map((a) => a.morale)) }];
+    }
+    this.pSide = isPlayer(this.sides[0].kid) ? 0 : 1;
+    this.pSign = this.pSide === 0 ? -1 : 1; // the player's deployment edge (z sign)
+    // one figure stands for several men so that big battles stay smooth
+    const total = Math.max(armyMen(this.A), armyMen(this.D));
+    this.perFig = Math.max(1, Math.ceil(total / 420));
+    this.regs = [];
+    this.sides.forEach((sd, si) => {
+      const sign = si === 0 ? -1 : 1;
+      const order = Object.keys(sd.units).filter((u) => sd.units[u].n > 0).sort((a, b) => clsOrder(UNITS[a].cls) - clsOrder(UNITS[b].cls));
+      const lines = { rng: [], inf: [], cav: [], sup: [] };
+      for (const u of order) {
+        let n = sd.units[u].n;
+        const parts = Math.max(1, Math.min(4, Math.round(n / 260)));
+        for (let p = 0; p < parts; p++) { const men = Math.round(n / (parts - p)); n -= men; lines[UNITS[u].cls].push(this._reg(si, u, men, sd.units[u].xp, sd.mor)); }
+      }
+      // the general and his guard
+      if (sd.commander != null && CH(sd.commander)) { const g = this._reg(si, "knight", Math.max(12, Math.round(armyMen(sd.units) * 0.02)), 0.7, sd.mor); g.general = sd.commander; g.name = "Guard of " + CH(sd.commander).name; lines.cav.push(g); }
+      // deploy: missiles in front (or on the walls), infantry line, cavalry on the wings
+      const baseZ = this.assault && si === 1 ? 26 : sign * 34;
+      const place = (list, z) => { const wid = list.reduce((a, r) => a + r.width + 3, -3); let x = -wid / 2; for (const r of list) { r.x = x + r.width / 2; r.z = z; x += r.width + 3; } };
+      if (this.assault && si === 1) { place(lines.rng.concat(lines.inf.slice(0, 1)), 23); place(lines.inf.slice(1), 31); place(lines.cav.concat(lines.sup), 38); }
+      else {
+        place(lines.inf.concat(lines.sup), baseZ);
+        place(lines.rng, baseZ - sign * 8);
+        const cav = lines.cav; cav.forEach((r, i) => { const side = i % 2 ? 1 : -1; const infW = lines.inf.reduce((a, x) => a + x.width + 3, 0); r.x = side * (infW / 2 + 8 + Math.floor(i / 2) * (r.width + 3)); r.z = baseZ + sign * 4; });
+      }
+      for (const l of Object.values(lines)) for (const r of l) { r.face = sign < 0 ? 0 : Math.PI; r.tx = r.x; r.tz = r.z; r.homeZ = r.z; this.regs.push(r); }
+    });
+  }
+  _reg(si, u, men, xp, mor = 0.8) {
+    const U = UNITS[u];
+    const figs = Math.max(1, Math.ceil(men / this.perFig));
+    const cols = U.cls === "cav" ? Math.ceil(Math.sqrt(figs * 2.2)) : Math.ceil(Math.sqrt(figs * 3.2));
+    return { id: this.regs ? this.regs.length + Math.random() : Math.random(), side: si, u, U, cls: U.cls === "sup" ? "inf" : U.cls, men, men0: men, dead: 0, xp: xp || 0, morale: Math.min(1.1, (mor || 0.8) + U.mor * 0.3), figs0: figs, cols, width: cols * (U.cls === "cav" ? 1.5 : 1.0), x: 0, z: 0, face: 0, tx: 0, tz: 0, target: null, state: "idle", order: null, formation: "line", cd: Math.random() * 2, moving: 0, charged: false, name: U.name };
+  }
+
+  /* ---------------- the field ---------------- */
+  _terrain() {
+    const w = G.world, i = idx(Math.max(0, Math.min(W - 1, Math.floor(this.where.x))), Math.max(0, Math.min(w.H - 1, Math.floor(this.where.y))));
+    const biome = w.biome[i];
+    this.hills = biome === BI.HILLS || biome === BI.MOUNTAIN ? 1 : 0.35;
+    this.forest = biome === BI.FOREST || biome === BI.PINE ? 1 : biome === BI.GRASS || biome === BI.FARM ? 0.25 : 0.1;
+    this.river = !!w.river[i] && !this.assault;
+    const winter = Math.floor((G.s.day % 360) / 90) === 3;
+    const nz = makeNoise(G.s.seed + Math.floor(this.where.x * 7 + this.where.y * 13));
+    this.hAt = (x, z) => {
+      let y = nz.fbm(x * 0.018, z * 0.018, 3) * 6 * this.hills;
+      y *= Math.min(1, Math.abs(z) / 30 + 0.35); // flatter in the middle
+      if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 4) y -= 1.2;
+      return y;
+    };
+    const S = 2, gw = FIELD_W * 2.4, gd = FIELD_D * 2.4;
+    const geo = new THREE.PlaneGeometry(gw, gd, gw / S, gd / S);
+    geo.rotateX(-Math.PI / 2);
+    const pos = geo.attributes.position, col = [];
+    const base = winter ? new THREE.Color(0xdfe6ea) : biome === BI.ARID || biome === BI.STEPPE ? new THREE.Color(0xa8a060) : new THREE.Color(0x6a8c40);
+    const c = new THREE.Color();
+    for (let k = 0; k < pos.count; k++) {
+      const x = pos.getX(k), z = pos.getZ(k);
+      const y = this.hAt(x, z); pos.setY(k, y);
+      const n = nz.noise(x * 0.08, z * 0.08);
+      c.copy(base).multiplyScalar(0.86 + n * 0.18 + y * 0.02);
+      if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 5) c.setHex(0x6a5a3a);
+      col.push(c.r, c.g, c.b);
+    }
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    geo.computeVertexNormals();
+    const ground = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
+    ground.receiveShadow = true;
+    this.ground = ground;
+    this.scene.add(ground);
+    // sky, light, fog
+    const night = this.app.world3d.night || 0;
+    this.scene.background = new THREE.Color(0x9fb8d0).lerp(new THREE.Color(0x1a2030), night * 0.8);
+    this.scene.fog = new THREE.Fog(this.scene.background, 120, 330);
+    this.scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x5a4a30, 0.9 - night * 0.5));
+    const sun = new THREE.DirectionalLight(0xfff0d8, 2.4 - night * 1.6);
+    sun.position.set(60, 90, 40); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 260 });
+    sun.shadow.camera.updateProjectionMatrix();
+    this.scene.add(sun);
+    // river water
+    if (this.river) {
+      const rp = [];
+      for (let z = -gd / 2; z <= gd / 2; z += 2) { const cx = Math.sin(z * 0.04) * 8 + 25; rp.push(cx - 3.6, -0.55, z, cx + 3.6, -0.55, z); }
+      const ind = []; for (let k = 0; k < rp.length / 6 - 1; k++) { const a = k * 2; ind.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+      const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.Float32BufferAttribute(rp, 3)); rg.setIndex(ind); rg.computeVertexNormals();
+      this.scene.add(new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ color: 0x3a6e8a, roughness: 0.12, metalness: 0.25, side: THREE.DoubleSide })));
+    }
+    // woods round the edges (and in the field when it is forest)
+    const trees = [];
+    for (let k = 0; k < 900 * this.forest + 120; k++) {
+      const x = (Math.random() - 0.5) * gw * 0.9, z = (Math.random() - 0.5) * gd * 0.9;
+      const inField = Math.abs(x) < FIELD_W / 2 && Math.abs(z) < FIELD_D / 2;
+      if (inField && (Math.random() > this.forest * 0.25 || Math.abs(z) < 44 && Math.abs(x) < 60)) continue;
+      if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 6) continue;
+      trees.push([x, z]);
+    }
+    for (const kind of ["pine", "oak"]) {
+      const list = trees.filter((_, i) => (i % 2 === 0) === (kind === "pine"));
+      const im = new THREE.InstancedMesh(treeGeo(kind), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }), list.length);
+      const d = new THREE.Object3D();
+      list.forEach(([x, z], i) => { d.position.set(x, this.hAt(x, z), z); d.scale.setScalar(9 + Math.random() * 5); d.rotation.y = Math.random() * 6; d.updateMatrix(); im.setMatrixAt(i, d.matrix); });
+      im.castShadow = true;
+      this.scene.add(im);
+    }
+    if (this.assault) this._walls();
+  }
+  _walls() {
+    const m = new Mesher(), lvl = this.wallLvl;
+    const H2 = lvl <= 1 ? 3 : lvl === 2 ? 5 : 7, mat = lvl <= 1 ? 0x6a4a2a : 0x9a948a;
+    this.wallZ = 18; this.wallH = lvl ? H2 : 0;
+    this.gaps = [];
+    if (this.sg.breach) this.gaps.push({ x: -22, w: 9 });
+    if (this.sg.engines.ram || lvl === 0) this.gaps.push({ x: 0, w: 6 });
+    if (lvl > 0) {
+      for (let x = -75; x < 75; x += 2) {
+        if (this.gaps.some((g) => Math.abs(x + 1 - g.x) < g.w / 2)) { if (Math.abs(x + 1) < 3) m.box(x + 1, this.hAt(x, this.wallZ), this.wallZ, 2, 0.4, 3, 0x5a4a3a); continue; }
+        const y = this.hAt(x, this.wallZ);
+        if (lvl <= 1) for (let k = 0; k < 4; k++) m.cyl(x + k * 0.5, y, this.wallZ, 0.28, H2 + Math.random() * 0.5, mat, 5);
+        else { m.box(x + 1, y, this.wallZ, 2, H2, 2.6, mat, 0, 0.05); if (Math.floor(x / 2) % 2 === 0) m.box(x + 1, y + H2, this.wallZ - 1, 1, 0.7, 0.6, mat); }
+      }
+      for (const tx of [-60, -30, 30, 60]) m.cyl(tx, this.hAt(tx, this.wallZ), this.wallZ, 3, H2 + 3, mat, 10).cone(tx, this.hAt(tx, this.wallZ) + H2 + 3, this.wallZ, 3.4, 4, 0x5a3a2a, 10);
+      // the gatehouse
+      m.box(-6, this.hAt(-6, this.wallZ), this.wallZ, 4, H2 + 2.5, 4, mat).box(6, this.hAt(6, this.wallZ), this.wallZ, 4, H2 + 2.5, 4, mat);
+    }
+    // houses behind the walls
+    for (let k = 0; k < 40; k++) { const x = (Math.random() - 0.5) * 130, z = 44 + Math.random() * 40; const y = this.hAt(x, z); m.box(x, y, z, 5, 3.2, 4, 0xd8cdb4, Math.random()).gable(x, y + 3.2, z, 5.4, 2.2, 4.4, 0x6b4a3a, 0); }
+    const wall = new THREE.Mesh(m.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }));
+    wall.castShadow = true; wall.receiveShadow = true;
+    this.scene.add(wall);
+    // ladders and siege engines the attackers built
+    const e = new Mesher();
+    const ladders = (this.sg.engines.ladders || 0) + (this.sg.engines.tower || 0);
+    this.ladderX = [];
+    for (let k = 0; k < Math.min(6, ladders * 3); k++) { const x = -50 + k * 20; this.ladderX.push(x); for (let j = 0; j < 2; j++) e.box(x + j * 0.8, this.hAt(x, this.wallZ - 3), this.wallZ - 2.4, 0.15, H2 + 1.6, 0.15, 0x6a4a2a, 0); }
+    if (this.sg.engines.tower) e.box(40, this.hAt(40, this.wallZ - 4), this.wallZ - 4, 5, H2 + 3, 5, 0x5a3e24);
+    if (this.sg.engines.ram) e.box(0, this.hAt(0, this.wallZ - 5), this.wallZ - 5, 2.4, 2, 6, 0x5a3e24).gable(0, this.hAt(0, this.wallZ - 5) + 2, this.wallZ - 5, 2.8, 1.2, 6.4, 0x6a5a3a, Math.PI / 2);
+    if (e.count) this.scene.add(new THREE.Mesh(e.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 })));
+  }
+
+  /* ---------------- figures ---------------- */
+  _figures() {
+    this.meshes = [];
+    this.sides.forEach((sd, si) => {
+      const tunic = new THREE.Color(K(sd.kid).color).getHex();
+      const counts = { inf: 0, rng: 0, cav: 0 };
+      for (const r of this.regs) if (r.side === si) counts[r.cls] += r.figs0;
+      sd.mesh = {};
+      for (const cls of SHAPES) {
+        if (!counts[cls]) continue;
+        const m = new Mesher();
+        if (cls === "cav") knight(m, 0, 0, 0, 3.2, tunic, -Math.PI / 2);
+        else soldier(m, 0, 0, 0, 3.2, tunic, -Math.PI / 2, cls === "inf", cls);
+        const im = new THREE.InstancedMesh(m.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0.1 }), counts[cls]);
+        im.castShadow = true;
+        im.frustumCulled = false;
+        sd.mesh[cls] = im;
+        this.scene.add(im);
+      }
+      // standards over each regiment
+      for (const r of this.regs) if (r.side === si) {
+        const flag = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3, 8, 2), this.app.world3d.flagMaterial(sd.kid));
+        flag.geometry.translate(1.2, 0, 0);
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 6, 5), new THREE.MeshStandardMaterial({ color: 0x3a2a1a }));
+        pole.position.y = -1.6;
+        const g = new THREE.Group(); g.add(flag, pole);
+        r.flag = g; this.scene.add(g);
+        const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.25, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: si === this.pSide ? 0xf0c860 : 0xff5040, transparent: true, opacity: 0.8, depthWrite: false }));
+        ring.visible = false; r.ring = ring; this.scene.add(ring);
+      }
+    });
+    // missiles
+    this.arrowGeo = new THREE.BufferGeometry();
+    this.arrowPos = new Float32Array(3000 * 6);
+    this.arrowGeo.setAttribute("position", new THREE.BufferAttribute(this.arrowPos, 3));
+    this.arrows = [];
+    this.arrowLines = new THREE.LineSegments(this.arrowGeo, new THREE.LineBasicMaterial({ color: 0x2a2018 }));
+    this.arrowLines.frustumCulled = false;
+    this.scene.add(this.arrowLines);
+    this.dustTex = this.app.world3d.smokeTex;
+  }
+  _layout() {
+    const d = new THREE.Object3D(), idxs = {};
+    this.sides.forEach((sd) => { for (const c in sd.mesh) { idxs[sd.kid + c] = 0; } });
+    for (const r of this.regs) {
+      const sd = this.sides[r.side], im = sd.mesh[r.cls];
+      if (!im) continue;
+      const alive = Math.max(0, Math.ceil((r.men - r.dead) / this.perFig));
+      const cols = r.formation === "deep" ? Math.max(3, Math.ceil(r.cols * 0.6)) : r.formation === "square" ? Math.ceil(Math.sqrt(alive)) : r.cols;
+      const sp = r.cls === "cav" ? 1.5 : 1.0;
+      const cs = Math.cos(r.face), sn = Math.sin(r.face);
+      const moving = r.moving > 0 && r.state !== "melee";
+      for (let k = 0; k < r.figs0; k++) {
+        const i = idxs[sd.kid + r.cls]++;
+        if (k >= alive) { d.position.set(0, -50, 0); d.scale.setScalar(0.001); d.updateMatrix(); im.setMatrixAt(i, d.matrix); continue; }
+        const row = Math.floor(k / cols), col = k % cols;
+        let lx = (col - (cols - 1) / 2) * sp + (row % 2) * 0.3, lz = -row * sp * 1.1;
+        if (r.state === "rout") { lx += Math.sin(k * 7.1) * 3; lz += Math.cos(k * 3.3) * 3; }
+        if (r.state === "melee") { lx += Math.sin(this.time * 3 + k) * 0.25; lz += 0.6 + Math.sin(k * 1.7) * 0.5; }
+        const wx = r.x + lx * cs + lz * sn, wz = r.z - lx * sn + lz * cs;
+        let y = this.hAt(wx, wz);
+        if (this.assault && r.onWall) y = this.hAt(wx, this.wallZ) + this.wallH;
+        const bob = moving ? Math.abs(Math.sin(this.time * (r.cls === "cav" ? 12 : 8) + k)) * 0.15 : 0;
+        d.position.set(wx, y + bob, wz);
+        d.rotation.set(r.state === "melee" ? Math.sin(this.time * 6 + k) * 0.1 : 0, r.face + (r.state === "rout" ? Math.PI : 0), 0);
+        d.scale.setScalar(1);
+        d.updateMatrix();
+        im.setMatrixAt(i, d.matrix);
+      }
+      // banner and selection ring
+      const back = (Math.ceil(alive / cols) * sp * 1.1) / 2;
+      const fx = r.x - sn * back, fz = r.z - cs * back;
+      r.flag.position.set(fx, this.hAt(fx, fz) + 5.5 + (r.onWall ? this.wallH : 0), fz);
+      r.flag.rotation.y = r.face - Math.PI / 2;
+      r.flag.visible = r.state !== "dead";
+      r.ring.visible = this.sel.has(r) && r.state !== "dead";
+      if (r.ring.visible) { r.ring.position.set(fx, this.hAt(fx, fz) + 0.3, fz); r.ring.scale.setScalar(r.width * 0.6); }
+    }
+    for (const sd of this.sides) for (const c in sd.mesh) sd.mesh[c].instanceMatrix.needsUpdate = true;
+  }
+
+  /* ---------------- the fighting ---------------- */
+  alive(r) { return r.state !== "dead" && r.state !== "fled" && r.men - r.dead > 0; }
+  enemies(r) { return this.regs.filter((o) => o.side !== r.side && this.alive(o) && o.state !== "rout"); }
+  _step(dt) {
+    this.time += dt;
+    for (const r of this.regs) {
+      if (!this.alive(r)) continue;
+      const men = r.men - r.dead;
+      r.cd -= dt;
+      if (r.side !== this.pSide || (!r.order && !this.followReg) || (r.order && r.order.type === "auto")) this._ai(r);
+      if (this.followReg === r) this._steer(r, dt);
+      // rout
+      if (r.state === "rout") {
+        r.tz = (r.side === 0 ? -1 : 1) * 90; r.tx = r.x;
+        if (Math.abs(r.z) > 70) { r.state = "fled"; this.regs.filter((o) => o.side === r.side && this.alive(o) && Math.hypot(o.x - r.x, o.z - r.z) < 30).forEach((o) => (o.morale -= 0.02)); continue; }
+        if (r.morale > 0.45 && Math.abs(r.z) < 55) { r.state = "idle"; r.order = null; }
+        r.morale += dt * 0.012 * (1 + this.sides[r.side].cmd / 20);
+      }
+      // movement
+      let tx = r.tx, tz = r.tz;
+      if (r.target && this.alive(r.target) && r.state !== "rout") { tx = r.target.x; tz = r.target.z; }
+      const dx = tx - r.x, dz = tz - r.z, L = Math.hypot(dx, dz);
+      const engaged = this.regs.find((o) => o.side !== r.side && this.alive(o) && Math.hypot(o.x - r.x, o.z - r.z) < (o.width + r.width) * 0.22 + 3.5);
+      if (engaged && r.state !== "rout") {
+        // melee
+        if (r.state !== "melee") { r.state = "melee"; if (r.cls === "cav" && r.moving > 1.5 && !r.charged) this._charge(r, engaged); }
+        r.face = turn(r.face, Math.atan2(engaged.x - r.x, engaged.z - r.z), dt * 3);
+        this._melee(r, engaged, dt, men);
+        r.moving = 0;
+      } else {
+        if (r.state === "melee") r.state = "idle";
+        r.charged = false;
+        const sp = r.U.spd * (r.cls === "cav" ? 3.6 : 1.6) * (r.state === "rout" ? 1.3 : 1) * (r.formation === "square" ? 0.5 : 1) * this._ground(r);
+        const stop = r.target ? (r.target.width + r.width) * 0.2 + 2.5 : 0.5;
+        if (L > stop) {
+          const step = Math.min(L - stop, sp * dt);
+          let nx = r.x + (dx / L) * step, nz = r.z + (dz / L) * step;
+          if (this.assault) [nx, nz] = this._wallBlock(r, nx, nz);
+          r.x = nx; r.z = nz;
+          r.face = turn(r.face, Math.atan2(dx, dz), dt * 2.5);
+          r.moving += dt;
+          if (Math.random() < dt * (r.cls === "cav" ? 1.2 : 0.4)) this._dust(r.x, r.z);
+        } else r.moving = 0;
+        // missiles
+        if (r.U.rng && r.cd <= 0 && r.hold !== true) this._shoot(r, men);
+      }
+      // walls: defenders on the battlements, attackers climbing
+      if (this.assault) r.onWall = r.side === 1 && Math.abs(r.z - this.wallZ) < 4 && this.wallH > 0 && !this._inGap(r.x);
+      if (r.morale < 0.12 && r.state !== "rout") { r.state = "rout"; r.target = null; if (r.side === this.pSide) toast(`${r.name} break and flee!`, "bad"); this._shake(r); }
+    }
+    // arrows in flight
+    this.arrows = this.arrows.filter((a) => { a.t += dt / a.dur; return a.t < 1; });
+    this._end();
+  }
+  _ground(r) {
+    let f = 1;
+    if (this.river && Math.abs(r.x - Math.sin(r.z * 0.04) * 8 - 25) < 4) f *= 0.4;
+    return f;
+  }
+  _inGap(x) { return (this.gaps || []).some((g) => Math.abs(x - g.x) < g.w / 2 + 1); }
+  _wallBlock(r, nx, nz) {
+    if (!this.wallH) return [nx, nz];
+    const crossing = (r.z < this.wallZ - 1.5) !== (nz < this.wallZ - 1.5) || Math.abs(nz - this.wallZ) < 1.5;
+    if (!crossing || this._inGap(nx)) return [nx, nz];
+    const ladder = (this.ladderX || []).some((x) => Math.abs(nx - x) < 8);
+    if (r.side === 0 && ladder && r.cls !== "cav") { r.climbing = (r.climbing || 0) + 1; return [r.x + (nx - r.x) * 0.25, r.z + (nz - r.z) * 0.25]; }
+    if (r.side === 1) return [nx, nz];
+    return [nx, Math.min(nz, this.wallZ - 2.6)];
+  }
+  _charge(r, t) {
+    r.charged = true;
+    const men = r.men - r.dead;
+    const k = men * r.U.chg * 0.06 * (t.U.antiCav && t.formation !== "loose" ? 1 / t.U.antiCav : 1) * (t.formation === "square" ? 0.4 : 1) * (1 + r.xp * 0.4);
+    this._hurt(t, k, r);
+    t.morale -= 0.12 * r.U.chg / 4;
+    this._dust(t.x, t.z, 8);
+    if (r.side === this.pSide) this.flash("Charge!");
+  }
+  _melee(r, t, dt, men) {
+    const front = Math.min(men, r.cols * 2 * this.perFig);
+    const flank = Math.abs(angDiff(t.face, Math.atan2(r.x - t.x, r.z - t.z))) > 1.9 ? 1.8 : 1;
+    let k = front * r.U.atk * 0.011 * dt / (1 + t.U.def * 0.14) * (0.6 + r.xp * 0.6) * (0.5 + Math.min(1, r.morale) * 0.6) * flank * (1 + this.sides[r.side].cmd * 0.015);
+    if (r.U.antiCav && t.cls === "cav") k *= r.U.antiCav;
+    if (r.cls === "cav" && t.U.antiCav) k /= t.U.antiCav;
+    if (t.formation === "square") k *= 0.75;
+    if (this.assault && t.onWall) k *= 0.45 / Math.max(1, this.wallLvl * 0.6);
+    if (this.assault && r.onWall) k *= 1.4;
+    if (r.general) k *= 1.6;
+    this._hurt(t, k, r, flank > 1);
+  }
+  _shoot(r, men) {
+    const range = 55;
+    const ts = this.enemies(r).filter((o) => Math.hypot(o.x - r.x, o.z - r.z) < range).sort((a, b) => Math.hypot(a.x - r.x, a.z - r.z) - Math.hypot(b.x - r.x, b.z - r.z));
+    const t = r.target && this.alive(r.target) && Math.hypot(r.target.x - r.x, r.target.z - r.z) < range ? r.target : ts[0];
+    if (!t) return;
+    r.cd = 2.6 + Math.random();
+    let k = men * r.U.rng * 0.012 / (1 + t.U.def * (r.U.pierce ? 0.05 : 0.13)) * (0.7 + r.xp * 0.5);
+    if (t.formation === "square") k *= 1.3;
+    if (t.onWall) k *= 0.5;
+    if (r.onWall) k *= 1.35;
+    const wt = G.s.weather.type; if (wt === "rain" || wt === "storm") k *= 0.6;
+    this._hurt(t, k, r);
+    t.morale -= 0.015;
+    // the volley in the air
+    const n = Math.min(40, Math.ceil(men / this.perFig / 2));
+    for (let i = 0; i < n; i++) this.arrows.push({ x0: r.x + (Math.random() - 0.5) * r.width, z0: r.z, x1: t.x + (Math.random() - 0.5) * t.width, z1: t.z + (Math.random() - 0.5) * 4, t: 0, dur: 1.1 + Math.random() * 0.3, y0: this.hAt(r.x, r.z) + 2 + (r.onWall ? this.wallH : 0), y1: this.hAt(t.x, t.z) });
+  }
+  _hurt(t, k, by, flank = false) {
+    if (k <= 0) return;
+    const before = t.men - t.dead;
+    t.acc = (t.acc || 0) + k;
+    const kills = Math.min(before, Math.floor(t.acc));
+    t.acc -= kills;
+    t.dead += kills;
+    t.morale -= (kills / Math.max(20, t.men0)) * 0.95 * (flank ? 1.6 : 1) * (1 - t.xp * 0.3) * (t.general ? 0.5 : 1);
+    if (t.men - t.dead <= 0) { t.state = "dead"; for (const o of this.regs) if (o.side === t.side && this.alive(o) && Math.hypot(o.x - t.x, o.z - t.z) < 35) o.morale -= t.general ? 0.12 : 0.03; if (t.general) this.flash(t.side === this.pSide ? "Our general has fallen!" : "Their general is slain!"); }
+  }
+  _shake(r) { for (const o of this.regs) if (o.side === r.side && o !== r && this.alive(o) && Math.hypot(o.x - r.x, o.z - r.z) < 25) o.morale -= 0.03; }
+  _ai(r) {
+    if (r.state === "rout" || r.state === "melee") return;
+    const foes = this.enemies(r);
+    if (!foes.length) return;
+    const near = foes.slice().sort((a, b) => Math.hypot(a.x - r.x, a.z - r.z) - Math.hypot(b.x - r.x, b.z - r.z));
+    const dDefault = Math.hypot(near[0].x - r.x, near[0].z - r.z);
+    const defending = this.assault && r.side === 1;
+    if (r.general) {
+      // a general commands from behind the line: he only draws his sword when foes come close or the enemy breaks
+      const own = this.regs.filter((o) => o.side === r.side && this.alive(o) && !o.general);
+      const close = dDefault < 14, chase = foes.some((o) => o.state === "rout" && Math.hypot(o.x - r.x, o.z - r.z) < 40);
+      if (close || chase || !own.length) { r.target = close ? near[0] : (foes.find((o) => o.state === "rout") || near[0]); return; }
+      const cx = own.reduce((a, o) => a + o.x, 0) / own.length, cz = own.reduce((a, o) => a + o.z, 0) / own.length;
+      r.target = null; r.tx = cx; r.tz = cz + (r.side === 0 ? -16 : 16);
+      if (defending) r.tz = r.homeZ;
+      return;
+    }
+    if (r.U.rng) {
+      // stand off and shoot; give ground when infantry comes close
+      if (dDefault > 48 && !defending) { r.target = null; r.tx = near[0].x; r.tz = near[0].z + (r.side === 0 ? -40 : 40); }
+      else if (dDefault < 10 && !defending) { r.target = null; r.tx = r.x; r.tz = r.z + (r.side === 0 ? -12 : 12); }
+      else { r.target = null; r.tx = r.x; r.tz = r.z; }
+      return;
+    }
+    if (defending && r.cls !== "cav") {
+      // hold the wall; meet climbers
+      const atWall = foes.filter((o) => Math.abs(o.z - this.wallZ) < 10 || o.z > this.wallZ);
+      if (atWall.length) r.target = atWall.sort((a, b) => Math.hypot(a.x - r.x, a.z - r.z) - Math.hypot(b.x - r.x, b.z - r.z))[0];
+      else { r.target = null; r.tx = r.x; r.tz = r.homeZ; }
+      return;
+    }
+    // infantry waits for the enemy to come on unless it's the attacker or outshot
+    const myMissiles = this.regs.filter((o) => o.side === r.side && this.alive(o) && o.U.rng).length, theirMissiles = foes.filter((o) => o.U.rng).length;
+    const attacking = r.side === 0 || theirMissiles > myMissiles || this.time > 40;
+    if (r.cls === "cav") {
+      const soft = foes.filter((o) => !o.U.antiCav || o.state === "melee").sort((a, b) => Math.hypot(a.x - r.x, a.z - r.z) - Math.hypot(b.x - r.x, b.z - r.z));
+      if (this.time > 12 || r.side === 0) r.target = soft[0] || near[0];
+      return;
+    }
+    if (attacking) r.target = near[0];
+  }
+  _steer(r, dt) {
+    const k = this.keys;
+    if (!k) return;
+    let f = 0, s = 0;
+    if (k.has("w")) f += 1; if (k.has("s")) f -= 1; if (k.has("a")) s += 1; if (k.has("d")) s -= 1;
+    if (!f && !s) return;
+    r.order = { type: "steer" }; r.target = null;
+    r.face += s * dt * 1.6;
+    if (f) { r.tx = r.x + Math.sin(r.face) * 8 * f; r.tz = r.z + Math.cos(r.face) * 8 * f; }
+    else { r.tx = r.x; r.tz = r.z; }
+  }
+  _end() {
+    if (this.over) return;
+    const live = [0, 1].map((s) => this.regs.filter((r) => r.side === s && this.alive(r) && r.state !== "rout").length);
+    if (live[0] && live[1] && this.time < 600) return;
+    this.over = true;
+    const winner = live[0] && !live[1] ? 0 : live[1] && !live[0] ? 1 : this.assault ? 1 : this._menLeft(0) / this.sides[0].start > this._menLeft(1) / this.sides[1].start ? 0 : 1;
+    setTimeout(() => this.finish(winner), 1800);
+    this.banner(winner === this.pSide ? "Victory!" : "Defeat", winner === this.pSide ? "The enemy flees the field" : "Our lines are broken");
+  }
+  _menLeft(s) { return this.regs.filter((r) => r.side === s && r.state !== "dead").reduce((a, r) => a + r.men - r.dead, 0); }
+
+  /* write the outcome back into the world */
+  finish(winner) {
+    const loss = [{}, {}];
+    for (const r of this.regs) {
+      if (r.general) continue;
+      let dead = r.dead;
+      // routed and fled men of the losing side are ridden down in the pursuit
+      if (r.side !== winner && (r.state === "rout" || r.state === "fled")) dead += Math.round((r.men - r.dead) * (this.assault ? 0.15 : 0.3));
+      loss[r.side][r.u] = (loss[r.side][r.u] || 0) + Math.min(r.men, dead);
+    }
+    const res = { winner: winner === 0 ? "a" : "b", aLoss: loss[0], bLoss: loss[1] };
+    const genFell = this.regs.filter((r) => r.general && r.state === "dead").map((r) => r.general);
+    const s = G.s;
+    if (this.assault) {
+      finishAssault(this.sg, res, this.A, this.D);
+    } else {
+      s.pendingBattle = null;
+      applyResult(this.att, this.A, loss[0]);
+      applyResult(this.def, this.D, loss[1]);
+      afterBattle(this.att, this.def, res, this.where);
+    }
+    for (const id of genFell) { const c = CH(id); if (c && c.alive) c.wounds = Math.min(3, c.wounds + 1); }
+    const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+    const mine = loss[this.pSide], theirs = loss[1 - this.pSide];
+    if (this.followReg && winner === this.pSide) { const c = CH(this.sides[this.pSide].commander); if (c) c.renown = (c.renown || 0) + 25; }
+    const m = modal(h("div", { style: { textAlign: "center" } }, h("div.event-art", {}, winner === this.pSide ? "🏆" : "🏳"),
+      h("p.event-text", {}, winner === this.pSide ? (this.assault && this.pSide === 0 ? `Our men pour over the walls of ${this.town.name}!` : "The field is ours.") : (this.assault && this.pSide === 1 ? `The walls of ${this.town.name} have fallen.` : "We are driven from the field.")),
+      h("p", {}, `Our losses: ${num(sum(mine))} · Enemy losses: ${num(sum(theirs))}`),
+      this.followReg ? h("p.small", {}, "You rode with your guard: your renown grows with the tale of the fight.") : null,
+      btn("Return to the map", () => { m.close(); this.exit(); }, { cls: "gold" })), { title: winner === this.pSide ? "Victory" : "Defeat", close: false });
+  }
+
+  /* ---------------- interface ---------------- */
+  _ui() {
+    this.ui = h("div.battle-ui");
+    this.left = h("div.battle-side.l.parch"); this.right = h("div.battle-side.r.parch");
+    this.dock = h("div.battle-dock.parch");
+    this.ui.append(this.left, this.right, this.dock);
+    document.getElementById("ui").appendChild(this.ui);
+    for (const el of document.querySelectorAll(".topbar, .sidebar, .mapmodes, .weather-chip, .inspector, .panel")) el.classList.add("hidden");
+    this.app.world3d.labelLayer.style.display = "none";
+    for (const s of this.sides) s.start = armyMen(s.units);
+    this.renderDock();
+  }
+  renderDock() {
+    clear(this.dock).append(
+      btn("⏸", () => { this.speed = 0; this.renderDock(); }, { cls: "small" + (this.speed === 0 ? " on" : ""), tip: "Pause (Space)" }),
+      btn("1×", () => { this.speed = 1; this.renderDock(); }, { cls: "small" + (this.speed === 1 ? " on" : "") }),
+      btn("2×", () => { this.speed = 2; this.renderDock(); }, { cls: "small" + (this.speed === 2 ? " on" : "") }),
+      btn("4×", () => { this.speed = 4; this.renderDock(); }, { cls: "small" + (this.speed === 4 ? " on" : "") }),
+      h("span", { style: { width: "10px" } }),
+      btn("Select all", () => { this.sel = new Set(this.mineAlive()); this.renderDock(); }, { cls: "small", tip: "A" }),
+      btn("⚔ Attack!", () => this.orderAll("attack"), { cls: "small red", tip: "Selected regiments engage the nearest enemy" }),
+      btn("Hold", () => this.orderAll("hold"), { cls: "small", tip: "Stand fast" }),
+      btn("Free order", () => this.orderAll("auto"), { cls: "small", tip: "Let the captains fight as they see fit" }),
+      btn("Line", () => this.formation("line"), { cls: "small", tip: "Wide front" }),
+      btn("Deep", () => this.formation("deep"), { cls: "small", tip: "Narrow and deep: hard to break through" }),
+      btn("Square", () => this.formation("square"), { cls: "small", tip: "Bristling square: strong against cavalry, slow, an easy mark for archers" }),
+      btn(this.followReg ? "🐎 Leave the guard" : "🐎 Ride with the general", () => this.toggleFollow(), { cls: "small gold", tip: "Third person: lead your guard with WASD; right-click to charge a target" }),
+      btn("Auto-resolve", () => this.autoResolve(), { cls: "small", tip: "Let the battle play out at once" }));
+  }
+  mineAlive() { return this.regs.filter((r) => r.side === this.pSide && this.alive(r)); }
+  orderAll(type) {
+    const list = this.sel.size ? [...this.sel] : this.mineAlive();
+    for (const r of list) {
+      if (type === "attack") { const foes = this.enemies(r).sort((a, b) => Math.hypot(a.x - r.x, a.z - r.z) - Math.hypot(b.x - r.x, b.z - r.z)); r.target = foes[0] || null; r.order = { type: "attack" }; }
+      else if (type === "hold") { r.target = null; r.tx = r.x; r.tz = r.z; r.order = { type: "hold" }; }
+      else r.order = { type: "auto" };
+    }
+  }
+  formation(f) { for (const r of (this.sel.size ? [...this.sel] : this.mineAlive())) r.formation = f; }
+  toggleFollow() {
+    if (this.followReg) { this.followReg = null; this.renderDock(); return; }
+    const g = this.regs.find((r) => r.side === this.pSide && r.general && this.alive(r)) || this.mineAlive().find((r) => r.cls === "cav") || this.mineAlive()[0];
+    if (!g) return;
+    this.followReg = g; this.sel = new Set([g]);
+    toast("You ride at the head of your guard. W/S to advance, A/D to turn, right-click an enemy to charge it.", "info");
+    this.renderDock();
+  }
+  autoResolve() {
+    this.speed = 1;
+    for (let i = 0; i < 6000 && !this.over; i++) { for (const r of this.regs) if (r.side === this.pSide) r.order = { type: "auto" }; this._step(0.1); }
+  }
+  updateSides() {
+    const side = (s) => {
+      const sd = this.sides[s], k = K(sd.kid);
+      const regs = this.regs.filter((r) => r.side === s);
+      return [h("div.row", {}, h("img", { src: armsURL(k.arms, 26, 31) }), h("b.small", {}, k.name)), h("div.small", {}, `${num(this._menLeft(s))} of ${num(sd.start)} men${sd.commander != null ? " · " + cname(sd.commander) : ""}`),
+        ...regs.map((r) => h("div.bunit" + (this.sel.has(r) ? ".sel" : ""), { onclick: (e) => { if (s !== this.pSide) return; if (!e.shiftKey) this.sel.clear(); this.sel.add(r); this.updateSides(); } },
+          h("span", { style: { width: "110px", opacity: this.alive(r) ? 1 : 0.4, textDecoration: r.state === "dead" ? "line-through" : "none" } }, (r.general ? "♛ " : "") + r.name + (r.state === "rout" ? " (routing)" : r.state === "fled" ? " (fled)" : "")),
+          bar((r.men - r.dead) / r.men0, 1, "red"), bar(Math.max(0, r.morale), 1.1, "blue")))];
+    };
+    clear(this.left).append(...side(this.pSide));
+    clear(this.right).append(...side(1 - this.pSide));
+  }
+  banner(t, sub) {
+    if (this._banner) this._banner.remove();
+    const b = (this._banner = h("div.banner-big", {}, t, sub ? h("small", {}, sub) : null));
+    this.ui.appendChild(b);
+    setTimeout(() => b.remove(), 2600);
+  }
+  flash(t) { this.banner(t); }
+
+  _input() {
+    const el = this.r.domElement;
+    this.keys = new Set();
+    let drag = null;
+    this._down = (e) => { drag = { x: e.clientX, y: e.clientY, b: e.button, cx: this.cam.x, cz: this.cam.z, yaw: this.cam.yaw, moved: 0 }; };
+    this._move = (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+      if (drag.b === 2 || e.shiftKey) { if (drag.moved > 4) this.cam.yaw = drag.yaw - dx * 0.006; return; }
+      if (drag.moved > 4 && !this.followReg) { const sc = this.cam.dist / el.clientHeight * 1.4, fx = Math.sin(this.cam.yaw), fz = Math.cos(this.cam.yaw); this.cam.x = drag.cx - (dx * fz + dy * fx) * sc; this.cam.z = drag.cz - (-dx * fx + dy * fz) * sc; }
+    };
+    this._up = (e) => {
+      if (drag && drag.moved < 5) {
+        const p = this.pick(e.clientX, e.clientY);
+        if (p) {
+          const near = this.regs.filter((r) => this.alive(r)).map((r) => [r, Math.hypot(r.x - p.x, r.z - p.z)]).filter(([r, d]) => d < r.width * 0.6 + 3).sort((a, b) => a[1] - b[1])[0];
+          if (drag.b === 0) {
+            if (near && near[0].side === this.pSide) { if (!e.shiftKey) this.sel.clear(); this.sel.add(near[0]); }
+            else if (!e.shiftKey) this.sel.clear();
+            this.updateSides();
+          } else if (drag.b === 2) this.command(p, near && near[0].side !== this.pSide ? near[0] : null);
+        }
+      }
+      drag = null;
+    };
+    this._wheel = (e) => { e.preventDefault(); this.cam.dist = Math.max(12, Math.min(180, this.cam.dist * Math.pow(1.0015, e.deltaY))); };
+    this._kd = (e) => {
+      const k = e.key.toLowerCase();
+      this.keys.add(k);
+      if (k === " ") { e.preventDefault(); this.speed = this.speed ? 0 : 1; this.renderDock(); }
+      if (k === "a" && !this.followReg && e.ctrlKey) { this.sel = new Set(this.mineAlive()); }
+    };
+    this._ku = (e) => this.keys.delete(e.key.toLowerCase());
+    el.addEventListener("pointerdown", this._down); window.addEventListener("pointermove", this._move); window.addEventListener("pointerup", this._up);
+    el.addEventListener("wheel", this._wheel, { passive: false }); window.addEventListener("keydown", this._kd); window.addEventListener("keyup", this._ku);
+  }
+  command(p, enemy) {
+    const list = [...this.sel].filter((r) => this.alive(r) && r.side === this.pSide);
+    if (!list.length) return;
+    if (enemy) { for (const r of list) { r.target = enemy; r.order = { type: "attack" }; } return; }
+    // keep their relative positions around the clicked point
+    const cx = avg(list.map((r) => r.x)), cz = avg(list.map((r) => r.z));
+    for (const r of list) { r.target = null; r.order = { type: "move" }; r.tx = p.x + (r.x - cx); r.tz = p.z + (r.z - cz); }
+    this._marker(p.x, p.z);
+  }
+  pick(cx, cy) {
+    const rect = this.r.domElement.getBoundingClientRect();
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1), this.camera);
+    const hit = ray.intersectObject(this.ground)[0];
+    return hit ? { x: hit.point.x, z: hit.point.z } : null;
+  }
+  _dust(x, z, n = 2) {
+    for (let i = 0; i < n; i++) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.dustTex, color: 0xb8a888, transparent: true, opacity: 0.45, depthWrite: false }));
+      sp.position.set(x + (Math.random() - 0.5) * 6, this.hAt(x, z) + 1, z + (Math.random() - 0.5) * 6);
+      sp.scale.setScalar(4);
+      sp.userData = { t: 0, life: 2.5 };
+      this.scene.add(sp); this.effects.push(sp);
+    }
+  }
+  _marker(x, z) {
+    const m = new THREE.Mesh(new THREE.RingGeometry(1.5, 2, 30).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, depthWrite: false }));
+    m.position.set(x, this.hAt(x, z) + 0.3, z);
+    m.userData = { t: 0, life: 1.2, ring: true };
+    this.scene.add(m); this.effects.push(m);
+  }
+
+  frame(dt) {
+    const step = dt * this.speed;
+    if (!this.over && step > 0) { const n = Math.ceil(step / 0.05); for (let i = 0; i < n; i++) this._step(step / n); }
+    else this.time += 0;
+    this._layout();
+    // arrows
+    let k = 0;
+    for (const a of this.arrows) {
+      if (k >= 3000) break;
+      const t = a.t, t2 = Math.min(1, t + 0.04);
+      const P = (tt) => [a.x0 + (a.x1 - a.x0) * tt, a.y0 + (a.y1 - a.y0) * tt + Math.sin(tt * Math.PI) * 14, a.z0 + (a.z1 - a.z0) * tt];
+      const p1 = P(t), p2 = P(t2);
+      this.arrowPos.set([...p1, ...p2], k * 6); k++;
+    }
+    this.arrowGeo.setDrawRange(0, k * 2);
+    this.arrowGeo.attributes.position.needsUpdate = true;
+    this.effects = this.effects.filter((e) => {
+      e.userData.t += dt;
+      const f = e.userData.t / e.userData.life;
+      if (e.userData.ring) e.material.opacity = 1 - f;
+      else { e.position.y += dt * 0.8; e.scale.setScalar(4 + f * 6); e.material.opacity = 0.45 * (1 - f); }
+      if (f >= 1) { this.scene.remove(e); e.material.dispose(); return false; }
+      return true;
+    });
+    if (Math.floor(this.time * 2) !== this._ut) { this._ut = Math.floor(this.time * 2); this.updateSides(); }
+    // camera
+    const c = this.cam;
+    if (this.followReg && this.alive(this.followReg)) {
+      const r = this.followReg;
+      const bx = r.x - Math.sin(r.face) * 16, bz = r.z - Math.cos(r.face) * 16;
+      this.camera.position.lerp(new THREE.Vector3(bx, this.hAt(bx, bz) + 7, bz), Math.min(1, dt * 4));
+      this.camera.lookAt(r.x + Math.sin(r.face) * 10, this.hAt(r.x, r.z) + 2, r.z + Math.cos(r.face) * 10);
+    } else {
+      if (this.keys) {
+        const sp = c.dist * 0.8 * dt, fx = Math.sin(c.yaw), fz = Math.cos(c.yaw);
+        if (this.keys.has("w")) { c.x -= fx * sp; c.z -= fz * sp; } if (this.keys.has("s")) { c.x += fx * sp; c.z += fz * sp; }
+        if (this.keys.has("a")) { c.x -= fz * sp; c.z += fx * sp; } if (this.keys.has("d")) { c.x += fz * sp; c.z -= fx * sp; }
+        if (this.keys.has("q")) c.yaw += dt; if (this.keys.has("e")) c.yaw -= dt;
+      }
+      const y0 = this.hAt(c.x, c.z);
+      this.camera.position.set(c.x + Math.sin(c.yaw) * Math.cos(c.pitch) * c.dist, y0 + Math.sin(c.pitch) * c.dist, c.z + Math.cos(c.yaw) * Math.cos(c.pitch) * c.dist);
+      this.camera.lookAt(c.x, y0, c.z);
+    }
+    const el = this.r.domElement;
+    if (this.camera.aspect !== el.clientWidth / el.clientHeight) { this.camera.aspect = el.clientWidth / el.clientHeight; this.camera.updateProjectionMatrix(); }
+    this.r.render(this.scene, this.camera);
+  }
+  exit() {
+    const el = this.r.domElement;
+    el.removeEventListener("pointerdown", this._down); window.removeEventListener("pointermove", this._move); window.removeEventListener("pointerup", this._up);
+    el.removeEventListener("wheel", this._wheel); window.removeEventListener("keydown", this._kd); window.removeEventListener("keyup", this._ku);
+    this.ui.remove();
+    for (const e of document.querySelectorAll(".hidden")) e.classList.remove("hidden");
+    this.app.world3d.labelLayer.style.display = "";
+    this.scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+    this.onExit();
+  }
+}
+const armyMen = (u) => Object.values(u).reduce((a, x) => a + x.n, 0);
+const avg = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0.8);
+const clsOrder = (c) => ({ inf: 0, sup: 1, rng: 2, cav: 3 })[c];
+const angDiff = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
+const turn = (a, b, k) => a + angDiff(a, b) * Math.min(1, k);

@@ -1,0 +1,346 @@
+/* Sovereign · city/cityview.js
+   The town up close: the same town plan the simulation uses, drawn tile by tile at full size, with
+   townsfolk walking the streets, ships at the quay, construction scaffolding, and a builder's
+   palette to lay out new buildings (ghost preview, validity, cost) or upgrade and pull down old ones. */
+import * as THREE from "three";
+import { G, K, ST, ctrl, isPlayer, seasonIdx, kname } from "../sim/state.js";
+import { BUILDINGS, BUILD_ORDER, RES_INFO } from "../data/defs.js";
+import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, demolish } from "../sim/economy.js";
+import { grid, occupant, T_LAND, T_WATER, T_RIVER, housing, isPerimeter } from "../sim/city.js";
+import { buildTown, buildShip } from "../render/models.js";
+import { Mesher } from "../render/mesher.js";
+import { h, btn, clear, num, toast, confirmBox } from "../ui/dom.js";
+import { armsURL } from "../ui/heraldry.js";
+
+const CATS = [["Civic", "🏠"], ["Royal", "♛"], ["Food", "🌾"], ["Industry", "⚒"], ["Military", "⚔"], ["Naval", "⚓"], ["Defence", "🏰"], ["Trade", "⚖"]];
+
+export class CityView {
+  constructor(app, sid, onExit) {
+    this.app = app; this.st = ST(sid); this.onExit = onExit;
+    this.r = app.world3d.renderer;
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 400);
+    this.g = grid(this.st);
+    this.half = this.g.size / 2;
+    this.cam = { yaw: 0.7, dist: this.g.size * 1.15, tx: 0, tz: 0 };
+    this.mine = this.st.owner === G.s.player.kid && this.st.occ == null;
+    this.sel = null; this.hover = null; this.cat = "Civic";
+    this.time = 0;
+    this._lights();
+    this._ground();
+    this._town();
+    this._walkers();
+    this._ghost();
+    this._ui();
+    this._input();
+    this.resize();
+  }
+  _lights() {
+    const s = this.scene;
+    s.background = new THREE.Color(0x9fc0dc);
+    s.fog = new THREE.Fog(0x9fc0dc, this.g.size * 1.6, this.g.size * 4);
+    s.add(new THREE.HemisphereLight(0xcfe0ff, 0x6a5a3a, 0.9));
+    const sun = (this.sun = new THREE.DirectionalLight(0xfff0d8, 2.4));
+    sun.position.set(this.g.size * 0.8, this.g.size * 1.4, this.g.size * 0.5);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    const c = sun.shadow.camera, R = this.g.size;
+    c.left = -R; c.right = R; c.top = R; c.bottom = -R; c.near = 1; c.far = R * 5;
+    sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03;
+    s.add(sun);
+  }
+  _ground() {
+    const g = this.g, N = g.size, half = this.half, season = seasonIdx(G.s.day);
+    const m = new Mesher();
+    const grass = season === 3 ? 0xdfe4e8 : season === 2 ? 0x8a8a48 : 0x6e8f45;
+    const rng = mulberry(this.st.id + 9);
+    // the land beyond the town plan
+    const out = 14;
+    for (let y = -out; y < N + out; y++) for (let x = -out; x < N + out; x++) {
+      const inside = x >= 0 && y >= 0 && x < N && y < N;
+      let t = T_LAND;
+      if (inside) t = g.tiles[y * N + x];
+      else if (g.waterDir) { // extend the sea beyond the plan
+        const d = g.waterDir === "E" ? x - N + 3 : g.waterDir === "W" ? -x + 2 : g.waterDir === "S" ? y - N + 3 : -y + 2;
+        if (d > 0) t = T_WATER;
+      }
+      if (!inside && g.riverAxis) { const k = g.riverAxis === "V" ? x : y; const col = this._riverAt(g.riverAxis === "V" ? Math.max(0, Math.min(N - 1, y)) : Math.max(0, Math.min(N - 1, x))); if (col === k) t = T_RIVER; }
+      const px = x - half + 0.5, pz = y - half + 0.5;
+      if (t === T_WATER || t === T_RIVER) { m.box(px, -0.35, pz, 1, 0.2, 1, 0x8a7a5a); continue; }
+      const shadeV = 0.9 + rng() * 0.15;
+      m.box(px, -0.3, pz, 1, 0.3, 1, mulHex(grass, shadeV));
+      if (!inside && rng() < 0.08) { // trees around the town
+        const tx = px + rng() * 0.6 - 0.3, tz = pz + rng() * 0.6 - 0.3, s = 0.7 + rng() * 0.6;
+        m.cyl(tx, 0, tz, 0.06 * s, 0.4 * s, 0x5a3e26, 5);
+        if (rng() < 0.5) m.cone(tx, 0.25 * s, tz, 0.32 * s, 0.9 * s, season === 3 ? 0xe8eef0 : 0x2e5230, 7);
+        else m.sphere(tx, 0.6 * s, tz, 0.35 * s, season === 2 ? 0xb07a2a : season === 3 ? 0x9a9a90 : 0x46742e, 6);
+      }
+    }
+    const mesh = new THREE.Mesh(m.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
+    mesh.receiveShadow = true;
+    this.scene.add(mesh);
+    // water
+    const wg = new THREE.PlaneGeometry(N + out * 2, N + out * 2);
+    wg.rotateX(-Math.PI / 2);
+    this.waterMat = new THREE.MeshStandardMaterial({ color: 0x2c6a88, roughness: 0.15, metalness: 0.2, transparent: true, opacity: 0.85 });
+    this.waterU = { uTime: { value: 0 } };
+    this.waterMat.onBeforeCompile = (sh) => {
+      sh.uniforms.uTime = this.waterU.uTime;
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime; varying vec2 vWp;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWp = position.xz;");
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime; varying vec2 vWp;").replace("#include <color_fragment>", "#include <color_fragment>\nfloat w = sin(vWp.x*3.1 + uTime*1.3)*sin(vWp.y*2.7 - uTime*1.1); diffuseColor.rgb += vec3(0.08,0.11,0.12)*smoothstep(0.6,1.0,w);");
+    };
+    const water = new THREE.Mesh(wg, this.waterMat);
+    water.position.y = -0.12;
+    this.scene.add(water);
+    // tile grid shown while building
+    const lines = [];
+    for (let i = 0; i <= N; i++) { lines.push(-half + i, 0.012, -half, -half + i, 0.012, half, -half, 0.012, -half + i, half, 0.012, -half + i); }
+    const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(lines, 3));
+    this.gridLines = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.18 }));
+    this.gridLines.visible = false;
+    this.scene.add(this.gridLines);
+  }
+  _riverAt(k) { // the river's column/row at position k, as grid() draws it
+    const g = this.g, N = g.size;
+    for (let j = 0; j < N; j++) { const t = g.riverAxis === "V" ? g.tiles[k * N + j] : g.tiles[j * N + k]; if (t === T_RIVER) return j; }
+    return -99;
+  }
+  _town() {
+    if (this.townGroup) { this.scene.remove(this.townGroup); this.townGroup.traverse((o) => o.geometry && o.geometry.dispose()); }
+    const st = this.st, kid = ctrl(st), k = K(kid);
+    const t = buildTown(st, { season: seasonIdx(G.s.day), city: true, ground: true });
+    const grp = (this.townGroup = new THREE.Group());
+    const mat = (this.townMat = this.townMat || new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }));
+    if (t.geo) { const m = new THREE.Mesh(t.geo, mat); m.castShadow = true; m.receiveShadow = true; grp.add(m); }
+    if (t.win) grp.add(new THREE.Mesh(t.win, new THREE.MeshBasicMaterial({ color: 0x3a2a1a, side: THREE.DoubleSide })));
+    if (t.glow) grp.add(new THREE.Mesh(t.glow, new THREE.MeshBasicMaterial({ color: 0xff7a2a })));
+    if (t.scaf) { const m = new THREE.Mesh(t.scaf, mat); m.castShadow = true; grp.add(m); }
+    this.mills = t.mills.map((ml) => {
+      const blades = new THREE.Group();
+      const bm = new THREE.Mesh(new THREE.BoxGeometry(0.06, ml.r * 2, 0.02), new THREE.MeshStandardMaterial({ color: 0xe8dcc0 }));
+      const b2 = bm.clone(); b2.rotation.z = Math.PI / 2;
+      blades.add(bm, b2); blades.position.set(ml.x, ml.y, ml.z); grp.add(blades);
+      return blades;
+    });
+    const flagMat = this.app.world3d.flagMaterial(kid);
+    for (const f of t.flags) {
+      const flag = new THREE.Mesh(new THREE.PlaneGeometry(f.h * 1.3, f.h * 1.6, 8, 2), flagMat);
+      flag.geometry.translate(f.h * 0.65, 0, 0);
+      flag.position.set(f.x, f.y, f.z);
+      if (f.pole) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, f.h * 3.2, 5), mat); p.position.set(f.x, f.y - f.h * 1.2, f.z); grp.add(p); }
+      grp.add(flag);
+    }
+    this.ships = [];
+    if (!st.blockaded) for (const mo of t.moor.slice(0, 3)) {
+      const sp = buildShip(mo.big ? "cog" : "longship", new THREE.Color(k.color).getHex());
+      const ship = new THREE.Group();
+      ship.add(new THREE.Mesh(sp.hull, mat));
+      for (const s of sp.sails) { const sail = new THREE.Mesh(new THREE.PlaneGeometry(s.w, s.h, 4, 4), this.app.world3d.flagMaterial(kid, "sail")); sail.rotation.y = Math.PI / 2; sail.position.set(s.x, s.y, s.z); ship.add(sail); }
+      ship.scale.setScalar(0.62);
+      ship.position.set(mo.x, -0.12, mo.z);
+      ship.rotation.y = mo.ry;
+      ship.userData.bob = Math.random() * 6;
+      ship.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+      grp.add(ship);
+      this.ships.push(ship);
+    }
+    this.scene.add(grp);
+    this.key = this._key();
+  }
+  _key() { return this.st.b.map((b) => b.t + b.x + "," + b.y + b.lvl + (b.prog ? "p" + Math.ceil(b.prog / Math.max(1, b.total) * 3) : "")).join("|"); }
+
+  /* townsfolk on the streets: a handful of figures per hundred people */
+  _walkers() {
+    const roads = this.st.b.filter((b) => b.t === "road" && !b.prog).map((b) => [b.x, b.y]);
+    roads.push([this.g.cx, this.g.cy]);
+    this.roads = roads;
+    const n = Math.min(70, Math.max(6, Math.round(this.st.pop / 90)));
+    const m = new Mesher();
+    m.cyl(0, 0, 0, 0.055, 0.2, 0xffffff, 6).sphere(0, 0.25, 0, 0.05, 0xe8c3a4, 6);
+    const geo = m.build();
+    const mesh = (this.walkerMesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }), n));
+    mesh.castShadow = true;
+    const COLS = [0x7a3a2a, 0x3a5a7a, 0x5a6a3a, 0x8a7a5a, 0x6a4a6a, 0xa08040, 0x4a4a4a, 0x9a3030];
+    const c = new THREE.Color();
+    this.walkers = [];
+    for (let i = 0; i < n; i++) {
+      const [x, y] = roads[Math.floor(Math.random() * roads.length)];
+      const w = { x: x - this.half + 0.5 + (Math.random() - 0.5) * 0.6, z: y - this.half + 0.5 + (Math.random() - 0.5) * 0.6, tx: 0, tz: 0, sp: 0.25 + Math.random() * 0.3, wait: Math.random() * 3 };
+      w.tx = w.x; w.tz = w.z;
+      this.walkers.push(w);
+      mesh.setColorAt(i, c.setHex(COLS[i % COLS.length]));
+    }
+    this.scene.add(mesh);
+  }
+  _stepWalkers(dt) {
+    const d = new THREE.Object3D();
+    this.walkers.forEach((w, i) => {
+      const dx = w.tx - w.x, dz = w.tz - w.z, L = Math.hypot(dx, dz);
+      if (L < 0.03) {
+        w.wait -= dt;
+        if (w.wait <= 0) { // pick a neighbouring street tile
+          const gx = Math.round(w.x + this.half - 0.5), gy = Math.round(w.z + this.half - 0.5);
+          const nb = this.roads.filter(([x, y]) => Math.abs(x - gx) + Math.abs(y - gy) === 1);
+          const [x, y] = nb.length ? nb[Math.floor(Math.random() * nb.length)] : this.roads[Math.floor(Math.random() * this.roads.length)];
+          w.tx = x - this.half + 0.5 + (Math.random() - 0.5) * 0.5; w.tz = y - this.half + 0.5 + (Math.random() - 0.5) * 0.5;
+          w.wait = Math.random() < 0.3 ? 1 + Math.random() * 3 : 0;
+        }
+      } else { const s = Math.min(L, w.sp * dt); w.x += (dx / L) * s; w.z += (dz / L) * s; }
+      d.position.set(w.x, Math.abs(Math.sin(this.time * 9 + i)) * 0.015 * (L > 0.03 ? 1 : 0), w.z);
+      d.updateMatrix();
+      this.walkerMesh.setMatrixAt(i, d.matrix);
+    });
+    this.walkerMesh.instanceMatrix.needsUpdate = true;
+  }
+  _ghost() {
+    this.ghost = new THREE.Mesh(new THREE.BoxGeometry(1, 0.6, 1).translate(0, 0.3, 0), new THREE.MeshBasicMaterial({ color: 0x40ff60, transparent: true, opacity: 0.35, depthWrite: false }));
+    this.ghost.visible = false;
+    this.scene.add(this.ghost);
+    this.selBox = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.05, 1.04), new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, opacity: 0.7 }));
+    this.selBox.visible = false;
+    this.scene.add(this.selBox);
+  }
+
+  /* ---------------- interface ---------------- */
+  _ui() {
+    const st = this.st, k = K(ctrl(st));
+    this.ui = h("div.city-ui");
+    this.topEl = h("div.city-top.parch");
+    this.dock = h("div.city-dock.parch");
+    this.info = h("div.inspector.parch", { style: { top: "140px" } });
+    this.info.style.display = "none";
+    this.ui.append(this.topEl, this.dock, this.info);
+    document.getElementById("ui").appendChild(this.ui);
+    this.app.world3d.labelLayer.style.display = "none";
+    for (const el of document.querySelectorAll(".inspector:not(.city-ui *), .panel, .mapmodes, .weather-chip")) el.classList.add("hidden");
+    this.renderUI();
+  }
+  renderUI() {
+    const st = this.st, k = K(ctrl(st));
+    clear(this.topEl).append(h("img", { src: armsURL(k.arms, 34, 40) }), h("div", {}, h("h2", {}, st.name), h("div.small", {}, `${kname(ctrl(st))} · population ${num(st.pop)} / housing ${num(housing(st))} · happiness ${Math.round(st.happy)}`)),
+      btn("⟵ Back to the map", () => this.exit(), { cls: "gold" }));
+    clear(this.dock);
+    if (!this.mine) { this.dock.append(h("p.small", {}, "You can look, but this town is not yours to build in.")); return; }
+    this.dock.append(h("div.row", {}, CATS.map(([c, ic]) => btn(`${ic} ${c}`, () => { this.cat = c; this.sel = null; this.renderUI(); }, { cls: "small" + (this.cat === c ? " on" : "") })),
+      h("span.grow"), h("span.small", {}, this.sel ? `Placing: ${BUILDINGS[this.sel].name} · right-click or Esc to stop` : "Pick a building, then click a tile. Click an existing building to upgrade it.")));
+    const items = BUILD_ORDER.filter((t) => (BUILDINGS[t].cat || "Civic") === this.cat || (this.cat === "Civic" && (t === "road" || t === "bridge")));
+    const kid = G.s.player.kid;
+    this.dock.append(h("div.bgrid", { style: { marginTop: "6px" } }, items.map((t) => {
+      const d = BUILDINGS[t];
+      if (d.capitalOnly && K(st.owner).capital !== st.id) return null;
+      return h("div.bcard" + (this.sel === t ? ".on" : ""), {
+        style: this.sel === t ? { background: "linear-gradient(#f3d68a,#e0b85a)" } : {},
+        tip: `<b>${d.name}</b><br>${d.desc}<br>Cost ${costText(buildCost(kid, t))} · ${buildDays(st, t)} days`,
+        onclick: () => {
+          if (isPerimeter(t)) { const e = startBuild(kid, st, t, -1, -1); if (e) toast(e, "bad"); else toast(`Masons begin the ${d.name.toLowerCase()}.`, "good"); this.app.hud.refresh(); this.refresh(); return; }
+          this.sel = this.sel === t ? null : t; this.renderUI();
+        },
+      }, h("b", {}, `${d.icon} ${d.name}`), h("div.cost", {}, costText(buildCost(kid, t))), h("div.small.muted", {}, `${st.b.filter((b) => b.t === t).length} built`));
+    })));
+    this.gridLines.visible = !!this.sel;
+  }
+  showInfo(b) {
+    const st = this.st, d = BUILDINGS[b.t], kid = G.s.player.kid;
+    this.info.style.display = "";
+    const e = canUpgrade(kid, st, b);
+    clear(this.info).append(h("div.ihead", {}, h("h2", {}, `${d.icon} ${d.name}`)), h("div.pbody", {},
+      h("p.small", {}, d.desc), h("div.small", {}, `Level ${b.lvl} of ${d.max}${b.prog ? ` · under construction, ${b.prog} days left` : ""}`),
+      d.prod ? h("div.small", {}, "Produces: " + Object.entries(d.prod).map(([r, v]) => `${RES_INFO[r].icon} ${v * b.lvl}/day`).join(", ")) : null,
+      d.conv ? h("div.small", {}, "Turns " + Object.entries(d.conv.in || {}).map(([r, v]) => `${v} ${r}`).join(" + ") + " into " + Object.entries(d.conv.out || {}).map(([r, v]) => `${v} ${r}`).join(" + ")) : null,
+      this.mine ? h("div.row", { style: { marginTop: "8px" } },
+        b.lvl < d.max ? btn(`Upgrade (${costText(buildCost(kid, b.t, b.lvl + 1))})`, () => { const er = upgrade(kid, st, b); if (er) toast(er, "bad"); this.app.hud.refresh(); this.refresh(); this.showInfo(b); }, { cls: "gold small", disabled: e || false }) : null,
+        btn("Demolish", () => confirmBox(`Pull down the ${d.name.toLowerCase()}?`, () => { demolish(st, b); this.info.style.display = "none"; this.selBox.visible = false; this.refresh(); }), { cls: "red small" })) : null),
+    h("button.x", { onclick: () => { this.info.style.display = "none"; this.selBox.visible = false; } }, "✕"));
+  }
+  refresh() { this._town(); this.scene.remove(this.walkerMesh); this._walkers(); this.renderUI(); }
+
+  _input() {
+    const el = this.r.domElement;
+    let drag = null;
+    this._down = (e) => { drag = { x: e.clientX, y: e.clientY, yaw: this.cam.yaw, tx: this.cam.tx, tz: this.cam.tz, b: e.button, moved: 0 }; };
+    this._move = (e) => {
+      if (drag) {
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+        if (drag.b === 2 || e.shiftKey) this.cam.yaw = drag.yaw - dx * 0.006;
+        else if (drag.moved > 4) { const sc = this.cam.dist / el.clientHeight * 1.4, fx = Math.sin(this.cam.yaw), fz = Math.cos(this.cam.yaw); this.cam.tx = clampv(drag.tx - (dx * fz + dy * fx) * sc, this.half); this.cam.tz = clampv(drag.tz - (-dx * fx + dy * fz) * sc, this.half); }
+      }
+      this.hover = this.pickTile(e.clientX, e.clientY);
+    };
+    this._up = (e) => {
+      if (drag && drag.moved < 5) {
+        const t = this.pickTile(e.clientX, e.clientY);
+        if (drag.b === 2) { this.sel = null; this.renderUI(); }
+        else if (t) this.clickTile(t);
+      }
+      drag = null;
+    };
+    this._wheel = (e) => { e.preventDefault(); this.cam.dist = Math.max(4, Math.min(this.g.size * 2.2, this.cam.dist * Math.pow(1.0015, e.deltaY))); };
+    this._keyH = (e) => { if (e.key === "Escape") { if (this.sel) { this.sel = null; this.renderUI(); } else this.exit(); } };
+    el.addEventListener("pointerdown", this._down); window.addEventListener("pointermove", this._move); window.addEventListener("pointerup", this._up);
+    el.addEventListener("wheel", this._wheel, { passive: false }); window.addEventListener("keydown", this._keyH);
+  }
+  pickTile(cx, cy) {
+    const rect = this.r.domElement.getBoundingClientRect();
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1), this.camera);
+    const p = new THREE.Vector3();
+    if (!ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p)) return null;
+    const x = Math.floor(p.x + this.half), y = Math.floor(p.z + this.half);
+    if (x < 0 || y < 0 || x >= this.g.size || y >= this.g.size) return null;
+    return { x, y };
+  }
+  clickTile(t) {
+    const st = this.st, kid = G.s.player.kid;
+    if (this.sel && this.mine) {
+      const e = startBuild(kid, st, this.sel, t.x, t.y);
+      if (e) toast(e, "bad");
+      else { toast(`Work begins on a ${BUILDINGS[this.sel].name.toLowerCase()}.`, "good"); this.app.hud.refresh(); this.refresh(); }
+      return;
+    }
+    const b = occupant(st, t.x, t.y);
+    if (b && b.t !== "road") { this.showInfo(b); const sz = BUILDINGS[b.t].size || 1; this.selBox.scale.set(sz, 1, sz); this.selBox.position.set(b.x - this.half + sz / 2, 0.03, b.y - this.half + sz / 2); this.selBox.visible = true; }
+    else { this.info.style.display = "none"; this.selBox.visible = false; }
+  }
+
+  frame(dt) {
+    this.time += dt;
+    this.waterU.uTime.value = this.time;
+    if (this._key() !== this.key) this.refresh();
+    for (const m of this.mills) m.rotation.z += dt * 1.2;
+    for (const s of this.ships) { s.rotation.x = Math.sin(this.time * 1.2 + s.userData.bob) * 0.04; s.position.y = -0.12 + Math.sin(this.time + s.userData.bob) * 0.02; }
+    this._stepWalkers(dt);
+    // ghost
+    if (this.sel && this.hover) {
+      const d = BUILDINGS[this.sel], sz = d.size || 1;
+      const ok = !canBuild(G.s.player.kid, this.st, this.sel, this.hover.x, this.hover.y);
+      this.ghost.visible = true;
+      this.ghost.scale.set(sz, d.isRoad ? 0.08 : 1, sz);
+      this.ghost.position.set(this.hover.x - this.half + sz / 2, 0, this.hover.y - this.half + sz / 2);
+      this.ghost.material.color.setHex(ok ? 0x40ff60 : 0xff4030);
+    } else this.ghost.visible = false;
+    const c = this.cam, pitch = 0.85;
+    this.camera.position.set(c.tx + Math.sin(c.yaw) * Math.cos(pitch) * c.dist, Math.sin(pitch) * c.dist, c.tz + Math.cos(c.yaw) * Math.cos(pitch) * c.dist);
+    this.camera.lookAt(c.tx, 0, c.tz);
+    this.resize();
+    this.r.render(this.scene, this.camera);
+  }
+  resize() {
+    const el = this.r.domElement, w = el.clientWidth, h2 = el.clientHeight;
+    if (this.camera.aspect !== w / h2) { this.camera.aspect = w / h2; this.camera.updateProjectionMatrix(); }
+  }
+  exit() {
+    const el = this.r.domElement;
+    el.removeEventListener("pointerdown", this._down); window.removeEventListener("pointermove", this._move); window.removeEventListener("pointerup", this._up);
+    el.removeEventListener("wheel", this._wheel); window.removeEventListener("keydown", this._keyH);
+    this.ui.remove();
+    this.app.world3d.labelLayer.style.display = "";
+    for (const e of document.querySelectorAll(".hidden")) e.classList.remove("hidden");
+    this.scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
+    this.onExit();
+  }
+}
+const costText = (c) => Object.entries(c).filter(([, v]) => v).map(([r, v]) => `${r === "gold" ? "🪙" : RES_INFO[r] ? RES_INFO[r].icon : r} ${num(v)}`).join(" ");
+const clampv = (v, m) => Math.max(-m, Math.min(m, v));
+function mulHex(hex, f) { const c = new THREE.Color(hex); c.multiplyScalar(f); return c.getHex(); }
+function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
