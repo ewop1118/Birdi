@@ -44,7 +44,7 @@ export const enemiesOf = (kid) => {
 
 /* ---- Time ---- */
 export const monthOf = (day) => Math.floor(day / DAYS_PER_MONTH) % 12;
-export const yearOf = (day) => 1100 + Math.floor(day / (DAYS_PER_MONTH * 12));
+export const yearOf = (day) => 1100 + Math.floor((day + DAYS_PER_MONTH * 2) / (DAYS_PER_MONTH * 12)); // the calendar opens in March; the year turns on 1 January
 export const seasonIdx = (day) => Math.floor(monthOf(day) / 3);
 export const season = (day) => SEASONS[seasonIdx(day)];
 export const dateStr = (day) => `${(day % DAYS_PER_MONTH) + 1} ${MONTHS[monthOf(day)]} ${yearOf(day)}`;
