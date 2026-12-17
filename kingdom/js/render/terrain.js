@@ -137,17 +137,20 @@ export function buildTerrain(world, townSpots, opts = {}) {
       ctx.restore();
     }
   }
-  // roads
-  ctx.strokeStyle = "rgba(122,98,62,0.85)"; ctx.lineWidth = 1.3 * TEX_SCALE / 4; ctx.lineCap = "round";
+  // roads: a dark verge under a pale packed-earth track, so they read clearly from any height
+  const roadPath = new Path2D();
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     if (!world.road[idx(x, y)]) continue;
     for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [-1, 1]]) {
       const nx = x + dx, ny = y + dy;
       if (nx < 0 || ny >= H || nx >= W || !world.road[idx(nx, ny)]) continue;
       if (dx && dy && (world.road[idx(x + dx, y)] || world.road[idx(x, y + dy)])) continue;
-      ctx.beginPath(); ctx.moveTo((x + 0.5) * TEX_SCALE, (y + 0.5) * TEX_SCALE); ctx.lineTo((nx + 0.5) * TEX_SCALE, (ny + 0.5) * TEX_SCALE); ctx.stroke();
+      roadPath.moveTo((x + 0.5) * TEX_SCALE, (y + 0.5) * TEX_SCALE); roadPath.lineTo((nx + 0.5) * TEX_SCALE, (ny + 0.5) * TEX_SCALE);
     }
   }
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.strokeStyle = "rgba(78,60,36,0.7)"; ctx.lineWidth = Math.max(1.6, 2.2 * TEX_SCALE / 4); ctx.stroke(roadPath);
+  ctx.strokeStyle = "rgba(196,172,124,0.95)"; ctx.lineWidth = Math.max(0.8, 1.1 * TEX_SCALE / 4); ctx.stroke(roadPath);
   const map = new THREE.CanvasTexture(can);
   map.colorSpace = THREE.SRGBColorSpace;
   map.anisotropy = 4;
@@ -158,7 +161,15 @@ export function buildTerrain(world, townSpots, opts = {}) {
   const overlay = new THREE.CanvasTexture(ocan);
   overlay.colorSpace = THREE.SRGBColorSpace;
 
+  // exploration: one texel per cell, 255 where explored; the shader turns the rest into an old chart
+  const fogData = new Uint8Array(W * H * 4);
+  const fogTex = new THREE.DataTexture(fogData, W, H, THREE.RGBAFormat);
+  fogTex.magFilter = THREE.LinearFilter; fogTex.minFilter = THREE.LinearFilter;
+  fogTex.wrapS = fogTex.wrapT = THREE.ClampToEdgeWrapping;
+  fogData.fill(255); fogTex.needsUpdate = true;
+
   const uniforms = {
+    uFog: { value: fogTex }, uPaperGlow: { value: 0.05 },
     uSnow: { value: 0 }, uTime: { value: 0 }, uOverlay: { value: overlay }, uOverlayAmt: { value: 0.35 }, uCloud: { value: 0.3 }, uWind: { value: new THREE.Vector2(0.6, 0.25) }, uMapSize: { value: new THREE.Vector2(W, H) },
     uGrid: { value: 0 },
   };
@@ -171,12 +182,18 @@ export function buildTerrain(world, townSpots, opts = {}) {
       .replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvWPos = (modelMatrix * vec4(transformed,1.0)).xyz; vWNorm = normalize(mat3(modelMatrix) * objectNormal);");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
 varying vec3 vWPos; varying vec3 vWNorm;
-uniform float uSnow; uniform float uTime; uniform sampler2D uOverlay; uniform float uOverlayAmt; uniform float uCloud; uniform vec2 uWind; uniform vec2 uMapSize; uniform float uGrid; uniform sampler2D uNoise;
+uniform float uSnow; uniform float uTime; uniform sampler2D uOverlay; uniform float uOverlayAmt; uniform float uCloud; uniform vec2 uWind; uniform vec2 uMapSize; uniform float uGrid; uniform sampler2D uNoise; uniform sampler2D uFog; uniform float uPaperGlow;
 float th(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float tn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(th(i),th(i+vec2(1,0)),f.x), mix(th(i+vec2(0,1)),th(i+vec2(1,1)),f.x), f.y); }
 `)
-      .replace("#include <map_fragment>", `#include <map_fragment>
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += paperE;")
+      .replace("#include <map_fragment>", `vec3 paperE = vec3(0.0);
+#include <map_fragment>
 {
+  // unexplored land: a ragged edge (noise-warped lookup) between the known world and the chart
+  vec2 fw2 = (texture2D(uNoise, vWPos.xz * 0.045).gb - 0.5) * 1.8;
+  float fogv = texture2D(uFog, (vWPos.xz + fw2) / uMapSize).r;
+  float unexp = 1.0 - smoothstep(0.38, 0.62, fogv);
   float slope = 1.0 - clamp(vWNorm.y, 0.0, 1.0);
   // rocky cliffs on steep slopes
   float rock = smoothstep(0.28, 0.55, slope) * step(0.3, vWPos.y);
@@ -192,10 +209,30 @@ float tn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93,0.95,0.98), sn);
   // political overlay
   vec4 ov = texture2D(uOverlay, vWPos.xz / uMapSize);
-  diffuseColor.rgb = mix(diffuseColor.rgb, ov.rgb, ov.a * uOverlayAmt);
+  diffuseColor.rgb = mix(diffuseColor.rgb, ov.rgb, ov.a * uOverlayAmt * (1.0 - unexp * 0.6));
   // drifting cloud shadows (one lookup in the baked noise texture)
   float cl = texture2D(uNoise, vWPos.xz * 0.0075 + uWind * uTime * 0.0025).r * 1.05;
-  diffuseColor.rgb *= 1.0 - uCloud * smoothstep(0.45, 0.75, cl) * 0.55;
+  diffuseColor.rgb *= 1.0 - uCloud * smoothstep(0.45, 0.75, cl) * 0.55 * (1.0 - unexp);
+  if (unexp > 0.002) {
+    float h = vWPos.y;
+    float pn = texture2D(uNoise, vWPos.xz * 0.031).r;
+    vec3 paper = mix(vec3(0.78, 0.70, 0.53), vec3(0.69, 0.60, 0.44), pn);
+    paper = mix(paper, vec3(0.66, 0.56, 0.41), smoothstep(1.2, 5.0, h) * 0.55);
+    paper = mix(paper, vec3(0.90, 0.88, 0.82), smoothstep(6.5, 8.0, h) * 0.7);
+    // engraved contour lines, faded out where they would shimmer
+    float hc = h * 1.15; float fwc = fwidth(hc) + 1e-4; float cf = fract(hc);
+    float cln = (1.0 - smoothstep(0.0, fwc * 1.3, min(cf, 1.0 - cf))) * step(0.22, h) * (1.0 - smoothstep(0.35, 0.8, fwc));
+    paper = mix(paper, vec3(0.45, 0.34, 0.22), cln * 0.5);
+    // hatching on steep ground, as an engraver would shade a hillside
+    float hp = fract((vWPos.x - vWPos.z) * 2.2); float fwh = fwidth((vWPos.x - vWPos.z) * 2.2) + 1e-4;
+    float hatch = (1.0 - smoothstep(0.0, fwh * 1.5, min(hp, 1.0 - hp))) * smoothstep(0.18, 0.45, slope) * (1.0 - smoothstep(0.3, 0.6, fwh));
+    paper = mix(paper, vec3(0.42, 0.32, 0.22), hatch * 0.25);
+    // ink line along the frontier of the known world
+    float rim = smoothstep(0.22, 0.5, fogv) * (1.0 - smoothstep(0.5, 0.78, fogv));
+    diffuseColor.rgb = mix(diffuseColor.rgb, paper, unexp);
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.34, 0.24, 0.14), rim * 0.55);
+    paperE = paper * unexp * uPaperGlow;
+  }
   if (uGrid > 0.5) { vec2 gp = fract(vWPos.xz); float gl = step(gp.x, 0.03) + step(gp.y, 0.03); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.0), min(gl,1.0)*0.18); }
 }`);
   };
@@ -203,7 +240,21 @@ float tn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix
   mesh.receiveShadow = true;
   mesh.castShadow = opts.castShadow !== false;
   mesh.name = "terrain";
-  return { mesh, uniforms, overlay, overlayCanvas: ocan, heights, VW, res, townSpots };
+  return { mesh, uniforms, overlay, overlayCanvas: ocan, heights, VW, res, townSpots, fogTex, fogData };
+}
+
+/* Copy the explored-cells bitmap into the fog texture, softened by one cell so the frontier is a
+   gentle edge rather than a staircase. */
+export function updateFog(T, explored) {
+  const d = T.fogData;
+  if (!explored) { d.fill(255); T.fogTex.needsUpdate = true; return; }
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    let n = 0, c = 0;
+    for (let dy = -1; dy <= 1; dy++) { const yy = y + dy; if (yy < 0 || yy >= H) continue; for (let dx = -1; dx <= 1; dx++) { const xx = x + dx; if (xx < 0 || xx >= W) continue; n += explored[yy * W + xx] ? (dx || dy ? 1 : 2) : 0; c += dx || dy ? 1 : 2; } }
+    const v = Math.round((n / c) * 255), o = (y * W + x) * 4;
+    d[o] = v; d[o + 1] = v; d[o + 2] = v; d[o + 3] = 255;
+  }
+  T.fogTex.needsUpdate = true;
 }
 
 /* Height of the rendered terrain at a world point (bilinear on the mesh grid). */
@@ -236,6 +287,38 @@ export function paintOverlay(T, mode) {
       ctx.fillRect(x * S, y * S, S, S);
       if (st.occ != null && mode === "political" && (x + y) % 2 === 0) { ctx.fillStyle = colOf(st.occ); ctx.globalAlpha = 0.9; ctx.fillRect(x * S, y * S + 1, S, 2); }
     }
+  }
+  // terrain mode: a soft band of each realm's colour along its frontier, so neighbours read
+  // apart without hiding the land
+  if (mode === "terrain") {
+    const dist = new Uint8Array(W * H).fill(9);
+    let front = [];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = idx(x, y), o = owner[i];
+      if (o < 0) continue;
+      if ((x > 0 && owner[i - 1] >= 0 && owner[i - 1] !== o) || (x < W - 1 && owner[i + 1] >= 0 && owner[i + 1] !== o) || (y > 0 && owner[i - W] >= 0 && owner[i - W] !== o) || (y < H - 1 && owner[i + W] >= 0 && owner[i + W] !== o)) { dist[i] = 0; front.push(i); }
+    }
+    for (let d = 1; d < 3; d++) {
+      const next = [];
+      for (const i of front) for (const j of [i - 1, i + 1, i - W, i + W]) if (j >= 0 && j < W * H && dist[j] > d && owner[j] === owner[i]) { dist[j] = d; next.push(j); }
+      front = next;
+    }
+    // painted one pixel per cell, then scaled up with smoothing so the band has soft edges
+    const A = [0.42, 0.24, 0.1];
+    const bc = T._bandCanvas || (T._bandCanvas = document.createElement("canvas"));
+    bc.width = W; bc.height = H;
+    const bx = bc.getContext("2d"), img = bx.createImageData(W, H), d = img.data;
+    const rgb = new Map();
+    for (let i = 0; i < W * H; i++) {
+      if (dist[i] > 2) continue;
+      let c = rgb.get(owner[i]);
+      if (!c) { bx.fillStyle = colOf(owner[i]); const hx = String(bx.fillStyle).replace("#", ""); c = [parseInt(hx.slice(0, 2), 16), parseInt(hx.slice(2, 4), 16), parseInt(hx.slice(4, 6), 16)]; rgb.set(owner[i], c); }
+      d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = Math.round(A[dist[i]] * 255);
+    }
+    bx.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.globalAlpha = 1;
+    ctx.drawImage(bc, 0, 0, W * S, H * S);
   }
   // borders: thick lines between realms, thin between provinces
   ctx.globalAlpha = 1;
@@ -289,12 +372,12 @@ export function buildRivers(world, T) {
   g.setIndex(ind);
   g.computeVertexNormals();
   const mat = new THREE.MeshStandardMaterial({ color: 0x3e6e86, roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.88, polygonOffset: true, polygonOffsetFactor: -2 });
-  const u = { uTime: { value: 0 } };
+  const u = { uTime: { value: 0 }, uFog: { value: T.fogTex }, uMapSize: { value: new THREE.Vector2(W, H) } };
   mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uTime = u.uTime;
-    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vRUv;").replace("#include <uv_vertex>", "#include <uv_vertex>\nvRUv = uv;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vRUv; uniform float uTime;")
-      .replace("#include <color_fragment>", "#include <color_fragment>\nfloat fl = sin(vRUv.y*9.0 - uTime*2.5 + vRUv.x*3.0)*0.5+0.5; diffuseColor.rgb += vec3(0.08,0.1,0.1)*fl; float edge = smoothstep(0.0,0.25,vRUv.x)*smoothstep(1.0,0.75,vRUv.x); diffuseColor.a *= edge;");
+    sh.uniforms.uTime = u.uTime; sh.uniforms.uFog = u.uFog; sh.uniforms.uMapSize = u.uMapSize;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vRUv; varying vec2 vRW;").replace("#include <uv_vertex>", "#include <uv_vertex>\nvRUv = uv; vRW = (modelMatrix * vec4(position, 1.0)).xz;");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vRUv; varying vec2 vRW; uniform float uTime; uniform sampler2D uFog; uniform vec2 uMapSize;")
+      .replace("#include <color_fragment>", "#include <color_fragment>\nfloat fl = sin(vRUv.y*9.0 - uTime*2.5 + vRUv.x*3.0)*0.5+0.5; diffuseColor.rgb += vec3(0.08,0.1,0.1)*fl; float edge = smoothstep(0.0,0.25,vRUv.x)*smoothstep(1.0,0.75,vRUv.x); float kn = smoothstep(0.38, 0.62, texture2D(uFog, vRW / uMapSize).r); diffuseColor.rgb = mix(vec3(0.40,0.46,0.48), diffuseColor.rgb, kn); diffuseColor.a *= edge * mix(0.55, 1.0, kn);");
   };
   const mesh = new THREE.Mesh(g, mat);
   mesh.receiveShadow = true;

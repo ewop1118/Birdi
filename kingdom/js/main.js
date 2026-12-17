@@ -179,6 +179,6 @@ app.blocked = () => {
   const s = G.s;
   return !s || s.gameOver || s.pendingBattle || s.events.pending.length || (app.hud && app.hud.modalOpen);
 };
-on((what) => { if (app.hud) app.hud.onSim(what); });
+on((what, data) => { if (app.hud) app.hud.onSim(what, data); });
 
 boot().catch((e) => { console.error(e); bootMsg("Something went wrong: " + e.message); });

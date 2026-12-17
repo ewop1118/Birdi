@@ -15,6 +15,12 @@ import { monthlyAI, aiGenerals, bestTerms } from "./ai.js";
 import { rollEvents, monthlyEventMods } from "./events.js";
 import { dailyCampaigns } from "./campaign.js";
 import { DAYS_PER_MONTH } from "../data/defs.js";
+import { dailyExplore } from "./explore.js";
+import { dailyPOIs } from "./poi.js";
+import { dailyCaravans } from "./caravans.js";
+import { dailyQuests } from "./quests.js";
+import { dailyEncounters } from "./encounters.js";
+import "./worldevents.js";
 
 const WEATHER = [
   [["clear", 4], ["rain", 4], ["fog", 2], ["storm", 1]],
@@ -47,6 +53,8 @@ export function tick() {
   dailyScouts();
   dailyFleets();
   dailyCamps();
+  dailyPOIs();
+  dailyCaravans();
   for (const [aid, sid] of s.siegeRequests) { const a = AR(aid); if (a && armySize(a)) startSiege(a, ST(sid)); }
   for (const [aid, fid] of s.embarkRequests) { const a = AR(aid), f = FL(fid); if (a && f) { const e = embark(a, f); if (e && isPlayer(a.kingdom)) notify(e, "bad"); } }
   for (const [fid, x, y] of s.landRequests) { const f = FL(fid); if (f) { const r = landArmy(f, x, y); if (typeof r === "string" && isPlayer(f.kingdom)) notify(r, "bad"); } }
@@ -69,6 +77,9 @@ export function tick() {
   if (s.pendingWar) { const p = s.pendingWar; s.pendingWar = null; declareWar(p.attacker, p.defender, p.goal); }
   cleanupRealms();
   computeVisibility();
+  dailyExplore();
+  dailyQuests();
+  dailyEncounters();
   rollEvents();
   emit("tick");
   return true;

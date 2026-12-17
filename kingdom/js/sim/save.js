@@ -5,6 +5,8 @@ import { G } from "./state.js";
 import { RNG, getUid, setUid } from "../core/util.js";
 import { generateWorld } from "../world/worldgen.js";
 import { clearGridCache } from "./city.js";
+import { ensureAdventure } from "./poi.js";
+import { initExplore, packExplored } from "./explore.js";
 
 const PREFIX = "sovereign:v1:";
 const store = (() => { try { const t = "__t"; localStorage.setItem(t, t); localStorage.removeItem(t); return localStorage; } catch { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) }; } })();
@@ -16,6 +18,7 @@ export function save(slot = "auto") {
   const s = G.s;
   s.rngState = G.rng.s;
   s.uid = getUid();
+  s.exploredPack = packExplored();
   const json = JSON.stringify(s);
   try { store.setItem(PREFIX + "slot:" + slot, json); }
   catch (e) { return "Not enough browser storage to save (" + Math.round(json.length / 1024) + " KB)"; }
@@ -36,6 +39,9 @@ export function load(slot) {
   G.rng.s = s.rngState;
   setUid(s.uid || 1);
   clearGridCache();
+  // saves from before exploration existed get their sites and a fresh map of what is known
+  ensureAdventure();
+  initExplore(!s.exploredPack);
   return null;
 }
 export function removeSave(slot) {

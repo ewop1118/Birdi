@@ -407,6 +407,10 @@ export function describeTerms(t, winner) {
 
 const BYID = Object.fromEntries(EVENTS.map((e) => [e.id, e]));
 export const eventDef = (id) => BYID[id];
+/* Other modules (encounters on the road, petitions at court) add their own events. */
+export function registerEvents(list) { for (const e of list) { if (!BYID[e.id]) EVENTS.push(e); BYID[e.id] = e; } }
+/* An event's options may depend on its context (a function of ctx) or be a fixed list. */
+export const eventOptions = (e, ctx) => (typeof e.options === "function" ? e.options(ctx) : e.options);
 
 /* Called daily: queue at most one event; returns the pending event (or null). */
 export function rollEvents() {
@@ -436,10 +440,10 @@ export function resolveEvent(optIndex) {
   const p = s.events.pending.shift();
   if (!p) return null;
   const e = BYID[p.id];
-  const o = e.options[optIndex];
-  if (o.ok && !o.ok(p.ctx)) { s.events.pending.unshift(p); return "You can't choose that."; }
+  const o = eventOptions(e, p.ctx)[optIndex];
+  if (!o || (o.ok && !o.ok(p.ctx))) { s.events.pending.unshift(p); return "You can't choose that."; }
   const out = o.fx(p.ctx);
-  chron(`${e.title}: ${o.t}. ${out}`, "event", [s.player.kid]);
+  if (out) chron(`${typeof e.title === "function" ? e.title(p.ctx) : e.title}: ${o.t}. ${out}`, "event", [s.player.kid]);
   emit("realm");
   return out;
 }

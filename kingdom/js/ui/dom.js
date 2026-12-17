@@ -92,7 +92,8 @@ export function modal(content, opts = {}) {
   if (opts.close !== false) box.appendChild(h("button.x", { onclick: () => close(), tip: "Close" }, "✕"));
   back.appendChild(box);
   document.body.appendChild(back);
-  const close = () => { back.remove(); if (opts.onclose) opts.onclose(); };
+  let closed = false;
+  const close = () => { if (closed) return; closed = true; back.classList.add("out"); setTimeout(() => back.remove(), 150); if (opts.onclose) opts.onclose(); };
   if (opts.close !== false) back.addEventListener("pointerdown", (e) => { if (e.target === back) close(); });
   return { el: box, close };
 }

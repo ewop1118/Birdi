@@ -16,25 +16,26 @@ import { h, btn, clear, num, signed, bar, stat, section, tabs, toast, modal, con
 import { armsURL } from "./heraldry.js";
 import { portraitSVG } from "./portrait.js";
 import { compText, titleOf } from "./hud.js";
+import { journalPanel } from "./adventure.js";
 
 let panel = null, current = null, sub = {};
 const hud = () => window.__sov.hud;
 
 export function currentPanel() { return current; }
 export function closePanel() { if (panel) panel.remove(); panel = null; current = null; markSide(); }
-export function openPanel(id, opts = {}) { current = id; Object.assign(sub, opts); render(); markSide(); }
+export function openPanel(id, opts = {}) { current = id; Object.assign(sub, opts); if (G.s && G.s.guide) G.s.guide[id] = true; render(); markSide(); }
 export function refreshPanel() { if (current && panel && document.body.contains(panel) && !panel.matches(":hover")) render(); }
 function markSide() { for (const b of document.querySelectorAll(".sbtn")) b.classList.toggle("on", b.dataset.p === current); }
 
-const TITLES = { realm: "The Realm", court: "The Court", economy: "Treasury & Trade", military: "The Army", navy: "The Navy", diplomacy: "Diplomacy", war: "War Room", chronicle: "The Chronicle" };
-const WIDE = new Set(["diplomacy", "war", "economy", "court"]);
+const TITLES = { realm: "The Realm", court: "The Court", economy: "Treasury & Trade", military: "The Army", navy: "The Navy", diplomacy: "Diplomacy", war: "War Room", chronicle: "The Chronicle", journal: "Journal" };
+const WIDE = new Set(["diplomacy", "war", "economy", "court", "journal"]);
 function render() {
   const scroll = panel ? panel.querySelector(".pbody")?.scrollTop : 0;
   if (panel) panel.remove();
   const body = h("div.pbody");
   panel = h("div.panel.parch" + (WIDE.has(current) ? ".wide" : ""), {}, h("div.phead", {}, h("h2", {}, TITLES[current])), body, h("button.x", { onclick: closePanel }, "✕"));
   document.getElementById("ui").appendChild(panel);
-  try { ({ realm, court, economy, military, navy, diplomacy, war, chronicle })[current](body); }
+  try { ({ realm, court, economy, military, navy, diplomacy, war, chronicle, journal: (el) => journalPanel(el, sub, render) })[current](body); }
   catch (e) { console.error(e); body.appendChild(h("p.bad", {}, "This panel hit an error: " + e.message)); }
   body.scrollTop = scroll || 0;
 }

@@ -13,6 +13,11 @@ import { grantLand, setGovernor, revokeLand } from "../sim/realm.js";
 import { h, btn, clear, num, bar, stat, section, tabs, toast, modal, confirmBox, select } from "./dom.js";
 import { armsURL } from "./heraldry.js";
 import { compText } from "./hud.js";
+import { poiView, caravanView, activitiesTab, travelTo } from "./adventure.js";
+import { poi } from "../sim/poi.js";
+import { CV } from "../sim/caravans.js";
+import { settlementActivities } from "../sim/activities.js";
+import { knownSettlement } from "../sim/explore.js";
 
 let box = null, cur = null, hud = null, tab = "overview";
 
@@ -32,6 +37,8 @@ function render() {
   if (cur.type === "settlement") settlement(ST(cur.id));
   else if (cur.type === "army") { const a = AR(cur.id); if (!a) return closeInspector(); army(a); }
   else if (cur.type === "fleet") { const f = FL(cur.id); if (!f) return closeInspector(); fleet(f); }
+  else if (cur.type === "poi") { const p = poi(cur.id); if (!p) return closeInspector(); poiView(box, p, () => render()); }
+  else if (cur.type === "caravan") { const c = CV(cur.id); if (!c) return closeInspector(); caravanView(box, c, () => render()); }
   box.appendChild(h("button.x", { onclick: () => { hud.select(null); }, tip: "Close" }, "✕"));
   const pb = box.querySelector(".pbody"); if (pb) pb.scrollTop = scroll || 0;
 }
@@ -49,15 +56,20 @@ function settlement(st) {
   const body = h("div.pbody");
   box.appendChild(body);
   const list = [["overview", "Overview"]];
+  const foe = hostile(G.s.player.kid, ctrl(st));
+  if (!foe) list.push(["todo", "Things to do"]);
   if (own) list.push(["build", "Build"], ["recruit", "Recruit"]);
   if (own && st.coastal) list.push(["ships", "Shipyard"]);
   if (mine) list.push(["market", "Market"]);
   if (sg) list.push(["siege", "⚔ Siege"]);
   body.appendChild(tabs(list, tab, (t) => { tab = t; render(); }));
   if (tab === "overview" || !list.some((l) => l[0] === tab)) {
+    const todo = foe ? [] : settlementActivities(st);
     body.append(
+      todo.length ? h("div.todo-line", { onclick: () => { tab = "todo"; render(); }, tip: "Open the Things to do tab" }, h("b", {}, "Things to do: "), todo.map((a) => h("span.tchip" + (a.ok === true ? "" : ".off"), {}, a.icon + " " + a.name))) : "",
       h("div.row", { style: { marginBottom: "6px" } },
         btn("🏰 Enter City", () => hud.app.enterCity(st.id), { cls: "gold", tip: "See the town up close and lay out its buildings" }),
+        !foe && !(todo[0] && todo[0].ok !== "Your ruler must be here") ? btn("🧭 Travel here", () => travelTo({ x: st.x + 0.5, y: st.y + 0.5, label: st.name, sid: st.id }), { tip: "Send your ruler's army here, to visit in person" }) : null,
         mine ? btn("Raise Army", () => raiseDialog(st), { tip: "Form an army from the garrison" }) : null,
         !mine ? btn("Send scouts", act(() => sendScouts(G.s.player.kid, ST(PK().capital ?? st.id), st.x, st.y)), { tip: "40 gold: reveal what is here for a while" }) : null),
       h("div.stats2", {},
@@ -78,7 +90,8 @@ function settlement(st) {
       own ? section("Lordship", lordship(st)) : null,
       mine ? section("Goods in store", h("div.small", {}, RES.filter((r) => st.stock[r] >= 1).map((r) => h("span.chip", { tip: RES_INFO[r].name }, `${RES_INFO[r].icon} ${num(st.stock[r])}`)), h("div.muted", {}, `Storage ${num(storage(st))}`))) : null,
       section("Buildings", h("div.small", {}, summarizeBuildings(st))));
-  } else if (tab === "build") body.appendChild(buildTab(st));
+  } else if (tab === "todo") body.appendChild(activitiesTab(st, () => render()));
+  else if (tab === "build") body.appendChild(buildTab(st));
   else if (tab === "recruit") body.appendChild(recruitTab(st));
   else if (tab === "ships") body.appendChild(shipTab(st));
   else if (tab === "market") body.appendChild(marketTab(st));
