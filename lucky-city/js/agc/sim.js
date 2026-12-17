@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · sim.js
+/* Lucky City · Pilot · sim.js
    The battle simulation, with no DOM: arcade flight physics, guns and ordnance, AI pilots, ground
    units and their orders, capture points and supply sites, strength (tickets), command points and
    reinforcements, an enemy commander with a personality, and a chain of changing objectives.

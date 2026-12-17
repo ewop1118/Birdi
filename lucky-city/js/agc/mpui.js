@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · mpui.js
+/* Lucky City · Pilot · mpui.js
    The multiplayer screens: finding the server, choosing a call sign, hosting or joining a room with a code,
    and the room itself (teams, pilot cards, aircraft, airfield, ready-up, host settings, countdown). The battle
    is the normal cockpit (ui.js) fed by mpclient.js. Pilots are known only by a display name: no accounts,
@@ -322,7 +322,7 @@
   }
   function away() { S.active = false; clearInterval(S.listT); S.listT = 0; }
   function leaveRoom() { if (S.conn) S.conn.send({ t: "leave" }); S.room = null; S.net = null; stopCountdown(); draw(); }
-  /** Leaving Air & Ground Command: leave the room and hang up. */
+  /** Leaving Pilot: leave the room and hang up. */
   function shutdown() {
     away();
     if (S.conn) { if (S.room) S.conn.send({ t: "leave" }); S.conn.close(); }

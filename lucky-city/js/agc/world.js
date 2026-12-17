@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · world.js
+/* Lucky City · Pilot · world.js
    Procedural terrain for each map: a heightmap and a colour map (sea, beaches, grass, forest, rock,
    snow, roads and airfields), a small top-down image for the tactical map, and a road network the
    ground units travel on. Deterministic from the map's seed, so every player sees the same map.
@@ -74,7 +74,7 @@
     return h;
   }
 
-  /** The Frontier: open ocean and an archipelago to the west, a coast with farmland, a river valley with lakes,
+  /** Frontier: open ocean and an archipelago to the west, a coast with farmland, a river valley with lakes,
       a city with an industrial district, forested hills to the east and a snow-capped range along the north. */
   function frontierHeight(def, u, v, n, nz) {
     const F = def.frontier;

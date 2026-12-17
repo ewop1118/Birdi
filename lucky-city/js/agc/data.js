@@ -1,4 +1,4 @@
-/* Lucky City · Air & Ground Command · data.js
+/* Lucky City · Pilot · data.js
    A separate game mode with its own progression and its own fictional currency (Merit), which
    can't be bought and never touches the Lucky City wallet. This file is small and loads with the
    rest of Lucky City so the mode's save section is validated like everything else; the heavy parts
@@ -77,7 +77,7 @@
       blue: { base: [0.5, 0.86], field: [0.42, 0.9, 1] }, red: { base: [0.55, 0.14], field: [0.62, 0.1, 1] },
       points: [["A", 0.4, 0.66], ["B", 0.66, 0.6], ["C", 0.5, 0.48], ["D", 0.38, 0.32], ["E", 0.7, 0.34]],
       supply: [[0.28, 0.5], [0.8, 0.5], [0.55, 0.22]] },
-    { id: "frontier", name: "The Frontier", rank: 0, seed: 5821, gen: "frontier", time: "day", size: 1536,
+    { id: "frontier", name: "Frontier", rank: 0, seed: 5821, gen: "frontier", time: "day", size: 1536,
       desc: "A whole region 15 km across: an archipelago and open ocean, a river valley with lakes, the city of Port Halden and its works, eastern forests and a snow-capped northern range. Four airfields; pick where you take off.",
       blue: { base: [0.27, 0.8], field: [0.3, 0.88, 2] }, red: { base: [0.8, 0.3], field: [0.88, 0.28, 1] },
       extraFields: [{ key: "blue2", team: "blue", at: [0.36, 0.46, 1], name: "Westvale field" }, { key: "red2", team: "red", at: [0.74, 0.52, 1], name: "Eastwood field" }],
@@ -413,8 +413,8 @@
       onShow(el) {
         document.body.classList.add("agc-mode");
         if (AGC.UI) { AGC.UI.show(el); return; }
-        el.innerHTML = '<div class="agc-loading"><div class="agc-load-ring"></div><b>AIR &amp; GROUND COMMAND</b><span>Loading the hangar…</span></div>';
-        AGC.load().then(() => AGC.UI.show(el)).catch((e) => { el.innerHTML = '<div class="agc-loading"><b>Couldn\'t load Air &amp; Ground Command.</b><span>' + U.esc(e.message) + '</span><a class="btn btn-gold" href="#/lobby">Back to Lucky City</a></div>'; });
+        el.innerHTML = '<div class="agc-loading"><div class="agc-load-ring"></div><b>PILOT</b><span>Loading the hangar…</span></div>';
+        AGC.load().then(() => AGC.UI.show(el)).catch((e) => { el.innerHTML = '<div class="agc-loading"><b>Couldn\'t load Pilot.</b><span>' + U.esc(e.message) + '</span><a class="btn btn-gold" href="#/lobby">Back to Lucky City</a></div>'; });
       },
       onHide() { document.body.classList.remove("agc-mode"); if (AGC.UI) AGC.UI.hide(); },
       canLeave() { return AGC.UI && AGC.UI.canLeave ? AGC.UI.canLeave() : Promise.resolve(true); },
