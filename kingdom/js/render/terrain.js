@@ -27,15 +27,30 @@ export function buildTerrain(world, townSpots, opts = {}) {
   geo.translate(W / 2, 0, H / 2);
   const pos = geo.attributes.position;
   const heights = new Float32Array(VW * VH);
+  // lakes sit at their own level: their beds are shaped below it rather than dug to the sea
+  let hw = world;
+  if (world.lakes && world.lakes.length) {
+    const hR = Float32Array.from(world.h);
+    for (const L of world.lakes) L.cells.forEach((j, k) => { hR[j] = Math.max(0.004, L.level - 0.02 - L.depth * 1.1 * (1 - k / L.cells.length)); });
+    hw = { ...world, h: hR };
+  }
+  // no rough noise on lake beds and their shores, so the water's edge stays where it should
+  const calm = new Uint8Array(W * H);
+  if (world.lakes) for (const L of world.lakes) for (const j of L.cells) { const x = j % W, y = (j / W) | 0; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) if (x + a >= 0 && x + a < W && y + b >= 0 && y + b < H) calm[(y + b) * W + x + a] = 1; }
   for (let j = 0; j < VH; j++) for (let i = 0; i < VW; i++) {
     const k = j * VW + i;
     const fx = i / res - 0.5, fy = j / res - 0.5;
-    let y = heightAt(world, fx, fy);
-    if (y > 0.1) y += nz.fbm(fx * 0.9, fy * 0.9, 3) * 0.25 * Math.min(1, y / 2) + nz.ridged(fx * 0.35, fy * 0.35, 3) * Math.max(0, y - 3) * 0.12;
+    let y = heightAt(hw, fx, fy);
+    const isCalm = calm[idx(clamp(Math.round(fx), 0, W - 1), clamp(Math.round(fy), 0, H - 1))];
+    // near lakes only a fine ripple of noise, enough to make the waterline wander naturally
+    if (isCalm && y > 0.05) y += nz.fbm(fx * 1.7 + 9, fy * 1.7, 2) * 0.09;
+    if (y > 0.1 && !isCalm) y += nz.fbm(fx * 0.9, fy * 0.9, 3) * 0.25 * Math.min(1, y / 2) + nz.ridged(fx * 0.35, fy * 0.35, 3) * Math.max(0, y - 3) * 0.12;
     // flatten under towns
+    // (vertex i stands at world x = i / res; fx is the same point in cell space, half a cell back)
+    const wx = i / res, wz = j / res;
     for (const t of townSpots) {
-      if (Math.abs(fx - t.x) > t.r + 1.2 || Math.abs(fy - t.y) > t.r + 1.2) continue;
-      const d = Math.hypot(fx - t.x, fy - t.y);
+      if (Math.abs(wx - t.x) > t.r + 1.2 || Math.abs(wz - t.y) > t.r + 1.2) continue;
+      const d = Math.hypot(wx - t.x, wz - t.y);
       if (d < t.r + 1.2 && y > -0.05) {
         const f = clamp(1 - (d - t.r) / 1.2, 0, 1);
         y = y + (t.h - y) * (f * f * (3 - 2 * f));
@@ -44,6 +59,30 @@ export function buildTerrain(world, townSpots, opts = {}) {
     // shoreline: push the edge of the sea slightly down so beaches meet the water cleanly
     heights[k] = y;
     pos.setY(k, y);
+  }
+  // river beds: the ground dips gently along every river and stream, so the water lies in a
+  // shallow channel between banks instead of resting on top of the land
+  if (opts.rivers) {
+    const carve = new Float32Array(VW * VH);
+    for (const chain of opts.rivers) for (const p of chain) {
+      const rad = p.w / 2 + (p.st ? 0.55 : 0.8), depth = p.st ? 0.035 : 0.05 + p.w * 0.16;
+      const i0 = Math.max(0, Math.floor((p.x - rad) * res)), i1 = Math.min(VW - 1, Math.ceil((p.x + rad) * res));
+      const j0 = Math.max(0, Math.floor((p.z - rad) * res)), j1 = Math.min(VH - 1, Math.ceil((p.z + rad) * res));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const d = Math.hypot(i / res - p.x, j / res - p.z);
+        if (d >= rad) continue;
+        const f = 1 - d / rad, k = j * VW + i, v = depth * f * f * (3 - 2 * f);
+        if (v > carve[k]) carve[k] = v;
+      }
+    }
+    for (let j = 0; j < VH; j++) for (let i = 0; i < VW; i++) {
+      const k = j * VW + i;
+      if (!carve[k] || heights[k] <= 0.02) continue;
+      const wx = i / res, wz = j / res;
+      if (townSpots.some((t) => Math.abs(wx - t.x) < t.r + 0.6 && Math.hypot(wx - t.x, wz - t.y) < t.r + 0.6)) continue;
+      heights[k] = Math.max(0.006, heights[k] - carve[k]);
+      pos.setY(k, heights[k]);
+    }
   }
   geo.computeVertexNormals();
   // ---- baked lighting (vertex colours, computed once): valleys and hollows are darkened by an
@@ -61,7 +100,8 @@ export function buildTerrain(world, townSpots, opts = {}) {
         const ii = clamp(i + o, 0, VW - 1), jj = clamp(j + p, 0, VH - 1);
         sum += heights[jj * VW + ii]; n++;
       }
-      const ao = clamp(1 - Math.max(0, sum / n - y) * 0.55, 0.62, 1);
+      let ao = clamp(1 - Math.max(0, sum / n - y) * 0.55, 0.62, 1);
+      if (calm[idx(clamp(Math.round(i / res - 0.5), 0, W - 1), clamp(Math.round(j / res - 0.5), 0, H - 1))]) ao = Math.max(ao, 0.9); // lake hollows are not dark pits
       const lam = (nrm.getX(k) * lx + nrm.getY(k) * ly + nrm.getZ(k) * lz) / ll;
       const shade = 1 - hs + hs * clamp(lam * 1.25, 0, 1.15);
       const v = y > 0 ? ao * shade : 1;
@@ -81,6 +121,7 @@ export function buildTerrain(world, townSpots, opts = {}) {
   const d = img.data;
   const rng = new RNG(world.seed + 5);
   const cellCol = (i) => {
+    if (world.lake && world.lake[i]) return [88, 98, 62]; // a lake bed: silt and weed, seen through the water
     const bi = world.biome[i], hh = world.h[i];
     let c = BIOME_COL[bi] || [100, 120, 60];
     let r = c[0], g = c[1], b = c[2];
@@ -137,20 +178,43 @@ export function buildTerrain(world, townSpots, opts = {}) {
       ctx.restore();
     }
   }
-  // roads: a dark verge under a pale packed-earth track, so they read clearly from any height
-  const roadPath = new Path2D();
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    if (!world.road[idx(x, y)]) continue;
-    for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [-1, 1]]) {
-      const nx = x + dx, ny = y + dy;
-      if (nx < 0 || ny >= H || nx >= W || !world.road[idx(nx, ny)]) continue;
-      if (dx && dy && (world.road[idx(x + dx, y)] || world.road[idx(x, y + dy)])) continue;
-      roadPath.moveTo((x + 0.5) * TEX_SCALE, (y + 0.5) * TEX_SCALE); roadPath.lineTo((nx + 0.5) * TEX_SCALE, (ny + 0.5) * TEX_SCALE);
-    }
-  }
+  // damp, lusher ground along rivers and lakes, and sandy-grey gravel bars where big rivers bend
+  const S = TEX_SCALE;
   ctx.lineCap = "round"; ctx.lineJoin = "round";
-  ctx.strokeStyle = "rgba(78,60,36,0.7)"; ctx.lineWidth = Math.max(1.6, 2.2 * TEX_SCALE / 4); ctx.stroke(roadPath);
-  ctx.strokeStyle = "rgba(196,172,124,0.95)"; ctx.lineWidth = Math.max(0.8, 1.1 * TEX_SCALE / 4); ctx.stroke(roadPath);
+  const strokeChain = (pts) => { ctx.beginPath(); ctx.moveTo(pts[0].x * S, pts[0].z * S); for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k].x * S, pts[k].z * S); ctx.stroke(); };
+  if (opts.rivers) {
+    ctx.strokeStyle = "rgba(48,74,34,0.32)";
+    for (const c of opts.rivers) { ctx.lineWidth = (c[0].st ? 0.9 : 1.6) * S; strokeChain(c); }
+    ctx.strokeStyle = "rgba(40,62,30,0.3)";
+    for (const c of opts.rivers) { ctx.lineWidth = (c[c.length >> 1].w + 0.25) * S; strokeChain(c); }
+  }
+  if (world.lake) {
+    ctx.fillStyle = "rgba(70,104,48,0.14)";
+    for (let i = 0; i < W * H; i++) if (world.lake[i]) { const x = i % W, y = (i / W) | 0; ctx.beginPath(); ctx.arc((x + 0.5) * S, (y + 0.5) * S, 1.25 * S, 0, 6.283); ctx.fill(); }
+  }
+  // roads: the ribbons draw the road itself; underneath, a band of worn, trampled ground keeps
+  // the network legible from far away where a ribbon is thinner than a pixel
+  if (opts.roads) {
+    for (const c of opts.roads) {
+      const cls = c[c.length >> 1].c;
+      ctx.strokeStyle = cls >= 2 ? "rgba(120,98,66,0.55)" : cls === 1 ? "rgba(118,96,64,0.45)" : "rgba(112,94,62,0.34)";
+      ctx.lineWidth = Math.max(1.2, (0.5 + cls * 0.18) * S);
+      strokeChain(c);
+    }
+  } else {
+    const roadPath = new Path2D();
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (!world.road[idx(x, y)]) continue;
+      for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [-1, 1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny >= H || nx >= W || !world.road[idx(nx, ny)]) continue;
+        if (dx && dy && (world.road[idx(x + dx, y)] || world.road[idx(x, y + dy)])) continue;
+        roadPath.moveTo((x + 0.5) * S, (y + 0.5) * S); roadPath.lineTo((nx + 0.5) * S, (ny + 0.5) * S);
+      }
+    }
+    ctx.strokeStyle = "rgba(78,60,36,0.7)"; ctx.lineWidth = Math.max(1.6, 2.2 * S / 4); ctx.stroke(roadPath);
+    ctx.strokeStyle = "rgba(196,172,124,0.95)"; ctx.lineWidth = Math.max(0.8, 1.1 * S / 4); ctx.stroke(roadPath);
+  }
   const map = new THREE.CanvasTexture(can);
   map.colorSpace = THREE.SRGBColorSpace;
   map.anisotropy = 4;
@@ -260,10 +324,14 @@ export function updateFog(T, explored) {
 /* Height of the rendered terrain at a world point (bilinear on the mesh grid). */
 export function meshHeight(T, x, z) {
   const R = T.res || RES;
-  const fx = clamp((x + 0.5) * R, 0, T.VW - 1.001), fz = clamp((z + 0.5) * R, 0, (T.heights.length / T.VW) - 1.001);
+  // vertex i sits at world x = i / R (the plane spans 0..W), so the lookup is x * R
+  const fx = clamp(x * R, 0, T.VW - 1.001), fz = clamp(z * R, 0, (T.heights.length / T.VW) - 1.001);
   const i = Math.floor(fx), j = Math.floor(fz), tx = fx - i, tz = fz - j;
   const h = T.heights, V = T.VW;
-  return (h[j * V + i] * (1 - tx) + h[j * V + i + 1] * tx) * (1 - tz) + (h[(j + 1) * V + i] * (1 - tx) + h[(j + 1) * V + i + 1] * tx) * tz;
+  // exact height on the mesh's own triangles (PlaneGeometry splits each quad along the
+  // (i, j+1)-(i+1, j) diagonal), so things laid on the ground neither float nor sink
+  const a = h[j * V + i], b = h[(j + 1) * V + i], c = h[(j + 1) * V + i + 1], d = h[j * V + i + 1];
+  return tx + tz <= 1 ? a + (d - a) * tx + (b - a) * tz : c + (b - c) * (1 - tx) + (d - c) * (1 - tz);
 }
 
 /* Political overlay: each realm's colour, darker borders, hatching on occupied land. */

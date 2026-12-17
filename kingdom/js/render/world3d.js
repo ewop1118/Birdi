@@ -7,14 +7,17 @@
    (pan, rotate, zoom, glide to), picking and DOM labels. */
 import * as THREE from "three";
 import { G, K, ST, ctrl, hostile, seasonIdx, on } from "../sim/state.js";
-import { W, H, idx, B as BI } from "../world/worldgen.js";
-import { buildTerrain, buildRivers, paintOverlay, meshHeight, updateFog } from "./terrain.js";
+import { W, H, idx, B as BI, elev } from "../world/worldgen.js";
+import { buildTerrain, paintOverlay, meshHeight, updateFog } from "./terrain.js";
 import { buildSky, buildWater, buildClouds, buildWeather } from "./env.js";
 import { buildTown, buildShip, buildArmy, buildCamp, buildPOI, buildCaravan, treeGeo, treeGeoLow } from "./models.js";
 import { knownSettlement } from "../sim/explore.js";
 import { bandOf } from "../sim/poi.js";
 import { Life } from "./life.js";
-import { Q as profile, Governor } from "./quality.js";
+import { Q as profile, Governor, noiseTexture } from "./quality.js";
+import { buildRoads, buildRiverMesh, buildBridges, buildLakes } from "./landscape.js";
+import { roadNetwork, riverNetwork } from "./network.js";
+import { buildProps } from "./props.js";
 import { armsCanvas } from "../ui/heraldry.js";
 import { armySize } from "../sim/military.js";
 import { fleetSize } from "../sim/naval.js";
@@ -49,7 +52,7 @@ export class World3D {
     this.mapMode = "terrain";
     this.objects = { towns: new Map(), armies: new Map(), fleets: new Map(), camps: new Map(), sieges: new Map(), pois: new Map(), effects: [] };
     this.flagMats = new Map();
-    this.shared = { uTime: { value: 0 }, uSnow: { value: 0 }, uFog: { value: null }, uMapSize: { value: new THREE.Vector2(W, H) } };
+    this.shared = { uTime: { value: 0 }, uSnow: { value: 0 }, uNight: { value: 0 }, uFog: { value: null }, uMapSize: { value: new THREE.Vector2(W, H) } };
     this.selection = null;
     this.labelsOn = true;
     this.handlers = {};
@@ -156,13 +159,21 @@ export class World3D {
       return { x: st.x + 0.5, y: st.y + 0.5, r: g.size * TILE * 0.74 + 0.1, h: h0, sid: st.id };
     });
     const Q = this.Q;
-    this.T = buildTerrain(world, this.townSpots, { res: Q.terrainRes, texScale: Q.texScale, low: Q.shaderLow, castShadow: Q.terrainShadow });
+    // the road and river networks are worked out first: the terrain carves river beds and
+    // wears the ground along roads from them
+    const towns = s.settlements.map((st) => {
+      const sp = this.townSpots[st.id], k = K(st.owner);
+      return { x: sp.x, y: sp.y, r: sp.r, type: st.type, capital: !!(k && k.capital === st.id), prosperity: st.prosperity ?? 50, coastal: !!st.coastal };
+    });
+    this.roadNet = roadNetwork(world, { towns });
+    this._towns = towns;
+    this.riverChains = riverNetwork(world);
+    this.T = buildTerrain(world, this.townSpots, { res: Q.terrainRes, texScale: Q.texScale, low: Q.shaderLow, castShadow: Q.terrainShadow, rivers: this.riverChains, roads: this.roadNet.chains });
     this.scene.add(this.T.mesh);
     this.shared.uFog.value = this.T.fogTex;
     updateFog(this.T, G.explored);
     G.exploreDirty = false;
-    this.rivers = buildRivers(world, this.T);
-    this.scene.add(this.rivers.mesh);
+    this._buildLandscape();
     this.sky = buildSky();
     this.scene.add(this.sky.mesh);
     this.water = buildWater(world, { lite: Q.shaderLow, fogTex: this.T.fogTex });
@@ -177,6 +188,87 @@ export class World3D {
     this._buildSiteObjects();
     this.life = new Life(this);
     this.syncAll(true);
+  }
+  /* Roads, rivers and bridges as smoothed ribbons following the generated network. */
+  _buildLandscape() {
+    const world = G.world;
+    const sh = { uFog: this.shared.uFog, uMapSize: this.shared.uMapSize, uNoise: { value: noiseTexture() }, uTime: this.shared.uTime, uNight: this.shared.uNight };
+    this.rivers = buildRiverMesh(world, this.T, this.riverChains, this.townSpots, sh);
+    this.scene.add(this.rivers.mesh);
+    const lakes = buildLakes(world, this.T, sh);
+    if (lakes) this.scene.add(lakes.mesh);
+    this.roads = buildRoads(world, this.T, this.roadNet, this.townSpots, sh);
+    this.scene.add(this.roads.mesh);
+    // bridges inside a town are left to the town's own streets
+    const inside = (x, z) => this.townSpots.some((t) => Math.hypot(t.x - x, t.y - z) < t.r * 0.95);
+    const br = buildBridges(world, this.T, this.roadNet.bridges.filter((b) => !inside((b.ax + b.bx) / 2, (b.az + b.bz) / 2)));
+    this.bridges = br.list;
+    if (br.geo) {
+      const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 });
+      mat.onBeforeCompile = (c) => {
+        c.uniforms.uFog = this.shared.uFog; c.uniforms.uMapSize = this.shared.uMapSize;
+        c.vertexShader = c.vertexShader.replace("#include <common>", "#include <common>\nuniform sampler2D uFog; uniform vec2 uMapSize;")
+          .replace("#include <begin_vertex>", "#include <begin_vertex>\nif (texture2D(uFog, (modelMatrix * vec4(position,1.0)).xz / uMapSize).r < 0.5) transformed *= 0.0;");
+      };
+      const m = new THREE.Mesh(br.geo, mat); m.castShadow = !!this.Q.shadow; m.receiveShadow = !!this.Q.shadow; this.scene.add(m); }
+    this._buildProps();
+    // the networks were only needed to build the meshes
+    this.roadNet = null; this.riverChains = null;
+  }
+  /* Roadside, waterside and country details, merged per map chunk (see props.js). Lamps (one
+     exact vertex colour) glow at night; land not yet explored hides them. */
+  _buildProps() {
+    const world = G.world, Q = this.Q;
+    const P = buildProps(world, this.T, { roadNet: this.roadNet, rivers: this.riverChains, spots: this.townSpots, towns: this._towns, density: Q.props ?? 0.75, lakeY: (L) => elev(L.level) - 0.035 });
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
+    mat.onBeforeCompile = (c) => {
+      c.uniforms.uFog = this.shared.uFog; c.uniforms.uMapSize = this.shared.uMapSize; c.uniforms.uNight = this.shared.uNight;
+      c.vertexShader = c.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW;").replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvPW = (modelMatrix * vec4(transformed, 1.0)).xz;");
+      c.fragmentShader = c.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW; uniform sampler2D uFog; uniform vec2 uMapSize; uniform float uNight;")
+        .replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (texture2D(uFog, vPW / uMapSize).r < 0.5) discard;")
+        .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\nif (vColor.r > 0.99 && vColor.g > 0.6 && vColor.g < 0.76 && vColor.b < 0.2) totalEmissiveRadiance += vec3(1.0, 0.75, 0.35) * (0.15 + uNight * 1.6);");
+    };
+    this.props = P.chunks.map((c) => {
+      const m = new THREE.Mesh(c.geo, mat);
+      m.receiveShadow = !!Q.shadow;
+      m.userData = { cx: c.cx, cz: c.cz };
+      this.scene.add(m);
+      return m;
+    });
+    // campfire flames and lighthouse beacons
+    this.campfires = P.campfires.map(([x, y, z], k) => {
+      const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color: 0xffa040, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+      f.position.set(x, y + 0.04, z); f.scale.setScalar(0.12); f.userData = { k, smokeT: Math.random() * 2 };
+      this.scene.add(f);
+      return f;
+    });
+    this.beacons = P.lights.filter((l) => l[3]).map(([x, y, z]) => {
+      const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color: 0xffd27a, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
+      f.position.set(x, y, z); f.scale.setScalar(0.5);
+      this.scene.add(f);
+      return f;
+    });
+  }
+  _updateProps(dt) {
+    if (!this.props) return;
+    const far = this.Q.propFar || 55, show = this.cam.dist < far * 1.1;
+    for (const m of this.props) m.visible = show && Math.hypot(m.userData.cx - this.cam.x, m.userData.cz - this.cam.z) < far + 23;
+    const e = G.explored, night = this.night || 0;
+    const known = (x, z) => !e || e[idx(Math.min(W - 1, Math.floor(x)), Math.min(H - 1, Math.floor(z)))];
+    for (const f of this.campfires) {
+      const vis = show && known(f.position.x, f.position.z) && this._near(f.position.x, f.position.z, far);
+      f.visible = vis;
+      if (!vis) continue;
+      const k = f.userData.k;
+      f.scale.setScalar(0.11 + Math.sin(this.time * 12 + k) * 0.015 + Math.sin(this.time * 7.7 + k * 3) * 0.02);
+      f.material.opacity = 0.6 + 0.35 * night;
+      f.userData.smokeT -= dt;
+      if (f.userData.smokeT <= 0) { f.userData.smokeT = 1.6 + Math.random(); this._smoke(f.position.x, f.position.y + 0.08, f.position.z, 0x8a8680, 3.5, 0.12, 0.2); }
+    }
+    for (const b of this.beacons) {
+      b.visible = night > 0.05 && known(b.position.x, b.position.z);
+      b.material.opacity = night * (0.75 + 0.25 * Math.sin(this.time * 1.7));
+    }
   }
   clearWorld() {
     if (this.life) { this.life.dispose(); this.life = null; }
@@ -209,6 +301,12 @@ export class World3D {
       else if (b === BI.ARID) { n = rng.chance(0.15) ? 1 : 0; kind = world.coast[i] ? "palm" : "bush"; }
       else if (b === BI.STEPPE) { n = rng.chance(0.1) ? 1 : 0; kind = "bush"; }
       else if (b === BI.TUNDRA) { n = rng.chance(0.25) ? 1 : 0; kind = "pine"; }
+      // trees line the banks of rivers and lakes through open country
+      if (n < 2 && (b === BI.GRASS || b === BI.FARM || b === BI.STEPPE || b === BI.MARSH || b === BI.HILLS)) {
+        let wet = false;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < W && ny < H) { const j = idx(nx, ny); if (world.river[j] >= 2 || (world.lake && world.lake[j])) wet = true; } }
+        if (wet && rng.chance(0.65)) { n = 2; kind = rng.chance(0.45) ? "birch" : "oak"; }
+      }
       // fractional densities: keep the expected count, not a rounded one
       const want = n * Q.trees;
       n = Math.floor(want) + (rng.next() < want % 1 ? 1 : 0);
@@ -645,6 +743,7 @@ export class World3D {
     if (G.exploreDirty && this._frameN % 4 === 0) { G.exploreDirty = false; updateFog(this.T, G.explored); this._lodDirty = true; }
     this._updateCaravans(dt);
     if (this.life) this.life.update(dt);
+    this._updateProps(dt);
     if (this._frameN % 6 === 1 || this._lodDirty) { this._lodDirty = false; this._updateLod(); }
     // armies glide towards their simulated positions
     for (const o of this.objects.armies.values()) {
@@ -776,13 +875,13 @@ export class World3D {
     this.shared.uSnow.value += (snowT - this.shared.uSnow.value) * Math.min(1, dt * 0.3);
     this.T.uniforms.uSnow.value = this.shared.uSnow.value;
     this._seasonTrees(seasonIdx(s.day));
-    this.rivers.u.uTime.value = this.time;
     // windows glow at night
     const glow = clamp(night * 1.4 + dusk * 0.4, 0, 1);
     this.winMat.color.setRGB(0.23 + glow * 0.9, 0.16 + glow * 0.62, 0.1 + glow * 0.25);
     this.renderer.toneMappingExposure = 1.05 + night * 0.25;
     this.weather.update(dt, wt, new THREE.Vector3(this.cam.x, 0, this.cam.z), (s.weather.intensity || 0.8) * (this.cam.dist < 80 ? 1 : 0.3), s.weather.wind || 0);
     this.night = night;
+    this.shared.uNight.value = night;
   }
 
   /* ---------------- camera ---------------- */

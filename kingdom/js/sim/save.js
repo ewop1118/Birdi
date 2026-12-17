@@ -42,6 +42,7 @@ export function load(slot) {
   // saves from before exploration existed get their sites and a fresh map of what is known
   ensureAdventure();
   initExplore(!s.exploredPack);
+  dryLand();
   return null;
 }
 export function removeSave(slot) {
@@ -50,3 +51,22 @@ export function removeSave(slot) {
 }
 export function getPref(k, d) { try { const v = store.getItem(PREFIX + "pref:" + k); return v == null ? d : JSON.parse(v); } catch { return d; } }
 export function setPref(k, v) { store.setItem(PREFIX + "pref:" + k, JSON.stringify(v)); }
+
+/* Saves made before lakes were dug may have an army, caravan or site standing in what is now a
+   lake: move each to the nearest dry cell. */
+function dryLand() {
+  const w = G.world, s = G.s;
+  const wet = (x, y) => { const cx = Math.floor(x), cy = Math.floor(y); return cx < 0 || cy < 0 || cx >= w.W || cy >= w.H || w.h[cy * w.W + cx] <= 0; };
+  const fix = (o) => {
+    if (!wet(o.x, o.y)) return false;
+    for (let r = 1; r < 12; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+      const x = Math.floor(o.x) + dx, y = Math.floor(o.y) + dy;
+      if (!wet(x, y) && !w.ocean[y * w.W + x]) { o.x = x + 0.5; o.y = y + 0.5; return true; }
+    }
+    return false;
+  };
+  for (const a of s.armies) if (a.fleet == null && fix(a)) { a.path = null; a.pathI = 0; a.moving = false; }
+  for (const c of s.caravans || []) if (fix(c)) c.pathI = c.path ? c.path.length : 0;
+  for (const p of s.pois || []) if (p.type !== "fishing") fix(p);
+}
