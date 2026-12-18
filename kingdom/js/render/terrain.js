@@ -31,7 +31,7 @@ export function buildTerrain(world, townSpots, opts = {}) {
   let hw = world;
   if (world.lakes && world.lakes.length) {
     const hR = Float32Array.from(world.h);
-    for (const L of world.lakes) L.cells.forEach((j, k) => { hR[j] = Math.max(0.004, L.level - 0.02 - L.depth * 1.1 * (1 - k / L.cells.length)); });
+    for (const L of world.lakes) L.cells.forEach((j, k) => { hR[j] = Math.max(0.004, L.level - 0.03 - L.depth * 1.1 * (1 - k / L.cells.length)); });
     hw = { ...world, h: hR };
   }
   // no rough noise on lake beds and their shores, so the water's edge stays where it should
@@ -43,7 +43,11 @@ export function buildTerrain(world, townSpots, opts = {}) {
     let y = heightAt(hw, fx, fy);
     const isCalm = calm[idx(clamp(Math.round(fx), 0, W - 1), clamp(Math.round(fy), 0, H - 1))];
     // near lakes only a fine ripple of noise, enough to make the waterline wander naturally
-    if (isCalm && y > 0.05) y += nz.fbm(fx * 1.7 + 9, fy * 1.7, 2) * 0.09;
+    if (isCalm && y > 0.05) {
+      // under the water itself the bed stays smooth; only the shore gets a ripple
+      const lc = world.lake ? world.lake[idx(clamp(Math.round(fx), 0, W - 1), clamp(Math.round(fy), 0, H - 1))] : 0;
+      if (!lc) y += Math.max(0, nz.fbm(fx * 1.7 + 9, fy * 1.7, 2)) * 0.09 - 0.01;
+    }
     if (y > 0.1 && !isCalm) y += nz.fbm(fx * 0.9, fy * 0.9, 3) * 0.25 * Math.min(1, y / 2) + nz.ridged(fx * 0.35, fy * 0.35, 3) * Math.max(0, y - 3) * 0.12;
     // flatten under towns
     // (vertex i stands at world x = i / res; fx is the same point in cell space, half a cell back)

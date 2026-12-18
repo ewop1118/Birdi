@@ -224,7 +224,7 @@ export function buildLakes(world, T, shared) {
       .replace("#include <color_fragment>", `#include <color_fragment>
 {
   float dd = clamp(vDep / 0.14, 0.0, 1.0);
-  diffuseColor.rgb = mix(vec3(0.13, 0.21, 0.18), vec3(0.03, 0.09, 0.13), smoothstep(0.0, 0.8, dd));
+  diffuseColor.rgb = mix(vec3(0.12, 0.21, 0.23), vec3(0.03, 0.09, 0.13), smoothstep(0.0, 0.7, dd));
   float r1 = texture2D(uNoise, vLW * 0.9 + vec2(uTime * 0.012, uTime * 0.008)).g;
   float r2 = texture2D(uNoise, vLW * 1.7 - vec2(uTime * 0.02, -uTime * 0.01)).b;
   diffuseColor.rgb += vec3(0.03, 0.04, 0.04) * smoothstep(0.6, 0.9, r1 * 0.5 + r2 * 0.6);
@@ -233,7 +233,7 @@ export function buildLakes(world, T, shared) {
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.6, 0.66, 0.62), shore * 0.35);
   float kn = smoothstep(0.38, 0.62, texture2D(uFog, vLW / uMapSize).r);
   diffuseColor.rgb = mix(vec3(0.42, 0.47, 0.48), diffuseColor.rgb, kn);
-  diffuseColor.a = smoothstep(-0.005, 0.03, vDep) * smoothstep(0.2, 0.9, vCore) * mix(0.15, 0.92, kn);
+  diffuseColor.a = smoothstep(-0.005, 0.02, vDep) * smoothstep(0.2, 0.9, vCore) * mix(0.15, 0.92, kn);
 }`);
   };
   const mesh = new THREE.Mesh(g, mat);

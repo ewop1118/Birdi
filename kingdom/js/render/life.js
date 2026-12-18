@@ -93,7 +93,16 @@ export class Life {
       // every few seconds, settle families on the explored lakes nearest the camera
       this.duckT = 3;
       const e = G.explored;
-      const near = lakes.map((L, li) => { const c = L.cells[(L.cells.length / 2) | 0]; return { L, li, x: (c % W) + 0.5, z: ((c / W) | 0) + 0.5 }; })
+      const near = lakes.map((L, li) => {
+        // the most open water: the lake cell with the most lake around it
+        if (!L.mid) {
+          const set = new Set(L.cells);
+          let best = L.cells[0], bn = -1;
+          for (const c of L.cells) { const x = c % W, y = (c / W) | 0; let n = 0; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) if (set.has(c + b * W + a)) n++; if (n > bn) { bn = n; best = c; } }
+          L.mid = { c: best, open: bn };
+        }
+        return { L, li, x: (L.mid.c % W) + 0.5, z: ((L.mid.c / W) | 0) + 0.5 };
+      })
         .filter((o) => (!e || e[idx(Math.floor(o.x), Math.floor(o.z))]) && Math.hypot(o.x - w3.cam.x, o.z - w3.cam.z) < 40)
         .sort((a, b) => Math.hypot(a.x - w3.cam.x, a.z - w3.cam.z) - Math.hypot(b.x - w3.cam.x, b.z - w3.cam.z));
       const keep = new Set(near.map((o) => o.li));
@@ -101,7 +110,7 @@ export class Life {
       for (const o of near) {
         if (this.duckGroups.length * 5 >= this.duckMax) break;
         if (this.duckGroups.some((g) => g.li === o.li)) continue;
-        const r = o.L.cells.length >= 8 ? 0.6 : 0.25;
+        const r = o.L.mid.open >= 20 ? 0.55 : o.L.mid.open >= 12 ? 0.35 : 0.15;
         this.duckGroups.push({ li: o.li, x: o.x, z: o.z, y: elev(o.L.level) - 0.035, r, a: Math.random() * 6.28, sp: (0.08 + Math.random() * 0.08) * (Math.random() < 0.5 ? -1 : 1), n: 2 + Math.floor(Math.random() * 4) });
       }
     }

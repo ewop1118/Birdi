@@ -240,7 +240,8 @@ export function generateWorld(seed, layoutId = "continents") {
       for (const j of cells) {
         level = Math.min(level, h[j]);
         const x = j % W, y = (j / W) | 0;
-        for (const [dx, dy] of N8) { const nx = x + dx, ny = y + dy; if (inb(nx, ny) && !set.has(idx(nx, ny)) && h[idx(nx, ny)] > 0) level = Math.min(level, h[idx(nx, ny)]); }
+        // the ground two cells around counts too, so a low outlet never sits under the surface
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const nx = x + dx, ny = y + dy; if (inb(nx, ny) && !set.has(idx(nx, ny)) && h[idx(nx, ny)] > 0) level = Math.min(level, h[idx(nx, ny)]); }
       }
       world.lakes.push({ cells: cells.slice(), level: Math.max(0.01, level - 0.004), depth });
       cells.forEach((j, k) => { h[j] = -0.012 - depth * (1 - k / cells.length); lake[j] = 1; river[j] = 0; biome[j] = B.SEA; });
