@@ -2,7 +2,7 @@
    People: rulers, heirs, spouses, nobles, generals and admirals. Skills, traits, opinions with memory,
    ageing, births, deaths and marriages. */
 import { G, CH, K, ageOf, chron, cname } from "./state.js";
-import { TRAITS } from "../data/defs.js";
+import { TRAITS, LAWS } from "../data/defs.js";
 import { personName, dynastyName } from "../data/names.js";
 import { clamp } from "../core/util.js";
 
@@ -115,10 +115,9 @@ export function opinion(aId, bId) {
   return clamp(Math.round(v), -100, 100);
 }
 function lawOpinion(k) {
+  // what every law in force means to a lord: more privilege pleases, less offends
   let v = 0;
-  if (k.laws.authority === "low") v += 15;
-  if (k.laws.authority === "high") v -= 20;
-  if (k.laws.succession === "elective") v += 10;
+  for (const cat in k.laws) { const o = LAWS[cat] && LAWS[cat].opts[k.laws[cat]]; if (o && o.nobleOpinion) v += o.nobleOpinion; }
   return v;
 }
 

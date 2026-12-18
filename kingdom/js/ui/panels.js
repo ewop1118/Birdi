@@ -18,6 +18,7 @@ import { armsURL } from "./heraldry.js";
 import { portraitSVG } from "./portrait.js";
 import { compText, titleOf } from "./hud.js";
 import { journalPanel } from "./adventure.js";
+import { lawsSection } from "./laws.js";
 
 let panel = null, current = null, sub = {};
 const hud = () => window.__sov.hud;
@@ -72,17 +73,8 @@ function realm(el) {
   const taxOut = h("b", {}, Math.round(k.taxRate * 100) + "%");
   el.appendChild(section("Taxation", h("div.row", {}, h("span", {}, "Tax rate"), h("div.grow", {}, slider(0, 35, 1, Math.round(k.taxRate * 100), (v) => { setTax(k, v / 100); taxOut.textContent = v + "%"; })), taxOut),
     h("p.small.muted", {}, "Higher taxes fill the treasury but lower happiness; unhappy towns grow restless and may revolt.")));
-  // laws
-  const laws = section("Laws");
-  for (const cat in LAWS) {
-    const L = LAWS[cat];
-    laws.appendChild(h("div", { style: { marginBottom: "6px" } }, h("div.small", { tip: L.desc }, h("b", {}, L.name)),
-      h("div.row", {}, Object.entries(L.opts).map(([o, d]) => {
-        const on = k.laws[cat] === o, e = on ? null : lawChangeError(k, cat, o);
-        return btn(d.name, () => confirmBox(`Enact ${L.name}: ${d.name}? Costs 15 authority. ${d.desc}`, act(() => changeLaw(k, cat, o), "The law is proclaimed.")), { cls: "small" + (on ? " on" : ""), disabled: on ? false : e || false, tip: `<b>${d.name}</b><br>${d.desc}${e && !on ? `<br><i>${e}</i>` : ""}` });
-      }))));
-  }
-  el.appendChild(laws);
+  // laws, the bill before the council, and the record of legislation
+  el.appendChild(lawsSection(k, { portrait, rerender }));
   // council
   const pool = courtiers(k.id).filter((x) => x.id !== k.ruler);
   const coun = section("The Council", h("p.small.muted", {}, k.rank === "count" ? "A count keeps three councillors; a duke five; a king all six." : ""));

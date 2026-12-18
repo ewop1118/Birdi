@@ -130,7 +130,7 @@ export const TRAITS = {
 /* ---------------- Laws ---------------- */
 export const LAWS = {
   succession: {
-    name: "Succession", desc: "Who inherits the crown.",
+    group: "Succession", name: "Succession", desc: "Who inherits the crown.",
     opts: {
       primogeniture: { name: "Primogeniture", desc: "The eldest child inherits everything. Stable, but younger children may resent it.", stab: 5 },
       seniority: { name: "Seniority", desc: "The oldest member of the dynasty inherits. Experienced, but often short reigns.", stab: 0 },
@@ -138,7 +138,7 @@ export const LAWS = {
     },
   },
   authority: {
-    name: "Crown authority", desc: "How much power the crown holds over its lords.",
+    group: "Government", name: "Crown authority", desc: "How much power the crown holds over its lords.",
     opts: {
       low: { name: "Low", desc: "Lords do as they like. They pay little but love you for it.", vassalTax: 0.1, nobleOpinion: 15, revolt: -0.3 },
       medium: { name: "Medium", desc: "A balance between crown and lords.", vassalTax: 0.25, nobleOpinion: 0, revolt: 0 },
@@ -146,7 +146,7 @@ export const LAWS = {
     },
   },
   conscription: {
-    name: "Conscription", desc: "How many people can be called to arms.",
+    group: "Military", name: "Conscription", desc: "How many people can be called to arms.",
     opts: {
       volunteer: { name: "Volunteers", desc: "Only willing men serve. Few recruits, happy people, a busier economy.", manpower: 0.6, happy: 4, work: 0.05 },
       levy: { name: "Feudal levy", desc: "Each village owns its lord a share of men.", manpower: 1, happy: 0, work: 0 },
@@ -154,7 +154,7 @@ export const LAWS = {
     },
   },
   serfdom: {
-    name: "Peasantry", desc: "The status of those who work the land.",
+    group: "Society", name: "Peasantry", desc: "The status of those who work the land.",
     opts: {
       serfs: { name: "Serfdom", desc: "Peasants are bound to the land: more food, slower growth, unhappy people.", food: 0.15, growth: -0.3, happy: -4 },
       tenants: { name: "Tenant farmers", desc: "Peasants rent their land.", food: 0, growth: 0, happy: 0 },
@@ -162,7 +162,7 @@ export const LAWS = {
     },
   },
   trade: {
-    name: "Trade law", desc: "Tolls and tariffs at your markets and harbours.",
+    group: "Economy", name: "Trade law", desc: "Tolls and tariffs at your markets and harbours.",
     opts: {
       free: { name: "Free trade", desc: "No tariffs: more merchants come, foreign kingdoms like you.", trade: 0.25, tariff: 0, foreignOpinion: 10 },
       tolls: { name: "Tolls", desc: "Moderate dues on trade.", trade: 0, tariff: 0.1, foreignOpinion: 0 },
@@ -170,14 +170,31 @@ export const LAWS = {
     },
   },
   faith: {
-    name: "Religious policy", desc: "The crown's relation with the church.",
+    group: "Society", name: "Religious policy", desc: "The crown's relation with the church.",
     opts: {
       tolerant: { name: "Tolerance", desc: "All faiths are welcome. Refugees and merchants settle here.", growth: 0.2, piety: -0.1, happy: 1 },
       orthodox: { name: "Orthodoxy", desc: "The church guides the crown: legitimacy and order.", piety: 0.25, happy: 0, revolt: -0.1 },
       zealotry: { name: "Zealotry", desc: "Faith above all: fierce troops, unrest in conquered land.", piety: 0.4, morale: 0.1, happy: -2, conqueredUnrest: 10 },
     },
   },
+  justice: {
+    group: "Government", name: "Justice", desc: "Whose courts judge the common folk.", def: "mixed",
+    opts: {
+      manorial: { name: "Lords' courts", desc: "Each lord judges his own people. The lords are pleased; the people less so, and they grow restless.", nobleOpinion: 8, revolt: 0.1, happy: -1 },
+      mixed: { name: "Shared justice", desc: "Lords judge small matters, the crown the great ones.", nobleOpinion: 0 },
+      royal: { name: "Royal courts", desc: "Royal judges ride the circuit. Fair dealing calms the towns, but the lords lose a privilege.", nobleOpinion: -6, revolt: -0.15, happy: 1, minAuthority: 40 },
+    },
+  },
+  service: {
+    group: "Military", name: "Military service", desc: "What the lords owe the crown in war.", def: "service",
+    opts: {
+      service: { name: "Knight service", desc: "Lords ride to war with their men when called.", nobleOpinion: 0 },
+      scutage: { name: "Scutage", desc: "Lords pay shield-money instead of serving: more gold from vassals, fewer men to call on.", vassalTax: 0.08, manpower: -0.2, nobleOpinion: 3 },
+      militia: { name: "Town militias", desc: "Every town keeps armed burghers. More men, at the cost of some work and the lords' monopoly on arms.", manpower: 0.25, work: -0.03, happy: -1, nobleOpinion: -4 },
+    },
+  },
 };
+export const LAW_GROUPS = ["Economy", "Military", "Government", "Society", "Succession"];
 
 /* ---------------- Council ---------------- */
 export const COUNCIL = {

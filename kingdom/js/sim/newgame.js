@@ -24,7 +24,7 @@ export function blankKingdom(id, o) {
     id, name: "", region: "", culture: "anglic", color: "#888", color2: "#ddd", arms: null, ruler: null, capital: null,
     gold: 500, alive: true, minor: false, rank: "count", pirate: false, rebel: null,
     allies: [], truces: {}, trades: [], naps: [], overlord: null, mem: {}, claims: [],
-    laws: { succession: "primogeniture", authority: "medium", conscription: "levy", serfdom: "tenants", trade: "tolls", faith: "orthodox" },
+    laws: { succession: "primogeniture", authority: "medium", conscription: "levy", serfdom: "tenants", trade: "tolls", faith: "orthodox", justice: "mixed", service: "service" },
     council: { chancellor: null, marshal: null, steward: null, spymaster: null, chaplain: null, admiral: null },
     authority: 50, legitimacy: 60, infamy: 0, taxRate: 0.12, exhaustion: 0, renown: 0,
     policy: {}, ai: { agg: 0.5, greed: 0.5, honor: 0.5, naval: 0.5, build: 0.5 },
