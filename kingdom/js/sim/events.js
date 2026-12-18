@@ -79,7 +79,7 @@ export const EVENTS = [
       const w = G.world, W = w.W;
       // a town beside a lake, or on a river, where the ice is thick enough to bear a crowd
       const near = (st) => { if (!w.lake) return false; for (let b = -4; b <= 4; b++) for (let a = -4; a <= 4; a++) { const x = st.x + a, y = st.y + b; if (x >= 0 && y >= 0 && x < W && y < w.H && w.lake[y * W + x]) return true; } return false; };
-      const st = mine().filter((t) => t.type !== "castle" && (near(t) || (t.terrain && t.terrain.river))).sort((a, b2) => b2.pop - a.pop)[0];
+      const st = mine().filter((t) => near(t) || (t.terrain && t.terrain.river)).sort((a, b2) => b2.pop - a.pop)[0];
       return st ? { sid: st.id, lake: near(st) } : null;
     },
     text: (c) => `A hard frost has gripped ${ST(c.sid).name} for three weeks, and the ${c.lake ? "mere" : "river"} is frozen from bank to bank. Boys are already sliding on it with bones strapped to their boots; the alewives eye the ice and see a market. The old ferryman says it will hold. The old ferryman has said many things.`,
@@ -104,6 +104,23 @@ export const EVENTS = [
       { t: "Crown a May Queen and pay for the feast (60 gold)", tip: "−60 gold. +6 happiness in the town for four months, +renown.", ok: () => PK().gold >= 60, fx: (c) => { gold(-60); const st = ST(c.sid); addMod(st, "happy", 6, 120, "May Day feast"); renown(6); return `A miller's daughter is crowned with cowslips and walks the streets on a white mare. The maypole goes up in the square, the ribbons tangle exactly as they always do, and ${st.name} dances until the candles are out.`; } },
       { t: "Let the villages keep the old custom", tip: "+3 happiness in the town.", fx: (c) => { addMod(ST(c.sid), "happy", 3, 60, "Dancing round the maypole"); return "The maypole goes up without anyone's leave, as it has for three hundred years."; } },
       { t: "Side with the priest and ban the maypole", tip: "+3 legitimacy (the Church approves), −4 happiness in the town.", fx: (c) => { legit(3); addMod(ST(c.sid), "happy", -4, 90, "The maypole banned"); return "The birch is sawn up for firewood. The bishop writes to thank you. The young folk go to the woods anyway, and now they don't come back until morning."; } },
+    ],
+  },
+  {
+    id: "spring_flood", cat: "Seasons", icon: "🌊", title: "The River in Spate",
+    when: () => {
+      const d = G.s.day % 360; if (d < 5 || d > 50) return null;
+      const st = mine().filter((t) => t.terrain && t.terrain.river).sort((a, b2) => b2.pop - a.pop)[0];
+      return st ? { sid: st.id } : null;
+    },
+    text: (c) => `The snow is melting in the hills all at once, and the river at ${ST(c.sid).name} has risen a yard in a night. It is brown and fast and full of branches, and it is already over the lowest meadows. The reeve says the bridge will stand. He wants to know about the warehouses by the water.`,
+    options: [
+      { t: "Bank up the river with timber and stone (40 wood, 30 stone)", tip: "−40 wood, −30 stone from the town. The low town is saved.", ok: (c) => ST(c.sid).stock.wood >= 40 && ST(c.sid).stock.stone >= 30, fx: (c) => { const st = ST(c.sid); st.stock.wood -= 40; st.stock.stone -= 30; addMod(st, "happy", 2, 60, "Saved from the flood"); return "Every cart in the town hauls stone for two days and nights. The water licks the top of the new bank and goes no further. The reeve gets drunk and makes a speech."; } },
+      { t: "Empty the warehouses and let the water have the meadows", tip: "Lose a fifth of the town's food; nobody is hurt.", fx: (c) => { const st = ST(c.sid); st.stock.food = Math.max(0, st.stock.food * 0.8); return `The sacks go up to the church loft and the cattle to the high pasture. The flood takes the low meadows, two haystacks and a mill wheel, then goes down, leaving a fine fat layer of mud that the farmers say will make a good hay year.`; } },
+      { t: "Trust the reeve and do nothing", tip: "Probably nothing happens.", fx: (c) => {
+        const st = ST(c.sid);
+        if (rng().chance(0.4)) { st.stock.food = Math.max(0, st.stock.food * 0.55); addMod(st, "happy", -5, 120, "The flood"); st.pop = Math.max(50, st.pop - 4); return "The reeve was wrong. The water comes through the lower town at night: the warehouses, the tannery, the alehouse. Four are drowned, and half the grain is spoiled."; }
+        return "The river rises to the third step of the quay and stops there, as though it had thought better of it. The reeve is unbearable for a week."; } },
     ],
   },
   {
