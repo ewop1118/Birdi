@@ -42,6 +42,8 @@ function render() {
 }
 const rerender = () => { hud().refresh(); render(); };
 const act = (fn, ok) => () => { const e = fn(); if (e) toast(e, "bad"); else if (ok) toast(ok, "good"); rerender(); };
+// like el.append, but skipping the null/false left by conditional parts (append would print "null")
+const app = (el, ...k) => el.append(...k.flat().filter((x) => x != null && x !== false && x !== ""));
 const costText = (c, mult = 1) => Object.entries(c).filter(([, v]) => v).map(([r, v]) => `${r === "gold" ? "🪙" : RES_INFO[r].icon} ${num(v * mult)}`).join(" ");
 const portrait = (c, size = 64, extra = {}) => { const k = c.kingdom != null ? K(c.kingdom) : null; const rank = k && k.ruler === c.id ? k.rank : null; return h("div.portrait-box", { style: { width: size + "px", height: size * 1.1667 + "px" }, html: portraitSVG(c, { age: ageOf(c), color: k ? k.color : "#555", color2: k ? k.color2 : "#ccc", rank, wounded: c.wounds > 0, armor: extra.armor }) }); };
 
@@ -262,10 +264,14 @@ function diplomacy(el) {
   const k = PK();
   const others = living().filter((o) => o.id !== k.id && !o.pirate).sort((a, b) => (b.id === sub.dip) - (a.id === sub.dip) || borders(k.id, b.id) - borders(k.id, a.id) || strength(b.id) - strength(a.id));
   if (sub.dip == null || !K(sub.dip)?.alive) sub.dip = others[0] && others[0].id;
+  // your rival is the realm whose rulers hate you most; old friends are those who love you
+  let rival = null, rv = -25;
+  for (const o of others) { const r = relation(o.id, k.id); if (r < rv) { rv = r; rival = o.id; } }
   const list = h("div", { style: { width: "280px", flex: "none", maxHeight: "calc(100vh - 170px)", overflow: "auto" } }, others.map((o) => {
     const r = relation(o.id, k.id);
+    const tag = o.id === rival ? " · ⚔ your rival" : r >= 50 ? " · old friends" : "";
     return h("div.card.click", { style: o.id === sub.dip ? { background: "rgba(216,172,72,.35)" } : {}, onclick: () => { sub.dip = o.id; render(); } },
-      h("div.row", { style: { flexWrap: "nowrap" } }, h("img", { src: armsURL(o.arms, 26, 31) }), h("div.grow", {}, h("b.small", {}, o.name), h("div.small.muted", {}, `${o.rank}${atWar(k.id, o.id) ? " · ⚔ WAR" : k.allies.includes(o.id) ? " · ally" : ""}${borders(k.id, o.id) ? " · neighbour" : ""}`)),
+      h("div.row", { style: { flexWrap: "nowrap" } }, h("img", { src: armsURL(o.arms, 26, 31) }), h("div.grow", {}, h("b.small", {}, o.name), h("div.small.muted", {}, `${o.rank}${atWar(k.id, o.id) ? " · ⚔ WAR" : k.allies.includes(o.id) ? " · ally" : ""}${borders(k.id, o.id) ? " · neighbour" : ""}${tag}`)),
         h("span.small" + (r < -20 ? ".bad" : r > 20 ? ".good" : ""), {}, (r > 0 ? "+" : "") + r)));
   }));
   const detail = h("div.grow");
@@ -273,11 +279,12 @@ function diplomacy(el) {
   if (sub.dip == null) return;
   const o = K(sub.dip), oc = CH(o.ruler);
   const r = relation(o.id, k.id), war0 = atWar(k.id, o.id);
-  detail.append(h("div.row", { style: { alignItems: "flex-start" } }, h("img", { src: armsURL(o.arms, 64, 76) }), h("div.grow", {},
+  app(detail, h("div.row", { style: { alignItems: "flex-start" } }, h("img", { src: armsURL(o.arms, 64, 76) }), h("div.grow", {},
     h("h3", { style: { marginTop: 0 } }, o.name), h("div.small", {}, `${oc ? `${oc.name} ${oc.dynasty || ""}, ${titleOf(o, oc)}, age ${ageOf(oc)}` : ""}`),
     h("div.small", {}, `${ownedBy(o.id).length} settlements · strength ${num(strength(o.id))} (yours ${num(strength(k.id))})${o.overlord != null ? " · vassal of " + kname(o.overlord) : ""}`),
     h("div", {}, oc ? oc.traits.map((t) => TRAITS[t] ? h("span.trait", { tip: TRAITS[t].desc }, TRAITS[t].name) : null) : null)), oc ? portrait(oc, 64) : null),
   oc ? h("blockquote.voice", {}, h("span", {}, "“" + greeting(oc, war0 ? Math.min(r, -10) : r, Math.floor(G.s.day / 30)) + "”"), h("cite", {}, `${oc.name}, ${temperament(oc)}`)) : null,
+  o.id === rival ? h("p.small.bad", {}, `${o.name} is your rival: of all the realms, they wish you the most harm. Expect their armies on your borders whenever you are weak.`) : r >= 50 ? h("p.small.good", {}, `You and ${o.name} are old friends. Their court speaks well of you.`) : null,
   section(`Their opinion of you: ${r > 0 ? "+" : ""}${r}`, h("div", {}, relationReasons(o.id, k.id).map(([why, v]) => h("span.chip" + (v > 0 ? ".good" : ".bad"), {}, `${why} ${v > 0 ? "+" : ""}${v}`)))),
   h("div.small", {}, [k.allies.includes(o.id) ? "Allied" : "", k.trades.includes(o.id) ? "Trade agreement" : "", k.naps.includes(o.id) ? "Non-aggression pact" : "", k.truces[o.id] > G.s.day ? `Truce until ${shortDate(k.truces[o.id])}` : ""].filter(Boolean).join(" · ")));
   const war = warBetween(k.id, o.id);
