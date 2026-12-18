@@ -223,6 +223,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .city-top, .battle-top { position: absolute; left: 50%; transform: translateX(-50%); top: 70px; padding: 8px 16px; border-radius: 6px; display: flex; gap: 12px; align-items: center; }
 .city-top h2 { margin: 0; font-size: 20px; }
 .city-dock { position: absolute; left: 76px; right: 12px; bottom: 12px; max-height: 32vh; border-radius: 6px; padding: 8px 12px; overflow: auto; }
+.city-dock.foreign { left: 50%; right: auto; transform: translateX(-50%); max-width: min(620px, 70vw); padding: 6px 16px; text-align: center; }
+.city-dock.foreign p { margin: 0; font-style: italic; }
 .battle-dock { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; border-radius: 6px; padding: 8px 12px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 96vw; }
 .battle-side { position: absolute; top: 70px; width: 250px; border-radius: 6px; padding: 8px 12px; font-size: 14px; }
 .battle-side.l { left: 12px; } .battle-side.r { right: 12px; }

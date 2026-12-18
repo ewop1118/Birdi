@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { noiseTexture } from "../render/quality.js";
 import { buildWeather } from "../render/env.js";
-import { G, K, ST, ctrl, isPlayer, seasonIdx, kname } from "../sim/state.js";
+import { G, K, ST, ctrl, isPlayer, seasonIdx, kname, rulerTitle } from "../sim/state.js";
 import { BUILDINGS, BUILD_ORDER, RES_INFO } from "../data/defs.js";
 import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, demolish } from "../sim/economy.js";
 import { grid, occupant, T_LAND, T_WATER, T_RIVER, housing, isPerimeter } from "../sim/city.js";
@@ -306,7 +306,8 @@ export class CityView {
     clear(this.topEl).append(h("img", { src: armsURL(k.arms, 34, 40) }), h("div", {}, h("h2", {}, st.name), h("div.small", {}, `${kname(ctrl(st))} · population ${num(st.pop)} / housing ${num(housing(st))} · happiness ${Math.round(st.happy)}`)),
       btn("⟵ Back to the map", () => this.exit(), { cls: "gold" }));
     clear(this.dock);
-    if (!this.mine) { this.dock.append(h("p.small", {}, "You can look, but this town is not yours to build in.")); return; }
+    this.dock.classList.toggle("foreign", !this.mine);
+    if (!this.mine) { this.dock.append(h("p.small", {}, `You walk the streets of ${st.name} as a guest of ${/ of /.test(kname(ctrl(st))) ? "the " : ""}${kname(ctrl(st))}. Only its ${rulerTitle(ctrl(st)).toLowerCase()} may build here.`)); return; }
     this.dock.append(h("div.row", {}, CATS.map(([c, ic]) => btn(`${ic} ${c}`, () => { this.cat = c; this.sel = null; this.renderUI(); }, { cls: "small" + (this.cat === c ? " on" : "") })),
       h("span.grow"), h("span.small", {}, this.sel ? `Placing: ${BUILDINGS[this.sel].name} · right-click or Esc to stop` : "Pick a building, then click a tile. Click an existing building to upgrade it.")));
     const items = BUILD_ORDER.filter((t) => (BUILDINGS[t].cat || "Civic") === this.cat || (this.cat === "Civic" && (t === "road" || t === "bridge")));
