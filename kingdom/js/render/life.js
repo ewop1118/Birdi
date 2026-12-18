@@ -74,6 +74,25 @@ export class Life {
     this.boatMesh.count = 0; this.boatMesh.frustumCulled = false; this.boatMesh.castShadow = false;
     w3.scene.add(this.boatMesh);
     this.harbours = new Map();
+    // fireflies over the meadows on summer nights: one points cloud, blinking in the shader
+    this.flyN = Q.id === "low" ? 0 : Q.id === "high" ? 140 : 70;
+    if (this.flyN) {
+      const fg = new THREE.BufferGeometry();
+      this.flyPos = new Float32Array(this.flyN * 3);
+      const ph = new Float32Array(this.flyN);
+      for (let i = 0; i < this.flyN; i++) ph[i] = Math.random() * 40;
+      fg.setAttribute("position", new THREE.BufferAttribute(this.flyPos, 3));
+      fg.setAttribute("aPh", new THREE.BufferAttribute(ph, 1));
+      this.flyU = { uT: { value: 0 }, uA: { value: 0 }, uPx: { value: 1 } };
+      this.flies = new THREE.Points(fg, new THREE.ShaderMaterial({
+        uniforms: this.flyU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: "attribute float aPh; uniform float uT, uPx; varying float vB; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); float b = sin(uT * 1.7 + aPh) * 0.5 + 0.5; vB = pow(b, 6.0); gl_PointSize = uPx * (3.0 + 7.0 * vB) * (22.0 / -mv.z); gl_Position = projectionMatrix * mv; }",
+        fragmentShader: "uniform float uA; varying float vB; void main(){ vec2 c = gl_PointCoord - 0.5; float d = 1.0 - smoothstep(0.0, 0.5, length(c)); gl_FragColor = vec4(vec3(0.85, 1.0, 0.35) * d * (0.25 + 1.4 * vB) * uA, 1.0); }",
+      }));
+      this.flies.frustumCulled = false; this.flies.visible = false;
+      w3.scene.add(this.flies);
+      this.flyCx = -999; this.flyCz = -999;
+    }
     // merchant ships
     this.ships = [];
     this.routeT = 0;
@@ -82,7 +101,7 @@ export class Life {
     this.t = 0;
   }
   dispose() {
-    for (const m of [this.bodies, this.heads, this.birdMesh, this.duckMesh, this.boatMesh]) { this.w3.scene.remove(m); m.geometry.dispose(); }
+    for (const m of [this.bodies, this.heads, this.birdMesh, this.duckMesh, this.boatMesh, this.flies].filter(Boolean)) { this.w3.scene.remove(m); m.geometry.dispose(); }
     for (const sh of this.ships) this._drop(sh);
   }
 
@@ -94,6 +113,40 @@ export class Life {
     this._ducks(dt, w3);
     this._ships(dt, w3);
     this._boats(dt, w3);
+    this._fireflies(dt, w3);
+  }
+
+  /* ---------- fireflies ---------- */
+  _fireflies(dt, w3) {
+    if (!this.flyN) return;
+    const s = G.s, season = Math.floor((s.day % 360) / 90); // 0 spring .. 3 winter
+    const want = (season === 1 || (season === 0 && s.day % 90 > 60)) && s.weather.type === "clear" && w3.cam.dist < 42 ? clamp(((w3.night || 0) - 0.4) / 0.4, 0, 1) : 0;
+    const u = this.flyU;
+    u.uA.value += (want - u.uA.value) * Math.min(1, dt * 0.6);
+    u.uT.value = this.t;
+    u.uPx.value = w3.renderer.getPixelRatio();
+    this.flies.visible = u.uA.value > 0.02;
+    if (!this.flies.visible) return;
+    // scatter them over dry land around the view when it moves far; let them drift otherwise
+    const cx = w3.cam.x, cz = w3.cam.z, R = Math.min(9, w3.cam.dist * 0.32), p = this.flyPos, wd = G.world;
+    const re = Math.hypot(cx - this.flyCx, cz - this.flyCz) > R * 0.6;
+    if (re) { this.flyCx = cx; this.flyCz = cz; }
+    for (let i = 0; i < this.flyN; i++) {
+      let x = p[i * 3], z = p[i * 3 + 2];
+      if (re || Math.hypot(x - cx, z - cz) > R * 1.3) {
+        for (let k = 0; k < 6; k++) {
+          x = cx + (Math.random() - 0.5) * 2 * R; z = cz + (Math.random() - 0.5) * 2 * R;
+          const c = idx(clamp(Math.floor(x), 0, W - 1), clamp(Math.floor(z), 0, wd.H - 1));
+          if (wd.h[c] > 0.01 && !wd.lake?.[c] && wd.h[c] < 0.45) break;
+        }
+        p[i * 3 + 1] = -1; // ground it below
+      }
+      const t = this.t * 0.3 + i;
+      x += Math.sin(t * 1.3) * dt * 0.05; z += Math.cos(t * 0.9) * dt * 0.05;
+      const g = Math.max(0, w3.groundAt(clamp(x, 0, W - 1), clamp(z, 0, wd.H - 1)));
+      p[i * 3] = x; p[i * 3 + 2] = z; p[i * 3 + 1] = g + 0.06 + (Math.sin(t * 2.1) * 0.5 + 0.5) * 0.12;
+    }
+    this.flies.geometry.attributes.position.needsUpdate = true;
   }
 
   /* ---------- fishing boats ---------- */
