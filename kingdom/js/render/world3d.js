@@ -446,7 +446,8 @@ export class World3D {
       t.visible = knownSettlement(G.s.settlements[u.sid]);
       if (!t.visible) continue;
       if (d < 60) this._nearTowns.push(this.townSpots[u.sid]);
-      const lod = d < Q.townLod ? "hi" : "lo";
+      // a little hysteresis, so a town on the threshold doesn't flicker between its two models
+      const lod = d < Q.townLod * (u.lod === "hi" ? 1.12 : 1) ? "hi" : "lo";
       if (lod !== u.lod) {
         const ready = lod === "hi" ? u.near : u.far;
         // one new model per update at least, more only while the update stays under ~6 ms

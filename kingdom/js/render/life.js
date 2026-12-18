@@ -454,7 +454,11 @@ export class Life {
     }
     edge.sort((a, b) => a.d - b.d);
     const plaza = [];
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (walk(g.cx + dx, g.cy + dy)) plaza.push({ x: g.cx + dx, y: g.cy + dy, px: g.cx + dx * 0.8, pz: g.cy + dy * 0.8, face: Math.atan2(-dx, -dy) });
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (walk(g.cx + dx, g.cy + dy)) {
+      // round the fountain or well at the centre, never in it
+      const a = Math.random() * Math.PI * 2, c = !dx && !dy;
+      plaza.push({ x: g.cx + dx, y: g.cy + dy, px: c ? g.cx + Math.cos(a) * 0.42 : g.cx + dx * 0.8, pz: c ? g.cy + Math.sin(a) * 0.42 : g.cy + dy * 0.8, face: c ? Math.atan2(-Math.cos(a), -Math.sin(a)) : Math.atan2(-dx, -dy) });
+    }
     const land = [];
     for (let y = 1; y < n - 1; y++) for (let x = 1; x < n - 1; x++) if (tile(x, y) === T_LAND && !occ[y * n + x]) land.push({ x, y, px: x, pz: y });
     T = {
@@ -528,7 +532,8 @@ export class Life {
     const path = sx === dest.x && sy === dest.y ? [] : this._route(T, sx, sy, dest.x, dest.y);
     if (!path) { p.wait = 2; return; }
     // keep to one side of the street, as people do
-    p.path = path.slice(0, -1).map(([x, y]) => [x + p.lane, y + p.lane * 0.6]);
+    const g = T.g, round = (x, y, l) => (x === g.cx && y === g.cy ? [x + (l < 0 ? -0.42 : 0.42), y + (l < 0 ? -0.42 : 0.42)] : [x + l, y + l * 0.6]); // around the fountain
+    p.path = path.slice(0, -1).map(([x, y]) => round(x, y, p.lane));
     p.path.push([dest.px + (R() - 0.5) * 0.14, dest.pz + (R() - 0.5) * 0.14]);
     p.dest = dest; p.act = act; p.stay = stay; p.carry = carry; p.pose = carry ? POSE.carry : POSE.none;
   }
@@ -607,7 +612,8 @@ export class Life {
     const path = sx === dest.x && sy === dest.y ? [] : this._route(T, sx, sy, dest.x, dest.y, true);
     if (!path || !path.length) { c.wait = 3; return; }
     // carts keep to the middle of the street
-    c.path = path.map(([x, y]) => [x + c.lane, y + c.lane]);
+    const g = T.g;
+    c.path = path.map(([x, y]) => (x === g.cx && y === g.cy ? [x + 0.45, y + 0.45] : [x + c.lane, y + c.lane]));
     c.dest = dest; c.act = POSE.none; c.stay = 6 + R() * 10;
     c.col.setHex(pick([0xc8b890, 0xd8c890, 0x8a6a44, 0xb89a5a, 0x9a8a70]));
   }
