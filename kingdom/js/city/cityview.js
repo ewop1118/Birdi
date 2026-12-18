@@ -157,7 +157,7 @@ export class CityView {
   _town() {
     if (this.townGroup) { this.scene.remove(this.townGroup); this.townGroup.traverse((o) => o.geometry && o.geometry.dispose()); }
     const st = this.st, kid = ctrl(st), k = K(kid);
-    const t = buildTown(st, { season: seasonIdx(G.s.day), city: true, ground: true });
+    const t = buildTown(st, { season: seasonIdx(G.s.day), city: true, ground: true, fill: !isPlayer(kid), capital: !!(k && k.capital === st.id), minor: !!(k && k.minor) });
     const grp = (this.townGroup = new THREE.Group());
     if (!this.townMat) {
       // snow settles on the roofs and every upturned face in winter, as on the map

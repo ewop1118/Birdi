@@ -296,8 +296,9 @@ export function buildTown(st, opts = {}) {
     }
     fn(m, win, glow, cx, cz, b.lvl, P, rng, season, extra);
   }
-  // ---- the life between the great buildings (world map only; the city view leaves room to build)
-  if (!opts.city) fillTown(st, g, m, win, P, rng, tx, extra, season, opts);
+  // ---- the life between the great buildings (on the map, and in the city view of a town that is
+  //      not yours; in your own towns the city view leaves the ground free to build on)
+  if (!opts.city || opts.fill) fillTown(st, g, m, win, P, rng, tx, extra, season, opts);
   // ---- defences on the perimeter
   const walls = st.b.filter((b) => b.t === "walls" && !b.prog).reduce((a, b) => a + b.lvl, 0) + (st.type === "castle" ? 1 : 0);
   const towers = st.b.filter((b) => b.t === "tower" && !b.prog).reduce((a, b) => a + b.lvl, 0);
