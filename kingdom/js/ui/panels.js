@@ -19,6 +19,7 @@ import { portraitSVG } from "./portrait.js";
 import { compText, titleOf } from "./hud.js";
 import { journalPanel } from "./adventure.js";
 import { lawsSection } from "./laws.js";
+import { dynastyBlock, openMatch } from "./dynasty.js";
 
 let panel = null, current = null, sub = {};
 const hud = () => window.__sov.hud;
@@ -107,6 +108,7 @@ function crownDialog(k) {
 function court(el) {
   const k = PK();
   const list = G.s.chars.filter((c) => c.alive && c.kingdom === k.id).sort((a, b) => (b.id === k.ruler) - (a.id === k.ruler) || (a.role === "child") - (b.role === "child") || b.renown - a.renown);
+  el.append(dynastyBlock(k, { portrait, charSheet, rerender }));
   el.append(h("p.small", {}, "Your family, your lords and your knights. Their skills make better councillors, generals and governors; their opinion of you decides whether they serve or plot."),
     h("div.bgrid", { style: { gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))" } }, list.map((c) => {
       const op = c.id === k.ruler ? null : opinion(c.id, k.ruler);
@@ -323,17 +325,8 @@ function diplomacy(el) {
   detail.appendChild(acts);
 }
 function marriageBox(k, o) {
-  const mine = eligible(k.id), theirs = eligible(o.id);
-  if (!mine.length || !theirs.length) return h("div.small.muted", { style: { marginTop: "6px" } }, "No marriage is possible between your courts right now.");
-  const sel = { a: mine[0].id, b: theirs.find((c) => c.female !== mine[0].female)?.id ?? theirs[0].id };
-  const out = h("div.small");
-  const upd = () => { const A = CH(sel.a), Bc = CH(sel.b); clear(out); if (A.female === Bc.female) return out.append(h("span.bad", {}, "Choose a bride and a groom.")); const e = evalMarriage(k.id, o.id, sel.a, sel.b); out.append(`Likely answer: ${e.yes ? "yes" : "no"} (${e.score} vs ${e.need})`); };
-  setTimeout(upd);
-  return section("A Royal Marriage", h("div.row", {},
-    select(mine.map((c) => [c.id, `${c.name} ${c.dynasty || ""} (${ageOf(c)})`]), sel.a, (v) => { sel.a = +v; upd(); }), "♥",
-    select(theirs.map((c) => [c.id, `${c.name} ${c.dynasty || ""} (${ageOf(c)})`]), sel.b, (v) => { sel.b = +v; upd(); }),
-    btn("Propose", () => { const A = CH(sel.a), Bc = CH(sel.b); if (A.female === Bc.female) return toast("Choose a bride and a groom.", "bad"); const e = evalMarriage(k.id, o.id, sel.a, sel.b); if (!e.yes) return toast(`${o.name} declines the match.`, "bad"); arrangeMarriage(sel.a, sel.b); toast("Wedding bells ring across two realms.", "good"); rerender(); }, { cls: "small" })), out,
-    h("div.small.muted", {}, "A marriage binds the houses (+relations) and gives your dynasty heirs."));
+  return section("A Royal Marriage", h("p.small.muted", {}, `Matches are made through courtship: pay court to someone of ${o.name}, then negotiate the terms with their family. A marriage binds the houses and can carry an alliance.`),
+    btn("💍 Seek a match", () => openMatch(k, { portrait, charSheet, rerender }), { cls: "small" }));
 }
 function warBox(k, o) {
   const goals = [];

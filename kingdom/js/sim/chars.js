@@ -226,6 +226,12 @@ export function courtiers(kid) {
 
 /* Heirs in order under the kingdom's succession law. */
 export function heirs(kid) {
+  const H = lineOfHeirs(kid), k = K(kid);
+  // a named heir goes first, unless the lords elect
+  if (k && k.designated != null && k.laws.succession !== "elective") { const i = H.findIndex((c) => c.id === k.designated); if (i > 0) H.unshift(H.splice(i, 1)[0]); }
+  return H;
+}
+function lineOfHeirs(kid) {
   const k = K(kid), r = CH(k.ruler);
   if (!r) return [];
   const desc = [];
