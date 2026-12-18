@@ -166,7 +166,7 @@ export class BattleView {
     }
     // trees in and around the field get full models; the distant woods are low-poly
     const treeMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
-    const leafU = { value: new THREE.Vector2(season === 2 ? 0.85 : 0, winter ? 1 : 0) };
+    const dy = G.s.day % 360, leafU = { value: new THREE.Vector3(season === 2 ? 0.85 : 0, winter ? 1 : 0, Math.max(0, Math.min(1, 1 - Math.abs(dy - 45) / 25))) };
     treeMat.onBeforeCompile = (sh) => seasonalLeaves(sh, leafU);
     for (const kind of ["pine", "oak"]) for (const nearField of [true, false]) {
       const list = trees.filter(([x, z], i) => (i % 2 === 0) === (kind === "pine") && (Math.abs(x) < FIELD_W * 0.6 && Math.abs(z) < FIELD_D * 0.6) === nearField);

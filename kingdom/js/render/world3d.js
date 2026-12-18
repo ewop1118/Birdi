@@ -121,7 +121,7 @@ export class World3D {
     this.shipMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 });
     this.treeMat = snowPatch(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
     const sway = this.treeMat.onBeforeCompile;
-    this.leafU = { value: new THREE.Vector2(0, 0) };
+    this.leafU = { value: new THREE.Vector3(0, 0, 0) };
     this.treeMat.onBeforeCompile = (sh) => {
       sway(sh);
       seasonalLeaves(sh, this.leafU);
@@ -1032,7 +1032,7 @@ export class World3D {
     const dy = ((s.day % 360) + 360) % 360;
     const aut = dy >= 270 ? 0 : clamp((dy - 165) / 45, 0, 1), spr = dy < 90 ? 1 - dy / 110 : 0;
     // leaves turn through the autumn and fall by midwinter
-    this.leafU.value.set(dy >= 270 ? 0 : clamp((dy - 190) / 50, 0, 1), dy >= 270 ? clamp((dy - 262) / 18, 0, 1) : 0);
+    this.leafU.value.set(dy >= 270 ? 0 : clamp((dy - 190) / 50, 0, 1), dy >= 270 ? clamp((dy - 262) / 18, 0, 1) : 0, clamp(1 - Math.abs(dy - 45) / 25, 0, 1));
     const su = this.T.uniforms.uSeason.value;
     su.x += (aut - su.x) * Math.min(1, dt * 0.5); su.y += (spr - su.y) * Math.min(1, dt * 0.5);
     // windows glow at night

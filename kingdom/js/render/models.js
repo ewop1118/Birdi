@@ -786,11 +786,12 @@ export function treeGeoLow(kind) {
 }
 /* Seasons in the broadleaf woods, done in the shader so evergreens stay green: leaves are told apart
    by colour (much greener than they are blue; pine needles are bluer), then turn gold and rust in
-   autumn (uLeaf.x) and bare grey-brown in winter (uLeaf.y), each tree its own shade. */
+   autumn (uLeaf.x) and bare grey-brown in winter (uLeaf.y), each tree its own shade; in spring
+   (uLeaf.z) some of them blossom. */
 export function seasonalLeaves(sh, uLeaf) {
   sh.uniforms.uLeaf = uLeaf;
   sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vTreeP;").replace("#include <begin_vertex>", "#include <begin_vertex>\n#ifdef USE_INSTANCING\nvTreeP = (instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xz;\n#else\nvTreeP = vec2(0.0);\n#endif");
-  sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vTreeP; uniform vec2 uLeaf;").replace("#include <color_fragment>", `#include <color_fragment>
+  sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vTreeP; uniform vec3 uLeaf;").replace("#include <color_fragment>", `#include <color_fragment>
 {
   vec3 lc = diffuseColor.rgb;
   float leaf = step(lc.b * 4.3, lc.g) * step(lc.r * 1.6, lc.g);
@@ -801,6 +802,10 @@ export function seasonalLeaves(sh, uLeaf) {
   vec3 bare = vec3(0.36, 0.31, 0.27) * lum * (0.9 + th * 0.2);
   diffuseColor.rgb = mix(lc, aut, leaf * uLeaf.x);
   diffuseColor.rgb = mix(diffuseColor.rgb, bare, leaf * uLeaf.y);
+  // spring blossom on one tree in four: orchards and hawthorn in pink and white
+  vec3 bloom = mix(vec3(0.88, 0.42, 0.55), vec3(0.9, 0.74, 0.72), step(0.6, fract(th * 7.0))) * (0.5 + lum * 0.45);
+  float pet = step(0.45, fract(sin(dot(floor(vTreeP * 9.0 + lc.rg * 40.0), vec2(12.9, 78.2))) * 437.5));
+  diffuseColor.rgb = mix(diffuseColor.rgb, bloom, leaf * uLeaf.z * step(th, 0.22) * mix(0.45, 0.8, pet));
 }`);
 }
 export function treeGeo(kind) {
