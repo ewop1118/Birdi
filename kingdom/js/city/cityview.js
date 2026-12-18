@@ -4,6 +4,7 @@
    palette to lay out new buildings (ghost preview, validity, cost) or upgrade and pull down old ones. */
 import * as THREE from "three";
 import { noiseTexture } from "../render/quality.js";
+import { buildWeather } from "../render/env.js";
 import { G, K, ST, ctrl, isPlayer, seasonIdx, kname } from "../sim/state.js";
 import { BUILDINGS, BUILD_ORDER, RES_INFO } from "../data/defs.js";
 import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, demolish } from "../sim/economy.js";
@@ -32,6 +33,10 @@ export class CityView {
     this.sel = null; this.hover = null; this.cat = "Civic";
     this.time = 0;
     this._lights();
+    // the same weather as on the map: rain on the roofs, snow over the square
+    this.weather = buildWeather({ count: Math.min(this.Q.weather || 1500, 2500) });
+    this.weather.group.scale.setScalar(0.45); // the map's weather box, packed into the small scene of a town
+    this.scene.add(this.weather.group);
     this._sky(0);
     this._ground();
     this._town();
@@ -366,6 +371,7 @@ export class CityView {
     this.time += dt;
     this.waterU.uTime.value = this.time;
     this._sky(dt);
+    { const wv = G.s.weather || {}; this.weather.update(dt, wv.type, new THREE.Vector3(this.cam.tx, 0, this.cam.tz), wv.intensity ?? 0.8, wv.wind || 0); this.sun.intensity += this.weather.flash * 4; }
     if ((this._fN = (this._fN || 0) + 1) % 60 === 1) this._festive();
     if (this.fire) { this.fire.scale.setScalar(0.62 + Math.sin(this.time * 9) * 0.07 + Math.sin(this.time * 23) * 0.04); this.fire.material.opacity = 0.5 + (this.night || 0) * 0.5; }
     if (this._key() !== this.key) this.refresh();
