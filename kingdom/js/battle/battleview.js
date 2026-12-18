@@ -19,6 +19,7 @@ import { h, btn, clear, num, bar, toast, modal } from "../ui/dom.js";
 import { armsURL } from "../ui/heraldry.js";
 import { makeNoise } from "../core/util.js";
 import { buildWeather } from "../render/env.js";
+import { income } from "../sim/economy.js";
 
 const FIELD_W = 150, FIELD_D = 110;
 const SHAPES = ["inf", "rng", "cav"];
@@ -37,8 +38,13 @@ export class BattleView {
     this._setupSides();
     this._terrain();
     this._figures();
+    this._objective();
     this._ui();
     this._input();
+    // the battle opens with the deployment: the player places the host before the first blow
+    this.phase = "deploy";
+    this._deployZone();
+    this.renderDock();
     this.cam = { x: 0, z: this.pSign * 12, dist: 58, yaw: this.pSign > 0 ? 0 : Math.PI, pitch: 0.62 };
     this.banner(this.assault ? `The Assault on ${this.town.name}` : "Battle!", this.assault ? "Take the walls" : `${kname(this.sides[0].kid)} against ${kname(this.sides[1].kid)}`);
     // the rain weakens every bow on the field: say so, as the herald would
@@ -62,8 +68,12 @@ export class BattleView {
       const p = s.pendingBattle;
       this.att = p.attackers.map(AR).filter(Boolean); this.def = p.defenders.map(AR).filter(Boolean);
       this.where = p.where || { x: this.att[0].x, y: this.att[0].y };
-      const merge = (list) => { const u = {}; for (const a of list) for (const k in a.units) { u[k] = u[k] || { n: 0, xp: 0 }; u[k].xp = (u[k].xp * u[k].n + a.units[k].xp * a.units[k].n) / Math.max(1, u[k].n + a.units[k].n); u[k].n += a.units[k].n; } return u; };
       this.A = merge(this.att); this.D = merge(this.def);
+      // friendly hosts close by (not already in the fight, nor tied to a siege) march to the sound
+      // of the fighting and arrive partway through it
+      const inBattle = new Set(p.attackers.concat(p.defenders));
+      const friend = (kid) => (a) => !inBattle.has(a.id) && a.fleet == null && a.siegeId == null && armySize(a) > 0 && (a.kingdom === kid || (K(kid).allies || []).includes(a.kingdom)) && Math.hypot(a.x - this.where.x, a.y - this.where.y) < 5;
+      this.reinf = [s.armies.filter(friend(this.att[0].kingdom)), s.armies.filter(friend(this.def[0].kingdom))];
       const cmd = (l) => Math.max(0, ...l.map((a) => skill(CH(a.commander), "mar")));
       this.sides = [{ kid: this.att[0].kingdom, units: this.A, cmd: cmd(this.att), commander: this.att[0].commander, mor: avg(this.att.map((a) => a.morale)) },
         { kid: this.def[0].kingdom, units: this.D, cmd: cmd(this.def), commander: this.def[0].commander, mor: avg(this.def.map((a) => a.morale)) }];
@@ -95,13 +105,33 @@ export class BattleView {
         const cav = lines.cav; cav.forEach((r, i) => { const side = i % 2 ? 1 : -1; const infW = lines.inf.reduce((a, x) => a + x.width + 3, 0); r.x = side * (infW / 2 + 8 + Math.floor(i / 2) * (r.width + 3)); r.z = baseZ + sign * 4; });
       }
       for (const l of Object.values(lines)) for (const r of l) { r.face = sign < 0 ? 0 : Math.PI; r.tx = r.x; r.tz = r.z; r.homeZ = r.z; this.regs.push(r); }
+      // the enemy captain keeps a regiment of foot back as a reserve when the host is big enough
+      if (si !== this.pSide && !(this.assault && si === 1)) {
+        const foot = lines.inf.filter((r) => !r.general);
+        if (foot.length >= 3) { const r = foot[foot.length - 1]; r.reserve = true; r.z += sign * 12; r.tz = r.z; r.homeZ = r.z; }
+      }
+    });
+    if (this.reinf) this.reinf.forEach((list, si) => {
+      if (!list.length) return;
+      const u = merge(list), sign = si === 0 ? -1 : 1;
+      const d = Math.min(...list.map((a) => Math.hypot(a.x - this.where.x, a.y - this.where.y)));
+      let x = -30;
+      for (const k of Object.keys(u).filter((k) => u[k].n > 0)) {
+        const r = this._reg(si, k, u[k].n, u[k].xp, avg(list.map((a) => a.morale)));
+        r.x = x + r.width / 2; x += r.width + 3; r.z = sign * 66; r.face = sign < 0 ? 0 : Math.PI;
+        r.tx = r.x; r.tz = sign * 40; r.homeZ = sign * 34;
+        r.state = "waiting"; r.arrive = Math.round(40 + d * 16); r.reinf = true; r.name += " (relief)";
+        this.regs.push(r);
+      }
+      if (si === 0) { this.att = this.att.concat(list); this.A = merge(this.att); this.sides[0].units = this.A; }
+      else { this.def = this.def.concat(list); this.D = merge(this.def); this.sides[1].units = this.D; }
     });
   }
   _reg(si, u, men, xp, mor = 0.8) {
     const U = UNITS[u];
     const figs = Math.max(1, Math.ceil(men / this.perFig));
     const cols = U.cls === "cav" ? Math.ceil(Math.sqrt(figs * 2.2)) : Math.ceil(Math.sqrt(figs * 3.2));
-    return { id: this.regs ? this.regs.length + Math.random() : Math.random(), side: si, u, U, cls: U.cls === "sup" ? "inf" : U.cls, men, men0: men, dead: 0, xp: xp || 0, morale: Math.min(1.1, (mor || 0.8) + U.mor * 0.3), figs0: figs, cols, width: cols * (U.cls === "cav" ? 1.5 : 1.0), x: 0, z: 0, face: 0, tx: 0, tz: 0, target: null, state: "idle", order: null, formation: "line", cd: Math.random() * 2, moving: 0, charged: false, name: U.name };
+    return { stance: "steady", id: this.regs ? this.regs.length + Math.random() : Math.random(), side: si, u, U, cls: U.cls === "sup" ? "inf" : U.cls, men, men0: men, dead: 0, xp: xp || 0, morale: Math.min(1.1, (mor || 0.8) + U.mor * 0.3), figs0: figs, cols, width: cols * (U.cls === "cav" ? 1.5 : 1.0), x: 0, z: 0, face: 0, tx: 0, tz: 0, target: null, state: "idle", order: null, formation: "line", cd: Math.random() * 2, moving: 0, charged: false, name: U.name };
   }
 
   /* ---------------- the field ---------------- */
@@ -274,6 +304,10 @@ export class BattleView {
         const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 6, 5), new THREE.MeshStandardMaterial({ color: 0x3a2a1a }));
         pole.position.y = -1.6;
         const g = new THREE.Group(); g.add(flag, pole);
+        // a bead over the standard, green to red with the regiment's heart
+        if (!this.pipTex) this.pipTex = blobTexture();
+        const pip = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.pipTex, color: 0x60d040, depthWrite: false }));
+        pip.position.y = 2.4; pip.scale.setScalar(1.3); g.add(pip); r.pip = pip;
         r.flag = g; this.scene.add(g);
         const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.25, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: si === this.pSide ? 0xf0c860 : 0xff5040, transparent: true, opacity: 0.8, depthWrite: false }));
         ring.visible = false; r.ring = ring; this.scene.add(ring);
@@ -297,7 +331,7 @@ export class BattleView {
     for (const r of this.regs) {
       const sd = this.sides[r.side], pair = sd.mesh[r.cls];
       if (!pair) continue;
-      const alive = Math.max(0, Math.ceil((r.men - r.dead) / this.perFig));
+      const alive = r.state === "waiting" ? 0 : Math.max(0, Math.ceil((r.men - r.dead) / this.perFig));
       const lod = this.followReg || Math.hypot(r.x - cp.x, r.z - cp.z) < lodDist ? "hi" : "lo";
       if (lod !== r.lod) {
         if (r.lod) { const old = pair[r.lod]; for (let k = 0; k < r.figs0; k++) old.setMatrixAt(r.slice + k, hide); dirty.add(old); }
@@ -342,7 +376,7 @@ export class BattleView {
     const fx = r.x - sn * back, fz = r.z - cs * back;
     r.flag.position.set(fx, this.hAt(fx, fz) + 5.5 + (r.onWall ? this.wallH : 0), fz);
     r.flag.rotation.y = r.face - Math.PI / 2;
-    r.flag.visible = r.state !== "dead";
+    r.flag.visible = r.state !== "dead" && r.state !== "waiting";
     r.ring.visible = this.sel.has(r) && r.state !== "dead";
     if (r.ring.visible) { r.ring.position.set(fx, this.hAt(fx, fz) + 0.3, fz); r.ring.scale.setScalar(r.width * 0.6); }
     if (r.blob) {
@@ -356,11 +390,15 @@ export class BattleView {
   }
 
   /* ---------------- the fighting ---------------- */
-  alive(r) { return r.state !== "dead" && r.state !== "fled" && r.men - r.dead > 0; }
+  alive(r) { return r.state !== "dead" && r.state !== "fled" && r.state !== "waiting" && r.men - r.dead > 0; }
   enemies(r) { return this.regs.filter((o) => o.side !== r.side && this.alive(o) && o.state !== "rout"); }
   _step(dt) {
     this.time += dt;
     for (const r of this.regs) {
+      if (r.state === "waiting" && this.time >= r.arrive) {
+        r.state = "idle"; r.z = (r.side === 0 ? -1 : 1) * 56; r.sig = "";
+        if (!this._relief || this._relief[r.side] !== true) { (this._relief = this._relief || [])[r.side] = true; this.banner(r.side === this.pSide ? "Reinforcements!" : "Enemy reinforcements!", r.side === this.pSide ? "Our banners on the ridge behind us" : "Fresh men join the enemy line"); for (const o of this.regs) if (o.side === r.side && this.alive(o)) o.morale = Math.min(1.1, o.morale + 0.08); }
+      }
       if (!this.alive(r)) continue;
       const men = r.men - r.dead;
       r.cd -= dt;
@@ -404,6 +442,15 @@ export class BattleView {
       // walls: defenders on the battlements, attackers climbing
       if (this.assault) r.onWall = r.side === 1 && Math.abs(r.z - this.wallZ) < 4 && this.wallH > 0 && !this._inGap(r.x);
       if (r.morale < 0.12 && r.state !== "rout") { r.state = "rout"; r.target = null; if (r.side === this.pSide) toast(`${r.name} break and flee!`, "bad"); this._shake(r); }
+    }
+    this._objStep(dt);
+    // the enemy captain sends in the reserve when the line wavers, or once the fight is well joined
+    for (const ai of this._auto ? [0, 1] : [1 - this.pSide]) {
+    const res = this.regs.filter((r) => r.side === ai && r.reserve && this.alive(r));
+    if (res.length) {
+      const line = this.regs.filter((r) => r.side === ai && !r.reserve && this.alive(r));
+      if (!line.length || avg(line.map((r) => r.morale)) < 0.55 || this.time > 110) { for (const r of res) { r.reserve = false; r.morale = Math.min(1.1, r.morale + 0.1); } this.banner(ai === this.pSide ? "The reserve goes in!" : "The enemy commits its reserve"); }
+    }
     }
     // arrows in flight
     this.arrows = this.arrows.filter((a) => { a.t += dt / a.dur; return a.t < 1; });
@@ -472,7 +519,7 @@ export class BattleView {
     t.morale -= (kills / Math.max(20, t.men0)) * 0.95 * (flank ? 1.6 : 1) * (1 - t.xp * 0.3) * (t.general ? 0.5 : 1);
     if (t.men - t.dead <= 0) { t.state = "dead"; for (const o of this.regs) if (o.side === t.side && this.alive(o) && Math.hypot(o.x - t.x, o.z - t.z) < 35) o.morale -= t.general ? 0.12 : 0.03; if (t.general) this.flash(t.side === this.pSide ? "Our general has fallen!" : "Their general is slain!"); }
   }
-  _shake(r) { for (const o of this.regs) if (o.side === r.side && o !== r && this.alive(o) && Math.hypot(o.x - r.x, o.z - r.z) < 25) o.morale -= 0.03; }
+  _shake(r) { for (const o of this.regs) if (o.side === r.side && o !== r && this.alive(o) && !o.reserve && Math.hypot(o.x - r.x, o.z - r.z) < 25) o.morale -= 0.03; }
   _ai(r) {
     if (r.state === "rout" || r.state === "melee") return;
     const foes = this.enemies(r);
@@ -480,6 +527,15 @@ export class BattleView {
     const near = foes.slice().sort((a, b) => Math.hypot(a.x - r.x, a.z - r.z) - Math.hypot(b.x - r.x, b.z - r.z));
     const dDefault = Math.hypot(near[0].x - r.x, near[0].z - r.z);
     const defending = this.assault && r.side === 1;
+    // a reserve waits where it was put and only fights what comes at it
+    if (r.reserve) { r.target = dDefault < 12 ? near[0] : null; if (!r.target) { r.tx = r.x; r.tz = r.z; } return; }
+    // stand fast: hold the ground, meet only enemies who come close
+    if (r.stance === "defensive" && !r.general) {
+      if (dDefault < 14 && !r.U.rng) r.target = near[0];
+      else { r.target = null; r.tx = r.hx ?? r.x; r.tz = r.hz ?? r.z; }
+      return;
+    }
+    const eager = r.stance === "aggressive";
     if (r.general) {
       // a general commands from behind the line: he only draws his sword when foes come close or the enemy breaks
       const own = this.regs.filter((o) => o.side === r.side && this.alive(o) && !o.general);
@@ -492,7 +548,7 @@ export class BattleView {
     }
     if (r.U.rng) {
       // stand off and shoot; give ground when infantry comes close
-      if (dDefault > 48 && !defending) { r.target = null; r.tx = near[0].x; r.tz = near[0].z + (r.side === 0 ? -40 : 40); }
+      if (dDefault > (eager ? 36 : 48) && !defending) { r.target = null; r.tx = near[0].x; r.tz = near[0].z + (r.side === 0 ? -40 : 40); }
       else if (dDefault < 10 && !defending) { r.target = null; r.tx = r.x; r.tz = r.z + (r.side === 0 ? -12 : 12); }
       else { r.target = null; r.tx = r.x; r.tz = r.z; }
       return;
@@ -506,13 +562,17 @@ export class BattleView {
     }
     // infantry waits for the enemy to come on unless it's the attacker or outshot
     const myMissiles = this.regs.filter((o) => o.side === r.side && this.alive(o) && o.U.rng).length, theirMissiles = foes.filter((o) => o.U.rng).length;
-    const attacking = r.side === 0 || theirMissiles > myMissiles || this.time > 40;
+    const attacking = eager || r.side === 0 || theirMissiles > myMissiles || this.time > 40;
     if (r.cls === "cav") {
       const soft = foes.filter((o) => !o.U.antiCav || o.state === "melee").sort((a, b) => Math.hypot(a.x - r.x, a.z - r.z) - Math.hypot(b.x - r.x, b.z - r.z));
-      if (this.time > 12 || r.side === 0) r.target = soft[0] || near[0];
+      if (eager || this.time > 12 || r.side === 0) r.target = soft[0] || near[0];
       return;
     }
     if (attacking) r.target = near[0];
+    else if (this.obj && r.side !== this.pSide && this.obj.holder !== r.side) {
+      // waiting for the enemy: take the high ground (or the ford, or the crossroads) meanwhile
+      r.target = null; r.tx = this.obj.x + (r.homeX ?? (r.homeX = r.x * 0.5)); r.tz = this.obj.z + (r.side === 0 ? -6 : 6);
+    }
   }
   _steer(r, dt) {
     const k = this.keys;
@@ -530,7 +590,7 @@ export class BattleView {
     const live = [0, 1].map((s) => this.regs.filter((r) => r.side === s && this.alive(r) && r.state !== "rout").length);
     if (live[0] && live[1] && this.time < 600) return;
     this.over = true;
-    const winner = live[0] && !live[1] ? 0 : live[1] && !live[0] ? 1 : this.assault ? 1 : this._menLeft(0) / this.sides[0].start > this._menLeft(1) / this.sides[1].start ? 0 : 1;
+    const winner = live[0] && !live[1] ? 0 : live[1] && !live[0] ? 1 : this.assault ? 1 : this.obj && this.obj.holder != null ? this.obj.holder : this._menLeft(0) / this.sides[0].start > this._menLeft(1) / this.sides[1].start ? 0 : 1;
     setTimeout(() => this.finish(winner), 1800);
     this.banner(winner === this.pSide ? "Victory!" : "Defeat", winner === this.pSide ? "The enemy flees the field" : "Our lines are broken");
   }
@@ -539,11 +599,19 @@ export class BattleView {
   /* write the outcome back into the world */
   finish(winner) {
     const loss = [{}, {}];
+    let prisoners = 0;
     for (const r of this.regs) {
       if (r.general) continue;
       let dead = r.dead;
-      // routed and fled men of the losing side are ridden down in the pursuit
-      if (r.side !== winner && (r.state === "rout" || r.state === "fled")) dead += Math.round((r.men - r.dead) * (this.assault ? 0.15 : 0.3));
+      const left = r.men - r.dead;
+      if (r.side !== winner && r.state !== "waiting") {
+        if (this.retreated === r.side) dead += Math.round(left * 0.05); // an ordered withdrawal: the rearguard pays
+        else if (r.state === "rout" || r.state === "fled") {
+          // routed and fled men of the losing side are ridden down in the pursuit, and some are taken
+          const cut = Math.round(left * (this.assault ? 0.15 : 0.3)), taken = Math.round(left * 0.12);
+          dead += cut + taken; prisoners += taken;
+        }
+      }
       loss[r.side][r.u] = (loss[r.side][r.u] || 0) + Math.min(r.men, dead);
     }
     const res = { winner: winner === 0 ? "a" : "b", aLoss: loss[0], bLoss: loss[1] };
@@ -561,12 +629,122 @@ export class BattleView {
     const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
     const mine = loss[this.pSide], theirs = loss[1 - this.pSide];
     if (this.followReg && winner === this.pSide) { const c = CH(this.sides[this.pSide].commander); if (c) c.renown = (c.renown || 0) + 25; }
+    // what the day brought: prisoners held for ransom, and captains who learned their trade
+    const notes = [];
+    const wk = K(this.sides[winner].kid);
+    if (prisoners > 0 && wk) {
+      const ransom = Math.round(prisoners * 1.5);
+      income(wk, "Ransoms", ransom);
+      notes.push(winner === this.pSide ? `${num(prisoners)} prisoners taken; their families pay ${num(ransom)} gold in ransom.` : `${num(prisoners)} of our men were taken prisoner and ransomed home at our enemy's profit.`);
+    }
+    for (const [si, p] of [[winner, 0.4], [1 - winner, 0.2]]) {
+      const c = CH(this.sides[si].commander);
+      if (!c || !c.alive || !c.skills || genFell.includes(c.id) || Math.random() > p) continue;
+      c.skills.mar = Math.min(20, (c.skills.mar || 0) + 1);
+      if (si === this.pSide) notes.push(`${c.name} ${si === winner ? "learned much from the victory" : "learned hard lessons in defeat"}: martial skill rises to ${c.skills.mar}.`);
+    }
+    if (this.obj && this.obj.holder != null) notes.push(`${this.obj.holder === this.pSide ? "We" : "The enemy"} held ${this.obj.name} at the end of the day.`);
+    if (this.retreated === this.pSide) notes.push("The withdrawal was orderly: few were lost in the pursuit.");
+    const lossRows = (o) => Object.entries(o).filter(([, n]) => n > 0).map(([u, n]) => `${UNITS[u] ? UNITS[u].name : u} ${num(n)}`).join(" · ") || "none";
     const m = modal(h("div", { style: { textAlign: "center" } }, h("div.event-art", {}, winner === this.pSide ? "🏆" : "🏳"),
-      h("p.event-text", {}, winner === this.pSide ? (this.assault && this.pSide === 0 ? `Our men pour over the walls of ${this.town.name}!` : "The field is ours.") : (this.assault && this.pSide === 1 ? `The walls of ${this.town.name} have fallen.` : "We are driven from the field.")),
+      h("p.event-text", {}, winner === this.pSide ? (this.assault && this.pSide === 0 ? `Our men pour over the walls of ${this.town.name}!` : "The field is ours.") : (this.assault && this.pSide === 1 ? `The walls of ${this.town.name} have fallen.` : this.retreated === this.pSide ? "We quit the field in good order." : "We are driven from the field.")),
       h("p", {}, `Our losses: ${num(sum(mine))} · Enemy losses: ${num(sum(theirs))}`),
+      h("p.small", {}, "Ours: " + lossRows(mine)), h("p.small", {}, "Theirs: " + lossRows(theirs)),
+      ...notes.map((t) => h("p.small", {}, t)),
       this.followReg ? h("p.small", {}, "You rode with your guard: your renown grows with the tale of the fight.") : null,
       btn("Return to the map", () => { m.close(); this.exit(); }, { cls: "gold" })), { title: winner === this.pSide ? "Victory" : "Defeat", close: false });
   }
+
+  /* ---------------- the prize of the field ---------------- */
+  // a place both hosts want: the ridge, the ford, the crossroads. Holding it heartens your men and
+  // dispirits theirs, and if night falls on an undecided fight the side that holds it has the day
+  _objective() {
+    if (this.assault) return;
+    let x = 0, z = 0, name = "the Crossroads";
+    if (this.river) { x = 25; z = 0; name = "the Ford"; }
+    else if (this.hills >= 1) {
+      let best = -1e9;
+      for (let ix = -40; ix <= 40; ix += 5) for (let iz = -12; iz <= 12; iz += 4) { const y = this.hAt(ix, iz); if (y > best) { best = y; x = ix; z = iz; } }
+      name = "the Ridge";
+    } else if (this.forest >= 1) name = "the Old Oak";
+    const grp = new THREE.Group();
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 10, 6), new THREE.MeshStandardMaterial({ color: 0x3a2a1a }));
+    pole.position.y = 5;
+    const mat = new THREE.MeshBasicMaterial({ color: 0xe8e0c8, side: THREE.DoubleSide });
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.4).translate(1.8, 0, 0), mat);
+    flag.position.y = 8.6;
+    const ring = new THREE.Mesh(new THREE.RingGeometry(13.4, 14, 60).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xf0e0b0, transparent: true, opacity: 0.35, depthWrite: false }));
+    ring.position.y = 0.4;
+    grp.add(pole, flag, ring);
+    grp.position.set(x, this.hAt(x, z), z);
+    this.scene.add(grp);
+    this.obj = { x, z, name, c: 0, holder: null, mat, flag };
+  }
+  _objStep(dt) {
+    const o = this.obj;
+    if (!o) return;
+    const m = [0, 0];
+    for (const r of this.regs) if (this.alive(r) && r.state !== "rout" && Math.hypot(r.x - o.x, r.z - o.z) < 14) m[r.side] += r.men - r.dead;
+    const push = m[0] > m[1] * 1.5 ? -1 : m[1] > m[0] * 1.5 ? 1 : 0;
+    o.c = Math.max(-1, Math.min(1, o.c + push * dt / 20));
+    const holder = o.c <= -1 ? 0 : o.c >= 1 ? 1 : o.holder != null && Math.abs(o.c) > 0.5 ? o.holder : null;
+    if (holder !== o.holder) {
+      o.holder = holder;
+      o.mat.color.set(holder == null ? 0xe8e0c8 : new THREE.Color(K(this.sides[holder].kid).color));
+      if (holder != null) this.banner(holder === this.pSide ? `We hold ${o.name}!` : `The enemy takes ${o.name}`, holder === this.pSide ? "Our men take heart" : "Our men look over their shoulders");
+    }
+    if (holder != null) for (const r of this.regs) if (this.alive(r)) r.morale = r.side === holder ? Math.min(1.1, r.morale + dt * 0.003) : r.morale - dt * 0.0015;
+    o.flag.rotation.y = Math.sin(this.time * 1.3) * 0.3;
+  }
+  /* the band of ground the player may deploy on */
+  _deployZone() {
+    const own = this.pSide, sign = this.pSign;
+    this.zone = this.assault ? (own === 0 ? { z0: -52, z1: -24 } : { z0: 21, z1: 42 }) : { z0: sign < 0 ? -54 : 20, z1: sign < 0 ? -20 : 54 };
+    const geo = new THREE.PlaneGeometry(150, this.zone.z1 - this.zone.z0, 30, 8).rotateX(-Math.PI / 2);
+    const pos = geo.attributes.position, zc = (this.zone.z0 + this.zone.z1) / 2;
+    for (let k = 0; k < pos.count; k++) pos.setY(k, this.hAt(pos.getX(k), pos.getZ(k) + zc) + 0.35);
+    this.zoneMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, opacity: 0.24, depthWrite: false }));
+    this.zoneMesh.position.z = zc; this.zoneMesh.renderOrder = 2;
+    this.scene.add(this.zoneMesh);
+  }
+  begin() {
+    if (this.phase !== "deploy") return;
+    this.phase = "battle";
+    if (this.zoneMesh) { this.scene.remove(this.zoneMesh); this.zoneMesh.geometry.dispose(); this.zoneMesh.material.dispose(); this.zoneMesh = null; }
+    for (const r of this.regs) if (r.side === this.pSide) { r.order = null; r.tx = r.x; r.tz = r.z; r.homeZ = r.z; r.hx = r.x; r.hz = r.z; }
+    this.banner(this.assault ? "Forward!" : "Battle is joined!", this.obj ? `Hold ${this.obj.name}` : null);
+    this.renderDock();
+  }
+  stance(st) {
+    for (const r of this.picked()) { r.stance = st; r.hx = r.x; r.hz = r.z; if (r.order && r.order.type !== "move") r.order = null; }
+    this.renderDock(); this.updateSides();
+  }
+  toggleReserve() {
+    const list = this.picked();
+    const on = !list.every((r) => r.reserve);
+    for (const r of list) {
+      if (r.general) continue;
+      r.reserve = on;
+      if (this.phase === "deploy") { r.z = Math.max(this.zone.z0 + 2, Math.min(this.zone.z1 - 2, r.z + this.pSign * (on ? 12 : -12))); r.tz = r.z; r.sig = ""; }
+    }
+    this.renderDock(); this.updateSides();
+  }
+  commitReserves() {
+    const res = this.regs.filter((r) => r.side === this.pSide && r.reserve && this.alive(r));
+    for (const r of res) { r.reserve = false; r.order = null; r.morale = Math.min(1.1, r.morale + 0.1); }
+    if (res.length) this.banner("The reserve goes in!", "Fresh men for the line");
+    this.renderDock();
+  }
+  retreat() {
+    if (this.over) return;
+    if (!this._retreatArm) { this._retreatArm = true; this.renderDock(); setTimeout(() => { this._retreatArm = false; if (!this.over) this.renderDock(); }, 3000); return; }
+    this.retreated = this.pSide;
+    this.over = true;
+    for (const r of this.mineAlive()) { r.target = null; r.tz = this.pSign * 90; r.tx = r.x; r.order = { type: "move" }; }
+    this.banner("Sound the retreat!", "We fall back in good order");
+    setTimeout(() => this.finish(1 - this.pSide), 1800);
+  }
+  picked() { return this.sel.size ? [...this.sel].filter((r) => this.alive(r)) : this.mineAlive(); }
 
   /* ---------------- interface ---------------- */
   _ui() {
@@ -581,6 +759,23 @@ export class BattleView {
     this.renderDock();
   }
   renderDock() {
+    const sel = this.picked(), st = sel.length && sel.every((r) => r.stance === sel[0].stance) ? sel[0].stance : null;
+    const stanceBtns = [["aggressive", "Aggressive", "Seek out the enemy and close at once"], ["steady", "Steady", "Fight as the battle comes: hold, then advance when the moment is right"], ["defensive", "Defensive", "Hold this ground; meet only those who come close"]]
+      .map(([k, t, tip]) => btn(t, () => this.stance(k), { cls: "small" + (st === k ? " on" : ""), tip }));
+    if (this.phase === "deploy") {
+      clear(this.dock).append(
+        h("span.small", { style: { maxWidth: "240px" } }, "Deployment: click a regiment, right-click inside the gold band to place it."),
+        btn("Select all", () => { this.sel = new Set(this.mineAlive()); this.renderDock(); this.updateSides(); }, { cls: "small" }),
+        ...stanceBtns,
+        btn("Line", () => this.formation("line"), { cls: "small", tip: "Wide front" }),
+        btn("Deep", () => this.formation("deep"), { cls: "small", tip: "Narrow and deep: hard to break through" }),
+        btn("Square", () => this.formation("square"), { cls: "small", tip: "Strong against cavalry, slow, an easy mark for archers" }),
+        btn(sel.length && sel.every((r) => r.reserve) ? "Back to the line" : "Hold in reserve", () => this.toggleReserve(), { cls: "small", tip: "Reserves wait behind the line until you commit them, fresh and unshaken by what they've seen" }),
+        btn("⚔ Begin the battle", () => this.begin(), { cls: "small red" }),
+        btn("Auto-resolve", () => { this.begin(); this.autoResolve(); }, { cls: "small", tip: "Let the battle play out at once" }));
+      return;
+    }
+    const nRes = this.regs.filter((r) => r.side === this.pSide && r.reserve && this.alive(r)).length;
     clear(this.dock).append(
       btn("⏸", () => { this.speed = 0; this.renderDock(); }, { cls: "small" + (this.speed === 0 ? " on" : ""), tip: "Pause (Space)" }),
       btn("1×", () => { this.speed = 1; this.renderDock(); }, { cls: "small" + (this.speed === 1 ? " on" : "") }),
@@ -594,6 +789,9 @@ export class BattleView {
       btn("Line", () => this.formation("line"), { cls: "small", tip: "Wide front" }),
       btn("Deep", () => this.formation("deep"), { cls: "small", tip: "Narrow and deep: hard to break through" }),
       btn("Square", () => this.formation("square"), { cls: "small", tip: "Bristling square: strong against cavalry, slow, an easy mark for archers" }),
+      ...stanceBtns,
+      nRes ? btn(`Commit reserves (${nRes})`, () => this.commitReserves(), { cls: "small gold" }) : null,
+      btn(this._retreatArm ? "Really retreat?" : "Retreat", () => this.retreat(), { cls: "small" + (this._retreatArm ? " red" : ""), tip: "Quit the field in good order: the battle is lost, but few are cut down in the pursuit" }),
       btn(this.followReg ? "🐎 Leave the guard" : "🐎 Ride with the general", () => this.toggleFollow(), { cls: "small gold", tip: "Third person: lead your guard with WASD; right-click to charge a target" }),
       btn("Auto-resolve", () => this.autoResolve(), { cls: "small", tip: "Let the battle play out at once" }));
   }
@@ -616,7 +814,7 @@ export class BattleView {
     this.renderDock();
   }
   autoResolve() {
-    this.speed = 1;
+    this.speed = 1; this._auto = true;
     for (let i = 0; i < 6000 && !this.over; i++) { for (const r of this.regs) if (r.side === this.pSide) r.order = { type: "auto" }; this._step(0.1); }
   }
   updateSides() {
@@ -624,11 +822,13 @@ export class BattleView {
       const sd = this.sides[s], k = K(sd.kid);
       const regs = this.regs.filter((r) => r.side === s);
       return [h("div.row", {}, h("img", { src: armsURL(k.arms, 26, 31) }), h("b.small", {}, k.name)), h("div.small", {}, `${num(this._menLeft(s))} of ${num(sd.start)} men${sd.commander != null ? " · " + cname(sd.commander) : ""}`),
-        ...regs.map((r) => h("div.bunit" + (this.sel.has(r) ? ".sel" : ""), { onclick: (e) => { if (s !== this.pSide) return; if (!e.shiftKey) this.sel.clear(); this.sel.add(r); this.updateSides(); } },
-          h("span", { style: { width: "110px", opacity: this.alive(r) ? 1 : 0.4, textDecoration: r.state === "dead" ? "line-through" : "none" } }, (r.general ? "♛ " : "") + r.name + (r.state === "rout" ? " (routing)" : r.state === "fled" ? " (fled)" : "")),
+        ...regs.map((r) => h("div.bunit" + (this.sel.has(r) ? ".sel" : ""), { onclick: (e) => { if (s !== this.pSide) return; if (!e.shiftKey) this.sel.clear(); this.sel.add(r); this.updateSides(); this.renderDock(); } },
+          h("span", { style: { width: "110px", opacity: this.alive(r) ? 1 : 0.4, textDecoration: r.state === "dead" ? "line-through" : "none" } }, (r.general ? "♛ " : "") + r.name + (r.state === "rout" ? " (routing)" : r.state === "fled" ? " (fled)" : r.state === "waiting" ? ` (in ${Math.max(0, Math.ceil(r.arrive - this.time))}s)` : r.reserve ? " (reserve)" : s === this.pSide && r.stance !== "steady" ? ` (${r.stance})` : "")),
           bar((r.men - r.dead) / r.men0, 1, "red"), bar(Math.max(0, r.morale), 1.1, "blue")))];
     };
+    for (const r of this.regs) if (r.pip) { const m = Math.max(0, Math.min(1, r.morale)); r.pip.material.color.setRGB(m < 0.5 ? 0.95 : 0.95 - (m - 0.5) * 1.3, m < 0.5 ? 0.25 + m * 1.2 : 0.85, 0.2); r.pip.visible = r.state !== "rout" || Math.floor(this.time * 4) % 2 === 0; }
     clear(this.left).append(...side(this.pSide));
+    if (this.obj) this.left.append(h("div.small", { style: { marginTop: "6px" } }, `${this.obj.name}: ${this.obj.holder == null ? "contested" : this.obj.holder === this.pSide ? "held by us" : "held by the enemy"}`), bar((1 + (this.pSide === 0 ? -this.obj.c : this.obj.c)) / 2, 1, "gold"));
     clear(this.right).append(...side(1 - this.pSide));
   }
   banner(t, sub) {
@@ -659,7 +859,7 @@ export class BattleView {
           if (drag.b === 0) {
             if (near && near[0].side === this.pSide) { if (!e.shiftKey) this.sel.clear(); this.sel.add(near[0]); }
             else if (!e.shiftKey) this.sel.clear();
-            this.updateSides();
+            this.updateSides(); this.renderDock();
           } else if (drag.b === 2) this.command(p, near && near[0].side !== this.pSide ? near[0] : null);
         }
       }
@@ -671,6 +871,12 @@ export class BattleView {
       this.keys.add(k);
       if (k === " ") { e.preventDefault(); this.speed = this.speed ? 0 : 1; this.renderDock(); }
       if (k === "a" && !this.followReg && e.ctrlKey) { this.sel = new Set(this.mineAlive()); }
+      // control groups: Ctrl+1..5 remembers the selection, 1..5 calls it back
+      if (k >= "1" && k <= "5") {
+        this.groups = this.groups || {};
+        if (e.ctrlKey) { e.preventDefault(); this.groups[k] = [...this.sel]; toast(`Group ${k} set`, "info"); }
+        else if (this.groups[k]) { this.sel = new Set(this.groups[k].filter((r) => this.alive(r))); this.renderDock(); this.updateSides(); }
+      }
     };
     this._ku = (e) => this.keys.delete(e.key.toLowerCase());
     el.addEventListener("pointerdown", this._down); window.addEventListener("pointermove", this._move); window.addEventListener("pointerup", this._up);
@@ -679,6 +885,17 @@ export class BattleView {
   command(p, enemy) {
     const list = [...this.sel].filter((r) => this.alive(r) && r.side === this.pSide);
     if (!list.length) return;
+    if (this.phase === "deploy") {
+      // placing the host: inside the band, at once
+      const cx = avg(list.map((r) => r.x)), cz = avg(list.map((r) => r.z));
+      for (const r of list) {
+        r.x = r.tx = Math.max(-70, Math.min(70, p.x + (r.x - cx)));
+        r.z = r.tz = Math.max(this.zone.z0 + 2, Math.min(this.zone.z1 - 2, p.z + (r.z - cz)));
+        r.sig = "";
+      }
+      this._marker(p.x, Math.max(this.zone.z0, Math.min(this.zone.z1, p.z)));
+      return;
+    }
     if (enemy) { for (const r of list) { r.target = enemy; r.order = { type: "attack" }; } return; }
     // keep their relative positions around the clicked point
     const cx = avg(list.map((r) => r.x)), cz = avg(list.map((r) => r.z));
@@ -714,7 +931,7 @@ export class BattleView {
 
   frame(dt) {
     const step = dt * this.speed;
-    if (!this.over && step > 0) { const n = Math.ceil(step / 0.05); for (let i = 0; i < n; i++) this._step(step / n); }
+    if (!this.over && step > 0 && this.phase !== "deploy") { const n = Math.ceil(step / 0.05); for (let i = 0; i < n; i++) this._step(step / n); }
     else this.time += 0;
     this._layout();
     // arrows
@@ -782,6 +999,7 @@ export class BattleView {
   }
 }
 const armyMen = (u) => Object.values(u).reduce((a, x) => a + x.n, 0);
+const merge = (list) => { const u = {}; for (const a of list) for (const k in a.units) { u[k] = u[k] || { n: 0, xp: 0 }; u[k].xp = (u[k].xp * u[k].n + a.units[k].xp * a.units[k].n) / Math.max(1, u[k].n + a.units[k].n); u[k].n += a.units[k].n; } return u; };
 const avg = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0.8);
 const clsOrder = (c) => ({ inf: 0, sup: 1, rng: 2, cav: 3 })[c];
 const angDiff = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };

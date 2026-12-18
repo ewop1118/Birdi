@@ -8,7 +8,7 @@ import { armySize, orderMove, avgMorale, estimate, UNIT_ICON } from "../sim/mili
 import { fleetSize, orderSail, landError, embarkError, capacity, loaded } from "../sim/naval.js";
 import { eventDef, resolveEvent, eventOptions } from "../sim/events.js";
 import { resolvePendingBattle } from "../sim/sim.js";
-import { siegeOf } from "../sim/siege.js";
+import { siegeOf, FATES, decideFate } from "../sim/siege.js";
 import { W, idx, inb } from "../world/worldgen.js";
 import { h, btn, clear, num, signed, toast, modal, showTip } from "./dom.js";
 import { armsURL } from "./heraldry.js";
@@ -120,6 +120,7 @@ export class Hud {
     }
     if (!this.modalOpen) {
       if (s.pendingBattle) this.battlePrompt();
+      else if (s.pendingFate) this.fatePrompt();
       else if (s.events.pending.length) this.showEvent();
       else if (s.gameOver && !this._goShown) this.gameOver();
     }
@@ -287,6 +288,18 @@ export class Hud {
   }
 
   /* ---------- modals ---------- */
+  /* a town has fallen to us: what becomes of it */
+  fatePrompt() {
+    const f = G.s.pendingFate, st = ST(f.sid);
+    if (!st || ctrl(st) !== f.kid) { G.s.pendingFate = null; return; }
+    this.modalOpen = true;
+    const pick = (k) => { const out = decideFate(f.sid, k); m.close(); this.modalOpen = false; if (out) toast(out, k === "sack" ? "warn" : "good"); this.refresh(); };
+    const m = modal(h("div", {},
+      h("div.event-art", { style: { textAlign: "center" } }, "🏰"),
+      h("p.event-text", {}, `${st.name} is ours${f.how === "storm" ? ", taken by storm" : f.how === "terms" ? ", its gates opened on terms" : ", its starving garrison surrendered"}. ${f.loot} gold has already been gathered. The captains wait on your word: what becomes of the town?`),
+      h("div.col", {}, Object.entries(FATES).map(([k, d]) => h("div.row", { style: { alignItems: "center", gap: "10px", margin: "4px 0" } }, btn(d.name, () => pick(k), { cls: k === "sack" ? "red" : k === "mercy" ? "gold" : "" }), h("div.small", {}, d.desc + (k === "mercy" ? ` (−${Math.round(f.loot * 0.5)} gold)` : ""))))),
+    ), { title: "The Fate of " + st.name, close: false });
+  }
   showEvent() {
     const p = G.s.events.pending[0];
     const e = eventDef(p.id);

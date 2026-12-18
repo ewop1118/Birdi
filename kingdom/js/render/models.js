@@ -124,9 +124,21 @@ function ringWalls(m, win, st, g, ring, P, rng, walls, towers, gate) {
   // two gate segments side by side make one gate
   for (let i = 0; i < N; i++) if (seg[i].gate && seg[(i + 1) % N].gate) seg[(i + 1) % N].gate = false;
   const every = Math.max(3, 7 - towers);
+  // walls battered in a siege (or not yet mended after one) stand broken in places, rubble in the gaps
+  const dmg = st.wallDmg || 0;
+  if (dmg > 0.15) {
+    const hr = new RNG(st.id * 53 + 1);
+    for (let i = 0; i < N; i++) if (seg[i].ok && !seg[i].gate && hr.next() < (dmg - 0.1) * 0.45) seg[i].broken = true;
+  }
   for (let i = 0; i < N; i++) {
     const s = seg[i];
     if (!s.ok) continue;
+    if (s.broken) {
+      const [ax, az] = s.a, [bx, bz] = s.b;
+      for (let k = 0; k < 5; k++) { const t = rng.next(); m.box(ax + (bx - ax) * t + rng.range(-0.15, 0.15), 0, az + (bz - az) * t + rng.range(-0.15, 0.15), rng.range(0.1, 0.22), rng.range(0.05, 0.16), rng.range(0.1, 0.2), walls === 1 ? WOOD : STONE_D, rng.next() * 3); }
+      m.box((ax + bx) / 2, 0, (az + bz) / 2, Math.hypot(bx - ax, bz - az) * 0.25, H * 0.35, thick, mat, Math.atan2(-(bz - az), bx - ax));
+      continue;
+    }
     const [ax, az] = s.a, [bx, bz] = s.b, dx = bx - ax, dz = bz - az, len = Math.hypot(dx, dz), ry = Math.atan2(-dz, dx);
     const mx = (ax + bx) / 2, mz = (az + bz) / 2;
     if (s.gate) {

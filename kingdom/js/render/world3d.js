@@ -646,7 +646,7 @@ export class World3D {
     this._syncCamps();
   }
   townKey(st) {
-    return st.b.map((b) => b.t + b.x + "," + b.y + ":" + b.lvl + (b.prog ? "p" + Math.ceil((1 - b.prog / Math.max(1, b.total || 1)) * 3) : "")).join("|") + "|" + ctrl(st) + "|" + seasonIdx(G.s.day) + "|" + Math.round((st.prosperity || 50) / 20) + (K(ctrl(st))?.capital === st.id ? "C" : "") + (st.occ != null ? "O" : "");
+    return st.b.map((b) => b.t + b.x + "," + b.y + ":" + b.lvl + (b.prog ? "p" + Math.ceil((1 - b.prog / Math.max(1, b.total || 1)) * 3) : "")).join("|") + "|" + ctrl(st) + "|" + seasonIdx(G.s.day) + "|" + Math.round((st.prosperity || 50) / 20) + (K(ctrl(st))?.capital === st.id ? "C" : "") + (st.occ != null ? "O" : "") + (st.wallDmg > 0.15 ? "W" + Math.ceil(st.wallDmg * 4) : "");
   }
   _syncTowns(force) {
     const s = G.s;

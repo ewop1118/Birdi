@@ -25,7 +25,8 @@ export function startSiege(a, st) {
   if (!sg) {
     sg = {
       id: newId(), sid: st.id, kingdom: a.kingdom, armies: [], day0: s.day, engines: {}, build: [], work: 0,
-      wall: wallMax(st), wallMax: wallMax(st), gate: has(st, "gatehouse") ? 2 : 1, breach: wallLevel(st) === 0, defMor: 0.85 + bcount(st, "keep") * 0.1, log: [], refused: 0, mine: 0,
+      // walls still broken from an earlier siege start the siege that much weaker
+      wall: wallMax(st) * (1 - (st.wallDmg || 0)), wallMax: wallMax(st), gate: has(st, "gatehouse") ? 2 : 1, breach: wallLevel(st) === 0 || (st.wallDmg || 0) > 0.65, defMor: 0.85 + bcount(st, "keep") * 0.1, log: [], refused: 0, mine: 0,
     };
     s.sieges.push(sg);
     st.siege = sg.id;
@@ -72,8 +73,11 @@ export function defenders(st) {
 
 export function dailySieges() {
   const s = G.s, rng = G.rng;
+  // broken walls are mended, a little each day, once the enemy has gone
+  for (const st of s.settlements) if (st.wallDmg && !st.siege) { st.wallDmg = Math.max(0, st.wallDmg - (has(st, "quarry") ? 0.009 : 0.006)); if (st.wallDmg < 0.01) st.wallDmg = 0; }
   for (const sg of s.sieges.slice()) {
     const st = ST(sg.sid);
+    st.wallDmg = sg.wallMax ? clamp(1 - sg.wall / sg.wallMax, 0, 1) : 0;
     sg.armies = sg.armies.filter((id) => { const a = AR(id); return a && armySize(a) > 0 && dist(a.x, a.y, st.x + 0.5, st.y + 0.5) < 2.5; });
     if (!sg.armies.length || !hostile(sg.kingdom, ctrl(st))) { endSiege(sg, "lifted"); continue; }
     const days = s.day - sg.day0;
@@ -101,6 +105,8 @@ export function dailySieges() {
     const blockaded = st.coastal ? st.blockaded : true;
     sg.seaSupplied = st.coastal && !blockaded;
     if (sg.seaSupplied) st.stock.food += st.pop / 100 * 0.6;
+    // rationing: the stores last longer, at a cost to the garrison's spirit
+    if (sg.ration && st.foodNeed) { st.stock.food += st.foodNeed * 0.4; sg.defMor -= 0.003; st.happy = Math.max(0, (st.happy || 50) - 0.15); }
     const starving = st.stock.food <= 1;
     if (starving) {
       sg.defMor -= 0.03;
@@ -216,17 +222,129 @@ function sally(sg, st) {
   } else { sg.log.push(`Day ${days}: a sally is beaten back.`); sg.defMor -= 0.1; }
 }
 
+function offerHardTerms(sg, kind) {
+  const st = ST(sg.sid), days = G.s.day - sg.day0, chance = termsChance(sg, kind);
+  if (G.rng.chance(chance)) {
+    if (kind === "ransom") {
+      const r = ransomOf(st), owner = K(ctrl(st));
+      const paid = Math.min(r, Math.max(0, Math.round(owner.gold)));
+      owner.gold -= paid; income(K(sg.kingdom), "Ransoms", paid);
+      sg.log.push(`Day ${days}: the town pays ${paid} gold and the garrison leaves unarmed.`);
+    } else {
+      sg.log.push(`Day ${days}: the garrison lays down its arms without conditions.`);
+      const lord = CH(st.holder != null ? st.holder : K(ctrl(st)).ruler);
+      if (lord) remember(lord.id, K(sg.kingdom).ruler, -25, "Humbled my garrison", 240);
+      for (const id of sg.armies) { const c = CH(AR(id)?.commander); if (c) c.renown = (c.renown || 0) + 10; }
+    }
+    st.garrison = {};
+    capture(st, sg.kingdom, "terms", sg);
+    return { ok: true, chance };
+  }
+  sg.refused++;
+  sg.defMor = Math.min(1.2, sg.defMor + (kind === "unconditional" ? 0.07 : 0.05));
+  sg.log.push(`Day ${days}: ${TERMS[kind].name.toLowerCase()} is refused with contempt.`);
+  return { ok: false, chance };
+}
+
+/* ---- the defenders' choices, when the besieged town is the player's ---- */
+export function sallyError(sg) {
+  const st = ST(sg.sid);
+  if (unitsSize(defenders(st)) < 20) return "Too few men in the garrison";
+  if (sg.sallyDay != null && G.s.day - sg.sallyDay < 10) return "The garrison is still recovering from the last sally";
+  return null;
+}
+export function orderSally(sg) {
+  const e = sallyError(sg);
+  if (e) return e;
+  sg.sallyDay = G.s.day;
+  sally(sg, ST(sg.sid));
+  return null;
+}
+export function setRation(sg, on) {
+  sg.ration = !!on;
+  sg.log.push(`Day ${G.s.day - sg.day0}: ${on ? "the stores are put on short rations" : "full rations are restored"}.`);
+}
+/* the price the besiegers would take to go away: more when they are winning */
+export function buyOffPrice(sg) {
+  const st = ST(sg.sid);
+  const ratio = unitsSize(siegeForces(sg)) / Math.max(1, unitsSize(defenders(st)));
+  return Math.round((st.pop * 0.3 + 100) * clamp(0.6 + ratio * 0.15 + (sg.breach ? 0.6 : 0) + (st.stock.food <= 1 ? 0.4 : 0) - Math.min(0.3, (G.s.day - sg.day0) / 300), 0.5, 3));
+}
+export function buyOff(sg) {
+  const st = ST(sg.sid), kid = ctrl(st), price = buyOffPrice(sg);
+  if (K(kid).gold < price) return `Not enough gold (${price} needed)`;
+  K(kid).gold -= price;
+  income(K(sg.kingdom), "Tribute", price);
+  const war = warBetween(sg.kingdom, kid);
+  if (war) addScore(war, sg.kingdom, 4);
+  chron(`${st.name} buys off the besiegers of ${kname(sg.kingdom)} for ${price} gold.`, "siege", [sg.kingdom, kid]);
+  const armies = sg.armies.map(AR).filter(Boolean);
+  endSiege(sg, "bought");
+  for (const a of armies) {
+    const home = G.s.settlements.filter((o) => ctrl(o) === a.kingdom && !o.siege).sort((x, y) => dist(x.x, x.y, a.x, a.y) - dist(y.x, y.y, a.x, a.y))[0];
+    if (home) orderMove(a, home.x, home.y, { type: "station", sid: home.id });
+  }
+  return null;
+}
+
+/* ---- after the fall: what the victor does with the town ---- */
+export const FATES = {
+  sack: { name: "Sack the town", desc: "Let the men loose. Rich plunder, a broken and hateful town, and a name for cruelty." },
+  occupy: { name: "Occupy it in good order", desc: "Post guards, hang looters. The town is sullen but whole." },
+  mercy: { name: "Show mercy", desc: "Hand back half the plunder and feed the hungry. The town warms to you and the tale travels." },
+};
+export function decideFate(sid, fate) {
+  const s = G.s, f = s.pendingFate;
+  if (!f || f.sid !== sid) return;
+  s.pendingFate = null;
+  const st = ST(sid), k = K(f.kid);
+  if (!st || !k) return;
+  if (fate === "sack") {
+    const extra = Math.round(st.pop * 0.4 + (st.stock.luxury || 0) * 6);
+    income(k, "Plunder", extra);
+    st.pop = Math.round(st.pop * 0.9); st.happy = Math.max(0, (st.happy || 50) - 30); st.unrest = Math.min(100, (st.unrest || 0) + 25);
+    st.prosperity = Math.max(0, (st.prosperity || 50) - 15); st.stock.luxury = 0;
+    if (st.stock.food) st.stock.food *= 0.5;
+    const ruler = CH(k.ruler); if (ruler) ruler.renown = (ruler.renown || 0) + 6;
+    for (const c of G.s.chars) if (c && c.alive && c.kingdom === f.prev && c.id !== k.ruler) { if (G.rng.chance(0.3)) remember(c.id, k.ruler, -20, `Sacked ${st.name}`, 360); }
+    chron(`${st.name} is sacked by the soldiers of ${k.name}. ${extra} gold is carried off.`, "siege", [k.id, f.prev]);
+    return `${extra} gold more in plunder. ${st.name} will not forget.`;
+  }
+  if (fate === "mercy") {
+    const back = Math.round(f.loot * 0.5);
+    k.gold -= back;
+    st.happy = Math.min(100, (st.happy || 50) + 20); st.unrest = Math.max(0, (st.unrest || 0) - 15);
+    const ruler = CH(k.ruler); if (ruler) ruler.renown = (ruler.renown || 0) + 10;
+    chron(`${k.name} spares ${st.name} and feeds its hungry.`, "siege", [k.id, f.prev]);
+    return `${back} gold returned to the townsfolk. They cheer your banners.`;
+  }
+  st.unrest = Math.max(0, (st.unrest || 0) - 5);
+  return "The town is held in good order.";
+}
+
 /* Offer terms: the garrison may march out with honour. */
-export function offerTerms(sg) {
+export const TERMS = {
+  passage: { name: "Safe passage", desc: "The garrison marches out under arms to their nearest town.", mod: 0 },
+  ransom: { name: "Ransom", desc: "The garrison leaves unarmed and the town buys its safety with a ransom.", mod: -0.08 },
+  unconditional: { name: "Unconditional surrender", desc: "The garrison lays down its arms and is taken. Hard to accept, and remembered.", mod: -0.2 },
+};
+export function termsChance(sg, kind = "passage") {
   const st = ST(sg.sid);
   const A = siegeForces(sg), D = defenders(st);
   const ratio = unitsSize(A) / Math.max(1, unitsSize(D));
   const days = G.s.day - sg.day0;
-  let p = (1 - sg.defMor) * 0.6 + Math.min(0.3, (ratio - 1) * 0.06) + (st.stock.food <= 1 ? 0.35 : 0) + (sg.breach ? 0.15 : 0) + Math.min(0.15, days / 400) - sg.refused * 0.1;
+  let p = (1 - sg.defMor) * 0.6 + Math.min(0.3, (ratio - 1) * 0.06) + (st.stock.food <= 1 ? 0.35 : 0) + (sg.breach ? 0.15 : 0) + Math.min(0.15, days / 400) - sg.refused * 0.1 + (TERMS[kind] || TERMS.passage).mod;
   const lord = CH(st.holder != null ? st.holder : K(ctrl(st)).ruler);
   if (lord && lord.traits.includes("brave")) p -= 0.15;
   if (lord && lord.traits.includes("craven")) p += 0.2;
-  const chance = clamp(p, 0.02, 0.95);
+  return clamp(p, 0.02, 0.95);
+}
+export const ransomOf = (st) => Math.round(st.pop * 0.25 + 40);
+export function offerTerms(sg, kind = "passage") {
+  if (kind !== "passage") return offerHardTerms(sg, kind);
+  const st = ST(sg.sid);
+  const days = G.s.day - sg.day0;
+  const chance = termsChance(sg, "passage");
   if (G.rng.chance(chance)) {
     sg.log.push(`Day ${days}: the defenders accept terms and march out with their arms.`);
     // the garrison walks to the nearest friendly town
@@ -279,7 +397,9 @@ export function capture(st, kid, how, sg = null) {
   if (owner !== kid) { deed(kid, "towns"); deed(prev, "lostTowns"); }
   const war = warBetween(kid, prev);
   if (war) addScore(war, kid, st.type === "city" ? 20 : st.type === "castle" ? 14 : 8);
-  if (isPlayer(kid)) { s.stats.sieges++; notify(`${st.name} has fallen to your forces! (${loot} gold plundered)`, "good", { sid: st.id }); }
+  if (isPlayer(kid)) { s.stats.sieges++; notify(`${st.name} has fallen to your forces! (${loot} gold plundered)`, "good", { sid: st.id }); s.pendingFate = { sid: st.id, kid, prev, how, loot }; }
+  // the walls stay as the siege left them until they are mended
+  if (sg && sg.wallMax) st.wallDmg = clamp(1 - sg.wall / sg.wallMax, 0, 1);
   chron(`${st.name} falls to ${k.name}${how === "terms" ? " on terms" : how === "storm" ? " by storm" : how === "surrender" ? ": the starving garrison surrenders" : ""}.`, "siege", [kid, prev]);
   // capitulation: no land left under its own control
   if (ok && ok.alive && owner !== kid && !G.s.settlements.some((o) => ctrl(o) === owner)) s.capitulations.push([owner, kid]);
