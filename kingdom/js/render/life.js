@@ -170,9 +170,15 @@ export class Life {
     towns.sort((a, b) => a[2] - b[2]);
     const want = new Map();
     let total = 0;
+    // the rhythm of the day: streets fill through the morning market, thin at dinner, empty at night
+    // but for the watch; a prosperous town bustles, a struggling one is half deserted
+    const tod = w3.tod ?? 0.4;
+    const rhythm = tod < 0.24 || tod > 0.8 ? 0.15 : tod < 0.3 ? 0.5 : tod < 0.46 ? 1 : tod < 0.55 ? 0.75 : tod < 0.7 ? 0.9 : 0.45;
+    this.marketHour = tod > 0.3 && tod < 0.5;
     for (const [st] of towns) {
       if (st.siege) continue;
-      const n = Math.min(this.maxPeople - total, clamp(Math.round(st.pop / 90), 4, st.type === "city" ? 46 : 26));
+      const busy = rhythm * clamp(0.45 + (st.prosperity || 50) / 100 - Math.max(0, (st.unrest || 0) - 40) / 100, 0.3, 1.3);
+      const n = Math.min(this.maxPeople - total, clamp(Math.round(st.pop / 90 * busy), 3, st.type === "city" ? 46 : 26));
       if (n <= 0) break;
       want.set(st.id, n); total += n;
     }
@@ -212,7 +218,9 @@ export class Life {
       p.axis = Math.abs(p.tx - p.x) > Math.abs(p.tz - p.z) ? 0 : 1;
       return;
     }
-    const [x, y] = p.land[Math.floor(Math.random() * p.land.length)];
+    // in market hours most folk head for the square
+    let [x, y] = p.land[Math.floor(Math.random() * p.land.length)];
+    if (this.marketHour && Math.random() < 0.55) { x = p.g.cx + Math.round((Math.random() - 0.5) * 3); y = p.g.cy + Math.round((Math.random() - 0.5) * 3); }
     p.tx = x + (Math.random() - 0.5) * 0.4; p.tz = y + (Math.random() - 0.5) * 0.4;
     p.axis = Math.random() < 0.5 ? 0 : 1; // walk along one street, then turn down the other
   }

@@ -560,11 +560,20 @@ export class World3D {
     grp.userData = { sid: st.id, mills: [], lod: null, near: null, far: null };
     return grp;
   }
+  /* what a town plan needs to know about its place in the realm: is it the seat of a crown, and
+     how great is that crown (more banners round a mighty capital's square) */
+  _townOpts(st) {
+    const k = K(ctrl(st));
+    const capital = !!k && k.capital === st.id;
+    let power = 0;
+    if (capital) for (const o of G.s.settlements) if (ctrl(o) === k.id) power++;
+    return { season: seasonIdx(G.s.day), capital, minor: !!(k && k.minor), power };
+  }
   _townNear(grp) {
     if (grp.userData.near) return grp.userData.near;
     const st = G.s.settlements[grp.userData.sid];
     const spot = this.townSpots[st.id];
-    const t = buildTown(st, { season: seasonIdx(G.s.day) });
+    const t = buildTown(st, this._townOpts(st));
     const inner = new THREE.Group();
     inner.scale.setScalar(TILE);
     grp.add(inner);
@@ -610,7 +619,7 @@ export class World3D {
     const u = grp.userData;
     if (u.far) return u.far;
     const st = G.s.settlements[u.sid];
-    const t = buildTown(st, { season: seasonIdx(G.s.day), lod: true, ground: false });
+    const t = buildTown(st, { ...this._townOpts(st), lod: true, ground: false });
     const far = new THREE.Group();
     far.scale.setScalar(TILE);
     if (t.geo) far.add(new THREE.Mesh(t.geo, this.townMat));
