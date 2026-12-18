@@ -16,6 +16,7 @@ import { knownSettlement } from "../sim/explore.js";
 import { bandOf } from "../sim/poi.js";
 import { Life } from "./life.js";
 import { Rainbow, Comet } from "./rainbow.js";
+import { Mesher } from "./mesher.js";
 import { Q as profile, Governor, noiseTexture } from "./quality.js";
 import { buildRoads, buildRiverMesh, buildBridges, buildLakes } from "./landscape.js";
 import { roadNetwork, riverNetwork } from "./network.js";
@@ -309,6 +310,7 @@ export class World3D {
   }
   clearWorld() {
     if (this.life) { this.life.dispose(); this.life = null; }
+    this._bfKey = null; this._bfMesh = null;
     for (const o of [...this.scene.children]) if (o !== this.hemi && o !== this.sun && o !== this.sun.target && o !== this.fill) { this.scene.remove(o); disposeDeep(o); }
     for (const m of Object.values(this.objects)) if (m instanceof Map) m.clear();
     this.objects.effects = [];
@@ -504,6 +506,41 @@ export class World3D {
   _dropPOI(o) { this.scene.remove(o); disposeDeep(o, true); if (o.userData.fire) o.userData.fire.material.dispose(); }
   /* A town keeping its feast is hung with bunting, a bonfire burns in its square and foreign ships
      ride at its quay: added to the detailed town model while it lasts, dropped when it ends. */
+  /* Where a great battle was fought, the dead lie under fresh mounds and rough crosses for a few
+     years, until the grass takes them back. One merged mesh for all of them, rebuilt when the list changes. */
+  _syncBattlefields() {
+    const s = G.s, ex = G.explored;
+    const list = (s.battles || []).filter((b) => s.day - b.day < 1080 && b.dead >= 120 && (!ex || ex[idx(Math.floor(b.x), Math.floor(b.y))]));
+    const key = list.map((b) => b.day + ":" + Math.floor((s.day - b.day) / 180)).join("|");
+    if (key === this._bfKey) return;
+    this._bfKey = key;
+    if (this._bfMesh) { this.scene.remove(this._bfMesh); this._bfMesh.geometry.dispose(); this._bfMesh = null; }
+    if (!list.length) return;
+    const m = new Mesher();
+    for (const b of list) {
+      const rng = new RNG(b.day * 7 + Math.floor(b.x * 13 + b.y)), age = (s.day - b.day) / 1080;
+      const earth = new THREE.Color(0x6a5034).lerp(new THREE.Color(0x5a7a3a), age).getHex();
+      const n = Math.min(9, 2 + Math.floor(b.dead / 250));
+      for (let i = 0; i < n; i++) {
+        const a = rng.range(0, 6.28), r = rng.range(0.15, 0.9), x = b.x + Math.cos(a) * r, z = b.y + Math.sin(a) * r;
+        const y = Math.max(0, this.groundAt(x, z));
+        if (y <= 0.001) continue; // not in the water
+        m.sphere(x, y - 0.03, z, 0.15, earth, 7, 0.3);
+        if (rng.chance(0.7)) m.box(x, y, z - 0.1, 0.022, 0.24, 0.022, 0x5a4028).box(x, y + 0.15, z - 0.1, 0.12, 0.022, 0.022, 0x5a4028);
+      }
+      // a broken banner and a few spears left standing in the field
+      const y0 = Math.max(0, this.groundAt(b.x, b.y));
+      if (y0 > 0.001) {
+        m.box(b.x + 0.3, y0, b.y - 0.25, 0.025, 0.5, 0.025, 0x3a2a1a, 0.4);
+        m.box(b.x + 0.39, y0 + 0.34, b.y - 0.25, 0.17, 0.13, 0.01, age < 0.5 ? new THREE.Color(K(b.loser)?.color || "#888").getHex() : 0x7a7060, 0.4);
+        for (let k = 0; k < 4; k++) m.box(b.x - 0.35 + k * 0.12, y0, b.y + 0.3, 0.016, 0.3, 0.016, 0x4a3a28, rng.range(-0.3, 0.3));
+      }
+    }
+    if (!m.count) return;
+    this._bfMesh = new THREE.Mesh(m.build(), this.townMat);
+    this._bfMesh.receiveShadow = true;
+    this.scene.add(this._bfMesh);
+  }
   _syncFestive() {
     const s = G.s, want = new Map();
     for (const f of s.fests || []) want.set(f.sid, { f, ships: [] });
@@ -848,6 +885,7 @@ export class World3D {
     if (G.exploreDirty && this._frameN % 4 === 0) { G.exploreDirty = false; updateFog(this.T, G.explored); this._lodDirty = true; }
     this._updateCaravans(dt);
     if (this._festDirty || this._frameN % 30 === 7) { this._festDirty = false; this._syncFestive(); }
+    if (this._frameN % 120 === 41 || (G.s.battles || []).length !== this._bfN) { this._bfN = (G.s.battles || []).length; this._syncBattlefields(); }
     this._updateFestive(dt);
     if (this.life) this.life.update(dt);
     this._updateProps(dt);
