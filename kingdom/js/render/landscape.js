@@ -220,7 +220,7 @@ export function buildLakes(world, T, shared) {
     Object.assign(sh.uniforms, shared);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute vec2 aDepth; varying float vDep; varying float vCore; varying vec2 vLW;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvDep = aDepth.x; vCore = aDepth.y; vLW = (modelMatrix * vec4(position, 1.0)).xz;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nvarying float vDep; varying float vCore; varying vec2 vLW;")
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nuniform float uSnow; varying float vDep; varying float vCore; varying vec2 vLW;")
       .replace("#include <color_fragment>", `#include <color_fragment>
 {
   float dd = clamp(vDep / 0.14, 0.0, 1.0);
@@ -231,6 +231,11 @@ export function buildLakes(world, T, shared) {
   // a pale line of lapping water at the shore
   float shore = (1.0 - smoothstep(0.0, 0.012, vDep)) * smoothstep(0.45, 0.6, r2);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.6, 0.66, 0.62), shore * 0.35);
+  // in the depths of winter the lakes freeze: grey-white ice, with darker cracks and wind-swept snow
+  float ice = smoothstep(0.55, 0.8, uSnow) * 0.9;
+  float crack = smoothstep(0.47, 0.5, r1) * (1.0 - smoothstep(0.5, 0.53, r1));
+  vec3 iceCol = mix(vec3(0.5, 0.62, 0.7), vec3(0.78, 0.85, 0.9), smoothstep(0.3, 0.85, r2)) - crack * 0.16;
+  diffuseColor.rgb = mix(diffuseColor.rgb, iceCol, ice);
   float kn = smoothstep(0.38, 0.62, texture2D(uFog, vLW / uMapSize).r);
   diffuseColor.rgb = mix(vec3(0.42, 0.47, 0.48), diffuseColor.rgb, kn);
   diffuseColor.a = smoothstep(-0.005, 0.02, vDep) * smoothstep(0.2, 0.9, vCore) * mix(0.15, 0.92, kn);

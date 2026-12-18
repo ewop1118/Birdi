@@ -197,7 +197,7 @@ export class World3D {
   /* Roads, rivers and bridges as smoothed ribbons following the generated network. */
   _buildLandscape() {
     const world = G.world;
-    const sh = { uFog: this.shared.uFog, uMapSize: this.shared.uMapSize, uNoise: { value: noiseTexture() }, uTime: this.shared.uTime, uNight: this.shared.uNight };
+    const sh = { uFog: this.shared.uFog, uMapSize: this.shared.uMapSize, uNoise: { value: noiseTexture() }, uTime: this.shared.uTime, uNight: this.shared.uNight, uSnow: this.shared.uSnow };
     this.rivers = buildRiverMesh(world, this.T, this.riverChains, this.townSpots, sh);
     this.scene.add(this.rivers.mesh);
     const lakes = buildLakes(world, this.T, sh);

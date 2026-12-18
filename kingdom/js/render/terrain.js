@@ -272,8 +272,8 @@ float tn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix
   #endif
   // snow: winter everywhere above the sea, always on high peaks
   float hs = smoothstep(6.6, 8.0, vWPos.y + tn(vWPos.xz*0.7)*1.5);
-  float ws = uSnow * smoothstep(0.15, 0.6, vWPos.y) * (0.6 + 0.4*tn(vWPos.xz*1.3));
-  float sn = clamp(max(hs, ws) * (1.0 - smoothstep(0.55, 0.8, slope)), 0.0, 1.0);
+  float ws = uSnow * smoothstep(0.0, 0.08, vWPos.y) * (0.6 + 0.4*tn(vWPos.xz*1.3));
+  float sn = clamp(max(hs, ws * (1.0 - rock * 0.7)) * (1.0 - smoothstep(0.7, 0.92, slope)), 0.0, 1.0);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93,0.95,0.98), sn);
   // political overlay
   vec4 ov = texture2D(uOverlay, vWPos.xz / uMapSize);
