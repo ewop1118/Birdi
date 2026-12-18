@@ -2,6 +2,7 @@
    The decision library. Events fire from the real state of the realm (a drought only where farms
    are, a corsair warning only on a coast, a tax protest only when taxes are high...). Every option
    has immediate effects and many leave lasting ones: modifiers, memories, armies, fleets, plague. */
+import { eulogy, rankWord } from "./bynames.js";
 import { clamp, dist } from "../core/util.js";
 import { G, K, ST, CH, PK, PC, ctrl, heldBy, ownedBy, chron, notify, cname, kname, living, atWar, inWar, enemiesOf, ageOf, WAR, emit } from "./state.js";
 import { addMod, income, expense, garrisonSize, balance, realmStock } from "./economy.js";
@@ -147,9 +148,9 @@ export const EVENTS = [
     ],
   },
   {
-    id: "succession", cat: "Succession", icon: "👑", title: "The King Is Dead. Long Live the King!", forced: true,
+    id: "succession", cat: "Succession", icon: "👑", title: (c) => `The ${rankWord(PK().rank, CH(c.dead)?.female)} Is Dead. Long Live the ${rankWord(PK().rank, CH(c.heir)?.female)}!`, forced: true,
     when: () => null,
-    text: (c) => `${cname(c.dead)} has died ${CH(c.dead).deathCause}. The bells toll across ${PK().name}. Now ${cname(c.heir)} takes up the crown and the burden of the realm. Legitimacy is ${Math.round(PK().legitimacy)}.`,
+    text: (c) => `${cname(c.dead)} has died ${CH(c.dead).deathCause}. The bells toll across ${/ of /.test(PK().name) ? "the " + PK().name : PK().name}. ${eulogy(CH(c.dead), CH(c.dead).died ?? G.s.day)} Now ${cname(c.heir)} takes up the ${PK().rank === "count" || PK().rank === "duke" ? "coronet" : "crown"} and the burden of the realm. Legitimacy is ${Math.round(PK().legitimacy)}.`,
     options: [
       { t: "Hold a grand coronation", tip: "−400 gold; +15 legitimacy, +renown.", ok: () => PK().gold >= 400, fx: () => { gold(-400); legit(15); renown(40); return "Crowned beneath the vaulted nave, the new ruler is cheered through the streets."; } },
       { t: "A modest ceremony", tip: "+5 legitimacy.", fx: () => { legit(5); return "A short service, a quiet oath. There is work to be done."; } },

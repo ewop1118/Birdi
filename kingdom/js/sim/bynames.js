@@ -95,3 +95,25 @@ const WHY = {
   "the Unlucky": ", for the battles that went the other way",
   "the Old": ", for a reign longer than most men's lives",
 };
+
+/* a few words over the grave: the reign in numbers, and the name it leaves */
+const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const say = (n, one, many) => `${n <= 12 ? NUM[n] : n} ${n === 1 ? one : many}`;
+export function eulogy(c, to = G.s.day) {
+  const d = c.deeds || {}, parts = [];
+  if (d.won) parts.push(`won ${say(d.won, "battle", "battles")}`);
+  if (d.towns) parts.push(`took ${say(d.towns, "town", "towns")}`);
+  if (d.built) parts.push(`raised ${say(d.built, "work", "works")} of stone and timber`);
+  if (d.peace) parts.push(`made ${say(d.peace, "peace", "peaces")}`);
+  if (d.feasts) parts.push(`gave ${say(d.feasts, "great feast", "great feasts")}`);
+  const yrs = c.reignFrom != null ? ((to - c.reignFrom) / YEAR < 0.75 ? 0 : Math.max(1, Math.round((to - c.reignFrom) / YEAR))) : null;
+  const pron = c.female ? "she" : "he";
+  let t = yrs != null ? `${yrs < 1 ? "In less than a year" : yrs === 1 ? "In a single year" : `In ${say(yrs, "year", "years")}`} on the throne ${pron}` : `In ${c.female ? "her" : "his"} reign ${pron}`;
+  if (parts.length) t += " " + (parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1] : parts[0]) + ".";
+  else t += " kept the realm and little more; the chroniclers found few lines to write.";
+  if (d.lostTowns) t += ` ${d.lostTowns === 1 ? "One town was" : `${say(d.lostTowns, "", "towns were").replace(/^./, (x) => x.toUpperCase())}`} lost.`;
+  if (c.byname) t += ` History will remember ${c.female ? "her" : "him"} as ${c.name} ${c.byname}.`;
+  return t.replace(/^./, (x) => x.toUpperCase());
+}
+const RANKS = { emperor: ["Emperor", "Empress"], king: ["King", "Queen"], duke: ["Duke", "Duchess"], count: ["Count", "Countess"] };
+export function rankWord(rank, female) { const r = RANKS[rank] || ["Lord", "Lady"]; return r[female ? 1 : 0]; }

@@ -2,6 +2,7 @@
    Ruling a realm: laws, taxes, the council, governors, granting and revoking land, the demesne
    limit, authority and legitimacy, noble factions and their ultimatums, civil wars, peasant
    revolts, succession (with disputes) and titles: from count to duke, king and emperor. */
+import { eulogy } from "./bynames.js";
 import { LAWS, COUNCIL, BUILDINGS } from "../data/defs.js";
 import { clamp, dist } from "../core/util.js";
 import { G, K, ST, CH, ctrl, isPlayer, chron, notify, cname, kname, ownedBy, ageOf, rulerTitle, living, emit } from "./state.js";
@@ -273,6 +274,7 @@ function succeed(k, dead) {
   // armies the old ruler led need a new commander
   for (const a of s.armies) if (a.commander === dead.id) a.commander = heir.id && !minor ? heir.id : null;
   if (k.isPlayer) {
+    chron(eulogy(dead, dead.died ?? s.day), "annals", [k.id]);
     s.events.forced = s.events.forced || { id: "succession", ctx: { kid: k.id, dead: dead.id, heir: heir.id } };
     emit("succession");
   }
