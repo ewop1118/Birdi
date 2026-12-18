@@ -102,21 +102,37 @@ export function occupant(st, x, y) {
   }
   return null;
 }
-const isRoadTile = (st, x, y) => {
-  const o = occupant(st, x, y);
-  return o && (o.t === "plaza" || (BUILDINGS[o.t] && BUILDINGS[o.t].isRoad && !o.prog));
-};
 export function nearCoast(st, x, y) {
   for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (tileAt(st, x + dx, y + dy) === T_WATER) return true;
   return false;
+}
+/* Which tiles of a town are finished road (or the plaza): worked out once a day per town rather
+   than for every building's every neighbour (the old way cost most of the simulation's time). */
+const roadCache = new Map();
+export function invalidateRoads(st) { roadCache.delete(st.id); }
+function roadMask(st) {
+  const g = grid(st), key = ((G.s ? G.s.day : 0) * 4096 + st.b.length) * 64 + g.size;
+  const c = roadCache.get(st.id);
+  if (c && c.key === key) return c;
+  const S = g.size, mask = new Uint8Array(S * S);
+  for (const b of st.b) {
+    if (b.x < 0 || b.prog || !BUILDINGS[b.t] || !BUILDINGS[b.t].isRoad) continue;
+    const sz = BUILDINGS[b.t].size || 1;
+    for (let y = b.y; y < b.y + sz && y < S; y++) for (let x = b.x; x < b.x + sz && x < S; x++) mask[y * S + x] = 1;
+  }
+  mask[g.cy * S + g.cx] = 1;
+  const out = { key, mask, S };
+  roadCache.set(st.id, out);
+  return out;
 }
 export function connected(st, b) {
   if (b.x < 0) return true;
   const sz = BUILDINGS[b.t].size || 1;
   if (BUILDINGS[b.t].isRoad) return true;
+  const { mask, S } = roadMask(st);
   for (let y = b.y - 1; y <= b.y + sz; y++) for (let x = b.x - 1; x <= b.x + sz; x++) {
     const edge = (x === b.x - 1 || x === b.x + sz) !== (y === b.y - 1 || y === b.y + sz);
-    if (edge && isRoadTile(st, x, y)) return true;
+    if (edge && x >= 0 && y >= 0 && x < S && y < S && mask[y * S + x]) return true;
   }
   return false;
 }

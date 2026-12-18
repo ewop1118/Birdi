@@ -178,7 +178,7 @@ export function monthlyChars() {
   if (s.day % 90 === 0) {
     const singles = s.chars.filter((c) => c.alive && c.spouse == null && c.role !== "child" && ageOf(c) >= 18 && ageOf(c) < 45 && !c.captive && c.kingdom !== s.player.kid);
     for (const c of singles) {
-      if (!rng.chance(0.25)) continue;
+      if (c.spouse != null || !rng.chance(0.25)) continue; // (married earlier in this pass)
       const m = singles.find((o) => o !== c && o.spouse == null && o.female !== c.female && Math.abs(ageOf(o) - ageOf(c)) < 12 && o.kingdom !== s.player.kid);
       if (m) marry(c.id, m.id, false);
     }

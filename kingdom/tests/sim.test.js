@@ -15,6 +15,10 @@ import { save, load } from "../js/sim/save.js";
 import { startBuild, canBuild } from "../js/sim/economy.js";
 import { autoSpot } from "../js/sim/city.js";
 import { recruit } from "../js/sim/military.js";
+import { ETHOS, ensureIdentity, makeRivals, endRivalry, isRival, monthlyWorld } from "../js/sim/identity.js";
+import { relation } from "../js/sim/diplomacy.js";
+import { connected, occupant } from "../js/sim/city.js";
+import { BUILDINGS } from "../js/data/defs.js";
 
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; console.error("FAIL:", m); } else console.log("ok -", m); };
@@ -99,6 +103,24 @@ function run(startType, seed, years) {
   const day = s.day;
   ok(!load("test") && G.s.day === day, `${startType}: loads`);
   tick();
+  // every realm has a character; rivalries change opinions both ways and can be ended
+  const realms = G.s.kingdoms.filter((k) => k.alive && !k.pirate && !k.isPlayer);
+  ok(realms.every((k) => ETHOS[ensureIdentity(k)]), `${startType}: every realm has an ethos`);
+  const [x, y] = realms.filter((k) => !isRival(k.id, realms[0].id) && k !== realms[0]).concat([realms[0]]).slice(-2).map((k) => k.id);
+  if (x !== y && !isRival(x, y)) {
+    const r0 = relation(x, y);
+    makeRivals(x, y, "Test.");
+    ok(isRival(x, y) && isRival(y, x) && relation(x, y) <= r0 - 20, `${startType}: rivalry sours relations (${r0} -> ${relation(x, y)})`);
+    endRivalry(x, y, "Test.");
+    ok(!isRival(x, y) && !isRival(y, x), `${startType}: rivalry can end`);
+  }
+  let worldErr = null;
+  try { for (let i = 0; i < 40; i++) monthlyWorld(); } catch (e) { worldErr = e.message; }
+  ok(!worldErr, `${startType}: world events run (${worldErr || "ok"})`);
+  // the cached road check agrees with a tile-by-tile search
+  const slow = (st, b) => { if (b.x < 0 || BUILDINGS[b.t].isRoad) return true; const sz = BUILDINGS[b.t].size || 1;
+    for (let yy = b.y - 1; yy <= b.y + sz; yy++) for (let xx = b.x - 1; xx <= b.x + sz; xx++) { if ((xx === b.x - 1 || xx === b.x + sz) === (yy === b.y - 1 || yy === b.y + sz)) continue; const o = occupant(st, xx, yy); if (o && (o.t === "plaza" || (BUILDINGS[o.t] && BUILDINGS[o.t].isRoad && !o.prog))) return true; } return false; };
+  ok(G.s.settlements.every((st) => st.b.every((b) => connected(st, b) === slow(st, b))), `${startType}: road connections agree`);
 }
 run("free", 101, 6);
 run("vassal", 202, 4);
