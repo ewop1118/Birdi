@@ -4,7 +4,9 @@
      (two instanced meshes for every person in the world: bodies, tinted per person, and heads);
    - flocks of birds wheeling over the land by day;
    - merchant cogs sailing between known harbours along real sea lanes;
-   - families of ducks paddling on the lakes and ponds near the camera.
+   - families of ducks paddling on the lakes and ponds near the camera;
+   - fishing boats that row out from fishing towns in the morning, fish through the day and come
+     home in the evening, lying at the shore by night.
    Nothing here touches the simulation, and the counts follow the graphics profile. */
 import { festival } from "../sim/spectacles.js";
 import * as THREE from "three";
@@ -64,6 +66,14 @@ export class Life {
     for (let i = 0; i < this.duckMax; i++) this.duckMesh.setColorAt(i, c.setHex(i % 3 === 0 ? 0x2f6a3a : 0x8a6a48));
     w3.scene.add(this.duckMesh);
     this.duckT = 0; this.duckGroups = [];
+    // fishing boats: a little hull, a mast and a patched brown sail
+    const fm = new Mesher();
+    fm.box(0, 0, 0, 0.16, 0.035, 0.06, 0x5a3a20).box(0, 0.035, 0, 0.15, 0.008, 0.055, 0x7a5a38).box(0.01, 0.035, 0, 0.008, 0.13, 0.008, 0x4a3420).box(0.01, 0.06, 0.004, 0.07, 0.08, 0.004, 0xb09068);
+    this.boatMax = Q.id === "low" ? 6 : Q.id === "high" ? 18 : 10;
+    this.boatMesh = new THREE.InstancedMesh(fm.build(), mat, this.boatMax);
+    this.boatMesh.count = 0; this.boatMesh.frustumCulled = false; this.boatMesh.castShadow = false;
+    w3.scene.add(this.boatMesh);
+    this.harbours = new Map();
     // merchant ships
     this.ships = [];
     this.routeT = 0;
@@ -72,7 +82,7 @@ export class Life {
     this.t = 0;
   }
   dispose() {
-    for (const m of [this.bodies, this.heads, this.birdMesh, this.duckMesh]) { this.w3.scene.remove(m); m.geometry.dispose(); }
+    for (const m of [this.bodies, this.heads, this.birdMesh, this.duckMesh, this.boatMesh]) { this.w3.scene.remove(m); m.geometry.dispose(); }
     for (const sh of this.ships) this._drop(sh);
   }
 
@@ -83,6 +93,60 @@ export class Life {
     this._birds(dt, w3);
     this._ducks(dt, w3);
     this._ships(dt, w3);
+    this._boats(dt, w3);
+  }
+
+  /* ---------- fishing boats ---------- */
+  // where a fishing town's boats put out: from its dock straight out to sea, as far as the water goes
+  _harbour(st) {
+    let hb = this.harbours.get(st.id);
+    if (hb !== undefined) return hb;
+    hb = null;
+    if (st.coastal && st.dock) {
+      let dx = st.dock.x - st.x, dz = st.dock.y - st.y;
+      const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+      const h = G.world.h;
+      let reach = 0;
+      for (let k = 1; k <= 8; k++) { const x = Math.floor(st.dock.x + 0.5 + dx * k * 0.6), z = Math.floor(st.dock.y + 0.5 + dz * k * 0.6); if (x < 0 || z < 0 || x >= W || h[idx(x, z)] > 0) break; reach = k * 0.6; }
+      if (reach >= 1.2) hb = { x: st.dock.x + 0.5, z: st.dock.y + 0.5, dx, dz, reach };
+    }
+    this.harbours.set(st.id, hb);
+    return hb;
+  }
+  _boats(dt, w3) {
+    const m = this.boatMesh;
+    if (w3.cam.dist > 45 || G.s.weather.type === "storm") { m.count = 0; return; }
+    const tod = w3.tod ?? 0.4;
+    const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+    let n = 0;
+    const d = this.d;
+    for (const st of G.s.settlements) {
+      if (n >= this.boatMax) break;
+      if (!st.coastal || st.blockaded || st.siege || !st.b.some((b) => b.t === "fishery" && !b.prog)) continue;
+      if (Math.abs(st.x - w3.cam.x) > 30 || Math.abs(st.y - w3.cam.z) > 30 || !knownSettlement(st)) continue;
+      const hb = this._harbour(st);
+      if (!hb) continue;
+      const boats = Math.min(3, 1 + st.b.filter((b) => b.t === "fishery").reduce((a, b) => a + b.lvl, 0));
+      for (let i = 0; i < boats && n < this.boatMax; i++) {
+        const seed = st.id * 13 + i * 7;
+        const lag = ((seed % 5) - 2) * 0.012; // they do not all leave at once
+        const o = ss(0.27 + lag, 0.38 + lag, tod) * (1 - ss(0.62 + lag, 0.72 + lag, tod));
+        const far = 0.35 + o * hb.reach * (0.6 + (seed % 3) * 0.15);
+        const side = (i - (boats - 1) / 2) * 0.45 * (0.4 + o);
+        const drift = o > 0.9 ? Math.sin(this.t * 0.15 + seed) * 0.25 : 0;
+        const x = hb.x + hb.dx * far - hb.dz * (side + drift), z = hb.z + hb.dz * far + hb.dx * (side + drift);
+        const rowing = o > 0.05 && o < 0.95;
+        d.position.set(x, 0.015 + Math.sin(this.t * 1.7 + seed) * 0.008, z);
+        // facing out to sea in the morning, home in the afternoon, broadside while fishing
+        const head = Math.atan2(-hb.dz, hb.dx) + (tod > 0.5 ? Math.PI : 0) + (rowing ? 0 : Math.PI / 2);
+        d.rotation.set(Math.sin(this.t * 1.3 + seed) * 0.08, head, Math.sin(this.t * 1.1 + seed) * 0.05);
+        d.scale.setScalar(1.6);
+        d.updateMatrix();
+        m.setMatrixAt(n++, d.matrix);
+      }
+    }
+    m.count = n;
+    m.instanceMatrix.needsUpdate = true;
   }
 
   /* ---------- ducks ---------- */
