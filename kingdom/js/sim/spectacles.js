@@ -128,6 +128,13 @@ export function monthlySpectacles() {
   }
   // ---- a famous visitor at court
   if (cap && rng.chance(1 / 16)) visitor(cap);
+  // ---- a comet: once in a generation, if that
+  if (!(s.comet && s.comet.until > s.day) && s.day > 360 && s.day - (s.lastComet ?? -1e6) > 360 * 30 && rng.chance(1 / 240)) {
+    s.comet = { until: s.day + 40, from: s.day };
+    s.lastComet = s.day;
+    chron("☄ A comet with a burning tail hangs in the night sky over all the kingdoms. Preachers cry doom from the market crosses; astrologers have never been so busy.", "omen", []);
+    s.events.pending.push({ id: "comet", ctx: {} });
+  }
   // ---- the annals of the year, written on the first of January
   if (!s.annalsBase) { s.annalsBase = realmNow(); s.year = s.year || {}; }
   else if (monthOf(s.day) === 10) annals();
@@ -154,7 +161,7 @@ function visitor(cap) {
   if (r < 0.3) {
     renown(4);
     addMod(cap, "happy", 4, 120, "A troubadour's songs");
-    notify(`🎻 ${who}, a troubadour whose songs are sung in three tongues, comes to ${cap.name} and makes a ballad of your deeds. Within a month it is sung in every tavern of the realm.`, "good", { sid: cap.id });
+    notify(`🎻 ${who}, a troubadour whose songs are sung in three tongues, comes to ${cap.name} and makes a ballad of ${PC().byname ? `${PC().name} ${PC().byname}` : "your deeds"}. Within a month it is sung in every tavern of the realm.`, "good", { sid: cap.id });
   } else if (r < 0.55) {
     const b = s.settlements.filter((st) => st.owner === k.id).flatMap((st) => st.b.filter((x) => x.prog > 2).map((x) => [st, x]))[0];
     if (b) {

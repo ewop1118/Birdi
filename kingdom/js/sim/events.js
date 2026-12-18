@@ -157,6 +157,16 @@ export const EVENTS = [
     ],
   },
   {
+    id: "comet", cat: "Omens", icon: "☄", title: "A Star with a Tail", forced: true,
+    when: () => null,
+    text: () => `Every night for a week a comet has burned low over ${cap() ? cap().name : "the realm"}, its tail stretched across half the sky. Crowds gather on the walls to stare. Some say it foretells the death of a ${PK().rank === "king" || PK().rank === "emperor" ? "king" : "great lord"}; others, a great victory. Everyone is waiting to hear what you will say.`,
+    options: [
+      { t: "Proclaim it a sign of heaven's favour", tip: "+legitimacy; the doubters may not be convinced.", fx: () => { const z = PC().traits.includes("zealous") || PC().traits.includes("charismatic"); legit(z ? 10 : 6); if (!z && rng().chance(0.35)) { happyAll(-3, 90, "Dread of the comet"); return "The heralds cry it from every cross. Half the realm believes them; the other half bolts its doors at night."; } return "From the cathedral steps you name it heaven's banner over your house. The crowd roars, and believes."; } },
+      { t: "Pay the astrologers to read it (150 gold)", tip: "−150 gold; their reading could go either way.", ok: () => PK().gold >= 150, fx: () => { gold(-150); if (rng().chance(0.65)) { renown(15); happyAll(4, 180, "A lucky star"); return "The astrologers pore over their tables for three days and declare it a lucky star for your house. The news spreads faster than the comet."; } happyAll(-2, 90, "A grim reading"); return "The astrologers find nothing good in the stars and are foolish enough to say so in public."; } },
+      { t: "Order processions and prayers (80 gold)", tip: "−80 gold; calms the people.", ok: () => PK().gold >= 80, fx: () => { gold(-80); happyAll(3, 120, "Processions against the comet"); return "Relics are carried through the streets by candlelight, and the people sleep a little easier."; } },
+    ],
+  },
+  {
     id: "succession_dispute", cat: "Succession", icon: "⚖", title: "A Disputed Succession", forced: true,
     when: () => null,
     text: (c) => `${cname(c.rival)} claims the crown is rightfully theirs and gathers supporters among the lords.`,
