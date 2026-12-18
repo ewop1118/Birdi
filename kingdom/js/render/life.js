@@ -48,6 +48,23 @@ export class Life {
     const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
     this.people = [];
     this.towns = new Map();
+    this._smokeInit(Q);
+    // carts: a horse in the shafts of a two-wheeled cart with its load; facing +z, the way it goes
+    this.cartMax = Q.id === "low" ? 8 : Q.id === "high" ? 28 : 16;
+    const cm = new Mesher();
+    const HORSE = 0x6a4a30, HDARK = 0x2a2018;
+    cm.box(0, 0.1, 0.1, 0.07, 0.075, 0.2, HORSE).box(0, 0.16, 0.22, 0.045, 0.08, 0.05, HORSE).box(0, 0.2, 0.26, 0.04, 0.04, 0.09, HORSE).box(0, 0.19, 0.195, 0.012, 0.06, 0.05, HDARK);
+    for (const [lx, lz] of [[0.025, 0.18], [-0.025, 0.18], [0.025, 0.03], [-0.025, 0.03]]) cm.box(lx, 0, lz, 0.018, 0.1, 0.018, HORSE).box(lx, 0, lz, 0.02, 0.015, 0.02, HDARK);
+    cm.box(0, 0.13, -0.005, 0.012, 0.06, 0.012, HDARK); // the tail
+    cm.box(0.045, 0.085, 0.02, 0.008, 0.008, 0.2, 0x5a3a22).box(-0.045, 0.085, 0.02, 0.008, 0.008, 0.2, 0x5a3a22); // shafts
+    cm.box(0, 0.07, -0.13, 0.15, 0.025, 0.22, 0x8a6a44).box(0.073, 0.095, -0.13, 0.006, 0.04, 0.22, 0x6b4a2e).box(-0.073, 0.095, -0.13, 0.006, 0.04, 0.22, 0x6b4a2e);
+    for (const wx of [0.085, -0.085]) cm.addGeo(new THREE.CylinderGeometry(1, 1, 1, 10).toNonIndexed(), 0x4a3422, wx, 0.055, -0.13, 0.055, 0.014, 0.055, 0, 0, Math.PI / 2);
+    // the load, tinted per cart: sacks of grain, barrels, timber or hay
+    cm.sphere(-0.035, 0.115, -0.08, 0.035, 0xffffff, 5, 0.8).sphere(0.03, 0.115, -0.11, 0.035, 0xffffff, 5, 0.8).cyl(0, 0.095, -0.18, 0.035, 0.07, 0xffffff, 6);
+    this.cartMesh = new THREE.InstancedMesh(cm.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }), this.cartMax);
+    this.cartMesh.count = 0; this.cartMesh.frustumCulled = false;
+    w3.scene.add(this.cartMesh);
+    this.carts = [];
     const c = new THREE.Color();
     // birds: a shallow V, flapped by squashing the instance
     const bm = new Mesher();
@@ -124,7 +141,7 @@ export class Life {
     this.t = 0;
   }
   dispose() {
-    this.crowd.dispose();
+    this.crowd.dispose(); this.w3.scene.remove(this.cartMesh); this.cartMesh.geometry.dispose(); this.w3.scene.remove(this.smoke); this.smoke.geometry.dispose(); this.smoke.material.dispose();
     for (const m of [this.birdMesh, this.duckMesh, this.skateMesh, this.boatMesh, this.flockMesh, this.flies].filter(Boolean)) { this.w3.scene.remove(m); m.geometry.dispose(); }
     for (const sh of this.ships) this._drop(sh);
   }
@@ -133,6 +150,7 @@ export class Life {
     this.t += dt;
     const w3 = this.w3;
     this._people(dt, w3);
+    this._smokeStep(dt, w3);
     this._birds(dt, w3);
     this._ducks(dt, w3);
     this._grazing(dt, w3);
@@ -448,14 +466,15 @@ export class Life {
       market: doorsOf(["market", "guild", "warehouse", "tavern"]),
       church: doorsOf(["church"]),
       keep: doorsOf(["keep", "palace", "barracks"]),
+      harbour: st.b.some((b) => !b.prog && ["harbor", "docks", "shipyard", "warehouse"].includes(b.t)),
     };
     this.towns.set(st.id, T);
     return T;
   }
   /* breadth-first over the streets (and, failing that, over any open ground) */
-  _route(T, sx, sy, tx, ty) {
+  _route(T, sx, sy, tx, ty, streetsOnly = false) {
     const n = T.n, goal = ty * n + tx;
-    for (const streets of [true, false]) {
+    for (const streets of streetsOnly ? [true] : [true, false]) {
       const prev = new Int16Array(n * n).fill(-1), q = [sy * n + sx];
       prev[q[0]] = q[0];
       for (let h = 0; h < q.length; h++) {
@@ -496,6 +515,8 @@ export class Life {
       case ROLE.monk: dest = out ? pick(T.church) || pick(T.plaza) : pick(T.plaza); stay = 5 + R() * 8; break;
       case ROLE.noble: dest = out ? pick(T.plaza) || pick(T.market) : pick(T.keep) || pick(T.plaza); stay = 4 + R() * 8; break;
       default:
+        // in a harbour town many go down to the quays and come back bent under a sack
+        if (T.shore.length && T.harbour && R() < 0.45) { dest = out ? pick(T.shore) : pick(T.market) || pick(T.plaza); carry = !out; stay = out ? 3 + R() * 4 : 2 + R() * 3; break; }
         if (out) dest = this.marketHour && R() < 0.6 ? pick(T.plaza) : pick(R() < 0.5 ? T.market : T.homes) || pick(T.plaza);
         else dest = p.home;
         carry = R() < (out ? 0.25 : 0.5);
@@ -522,7 +543,7 @@ export class Life {
         return;
       }
       p.look = null;
-      this._next(p);
+      if (p.cart) this._cartNext(p); else this._next(p);
       return;
     }
     const [tx, tz] = p.path[0];
@@ -538,7 +559,7 @@ export class Life {
   }
   _people(dt, w3) {
     const close = w3.cam.dist < 34;
-    if (!close) { if (this.people.length) { this.crowd.hide(); this.people.length = 0; } this._assignT = 0; return; }
+    if (!close) { if (this.people.length) { this.crowd.hide(); this.people.length = 0; } this.carts.length = 0; this.cartMesh.count = 0; this._assignT = 0; return; }
     this._assignT -= dt;
     if (this._assignT <= 0) { this._assignT = 1.2; this._assign(w3); }
     const d = this.d, cp = w3.camera.position, crowd = this.crowd;
@@ -557,6 +578,38 @@ export class Life {
       crowd.set(near, d.matrix, p.col, p.ph, p.gait, p.role + (p.fem ? 8 : 0), p.pose);
     }
     crowd.commit();
+    // carts on the streets
+    const cm = this.cartMesh;
+    let nc = 0;
+    for (const c of this.carts) {
+      this._walk(c, dt);
+      const sp = c.spot, half = c.T.n / 2;
+      const moving = c.path.length > 0;
+      d.position.set(sp.x + (c.x - half + 0.5) * TILE, sp.h + (moving ? Math.abs(Math.sin(this.t * 7 + c.ph)) * 0.002 : 0), sp.y + (c.z - half + 0.5) * TILE);
+      d.rotation.set(0, c.face, 0);
+      d.scale.setScalar(boost);
+      d.updateMatrix();
+      cm.setMatrixAt(nc, d.matrix);
+      cm.setColorAt(nc, c.col);
+      nc++;
+    }
+    cm.count = nc;
+    if (nc) { cm.instanceMatrix.needsUpdate = true; cm.instanceColor.needsUpdate = true; }
+  }
+  /* a carter's round: in at the gate with a load, to the market, a workshop or a field, a while
+     unloading there, and back out through the gate */
+  _cartNext(c) {
+    const T = c.T, R = Math.random, pick = (a) => (a && a.length ? a[Math.floor(R() * a.length)] : null);
+    c.leg = (c.leg || 0) + 1;
+    const dest = c.leg % 2 ? pick(R() < 0.5 ? T.market : T.shops) || pick(T.fields) || pick(T.plaza) : pick(T.gates) || pick(T.walls) || pick(T.plaza);
+    if (!dest) { c.wait = 5; return; }
+    const sx = clamp(Math.round(c.x), 0, T.n - 1), sy = clamp(Math.round(c.z), 0, T.n - 1);
+    const path = sx === dest.x && sy === dest.y ? [] : this._route(T, sx, sy, dest.x, dest.y, true);
+    if (!path || !path.length) { c.wait = 3; return; }
+    // carts keep to the middle of the street
+    c.path = path.map(([x, y]) => [x + c.lane, y + c.lane]);
+    c.dest = dest; c.act = POSE.none; c.stay = 6 + R() * 10;
+    c.col.setHex(pick([0xc8b890, 0xd8c890, 0x8a6a44, 0xb89a5a, 0x9a8a70]));
   }
   _assign(w3) {
     const s = G.s, cp = w3.camera.position;
@@ -626,6 +679,130 @@ export class Life {
         this.people.push(p);
       }
     }
+    // carts: the busier and richer the town, the more of them, by day only
+    const cwant = new Map();
+    let ctot = 0;
+    for (const [sid, n] of want) {
+      const st = s.settlements[sid], T = this.towns.get(sid);
+      if (!T || T.gates.length + T.walls.length === 0 || this.night) continue;
+      const k = Math.min(this.cartMax - ctot, Math.round(clamp(n / 14, 0, st.type === "city" ? 4 : 2)));
+      if (k > 0) { cwant.set(sid, k); ctot += k; }
+    }
+    const chave = new Map();
+    this.carts = this.carts.filter((c) => { const w = cwant.get(c.sid) || 0, h = chave.get(c.sid) || 0; if (h >= w || c.T !== this.towns.get(c.sid)) return false; chave.set(c.sid, h + 1); return true; });
+    for (const [sid, k] of cwant) {
+      const T = this.towns.get(sid), sp = w3.townSpots[sid];
+      for (let j = chave.get(sid) || 0; j < k; j++) {
+        const start = T.gates[Math.floor(Math.random() * T.gates.length)] || T.walls[0];
+        this.carts.push({ cart: true, sid, spot: sp, T, x: start.x, z: start.y, path: [], face: Math.random() * 6.28, wait: Math.random() * 6, stay: 0, ph: Math.random() * 6.28,
+          gait: 0, pose: 0, act: 0, lane: (Math.random() - 0.5) * 0.2, leg: 0, sp: 0.26 + Math.random() * 0.06, col: new THREE.Color(0xc8b890) });
+      }
+    }
+  }
+
+  /* ---------- chimney smoke ----------
+     Forges smoke all day and heavily; taverns and the hearths of homes smoke more on cold days and
+     at the cooking hours of morning and evening. One point cloud for all of it: each puff rises,
+     drifts with the wind, swells and fades in the vertex shader. */
+  _smokeInit(Q) {
+    const n = (this.smokeMax = Q.id === "low" ? 110 : Q.id === "high" ? 380 : 220);
+    const g = new THREE.BufferGeometry();
+    this.smokeP = new Float32Array(n * 3); this.smokeA = new Float32Array(n * 2);
+    g.setAttribute("position", new THREE.BufferAttribute(this.smokeP, 3).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute("aPuff", new THREE.BufferAttribute(this.smokeA, 2).setUsage(THREE.DynamicDrawUsage));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, fog: true,
+      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uScale: { value: 400 }, uLight: { value: 1 } }]),
+      vertexShader: `attribute vec2 aPuff; uniform float uScale; varying float vA; varying float vDark;
+#include <fog_pars_vertex>
+void main() {
+  float age = aPuff.x;
+  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+  gl_PointSize = uScale * (0.025 + age * 0.06) * (1.0 + aPuff.y * 0.6) / -mvPosition.z;
+  vA = age < 0.0 ? 0.0 : smoothstep(0.0, 0.12, age) * (1.0 - age) * (0.55 + aPuff.y * 0.25);
+  vDark = aPuff.y;
+  gl_Position = projectionMatrix * mvPosition;
+#include <fog_vertex>
+}`,
+      fragmentShader: `uniform float uLight; varying float vA; varying float vDark;
+#include <fog_pars_fragment>
+void main() {
+  vec2 c = gl_PointCoord - 0.5; float r = dot(c, c);
+  if (r > 0.25) discard;
+  float a = vA * smoothstep(0.25, 0.05, r);
+  gl_FragColor = vec4(vec3(mix(0.56, 0.3, vDark), mix(0.55, 0.29, vDark), mix(0.54, 0.28, vDark)) * uLight, a);
+#include <fog_fragment>
+}`,
+    });
+    this.smoke = new THREE.Points(g, mat);
+    this.smoke.frustumCulled = false;
+    this.smokeAge = new Float32Array(n).fill(-1);
+    this.smokeV = new Float32Array(n * 2);
+    this.smokeSrc = []; this.smokeNext = 0;
+    this.w3.scene.add(this.smoke);
+  }
+  /* the chimneys of the towns that have people in them now */
+  _smokeSources(w3) {
+    const tod = w3.tod ?? 0.4, season = Math.floor(((G.s.day % 360) + 360) % 360 / 90);
+    const cooking = (tod > 0.24 && tod < 0.34) || (tod > 0.68 && tod < 0.82);
+    const homeShare = (season === 3 ? 0.5 : season === 2 || season === 0 ? 0.22 : 0.1) + (cooking ? 0.25 : 0);
+    const out = [];
+    const seen = new Set();
+    for (const p of this.people) {
+      if (seen.has(p.sid)) continue;
+      seen.add(p.sid);
+      const T = p.T, sp = p.spot, half = T.n / 2, st = G.s.settlements[p.sid];
+      const at = (b, k, dark) => {
+        const sz = (BUILDINGS[b.t] && BUILDINGS[b.t].size) || 1;
+        const fx = b.x + (sz - 1) / 2 + 0.25 * ((k % 3) - 1), fz = b.y + (sz - 1) / 2 + 0.2 * (((k >> 2) % 3) - 1);
+        out.push({ x: sp.x + (fx - half + 0.5) * TILE, y: sp.h + (0.5 + 0.12 * sz) * TILE, z: sp.y + (fz - half + 0.5) * TILE, dark, rate: dark ? 0.55 : 1.4 + (k % 5) * 0.3 });
+      };
+      for (const s of T.shops) if (["blacksmith", "foundry", "armorer"].includes(s.b.t)) at(s.b, 1, 1);
+      for (const s of T.market) if (s.b.t === "tavern") at(s.b, 2, 0.3);
+      if (st.siege) continue;
+      // hearths: the real chimneys of the town's houses, a share of them lit by the season and hour
+      const ch = sp.chimneys || [];
+      for (let k = 0, j = 0; j < ch.length; k++, j += 3) {
+        if (((k * 7919 + p.sid * 31) % 100) / 100 >= homeShare) continue;
+        out.push({ x: sp.x + ch[j] * TILE, y: sp.h + ch[j + 1] * TILE, z: sp.y + ch[j + 2] * TILE, dark: 0, rate: 1.3 + (k % 5) * 0.35 });
+      }
+    }
+    // the nearest first, as many as the pool can keep going
+    const cp = w3.camera.position;
+    out.sort((a, b) => Math.hypot(a.x - cp.x, a.z - cp.z) - Math.hypot(b.x - cp.x, b.z - cp.z));
+    this.smokeSrc = out.slice(0, Math.round(this.smokeMax / 3.2));
+  }
+  _smokeStep(dt, w3) {
+    const on = w3.cam.dist < 30 && this.people.length;
+    this.smoke.visible = !!on;
+    if (!on) return;
+    this._smokeT = (this._smokeT || 0) - dt;
+    if (this._smokeT <= 0) { this._smokeT = 2; this._smokeSources(w3); }
+    const n = this.smokeMax, P = this.smokeP, A = this.smokeA, V = this.smokeV, age = this.smokeAge;
+    const wind = 0.02 + (G.s.weather.wind || 0) * 0.05, rain = G.s.weather.type === "rain" || G.s.weather.type === "storm";
+    // new puffs from each chimney at its own rate
+    for (const src of this.smokeSrc) {
+      src.t = (src.t ?? Math.random() * src.rate) - dt;
+      if (src.t > 0) continue;
+      src.t = src.rate * (0.7 + Math.random() * 0.6);
+      const i = this.smokeNext; this.smokeNext = (i + 1) % n;
+      age[i] = 0;
+      P[i * 3] = src.x + (Math.random() - 0.5) * 0.01; P[i * 3 + 1] = src.y; P[i * 3 + 2] = src.z + (Math.random() - 0.5) * 0.01;
+      V[i * 2] = 0.03 + Math.random() * 0.02; V[i * 2 + 1] = src.dark;
+    }
+    const life = rain ? 2.5 : 4.5;
+    for (let i = 0; i < n; i++) {
+      if (age[i] < 0) { A[i * 2] = -1; continue; }
+      age[i] += dt / life;
+      if (age[i] >= 1) { age[i] = -1; A[i * 2] = -1; continue; }
+      P[i * 3] += wind * dt * (0.4 + age[i]); P[i * 3 + 1] += V[i * 2] * dt * (1 - age[i] * 0.5); P[i * 3 + 2] += wind * 0.35 * dt * age[i];
+      A[i * 2] = age[i]; A[i * 2 + 1] = V[i * 2 + 1];
+    }
+    const g = this.smoke.geometry;
+    g.attributes.position.needsUpdate = true; g.attributes.aPuff.needsUpdate = true;
+    const u = this.smoke.material.uniforms;
+    u.uScale.value = w3.renderer.domElement.height / (2 * Math.tan((w3.camera.fov * Math.PI) / 360));
+    u.uLight.value = 1 - (w3.night || 0) * 0.65;
   }
 
   /* ---------- birds ---------- */

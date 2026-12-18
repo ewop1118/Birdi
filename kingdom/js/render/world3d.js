@@ -690,6 +690,7 @@ export class World3D {
     inner.scale.setScalar(TILE);
     grp.add(inner);
     if (t.geo) { const m = new THREE.Mesh(t.geo, this.townMat); m.castShadow = !!this.Q.shadow; m.receiveShadow = !!this.Q.shadow; inner.add(m); grp.userData.main = m; }
+    spot.chimneys = t.chimneys; // for the hearth smoke of townsfolk life
     // a dug harbour basin is filled with the sea's own water, a hair above sea level so the
     // coarser terrain of low quality settings never shows through it
     const g = t.grid;

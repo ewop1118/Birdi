@@ -23,6 +23,8 @@ export function palette(culture, rng) {
 }
 
 /* ---------- houses ---------- */
+// while a town is being built, the tops of its chimneys are collected here for the smoke
+let CHIMNEYS = null;
 function house(m, win, x, z, w, d, h, roofH, wallC, roofC, rng, ry = 0, timber = true) {
   m.box(x, 0, z, w, h, d, wallC, ry, 0.06);
   if (timber && !m.lod) {
@@ -32,7 +34,11 @@ function house(m, win, x, z, w, d, h, roofH, wallC, roofC, rng, ry = 0, timber =
     m.box(x, h * 0.5, z, w + 0.02, 0.03, d + 0.02, WOOD, ry);
   }
   m.gable(x, h, z, w + 0.08, roofH, d + 0.1, roofC, ry);
-  if (rng.chance(0.5) && !m.lod) m.box(x + Math.cos(ry) * w * 0.3, h + roofH * 0.3, z - Math.sin(ry) * w * 0.3, 0.07, roofH * 0.9, 0.07, STONE_D, ry);
+  if (rng.chance(0.5) && !m.lod) {
+    const chx = x + Math.cos(ry) * w * 0.3, chz = z - Math.sin(ry) * w * 0.3;
+    m.box(chx, h + roofH * 0.3, chz, 0.07, roofH * 0.9, 0.07, STONE_D, ry);
+    if (CHIMNEYS) CHIMNEYS.push(chx, h + roofH * 1.2, chz); // the smoke rises from here
+  }
   // windows (lit at night)
   const floors = h > 0.5 ? 2 : 1;
   for (let f = 0; f < floors; f++) for (const side of [1, -1]) {
@@ -270,6 +276,7 @@ export function knight(m, x, y, z, s, tunic, ry = 0) {
 
 /* ---------- Towns ---------- */
 export function buildTown(st, opts = {}) {
+  CHIMNEYS = opts.lod ? null : [];
   const g = grid(st);
   const rng = new RNG(st.id * 7717 + 3);
   const P = palette(st.culture, rng);
@@ -427,7 +434,9 @@ export function buildTown(st, opts = {}) {
   if (keepB) extra.flags.push({ x: tx(keepB.x) + 0.5, y: 1.2 + keepB.lvl * 0.35 + 0.75, z: tx(keepB.y) + 0.5, h: 0.32 });
   if (!keepB && st.type !== "village") extra.flags.push({ x: tx(g.cx), y: 0.9, z: tx(g.cy), h: 0.22, pole: true });
   if (st.type === "village") extra.flags.push({ x: tx(g.cx) + 0.3, y: 0.7, z: tx(g.cy), h: 0.18, pole: true });
-  return { geo: m.count ? m.build() : null, win: win.count ? win.build() : null, glow: glow.count ? glow.build() : null, scaf: scaf.count ? scaf.build() : null, ...extra, size: g.size, grid: g };
+  const chimneys = CHIMNEYS || [];
+  CHIMNEYS = null;
+  return { geo: m.count ? m.build() : null, win: win.count ? win.build() : null, glow: glow.count ? glow.build() : null, scaf: scaf.count ? scaf.build() : null, ...extra, size: g.size, grid: g, chimneys };
 }
 
 /* Residential lanes, market stalls, gardens, orchards, haystacks and pens fill the empty tiles of
