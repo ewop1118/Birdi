@@ -6,7 +6,8 @@
    winter, day and night with lit windows, weather, borders and map modes. Also: strategy camera
    (pan, rotate, zoom, glide to), picking and DOM labels. */
 import * as THREE from "three";
-import { G, K, ST, ctrl, hostile, seasonIdx, on } from "../sim/state.js";
+import { G, K, ST, ctrl, hostile, seasonIdx, on, inWar } from "../sim/state.js";
+import { audio } from "../core/audio.js";
 import { W, H, idx, B as BI, elev } from "../world/worldgen.js";
 import { buildTerrain, paintOverlay, meshHeight, updateFog } from "./terrain.js";
 import { buildSky, buildWater, buildClouds, buildWeather } from "./env.js";
@@ -248,6 +249,38 @@ export class World3D {
       this.scene.add(f);
       return f;
     });
+  }
+  /* What the camera is looking at, for the ambient sound: the nearest known town and its kind,
+     how much sea, forest and river is around, the hour, the weather and whether we are at war. */
+  _audioScene() {
+    const s = G.s, w = G.world, sc = audio.scene, cx = this.cam.x, cz = this.cam.z;
+    let best = null, bd = 1e9;
+    for (const st of s.settlements) {
+      const sp = this.townSpots[st.id]; if (!sp || !knownSettlement(st)) continue;
+      const d = Math.max(0, Math.hypot(sp.x - cx, sp.y - cz) - sp.r);
+      if (d < bd) { bd = d; best = st; }
+    }
+    sc.mode = "map";
+    sc.town = best && bd < 7 ? (best.type === "village" ? "village" : best.type === "castle" ? "castle" : "city") : null;
+    sc.near = bd;
+    sc.size = best ? Math.min(1, 0.25 + best.pop / 5000) * (best.occ != null ? 0.5 : 1) : 0;
+    sc.coastal = best && bd < 5 && best.coastal ? 1 : 0;
+    sc.smithy = best && best.b.some((b) => b.t === "blacksmith" || b.t === "armorer" || b.t === "foundry");
+    let sea = 0, forest = 0, river = 0, n = 0;
+    for (let dy = -6; dy <= 6; dy += 2) for (let dx = -6; dx <= 6; dx += 2) {
+      const x = Math.floor(cx + dx), y = Math.floor(cz + dy);
+      if (x < 0 || y < 0 || x >= W || y >= H) continue;
+      const i = idx(x, y); n++;
+      if (w.h[i] <= 0) sea++;
+      const b = w.biome[i]; if (b === BI.FOREST || b === BI.PINE) forest++;
+      if (w.river[i] && Math.abs(dx) <= 2 && Math.abs(dy) <= 2) river++;
+    }
+    sc.sea = n ? sea / n : 0; sc.forest = n ? forest / n : 0; sc.river = Math.min(1, river / 3);
+    sc.height = this.cam.dist;
+    sc.night = this.night || 0;
+    sc.weather = s.weather.type; sc.wind = s.weather.wind || 0.3;
+    sc.season = seasonIdx(s.day);
+    sc.war = inWar(s.player.kid) ? 1 : 0;
   }
   _updateProps(dt) {
     if (!this.props) return;
@@ -744,6 +777,7 @@ export class World3D {
     this._updateCaravans(dt);
     if (this.life) this.life.update(dt);
     this._updateProps(dt);
+    if (this._frameN % 15 === 0) this._audioScene();
     if (this._frameN % 6 === 1 || this._lodDirty) { this._lodDirty = false; this._updateLod(); }
     // armies glide towards their simulated positions
     for (const o of this.objects.armies.values()) {

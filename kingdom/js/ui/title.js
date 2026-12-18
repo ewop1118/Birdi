@@ -13,6 +13,8 @@ import { portraitSVG } from "./portrait.js";
 import { armsURL } from "./heraldry.js";
 import { startGame, loadGame, listSaves } from "../main.js";
 import { graphicsBlock } from "./graphics.js";
+import { soundBlock } from "./sound.js";
+function soundMenu() { const m = modal(soundBlock(() => { m.close(); soundMenu(); }), { title: "Sound" }); }
 import { PROFILES } from "../render/quality.js";
 
 const BIOME_COL = ["#1d3550", "#2c5a7a", "#d8c890", "#8aa65a", "#a6b25e", "#4a7a3a", "#3a6040", "#8a8a5a", "#7a7068", "#eeeeee", "#5a7a5a", "#b8b070", "#a8b0a0", "#c8a870"];
@@ -46,6 +48,7 @@ export async function showTitle(app) {
       saves.length ? btn("Continue", () => { clearInterval(spin); if (!loadGame(saves[0].slot)) setup(app); }, { tip: `${saves[0].name} · day ${saves[0].day}` }) : null,
       saves.length ? btn("Load Game", () => loadMenu(app, spin)) : null,
       btn("Graphics: " + PROFILES[app.prefs.quality].label, (e) => graphicsMenu(app, e.currentTarget), { tip: "Low (Chromebook), Medium or High" }),
+      btn("Sound", () => soundMenu()),
       btn("How to Play", () => help())),
     h("div.title-foot", {}, "Drag to pan · right-drag or Q/E to rotate · wheel to zoom · ", h("a", { href: "../" }, "back to the arcade")));
   ui.appendChild(scr);

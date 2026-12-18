@@ -1,5 +1,7 @@
 /* Sovereign · ui/dom.js
-   Small DOM helpers: element builder, tooltips, toasts, modal dialogs, number formatting. */
+   Small DOM helpers: element builder, tooltips, toasts, modal dialogs, number formatting.
+   Buttons, tabs, dialogs and toasts give a soft sound as feedback (core/audio.js). */
+import { sfx } from "../core/audio.js";
 
 export function h(tag, attrs = {}, ...kids) {
   const [name, ...cls] = tag.split(".");
@@ -30,7 +32,7 @@ export const $ = (sel, root = document) => root.querySelector(sel);
 export const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); return el; };
 
 export function btn(label, onclick, opts = {}) {
-  const b = h("button.btn" + (opts.cls ? "." + opts.cls : ""), { onclick: (e) => { if (!b.disabled) onclick(e); }, tip: opts.tip, type: "button" }, label);
+  const b = h("button.btn" + (opts.cls ? "." + opts.cls : ""), { onclick: (e) => { if (!b.disabled) { sfx(opts.sound || "click"); onclick(e); } }, tip: opts.tip, type: "button" }, label);
   if (opts.disabled) { b.disabled = true; if (typeof opts.disabled === "string") b.dataset.tip = opts.disabled; }
   return b;
 }
@@ -75,10 +77,13 @@ export function showTip(html, x, y) {
 }
 
 /* ---------- toasts ---------- */
+const TOAST_SOUND = { good: "good", peace: "good", build: "good", discover: "good", quest: "good", bad: "bad", warn: "bad", death: "bad", siege: "bad", war: "drum", battle: "drum", military: "info" };
 export function toast(text, kind = "info", onclick = null) {
   let box = $("#toasts");
   if (!box) { box = h("div#toasts"); box.id = "toasts"; document.body.appendChild(box); }
   const t = h("div.toast." + kind, { onclick: () => { if (onclick) onclick(); t.remove(); } }, text);
+  const now = performance.now();
+  if (now - (toast.last || 0) > 700) { toast.last = now; sfx(TOAST_SOUND[kind] || "info"); }
   box.appendChild(t);
   while (box.children.length > 6) box.firstChild.remove();
   setTimeout(() => t.classList.add("fade"), 6500);
@@ -92,8 +97,9 @@ export function modal(content, opts = {}) {
   if (opts.close !== false) box.appendChild(h("button.x", { onclick: () => close(), tip: "Close" }, "✕"));
   back.appendChild(box);
   document.body.appendChild(back);
+  sfx("open");
   let closed = false;
-  const close = () => { if (closed) return; closed = true; back.classList.add("out"); setTimeout(() => back.remove(), 150); if (opts.onclose) opts.onclose(); };
+  const close = () => { if (closed) return; closed = true; sfx("close"); back.classList.add("out"); setTimeout(() => back.remove(), 150); if (opts.onclose) opts.onclose(); };
   if (opts.close !== false) back.addEventListener("pointerdown", (e) => { if (e.target === back) close(); });
   return { el: box, close };
 }
@@ -106,7 +112,7 @@ export function promptBox(title, value, cb) {
   setTimeout(() => inp.focus(), 30);
 }
 export function tabs(list, active, onpick) {
-  return h("div.tabs", {}, list.map(([id, label]) => h("button.tab" + (id === active ? ".on" : ""), { onclick: () => onpick(id), type: "button" }, label)));
+  return h("div.tabs", {}, list.map(([id, label]) => h("button.tab" + (id === active ? ".on" : ""), { onclick: () => { sfx("tab"); onpick(id); }, type: "button" }, label)));
 }
 export function select(options, value, onchange, attrs = {}) {
   const s = h("select.inp", { ...attrs, onchange: (e) => onchange(e.target.value) }, options.map(([v, l]) => h("option", { value: v, selected: String(v) === String(value) }, l)));

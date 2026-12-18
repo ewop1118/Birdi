@@ -19,6 +19,7 @@ import { openPanel, closePanel, currentPanel, refreshPanel } from "./panels.js";
 import { inspect, refreshInspector, closeInspector } from "./inspector.js";
 import { help } from "./title.js";
 import { graphicsBlock } from "./graphics.js";
+import { soundBlock } from "./sound.js";
 import { Tracker, GuideCard, openSearch, offerQuestFrom, huntDialog, fishDialog, travelTo } from "./adventure.js";
 import { POI_TYPES, poi, bandOf } from "../sim/poi.js";
 import { CV } from "../sim/caravans.js";
@@ -429,6 +430,7 @@ function settings(app) {
   {
     const m = modal(h("div.col", {},
       graphicsBlock(app, () => { m.close(); settings(app); }),
+      soundBlock(() => { m.close(); settings(app); }),
       h("label", {}, "Length of a day and night on the map"),
       h("div.row", {}, [[120, "2 min"], [360, "6 min"], [900, "15 min"], [1e9, "Always day"]].map(([v, l]) => btn(l, () => { setPref("dayLength", v); app.prefs.dayLength = v; app.world3d.dayLength = v; if (v > 1e8) app.world3d.tod = 0.42; m.close(); }, { cls: app.prefs.dayLength === v ? "gold" : "" }))),
       h("label", {}, "Autosave every three months"),

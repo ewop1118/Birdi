@@ -383,3 +383,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .ce { padding: 3px 0; border-bottom: 1px dotted rgba(90,60,30,.25); }
 .ce .cd { opacity: .6; margin-right: 6px; font-size: 13px; }
 .ce.good { color: #2e5a1a; } .ce.bad { color: #7a1e16; }
+
+/* ---- sound settings ---- */
+.snd-row { display: grid; grid-template-columns: 86px 1fr 44px; align-items: center; gap: 10px; font-size: 14px; }
+.snd-row b { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink2, #5a4630); }
