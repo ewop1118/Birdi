@@ -234,11 +234,12 @@ export function hunt(kind, where) {
   let txt = "";
   const pos = rulerPos();
   if (ok) {
-    if (kind === "deer") { goods("food", 60, pos?.x, pos?.y); renown(4); txt = "A twelve-point stag after a long chase. Venison for the whole household."; }
+    const sn = seasonIdx(G.s.day);
+    if (kind === "deer") { goods("food", 60, pos?.x, pos?.y); renown(4); txt = ["A fallow buck, flushed from the bracken among the bluebells. Venison for the whole household.", "A twelve-point stag after a long chase through the summer woods. Venison for the whole household.", "The rut is on and the stags are bold: a royal of twelve points, taken at the edge of the beech wood. Venison for the whole household.", "Tracks in the fresh snow lead you to a hind in the hollow. Venison for the whole household, in the hungry season."][sn]; }
     if (kind === "boar") { renown(12); goods("luxury", 1, pos?.x, pos?.y); txt = "The boar charges; your spear holds. Its tusks will hang in the hall."; }
-    if (kind === "wolves") { renown(18); for (const st of G.s.settlements) if (st.owner === G.s.player.kid && pos && dist(st.x, st.y, pos.x, pos.y) < 12) addMod(st, "happy", 5, 360, "The wolves were hunted"); txt = "The pack is broken. Shepherds bring you cheese and blessings."; }
+    if (kind === "wolves") { renown(18); for (const st of G.s.settlements) if (st.owner === G.s.player.kid && pos && dist(st.x, st.y, pos.x, pos.y) < 12) addMod(st, "happy", 5, 360, "The wolves were hunted"); txt = sn === 3 ? "Hunger had brought the pack down to the folds. Now it is broken, and the shepherds bring you cheese and blessings." : "The pack is broken. Shepherds bring you cheese and blessings."; }
     if (kind === "royal") { renown(6); for (const cc of courtiers(PK().id)) remember(cc.id, PK().ruler, 10, "A splendid hunt", 24); txt = "Hawks, hounds and a feast under the oaks. Your lords will remember it."; }
-  } else txt = kind === "royal" ? "Rain all day and no game; still, the wine was good." : "The quarry escapes into the thicket. A long ride home empty-handed.";
+  } else txt = kind === "royal" ? (seasonIdx(G.s.day) === 3 ? "Sleet all day and no game; still, the mulled wine was good." : "Rain all day and no game; still, the wine was good.") : seasonIdx(G.s.day) === 3 ? "The trail is lost where the snow gives way to bare rock. A long, cold ride home empty-handed." : "The quarry escapes into the thicket. A long ride home empty-handed.";
   if (G.rng.chance(h.risk * (ok ? 0.6 : 1.4))) { c.wounds = (c.wounds || 0) + 1; c.health = Math.max(0.3, (c.health || 1) - 0.08); txt += ` ${kind === "boar" ? "A tusk opens your thigh" : "Your horse falls at a ditch"}: you are wounded.`; }
   return { text: txt, ok };
 }
@@ -255,8 +256,9 @@ export function fish(kind, st) {
   if (f.coast && st && !st.coastal) return { err: "Only from a coastal town" };
   use("fish", "r");
   const pos = rulerPos();
-  if (kind === "line") { c.health = Math.min(1, (c.health || 0.8) + 0.05); legit(1); return { text: "A quiet afternoon. Three trout and a clearer head." }; }
-  if (kind === "nets") { goods("food", 80, pos?.x, pos?.y); if (st && st.owner === G.s.player.kid) addMod(st, "happy", 4, 180, "The ruler hauled nets with us"); return { text: "Silver herring by the barrel. The fishwives will talk of you for years." }; }
+  const sn = seasonIdx(G.s.day);
+  if (kind === "line") { c.health = Math.min(1, (c.health || 0.8) + 0.05); legit(1); return { text: sn === 3 && !(st && st.coastal) ? "A hole cut in the ice, a stool, a fur and a flask. Two pike and a clearer head." : sn === 0 ? "The mayfly are hatching and the trout rising to them. Three fat fish and a clearer head." : "A quiet afternoon. Three trout and a clearer head." }; }
+  if (kind === "nets") { goods("food", 80, pos?.x, pos?.y); if (st && st.owner === G.s.player.kid) addMod(st, "happy", 4, 180, "The ruler hauled nets with us"); return { text: sn === 3 && st && !st.coastal ? "Hauling nets with frozen hands beside the fishermen, through a gap in the ice. Eels and bream by the basket, and the fishwives will talk of you for years." : "Silver herring by the barrel. The fishwives will talk of you for years." }; }
   const storm = G.s.weather.type === "storm";
   if (storm && G.rng.chance(0.35)) { c.wounds = (c.wounds || 0) + 1; c.health = Math.max(0.3, (c.health || 1) - 0.1); return { text: "A squall nearly capsizes the boat. You are hauled out half-drowned." }; }
   goods("food", 140, pos?.x, pos?.y);
