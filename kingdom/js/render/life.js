@@ -543,7 +543,7 @@ export class Life {
     if (this._assignT <= 0) { this._assignT = 1.2; this._assign(w3); }
     const d = this.d, cp = w3.camera.position, crowd = this.crowd;
     // at a distance people are drawn a little larger than life, so a street still reads as busy
-    const boost = TILE * (1.25 + clamp((w3.cam.dist - 8) / 22, 0, 1) * 0.75);
+    const boost = TILE * (1.25 + clamp((w3.cam.dist - 8) / 22, 0, 1) * 0.75) * clamp((34 - w3.cam.dist) / 5, 0, 1); // shrink away rather than pop
     crowd.begin(this.t);
     for (const p of this.people) {
       this._walk(p, dt);
