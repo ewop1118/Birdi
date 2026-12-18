@@ -15,6 +15,7 @@ import { buildTown, buildShip, buildArmy, buildCamp, buildPOI, buildCaravan, bui
 import { knownSettlement } from "../sim/explore.js";
 import { bandOf } from "../sim/poi.js";
 import { Life } from "./life.js";
+import { Rainbow } from "./rainbow.js";
 import { Q as profile, Governor, noiseTexture } from "./quality.js";
 import { buildRoads, buildRiverMesh, buildBridges, buildLakes } from "./landscape.js";
 import { roadNetwork, riverNetwork } from "./network.js";
@@ -183,6 +184,7 @@ export class World3D {
     this.scene.add(this.clouds.mesh);
     this.weather = buildWeather({ count: Q.weather });
     this.scene.add(this.weather.group);
+    this.rainbow = new Rainbow(this.scene);
     this._buildTrees();
     this._buildRing();
     this.setMapMode(this.mapMode);
@@ -988,6 +990,7 @@ export class World3D {
     this.winMat.color.setRGB(0.23 + glow * 0.9, 0.16 + glow * 0.62, 0.1 + glow * 0.25);
     this.renderer.toneMappingExposure = 1.05 + night * 0.25 + golden * 0.04;
     this.weather.update(dt, wt, new THREE.Vector3(this.cam.x, 0, this.cam.z), (s.weather.intensity || 0.8) * (this.cam.dist < 80 ? 1 : 0.3), s.weather.wind || 0);
+    this.rainbow.update(dt, wt, (1 - night) * (1 - dusk * 0.5), this.camera, t, this.cam.dist, sunDir);
     this.night = night;
     this.shared.uNight.value = night;
   }
