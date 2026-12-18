@@ -17,7 +17,7 @@ import { soundBlock } from "./sound.js";
 function soundMenu() { const m = modal(soundBlock(() => { m.close(); soundMenu(); }), { title: "Sound" }); }
 import { PROFILES } from "../render/quality.js";
 
-const BIOME_COL = ["#1d3550", "#2c5a7a", "#d8c890", "#8aa65a", "#a6b25e", "#4a7a3a", "#3a6040", "#8a8a5a", "#7a7068", "#eeeeee", "#5a7a5a", "#b8b070", "#a8b0a0", "#c8a870"];
+const BIOME_COL = ["#1d3550", "#2c5a7a", "#d8c890", "#8aa65a", "#a6b25e", "#4a7a3a", "#3a6040", "#8a8a5a", "#7a7068", "#bcb8b0", "#5a7a5a", "#b8b070", "#a8b0a0", "#c8a870"];
 const LAYOUT_INFO = { continents: "Two or three great continents divided by seas.", archipelago: "Many islands: a world of fleets.", inland: "One vast land with inland seas.", pangaea: "A single supercontinent.", isles: "A great isle and its neighbours." };
 const START_INFO = {
   free: ["Free Count", "Rule a small independent county. Grow it into a kingdom."],
@@ -158,7 +158,7 @@ function setup(app) {
         h("div.col.grow", {},
           h("label", {}, "Name"), h("input.inp", { value: o.name, oninput: (e) => (o.name = e.target.value) }),
           h("label", {}, "House"), h("input.inp", { value: o.dynasty, oninput: (e) => (o.dynasty = e.target.value) }),
-          h("div.row", { style: { marginTop: "6px" } }, btn("🎲 Reroll", () => { reroll(); drawLeft(); }, { cls: "small" }), btn(o.female ? "♀ Queen" : "♂ King", () => { o.female = !o.female; reroll(); drawLeft(); }, { cls: "small", tip: "Switch the ruler's sex" })))),
+          h("div.row", { style: { marginTop: "6px" } }, btn("🎲 Reroll", () => { reroll(); drawLeft(); }, { cls: "small" }), btn(o.female ? "♀ Lady" : "♂ Lord", () => { o.female = !o.female; reroll(); drawLeft(); }, { cls: "small", tip: "Switch the ruler's sex" })))),
       h("label", {}, "Age: " + o.age), h("input.slider", { type: "range", min: 16, max: 60, value: o.age, oninput: (e) => { o.age = +e.target.value; drawLeft(); } }),
       h("label", {}, "Culture"),
       h("div.choice-grid", {}, cult.map((c) => h("div.choice" + (o.culture === c ? ".on" : ""), { onclick: () => { o.culture = c; reroll(); drawLeft(); } }, CULTURES[c].name))),
