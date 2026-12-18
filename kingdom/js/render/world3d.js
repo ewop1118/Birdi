@@ -439,6 +439,7 @@ export class World3D {
     // nearest towns first, and at most a few new models per update so nothing stalls
     const towns = [...this.objects.towns.values()].map((t) => { const sp = this.townSpots[t.userData.sid]; return [t, Math.hypot(sp.x - cp.x, sp.h - cp.y, sp.y - cp.z)]; }).sort((a, b) => a[1] - b[1]);
     let builds = 0;
+    const t0 = performance.now();
     this._nearTowns = [];
     for (const [t, d] of towns) {
       const u = t.userData;
@@ -448,7 +449,8 @@ export class World3D {
       const lod = d < Q.townLod ? "hi" : "lo";
       if (lod !== u.lod) {
         const ready = lod === "hi" ? u.near : u.far;
-        if (!ready) { if (builds >= 4) { this._lodDirty = true; continue; } builds++; }
+        // one new model per update at least, more only while the update stays under ~6 ms
+        if (!ready) { if (builds >= 4 || (builds && performance.now() - t0 > 6)) { this._lodDirty = true; continue; } builds++; }
         if (lod === "hi") this._townNear(t); else this._townFar(t);
         u.lod = lod;
         if (u.near) u.near.visible = lod === "hi";
