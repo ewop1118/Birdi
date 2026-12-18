@@ -40,7 +40,32 @@ function weather() {
   w.type = t; w.until = G.s.day + rng.int(3, 9);
   w.intensity = rng.range(0.5, 1);
   if (t === "storm") w.wind = Math.max(w.wind, 0.8);
+  // the turning year, in a line of the chronicle: the first snow of each winter
+  const yr = Math.floor(G.s.day / 360);
+  if (t === "snow" && w.firstSnow !== yr && G.s.day > 30) { w.firstSnow = yr; yearLine(FIRST_SNOW); }
   emit("weather");
+}
+const FIRST_SNOW = [
+  (c) => `The first snow of the winter falls on ${c}. By morning the roofs are white and the market is quiet.`,
+  (c) => `Snow over ${c}: the herds are brought down from the high pastures and the woodpiles are counted twice.`,
+  (c) => `Winter comes to ${c} overnight. The well-rope freezes, and the children are out with sledges before the bells ring.`,
+  (c) => `The first snow. In ${c} the old women say it will be a long winter; they say this every year.`,
+];
+const THAW = [
+  (c) => `The thaw: the ice on the river groans and breaks, and the first boats push off from ${c}.`,
+  (c) => `Spring in ${c}. The lanes are mud to the knee, the lambs are in the fields, and everyone is in a better temper.`,
+  (c) => `Snowdrops under the walls of ${c}, and the ploughs go out. The lean months are over.`,
+  (c) => `The roads open again after the winter. Pedlars and news arrive in ${c} on the same day.`,
+];
+const HARVEST = [
+  (c) => `The harvest is in around ${c}. Bonfires on the stubble, and the last sheaf is carried home in a garland.`,
+  (c) => `Swallows gather on the roofs of ${c}, ready to go. The apples are picked and the nights draw in.`,
+  (c) => `Autumn: the beech woods around ${c} turn to copper, and the swine are driven in to fatten on the mast.`,
+];
+function yearLine(list) {
+  const k = PK(); if (!k || k.capital == null) return;
+  const c = ST(k.capital);
+  chron(list[(Math.floor(G.s.day / 360) + k.id) % list.length](c.name), "season", [k.id]);
 }
 
 export function tick() {
@@ -49,6 +74,9 @@ export function tick() {
   s.siegeRequests = []; s.embarkRequests = []; s.landRequests = []; s.capitulations = [];
   s.day++;
   weather();
+  const dy = s.day % 360;
+  if (dy === 0 && s.day > 0) yearLine(THAW);
+  else if (dy === 200) yearLine(HARVEST);
   dailyEconomy();
   dailyRecruitment();
   dailyShipyards();
