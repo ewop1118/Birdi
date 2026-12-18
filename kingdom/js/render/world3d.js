@@ -161,7 +161,13 @@ export class World3D {
     this.townSpots = s.settlements.map((st) => {
       const g = grid(st);
       const h0 = Math.max(0.18, heightAtCell(world, st.x + 0.5, st.y + 0.5));
-      return { x: st.x + 0.5, y: st.y + 0.5, r: g.size * TILE * 0.74 + 0.1, h: h0, sid: st.id };
+      const spot = { x: st.x + 0.5, y: st.y + 0.5, r: g.size * TILE * 0.74 + 0.1, h: h0, sid: st.id, g, tile: TILE };
+      // a dug harbour basin is joined to the open sea by a channel from the basin to the dock
+      if (g.dug && g.dug.length && st.dock) {
+        let bx = 0, bz = 0; for (const i of g.dug) { bx += (i % g.size) - g.size / 2 + 0.5; bz += ((i / g.size) | 0) - g.size / 2 + 0.5; }
+        spot.chan = { x0: spot.x + (bx / g.dug.length) * TILE, z0: spot.y + (bz / g.dug.length) * TILE, x1: st.dock.x + 0.5, z1: st.dock.y + 0.5 };
+      }
+      return spot;
     });
     const Q = this.Q;
     // the road and river networks are worked out first: the terrain carves river beds and
@@ -433,6 +439,7 @@ export class World3D {
     // nearest towns first, and at most a few new models per update so nothing stalls
     const towns = [...this.objects.towns.values()].map((t) => { const sp = this.townSpots[t.userData.sid]; return [t, Math.hypot(sp.x - cp.x, sp.h - cp.y, sp.y - cp.z)]; }).sort((a, b) => a[1] - b[1]);
     let builds = 0;
+    const t0 = performance.now();
     this._nearTowns = [];
     for (const [t, d] of towns) {
       const u = t.userData;
@@ -442,7 +449,8 @@ export class World3D {
       const lod = d < Q.townLod ? "hi" : "lo";
       if (lod !== u.lod) {
         const ready = lod === "hi" ? u.near : u.far;
-        if (!ready) { if (builds >= 4) { this._lodDirty = true; continue; } builds++; }
+        // one new model per update at least, more only while the update stays under ~6 ms
+        if (!ready) { if (builds >= 4 || (builds && performance.now() - t0 > 6)) { this._lodDirty = true; continue; } builds++; }
         if (lod === "hi") this._townNear(t); else this._townFar(t);
         u.lod = lod;
         if (u.near) u.near.visible = lod === "hi";
@@ -669,7 +677,9 @@ export class World3D {
     const capital = !!k && k.capital === st.id;
     let power = 0;
     if (capital) for (const o of G.s.settlements) if (ctrl(o) === k.id) power++;
-    return { season: seasonIdx(G.s.day), capital, minor: !!(k && k.minor), power };
+    // how far below the town's ground the sea lies, in plan units: the quays reach down to it
+    const sp = this.townSpots && this.townSpots[st.id];
+    return { season: seasonIdx(G.s.day), capital, minor: !!(k && k.minor), power, seaDrop: sp ? sp.h / TILE : 0.6 };
   }
   _townNear(grp) {
     if (grp.userData.near) return grp.userData.near;
@@ -680,6 +690,20 @@ export class World3D {
     inner.scale.setScalar(TILE);
     grp.add(inner);
     if (t.geo) { const m = new THREE.Mesh(t.geo, this.townMat); m.castShadow = !!this.Q.shadow; m.receiveShadow = !!this.Q.shadow; inner.add(m); grp.userData.main = m; }
+    // a dug harbour basin is filled with the sea's own water, a hair above sea level so the
+    // coarser terrain of low quality settings never shows through it
+    const g = t.grid;
+    if (g && g.dug && g.dug.length && this.water) {
+      const pos = [], half = g.size / 2, y = -(this.townSpots[st.id].h - 0.03) / TILE;
+      for (const i of g.dug) {
+        const x = (i % g.size) - half, z = ((i / g.size) | 0) - half;
+        pos.push(x, y, z, x, y, z + 1, x + 1, y, z, x + 1, y, z, x, y, z + 1, x + 1, y, z + 1);
+      }
+      const bg = new THREE.BufferGeometry();
+      bg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      bg.computeVertexNormals();
+      inner.add(new THREE.Mesh(bg, this.water.mesh.material));
+    }
     if (t.win) inner.add(new THREE.Mesh(t.win, this.winMat));
     if (t.glow) inner.add(new THREE.Mesh(t.glow, this.glowMat));
     if (t.scaf) { const m = new THREE.Mesh(t.scaf, this.scafMat); m.castShadow = true; inner.add(m); }
@@ -984,7 +1008,9 @@ export class World3D {
     this.sky.u.uStorm.value += (storm - this.sky.u.uStorm.value) * Math.min(1, dt);
     const st = this.sky.u.uStorm.value;
     const light = new THREE.Vector3().copy(night > 0.5 ? sunDir.clone().negate() : sunDir);
-    if (light.y < 0.08) light.y = 0.08;
+    // the moon rides high, so its shadows stay short and the streets stay readable by night
+    const minY = 0.08 + night * 0.9;
+    if (light.y < minY) light.y = minY;
     const t = new THREE.Vector3(this.cam.x, 0, this.cam.z);
     const span = clamp(this.cam.dist * 0.9, 12, this.Q.shadowSpan || 90);
     this.sun.position.copy(t).addScaledVector(light.normalize(), 120);
@@ -1003,6 +1029,9 @@ export class World3D {
     this.sun.intensity = (2.6 * (1 - night) + 1.05 * night) * (1 - st * 0.4) + this.weather.flash * 4;
     this.hemi.intensity = (0.62 * (1 - night) + 0.46 * night) * (1 - st * 0.15) + this.weather.flash * 1.5;
     this.hemi.color.setRGB(0.75 - night * 0.35, 0.84 - night * 0.32, 1.0 - night * 0.15).lerp(new THREE.Color(0.98, 0.8, 0.6), golden * 0.4).lerp(new THREE.Color(0.72, 0.82, 1.0), morning * 0.3);
+    // by night the walls take the blue of the sky and the glow of the streets, not black
+    this.hemi.groundColor.setRGB(0.35 - night * 0.1, 0.29 - night * 0.04, 0.19 + night * 0.12);
+    this.fill.intensity = 0.25 + night * 0.45;
     this.fill.position.copy(t).add(new THREE.Vector3(-sunDir.x, 0.6, -sunDir.z).multiplyScalar(50));
     this.fill.target = this.sun.target;
     // fog follows weather and zoom

@@ -18,6 +18,20 @@ const BIOME_COL = {
   [B.MARSH]: [82, 102, 72], [B.STEPPE]: [158, 150, 92], [B.TUNDRA]: [156, 160, 146], [B.ARID]: [178, 156, 108],
 };
 
+const smooth01 = (v) => { const f = clamp(v, 0, 1); return f * f * (3 - 2 * f); };
+/* How wet the town plan is at a world point: 0 on land tiles, 1 on water, blended between tile
+   centres; -1 outside the plan. */
+function planWet(t, wx, wz, outside = false) {
+  const g = t.g, S = g.size, half = S / 2, T = t.tile;
+  let gx = (wx - t.x) / T + half - 0.5, gz = (wz - t.y) / T + half - 0.5;
+  if (gx < -0.5 || gz < -0.5 || gx > S - 0.5 || gz > S - 0.5) {
+    if (!outside) return -1;
+    gx = clamp(gx, 0, S - 1); gz = clamp(gz, 0, S - 1); // the nearest edge of the plan
+  }
+  const x0 = Math.floor(gx), z0 = Math.floor(gz), fx = gx - x0, fz = gz - z0;
+  const at = (x, z) => { x = clamp(x, 0, S - 1); z = clamp(z, 0, S - 1); return g.tiles[z * S + x] === 1 ? 1 : 0; };
+  return (at(x0, z0) * (1 - fx) + at(x0 + 1, z0) * fx) * (1 - fz) + (at(x0, z0 + 1) * (1 - fx) + at(x0 + 1, z0 + 1) * fx) * fz;
+}
 export function buildTerrain(world, townSpots, opts = {}) {
   const res = opts.res || RES, TEX_SCALE = opts.texScale || 4, low = !!opts.low;
   const nz = makeNoise(world.seed ^ 0x51ed);
@@ -55,9 +69,26 @@ export function buildTerrain(world, townSpots, opts = {}) {
     for (const t of townSpots) {
       if (Math.abs(wx - t.x) > t.r + 1.2 || Math.abs(wz - t.y) > t.r + 1.2) continue;
       const d = Math.hypot(wx - t.x, wz - t.y);
-      if (d < t.r + 1.2 && y > -0.05) {
+      const wet = t.g ? planWet(t, wx, wz) : -1;
+      if (wet >= 0) {
+        // inside the town plan the ground follows the plan exactly: a level plateau for the town,
+        // water (sea, lake or a dug harbour) where the plan has water, with a soft shore between
+        const f = smooth01((wet - 0.15) / 0.3); // the quays at the water's edge hide the bank
+        y = t.h + (Math.min(y, -0.28) - t.h) * f;
+      } else if (d < t.r + 1.2 && y > -0.05) {
+        // round the plan the land eases down to its natural level; beyond a dug harbour the water
+        // carries on outwards instead, so the basin opens to the sea rather than being walled in
         const f = clamp(1 - (d - t.r) / 1.2, 0, 1);
-        y = y + (t.h - y) * (f * f * (3 - 2 * f));
+        const edgeWet = t.g.dug ? planWet(t, wx, wz, true) : 0;
+        const lift = t.h + (Math.min(y, -0.28) - t.h) * smooth01((edgeWet - 0.15) / 0.3);
+        y = y + (lift - y) * (f * f * (3 - 2 * f));
+      }
+      // a dug harbour's channel out to the open sea
+      if (t.chan) {
+        const c = t.chan, vx = c.x1 - c.x0, vz = c.z1 - c.z0, L2 = vx * vx + vz * vz || 1;
+        const u = clamp(((wx - c.x0) * vx + (wz - c.z0) * vz) / L2, 0, 1);
+        const dd = Math.hypot(wx - (c.x0 + vx * u), wz - (c.z0 + vz * u));
+        if (dd < 0.55) y = Math.min(y, y + (-0.28 - y) * smooth01((0.55 - dd) / 0.25));
       }
     }
     // shoreline: push the edge of the sea slightly down so beaches meet the water cleanly

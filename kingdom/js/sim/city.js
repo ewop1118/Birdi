@@ -6,29 +6,49 @@
 import { BUILDINGS } from "../data/defs.js";
 import { RNG } from "../core/util.js";
 import { G, K } from "./state.js";
+import { heightAt } from "../world/worldgen.js";
 
 export const T_LAND = 0, T_WATER = 1, T_RIVER = 2;
 const PERIM = new Set(["walls", "tower", "gatehouse"]);
 export const isPerimeter = (t) => PERIM.has(t);
 
 const gridCache = new Map();
+/* Size of one town-plan tile in world cells (the renderers draw towns at this scale). */
+export const TOWN_TILE = 0.28;
+/* Is the world wet (sea or lake) at this point? Points are in world units, where cell (x, y)
+   spans [x, x+1). Uses the same height data the terrain is drawn from. */
+export function worldWet(w, wx, wz) {
+  if (!w || !w.h) return false;
+  if (heightAt(w, wx - 0.5, wz - 0.5) < 0.0) return true;
+  const cx = Math.floor(wx), cz = Math.floor(wz);
+  if (cx < 0 || cz < 0 || cx >= w.W || cz >= w.H) return true;
+  return !!(w.lake && w.lake[cz * w.W + cx]);
+}
+/* The town plan. Its water is read from the real world: wherever the sea or a lake reaches into
+   the town's footprint the tiles are water, so nothing is ever built on them. A coastal town whose
+   shore lies just beyond its plan gets a dug harbour basin on the side facing the sea, which the
+   map carves into the land and joins to open water. */
 export function grid(st) {
   let g = gridCache.get(st.id);
-  if (g && g.seed === G.s.seed) return g;
-  const size = st.type === "city" ? 16 : st.type === "castle" ? 12 : 12;
+  if (g && g.seed === G.s.seed && g.w === G.world) return g;
+  const size = st.type === "city" ? 16 : 12;
   const tiles = new Uint8Array(size * size);
   const rng = new RNG(G.s.seed * 31 + st.id * 977);
-  let waterDir = null;
-  if (st.coastal && st.dock) {
-    const dx = st.dock.x - st.x, dy = st.dock.y - st.y;
-    waterDir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "E" : "W") : (dy > 0 ? "S" : "N");
-    const depth = 3;
-    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-      const wob = Math.round(Math.sin((waterDir === "N" || waterDir === "S" ? x : y) * 0.9 + st.id) * 0.8);
-      const d = waterDir === "E" ? size - 1 - x : waterDir === "W" ? x : waterDir === "S" ? size - 1 - y : y;
-      if (d < depth + wob) tiles[y * size + x] = T_WATER;
-    }
-  }
+  const w = G.world, half = size / 2;
+  const wpos = (x, y) => [st.x + 0.5 + (x - half + 0.5) * TOWN_TILE, st.y + 0.5 + (y - half + 0.5) * TOWN_TILE];
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { const [wx, wz] = wpos(x, y); if (worldWet(w, wx, wz)) tiles[y * size + x] = T_WATER; }
+  // keep only water that reaches the edge of the plan (a puddle-sized dip inside town is dry land)
+  const seen = new Uint8Array(size * size), stack = [];
+  for (let k = 0; k < size; k++) for (const [x, y] of [[k, 0], [k, size - 1], [0, k], [size - 1, k]]) { const i = y * size + x; if (tiles[i] === T_WATER && !seen[i]) { seen[i] = 1; stack.push(i); } }
+  while (stack.length) { const i = stack.pop(), x = i % size, y = (i / size) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= size || ny >= size) continue; const j = ny * size + nx; if (tiles[j] === T_WATER && !seen[j]) { seen[j] = 1; stack.push(j); } } }
+  for (let i = 0; i < tiles.length; i++) if (tiles[i] === T_WATER && !seen[i]) tiles[i] = T_LAND;
+  // the side the sea lies on: from the water in the plan, or else from the dock
+  let waterDir = null, dug = null;
+  const shoreTiles = () => { let n = 0; for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (tiles[y * size + x] === T_LAND && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < size && ny < size && tiles[ny * size + nx] === T_WATER; })) n++; return n; };
+  let sx = 0, sy = 0, sn = 0;
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (tiles[y * size + x] === T_WATER) { sx += x - half + 0.5; sy += y - half + 0.5; sn++; }
+  if (sn) waterDir = Math.abs(sx) > Math.abs(sy) ? (sx > 0 ? "E" : "W") : (sy > 0 ? "S" : "N");
+  else if (st.coastal && st.dock) { const dx = st.dock.x - st.x, dy = st.dock.y - st.y; waterDir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "E" : "W") : (dy > 0 ? "S" : "N"); }
   let riverAxis = null;
   if (st.onRiver) {
     // a river crosses the town plan, flowing towards the coast if there is one
@@ -40,13 +60,28 @@ export function grid(st) {
       if (x >= 0 && y >= 0 && x < size && y < size && tiles[y * size + x] === T_LAND) tiles[y * size + x] = T_RIVER;
     }
   }
-  // the plaza: nearest land tile to the centre
-  let cx = size >> 1, cy = size >> 1;
-  outer: for (let r = 0; r < size; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
-    const x = (size >> 1) + dx, y = (size >> 1) + dy;
-    if (x >= 1 && y >= 1 && x < size - 1 && y < size - 1 && tiles[y * size + x] === T_LAND) { cx = x; cy = y; break outer; }
+  if (st.coastal && waterDir && shoreTiles() < 4) {
+    // a harbour basin dug from the edge of the plan towards the sea
+    dug = [];
+    const along = waterDir === "N" || waterDir === "S";
+    for (let k = 3; k < size - 3; k++) for (let d = 0; d < 3; d++) {
+      const x = along ? k : waterDir === "E" ? size - 1 - d : d, y = along ? (waterDir === "S" ? size - 1 - d : d) : k;
+      const i = y * size + x;
+      if (tiles[i] !== T_WATER) { tiles[i] = T_WATER; dug.push(i); }
+    }
   }
-  g = { seed: G.s.seed, size, tiles, waterDir, riverAxis, cx, cy };
+  // the plaza: the land tile nearest the centre that has dry ground all round it
+  let cx = size >> 1, cy = size >> 1;
+  const dryAround = (x, y) => { for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (tiles[(y + b) * size + x + a] !== T_LAND) return false; return true; };
+  let found = false;
+  for (const strict of [true, false]) {
+    outer: for (let r = 0; r < size; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const x = (size >> 1) + dx, y = (size >> 1) + dy;
+      if (x >= 1 && y >= 1 && x < size - 1 && y < size - 1 && tiles[y * size + x] === T_LAND && (!strict || dryAround(x, y))) { cx = x; cy = y; found = true; break outer; }
+    }
+    if (found) break;
+  }
+  g = { seed: G.s.seed, w: G.world, size, tiles, waterDir, riverAxis, cx, cy, dug };
   gridCache.set(st.id, g);
   return g;
 }
@@ -159,6 +194,40 @@ export function autoSpot(st, t) {
     }
   }
   return null;
+}
+
+/* Post-generation check of a town plan, also run on every load: a building standing on water,
+   on the river without being a bridge, on the town square or off the plan is moved to the nearest
+   valid spot (roads and bridges are simply lifted). Returns how many were moved. Saves made before
+   town plans followed the real coastline are repaired this way. */
+export function repairTown(st) {
+  const g = grid(st);
+  let moved = 0;
+  const bad = (b) => {
+    const d = BUILDINGS[b.t];
+    if (!d || isPerimeter(b.t) || b.x < 0) return false;
+    const sz = d.size || 1;
+    for (let y = b.y; y < b.y + sz; y++) for (let x = b.x; x < b.x + sz; x++) {
+      const t = tileAt(st, x, y);
+      if (t < 0 || t === T_WATER || (t === T_RIVER) !== !!d.river) return true;
+      if (!d.isRoad && !d.river && x === g.cx && y === g.cy) return true;
+    }
+    return false;
+  };
+  for (const b of [...st.b]) {
+    if (!bad(b)) continue;
+    moved++;
+    const i = st.b.indexOf(b);
+    st.b.splice(i, 1);
+    const d = BUILDINGS[b.t];
+    if (d.isRoad || d.river) continue;
+    const spot = autoSpot(st, b.t);
+    if (spot && spot.road) st.b.push({ t: "road", x: spot.road.x, y: spot.road.y, lvl: 1, prog: 0 });
+    // with nowhere left on the plan, the building stands out in the fields beyond it
+    if (spot) { b.x = spot.x; b.y = spot.y; } else { b.x = -1; b.y = -1; }
+    st.b.push(b);
+  }
+  return moved;
 }
 
 /* Initial town plan: roads in a cross from the plaza, then buildings around them. */
