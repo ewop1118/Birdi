@@ -3,7 +3,7 @@
    province graph, independent counties, cultures, names, coats of arms, dynasties and nobles,
    starting towns, garrisons, armies and fleets, corsairs, and the player's chosen start. */
 import { RNG, clamp, setUid } from "../core/util.js";
-import { generateWorld, W, idx } from "../world/worldgen.js";
+import { generateWorld, GEN_VERSION, W, idx } from "../world/worldgen.js";
 import { CULTURES, CULTURE_IDS, placeName, TINCTURES, METALS, COLOURS, DIVISIONS, CHARGES } from "../data/names.js";
 import { RES, RES_INFO } from "../data/defs.js";
 import { G, K, ST, CH } from "./state.js";
@@ -285,8 +285,9 @@ export function fleetName(kid) {
 
 /* ---------- Public: new game ---------- */
 export function newGame(o) {
-  const world = generateWorld(o.seed, o.layout);
+  const world = generateWorld(o.seed, o.layout, { version: o.genVersion });
   const s = buildPolitics(world, o.seed);
+  s.genV = o.genVersion || GEN_VERSION;
   const rng = G.rng;
   s.difficulty = o.difficulty || "normal";
   s.startType = o.startType || "free";

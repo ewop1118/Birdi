@@ -272,6 +272,30 @@ export function buildTown(st, opts = {}) {
     const t = g.tiles[y * g.size + x];
     if (t === T_LAND && st.b.some((b) => b.x === x && b.y === y)) m.plane(tx(x), 0.004, tx(y), 1.0, 1.0, mixHex(DIRT, 0x7a8a4a, 0.25 + rng.next() * 0.2));
   }
+  // the waterfront: every dry tile at the water's edge is a quay, a stone (or, in a village, a
+  // timber) block reaching down to the water, so the town ends in a clean seawall whatever the
+  // detail of the land around it
+  {
+    const S = g.size, drop = opts.seaDrop ?? 0.45, stone = st.type !== "village";
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      if (g.tiles[y * S + x] !== T_LAND) continue;
+      let edge = 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < S && ny < S && g.tiles[ny * S + nx] === T_WATER) edge++; }
+      if (!edge) continue;
+      m.box(tx(x), -drop - 0.2, tx(y), 1.0, drop + 0.2 + 0.012, 1.0, stone ? mixHex(STONE, PAVE, 0.4) : WOOD_L);
+      if (stone) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= S || ny >= S || g.tiles[ny * S + nx] !== T_WATER) continue;
+        // a low parapet and mooring bollards along the quay's edge
+        m.box(tx(x) + dx * 0.46, 0, tx(y) + dy * 0.46, dx ? 0.08 : 1.0, 0.06, dy ? 0.08 : 1.0, STONE_D);
+        if ((x + y) % 2) m.cyl(tx(x) + dx * 0.36 + dy * 0.2, 0, tx(y) + dy * 0.36 + dx * 0.2, 0.035, 0.08, STONE_D, 6);
+      } else for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= S || ny >= S || g.tiles[ny * S + nx] !== T_WATER) continue;
+        for (const s2 of [-0.35, 0.35]) m.cyl(tx(x) + dx * 0.48 + dy * s2, -drop - 0.2, tx(y) + dy * 0.48 + dx * s2, 0.035, drop + 0.28, WOOD, 5);
+      }
+    }
+  }
   // the plaza
   m.plane(tx(g.cx), 0.01, tx(g.cy), 1.0, 1.0, PAVE);
   if (st.type !== "village") m.cyl(tx(g.cx), 0, tx(g.cy), 0.14, 0.12, STONE, 10).cyl(tx(g.cx), 0.12, tx(g.cy), 0.08, 0.04, 0x4a7aa0, 10);
@@ -294,6 +318,18 @@ export function buildTown(st, opts = {}) {
       scaf.box(cx + 0.25, 0, cz + 0.25, 0.14, 0.08, 0.14, 0xb8b0a0).box(cx - 0.3, 0, cz + 0.3, 0.2, 0.05, 0.08, WOOD_L);
       continue;
     }
+    if (d.coast) {
+      // quays and piers face the water this building actually stands beside
+      const gw = extra.wx, gz2 = extra.wz;
+      for (const [dx, dy] of [[gw, gz2], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        if (!dx && !dy) continue;
+        const nx = b.x + (dx > 0 ? sz : dx < 0 ? -1 : 0), ny = b.y + (dy > 0 ? sz : dy < 0 ? -1 : 0);
+        if (nx >= 0 && ny >= 0 && nx < g.size && ny < g.size && g.tiles[ny * g.size + nx] === T_WATER) { extra.wx = dx; extra.wz = dy; break; }
+      }
+      fn(m, win, glow, cx, cz, b.lvl, P, rng, season, extra);
+      extra.wx = gw; extra.wz = gz2;
+      continue;
+    }
     fn(m, win, glow, cx, cz, b.lvl, P, rng, season, extra);
   }
   // ---- the life between the great buildings (on the map, and in the city view of a town that is
@@ -308,31 +344,58 @@ export function buildTown(st, opts = {}) {
     const H = walls === 1 ? 0.45 : walls === 2 ? 0.75 : 1.05;
     const mat = walls === 1 ? WOOD : STONE;
     const thick = walls === 1 ? 0.1 : 0.22;
-    const sides = [["N", 0, -R, 0], ["S", 0, R, 0], ["W", -R, 0, Math.PI / 2], ["E", R, 0, Math.PI / 2]];
-    for (const [dir, x, z, ry] of sides) {
-      if (dir === g.waterDir) continue;
-      const gapAt = 0; // gate in the middle of each landward side
-      const segs = [[-R, gapAt - 0.4], [gapAt + 0.4, R]];
-      for (const [a, b2] of segs) {
-        const mid = (a + b2) / 2, len = b2 - a;
-        const px = ry ? x : mid, pz = ry ? mid : z;
-        if (walls === 1) { for (let t = a; t < b2; t += 0.12) m.cyl(ry ? x : t + 0.06, 0, ry ? t + 0.06 : z, 0.055, H + (rng.next() * 0.06), WOOD, 5); }
-        else { m.box(px, 0, pz, ry ? thick : len, H, ry ? len : thick, mat, 0, 0.03); m.merlons(px, H, pz, len, ry ? Math.PI / 2 : 0, thick * 0.5, 0.09, mat); }
+    // the walls follow the dry land of the plan: along each side they run over land tiles only,
+    // stopping at the water's edge in a waterfront tower, with the gate on dry ground
+    const S = g.size;
+    const landAt = (x, y) => x >= 0 && y >= 0 && x < S && y < S && g.tiles[y * S + x] !== T_WATER;
+    const sides = [["N", 0, -R, 0, (k) => [k, 0]], ["S", 0, R, 0, (k) => [k, S - 1]], ["W", -R, 0, Math.PI / 2, (k) => [0, k]], ["E", R, 0, Math.PI / 2, (k) => [S - 1, k]]];
+    const ends = [];
+    for (const [, x, z, ry, tileOf] of sides) {
+      // runs of consecutive land tiles along this side
+      const runs = [];
+      let a0 = -1;
+      for (let k = 0; k <= S; k++) {
+        const land = k < S && landAt(...tileOf(k)) && g.tiles[tileOf(k)[1] * S + tileOf(k)[0]] !== T_RIVER;
+        if (land && a0 < 0) a0 = k;
+        if (!land && a0 >= 0) { runs.push([a0, k - 1]); a0 = -1; }
       }
-      // gate
-      const gx = ry ? x : 0, gz = ry ? 0 : z;
-      if (gate || walls >= 2) {
-        for (const s2 of [-1, 1]) roundTower(m, win, gx + (ry ? 0 : s2 * 0.45), gz + (ry ? s2 * 0.45 : 0), 0.2, H + 0.35, P.pick(P.roof), STONE, false);
-        m.box(gx, H * 0.55, gz, ry ? thick + 0.08 : 0.8, H * 0.45 + 0.1, ry ? 0.8 : thick + 0.08, STONE);
-        if (gate) m.box(gx, H + 0.1, gz, ry ? 0.5 : 0.9, 0.35, ry ? 0.9 : 0.5, STONE_D).gable(gx, H + 0.45, gz, ry ? 0.5 : 0.9, 0.3, ry ? 0.9 : 0.5, P.pick(P.roof), ry ? Math.PI / 2 : 0);
-      } else for (const s2 of [-1, 1]) m.box(gx + (ry ? 0 : s2 * 0.42), 0, gz + (ry ? s2 * 0.42 : 0), 0.14, H + 0.2, 0.14, mat);
+      // the gate: in the run through the middle of the side, or else the longest run
+      const midK = (S >> 1) - 1;
+      let gateRun = runs.find(([p, q]) => p <= midK && q >= midK + 1);
+      if (!gateRun) gateRun = runs.filter(([p, q]) => q - p >= 3).sort((u, v) => (v[1] - v[0]) - (u[1] - u[0]))[0];
+      for (const run of runs) {
+        const a = Math.max(-R, run[0] - half), b2 = Math.min(R, run[1] + 1 - half);
+        if (b2 - a < 0.3) continue;
+        const gk = run === gateRun ? (run[0] <= midK && run[1] >= midK + 1 ? 0 : (run[0] + run[1] + 1) / 2 - half) : null;
+        const segs = gk == null ? [[a, b2]] : [[a, gk - 0.4], [gk + 0.4, b2]];
+        for (const [sa, sb] of segs) {
+          if (sb - sa < 0.05) continue;
+          const mid = (sa + sb) / 2, len = sb - sa;
+          const px = ry ? x : mid, pz = ry ? mid : z;
+          if (walls === 1) { for (let t = sa; t < sb; t += 0.12) m.cyl(ry ? x : t + 0.06, 0, ry ? t + 0.06 : z, 0.055, H + (rng.next() * 0.06), WOOD, 5); }
+          else { m.box(px, 0, pz, ry ? thick : len, H, ry ? len : thick, mat, 0, 0.03); m.merlons(px, H, pz, len, ry ? Math.PI / 2 : 0, thick * 0.5, 0.09, mat); }
+        }
+        // where the wall meets water (not a corner of the plan), it ends in a tower on the shore
+        for (const [e, k] of [[a, run[0]], [b2, run[1]]]) if (k !== 0 && k !== S - 1) ends.push([ry ? x : e, ry ? e : z]);
+        if (gk == null) continue;
+        const gx = ry ? x : gk, gz = ry ? gk : z;
+        if (gate || walls >= 2) {
+          for (const s2 of [-1, 1]) roundTower(m, win, gx + (ry ? 0 : s2 * 0.45), gz + (ry ? s2 * 0.45 : 0), 0.2, H + 0.35, P.pick(P.roof), STONE, false);
+          m.box(gx, H * 0.55, gz, ry ? thick + 0.08 : 0.8, H * 0.45 + 0.1, ry ? 0.8 : thick + 0.08, STONE);
+          if (gate) m.box(gx, H + 0.1, gz, ry ? 0.5 : 0.9, 0.35, ry ? 0.9 : 0.5, STONE_D).gable(gx, H + 0.45, gz, ry ? 0.5 : 0.9, 0.3, ry ? 0.9 : 0.5, P.pick(P.roof), ry ? Math.PI / 2 : 0);
+        } else for (const s2 of [-1, 1]) m.box(gx + (ry ? 0 : s2 * 0.42), 0, gz + (ry ? s2 * 0.42 : 0), 0.14, H + 0.2, 0.14, mat);
+      }
     }
-    // corner towers
-    const corners = [[-R, -R], [R, -R], [-R, R], [R, R]];
-    corners.forEach(([x, z], i) => {
-      const nearWater = g.waterDir && ((g.waterDir === "E" && x > 0) || (g.waterDir === "W" && x < 0) || (g.waterDir === "S" && z > 0) || (g.waterDir === "N" && z < 0));
+    for (const [x, z] of ends) {
+      if (walls === 1) m.box(x, 0, z, 0.26, H + 0.25, 0.26, WOOD);
+      else roundTower(m, win, x, z, 0.24, H + 0.4, P.pick(P.roof), STONE, true);
+    }
+    // corner towers, where the corner of the plan is dry land
+    const corners = [[-R, -R, 0, 0], [R, -R, S - 1, 0], [-R, R, 0, S - 1], [R, R, S - 1, S - 1]];
+    corners.forEach(([x, z, cx2, cy2], i) => {
+      if (!landAt(cx2, cy2)) return;
       if (walls === 1) m.box(x, 0, z, 0.3, H + 0.35, 0.3, WOOD).box(x, H + 0.35, z, 0.38, 0.05, 0.38, WOOD_L);
-      else roundTower(m, win, x, z, 0.28, H + 0.45 + (i < towers ? 0.3 : 0), P.pick(P.roof), STONE, i < towers || nearWater);
+      else roundTower(m, win, x, z, 0.28, H + 0.45 + (i < towers ? 0.3 : 0), P.pick(P.roof), STONE, i < towers);
     });
     // extra towers along the walls
     for (let i = 4; i < towers + 4 && i < 8; i++) { const [x, z] = [[0, -R], [0, R], [-R, 0], [R, 0]][i - 4]; void x; void z; }

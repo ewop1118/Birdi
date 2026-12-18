@@ -4,7 +4,7 @@
 import { G } from "./state.js";
 import { RNG, getUid, setUid } from "../core/util.js";
 import { generateWorld } from "../world/worldgen.js";
-import { clearGridCache } from "./city.js";
+import { clearGridCache, repairTown } from "./city.js";
 import { ensureAdventure } from "./poi.js";
 import { initExplore, packExplored } from "./explore.js";
 
@@ -33,12 +33,13 @@ export function load(slot) {
   const raw = store.getItem(PREFIX + "slot:" + slot);
   if (!raw) return "No save in that slot";
   const s = JSON.parse(raw);
-  G.world = generateWorld(s.seed, s.layout);
+  G.world = generateWorld(s.seed, s.layout, { version: s.genV || 1 });
   G.s = s;
   G.rng = new RNG(1);
   G.rng.s = s.rngState;
   setUid(s.uid || 1);
   clearGridCache();
+  for (const st of s.settlements) repairTown(st);
   // saves from before exploration existed get their sites and a fresh map of what is known
   ensureAdventure();
   initExplore(!s.exploredPack);

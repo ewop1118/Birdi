@@ -30,7 +30,11 @@ export const inb = (x, y) => x >= 0 && y >= 0 && x < W && y < H;
 const N8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
 const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
-export function generateWorld(seed, layoutId = "continents") {
+/* Settlement placement rules by version. Saves rebuild the world from the seed, so an old save keeps
+   the placement it was made with; new games use the current rules. */
+export const GEN_VERSION = 2;
+export function generateWorld(seed, layoutId = "continents", opts = {}) {
+  const genV = opts.version || GEN_VERSION;
   const L = LAYOUTS[layoutId] || LAYOUTS.continents;
   const rng = new RNG(seed);
   const nz = makeNoise(seed ^ 0x9e3779b9), nz2 = makeNoise(seed ^ 0x85ebca6b), nz3 = makeNoise(seed ^ 0xc2b2ae35);
@@ -161,6 +165,32 @@ export function generateWorld(seed, layoutId = "continents") {
   const world = { seed, layout: layoutId, W, H, h, temp, moist, river, biome, ocean, coast, down, road: new Uint8Array(N), bridge: new Uint8Array(N), prov: new Int16Array(N).fill(-1) };
 
   /* --- 5. Settlements --- */
+  /* A site must hold a whole town, not just its centre. The footprint is the plan of the largest
+     town (16 tiles of 0.28 cells), sampled on an 8×8 grid: the core must be dry, most of it must be
+     dry land (the rest can be the harbour's water), and it must not be a cliff or mountainside. */
+  const FOOT = 16 * 0.28, fpCache = new Map();
+  const footprint = (x, y) => {
+    const key = y * W + x;
+    if (fpCache.has(key)) return fpCache.get(key);
+    let dry = 0, coreWet = 0, lo = 1e9, hi = -1e9, steep = 0;
+    for (let b = 0; b < 8; b++) for (let a = 0; a < 8; a++) {
+      const fx = x + (a + 0.5) / 8 * FOOT - FOOT / 2, fy = y + (b + 0.5) / 8 * FOOT - FOOT / 2;
+      const v = heightAt(world, fx, fy);
+      const core = a >= 2 && a <= 5 && b >= 2 && b <= 5;
+      if (v >= 0.02) { dry++; if (v < lo) lo = v; if (v > hi) hi = v; } else if (core) coreWet++;
+      const cb = biome[idx(clamp(Math.round(fx), 0, W - 1), clamp(Math.round(fy), 0, H - 1))];
+      if (cb === B.MOUNTAIN || cb === B.PEAK) steep++;
+    }
+    const r = { dry: dry / 64, coreWet, relief: hi - lo, steep: steep / 64 };
+    fpCache.set(key, r);
+    return r;
+  };
+  const fits = (x, y, relaxed) => {
+    if (genV < 2) return true;
+    const f = footprint(x, y);
+    if (f.coreWet) return false;
+    return relaxed ? f.dry >= 0.5 : f.dry >= 0.72 && f.relief < 2.2 && f.steep < 0.3;
+  };
   const cand = [];
   for (let y = 4; y < H - 4; y++) for (let x = 4; x < W - 4; x++) {
     const i = idx(x, y), b = biome[i];
@@ -168,6 +198,11 @@ export function generateWorld(seed, layoutId = "continents") {
     let s = FERT[b] + (river[i] ? 0.6 + river[i] * 0.15 : 0) + (coast[i] === 1 ? 0.7 : coast[i] === 2 ? 0.25 : 0) + rng.next() * 0.55;
     if (b === B.HILLS) s += 0.35;
     if (seaDist[i] > 0 && seaDist[i] < 3 && !coast[i]) s -= 0.3;
+    if (genV >= 2 && seaDist[i] < 5) {
+      // a natural harbour: the shore runs along the edge of the town's footprint
+      const f = footprint(x, y), wet = 1 - f.dry;
+      if (!f.coreWet && wet >= 0.06 && wet <= 0.28) s += 0.6;
+    }
     cand.push([s, x, y]);
   }
   cand.sort((a, b) => b[0] - a[0]);
@@ -179,7 +214,7 @@ export function generateWorld(seed, layoutId = "continents") {
     if (sites.length >= target) break;
     let ok = true;
     for (const t of sites) { const dx = t.x - x, dy = t.y - y; if (dx * dx + dy * dy < minD * minD) { ok = false; break; } }
-    if (ok) sites.push({ x, y, score: s });
+    if (ok && fits(x, y)) sites.push({ x, y, score: s });
   }
   // every island of decent size gets at least one site (island kingdoms and outposts)
   const mass = new Int32Array(N).fill(-1), massSize = [];
@@ -194,13 +229,16 @@ export function generateWorld(seed, layoutId = "continents") {
     massSize.push(n);
   }
   const hasSite = new Set(sites.map((s) => mass[idx(s.x, s.y)]));
-  for (const [s, x, y] of cand) {
+  // islands: the best site that holds a whole town; failing that, the best with half of it dry
+  // (the plan keeps its buildings to the dry part); failing that, the best centre on the island
+  for (const relax of [0, 1, 2]) for (const [s, x, y] of cand) {
     const m = mass[idx(x, y)];
     if (hasSite.has(m) || massSize[m] < 90) continue;
+    if (relax < 2 && !fits(x, y, relax === 1)) continue;
     hasSite.add(m); sites.push({ x, y, score: s });
     if (massSize[m] > 380) {
       // a second site on bigger islands, far from the first
-      const far = cand.filter(([, x2, y2]) => mass[idx(x2, y2)] === m && Math.hypot(x2 - x, y2 - y) > minD * 1.3)[0];
+      const far = cand.filter(([, x2, y2]) => mass[idx(x2, y2)] === m && Math.hypot(x2 - x, y2 - y) > minD * 1.3 && fits(x2, y2, relax > 0))[0];
       if (far) sites.push({ x: far[1], y: far[2], score: far[0] });
     }
   }

@@ -161,7 +161,13 @@ export class World3D {
     this.townSpots = s.settlements.map((st) => {
       const g = grid(st);
       const h0 = Math.max(0.18, heightAtCell(world, st.x + 0.5, st.y + 0.5));
-      return { x: st.x + 0.5, y: st.y + 0.5, r: g.size * TILE * 0.74 + 0.1, h: h0, sid: st.id };
+      const spot = { x: st.x + 0.5, y: st.y + 0.5, r: g.size * TILE * 0.74 + 0.1, h: h0, sid: st.id, g, tile: TILE };
+      // a dug harbour basin is joined to the open sea by a channel from the basin to the dock
+      if (g.dug && g.dug.length && st.dock) {
+        let bx = 0, bz = 0; for (const i of g.dug) { bx += (i % g.size) - g.size / 2 + 0.5; bz += ((i / g.size) | 0) - g.size / 2 + 0.5; }
+        spot.chan = { x0: spot.x + (bx / g.dug.length) * TILE, z0: spot.y + (bz / g.dug.length) * TILE, x1: st.dock.x + 0.5, z1: st.dock.y + 0.5 };
+      }
+      return spot;
     });
     const Q = this.Q;
     // the road and river networks are worked out first: the terrain carves river beds and
@@ -669,7 +675,9 @@ export class World3D {
     const capital = !!k && k.capital === st.id;
     let power = 0;
     if (capital) for (const o of G.s.settlements) if (ctrl(o) === k.id) power++;
-    return { season: seasonIdx(G.s.day), capital, minor: !!(k && k.minor), power };
+    // how far below the town's ground the sea lies, in plan units: the quays reach down to it
+    const sp = this.townSpots && this.townSpots[st.id];
+    return { season: seasonIdx(G.s.day), capital, minor: !!(k && k.minor), power, seaDrop: sp ? sp.h / TILE : 0.6 };
   }
   _townNear(grp) {
     if (grp.userData.near) return grp.userData.near;
@@ -680,6 +688,20 @@ export class World3D {
     inner.scale.setScalar(TILE);
     grp.add(inner);
     if (t.geo) { const m = new THREE.Mesh(t.geo, this.townMat); m.castShadow = !!this.Q.shadow; m.receiveShadow = !!this.Q.shadow; inner.add(m); grp.userData.main = m; }
+    // a dug harbour basin is filled with the sea's own water, a hair above sea level so the
+    // coarser terrain of low quality settings never shows through it
+    const g = t.grid;
+    if (g && g.dug && g.dug.length && this.water) {
+      const pos = [], half = g.size / 2, y = -(this.townSpots[st.id].h - 0.03) / TILE;
+      for (const i of g.dug) {
+        const x = (i % g.size) - half, z = ((i / g.size) | 0) - half;
+        pos.push(x, y, z, x, y, z + 1, x + 1, y, z, x + 1, y, z, x, y, z + 1, x + 1, y, z + 1);
+      }
+      const bg = new THREE.BufferGeometry();
+      bg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      bg.computeVertexNormals();
+      inner.add(new THREE.Mesh(bg, this.water.mesh.material));
+    }
     if (t.win) inner.add(new THREE.Mesh(t.win, this.winMat));
     if (t.glow) inner.add(new THREE.Mesh(t.glow, this.glowMat));
     if (t.scaf) { const m = new THREE.Mesh(t.scaf, this.scafMat); m.castShadow = true; inner.add(m); }
