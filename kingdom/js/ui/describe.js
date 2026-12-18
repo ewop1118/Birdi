@@ -2,7 +2,7 @@
    A town described in words, as a traveller might describe it: what it lives by, the land around
    it, how it is faring, what it is proud of and the feast it keeps. Written from the live state,
    so a town that grows rich, falls on hard times or is taken in war reads differently. */
-import { K, ctrl, seasonIdx } from "../sim/state.js";
+import { G, K, CH, ctrl, seasonIdx } from "../sim/state.js";
 import { townCharacter, has } from "../sim/city.js";
 import { feastOf, festival } from "../sim/spectacles.js";
 
@@ -58,4 +58,39 @@ export function describeTown(st) {
   if (f) out.push(`${f.rich ? "Today the town keeps" : "Today the town quietly marks"} ${f.name}${f.rich ? ": bunting is strung across the square and the streets are full." : "."}`);
   else out.push(`Every ${SEASONS[seasonIdx(F.day)]} it keeps ${F.name}.`);
   return out.join(" ");
+}
+
+/* ---------------- talk in the taverns ----------------
+   One or two pieces of gossip, drawn from what is really going on around the town: outlaws in the
+   woods, a war, a feast coming, the price of bread, what they call the ruler. Changes month by month. */
+const DIRS = ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"];
+const dirTo = (a, b) => DIRS[((Math.round(Math.atan2(b.y - a.y, b.x - a.x) / (Math.PI / 4)) % 8) + 8) % 8];
+const theK = (n) => (/^[A-Z][\w-]* of /.test(n) ? "the " + n : n);
+const LOCAL = {
+  fishing: ["The boatmen swear the herring are running early this year, and swear worse when they are not.", "A drowned man's boat came ashore empty last week. Nobody will buy it."],
+  mining: ["A new seam has been struck in the upper workings, or so the foreman says after his third cup.", "The miners say they heard knocking in the deep galleries, where no one was working."],
+  military: ["The sergeant-at-arms is looking for likely lads, and the alewife is hiding her sons.", "There was a brawl between the archers and the men-at-arms over a dice game. Two teeth lost."],
+  trade: ["A Flemish cloth merchant is in town buying everything blue.", "The guild has raised its fees again, and the small traders curse it into their ale."],
+  farming: ["The old men say a wet spring means a dry harvest, and the young men say the old men say everything.", "A two-headed calf was born at a farm up the valley. The priest has been to see it."],
+};
+export function rumours(st) {
+  const s = G.s, out = [], kid = ctrl(st), k = K(kid), seed = Math.floor(s.day / 30) * 7 + st.id;
+  // outlaws nearby
+  const camp = (s.pois || []).filter((p) => p.type === "bandits" && !p.cleared && Math.hypot(p.x - st.x, p.y - st.y) < 22).sort((a, b) => Math.hypot(a.x - st.x, a.y - st.y) - Math.hypot(b.x - st.x, b.y - st.y))[0];
+  if (camp) out.push(pick([`Nobody takes the ${dirTo(st, camp)} road after dark: there are outlaws in the woods out that way${camp.found ? `, at ${camp.name}` : ""}.`, `A pedlar was robbed to his shirt on the way in, ${dirTo(st, camp)} of here. The reeve says he will do something. The reeve always says that.`], seed));
+  // war
+  const war = (s.wars || []).find((w) => w.attackers.includes(kid) || w.defenders.includes(kid));
+  if (war) { const foe = K(war.attackers.includes(kid) ? war.defenders[0] : war.attackers[0]); if (foe) out.push(pick([`Every table argues about the war with ${theK(foe.name)}. The smith has doubled his prices.`, `Widows are already being counted in the parish. Nobody here can say what the war with ${theK(foe.name)} is for.`], seed + 1)); }
+  // hard times
+  if (st.starving) out.push(pick(["Bread is dear and getting dearer; the bakers' shutters are watched at night.", "The granary keeper has been seen with a new cloak. People have noticed."], seed + 2));
+  else if (st.plague) out.push("They speak of the sickness in whispers, and nobody shakes hands.");
+  else if ((st.unrest || 0) > 45) out.push("Men talk low in the corners and fall silent when a stranger comes in.");
+  // a feast coming
+  if (!st.occ && st.pop >= 120 && !festival(st.id)) { const F = feastOf(st), d = (F.day - (s.day % 360) + 360) % 360; if (d > 0 && d <= 25) out.push(`Everyone is talking about ${F.name}, ${d === 1 ? "tomorrow" : d < 8 ? "in a few days" : "this month"}. ${(st.prosperity || 50) > 38 ? "The brewers are already at work." : "Whether there will be anything to eat at it is another matter."}`); }
+  // the ruler
+  const r = k && CH(k.ruler);
+  if (r && r.byname && out.length < 2) out.push((st.happy ?? 50) >= 45 ? `They drink to ${r.name} ${r.byname} here, and mean it.` : `They call ${r.name} "${r.byname}" here too, though not always kindly.`);
+  // and when nothing much is happening, the small talk of the place
+  if (out.length < 2) out.push(pick(LOCAL[townCharacter(st, false).replace("capital:", "")] || LOCAL.farming, seed + 3));
+  return out.slice(0, 2);
 }

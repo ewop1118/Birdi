@@ -1,7 +1,7 @@
 /* Sovereign · ui/inspector.js
    The right-hand inspector for whatever is selected on the map: a settlement (overview, buildings,
    recruitment, shipyard, market, siege), an army (troops, supply, orders, siege works) or a fleet. */
-import { describeTown } from "./describe.js";
+import { describeTown, rumours } from "./describe.js";
 import { G, K, ST, CH, AR, FL, PK, ctrl, isPlayer, hostile, kname, cname, atWar } from "../sim/state.js";
 import { BUILDINGS, BUILD_ORDER, UNITS, UNIT_ORDER, SHIPS, SHIP_ORDER, SIEGE_ENGINES, RES, RES_INFO } from "../data/defs.js";
 import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, garrisonSize, sellGoods, buyGoods, maxManpower } from "../sim/economy.js";
@@ -76,6 +76,7 @@ function settlement(st) {
         mine ? btn("Raise Army", () => raiseDialog(st), { tip: "Form an army from the garrison" }) : null,
         !mine ? btn("Send scouts", act(() => sendScouts(G.s.player.kid, ST(PK().capital ?? st.id), st.x, st.y)), { tip: "40 gold: reveal what is here for a while" }) : null),
       h("p.town-desc", {}, seen ? describeTown(st) : `Little is known of ${st.name} beyond its name and the smoke of its chimneys. Send scouts, or go there yourself.`),
+      seen ? h("div.rumours", {}, h("div.rumours-h", {}, "Talk in the taverns"), rumours(st).map((r) => h("p", {}, "“" + r + "”"))) : null,
       h("div.stats2", {},
         stat("Population", seen ? num(st.pop) : "?", "Housing " + num(housing(st))),
         stat("Prosperity", seen ? Math.round(st.prosperity) : "?"),
