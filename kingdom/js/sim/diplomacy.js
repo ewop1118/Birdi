@@ -13,6 +13,7 @@ import { power, armySize } from "./military.js";
 import { fleetPower } from "./naval.js";
 import { transfer } from "./siege.js";
 import { newId } from "./newgame.js";
+import { ethosRelation, ethosReasons } from "./identity.js";
 
 export function remK(a, b, v, why, months = 24) {
   if (a === b) return;
@@ -39,6 +40,7 @@ export function relation(a, b) {
   v += councilSkill(Bk, "chancellor") * 0.6;
   if (A.ruler != null && Bk.ruler != null) v += opinion(A.ruler, Bk.ruler) * 0.25;
   if (marriageTie(a, b)) v += 15;
+  v += ethosRelation(a, b);
   return clamp(Math.round(v), -100, 100);
 }
 export function relationReasons(a, b) {
@@ -55,6 +57,7 @@ export function relationReasons(a, b) {
   const ch = Math.round(councilSkill(Bk, "chancellor") * 0.6); if (ch) out.push(["Their chancellor", ch]);
   if (A.ruler != null && Bk.ruler != null) { const o = Math.round(opinion(A.ruler, Bk.ruler) * 0.25); if (o) out.push(["Rulers' personal opinion", o]); }
   if (marriageTie(a, b)) out.push(["Royal marriage", 15]);
+  out.push(...ethosReasons(a, b));
   return out;
 }
 export function borders(a, b) {

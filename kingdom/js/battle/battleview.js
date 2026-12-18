@@ -703,14 +703,24 @@ export class BattleView {
     const geo = new THREE.PlaneGeometry(150, this.zone.z1 - this.zone.z0, 30, 8).rotateX(-Math.PI / 2);
     const pos = geo.attributes.position, zc = (this.zone.z0 + this.zone.z1) / 2;
     for (let k = 0; k < pos.count; k++) pos.setY(k, this.hAt(pos.getX(k), pos.getZ(k) + zc) + 0.35);
-    this.zoneMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, opacity: 0.24, depthWrite: false }));
+    this.zoneMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, opacity: 0.3, depthWrite: false }));
     this.zoneMesh.position.z = zc; this.zoneMesh.renderOrder = 2;
+    // bright ropes along both edges of the ground, so the zone reads from any height
+    const edgeMat = new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0.85, depthWrite: false });
+    for (const ez of [this.zone.z0, this.zone.z1]) {
+      const eg = new THREE.PlaneGeometry(150, 0.7, 60, 1).rotateX(-Math.PI / 2);
+      const ep = eg.attributes.position;
+      for (let k = 0; k < ep.count; k++) ep.setY(k, this.hAt(ep.getX(k), ep.getZ(k) + ez) + 0.45);
+      const e = new THREE.Mesh(eg, edgeMat);
+      e.position.z = ez - zc; e.renderOrder = 3;
+      this.zoneMesh.add(e);
+    }
     this.scene.add(this.zoneMesh);
   }
   begin() {
     if (this.phase !== "deploy") return;
     this.phase = "battle";
-    if (this.zoneMesh) { this.scene.remove(this.zoneMesh); this.zoneMesh.geometry.dispose(); this.zoneMesh.material.dispose(); this.zoneMesh = null; }
+    if (this.zoneMesh) { this.scene.remove(this.zoneMesh); this.zoneMesh.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); this.zoneMesh.material.dispose(); this.zoneMesh.children[0]?.material.dispose(); this.zoneMesh = null; }
     for (const r of this.regs) if (r.side === this.pSide) { r.order = null; r.tx = r.x; r.tz = r.z; r.homeZ = r.z; r.hx = r.x; r.hz = r.z; }
     this.banner(this.assault ? "Forward!" : "Battle is joined!", this.obj ? `Hold ${this.obj.name}` : null);
     this.renderDock();

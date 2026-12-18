@@ -468,7 +468,9 @@ export function buildTown(st, opts = {}) {
       let edge = 0;
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < S && ny < S && g.tiles[ny * S + nx] === T_WATER) edge++; }
       if (!edge) continue;
-      m.box(tx(x), -drop - 0.2, tx(y), 1.0, drop + 0.2 + 0.012, 1.0, stone ? mixHex(STONE, PAVE, 0.4) : mixHex(0x5e7038, DIRT, 0.4));
+      // (a village has no quay: its ground slopes down to the water, and the tile is left open as
+      // beach; see fillTown)
+      if (stone) m.box(tx(x), -drop - 0.2, tx(y), 1.0, drop + 0.2 + 0.012, 1.0, mixHex(STONE, PAVE, 0.4));
       if (stone) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nx = x + dx, ny = y + dy;
         if (nx < 0 || ny < 0 || nx >= S || ny >= S || g.tiles[ny * S + nx] !== T_WATER) continue;
@@ -476,9 +478,15 @@ export function buildTown(st, opts = {}) {
         m.box(tx(x) + dx * 0.46, 0, tx(y) + dy * 0.46, dx ? 0.08 : 1.0, 0.06, dy ? 0.08 : 1.0, STONE_D);
         if ((x + y) % 2) m.cyl(tx(x) + dx * 0.36 + dy * 0.2, 0, tx(y) + dy * 0.36 + dx * 0.2, 0.035, 0.08, STONE_D, 6);
       } else for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const nx = x + dx, ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= S || ny >= S || g.tiles[ny * S + nx] !== T_WATER) continue;
-        for (const s2 of [-0.35, 0.35]) m.cyl(tx(x) + dx * 0.48 + dy * s2, -drop - 0.2, tx(y) + dy * 0.48 + dx * s2, 0.035, drop + 0.28, WOOD, 5);
+        const nx = x + dx, ny = y + dy, out = nx < 0 || ny < 0 || nx >= S || ny >= S;
+        if (out || g.tiles[ny * S + nx] !== T_WATER) continue;
+        // a village has no seawall: the strand slopes down into the water, and here and there a
+        // plank jetty runs out for the fishing boats
+        if ((x * 7 + y * 3) % 5 === 0) {
+          const a0 = 0.3, a1 = 1.35, L = a1 - a0, mid = (a0 + a1) / 2;
+          m.box(tx(x) + dx * mid, -drop + 0.05, tx(y) + dy * mid, dx ? L : 0.16, 0.03, dy ? L : 0.16, WOOD_L);
+          for (let t = a0 + 0.15; t < a1; t += 0.35) for (const sd of [-0.07, 0.07]) m.cyl(tx(x) + dx * t + dy * sd, -drop - 0.2, tx(y) + dy * t + dx * sd, 0.02, 0.28, WOOD, 5);
+        }
       }
     }
   }
@@ -740,6 +748,9 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
   for (const [, x, y] of order) {
     const i = y * S + x;
     if (used[i] || g.tiles[i] !== T_LAND) continue;
+    // a village's strand: the tiles at the water's edge are left as open beach (the ground there
+    // slopes down to the sea, see the terrain), with only a boat drawn up now and then
+    if (village && (seaSide(x, y) || (opts.landAt && opts.landAt(tx(x), tx(y)) < -0.25))) { if (!lod && fr.chance(0.3)) m.hull(tx(x) + fr.range(-0.2, 0.2), 0.02, tx(y) + fr.range(-0.2, 0.2), 0.32, 0.12, 0.06, WOOD, fr.next() * 6.28); continue; }
     const ins = inRing(x, y);
     if (ring ? walls && Math.abs(ins) < 0.62 : walls && (x === 0 || y === 0 || x === S - 1 || y === S - 1)) continue;
     const dc = Math.hypot(x - g.cx, y - g.cy);
@@ -888,7 +899,7 @@ function landmark(m, win, kind, x, z, ryRaw, P, fr, wealth) {
     for (const side of [-1, 1]) {
       const [tx2, tz2] = at(side * 0.13, 0.3);
       m.box(tx2, 0, tz2, 0.15, 0.82, 0.15, st2, ry).box(tx2, 0.82, tz2, 0.17, 0.04, 0.17, STONE_D, ry).cone(tx2, 0.86, tz2, 0.1, 0.42, slate, 4, ry + Math.PI / 4);
-      win.quadV(...at(side * 0.13, 0.378), 0.04, 0.12, 0xffc070, ry);
+      { const [lx2, lz2] = at(side * 0.13, 0.378); win.quadV(lx2, 0.5, lz2, 0.04, 0.12, 0xffc070, ry); }
     }
     const [rx2, rz2] = at(0, 0.344);
     win.quadV(rx2, 0.3, rz2, 0.1, 0.1, 0xffb050, ry);
@@ -1065,6 +1076,47 @@ export function buildCamp(tents = 8, color = 0xd8ccb0, engines = {}, palisade = 
     else if (t === "tower") { m.box(x, 0, z, 0.26, 0.7, 0.26, WOOD).box(x, 0.7, z, 0.3, 0.06, 0.3, WOOD_L); }
     else if (t === "ram") { m.box(x, 0, z, 0.36, 0.14, 0.16, WOOD).gable(x, 0.14, z, 0.38, 0.1, 0.2, 0x6a5a3a); }
     else if (t === "ladders") { for (let j = 0; j < 3; j++) m.box(x + j * 0.06, 0.02, z, 0.04, 0.02, 0.5, WOOD_L, 0); }
+  }
+  return m.build();
+}
+
+/* The besiegers' lines around a town of radius R (world units): clusters of tents, cook fires and
+   picket lines at the scale of the houses (sc = one town tile), with the siege engines drawn up
+   between the camp and the walls. */
+export function buildSiegeRing(R, sc, engines = {}, seed = 1, yAt = () => 0, color = 0xd8ccb0) {
+  const m = new Mesher();
+  const rng = new RNG(seed * 977 + 13);
+  const clusters = Math.max(4, Math.round(R * 2.4));
+  for (let c = 0; c < clusters; c++) {
+    const a0 = (c / clusters) * Math.PI * 2 + rng.range(-0.15, 0.15), r0 = R + sc * rng.range(1.2, 2.2);
+    const cx = Math.cos(a0) * r0, cz = Math.sin(a0) * r0, cy = yAt(cx, cz);
+    if (cy == null) continue; // no camping in the sea
+    const n = 3 + Math.floor(rng.next() * 3);
+    for (let i = 0; i < n; i++) {
+      const a = rng.next() * 6.283, d = sc * rng.range(0.3, 0.9);
+      const tx = cx + Math.cos(a) * d, tz = cz + Math.sin(a) * d;
+      const ty = yAt(tx, tz) ?? cy;
+      if (rng.chance(0.75)) m.cone(tx, ty, tz, sc * 0.2, sc * 0.32, rng.chance(0.25) ? 0xa03a2a : color, 6);
+      else m.box(tx, ty, tz, sc * 0.42, sc * 0.18, sc * 0.26, color, a).gable(tx, ty + sc * 0.18, tz, sc * 0.44, sc * 0.14, sc * 0.28, shade(color, 0.85), a);
+    }
+    // the cook fire and a horse line
+    m.cyl(cx, cy, cz, sc * 0.1, sc * 0.03, 0x4a3a2a, 6).cone(cx, cy + sc * 0.03, cz, sc * 0.06, sc * 0.08, 0xd86a20, 5);
+    const ry = -a0 + Math.PI / 2;
+    m.box(cx + Math.cos(a0) * sc, yAt(cx + Math.cos(a0) * sc, cz + Math.sin(a0) * sc) ?? cy, cz + Math.sin(a0) * sc, sc * 0.9, sc * 0.12, sc * 0.03, WOOD, ry);
+  }
+  // engines on the inner side of the lines, facing the walls
+  let k = 0;
+  const E = sc * 1.1;
+  for (const t in engines) for (let n = 0; n < engines[t]; n++) {
+    const a = 0.4 + k * 0.9, rr = R + sc * 0.7, x = Math.cos(a) * rr, z = Math.sin(a) * rr, ry = -a, ey = yAt(x, z);
+    if (ey == null) { k++; continue; }
+    k++;
+    const at = (ox, oz) => [x + Math.cos(ry) * ox + Math.sin(ry) * oz, z - Math.sin(ry) * ox + Math.cos(ry) * oz];
+    if (t === "trebuchet") { m.box(x, ey, z, E * 0.3, E * 0.06, E * 0.2, WOOD, ry); for (const s2 of [-1, 1]) { const [px, pz] = at(0, s2 * E * 0.08); m.box(px, ey, pz, E * 0.04, E * 0.45, E * 0.04, WOOD, ry); } m.box(x, ey + E * 0.42, z, E * 0.7, E * 0.03, E * 0.03, WOOD_L, ry + 0.6); const [cx2, cz2] = at(-E * 0.22, 0); m.box(cx2, ey + E * 0.12, cz2, E * 0.12, E * 0.12, E * 0.12, STONE_D, ry); }
+    else if (t === "mangonel") { m.box(x, ey, z, E * 0.24, E * 0.08, E * 0.16, WOOD, ry).box(x, ey + E * 0.08, z, E * 0.4, E * 0.025, E * 0.025, WOOD_L, ry); }
+    else if (t === "tower") { m.box(x, ey, z, E * 0.26, E * 0.7, E * 0.26, WOOD, ry).box(x, ey + E * 0.7, z, E * 0.3, E * 0.06, E * 0.3, WOOD_L, ry); }
+    else if (t === "ram") { m.box(x, ey, z, E * 0.36, E * 0.14, E * 0.16, WOOD, ry).gable(x, ey + E * 0.14, z, E * 0.38, E * 0.1, E * 0.2, 0x6a5a3a, ry); }
+    else if (t === "ladders") { for (let j = 0; j < 3; j++) { const [lx, lz] = at(0, (j - 1) * E * 0.07); m.box(lx, ey + E * 0.02, lz, E * 0.5, E * 0.02, E * 0.04, WOOD_L, ry); } }
   }
   return m.build();
 }

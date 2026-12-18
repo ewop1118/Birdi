@@ -2,7 +2,9 @@
    More of the world pressing in on the player: a famine in a starving town, an enemy host seen
    marching on one of your towns, a merchants' guild asking for a charter, a fair on the roads.
    Each choice changes something real (food stocks, garrisons, taxes, happiness, gold). */
-import { G, ST, hostile, kname } from "./state.js";
+import { G, ST, K, CH, hostile, kname, cname, atWar, living } from "./state.js";
+import { remK } from "./diplomacy.js";
+import { makeRivals } from "./identity.js";
 import { dist } from "../core/util.js";
 import { registerEvents } from "./events.js";
 import { addMod } from "./economy.js";
@@ -72,6 +74,39 @@ registerEvents([
         { t: "Send them on their way", tip: "Nothing happens.", fx: () => "The wagons creak off down the road." },
       ];
     },
+  },
+  {
+    id: "rival_envoy", cat: "Diplomacy", icon: "⚔", title: (c) => `An Insult from ${kname(c.kid)}`,
+    when: () => {
+      const pk = G.s.player.kid, k = K(pk);
+      const r = (k.rivals || []).map(K).find((o) => o && o.alive && !atWar(pk, o.id));
+      return r ? { kid: r.id } : null;
+    },
+    text: (c) => `An envoy of ${kname(c.kid)}, your sworn rivals, arrives with a gift for your court: a jester's cap and bells, "for the ruler of so merry a realm". The hall falls silent. Your knights look to you.`,
+    options: (c) => [
+      { t: "Send back a sharper gift", tip: "A crate of rotten fish with your compliments. +4 authority, +5 renown; their opinion of you −15 for 2 years.", fx: () => { auth(4); renown(5); remK(c.kid, G.s.player.kid, -15, "Answered our insult", 24); return "Your court roars with laughter. Theirs, you hear, does not."; } },
+      { t: "Challenge their champion", tip: `Your ruler's prowess (${CH(K(G.s.player.kid).ruler)?.skills.prw ?? 0}) against theirs. Win: +10 renown, +6 authority. Lose: −6 authority.`, fx: () => {
+        const me = CH(K(G.s.player.kid).ruler), them = CH(K(c.kid).ruler);
+        const win = G.rng.next() * 20 + (me?.skills.prw || 0) > G.rng.next() * 20 + (them?.skills.prw || 8);
+        if (win) { renown(10); auth(6); return `At dawn on the border meadow your lance takes their champion full on the shield. ${kname(c.kid)} sends no more jesters.`; }
+        auth(-6); return "You are unhorsed before both courts and limp home under a cloud. The jester's cap stays on the hall wall, a reminder.";
+      } },
+      { t: "Laugh it off and offer peace", tip: "−3 authority. Their opinion of you +20 for 3 years; if relations climb, the feud may end.", fx: () => { auth(-3); remK(c.kid, G.s.player.kid, 20, "Gracious answer", 36); return "You put on the cap, bow, and drink their ruler's health. Even their envoy smiles."; } },
+    ],
+  },
+  {
+    id: "rival_choose", cat: "Diplomacy", icon: "🗡", title: "A Feud for the Taking",
+    when: () => {
+      const pk = G.s.player.kid, k = K(pk);
+      if ((k.rivals || []).length || G.s.day < 360) return null;
+      const o = living().find((x) => !x.pirate && x.id !== pk && !(x.rivals || []).length && !k.allies.includes(x.id) && G.s.settlements.some((st) => st.owner === pk && st.neighbors.some((n) => ST(n).owner === x.id)));
+      return o ? { kid: o.id } : null;
+    },
+    text: (c) => `Your marshal speaks after supper, wine in hand: "${kname(c.kid)} grows fat on our border. Name them our rival, lord, and every knight in the realm will sharpen his sword for the day." The chaplain frowns.`,
+    options: (c) => [
+      { t: `Swear a feud against ${kname(c.kid)}`, tip: "They become your sworn rival: relations −25, border incidents, and wars are likelier on both sides. +8 authority and +5 renown at once.", fx: () => { makeRivals(G.s.player.kid, c.kid, "The oath is sworn over a drawn sword."); auth(8); renown(5); return "The hall cheers. Somewhere across the border, a spy writes it all down."; } },
+      { t: "We have enough enemies", tip: "+2 legitimacy (the chaplain approves).", fx: () => { legit(2); return "The marshal shrugs and refills his cup."; } },
+    ],
   },
 ]);
 export const WORLD_EVENTS = true;
