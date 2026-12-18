@@ -1,7 +1,7 @@
 /* Sovereign · ui/hud.js
    The in-game interface on the world map: top bar (realm, goods, date, speed), sidebar of panels,
    map modes, labels, selection and orders, toasts, events and battle prompts. */
-import { G, K, ST, CH, AR, FL, PK, PC, ctrl, hostile, isPlayer, dateStr, season, kname, cname, atWar, rankStyle } from "../sim/state.js";
+import { G, K, ST, CH, AR, FL, PK, PC, ctrl, hostile, isPlayer, dateStr, season, kname, cname, atWar, rankStyle, ageOf } from "../sim/state.js";
 import { RES, RES_INFO, UNITS } from "../data/defs.js";
 import { realmStock, balance } from "../sim/economy.js";
 import { armySize, orderMove, avgMorale, estimate, UNIT_ICON } from "../sim/military.js";
@@ -291,7 +291,7 @@ export class Hud {
     try { text = e.text(p.ctx); } catch (err) { console.error(err); G.s.events.pending.shift(); this.modalOpen = false; return; }
     const m = modal(h("div", {},
       h("div.event-cat", {}, e.cat),
-      h("div.event-art", {}, (typeof e.icon === "function" ? e.icon(p.ctx) : e.icon) || "📜"),
+      h("div.event-head", {}, h("div.event-art", {}, (typeof e.icon === "function" ? e.icon(p.ctx) : e.icon) || "📜"), whoPortrait(e, p.ctx)),
       h("div.event-text", {}, text),
       h("div.event-opts", {}, eventOptions(e, p.ctx).map((o, i) => {
         const allowed = !o.ok || o.ok(p.ctx);
@@ -424,6 +424,15 @@ export function compText(list) {
   const c = { inf: 0, rng: 0, cav: 0, sup: 0 };
   for (const a of list) for (const u in a.units) c[UNITS[u].cls] += a.units[u].n;
   return Object.entries(c).filter(([, n]) => n > 0).map(([k, n]) => `${UNIT_ICON[k]} ${num(n)}`).join("  ");
+}
+/* The face of the person an event is about, when it names one. */
+function whoPortrait(e, ctx) {
+  let c;
+  try { c = e.who ? CH(e.who(ctx)) : null; } catch { c = null; }
+  if (!c) return null;
+  const k = c.kingdom != null ? K(c.kingdom) : null;
+  const rank = k && k.ruler === c.id ? (k.rank === "king" && /^Republic of/.test(k.name) ? "doge" : k.rank) : null;
+  return h("div.event-who", { tip: cname(c.id) }, h("div.portrait-box", { style: { width: "64px", height: "75px" }, html: portraitSVG(c, { age: ageOf(c), color: k ? k.color : "#555", color2: k ? k.color2 : "#ccc", rank }) }), h("div.small", {}, c.name));
 }
 export function titleOf(k, c) {
   const f = c.female;

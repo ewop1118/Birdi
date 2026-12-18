@@ -120,7 +120,7 @@ export const EVENTS = [
   },
   /* ---------------- Political ---------------- */
   {
-    id: "noble_challenge", cat: "Politics", icon: "⚔", title: "A Lord's Defiance",
+    id: "noble_challenge", who: (c) => c.cid, cat: "Politics", icon: "⚔", title: "A Lord's Defiance",
     when: () => { const c = courtiers(PK().id).filter((x) => x.id !== PK().ruler && opinion(x.id, PK().ruler) < 0)[0]; return c ? { cid: c.id } : null; },
     text: (c) => `At the high table, before the whole court, ${cname(c.cid)} refuses to kneel. "I owe my sword to the realm, not to a ${PC().female ? "woman" : "man"} who ${pick(["cannot hold a harbour", "hides behind clerks", "squeezes honest lords dry", "has never seen a battle"])}." The hall falls silent.`,
     options: [
@@ -130,7 +130,7 @@ export const EVENTS = [
     ],
   },
   {
-    id: "corrupt_advisor", cat: "Politics", icon: "🪙", title: "Accusations of Corruption",
+    id: "corrupt_advisor", who: (c) => c.cid, cat: "Politics", icon: "🪙", title: "Accusations of Corruption",
     when: () => { const seat = Object.keys(PK().council).find((s) => PK().council[s] != null); return seat ? { seat, cid: PK().council[seat] } : null; },
     text: (c) => `An anonymous letter claims your ${c.seat}, ${cname(c.cid)}, has been skimming from the treasury: false ledgers, phantom suppliers and a new manor nobody can account for.`,
     options: [
@@ -150,7 +150,7 @@ export const EVENTS = [
     ],
   },
   {
-    id: "independence_demand", cat: "Politics", icon: "🏰", title: "A Lord Demands Independence",
+    id: "independence_demand", who: (c) => c.cid, cat: "Politics", icon: "🏰", title: "A Lord Demands Independence",
     when: () => { const st = ownedBy(PK().id).find((s) => s.holder != null && opinion(s.holder, PK().ruler) < -20); return st ? { sid: st.id, cid: st.holder } : null; },
     text: (c) => `${cname(c.cid)}, lord of ${ST(c.sid).name}, sends a herald: "My family held this land before your house was born. We will rule ourselves." Behind the herald, the castle's banners are already lowered.`,
     options: [
@@ -170,7 +170,7 @@ export const EVENTS = [
     ],
   },
   {
-    id: "succession", cat: "Succession", icon: "👑", title: (c) => `The ${rankWord(PK().rank, CH(c.dead)?.female, PK())} Is Dead. Long Live the ${rankWord(PK().rank, CH(c.heir)?.female, PK())}!`, forced: true,
+    id: "succession", who: (c) => c.heir, cat: "Succession", icon: "👑", title: (c) => `The ${rankWord(PK().rank, CH(c.dead)?.female, PK())} Is Dead. Long Live the ${rankWord(PK().rank, CH(c.heir)?.female, PK())}!`, forced: true,
     when: () => null,
     text: (c) => `${cname(c.dead)} has died ${CH(c.dead).deathCause}. The bells toll across ${/ of /.test(PK().name) ? "the " + PK().name : PK().name}. ${eulogy(CH(c.dead), CH(c.dead).died ?? G.s.day)} Now ${cname(c.heir)} takes up the ${PK().rank === "count" || PK().rank === "duke" ? "coronet" : "crown"} and the burden of the realm. Legitimacy is ${Math.round(PK().legitimacy)}.`,
     options: [
@@ -189,7 +189,7 @@ export const EVENTS = [
     ],
   },
   {
-    id: "succession_dispute", cat: "Succession", icon: "⚖", title: "A Disputed Succession", forced: true,
+    id: "succession_dispute", who: (c) => c.rival, cat: "Succession", icon: "⚖", title: "A Disputed Succession", forced: true,
     when: () => null,
     text: (c) => `${cname(c.rival)} claims the crown is rightfully theirs and gathers supporters among the lords.`,
     options: [
@@ -199,7 +199,7 @@ export const EVENTS = [
     ],
   },
   {
-    id: "marriage_offer", cat: "Family", icon: "💍", title: "A Marriage Proposal",
+    id: "marriage_offer", who: (c) => c.cid, cat: "Family", icon: "💍", title: "A Marriage Proposal",
     when: () => { const me = PC(); if (me.spouse != null || ageOf(me) > 55) return null; const k = living().filter((x) => !x.pirate && x.id !== PK().id && relation(x.id, PK().id) > 0)[0]; if (!k) return null; const cand = G.s.chars.find((c) => c.alive && c.kingdom === k.id && c.spouse == null && c.female !== me.female && ageOf(c) >= 16 && ageOf(c) < 40 && c.id !== k.ruler); return cand ? { kid: k.id, cid: cand.id } : null; },
     text: (c) => `${kname(c.kid)} proposes a match: ${cname(c.cid)}, aged ${ageOf(CH(c.cid))}, known to be ${CH(c.cid).traits.map((t) => t).slice(0, 2).join(" and ")}. Your realm needs heirs, and an alliance of blood binds houses together.`,
     options: [
@@ -208,7 +208,7 @@ export const EVENTS = [
     ],
   },
   {
-    id: "tutor", cat: "Family", icon: "📜", title: "A Tutor for the Child",
+    id: "tutor", who: (c) => c.cid, cat: "Family", icon: "📜", title: "A Tutor for the Child",
     when: () => { const ch = PC().children.map(CH).find((c) => c && c.alive && !c.tutored && ageOf(c) >= 6 && ageOf(c) <= 12); return ch ? { cid: ch.id } : null; },
     text: (c) => { const ch = CH(c.cid); return `${ch.name} is ${ageOf(ch)}, and the household argues over ${ch.female ? "her" : "his"} schooling. Your marshal wants a wooden sword in the child's hand by Easter; the chaplain wants a psalter; your steward, who has seen the accounts, wants someone to learn to count.`; },
     options: [
@@ -218,7 +218,7 @@ export const EVENTS = [
     ],
   },
   {
-    id: "coming_of_age", cat: "Family", icon: "🗡", title: "Coming of Age",
+    id: "coming_of_age", who: (c) => c.cid, cat: "Family", icon: "🗡", title: "Coming of Age",
     when: () => { const ch = PC().children.map(CH).find((c) => c && c.alive && !c.ofAge && ageOf(c) >= 16 && ageOf(c) <= 18 && c.kingdom === PK().id); return ch ? { cid: ch.id } : null; },
     text: (c) => { const ch = CH(c.cid); return `${ch.name} has turned ${ageOf(ch)}. ${ch.female ? "She" : "He"} is a grown ${ch.female ? "woman" : "man"} now in the eyes of the court, and the court is watching how you mark it.`; },
     options: [
@@ -228,7 +228,7 @@ export const EVENTS = [
     ],
   },
   {
-    id: "fever", cat: "Family", icon: "🤒", title: "A Fever at Court",
+    id: "fever", who: () => PK().ruler, cat: "Family", icon: "🤒", title: "A Fever at Court",
     when: () => { const me = PC(); return ageOf(me) >= 35 && !me.wounds && G.rng.chance(0.5) ? {} : null; },
     text: () => `You wake soaked and shivering, and by noon you cannot stand. The court physician talks of humours; your confessor talks of your soul; your steward quietly asks where the seal is kept.`,
     options: [
