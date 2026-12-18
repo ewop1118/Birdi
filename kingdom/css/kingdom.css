@@ -393,3 +393,4 @@ blockquote.voice { margin: 8px 0 10px; padding: 8px 12px 8px 14px; border-left: 
 blockquote.voice cite { display: block; margin-top: 3px; font-size: 12px; font-style: normal; color: #7a5a30; letter-spacing: .02em; }
 blockquote.voice cite::before { content: "— "; }
 .voice-line { margin: 4px 0; color: #4a3a22; }
+.town-desc { margin: 4px 0 10px; font-size: 14px; line-height: 1.45; color: #3a2a18; font-style: italic; border-left: 2px solid rgba(176,138,62,.6); padding-left: 10px; }
