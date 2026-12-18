@@ -396,3 +396,9 @@ blockquote.voice cite::before { content: "— "; }
 .town-desc { margin: 4px 0 10px; font-size: 14px; line-height: 1.45; color: #3a2a18; font-style: italic; border-left: 2px solid rgba(176,138,62,.6); padding-left: 10px; }
 .ce.annals { margin: 8px 0; padding: 10px 12px; border: 1px solid rgba(138,104,48,.55); border-radius: 4px; background: linear-gradient(rgba(244,232,204,.9), rgba(232,214,174,.75)); font-style: italic; line-height: 1.45; color: #3a2814; }
 .ce.annals::first-line { font-variant: small-caps; font-style: normal; font-weight: 700; }
+
+/* bynames and the deeds of a reign */
+.byname { font-style: italic; font-weight: 400; color: #8a5a1c; }
+.deeds { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.deed { background: rgba(120, 80, 30, .1); border: 1px solid rgba(120, 80, 30, .25); border-radius: 10px; padding: 1px 8px; font-size: 12px; }
+.ce.byname { font-style: italic; }

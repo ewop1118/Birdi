@@ -5,6 +5,7 @@
    stores; a port that isn't blockaded at sea keeps getting food. Hunger, bombardment, disease and
    hope of relief move both sides' morale. Defenders sally against weak camps. The besieger can
    assault (needs ladders, a breach, a ram or a tower), offer terms, or wait them out. */
+import { deed } from "./bynames.js";
 import { SIEGE_ENGINES, UNITS } from "../data/defs.js";
 import { clamp, dist } from "../core/util.js";
 import { G, K, ST, CH, AR, ctrl, hostile, isPlayer, chron, notify, warBetween, cname, kname, emit } from "./state.js";
@@ -275,6 +276,7 @@ export function capture(st, kid, how, sg = null) {
   if (owner === kid) { st.occ = null; }
   else if (annex || !warBetween(kid, owner)) transfer(st, kid);
   else st.occ = kid;
+  if (owner !== kid) { deed(kid, "towns"); deed(prev, "lostTowns"); }
   const war = warBetween(kid, prev);
   if (war) addScore(war, kid, st.type === "city" ? 20 : st.type === "castle" ? 14 : 8);
   if (isPlayer(kid)) { s.stats.sieges++; notify(`${st.name} has fallen to your forces! (${loot} gold plundered)`, "good", { sid: st.id }); }

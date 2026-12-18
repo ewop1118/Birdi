@@ -133,6 +133,16 @@ function jobOf(c, k) {
   if (c.spouse != null && CH(c.spouse).id === k.ruler) return "Consort";
   return "Courtier";
 }
+/* the deeds of a reign, and the name they have earned (or will) */
+const DEED_LABEL = [["won", "⚔", "battle won", "battles won"], ["lost", "🏳", "battle lost", "battles lost"], ["towns", "🏰", "town taken", "towns taken"], ["lostTowns", "🔥", "town lost", "towns lost"], ["built", "🔨", "work raised", "works raised"], ["feasts", "🎪", "great feast", "great feasts"], ["peace", "🕊", "peace made", "peaces made"], ["landings", "⛵", "landing", "landings"]];
+function deedsOf(c, mine) {
+  const d = c.deeds || {}, years = c.reignFrom != null ? Math.floor((G.s.day - c.reignFrom) / 360) : 0;
+  const chips = DEED_LABEL.filter(([key]) => d[key]).map(([key, icon, one, many]) => h("span.deed", {}, `${icon} ${num(d[key])} ${d[key] === 1 ? one : many}`));
+  const line = c.byname
+    ? `${mine ? "You are" : c.female ? "She is" : "He is"} known as ${c.name} ${c.byname}.`
+    : years < 2 ? `${mine ? "Your" : "This"} reign is young; the people have not settled on a name yet.` : "No byname has stuck yet: the people wait for something to remember.";
+  return section(`Deeds of the reign${years ? ` · ${years} year${years > 1 ? "s" : ""}` : ""}`, h("div.small", {}, line), chips.length ? h("div.deeds", {}, chips) : h("div.small.muted", {}, "Nothing yet for the chroniclers."));
+}
 export function charSheet(c) {
   const k = c.kingdom != null ? K(c.kingdom) : null;
   const pk = PK();
@@ -144,12 +154,13 @@ export function charSheet(c) {
   if (c.mother != null) fam.push(["Mother", CH(c.mother)]);
   modal(h("div", {},
     h("div.row", { style: { alignItems: "flex-start" } }, portrait(c, 110, { armor: c.gear.armor > 2 }), h("div.grow", {},
-      h("h3", { style: { marginTop: 0 } }, `${c.name} ${c.dynasty || ""}`),
+      h("h3", { style: { marginTop: 0 } }, `${c.name} ${c.dynasty || ""}`, c.byname ? h("span.byname", {}, " " + c.byname) : null),
       h("div.small", {}, `${c.female ? "Woman" : "Man"} of ${ageOf(c)} · ${k ? k.name : "landless"}${c.alive ? "" : " · deceased"}`),
       h("div", {}, c.traits.map((t) => TRAITS[t] ? h("span.trait", { tip: TRAITS[t].desc }, TRAITS[t].name) : null)),
       h("div.stats2", { style: { marginTop: "6px" } }, Object.keys(SKILLS).map((s) => stat(SKILLS[s], skill(c, s)))),
       h("div.small", { style: { marginTop: "4px" } }, `Renown ${Math.round(c.renown || 0)} · Health ${Math.round(c.health * 100)}%${c.wounds ? ` · ${c.wounds} wound${c.wounds > 1 ? "s" : ""}` : ""} · Arms ${"★".repeat(c.gear.weapon)} Armour ${"★".repeat(c.gear.armor)} Horse ${"★".repeat(c.gear.horse)}`))),
     c.alive ? h("p.small.voice-line", {}, h("b", {}, "Ambition: "), `${ambition(c)}.`) : null,
+    k && k.ruler === c.id && c.alive ? deedsOf(c, c.id === pk.ruler) : null,
     c.alive && c.id !== pk.ruler ? h("blockquote.voice", {}, h("span", {}, "“" + greeting(c, opinion(c.id, pk.ruler), Math.floor(G.s.day / 30)) + "”")) : null,
     c.id !== pk.ruler ? section(`Opinion of you: ${opinion(c.id, pk.ruler)}`, mem.length ? mem.map((m) => h("div.small", {}, `${m.why}: ${m.v > 0 ? "+" : ""}${Math.round(m.v)}`)) : h("div.small.muted", {}, "No strong memories either way.")) : null,
     fam.length ? section("Family", h("div.row", {}, fam.filter(([, x]) => x).map(([r, x]) => h("div.card.small", {}, `${r}: ${x.name}${x.alive ? ", " + ageOf(x) : " †"}`)))) : null,

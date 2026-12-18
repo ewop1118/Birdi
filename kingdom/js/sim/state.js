@@ -72,7 +72,7 @@ export function kname(kid) { const k = K(kid); return k ? k.name : "Unknown"; }
 export function cname(cid) {
   const c = CH(cid);
   if (!c) return "Nobody";
-  return c.name + (c.dynasty ? " " + c.dynasty : "");
+  return c.name + (c.dynasty ? " " + c.dynasty : "") + (c.byname ? " " + c.byname : "");
 }
 export function rulerTitle(kid) {
   const k = K(kid);

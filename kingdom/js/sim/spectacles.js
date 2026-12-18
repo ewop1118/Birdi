@@ -12,6 +12,7 @@
    - foreign ships tie up at a harbour to trade, and ride at its quay for a few days.
    - a famous visitor comes to court: a troubadour, a master mason, a scholar, a pilgrim abbot.
    - towns that grow past a milestone are written into the chronicle. */
+import { deed } from "./bynames.js";
 import { G, K, ST, PK, PC, chron, notify, atWar, inWar, kname, emit, rulerTitle, monthOf, yearOf, cname } from "./state.js";
 import { dist } from "../core/util.js";
 import { personName } from "../data/names.js";
@@ -78,6 +79,7 @@ export function dailySpectacles() {
     s.fests.push({ sid: st.id, kind: F.kind, name: F.name, icon: F.icon, rich, until: s.day + (rich ? 4 : 2) });
     addMod(st, "happy", rich ? 4 : 1, rich ? 90 : 30, F.name);
     if (rich) addMod(st, "trade", 0.12, 10, F.name);
+    if (rich && wealth > 0.62) deed(st.owner, "feasts"); // only a splendid feast makes a name
     if (st.owner === s.player.kid) { notify(`${F.icon} ${(rich ? F.rich : F.poor)(st.name)}`, rich ? "good" : "info", { sid: st.id }); tally(rich ? "feasts" : "leanFeasts"); }
   }
   // ---- a ship from abroad at one of the player's harbours

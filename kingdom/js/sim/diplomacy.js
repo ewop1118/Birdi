@@ -3,6 +3,7 @@
    non-aggression pact, royal marriage, tribute, vassalage), wars with goals and allies, aggressive
    expansion and coalitions, truces, and peace terms priced in war score. AI answers come with the
    reasons, so the player can see why a ruler says no. */
+import { deed } from "./bynames.js";
 import { clamp, dist } from "../core/util.js";
 import { G, K, ST, CH, ctrl, atWar, warBetween, chron, notify, isPlayer, kname, cname, living, ownedBy, heldBy, ageOf, emit } from "./state.js";
 import { LAWS } from "../data/defs.js";
@@ -310,6 +311,7 @@ export function makePeace(w, winner, terms) {
   const loserSide = w.attackers.includes(winner) ? w.defenders : w.attackers;
   const winSide = w.attackers.includes(winner) ? w.attackers : w.defenders;
   const loser = loserSide[0];
+  deed(winner, "peace"); deed(loser, "peace");
   const cede = new Set(terms.cede || []);
   // occupied settlements: ceded ones change hands, the rest go back
   for (const st of s.settlements) {

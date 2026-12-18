@@ -4,6 +4,7 @@
    garrisons eat; prices follow local supply and demand; merchants carry goods between neighbouring
    markets; the crown collects taxes, trade income, tariffs and route profits each month and pays
    armies, fleets, garrisons and the court. */
+import { deed } from "./bynames.js";
 import { BUILDINGS, RES, RES_INFO, LAWS, UNITS, SHIPS } from "../data/defs.js";
 import { clamp } from "../core/util.js";
 import { G, K, ST, CH, ctrl, heldBy, seasonIdx, chron, notify, isPlayer, atWar, hostile } from "./state.js";
@@ -192,6 +193,7 @@ export function dailyEconomy() {
       b.prog = Math.max(0, b.prog - speed);
       if (!b.prog) {
         b.upg = false;
+        if (b.t !== "road") deed(st.owner, "built");
         if (isPlayer(st.owner) && b.t !== "road") G.s.year = { ...(G.s.year || {}), built: ((G.s.year || {}).built || 0) + 1 };
         if (isPlayer(st.owner) && b.t !== "road") notify(`${BUILDINGS[b.t].icon} ${builtText(b.t, st, b.lvl, BUILDINGS[b.t].name)}`, "build", { sid: st.id });
         if (b.t === "palace") { k.palaceBonus = true; chron(`A royal palace rises in ${st.name}. The court gathers in its great throne room.`, "build", [k.id]); }

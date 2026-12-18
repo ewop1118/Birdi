@@ -19,6 +19,7 @@ import { dailyExplore } from "./explore.js";
 import { dailyPOIs } from "./poi.js";
 import { dailyCaravans } from "./caravans.js";
 import { dailySpectacles, monthlySpectacles } from "./spectacles.js";
+import { monthlyBynames } from "./bynames.js";
 import { dailyQuests } from "./quests.js";
 import { dailyEncounters } from "./encounters.js";
 import "./worldevents.js";
@@ -100,6 +101,7 @@ function monthly() {
   monthlyCorsairs();
   monthlyEventMods();
   monthlySpectacles();
+  monthlyBynames();
   for (const sid of s.pendingRevolts || []) peasantRevolt(ST(sid));
   s.pendingRevolts = [];
   // the named heir of a childless liege
