@@ -14,7 +14,7 @@ import { G, ctrl, K } from "../sim/state.js";
 import { W, idx, elev } from "../world/worldgen.js";
 import { findPath } from "../world/path.js";
 import { seaCost } from "../sim/naval.js";
-import { grid, T_LAND } from "../sim/city.js";
+import { grid, T_LAND, bcount } from "../sim/city.js";
 import { knownSettlement } from "../sim/explore.js";
 import { Mesher } from "./mesher.js";
 import { clamp, dist } from "../core/util.js";
@@ -100,6 +100,15 @@ export class Life {
       w3.scene.add(this.flies);
       this.flyCx = -999; this.flyCz = -999;
     }
+    // grazing beasts round the towns that keep pastures: sheep (with lambs in spring) and cattle
+    const sm = new Mesher();
+    sm.box(0, 0.014, 0, 0.044, 0.024, 0.026, 0xffffff).box(0.026, 0.02, 0, 0.012, 0.014, 0.012, 0x2a2420)
+      .box(-0.014, 0, -0.008, 0.006, 0.012, 0.006, 0x2a2420).box(0.014, 0, 0.008, 0.006, 0.012, 0.006, 0x2a2420);
+    this.flockMax = Q.id === "low" ? 30 : Q.id === "high" ? 90 : 56;
+    this.flockMesh = new THREE.InstancedMesh(sm.build(), mat, this.flockMax);
+    this.flockMesh.count = 0; this.flockMesh.frustumCulled = false;
+    w3.scene.add(this.flockMesh);
+    this.flocksAt = []; this.flockT = 0;
     // merchant ships
     this.ships = [];
     this.routeT = 0;
@@ -108,7 +117,7 @@ export class Life {
     this.t = 0;
   }
   dispose() {
-    for (const m of [this.bodies, this.heads, this.birdMesh, this.duckMesh, this.skateMesh, this.boatMesh, this.flies].filter(Boolean)) { this.w3.scene.remove(m); m.geometry.dispose(); }
+    for (const m of [this.bodies, this.heads, this.birdMesh, this.duckMesh, this.skateMesh, this.boatMesh, this.flockMesh, this.flies].filter(Boolean)) { this.w3.scene.remove(m); m.geometry.dispose(); }
     for (const sh of this.ships) this._drop(sh);
   }
 
@@ -118,9 +127,88 @@ export class Life {
     this._people(dt, w3);
     this._birds(dt, w3);
     this._ducks(dt, w3);
+    this._grazing(dt, w3);
     this._ships(dt, w3);
     this._boats(dt, w3);
     this._fireflies(dt, w3);
+  }
+
+  /* ---------- sheep and cattle ----------
+     Flocks graze in the fields outside farming towns, more and with cattle where there are pastures: each
+     beast crops the grass, takes a few steps, and crops again. Lambs run with the ewes in spring;
+     in winter the flocks are folded and the fields are empty. */
+  _grazing(dt, w3) {
+    const season = Math.floor((G.s.day % 360) / 90);
+    if (season === 3 || w3.cam.dist > 40 || (w3.night || 0) > 0.55 || G.s.weather.type === "storm") { this.flockMesh.count = 0; return; }
+    this.flockT -= dt;
+    if (this.flockT <= 0) {
+      this.flockT = 2.5;
+      const wd = G.world, e = G.explored;
+      const near = G.s.settlements.filter((st) => !st.siege && knownSettlement(st) && (bcount(st, "pasture") || bcount(st, "farm")) && Math.hypot(st.x - w3.cam.x, st.y - w3.cam.z) < w3.cam.dist * 0.9 + 6)
+        .sort((a, b) => Math.hypot(a.x - w3.cam.x, a.y - w3.cam.z) - Math.hypot(b.x - w3.cam.x, b.y - w3.cam.z));
+      const keep = new Set(near.map((st) => st.id));
+      this.flocksAt = this.flocksAt.filter((f) => keep.has(f.sid));
+      let used = this.flocksAt.reduce((a, f) => a + f.beasts.length, 0);
+      for (const st of near) {
+        if (used >= this.flockMax) break;
+        if (this.flocksAt.some((f) => f.sid === st.id)) continue;
+        const sp = w3.townSpots[st.id];
+        const pa = bcount(st, "pasture"), groups = pa ? 1 + Math.min(2, pa) : 1;
+        for (let gi = 0; gi < groups && used < this.flockMax; gi++) {
+          // a patch of open, dry, gentle ground beside the town
+          let fx = 0, fz = 0, okSpot = false;
+          for (let tries = 0; tries < 14 && !okSpot; tries++) {
+            const a = (st.id * 2.4 + gi * 2.1 + tries * 2.39) % 6.283, r = sp.r + 0.45 + ((st.id + tries) % 5) * 0.18;
+            fx = sp.x + Math.cos(a) * r; fz = sp.y + Math.sin(a) * r;
+            const ix = Math.floor(fx), iz = Math.floor(fz);
+            if (ix < 1 || iz < 1 || ix >= W - 1 || iz >= wd.H - 1) continue;
+            const c = idx(ix, iz), b = wd.biome[c];
+            if (b <= 2 || b === 5 || b === 6 || b >= 8 && b <= 10 || (wd.lake && wd.lake[c]) || (e && !e[c])) continue;
+            const g0 = w3.groundAt(fx, fz), g1 = w3.groundAt(fx + 0.5, fz), g2 = w3.groundAt(fx, fz + 0.5);
+            if (g0 < 0.05 || Math.abs(g1 - g0) > 0.32 || Math.abs(g2 - g0) > 0.32) continue;
+            okSpot = true;
+          }
+          if (!okSpot) continue;
+          const cattle = (pa > 0 && gi === 1) || (!pa && st.id % 4 === 0);
+          const n = Math.min(this.flockMax - used, cattle ? 3 + (st.id % 3) : 6 + (st.id % 6));
+          const beasts = [];
+          for (let k = 0; k < n; k++) {
+            const lamb = !cattle && season === 0 && k % 3 === 2;
+            beasts.push({ ox: (Math.random() - 0.5) * 0.8, oz: (Math.random() - 0.5) * 0.55, face: Math.random() * 6.28, wait: Math.random() * 4, tx: 0, tz: 0, lamb, cattle });
+          }
+          this.flocksAt.push({ sid: st.id, x: fx, z: fz, beasts });
+          used += n;
+        }
+      }
+    }
+    const d = this.d;
+    let i = 0;
+    const col = new THREE.Color();
+    for (const f of this.flocksAt) {
+      for (const bt of f.beasts) {
+        if (i >= this.flockMax) break;
+        bt.wait -= dt;
+        if (bt.wait <= 0 && !bt.walking) { bt.walking = true; const a = Math.random() * 6.28, st = 0.06 + Math.random() * 0.12; bt.tx = clamp(bt.ox + Math.cos(a) * st, -0.45, 0.45); bt.tz = clamp(bt.oz + Math.sin(a) * st, -0.32, 0.32); }
+        if (bt.walking) {
+          const dx = bt.tx - bt.ox, dz = bt.tz - bt.oz, dd = Math.hypot(dx, dz), spd = (bt.lamb ? 0.09 : 0.05) * dt;
+          bt.face += angDiff(bt.face, Math.atan2(-dz, dx)) * Math.min(1, dt * 5);
+          if (dd <= spd) { bt.ox = bt.tx; bt.oz = bt.tz; bt.walking = false; bt.wait = 2 + Math.random() * 6; } else { bt.ox += dx / dd * spd; bt.oz += dz / dd * spd; }
+        }
+        const x = f.x + bt.ox, z = f.z + bt.oz;
+        d.position.set(x, w3.groundAt(x, z) + (bt.walking && bt.lamb ? Math.abs(Math.sin(this.t * 14 + bt.ox * 9)) * 0.008 : 0), z);
+        // heads down to graze while standing
+        d.rotation.set(0, bt.face, bt.walking ? 0 : -0.18, "YXZ");
+        d.scale.setScalar((bt.cattle ? 1.5 : bt.lamb ? 0.6 : 1) * 1.15);
+        d.updateMatrix();
+        this.flockMesh.setMatrixAt(i, d.matrix);
+        this.flockMesh.setColorAt(i, col.setHex(bt.cattle ? (bt.ox > 0 ? 0x6a4a30 : 0x8a6a48) : bt.lamb ? 0xf4f0e6 : 0xd8d2c4));
+        i++;
+      }
+    }
+    d.rotation.order = "XYZ";
+    this.flockMesh.count = i;
+    this.flockMesh.instanceMatrix.needsUpdate = true;
+    if (this.flockMesh.instanceColor) this.flockMesh.instanceColor.needsUpdate = true;
   }
 
   /* ---------- fireflies ---------- */
