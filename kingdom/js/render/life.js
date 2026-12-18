@@ -404,7 +404,7 @@ export class Life {
         if (Math.abs(fl.cz - w3.cam.z) > R || Math.abs(fl.cx - w3.cam.x) > R) { fl.cz = w3.cam.z - passage * R * 0.95; fl.cx = w3.cam.x + (Math.random() - 0.6) * w3.cam.dist * 0.8; }
         continue;
       }
-      if (b === this.birds.find((x) => x.fl === fl)) {
+      if (b.k === 0) {
         fl.a += fl.sp * dt;
         // drift the flock to stay near the view
         if (Math.hypot(fl.cx - w3.cam.x, fl.cz - w3.cam.z) > w3.cam.dist * 0.8 + 20) { fl.cx = w3.cam.x + (Math.random() - 0.5) * w3.cam.dist; fl.cz = w3.cam.z + (Math.random() - 0.5) * w3.cam.dist; }
