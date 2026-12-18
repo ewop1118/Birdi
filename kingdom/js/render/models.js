@@ -456,7 +456,7 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
       for (let k = 0; k < 4; k++) m.box(cx - 0.3 + k * 0.2, 0, cz, 0.1, 0.035, 0.7, k % 2 ? gc : mixHex(gc, DIRT, 0.5));
       if (fr.chance(0.4)) m.box(cx + 0.38, 0, cz - 0.3, 0.02, 0.18, 0.02, WOOD).box(cx + 0.38, 0.12, cz - 0.3, 0.12, 0.02, 0.02, WOOD).sphere(cx + 0.38, 0.2, cz - 0.3, 0.035, THATCH, 4); // a scarecrow
     } else if (r < 0.48) { // orchard
-      for (let k = 0; k < 3; k++) { const ox = cx + fr.range(-0.35, 0.35), oz = cz + fr.range(-0.35, 0.35); m.cyl(ox, 0, oz, 0.025, 0.14, WOOD, 4).sphere(ox, 0.2, oz, 0.11, season === 3 ? 0xc8ccc8 : season === 2 ? 0xc08a30 : 0x4a7a2a, 5); }
+      for (let k = 0; k < 3; k++) { const ox = cx + fr.range(-0.35, 0.35), oz = cz + fr.range(-0.35, 0.35); m.cyl(ox, 0, oz, 0.025, 0.14, WOOD, 4).sphere(ox, 0.2, oz, 0.11, season === 3 ? 0xc8ccc8 : season === 2 ? (k === 1 ? 0xa84a22 : 0xc08a30) : season === 0 && k === 0 && fr.chance(0.4) ? 0xe0a0b2 : 0x4a7a2a, 5); }
     } else if (r < 0.6) { // hay ricks and a woodpile
       m.cone(cx - 0.15, 0, cz, 0.13, 0.2, THATCH, 6).cyl(cx - 0.15, 0, cz, 0.13, 0.06, THATCH, 6).box(cx + 0.2, 0, cz + 0.1, 0.24, 0.08, 0.1, WOOD_L);
     } else if (r < 0.74 && !city) { // a pen with sheep or cattle

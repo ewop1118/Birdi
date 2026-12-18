@@ -93,6 +93,36 @@ export const EVENTS = [
     ],
   },
   {
+    id: "may_day", cat: "Seasons", icon: "🌸", title: "May Morning",
+    when: () => {
+      const d = G.s.day % 360; if (d < 55 || d > 68) return null;
+      const st = mine().filter((t) => t.type !== "castle").sort((a, b2) => b2.pop - a.pop)[0];
+      return st ? { sid: st.id } : null;
+    },
+    text: (c) => `Before dawn the young folk of ${ST(c.sid).name} went out to the woods to bring in the may, and came back with hawthorn in their hair and a birch trunk on their shoulders for a maypole. The priest has preached twice against it already. The guilds ask whether you will crown a May Queen.`,
+    options: [
+      { t: "Crown a May Queen and pay for the feast (60 gold)", tip: "−60 gold. +6 happiness in the town for four months, +renown.", ok: () => PK().gold >= 60, fx: (c) => { gold(-60); const st = ST(c.sid); addMod(st, "happy", 6, 120, "May Day feast"); renown(6); return `A miller's daughter is crowned with cowslips and walks the streets on a white mare. The maypole goes up in the square, the ribbons tangle exactly as they always do, and ${st.name} dances until the candles are out.`; } },
+      { t: "Let the villages keep the old custom", tip: "+3 happiness in the town.", fx: (c) => { addMod(ST(c.sid), "happy", 3, 60, "Dancing round the maypole"); return "The maypole goes up without anyone's leave, as it has for three hundred years."; } },
+      { t: "Side with the priest and ban the maypole", tip: "+3 legitimacy (the Church approves), −4 happiness in the town.", fx: (c) => { legit(3); addMod(ST(c.sid), "happy", -4, 90, "The maypole banned"); return "The birch is sawn up for firewood. The bishop writes to thank you. The young folk go to the woods anyway, and now they don't come back until morning."; } },
+    ],
+  },
+  {
+    id: "midsummer", cat: "Seasons", icon: "🔥", title: "Midsummer Fires",
+    when: () => {
+      const d = G.s.day % 360; if (d < 105 || d > 118) return null;
+      const st = mine().filter((t) => t.type !== "castle" && t.stock.wood > 40).sort((a, b2) => b2.pop - a.pop)[0];
+      return st ? { sid: st.id } : null;
+    },
+    text: (c) => `It is Saint John's Eve, the shortest night of the year. On the hills around ${ST(c.sid).name} the people are piling brushwood for the bonfires, to leap over for luck and drive cartwheels of fire down the slopes. The woodwardens point out that the summer has been dry.`,
+    options: [
+      { t: "Give wood from the town's stores for great fires (30 wood)", tip: "−30 wood. +5 happiness in the town for three months. A dry year: the fire may spread.", fx: (c) => {
+        const st = ST(c.sid); st.stock.wood = Math.max(0, st.stock.wood - 30); addMod(st, "happy", 5, 90, "Midsummer fires");
+        if (rng().chance(0.12)) { st.stock.food = Math.max(0, st.stock.food - 40); addMod(st, "happy", -2, 60, "The barn fire"); return "The fires blaze on every hill and the wheels roll burning to the river. One does not reach it: it finds a tithe barn instead. The harvest of two farms goes up with it."; }
+        return "Fires on every hill as far as the eye can see. Couples leap the embers hand in hand, the cattle are driven through the smoke for health, and the sun comes up on a town that has not slept."; } },
+      { t: "Small fires, well watched", tip: "+2 happiness in the town.", fx: (c) => { addMod(ST(c.sid), "happy", 2, 60, "Midsummer Eve"); return "A bonfire in the square with a watchman and two buckets beside it. Not the stuff of legend, but nobody's barn burns."; } },
+    ],
+  },
+  {
     id: "bumper_harvest", cat: "Economy", icon: "🌾", title: "A Golden Harvest",
     when: () => { const d = G.s.day % 360; return d > 150 && d < 240 && mine().some((s) => has(s, "farm")) ? {} : null; },
     text: () => `The best harvest in living memory: the barns overflow and grain is stacked in churches. What should be done with the surplus?`,

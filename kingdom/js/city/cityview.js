@@ -121,7 +121,7 @@ export class CityView {
         const tx = px + rng() * 0.6 - 0.3, tz = pz + rng() * 0.6 - 0.3, s = 0.7 + rng() * 0.6;
         m.cyl(tx, 0, tz, 0.06 * s, 0.4 * s, 0x5a3e26, 5);
         if (rng() < 0.5) m.cone(tx, 0.25 * s, tz, 0.32 * s, 0.9 * s, season === 3 ? 0xe8eef0 : 0x2e5230, 7);
-        else m.sphere(tx, 0.6 * s, tz, 0.35 * s, season === 2 ? 0xb07a2a : season === 3 ? 0x9a9a90 : 0x46742e, 6);
+        else m.sphere(tx, 0.6 * s, tz, 0.35 * s, season === 2 ? (rng() < 0.5 ? 0xb07a2a : 0xa04a22) : season === 3 ? 0x9a9a90 : season === 0 && rng() < 0.3 ? (rng() < 0.6 ? 0xe2a0b4 : 0xeedcd8) : 0x46742e, 6);
       }
     }
     const mesh = new THREE.Mesh(m.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
