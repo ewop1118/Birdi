@@ -57,6 +57,16 @@ const THAW = [
   (c) => `Snowdrops under the walls of ${c}, and the ploughs go out. The lean months are over.`,
   (c) => `The roads open again after the winter. Pedlars and news arrive in ${c} on the same day.`,
 ];
+const BLOSSOM = [
+  (c) => `The orchards about ${c} are white and pink with blossom, and the bees are drunk on it.`,
+  (c) => `The cuckoo is heard in the woods above ${c}. The old wives turn the coins in their purses for luck.`,
+  (c) => `Hawthorn in flower along every hedge from ${c}. The cattle go out to the summer pasture.`,
+];
+const GEESE = [
+  (c) => `The geese go over ${c}, calling, heading south. Winter is following them.`,
+  (c) => `Martinmas draws near. In ${c} they count which beasts can be fed through the winter, and which will be salted.`,
+  (c) => `Mists on the river at ${c} every morning now, and the first frost on the stubble.`,
+];
 const HARVEST = [
   (c) => `The harvest is in around ${c}. Bonfires on the stubble, and the last sheaf is carried home in a garland.`,
   (c) => `Swallows gather on the roofs of ${c}, ready to go. The apples are picked and the nights draw in.`,
@@ -77,6 +87,8 @@ export function tick() {
   const dy = s.day % 360;
   if (dy === 0 && s.day > 0) yearLine(THAW);
   else if (dy === 200) yearLine(HARVEST);
+  else if (dy === 42) yearLine(BLOSSOM);
+  else if (dy === 228) yearLine(GEESE);
   dailyEconomy();
   dailyRecruitment();
   dailyShipyards();
