@@ -671,6 +671,7 @@ export class World3D {
     }
     grp.userData.near = inner;
     grp.userData.plan = { grid: t.grid, moor: t.moor, size: t.size };
+    this._festDirty = true;
     return inner;
   }
   /* The distant version of a town: one simplified mesh plus its windows, built when first needed. */
@@ -843,7 +844,7 @@ export class World3D {
     if (this._frameN % 10 === 0) { this._syncArmies(); this._syncFleets(); this._syncCamps(); this._syncPOIs(); }
     if (G.exploreDirty && this._frameN % 4 === 0) { G.exploreDirty = false; updateFog(this.T, G.explored); this._lodDirty = true; }
     this._updateCaravans(dt);
-    if (this._frameN % 30 === 7) this._syncFestive();
+    if (this._festDirty || this._frameN % 30 === 7) { this._festDirty = false; this._syncFestive(); }
     this._updateFestive(dt);
     if (this.life) this.life.update(dt);
     this._updateProps(dt);
