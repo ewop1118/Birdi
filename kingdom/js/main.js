@@ -37,7 +37,7 @@ document.body.appendChild(fpsEl);
 const MS_PER_DAY = [Infinity, 1400, 650, 260, 90];
 
 function bootMsg(t) { const el = document.getElementById("bootMsg"); if (el) el.textContent = t; }
-function hideBoot() { const b = document.getElementById("boot"); if (b) { b.classList.add("out"); setTimeout(() => b.remove(), 700); } }
+function hideBoot() { window.__bootOk?.(); const b = document.getElementById("boot"); if (b) { b.classList.add("out"); setTimeout(() => b.remove(), 700); } }
 
 async function boot() {
   initTips();
@@ -45,6 +45,7 @@ async function boot() {
     const test = document.createElement("canvas").getContext("webgl2");
     if (!test) throw new Error("no webgl2");
   } catch {
+    window.__bootOk?.(); // a final answer: stop the loading-screen watchdog
     bootMsg("Your browser does not support WebGL 2, which Sovereign needs to draw its world.");
     return;
   }
@@ -186,4 +187,4 @@ app.blocked = () => {
 };
 on((what, data) => { if (app.hud) app.hud.onSim(what, data); });
 
-boot().catch((e) => { console.error(e); bootMsg("Something went wrong: " + e.message); });
+boot().catch((e) => { console.error(e); if (window.__bootFail) window.__bootFail(e); else bootMsg("Something went wrong: " + e.message); });

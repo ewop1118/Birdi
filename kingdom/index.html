@@ -20,6 +20,54 @@
 </div>
 <div id="boot" class="boot"><div class="boot-crest">♛</div><div class="boot-t">Sovereign</div><div class="boot-s" id="bootMsg">Preparing the realm…</div></div>
 <noscript><p style="padding:2em;color:#eee">Sovereign needs JavaScript and WebGL.</p></noscript>
+<script>
+/* Boot guard: if anything stops the game from starting (a file that failed to load, an old or mixed
+   cached copy after an update, a graphics error, a very old browser), say so on the loading screen and
+   offer a way out, instead of showing "Preparing the realm…" forever. main.js calls __bootOk() when ready. */
+(function () {
+  var done = false;
+  window.__bootOk = function () { done = true; clearTimeout(slow); };
+  function msg(html) {
+    if (done) return;
+    var el = document.getElementById("bootMsg");
+    if (!el) return;
+    el.innerHTML = html + '<div class="boot-acts"><button type="button" id="bootReload">Reload</button>' +
+      '<button type="button" id="bootLow">Try low graphics</button><a href="../">Back to the arcade</a></div>';
+    document.getElementById("bootReload").onclick = function () { fresh(location.href); };
+    document.getElementById("bootLow").onclick = function () {
+      try { localStorage.setItem("sovereign:v1:pref:quality", JSON.stringify("low")); } catch (e) {}
+      var u = new URL(location.href); u.searchParams.set("gfx", "low"); fresh(u.href);
+    };
+  }
+  // refetch the game's own files past the browser cache, so a half-updated copy is replaced, then reload
+  function fresh(to) {
+    var urls = [location.href.split("#")[0]];
+    try { performance.getEntriesByType("resource").forEach(function (r) { if (r.name.indexOf(location.origin) === 0) urls.push(r.name); }); } catch (e) {}
+    ["js/main.js", "css/kingdom.css", "vendor/three.module.min.js"].forEach(function (f) { urls.push(new URL(f, location.href).href); });
+    var all = urls.map(function (u) { return fetch(u, { cache: "reload" }).catch(function () {}); });
+    var go = function () { location.replace(to); };
+    Promise.all(all).then(go, go);
+    setTimeout(go, 6000);
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fail(e) {
+    var t = (e && (e.message || e.reason && e.reason.message || e.reason)) || "unknown error";
+    msg("Sovereign couldn't start. Press <b>Reload</b> to fetch a fresh copy" +
+      (/webgl|context|shader|gpu/i.test(t) ? ", or try low graphics." : ".") + '<small class="boot-err">' + esc(t) + "</small>");
+  }
+  window.__bootFail = fail;
+  window.addEventListener("error", function (e) { if (e.target !== window && e.target.tagName !== "SCRIPT") return; // a font or picture that didn't load is fine
+    fail(e.error || (e.target !== window ? { message: "Couldn't load " + (e.target.src || "a game file") } : e)); }, true);
+  window.addEventListener("unhandledrejection", function (e) { fail(e.reason || e); });
+  if (!HTMLScriptElement.supports || !HTMLScriptElement.supports("importmap")) {
+    msg("This browser is too old to run Sovereign. Please update it (Chrome, Edge, Firefox or Safari from 2023 or later).");
+    done = true;
+  }
+  var slow = setTimeout(function () {
+    msg("Still loading… On a slow computer this can take a minute. If it stays stuck, press <b>Reload</b> or try low graphics.");
+  }, 25000);
+})();
+</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
