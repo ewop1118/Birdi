@@ -73,7 +73,9 @@ export function buildTerrain(world, townSpots, opts = {}) {
       if (wet >= 0) {
         // inside the town plan the ground follows the plan exactly: a level plateau for the town,
         // water (sea, lake or a dug harbour) where the plan has water, with a soft shore between
-        const f = smooth01((wet - 0.15) / 0.3); // the quays at the water's edge hide the bank
+        // the quays at the water's edge hide the bank; a village has none, so its shore is a long
+        // natural slope from the last cottages down into the water
+        const f = t.village ? smooth01((wet - 0.22) / 0.5) : smooth01((wet - 0.15) / 0.3);
         y = t.h + (Math.min(y, -0.28) - t.h) * f;
       } else if (d < t.r + 1.2 && y > -0.05) {
         // round the plan the land eases down to its natural level; beyond a dug harbour the water

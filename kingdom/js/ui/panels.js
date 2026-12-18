@@ -10,6 +10,7 @@ import { realmStock, balance, takeLoan, repayLoan, loanLimit, routeInfo, routeEr
 import { armySize, avgMorale, supplyStatus, power } from "../sim/military.js";
 import { fleetSize, capacity, loaded, fleetPower } from "../sim/naval.js";
 import { relation, relationReasons, strength, evalAlliance, evalTrade, evalNap, evalVassalize, evalTribute, evalMarriage, makeAlliance, breakAlliance, makeTrade, makeNap, sendGift, makeVassal, demandTribute, arrangeMarriage, eligible, GOALS, goalText, warError, declareWar, evalPeace, makePeace, whitePeace, termsCost, settlementValue, borders } from "../sim/diplomacy.js";
+import { ethosOf } from "../sim/identity.js";
 import { bestTerms } from "../sim/ai.js";
 import { brief, createCampaign, cancelCampaign, beachesNear } from "../sim/campaign.js";
 import { siegeOf, siegeSummary } from "../sim/siege.js";
@@ -281,9 +282,12 @@ function diplomacy(el) {
   // your rival is the realm whose rulers hate you most; old friends are those who love you
   let rival = null, rv = -25;
   for (const o of others) { const r = relation(o.id, k.id); if (r < rv) { rv = r; rival = o.id; } }
+  const sworn = new Set(k.rivals || []);
+  if (sworn.size) rival = null;
   const list = h("div", { style: { width: "280px", flex: "none", maxHeight: "calc(100vh - 170px)", overflow: "auto" } }, others.map((o) => {
     const r = relation(o.id, k.id);
-    const tag = o.id === rival ? " · ⚔ your rival" : r >= 50 ? " · old friends" : "";
+    const e = ethosOf(o);
+    const tag = (sworn.has(o.id) ? " · ⚔ sworn rival" : o.id === rival ? " · ⚔ your rival" : r >= 50 ? " · old friends" : "") + (e ? ` · ${e.icon} ${e.tag}` : "");
     return h("div.card.click", { style: o.id === sub.dip ? { background: "rgba(216,172,72,.35)" } : {}, onclick: () => { sub.dip = o.id; render(); } },
       h("div.row", { style: { flexWrap: "nowrap" } }, h("img", { src: armsURL(o.arms, 26, 31) }), h("div.grow", {}, h("b.small", {}, o.name), h("div.small.muted", {}, `${rulerTitle(o.id).toLowerCase()}${atWar(k.id, o.id) ? " · ⚔ WAR" : k.allies.includes(o.id) ? " · ally" : ""}${borders(k.id, o.id) ? " · neighbour" : ""}${tag}`)),
         h("span.small" + (r < -20 ? ".bad" : r > 20 ? ".good" : ""), {}, (r > 0 ? "+" : "") + r)));
@@ -298,6 +302,9 @@ function diplomacy(el) {
     h("div.small", {}, `${ownedBy(o.id).length} settlements · strength ${num(strength(o.id))} (yours ${num(strength(k.id))})${o.overlord != null ? " · vassal of " + kname(o.overlord) : ""}`),
     h("div", {}, oc ? oc.traits.map((t) => TRAITS[t] ? h("span.trait", { tip: TRAITS[t].desc }, TRAITS[t].name) : null) : null)), oc ? portrait(oc, 64) : null),
   oc ? h("blockquote.voice", {}, h("span", {}, "“" + greeting(oc, war0 ? Math.min(r, -10) : r, Math.floor(G.s.day / 30)) + "”"), h("cite", {}, `${oc.name}, ${temperament(oc)}`)) : null,
+  ethosOf(o) ? h("div.card.ethos", {}, h("b", {}, `${ethosOf(o).icon} ${ethosOf(o).name}`), h("div.small", {}, ethosOf(o).desc),
+    (o.rivals || []).length ? h("div.small" + (sworn.has(o.id) ? ".bad" : ".muted"), {}, `Sworn rival${o.rivals.length > 1 ? "s" : ""}: ${o.rivals.map((x) => (x === k.id ? "you" : kname(x))).join(", ")}${o.rivalSince && o.rivalSince[o.rivals[0]] != null ? ` (since ${shortDate(Math.max(0, o.rivalSince[o.rivals[0]]))})` : ""}. Rivals never ally, quarrel on the border and go to war over less.`) : null) : null,
+  sworn.has(o.id) ? h("p.small.bad", {}, `${o.name} has sworn a feud against your house. Border incidents will sour relations further, and they are far likelier to declare war on you.`) :
   o.id === rival ? h("p.small.bad", {}, `${o.name} is your rival: of all the realms, they wish you the most harm. Expect their armies on your borders whenever you are weak.`) : r >= 50 ? h("p.small.good", {}, `You and ${o.name} are old friends. Their court speaks well of you.`) : null,
   section(`Their opinion of you: ${r > 0 ? "+" : ""}${r}`, h("div", {}, relationReasons(o.id, k.id).map(([why, v]) => h("span.chip" + (v > 0 ? ".good" : ".bad"), {}, `${why} ${v > 0 ? "+" : ""}${v}`)))),
   h("div.small", {}, [k.allies.includes(o.id) ? "Allied" : "", k.trades.includes(o.id) ? "Trade agreement" : "", k.naps.includes(o.id) ? "Non-aggression pact" : "", k.truces[o.id] > G.s.day ? `Truce until ${shortDate(k.truces[o.id])}` : ""].filter(Boolean).join(" · ")));
@@ -443,10 +450,23 @@ function planner(el, k) {
 /* ---------------- chronicle ---------------- */
 function chronicle(el) {
   const f = sub.chron || "mine";
-  el.appendChild(tabs([["mine", "Our Realm"], ["world", "The World"], ["battles", "Battles"]], f, (v) => { sub.chron = v; render(); }));
+  el.appendChild(tabs([["mine", "Our Realm"], ["great", "Great Moments"], ["world", "The World"], ["battles", "Battles"]], f, (v) => { sub.chron = v; render(); }));
   const pk = G.s.player.kid;
   let list = G.s.chronicle;
   if (f === "mine") list = list.filter((e) => e.kids.includes(pk));
+  else if (f === "great") {
+    // the pages a reader would turn to: deeds, the deaths of rulers, crowns, peaces, falls of cities,
+    // sworn feuds, plagues and royal weddings, and the annals of each year
+    const big = /sworn rivals|is crowned|proclaim|weds|pestilence|Blight|succeeds as|new cathedral|feud|is destroyed/i;
+    const ours = (e) => e.kids.includes(pk);
+    list = list.filter((e) => {
+      if (/fell in battle|has died in battle/i.test(e.text) && !/succeeds/i.test(e.text)) return false; // the rank and file
+      if (e.kind === "siege" || e.kind === "battle") return ours(e); // our own sieges and battles only
+      if (e.kind === "peace") return ours(e) || /vassalage/.test(e.text);
+      return ["feat", "annals", "byname", "world"].includes(e.kind) || big.test(e.text);
+    });
+    if (!list.length) el.appendChild(h("p.small.muted", {}, "No great moments yet. The chroniclers are waiting for something worth the ink."));
+  }
   else if (f === "battles") list = list.filter((e) => e.kind === "battle" || e.kind === "siege");
   el.appendChild(h("div.chron", {}, list.slice(-200).reverse().map((e) => h("div.ce." + e.kind, {}, h("span.cd", {}, shortDate(e.day)), e.text))));
 }

@@ -11,7 +11,7 @@ import { audio } from "../core/audio.js";
 import { W, H, idx, B as BI, elev } from "../world/worldgen.js";
 import { buildTerrain, paintOverlay, meshHeight, updateFog } from "./terrain.js";
 import { buildSky, buildWater, buildClouds, buildWeather } from "./env.js";
-import { buildTown, buildShip, buildArmy, buildCamp, buildPOI, buildCaravan, buildProcession, buildFestival, treeGeo, treeGeoLow, seasonalLeaves } from "./models.js";
+import { buildTown, buildShip, buildArmy, buildCamp, buildSiegeRing, buildPOI, buildCaravan, buildProcession, buildFestival, treeGeo, treeGeoLow, seasonalLeaves } from "./models.js";
 import { knownSettlement } from "../sim/explore.js";
 import { bandOf } from "../sim/poi.js";
 import { Life } from "./life.js";
@@ -161,7 +161,7 @@ export class World3D {
     this.townSpots = s.settlements.map((st) => {
       const g = grid(st);
       const h0 = Math.max(0.18, heightAtCell(world, st.x + 0.5, st.y + 0.5));
-      const spot = { x: st.x + 0.5, y: st.y + 0.5, r: g.size * TILE * 0.74 + 0.1, h: h0, sid: st.id, g, tile: TILE };
+      const spot = { x: st.x + 0.5, y: st.y + 0.5, r: g.size * TILE * 0.74 + 0.1, h: h0, sid: st.id, g, tile: TILE, village: st.type === "village" };
       // a dug harbour basin is joined to the open sea by a channel from the basin to the dock
       if (g.dug && g.dug.length && st.dock) {
         let bx = 0, bz = 0; for (const i of g.dug) { bx += (i % g.size) - g.size / 2 + 0.5; bz += ((i / g.size) | 0) - g.size / 2 + 0.5; }
@@ -680,7 +680,9 @@ export class World3D {
     if (capital) for (const o of G.s.settlements) if (ctrl(o) === k.id) power++;
     // how far below the town's ground the sea lies, in plan units: the quays reach down to it
     const sp = this.townSpots && this.townSpots[st.id];
-    return { season: seasonIdx(G.s.day), capital, minor: !!(k && k.minor), power, seaDrop: sp ? sp.h / TILE : 0.6 };
+    // where the land under a village falls away to the shore (the terrain is coarser than its plan)
+    const landAt = sp && st.type === "village" ? (lx, lz) => (this.groundAt(sp.x + lx * TILE, sp.y + lz * TILE) - sp.h) / TILE : null;
+    return { season: seasonIdx(G.s.day), capital, minor: !!(k && k.minor), power, seaDrop: sp ? sp.h / TILE : 0.6, landAt };
   }
   _townNear(grp) {
     if (grp.userData.near) return grp.userData.near;
@@ -854,10 +856,8 @@ export class World3D {
       for (const [k2, o2] of this.objects.sieges) if (k2.startsWith("s" + sg.id)) { this.scene.remove(o2); disposeDeep(o2, true); this.objects.sieges.delete(k2); }
       const st = ST(sg.sid), spot = this.townSpots[st.id];
       const o = new THREE.Group();
-      const camp = new THREE.Mesh(buildCamp(10, 0xd8ccb0, sg.engines), this.campMat);
+      const camp = new THREE.Mesh(buildSiegeRing(spot.r * 0.64, TILE, sg.engines, sg.id, (dx, dz) => { const g = this.groundAt(spot.x + dx, spot.y + dz); return g < 0.02 ? null : Math.max(0, g - spot.h); }), this.campMat);
       camp.castShadow = true;
-      const R = spot.r + 0.6;
-      camp.scale.setScalar(R / 1.3);
       o.add(camp);
       o.position.set(spot.x, spot.h, spot.y);
       o.userData = { siege: sg.id, smokeT: 0, sid: st.id };

@@ -15,6 +15,7 @@ import { orderShip, shipError, fleetSize, capacity, loaded, embark, embarkError,
 import { declareWar, evalAlliance, evalTrade, makeAlliance, makeTrade, relation, strength, sideStrength, borders, evalPeace, makePeace, whitePeace, termsCost, settlementValue, remK } from "./diplomacy.js";
 import { findPath } from "../world/path.js";
 import { W, idx } from "../world/worldgen.js";
+import { favouredBuilding, warBias, ethosOf, isRival, monthlyRivals, monthlyWorld } from "./identity.js";
 import { startSiege, siegeOf, assault, assaultError } from "./siege.js";
 
 const income = (k) => { const L = k.ledger.slice(-2); if (!L.length) return 300; return L.reduce((a, m) => a + Object.values(m.inc).reduce((x, y) => x + y, 0), 0) / L.length; };
@@ -31,6 +32,8 @@ export function monthlyAI() {
     aiWar(k);
     aiPeace(k);
   }
+  monthlyRivals();
+  monthlyWorld();
 }
 
 function aiBuild(k) {
@@ -58,6 +61,9 @@ function aiBuild(k) {
     if (!has(st, "range") && st.type !== "village" && rng.chance(0.4)) want.push("range");
     if (!has(st, "tavern") && st.pop > 1500) want.push("tavern");
     if (st.type === "city" && has(st, "market") && !has(st, "guild") && rng.chance(0.3)) want.push("guild");
+    // the realm's ethos: merchant princes raise guildhalls, sword-halls barracks, sea-lords docks
+    const fav = rng.chance(0.45) ? favouredBuilding(k, st) : null;
+    if (fav) want.splice(foodBal < 1 ? 2 : 0, 0, fav);
     if (rng.chance(0.3)) want.push(rng.pick(["house", "workshop", "warehouse", "mill", "pasture", "tower", "stable"]));
     for (const t of want) {
       // upgrade an existing one if it can't be placed
@@ -130,12 +136,12 @@ function aiNavy(k) {
 
 function aiDiplomacy(k) {
   const rng = G.rng;
-  if (!rng.chance(0.15)) return;
+  if (!rng.chance(0.15 + (ethosOf(k)?.trade || 0))) return;
   const others = living().filter((o) => o.id !== k.id && !o.pirate && !o.isPlayer && o.rebel == null && k.rebel == null);
   const o = rng.pick(others);
   if (!o) return;
   if (!k.trades.includes(o.id) && !atWar(k.id, o.id) && evalTrade(k.id, o.id).yes && evalTrade(o.id, k.id).yes) makeTrade(k.id, o.id);
-  else if (!k.allies.includes(o.id) && k.allies.length < 2 && !atWar(k.id, o.id) && evalAlliance(k.id, o.id).yes && evalAlliance(o.id, k.id).yes && relation(k.id, o.id) > 40) makeAlliance(k.id, o.id);
+  else if (!k.allies.includes(o.id) && !isRival(k.id, o.id) && k.allies.length < 2 && !atWar(k.id, o.id) && evalAlliance(k.id, o.id).yes && evalAlliance(o.id, k.id).yes && relation(k.id, o.id) > 40) makeAlliance(k.id, o.id);
   // proposals to the player arrive as decisions
   const p = K(G.s.player.kid);
   if (rng.chance(0.25) && !atWar(k.id, p.id) && p.alive) {
@@ -155,7 +161,7 @@ function aiWar(k) {
     if (strength(k.id) > strength(k.overlord) * 1.2 && relation(k.id, k.overlord) < 0 && rng.chance(0.2)) declareWar(k.id, k.overlord, { type: "independence" });
     return;
   }
-  if (!rng.chance(0.04 + k.ai.agg * 0.12)) return;
+  if (!rng.chance(0.04 + k.ai.agg * 0.12 + ((k.rivals || []).length ? 0.04 : 0))) return;
   const grace = s.difficulty === "easy" ? 3 * 360 : s.difficulty === "hard" ? 360 : 2 * 360;
   const mine = heldBy(k.id);
   const cands = [];
@@ -172,7 +178,7 @@ function aiWar(k) {
     const foes = [o.id, ...o.allies, ...(o.overlord != null ? [o.overlord] : [])];
     const ratio = strength(k.id) / Math.max(1, sideStrength(foes));
     const rel = relation(k.id, o.id);
-    let score = (ratio - 1.25) * 40 - rel * 0.4 + k.ai.agg * 20 - k.infamy * 0.6 + (o.minor ? 10 : 0) + (sea ? -10 : 0);
+    let score = (ratio - 1.25) * 40 - rel * 0.4 + k.ai.agg * 20 - k.infamy * 0.6 + (o.minor ? 10 : 0) + (sea ? -10 : 0) + warBias(k, o);
     if (o.isPlayer && s.difficulty === "hard") score += 10;
     if (score > 10) {
       const target = theirs.slice().sort((a, b) => Math.min(...mine.map((m) => dist(m.x, m.y, a.x, a.y))) - Math.min(...mine.map((m) => dist(m.x, m.y, b.x, b.y))))[0];
