@@ -8,7 +8,8 @@ import { G, K, ST, ctrl, isPlayer, seasonIdx, kname } from "../sim/state.js";
 import { BUILDINGS, BUILD_ORDER, RES_INFO } from "../data/defs.js";
 import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, demolish } from "../sim/economy.js";
 import { grid, occupant, T_LAND, T_WATER, T_RIVER, housing, isPerimeter } from "../sim/city.js";
-import { buildTown, buildShip } from "../render/models.js";
+import { buildTown, buildShip, buildFestival } from "../render/models.js";
+import { festival } from "../sim/spectacles.js";
 import { Mesher } from "../render/mesher.js";
 import { h, btn, clear, num, toast, confirmBox } from "../ui/dom.js";
 import { armsURL } from "../ui/heraldry.js";
@@ -188,6 +189,23 @@ export class CityView {
     this.scene.add(grp);
     this.key = this._key();
   }
+  /* a feast in town: bunting over the square, the maypole, tables, and a bonfire or lanterns by night */
+  _festive() {
+    const f = festival(this.st.id), key = f && f.rich ? f.kind : "";
+    if (key === this.festKey) return;
+    this.festKey = key;
+    if (this.festGrp) { this.scene.remove(this.festGrp); this.festGrp.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.isSprite || o.userData.own) o.material.dispose(); }); this.festGrp = null; this.fire = null; }
+    if (!key) return;
+    const g = this.g, grp = (this.festGrp = new THREE.Group());
+    const b = buildFestival(f.kind, g.cx - this.half + 0.5, g.cy - this.half + 0.5, this.st.id);
+    const m = new THREE.Mesh(b.geo, this.townMat); m.castShadow = true; grp.add(m);
+    if (b.glow) { const gm = new THREE.Mesh(b.glow, new THREE.MeshBasicMaterial({ color: 0xffc860 })); gm.userData.own = true; grp.add(gm); }
+    if (b.fire && this.app.world3d.smokeTex) {
+      const fire = (this.fire = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.app.world3d.smokeTex, color: 0xffa040, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })));
+      fire.position.set(b.fire.x, 0.22, b.fire.z); grp.add(fire);
+    }
+    this.scene.add(grp);
+  }
   _key() { return this.st.b.map((b) => b.t + b.x + "," + b.y + b.lvl + (b.prog ? "p" + Math.ceil(b.prog / Math.max(1, b.total) * 3) : "")).join("|"); }
 
   /* townsfolk on the streets: a handful of figures per hundred people */
@@ -348,6 +366,8 @@ export class CityView {
     this.time += dt;
     this.waterU.uTime.value = this.time;
     this._sky(dt);
+    if ((this._fN = (this._fN || 0) + 1) % 60 === 1) this._festive();
+    if (this.fire) { this.fire.scale.setScalar(0.62 + Math.sin(this.time * 9) * 0.07 + Math.sin(this.time * 23) * 0.04); this.fire.material.opacity = 0.5 + (this.night || 0) * 0.5; }
     if (this._key() !== this.key) this.refresh();
     for (const m of this.mills) m.rotation.z += dt * 1.2;
     for (const s of this.ships) { s.rotation.x = Math.sin(this.time * 1.2 + s.userData.bob) * 0.04; s.position.y = -0.12 + Math.sin(this.time + s.userData.bob) * 0.02; }
