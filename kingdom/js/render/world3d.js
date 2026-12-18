@@ -129,7 +129,7 @@ export class World3D {
       sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime; uniform sampler2D uFog; uniform vec2 uMapSize;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 ip = instanceMatrix * vec4(0.0,0.0,0.0,1.0); float sw = sin(uTime*1.3 + ip.x*0.7 + ip.z*0.5) * 0.04 * position.y; transformed.x += sw; transformed.z += sw*0.6; transformed *= smoothstep(0.45, 0.6, texture2D(uFog, ip.xz / uMapSize).r);");
     };
     this.campMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
-    this.ringMat = new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, opacity: 0.85, depthWrite: false });
+    this.ringMat = new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, opacity: 0.7, depthWrite: false, depthTest: false });
     this.pathMat = new THREE.LineDashedMaterial({ color: 0xffe9a0, dashSize: 0.4, gapSize: 0.25, transparent: true, opacity: 0.9, depthTest: false });
     this.smokeTex = makeSmokeTexture();
   }
@@ -451,7 +451,7 @@ export class World3D {
     }
   }
   _buildRing() {
-    const g = new THREE.RingGeometry(0.55, 0.68, 40);
+    const g = new THREE.RingGeometry(0.59, 0.68, 48);
     g.rotateX(-Math.PI / 2);
     this.ring = new THREE.Mesh(g, this.ringMat);
     this.ring.visible = false;
