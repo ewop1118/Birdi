@@ -419,3 +419,10 @@ blockquote.voice cite::before { content: "— "; }
 .feat-pips { display: flex; gap: 4px; }
 .pip { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #9a7a44; background: transparent; }
 .pip.on { background: radial-gradient(circle at 35% 35%, #f6dc8a, #c8901c); border-color: #8a5a10; }
+/* illuminated capitals on the written pieces */
+.ce.annals::first-letter, .town-desc::first-letter {
+  float: left; font-size: 2.6em; line-height: .9; margin: 3px 6px 0 0; padding: 2px 5px 0;
+  font-family: "Cinzel", Georgia, serif; font-style: normal; font-weight: 700; color: #f3e2b0;
+  background: linear-gradient(135deg, #8a1e16, #5a120c); border: 1px solid #c8901c; border-radius: 2px;
+  text-shadow: 0 1px 0 rgba(0,0,0,.4);
+}
