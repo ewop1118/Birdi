@@ -77,7 +77,7 @@ export function showTip(html, x, y) {
 }
 
 /* ---------- toasts ---------- */
-const TOAST_SOUND = { good: "good", peace: "good", build: "good", discover: "good", quest: "good", bad: "bad", warn: "bad", death: "bad", siege: "bad", war: "drum", battle: "drum", military: "info" };
+const TOAST_SOUND = { feat: "fanfare", good: "good", peace: "good", build: "good", discover: "good", quest: "good", bad: "bad", warn: "bad", death: "bad", siege: "bad", war: "drum", battle: "drum", military: "info" };
 export function toast(text, kind = "info", onclick = null) {
   let box = $("#toasts");
   if (!box) { box = h("div#toasts"); box.id = "toasts"; document.body.appendChild(box); }

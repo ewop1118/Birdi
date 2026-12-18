@@ -47,7 +47,7 @@ export function monthlyFeats() {
       const r = 4 + i * 4;
       PC().renown = (PC().renown || 0) + r;
       chron(`🏅 A feat of the house: ${title}.`, "feat", [s.player.kid]);
-      notify(`🏅 ${title}: a feat of the house (+${r} renown).`, "good");
+      notify(`🏅 ${title}: a feat of the house (+${r} renown).`, "feat");
     });
   }
 }

@@ -86,7 +86,7 @@ export function monthlyBynames() {
         ? `They no longer call you ${old} in the taverns. Now you are ${c.name} ${e.name}${why}.`
         : `The people have begun to call their ${title} ${c.name} ${e.name}${why}.`;
       chron(text, "byname", [k.id]);
-      notify(`🏷 ${c.name} ${e.name}: ${old ? "a new name" : "a name"} the realm has given you.`, "good");
+      notify(`🏷 ${c.name} ${e.name}: ${old ? "a new name" : "a name"} the realm has given you.`, "feat");
     } else chron(`In ${/ of /.test(k.name) ? "the " + k.name : k.name} they have begun to call their ${title} ${who} "${e.name}".`, "byname", [k.id]);
   }
 }
