@@ -48,6 +48,7 @@ export class Life {
     const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
     this.people = [];
     this.towns = new Map();
+    this._smokeInit(Q);
     const c = new THREE.Color();
     // birds: a shallow V, flapped by squashing the instance
     const bm = new Mesher();
@@ -124,7 +125,7 @@ export class Life {
     this.t = 0;
   }
   dispose() {
-    this.crowd.dispose();
+    this.crowd.dispose(); this.w3.scene.remove(this.smoke); this.smoke.geometry.dispose(); this.smoke.material.dispose();
     for (const m of [this.birdMesh, this.duckMesh, this.skateMesh, this.boatMesh, this.flockMesh, this.flies].filter(Boolean)) { this.w3.scene.remove(m); m.geometry.dispose(); }
     for (const sh of this.ships) this._drop(sh);
   }
@@ -133,6 +134,7 @@ export class Life {
     this.t += dt;
     const w3 = this.w3;
     this._people(dt, w3);
+    this._smokeStep(dt, w3);
     this._birds(dt, w3);
     this._ducks(dt, w3);
     this._grazing(dt, w3);
@@ -626,6 +628,111 @@ export class Life {
         this.people.push(p);
       }
     }
+  }
+
+  /* ---------- chimney smoke ----------
+     Forges smoke all day and heavily; taverns and the hearths of homes smoke more on cold days and
+     at the cooking hours of morning and evening. One point cloud for all of it: each puff rises,
+     drifts with the wind, swells and fades in the vertex shader. */
+  _smokeInit(Q) {
+    const n = (this.smokeMax = Q.id === "low" ? 110 : Q.id === "high" ? 380 : 220);
+    const g = new THREE.BufferGeometry();
+    this.smokeP = new Float32Array(n * 3); this.smokeA = new Float32Array(n * 2);
+    g.setAttribute("position", new THREE.BufferAttribute(this.smokeP, 3).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute("aPuff", new THREE.BufferAttribute(this.smokeA, 2).setUsage(THREE.DynamicDrawUsage));
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, fog: true,
+      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { uScale: { value: 400 }, uLight: { value: 1 } }]),
+      vertexShader: `attribute vec2 aPuff; uniform float uScale; varying float vA; varying float vDark;
+#include <fog_pars_vertex>
+void main() {
+  float age = aPuff.x;
+  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+  gl_PointSize = uScale * (0.025 + age * 0.06) * (1.0 + aPuff.y * 0.6) / -mvPosition.z;
+  vA = age < 0.0 ? 0.0 : smoothstep(0.0, 0.12, age) * (1.0 - age) * (0.55 + aPuff.y * 0.25);
+  vDark = aPuff.y;
+  gl_Position = projectionMatrix * mvPosition;
+#include <fog_vertex>
+}`,
+      fragmentShader: `uniform float uLight; varying float vA; varying float vDark;
+#include <fog_pars_fragment>
+void main() {
+  vec2 c = gl_PointCoord - 0.5; float r = dot(c, c);
+  if (r > 0.25) discard;
+  float a = vA * smoothstep(0.25, 0.05, r);
+  gl_FragColor = vec4(vec3(mix(0.56, 0.3, vDark), mix(0.55, 0.29, vDark), mix(0.54, 0.28, vDark)) * uLight, a);
+#include <fog_fragment>
+}`,
+    });
+    this.smoke = new THREE.Points(g, mat);
+    this.smoke.frustumCulled = false;
+    this.smokeAge = new Float32Array(n).fill(-1);
+    this.smokeV = new Float32Array(n * 2);
+    this.smokeSrc = []; this.smokeNext = 0;
+    this.w3.scene.add(this.smoke);
+  }
+  /* the chimneys of the towns that have people in them now */
+  _smokeSources(w3) {
+    const tod = w3.tod ?? 0.4, season = Math.floor(((G.s.day % 360) + 360) % 360 / 90);
+    const cooking = (tod > 0.24 && tod < 0.34) || (tod > 0.68 && tod < 0.82);
+    const homeShare = (season === 3 ? 0.5 : season === 2 || season === 0 ? 0.22 : 0.1) + (cooking ? 0.25 : 0);
+    const out = [];
+    const seen = new Set();
+    for (const p of this.people) {
+      if (seen.has(p.sid)) continue;
+      seen.add(p.sid);
+      const T = p.T, sp = p.spot, half = T.n / 2, st = G.s.settlements[p.sid];
+      const at = (b, k, dark) => {
+        const sz = (BUILDINGS[b.t] && BUILDINGS[b.t].size) || 1;
+        const fx = b.x + (sz - 1) / 2 + 0.25 * ((k % 3) - 1), fz = b.y + (sz - 1) / 2 + 0.2 * (((k >> 2) % 3) - 1);
+        out.push({ x: sp.x + (fx - half + 0.5) * TILE, y: sp.h + (0.5 + 0.12 * sz) * TILE, z: sp.y + (fz - half + 0.5) * TILE, dark, rate: dark ? 0.55 : 1.4 + (k % 5) * 0.3 });
+      };
+      for (const s of T.shops) if (["blacksmith", "foundry", "armorer"].includes(s.b.t)) at(s.b, 1, 1);
+      for (const s of T.market) if (s.b.t === "tavern") at(s.b, 2, 0.3);
+      if (st.siege) continue;
+      // hearths: the real chimneys of the town's houses, a share of them lit by the season and hour
+      const ch = sp.chimneys || [];
+      for (let k = 0, j = 0; j < ch.length; k++, j += 3) {
+        if (((k * 7919 + p.sid * 31) % 100) / 100 >= homeShare) continue;
+        out.push({ x: sp.x + ch[j] * TILE, y: sp.h + ch[j + 1] * TILE, z: sp.y + ch[j + 2] * TILE, dark: 0, rate: 1.3 + (k % 5) * 0.35 });
+      }
+    }
+    // the nearest first, as many as the pool can keep going
+    const cp = w3.camera.position;
+    out.sort((a, b) => Math.hypot(a.x - cp.x, a.z - cp.z) - Math.hypot(b.x - cp.x, b.z - cp.z));
+    this.smokeSrc = out.slice(0, Math.round(this.smokeMax / 3.2));
+  }
+  _smokeStep(dt, w3) {
+    const on = w3.cam.dist < 30 && this.people.length;
+    this.smoke.visible = !!on;
+    if (!on) return;
+    this._smokeT = (this._smokeT || 0) - dt;
+    if (this._smokeT <= 0) { this._smokeT = 2; this._smokeSources(w3); }
+    const n = this.smokeMax, P = this.smokeP, A = this.smokeA, V = this.smokeV, age = this.smokeAge;
+    const wind = 0.02 + (G.s.weather.wind || 0) * 0.05, rain = G.s.weather.type === "rain" || G.s.weather.type === "storm";
+    // new puffs from each chimney at its own rate
+    for (const src of this.smokeSrc) {
+      src.t = (src.t ?? Math.random() * src.rate) - dt;
+      if (src.t > 0) continue;
+      src.t = src.rate * (0.7 + Math.random() * 0.6);
+      const i = this.smokeNext; this.smokeNext = (i + 1) % n;
+      age[i] = 0;
+      P[i * 3] = src.x + (Math.random() - 0.5) * 0.01; P[i * 3 + 1] = src.y; P[i * 3 + 2] = src.z + (Math.random() - 0.5) * 0.01;
+      V[i * 2] = 0.03 + Math.random() * 0.02; V[i * 2 + 1] = src.dark;
+    }
+    const life = rain ? 2.5 : 4.5;
+    for (let i = 0; i < n; i++) {
+      if (age[i] < 0) { A[i * 2] = -1; continue; }
+      age[i] += dt / life;
+      if (age[i] >= 1) { age[i] = -1; A[i * 2] = -1; continue; }
+      P[i * 3] += wind * dt * (0.4 + age[i]); P[i * 3 + 1] += V[i * 2] * dt * (1 - age[i] * 0.5); P[i * 3 + 2] += wind * 0.35 * dt * age[i];
+      A[i * 2] = age[i]; A[i * 2 + 1] = V[i * 2 + 1];
+    }
+    const g = this.smoke.geometry;
+    g.attributes.position.needsUpdate = true; g.attributes.aPuff.needsUpdate = true;
+    const u = this.smoke.material.uniforms;
+    u.uScale.value = w3.renderer.domElement.height / (2 * Math.tan((w3.camera.fov * Math.PI) / 360));
+    u.uLight.value = 1 - (w3.night || 0) * 0.65;
   }
 
   /* ---------- birds ---------- */
