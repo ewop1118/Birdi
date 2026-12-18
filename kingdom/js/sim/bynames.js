@@ -39,12 +39,14 @@ const YEAR = 360;
 export function earned(c, reignDays, towns = 1) {
   const d = c.deeds || {};
   let best = null, score = 0;
+  const all = {};
   const years = Math.max(1, reignDays / YEAR);
   for (const [name, key, need, w, test, rate] of DEEDS) {
     const v = d[key] || 0;
     if (v < need || (test && !test(d))) continue;
     const sc = Math.min(3, rate ? v / (years * Math.max(1, towns) * rate) : v / need) * w;
     if (rate && sc < w) continue;
+    all[name] = sc;
     if (sc > score) { best = name; score = sc; }
   }
   if (reignDays >= 5 * YEAR && score < 0.9) {
@@ -55,7 +57,8 @@ export function earned(c, reignDays, towns = 1) {
       else if (reignDays >= 8 * YEAR) { best = "the Steadfast"; score = 0.6; }
     }
   }
-  return { name: best, score };
+  if (best && all[best] == null) all[best] = score;
+  return { name: best, score, all };
 }
 
 export function monthlyBynames() {
@@ -68,7 +71,11 @@ export function monthlyBynames() {
     const reign = s.day - c.reignFrom;
     if (reign < 2 * YEAR + (c.id % 13) * 30) continue; // talk takes its time, and not everywhere at once
     const e = earned(c, reign, s.settlements.reduce((n, st) => n + (st.owner === k.id ? 1 : 0), 0));
-    if (!e.name || e.name === c.byname || e.score < (c.bynameScore || 0) + 0.25) continue;
+    // a name, once given, holds unless something clearly greater has been done since; and a name
+    // the people have already given up is not given again
+    const held = c.byname ? Math.max(c.bynameScore || 0, e.all[c.byname] || 0) : 0;
+    if (!e.name || e.name === c.byname || e.score < held + 0.25 || (c.oldNames || []).includes(e.name)) continue;
+    if (c.byname) (c.oldNames = c.oldNames || []).push(c.byname);
     const old = c.byname;
     c.byname = e.name; c.bynameScore = e.score;
     const who = `${c.name} ${c.dynasty || ""}`.trim();
