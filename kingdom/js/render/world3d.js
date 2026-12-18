@@ -885,7 +885,7 @@ export class World3D {
     if (G.exploreDirty && this._frameN % 4 === 0) { G.exploreDirty = false; updateFog(this.T, G.explored); this._lodDirty = true; }
     this._updateCaravans(dt);
     if (this._festDirty || this._frameN % 30 === 7) { this._festDirty = false; this._syncFestive(); }
-    if (this._frameN % 120 === 41 || (G.s.battles || []).length !== this._bfN) { this._bfN = (G.s.battles || []).length; this._syncBattlefields(); }
+    if (this._frameN % 120 === 41 || (G.s.battles || []).at(-1)?.day !== this._bfN) { this._bfN = (G.s.battles || []).at(-1)?.day; this._syncBattlefields(); }
     this._updateFestive(dt);
     if (this.life) this.life.update(dt);
     this._updateProps(dt);
