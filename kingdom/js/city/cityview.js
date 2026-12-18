@@ -31,6 +31,7 @@ export class CityView {
     this.sel = null; this.hover = null; this.cat = "Civic";
     this.time = 0;
     this._lights();
+    this._sky(0);
     this._ground();
     this._town();
     this._walkers();
@@ -43,7 +44,7 @@ export class CityView {
     const s = this.scene;
     s.background = new THREE.Color(0x9fc0dc);
     s.fog = new THREE.Fog(0x9fc0dc, this.g.size * 1.6, this.g.size * 4);
-    s.add(new THREE.HemisphereLight(0xcfe0ff, 0x6a5a3a, 0.9));
+    s.add((this.hemi = new THREE.HemisphereLight(0xcfe0ff, 0x6a5a3a, 0.9)));
     const sun = (this.sun = new THREE.DirectionalLight(0xfff0d8, 2.4));
     sun.position.set(this.g.size * 0.8, this.g.size * 1.4, this.g.size * 0.5);
     sun.castShadow = !!this.Q.cityShadow;
@@ -52,6 +53,41 @@ export class CityView {
     c.left = -R; c.right = R; c.top = R; c.bottom = -R; c.near = 1; c.far = R * 5;
     sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03;
     s.add(sun);
+    // lantern light pooled in the square after dark
+    this.lamp = new THREE.PointLight(0xffa850, 0, this.g.size * 0.6, 1.4);
+    this.lamp.position.set(this.g.cx - this.g.size / 2 + 0.5, 1.4, this.g.cy - this.g.size / 2 + 0.5);
+    s.add(this.lamp);
+  }
+  /* the same hour as the map: the clock keeps running while you are in town, so a visit can begin in
+     the cool of morning and end with lit windows under a navy sky */
+  _sky(dt) {
+    const w3 = this.app.world3d, R = this.g.size;
+    if (dt > 0 && w3.dayLength) w3.tod = (w3.tod + dt / w3.dayLength) % 1;
+    const tod = w3.tod ?? 0.4, ang = (tod - 0.25) * Math.PI * 2;
+    const sunY = Math.sin(ang), sunX = Math.cos(ang);
+    const night = cl01((0.05 - sunY) / 0.25), dusk = cl01(1 - Math.abs(sunY - 0.08) / 0.3);
+    const wt = G.s.weather?.type || "clear", storm = wt === "storm" ? 1 : wt === "rain" ? 0.55 : wt === "snow" ? 0.4 : wt === "fog" ? 0.3 : 0;
+    const golden = cl01(1 - Math.abs(tod - 0.69) / 0.11) * (1 - night) * (1 - storm);
+    const morning = cl01(1 - Math.abs(tod - 0.3) / 0.07) * (1 - storm);
+    const dir = new THREE.Vector3(sunX * 0.8, sunY, 0.45).normalize();
+    if (night > 0.5) dir.negate();
+    if (dir.y < 0.18) dir.y = 0.18;
+    dir.normalize();
+    this.sun.position.copy(dir).multiplyScalar(R * 1.7);
+    const sunCol = _c1.setRGB(1, 0.94 - dusk * 0.25 - golden * 0.14, 0.85 - dusk * 0.45 - golden * 0.3);
+    this.sun.color.copy(sunCol).lerp(_c2.setRGB(0.55, 0.65, 0.9), night);
+    this.sun.intensity = (2.5 * (1 - night) + 0.9 * night) * (1 - storm * 0.4);
+    this.hemi.intensity = (0.9 * (1 - night) + 0.5 * night) * (1 - storm * 0.15);
+    this.hemi.color.setRGB(0.81 - night * 0.4, 0.88 - night * 0.36, 1.0 - night * 0.15).lerp(_c2.setRGB(0.98, 0.8, 0.6), golden * 0.4);
+    const sky = _c3.setRGB(0.62, 0.75, 0.86).lerp(_c2.setRGB(0.86, 0.88, 0.9), morning * 0.6).lerp(_c2.setRGB(0.95, 0.74, 0.52), golden * 0.4)
+      .lerp(_c2.setRGB(0.93, 0.62, 0.42), dusk * 0.5 * (1 - night)).lerp(_c2.setRGB(0.07, 0.1, 0.19), night).lerp(_c2.setRGB(0.5, 0.53, 0.57).multiplyScalar(1 - night * 0.7), storm * 0.5);
+    this.scene.background.copy(sky);
+    this.scene.fog.color.copy(sky);
+    const glow = cl01(night * 1.4 + dusk * 0.4);
+    if (this.winMat) this.winMat.color.setRGB(0.23 + glow * 0.85, 0.16 + glow * 0.48, 0.1 + glow * 0.06);
+    if (this.lamp) this.lamp.intensity = night * 7;
+    this.r.toneMappingExposure = 1.05 + night * 0.3 + golden * 0.04;
+    this.night = night;
   }
   _ground() {
     const g = this.g, N = g.size, half = this.half, season = seasonIdx(G.s.day);
@@ -116,7 +152,8 @@ export class CityView {
     const grp = (this.townGroup = new THREE.Group());
     const mat = (this.townMat = this.townMat || new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }));
     if (t.geo) { const m = new THREE.Mesh(t.geo, mat); m.castShadow = true; m.receiveShadow = true; grp.add(m); }
-    if (t.win) grp.add(new THREE.Mesh(t.win, new THREE.MeshBasicMaterial({ color: 0x3a2a1a, side: THREE.DoubleSide })));
+    this.winMat = this.winMat || new THREE.MeshBasicMaterial({ color: 0x3a2a1a, side: THREE.DoubleSide });
+    if (t.win) grp.add(new THREE.Mesh(t.win, this.winMat));
     if (t.glow) grp.add(new THREE.Mesh(t.glow, new THREE.MeshBasicMaterial({ color: 0xff7a2a })));
     if (t.scaf) { const m = new THREE.Mesh(t.scaf, mat); m.castShadow = true; grp.add(m); }
     this.mills = t.mills.map((ml) => {
@@ -310,6 +347,7 @@ export class CityView {
   frame(dt) {
     this.time += dt;
     this.waterU.uTime.value = this.time;
+    this._sky(dt);
     if (this._key() !== this.key) this.refresh();
     for (const m of this.mills) m.rotation.z += dt * 1.2;
     for (const s of this.ships) { s.rotation.x = Math.sin(this.time * 1.2 + s.userData.bob) * 0.04; s.position.y = -0.12 + Math.sin(this.time + s.userData.bob) * 0.02; }
@@ -352,5 +390,7 @@ export class CityView {
 }
 const costText = (c) => Object.entries(c).filter(([, v]) => v).map(([r, v]) => `${r === "gold" ? "🪙" : RES_INFO[r] ? RES_INFO[r].icon : r} ${num(v)}`).join(" ");
 const clampv = (v, m) => Math.max(-m, Math.min(m, v));
+const cl01 = (v) => Math.max(0, Math.min(1, v));
+const _c1 = new THREE.Color(), _c2 = new THREE.Color(), _c3 = new THREE.Color();
 function mulHex(hex, f) { const c = new THREE.Color(hex); c.multiplyScalar(f); return c.getHex(); }
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
