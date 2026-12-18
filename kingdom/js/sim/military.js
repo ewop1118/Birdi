@@ -427,6 +427,7 @@ export function fieldBattle(attackers, defenders, where) {
     aMor: avg(attackers.map((a) => a.morale)), bMor: avg(defenders.map((a) => a.morale)),
   };
   const r = resolveBattle(A, B, ctx);
+  r.terrain = ctx.terrain; r.river = ctx.river;
   applyResult(attackers, A, r.aLoss);
   applyResult(defenders, B, r.bLoss);
   afterBattle(attackers, defenders, r, where);

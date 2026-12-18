@@ -332,8 +332,10 @@ export class Hud {
     const sum = (o) => Object.values(o || {}).reduce((x, y) => x + y, 0);
     const won = (r.winner === "a") === mineAtt;
     const ours = sum(mineAtt ? r.aLoss : r.bLoss), theirs = sum(mineAtt ? r.bLoss : r.aLoss);
-    modal(h("div", { style: { textAlign: "center" } }, h("div.event-art", {}, won ? "🏆" : "🏳"), h("p.event-text", {}, won ? "The enemy breaks and flees the field!" : "Our lines buckle and the army is driven from the field."),
-      h("p", {}, `Our losses: ${num(ours)} · Enemy losses: ${num(theirs)}`)), { title: won ? "Victory" : "Defeat" });
+    const b = (G.s.battles || []).at(-1), name = b && b.day === G.s.day ? b.name : null;
+    modal(h("div", { style: { textAlign: "center" } }, h("div.event-art", {}, won ? "🏆" : "🏳"), h("p.event-text", {}, battleStory(r, mineAtt, won, ours, theirs)),
+      h("p", {}, `Our losses: ${num(ours)} · Enemy losses: ${num(theirs)}`),
+      name ? h("p.small.muted", {}, `The chroniclers will call it the ${name}.`) : null), { title: won ? (name ? `Victory: the ${name}` : "Victory") : (name ? `Defeat: the ${name}` : "Defeat") });
   }
   gameOver() {
     this._goShown = true;
@@ -447,3 +449,28 @@ function settings(app) {
   }
 }
 export { portraitSVG, landError, embarkError, capacity, loaded };
+
+/* a few lines on how the day went, from what really happened in it */
+function battleStory(r, mineAtt, won, ours, theirs) {
+  const me = mineAtt ? r.aStart : r.bStart, foe = mineAtt ? r.bStart : r.aStart, wt = G.s.weather?.type;
+  const pick = (a) => a[(G.s.day + (me | 0)) % a.length];
+  const lines = [];
+  if (r.terrain === "hills") lines.push(pick(["The armies met on broken, rising ground.", "It was fought up and down a long hillside."]));
+  else if (r.terrain === "forest") lines.push(pick(["It was fought among the trees, where no line could stay straight for long.", "The woods broke both armies into knots of struggling men."]));
+  else if (r.river) lines.push(pick(["The fighting swayed back and forth across the ford.", "Men drowned in the river as well as fell on its banks."]));
+  if (won) {
+    if (foe > me * 1.25) lines.push("Outnumbered, your men held their ground, and it was the enemy line that broke first.");
+    else if (r.rounds <= 3) lines.push(pick(["The first charge was enough: the enemy broke and fled before the sun was high.", "It was over almost before it began. The enemy ran."]));
+    else if (r.rounds >= 7) lines.push("It was a long, grinding day; only towards dusk did the enemy give way.");
+    else lines.push(pick(["The enemy line wavered, bent and broke.", "Step by step the enemy were pushed back, until they turned and ran."]));
+    if (theirs > ours * 3) lines.push("The pursuit cut down many more as they fled.");
+  } else {
+    if (me > foe * 1.25) lines.push("For all their numbers, your men could not break the enemy line.");
+    if (ours < theirs) lines.push("Your army sold itself dearly before it gave ground, and left the field in order.");
+    else lines.push(pick(["The line broke, and the retreat became a rout.", "Our lines buckled and the army was driven from the field."]));
+  }
+  if (wt === "rain" || wt === "storm") lines.push("The rain turned the field to mud.");
+  else if (wt === "snow") lines.push("Snow fell on the dead.");
+  else if (wt === "fog") lines.push("In the fog, half the men never saw the enemy until it was upon them.");
+  return lines.join(" ");
+}
