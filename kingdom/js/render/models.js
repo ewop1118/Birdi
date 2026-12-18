@@ -60,6 +60,160 @@ function roundTower(m, win, x, z, r, h, roofC, stone = STONE, cone = true) {
   win.quadV(x, h * 0.55, z + r + 0.005, 0.05, 0.08, 0xffc070);
 }
 
+/* ---------- the shape of a town: a rounded, uneven outline instead of the square of its plan ----------
+   The plan stays a grid (the simulation, saves and the city view use it), but what is drawn on it
+   follows a ring: lobed by a few slow waves, swollen wherever the town's great buildings stand, and
+   kept inside the plan. Walls run along it; outside it the town thins into gardens and outskirts. */
+const RING_CACHE = new Map();
+const RURAL = new Set(["farm", "pasture", "mill", "lumber", "quarry", "mine", "fishery", "road", "bridge"]);
+export function townRing(st, g) {
+  const key = st.id + ":" + g.size + ":" + st.b.length + ":" + st.type;
+  const hit = RING_CACHE.get(key);
+  if (hit && hit.g === g) return hit;
+  const S = g.size, half = S / 2, rr = new RNG(st.id * 131 + 7);
+  const N = S >= 16 ? 44 : 32, TAU = Math.PI * 2;
+  const castle = st.type === "castle", village = st.type === "village";
+  // geography gives the shape its character: a castle or hill town draws in tight and round, a
+  // river or harbour town stretches along its water, a city spreads in lobes
+  const along = g.riverAxis ? (g.riverAxis === "H" ? 0 : Math.PI / 2) : g.waterDir ? (g.waterDir === "E" || g.waterDir === "W" ? Math.PI / 2 : 0) : rr.next() * Math.PI;
+  const stretch = g.riverAxis || g.waterDir ? 0.12 : castle ? 0.02 : 0.07;
+  const base = half * (castle ? 0.72 : village ? 0.8 : 0.86);
+  const waves = [[2, stretch, along * 2], [3, rr.range(0.03, castle ? 0.04 : 0.08), rr.next() * TAU], [5, rr.range(0.015, 0.04), rr.next() * TAU], [7, rr.range(0, 0.025), rr.next() * TAU]];
+  const r = new Float32Array(N), th = (i) => (i / N) * TAU;
+  for (let i = 0; i < N; i++) { let f = 1; for (const [k, a, p] of waves) f += a * Math.cos(k * th(i) - p); r[i] = base * f; }
+  // swell round the town's own buildings so the wall never cuts through one
+  for (const b of st.b) {
+    if (b.x < 0 || RURAL.has(b.t) || isPerimeter(b.t) || !BUILDINGS[b.t]) continue;
+    const sz = BUILDINGS[b.t].size || 1;
+    for (const [ox, oy] of [[0, 0], [sz, 0], [0, sz], [sz, sz]]) {
+      const x = b.x + ox - half, z = b.y + oy - half, d = Math.hypot(x, z) + 0.55;
+      const i = Math.round(((Math.atan2(z, x) + TAU) % TAU) / TAU * N) % N;
+      for (let k = -1; k <= 1; k++) { const j = (i + k + N) % N; r[j] = Math.max(r[j], d); }
+    }
+  }
+  // smooth, then keep every point inside the plan
+  const lim = half - 0.32, sm = new Float32Array(N);
+  for (let i = 0; i < N; i++) sm[i] = Math.max(r[i], (r[(i + N - 1) % N] + r[i] * 2 + r[(i + 1) % N]) / 4);
+  for (let i = 0; i < N; i++) { const c = Math.abs(Math.cos(th(i))), s = Math.abs(Math.sin(th(i))); r[i] = Math.min(sm[i], lim / Math.max(c, s)); }
+  const pts = [];
+  for (let i = 0; i < N; i++) pts.push([Math.cos(th(i)) * r[i], Math.sin(th(i)) * r[i]]);
+  // the ring's radius in any direction, and how far a point lies inside it (negative: outside)
+  const rAt = (x, z) => { const a = ((Math.atan2(z, x) + TAU) % TAU) / TAU * N, i = Math.floor(a) % N, f = a - Math.floor(a); return r[i] * (1 - f) + r[(i + 1) % N] * f; };
+  const inside = (x, z) => rAt(x, z) - Math.hypot(x, z);
+  const ring = { g, N, r, pts, rAt, inside };
+  if (RING_CACHE.size > 300) RING_CACHE.clear();
+  RING_CACHE.set(key, ring);
+  return ring;
+}
+
+/* walls along the ring: stone curtain or timber palisade, broken where the ring meets water, with a
+   gate wherever a street runs out through it, towers at intervals and where the wall meets the shore */
+function ringWalls(m, win, st, g, ring, P, rng, walls, towers, gate) {
+  const S = g.size, half = S / 2, N = ring.N, pts = ring.pts;
+  const H = walls === 1 ? 0.45 : walls === 2 ? 0.75 : 1.05;
+  const mat = walls === 1 ? WOOD : STONE, thick = walls === 1 ? 0.1 : 0.22;
+  const tileAt = (x, z) => { const tx2 = Math.floor(x + half), ty2 = Math.floor(z + half); return tx2 < 0 || ty2 < 0 || tx2 >= S || ty2 >= S ? T_WATER : g.tiles[ty2 * S + tx2]; };
+  const roadAt = (x, z) => { const tx2 = Math.floor(x + half), ty2 = Math.floor(z + half); return st.b.some((b) => b.x === tx2 && b.y === ty2 && (b.t === "road" || b.t === "bridge")); };
+  const dry = (x, z) => tileAt(x, z) === T_LAND || (tileAt(x, z) !== T_WATER && tileAt(x, z) !== T_RIVER);
+  const seg = [];
+  for (let i = 0; i < N; i++) {
+    const a = pts[i], b = pts[(i + 1) % N], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+    const ok = dry(a[0], a[1]) && dry(b[0], b[1]) && dry(mx, mz);
+    seg.push({ a, b, ok, gate: ok && roadAt(mx, mz) });
+  }
+  // two gate segments side by side make one gate
+  for (let i = 0; i < N; i++) if (seg[i].gate && seg[(i + 1) % N].gate) seg[(i + 1) % N].gate = false;
+  const every = Math.max(3, 7 - towers);
+  for (let i = 0; i < N; i++) {
+    const s = seg[i];
+    if (!s.ok) continue;
+    const [ax, az] = s.a, [bx, bz] = s.b, dx = bx - ax, dz = bz - az, len = Math.hypot(dx, dz), ry = Math.atan2(-dz, dx);
+    const mx = (ax + bx) / 2, mz = (az + bz) / 2;
+    if (s.gate) {
+      if (gate || walls >= 2) {
+        for (const [px, pz] of [s.a, s.b]) roundTower(m, win, px, pz, 0.2, H + 0.35, P.pick(P.roof), STONE, false);
+        m.box(mx, H * 0.55, mz, len, H * 0.45 + 0.1, thick + 0.08, STONE, ry);
+        if (gate) m.box(mx, H + 0.1, mz, len * 0.8, 0.35, 0.5, STONE_D, ry).gable(mx, H + 0.45, mz, len * 0.8, 0.3, 0.5, P.pick(P.roof), ry);
+      } else for (const [px, pz] of [s.a, s.b]) m.box(px, 0, pz, 0.14, H + 0.2, 0.14, mat);
+      continue;
+    }
+    if (walls === 1) {
+      const n = Math.max(2, Math.round(len / 0.12));
+      for (let k = 0; k < n; k++) { const t = (k + 0.5) / n; m.cyl(ax + dx * t, 0, az + dz * t, 0.055, H + rng.next() * 0.06, WOOD, 5); }
+    } else {
+      m.box(mx, 0, mz, len + thick * 0.5, H, thick, mat, ry, 0.03);
+      m.merlons(mx, H, mz, len, ry, thick * 0.5, 0.09, mat);
+    }
+    // the corner where two runs of wall meet
+    const prev = seg[(i + N - 1) % N], next = seg[(i + 1) % N];
+    const tw = i % every === 0 && !prev.gate;
+    if (tw) { if (walls === 1) m.box(ax, 0, az, 0.28, H + 0.3, 0.28, WOOD).box(ax, H + 0.3, az, 0.36, 0.05, 0.36, WOOD_L); else roundTower(m, win, ax, az, 0.26, H + 0.4 + (i / every < towers ? 0.3 : 0), P.pick(P.roof), STONE, (i / every) % 2 === 0); }
+    else if (walls >= 2 && !prev.gate) m.cyl(ax, 0, az, thick * 0.62, H + 0.04, mat, 8);
+    // where the wall ends at water, a tower on the shore
+    if (!prev.ok && !tw) { if (walls === 1) m.box(ax, 0, az, 0.26, H + 0.25, 0.26, WOOD); else roundTower(m, win, ax, az, 0.24, H + 0.4, P.pick(P.roof), STONE, true); }
+    if (!next.ok) { if (walls === 1) m.box(bx, 0, bz, 0.26, H + 0.25, 0.26, WOOD); else roundTower(m, win, bx, bz, 0.24, H + 0.4, P.pick(P.roof), STONE, true); }
+  }
+}
+
+/* streets: not tiles laid edge to edge but a winding ribbon from the middle of each street tile to
+   the next, its course wandering a little either side so the lanes bend, widen and narrow */
+function streets(m, st, g, tx, city) {
+  const S = g.size, half = S / 2, at = new Uint8Array(S * S);
+  for (const b of st.b) if (b.x >= 0 && !b.prog && (b.t === "road" || b.t === "bridge") && b.x < S && b.y < S) at[b.y * S + b.x] = b.t === "road" ? 1 : 2;
+  const ph = (st.id * 0.37) % 6.283;
+  const node = (x, y) => at[y * S + x] === 2 ? [tx(x), tx(y)] : [tx(x) + 0.15 * Math.sin(0.83 * y + 0.4 * x + ph), tx(y) + 0.15 * Math.sin(0.79 * x + 0.45 * y + ph * 1.7)];
+  const wide = (x, y) => (city ? 0.56 : 0.44) + 0.1 * Math.sin(x * 1.9 + y * 2.3 + ph);
+  const col = city ? mixHex(PAVE, DIRT, 0.25) : 0x9a8a6a;
+  const ribbon = (a, b, w, bend) => {
+    const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
+    if (len < 0.01) return;
+    // a slight bow in the middle of each stretch
+    const nx = -dz / len, nz = dx / len, mx = (a[0] + b[0]) / 2 + nx * bend, mz = (a[1] + b[1]) / 2 + nz * bend;
+    for (const [p, q] of [[a, [mx, mz]], [[mx, mz], b]]) {
+      const ex = q[0] - p[0], ez = q[1] - p[1], l2 = Math.hypot(ex, ez);
+      m.plane((p[0] + q[0]) / 2, 0.012, (p[1] + q[1]) / 2, l2 + 0.04, w, col, Math.atan2(-ez, ex));
+    }
+    m.cyl(mx, 0, mz, w / 2, 0.0125, col, 8);
+  };
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    if (!at[y * S + x]) continue;
+    const a = node(x, y), w = wide(x, y);
+    if (at[y * S + x] === 1) m.cyl(a[0], 0, a[1], w / 2, 0.0125, col, 8);
+    for (const [dx, dy] of [[1, 0], [0, 1]]) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < S && ny < S && at[ny * S + nx]) ribbon(a, node(nx, ny), (w + wide(nx, ny)) / 2, 0.07 * Math.sin(x * 2.1 + y * 1.3 + ph));
+    }
+    // a street at the edge of the plan runs on out to meet the road beyond
+    if (at[y * S + x] === 1) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= S || ny >= S) ribbon(a, [tx(x) + dx * 0.55, tx(y) + dy * 0.55], w, 0);
+    }
+  }
+  void half;
+}
+
+/* the town square: an uneven paved space rather than a square of tiles, or a village green */
+function square(m, g, tx, rng, kind, wealth) {
+  const px = tx(g.cx), pz = tx(g.cy);
+  if (kind === "village") {
+    const green = 0x6a8a3e;
+    m.cyl(px, 0, pz, 1.05, 0.008, green, 12);
+    for (let k = 0; k < 3; k++) { const a = rng.next() * 6.283, d = rng.range(0.4, 0.8); m.cyl(px + Math.cos(a) * d, 0, pz + Math.sin(a) * d, rng.range(0.5, 0.8), 0.008, green, 10); }
+    m.cyl(px, 0, pz, 0.5, 0.011, mixHex(DIRT, green, 0.3), 10);
+    return;
+  }
+  const big = kind === "city" ? 1.0 : 0.75;
+  const col = mixHex(PAVE, DIRT, 0.3 - wealth * 0.2);
+  m.cyl(px, 0, pz, 1.35 * big, 0.011, col, 14);
+  const n = kind === "city" ? 5 : 3;
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * 6.283 + rng.range(-0.5, 0.5), d = rng.range(0.7, 1.3) * big;
+    m.cyl(px + Math.cos(a) * d, 0, pz + Math.sin(a) * d, rng.range(0.55, 0.95) * big, 0.0105, mixHex(col, PAVE, rng.next() * 0.3), 11);
+  }
+  // a ring of darker setts round the fountain
+  m.cyl(px, 0, pz, 0.48, 0.0115, mixHex(col, STONE_D, 0.4), 12);
+}
+
 /* ---------- each building type, centred at (x, z) in tile units ---------- */
 const B = {
   house(m, win, glow, x, z, lvl, P, rng) {
@@ -226,7 +380,7 @@ const B = {
     m.plane(x, 0.01, z + 1.0, 1.0, 0.3, PAVE);
   },
   road(m, win, glow, x, z, lvl, P, rng, s, extra) {
-    m.plane(x, 0.012, z, 1.0, 1.0, extra.city ? PAVE : 0x9a8a6a);
+    if (extra.city) m.plane(x, 0.012, z, 1.0, 1.0, PAVE);
     if (m.lod) return;
     const k = Math.round(x * 3 + z * 5);
     if (extra.kind !== "village" && k % 2 === 0) {
@@ -290,7 +444,7 @@ export function buildTown(st, opts = {}) {
   // ground
   if (opts.ground !== false) for (let y = 0; y < g.size; y++) for (let x = 0; x < g.size; x++) {
     const t = g.tiles[y * g.size + x];
-    if (t === T_LAND && st.b.some((b) => b.x === x && b.y === y)) m.plane(tx(x), 0.004, tx(y), 1.0, 1.0, mixHex(DIRT, 0x7a8a4a, 0.25 + rng.next() * 0.2));
+    if (t === T_LAND && st.b.some((b) => b.x === x && b.y === y && (opts.city || (b.t !== "road" && b.t !== "bridge")))) m.plane(tx(x), 0.004, tx(y), 1.0, 1.0, mixHex(DIRT, 0x7a8a4a, 0.25 + rng.next() * 0.2));
   }
   // the waterfront: every dry tile at the water's edge is a quay, a stone (or, in a village, a
   // timber) block reaching down to the water, so the town ends in a clean seawall whatever the
@@ -316,8 +470,14 @@ export function buildTown(st, opts = {}) {
       }
     }
   }
-  // the plaza
-  m.plane(tx(g.cx), 0.01, tx(g.cy), 1.0, 1.0, PAVE);
+  // the plaza, and the streets winding out from it (the city view keeps its tiles square, for building on)
+  const ring = townRing(st, g);
+  extra.ring = opts.city ? null : ring;
+  if (opts.city) m.plane(tx(g.cx), 0.01, tx(g.cy), 1.0, 1.0, PAVE);
+  else {
+    square(m, g, tx, new RNG(st.id * 991 + 5), st.type === "city" || opts.capital ? "city" : st.type, Math.max(0, Math.min(1, (st.prosperity || 50) / 100)));
+    streets(m, st, g, tx, st.type === "city" || opts.capital);
+  }
   {
     const px = tx(g.cx), pz = tx(g.cy);
     if (st.type === "city" || opts.capital) {
@@ -366,7 +526,8 @@ export function buildTown(st, opts = {}) {
   const walls = st.b.filter((b) => b.t === "walls" && !b.prog).reduce((a, b) => a + b.lvl, 0) + (st.type === "castle" ? 1 : 0);
   const towers = st.b.filter((b) => b.t === "tower" && !b.prog).reduce((a, b) => a + b.lvl, 0);
   const gate = st.b.some((b) => b.t === "gatehouse" && !b.prog);
-  if (walls > 0) {
+  if (walls > 0 && !opts.city) ringWalls(m, win, st, g, ring, P, rng, walls, towers, gate);
+  else if (walls > 0) {
     const R = half - 0.15;
     const H = walls === 1 ? 0.45 : walls === 2 ? 0.75 : 1.05;
     const mat = walls === 1 ? WOOD : STONE;
@@ -515,6 +676,7 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
   const lane = (cx, cz, ry, w) => { if (!lod) m.plane(cx, 0.006, cz, ry ? w : 1.0, ry ? 1.0 : w, stoneStreet ? mixHex(PAVE, DIRT, 0.5) : DIRT); };
   // one house, with the trimmings of its street
   const dwelling = (hx, hz, w, d, hgt, ry, dist, shop) => {
+    if (ring) { ry += fr.range(-0.11, 0.11); hx += fr.range(-0.025, 0.025); hz += fr.range(-0.025, 0.025); }
     const stone = dist === "noble" ? fr.chance(0.75) : city || capital ? fr.chance(0.2 + wealth * 0.45) : fr.chance(wealth * 0.2);
     if (!lod && fr.chance(neglect * 0.22)) {
       const wc = mixHex(P.pick(P.wall), 0x6a6050, 0.5);
@@ -546,7 +708,7 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
     for (const side of [-1, 1]) {
       for (let k = 0; k < n; k++) {
         if (fr.chance(0.08 + (1 - crowd) * 0.25)) continue; // a yard between the houses
-        const along = -0.48 + wide * (k + 0.5), across = side * 0.27;
+        const along = -0.48 + wide * (k + 0.5), across = side * (0.27 + (ring ? fr.range(-0.035, 0.02) : 0));
         const [ox, oz] = rot(along, across, ry);
         const hgt = tall * fr.range(0.85, 1.3);
         dwelling(cx + ox, cz + oz, wide - 0.015, 0.32, hgt, ry + (side > 0 ? 0 : Math.PI), dist, shopRow && fr.chance(0.7));
@@ -557,24 +719,28 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
   };
   // fill from the square outward, so the budget of houses packs the heart of the town and the
   // gardens, orchards and yards lie toward the walls
+  // (with the town's ring, "outward" means toward the ring, so the houses pack its shape)
+  const ring = extra.ring;
+  const inRing = (x, y) => (ring ? ring.inside(tx(x), tx(y)) : 9);
   const order = [];
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) order.push([Math.hypot(x - g.cx, y - g.cy) + fr.next() * 1.2, x, y]);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) order.push([(ring ? Math.hypot(x - g.cx, y - g.cy) * R / Math.max(1, ring.rAt(tx(x), tx(y))) : Math.hypot(x - g.cx, y - g.cy)) + fr.next() * 1.2, x, y]);
   order.sort((a, b) => a[0] - b[0]);
   for (const [, x, y] of order) {
     const i = y * S + x;
     if (used[i] || g.tiles[i] !== T_LAND) continue;
-    if (walls && (x === 0 || y === 0 || x === S - 1 || y === S - 1)) continue;
+    const ins = inRing(x, y);
+    if (ring ? walls && Math.abs(ins) < 0.62 : walls && (x === 0 || y === 0 || x === S - 1 || y === S - 1)) continue;
     const dc = Math.hypot(x - g.cx, y - g.cy);
     const cx = tx(x), cz = tx(y);
     const mk = markAt.get(i);
     if (mk) { landmark(m, win, mk, cx, cz, Math.atan2(g.cx - x, g.cy - y), P, fr, wealth); continue; }
     // the square: market stalls, and the realm's banners on tall poles
     if (!village && dc < 2.2) {
-      if (!lod) m.plane(cx, 0.006, cz, 1.0, 1.0, mixHex(PAVE, DIRT, 0.35 - wealth * 0.25));
+      if (!lod && !ring) m.plane(cx, 0.006, cz, 1.0, 1.0, mixHex(PAVE, DIRT, 0.35 - wealth * 0.25));
       if (fr.chance(0.75 - neglect * 0.4)) {
         const n = trade === "trade" || capital ? 3 : 2;
         for (let k = 0; k < n; k++) {
-          const sx = cx + fr.range(-0.3, 0.3), sz = cz + fr.range(-0.3, 0.3), ry = Math.round(fr.next() * 4) * Math.PI / 2;
+          const sx = cx + fr.range(-0.3, 0.3), sz = cz + fr.range(-0.3, 0.3), ry = ring ? fr.next() * Math.PI : Math.round(fr.next() * 4) * Math.PI / 2;
           m.box(sx, 0, sz, 0.26, 0.12, 0.18, WOOD_L, ry).gable(sx, 0.16, sz, 0.32, 0.07, 0.24, fr.pick(stalls), ry);
           if (!lod) { const [ox, oz] = rot(0, 0.14, ry); m.box(sx + ox, 0, sz + oz, 0.07, 0.06, 0.07, WOOD, ry).sphere(sx + ox, 0.08, sz + oz, 0.03, fr.pick([0xc04020, 0xd0a030, 0x6a9a3a]), 4, 0.6); }
         }
@@ -583,11 +749,13 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
       }
       continue;
     }
-    const dist = district(x, y, dc);
+    // beyond the ring (or the walls on it) the town thins into gardens and cottages
+    const dist = ring && ins < 0 ? "farm" : district(x, y, dc);
     const ry = facing(x, y);
     const nearF = dc / R;
     const denseD = dist === "home" || dist === "market" || dist === "noble" || dist === "harbour";
     let p = (city ? 1.05 : castle ? 0.68 : village ? 0.95 : 0.7) * crowd * (1.3 - nearF * (village ? 0.9 : 0.5)) * (capital ? 1.2 : 1);
+    if (ring && ins < 0) p *= walls ? 0.45 : 0.6;
     if (dist === "farm") p *= village ? (dc < R * 0.6 ? 1.3 : 0.6) : 0.35; else if (dist === "close" || dist === "garrison") p *= 0.3; else if (dist === "craft") p *= 0.7;
     if (houses < maxHouses && fr.next() < p) {
       if ((city || capital || (castle && crowd > 0.5)) && denseD) {
