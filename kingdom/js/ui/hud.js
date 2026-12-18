@@ -339,8 +339,14 @@ export class Hud {
     this._goShown = true;
     this.modalOpen = true;
     const s = G.s, go = s.gameOver;
+    const k = K(s.player.kid), last = k && CH(k.ruler);
+    const line = ((k && k.line) || []).slice();
+    if (last && last.alive) line.push({ name: last.name, byname: last.byname, from: last.reignFrom, to: s.day, how: "" });
+    const yrs = (a, b) => { const n = Math.round((b - a) / 360); return n < 1 ? "under a year" : n === 1 ? "1 year" : `${n} years`; };
+    const years = Math.floor(s.day / 360);
     modal(h("div.gameover", {}, h("p", {}, typeof go === "string" ? go : go.text || "Your house has fallen."),
-      h("p.small", {}, `Battles won ${s.stats.battlesWon}, lost ${s.stats.battlesLost}. Towns taken ${s.stats.sieges}. Days ruled: ${s.day}.`),
+      line.length ? h("div.line", { style: { margin: "10px 0 12px", textAlign: "left" } }, line.map((r) => h("div.line-r", {}, h("span.line-n", {}, `${r.name}${r.byname ? " " + r.byname : ""}`), h("span.small.muted", {}, [r.from != null ? `reigned ${yrs(r.from, r.to)}` : null, r.how ? `died ${r.how}` : null].filter(Boolean).join(", "))))) : null,
+      h("p.small", {}, `${years ? `${years} year${years > 1 ? "s" : ""}` : "Less than a year"} of history. Battles won ${s.stats.battlesWon}, lost ${s.stats.battlesLost}. Towns taken ${s.stats.sieges}.`),
       h("div.row", { style: { justifyContent: "center" } }, btn("Return to title", () => location.reload(), { cls: "gold" }))), { title: "The End of a Reign", close: false });
   }
   menu() {
