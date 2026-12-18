@@ -5,6 +5,7 @@
    that set up a beachhead supply camp; contested landings; blockades that starve ports and cut sea
    trade; coastal towers firing on blockaders; escorts for trade routes; corsairs; sea battles with
    boarding and captured prizes. */
+import { deed } from "./bynames.js";
 import { SHIPS, UNITS } from "../data/defs.js";
 import { clamp, dist } from "../core/util.js";
 import { G, K, ST, CH, AR, FL, ctrl, hostile, isPlayer, chron, notify, cname, kname, warBetween, seasonIdx, emit } from "./state.js";
@@ -280,6 +281,7 @@ export function landArmy(f, x, y) {
     const food = Math.min(f.supplies, 40) * armies.reduce((x, a) => x + armySize(a), 0) * 0.025;
     f.supplies = Math.max(10, f.supplies - 30);
     s.camps.push({ id: newId(), kingdom: f.kingdom, x: site.x + 0.5, y: site.y + 0.5, food: food + 60, days: 150, name: "Beachhead at " + nearName(site), fleet: f.id });
+    deed(f.kingdom, "landings");
     if (isPlayer(f.kingdom)) s.stats.landings++;
     chron(`${K(f.kingdom).name} lands an army on the shores near ${nearName(site)}!`, "war", [f.kingdom, owner].filter((x) => x != null));
   }

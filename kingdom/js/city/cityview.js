@@ -4,11 +4,13 @@
    palette to lay out new buildings (ghost preview, validity, cost) or upgrade and pull down old ones. */
 import * as THREE from "three";
 import { noiseTexture } from "../render/quality.js";
-import { G, K, ST, ctrl, isPlayer, seasonIdx, kname } from "../sim/state.js";
+import { buildWeather } from "../render/env.js";
+import { G, K, ST, ctrl, isPlayer, seasonIdx, kname, rulerTitle } from "../sim/state.js";
 import { BUILDINGS, BUILD_ORDER, RES_INFO } from "../data/defs.js";
 import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, demolish } from "../sim/economy.js";
 import { grid, occupant, T_LAND, T_WATER, T_RIVER, housing, isPerimeter } from "../sim/city.js";
-import { buildTown, buildShip } from "../render/models.js";
+import { buildTown, buildShip, buildFestival } from "../render/models.js";
+import { festival } from "../sim/spectacles.js";
 import { Mesher } from "../render/mesher.js";
 import { h, btn, clear, num, toast, confirmBox } from "../ui/dom.js";
 import { armsURL } from "../ui/heraldry.js";
@@ -31,6 +33,11 @@ export class CityView {
     this.sel = null; this.hover = null; this.cat = "Civic";
     this.time = 0;
     this._lights();
+    // the same weather as on the map: rain on the roofs, snow over the square
+    this.weather = buildWeather({ count: Math.min(this.Q.weather || 1500, 2500) });
+    this.weather.group.scale.setScalar(0.45); // the map's weather box, packed into the small scene of a town
+    this.scene.add(this.weather.group);
+    this._sky(0);
     this._ground();
     this._town();
     this._walkers();
@@ -43,7 +50,7 @@ export class CityView {
     const s = this.scene;
     s.background = new THREE.Color(0x9fc0dc);
     s.fog = new THREE.Fog(0x9fc0dc, this.g.size * 1.6, this.g.size * 4);
-    s.add(new THREE.HemisphereLight(0xcfe0ff, 0x6a5a3a, 0.9));
+    s.add((this.hemi = new THREE.HemisphereLight(0xcfe0ff, 0x6a5a3a, 0.9)));
     const sun = (this.sun = new THREE.DirectionalLight(0xfff0d8, 2.4));
     sun.position.set(this.g.size * 0.8, this.g.size * 1.4, this.g.size * 0.5);
     sun.castShadow = !!this.Q.cityShadow;
@@ -52,6 +59,43 @@ export class CityView {
     c.left = -R; c.right = R; c.top = R; c.bottom = -R; c.near = 1; c.far = R * 5;
     sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03;
     s.add(sun);
+    // lantern light pooled in the square after dark
+    this.lamp = new THREE.PointLight(0xffa850, 0, this.g.size * 0.6, 1.4);
+    this.lamp.position.set(this.g.cx - this.g.size / 2 + 0.5, 1.4, this.g.cy - this.g.size / 2 + 0.5);
+    s.add(this.lamp);
+  }
+  /* the same hour as the map: the clock keeps running while you are in town, so a visit can begin in
+     the cool of morning and end with lit windows under a navy sky */
+  _sky(dt) {
+    const w3 = this.app.world3d, R = this.g.size;
+    if (dt > 0 && w3.dayLength) w3.tod = (w3.tod + dt / w3.dayLength) % 1;
+    const tod = w3.tod ?? 0.4, ang = (tod - 0.25) * Math.PI * 2;
+    const sunY = Math.sin(ang), sunX = Math.cos(ang);
+    const night = cl01((0.05 - sunY) / 0.25), dusk = cl01(1 - Math.abs(sunY - 0.08) / 0.3);
+    const snowT = seasonIdx(G.s.day) === 3 ? (G.s.weather?.type === "snow" ? 1 : 0.75) : 0;
+    w3.shared.uSnow.value += (snowT - w3.shared.uSnow.value) * Math.min(1, dt * 0.3);
+    const wt = G.s.weather?.type || "clear", storm = wt === "storm" ? 1 : wt === "rain" ? 0.55 : wt === "snow" ? 0.4 : wt === "fog" ? 0.3 : 0;
+    const golden = cl01(1 - Math.abs(tod - 0.69) / 0.11) * (1 - night) * (1 - storm);
+    const morning = cl01(1 - Math.abs(tod - 0.3) / 0.07) * (1 - storm);
+    const dir = new THREE.Vector3(sunX * 0.8, sunY, 0.45).normalize();
+    if (night > 0.5) dir.negate();
+    if (dir.y < 0.18) dir.y = 0.18;
+    dir.normalize();
+    this.sun.position.copy(dir).multiplyScalar(R * 1.7);
+    const sunCol = _c1.setRGB(1, 0.94 - dusk * 0.25 - golden * 0.14, 0.85 - dusk * 0.45 - golden * 0.3);
+    this.sun.color.copy(sunCol).lerp(_c2.setRGB(0.55, 0.65, 0.9), night);
+    this.sun.intensity = (2.5 * (1 - night) + 0.9 * night) * (1 - storm * 0.4);
+    this.hemi.intensity = (0.9 * (1 - night) + 0.5 * night) * (1 - storm * 0.15);
+    this.hemi.color.setRGB(0.81 - night * 0.4, 0.88 - night * 0.36, 1.0 - night * 0.15).lerp(_c2.setRGB(0.98, 0.8, 0.6), golden * 0.4);
+    const sky = _c3.setRGB(0.62, 0.75, 0.86).lerp(_c2.setRGB(0.86, 0.88, 0.9), morning * 0.6).lerp(_c2.setRGB(0.95, 0.74, 0.52), golden * 0.4)
+      .lerp(_c2.setRGB(0.93, 0.62, 0.42), dusk * 0.5 * (1 - night)).lerp(_c2.setRGB(0.07, 0.1, 0.19), night).lerp(_c2.setRGB(0.5, 0.53, 0.57).multiplyScalar(1 - night * 0.7), storm * 0.5);
+    this.scene.background.copy(sky);
+    this.scene.fog.color.copy(sky);
+    const glow = cl01(night * 1.4 + dusk * 0.4);
+    if (this.winMat) this.winMat.color.setRGB(0.23 + glow * 0.85, 0.16 + glow * 0.48, 0.1 + glow * 0.06);
+    if (this.lamp) this.lamp.intensity = night * 7;
+    this.r.toneMappingExposure = 1.05 + night * 0.3 + golden * 0.04;
+    this.night = night;
   }
   _ground() {
     const g = this.g, N = g.size, half = this.half, season = seasonIdx(G.s.day);
@@ -77,7 +121,7 @@ export class CityView {
         const tx = px + rng() * 0.6 - 0.3, tz = pz + rng() * 0.6 - 0.3, s = 0.7 + rng() * 0.6;
         m.cyl(tx, 0, tz, 0.06 * s, 0.4 * s, 0x5a3e26, 5);
         if (rng() < 0.5) m.cone(tx, 0.25 * s, tz, 0.32 * s, 0.9 * s, season === 3 ? 0xe8eef0 : 0x2e5230, 7);
-        else m.sphere(tx, 0.6 * s, tz, 0.35 * s, season === 2 ? 0xb07a2a : season === 3 ? 0x9a9a90 : 0x46742e, 6);
+        else m.sphere(tx, 0.6 * s, tz, 0.35 * s, season === 2 ? (rng() < 0.5 ? 0xb07a2a : 0xa04a22) : season === 3 ? 0x9a9a90 : season === 0 && rng() < 0.3 ? (rng() < 0.6 ? 0xe2a0b4 : 0xeedcd8) : 0x46742e, 6);
       }
     }
     const mesh = new THREE.Mesh(m.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
@@ -88,10 +132,11 @@ export class CityView {
     wg.rotateX(-Math.PI / 2);
     this.waterMat = new THREE.MeshStandardMaterial({ color: 0x2c6a88, roughness: 0.15, metalness: 0.2, transparent: true, opacity: 0.85 });
     this.waterU = { uTime: { value: 0 }, uNoise: { value: noiseTexture() } };
+    const snowU = this.app.world3d.shared.uSnow;
     this.waterMat.onBeforeCompile = (sh) => {
-      sh.uniforms.uTime = this.waterU.uTime; sh.uniforms.uNoise = this.waterU.uNoise;
+      sh.uniforms.uTime = this.waterU.uTime; sh.uniforms.uNoise = this.waterU.uNoise; sh.uniforms.uSnow = snowU;
       sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime; varying vec2 vWp;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWp = position.xz;");
-      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime; uniform sampler2D uNoise; varying vec2 vWp;").replace("#include <color_fragment>", "#include <color_fragment>\nfloat w = texture2D(uNoise, vWp*0.09 + vec2(uTime*0.012, uTime*0.007)).b + texture2D(uNoise, vWp*0.05 - vec2(uTime*0.009, -uTime*0.004)).g; diffuseColor.rgb += vec3(0.07,0.1,0.11)*smoothstep(1.05,1.45,w) - vec3(0.03,0.03,0.02)*smoothstep(0.9,0.5,w);");
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime; uniform sampler2D uNoise; uniform float uSnow; varying vec2 vWp;").replace("#include <color_fragment>", "#include <color_fragment>\nfloat w = texture2D(uNoise, vWp*0.09 + vec2(uTime*0.012, uTime*0.007)).b + texture2D(uNoise, vWp*0.05 - vec2(uTime*0.009, -uTime*0.004)).g; diffuseColor.rgb += vec3(0.07,0.1,0.11)*smoothstep(1.05,1.45,w) - vec3(0.03,0.03,0.02)*smoothstep(0.9,0.5,w);\n{ float ice = smoothstep(0.55, 0.8, uSnow); float im = texture2D(uNoise, vWp*0.11).r; float cr = texture2D(uNoise, vWp*0.23).g; float crack = smoothstep(0.47, 0.5, cr) * (1.0 - smoothstep(0.5, 0.53, cr)); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.55,0.66,0.74), vec3(0.82,0.88,0.92), smoothstep(0.3,0.8,im)) - crack*0.15, ice * 0.92); diffuseColor.a = mix(diffuseColor.a, 1.0, ice); }");
     };
     const water = new THREE.Mesh(wg, this.waterMat);
     water.position.y = -0.12;
@@ -112,11 +157,22 @@ export class CityView {
   _town() {
     if (this.townGroup) { this.scene.remove(this.townGroup); this.townGroup.traverse((o) => o.geometry && o.geometry.dispose()); }
     const st = this.st, kid = ctrl(st), k = K(kid);
-    const t = buildTown(st, { season: seasonIdx(G.s.day), city: true, ground: true });
+    const t = buildTown(st, { season: seasonIdx(G.s.day), city: true, ground: true, fill: !isPlayer(kid), capital: !!(k && k.capital === st.id), minor: !!(k && k.minor) });
     const grp = (this.townGroup = new THREE.Group());
-    const mat = (this.townMat = this.townMat || new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }));
+    if (!this.townMat) {
+      // snow settles on the roofs and every upturned face in winter, as on the map
+      this.townMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
+      const snowU = this.app.world3d.shared.uSnow;
+      this.townMat.onBeforeCompile = (sh) => {
+        sh.uniforms.uSnow = snowU;
+        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vUpN; varying vec3 vSW;").replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\nvUpN = normalize(mat3(modelMatrix) * objectNormal).y;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvSW = (modelMatrix * vec4(position, 1.0)).xyz;");
+        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vUpN; varying vec3 vSW; uniform float uSnow;").replace("#include <color_fragment>", "#include <color_fragment>\nfloat sdr = fract(sin(dot(floor(vSW.xz * 6.0), vec2(12.9898, 78.233))) * 43758.5);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.95, 0.98), uSnow * smoothstep(0.35, 0.75, vUpN) * step(0.08, vSW.y) * (0.75 + sdr * 0.2));");
+      };
+    }
+    const mat = this.townMat;
     if (t.geo) { const m = new THREE.Mesh(t.geo, mat); m.castShadow = true; m.receiveShadow = true; grp.add(m); }
-    if (t.win) grp.add(new THREE.Mesh(t.win, new THREE.MeshBasicMaterial({ color: 0x3a2a1a, side: THREE.DoubleSide })));
+    this.winMat = this.winMat || new THREE.MeshBasicMaterial({ color: 0x3a2a1a, side: THREE.DoubleSide });
+    if (t.win) grp.add(new THREE.Mesh(t.win, this.winMat));
     if (t.glow) grp.add(new THREE.Mesh(t.glow, new THREE.MeshBasicMaterial({ color: 0xff7a2a })));
     if (t.scaf) { const m = new THREE.Mesh(t.scaf, mat); m.castShadow = true; grp.add(m); }
     this.mills = t.mills.map((ml) => {
@@ -151,6 +207,23 @@ export class CityView {
     this.scene.add(grp);
     this.key = this._key();
   }
+  /* a feast in town: bunting over the square, the maypole, tables, and a bonfire or lanterns by night */
+  _festive() {
+    const f = festival(this.st.id), key = f && f.rich ? f.kind : "";
+    if (key === this.festKey) return;
+    this.festKey = key;
+    if (this.festGrp) { this.scene.remove(this.festGrp); this.festGrp.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.isSprite || o.userData.own) o.material.dispose(); }); this.festGrp = null; this.fire = null; }
+    if (!key) return;
+    const g = this.g, grp = (this.festGrp = new THREE.Group());
+    const b = buildFestival(f.kind, g.cx - this.half + 0.5, g.cy - this.half + 0.5, this.st.id);
+    const m = new THREE.Mesh(b.geo, this.townMat); m.castShadow = true; grp.add(m);
+    if (b.glow) { const gm = new THREE.Mesh(b.glow, new THREE.MeshBasicMaterial({ color: 0xffc860 })); gm.userData.own = true; grp.add(gm); }
+    if (b.fire && this.app.world3d.smokeTex) {
+      const fire = (this.fire = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.app.world3d.smokeTex, color: 0xffa040, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })));
+      fire.position.set(b.fire.x, 0.22, b.fire.z); grp.add(fire);
+    }
+    this.scene.add(grp);
+  }
   _key() { return this.st.b.map((b) => b.t + b.x + "," + b.y + b.lvl + (b.prog ? "p" + Math.ceil(b.prog / Math.max(1, b.total) * 3) : "")).join("|"); }
 
   /* townsfolk on the streets: a handful of figures per hundred people */
@@ -175,9 +248,14 @@ export class CityView {
       mesh.setColorAt(i, c.setHex(COLS[i % COLS.length]));
     }
     this.scene.add(mesh);
+    // after dark most go home, and those still about carry a lantern
+    this.lanterns = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffc860 }), n);
+    this.lanterns.count = 0;
+    this.scene.add(this.lanterns);
   }
   _stepWalkers(dt) {
-    const d = new THREE.Object3D();
+    const d = new THREE.Object3D(), night = this.night || 0, fest = !!this.festKey;
+    const shown = Math.max(2, Math.round(this.walkers.length * (fest ? 1 : 1 - night * 0.65))), lit = night > 0.35;
     this.walkers.forEach((w, i) => {
       const dx = w.tx - w.x, dz = w.tz - w.z, L = Math.hypot(dx, dz);
       if (L < 0.03) {
@@ -193,8 +271,12 @@ export class CityView {
       d.position.set(w.x, Math.abs(Math.sin(this.time * 9 + i)) * 0.015 * (L > 0.03 ? 1 : 0), w.z);
       d.updateMatrix();
       this.walkerMesh.setMatrixAt(i, d.matrix);
+      if (lit && i < shown) { d.position.set(w.x + 0.07, 0.15 + Math.sin(this.time * 5 + i) * 0.008, w.z); d.updateMatrix(); this.lanterns.setMatrixAt(i, d.matrix); }
     });
     this.walkerMesh.instanceMatrix.needsUpdate = true;
+    this.walkerMesh.count = shown;
+    this.lanterns.count = lit ? shown : 0;
+    if (lit) this.lanterns.instanceMatrix.needsUpdate = true;
   }
   _ghost() {
     this.ghost = new THREE.Mesh(new THREE.BoxGeometry(1, 0.6, 1).translate(0, 0.3, 0), new THREE.MeshBasicMaterial({ color: 0x40ff60, transparent: true, opacity: 0.35, depthWrite: false }));
@@ -224,7 +306,8 @@ export class CityView {
     clear(this.topEl).append(h("img", { src: armsURL(k.arms, 34, 40) }), h("div", {}, h("h2", {}, st.name), h("div.small", {}, `${kname(ctrl(st))} · population ${num(st.pop)} / housing ${num(housing(st))} · happiness ${Math.round(st.happy)}`)),
       btn("⟵ Back to the map", () => this.exit(), { cls: "gold" }));
     clear(this.dock);
-    if (!this.mine) { this.dock.append(h("p.small", {}, "You can look, but this town is not yours to build in.")); return; }
+    this.dock.classList.toggle("foreign", !this.mine);
+    if (!this.mine) { this.dock.append(h("p.small", {}, `You walk the streets of ${st.name} as a guest of ${/ of /.test(kname(ctrl(st))) ? "the " : ""}${kname(ctrl(st))}. Only its ${rulerTitle(ctrl(st)).toLowerCase()} may build here.`)); return; }
     this.dock.append(h("div.row", {}, CATS.map(([c, ic]) => btn(`${ic} ${c}`, () => { this.cat = c; this.sel = null; this.renderUI(); }, { cls: "small" + (this.cat === c ? " on" : "") })),
       h("span.grow"), h("span.small", {}, this.sel ? `Placing: ${BUILDINGS[this.sel].name} · right-click or Esc to stop` : "Pick a building, then click a tile. Click an existing building to upgrade it.")));
     const items = BUILD_ORDER.filter((t) => (BUILDINGS[t].cat || "Civic") === this.cat || (this.cat === "Civic" && (t === "road" || t === "bridge")));
@@ -310,6 +393,10 @@ export class CityView {
   frame(dt) {
     this.time += dt;
     this.waterU.uTime.value = this.time;
+    this._sky(dt);
+    { const wv = G.s.weather || {}; this.weather.update(dt, wv.type, new THREE.Vector3(this.cam.tx, 0, this.cam.tz), wv.intensity ?? 0.8, wv.wind || 0); this.sun.intensity += this.weather.flash * 4; }
+    if ((this._fN = (this._fN || 0) + 1) % 60 === 1) this._festive();
+    if (this.fire) { this.fire.scale.setScalar(0.62 + Math.sin(this.time * 9) * 0.07 + Math.sin(this.time * 23) * 0.04); this.fire.material.opacity = 0.5 + (this.night || 0) * 0.5; }
     if (this._key() !== this.key) this.refresh();
     for (const m of this.mills) m.rotation.z += dt * 1.2;
     for (const s of this.ships) { s.rotation.x = Math.sin(this.time * 1.2 + s.userData.bob) * 0.04; s.position.y = -0.12 + Math.sin(this.time + s.userData.bob) * 0.02; }
@@ -352,5 +439,7 @@ export class CityView {
 }
 const costText = (c) => Object.entries(c).filter(([, v]) => v).map(([r, v]) => `${r === "gold" ? "🪙" : RES_INFO[r] ? RES_INFO[r].icon : r} ${num(v)}`).join(" ");
 const clampv = (v, m) => Math.max(-m, Math.min(m, v));
+const cl01 = (v) => Math.max(0, Math.min(1, v));
+const _c1 = new THREE.Color(), _c2 = new THREE.Color(), _c3 = new THREE.Color();
 function mulHex(hex, f) { const c = new THREE.Color(hex); c.multiplyScalar(f); return c.getHex(); }
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }

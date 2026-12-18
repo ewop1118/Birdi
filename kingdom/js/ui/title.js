@@ -13,9 +13,11 @@ import { portraitSVG } from "./portrait.js";
 import { armsURL } from "./heraldry.js";
 import { startGame, loadGame, listSaves } from "../main.js";
 import { graphicsBlock } from "./graphics.js";
+import { soundBlock } from "./sound.js";
+function soundMenu() { const m = modal(soundBlock(() => { m.close(); soundMenu(); }), { title: "Sound" }); }
 import { PROFILES } from "../render/quality.js";
 
-const BIOME_COL = ["#1d3550", "#2c5a7a", "#d8c890", "#8aa65a", "#a6b25e", "#4a7a3a", "#3a6040", "#8a8a5a", "#7a7068", "#eeeeee", "#5a7a5a", "#b8b070", "#a8b0a0", "#c8a870"];
+const BIOME_COL = ["#1d3550", "#2c5a7a", "#d8c890", "#8aa65a", "#a6b25e", "#4a7a3a", "#3a6040", "#8a8a5a", "#7a7068", "#bcb8b0", "#5a7a5a", "#b8b070", "#a8b0a0", "#c8a870"];
 const LAYOUT_INFO = { continents: "Two or three great continents divided by seas.", archipelago: "Many islands: a world of fleets.", inland: "One vast land with inland seas.", pangaea: "A single supercontinent.", isles: "A great isle and its neighbours." };
 const START_INFO = {
   free: ["Free Count", "Rule a small independent county. Grow it into a kingdom."],
@@ -30,11 +32,13 @@ export async function showTitle(app) {
   // a living world behind the title
   const seed = Math.floor(Math.random() * 1e6);
   newGame({ seed, layout: "continents", startType: "free", ruler: { name: "Nobody" } });
+  // the backdrop shows the whole world, not one count's corner of it under the fog of the unknown
+  if (G.explored) { G.explored.fill(1); for (const x of G.s.settlements) x.known = true; for (const p of G.s.pois || []) if (!p.hidden) p.found = true; G.exploreDirty = true; }
   app.mode = "title";
   app.world3d.buildWorld();
   const st = G.s.settlements.filter((x) => x.type === "city").sort((a, b) => b.pop - a.pop)[0];
   app.world3d.jumpTo(st.x + 0.5, st.y + 0.5, 22);
-  app.world3d.tod = 0.3;
+  app.world3d.tod = 0.64; // the long gold of a late afternoon
   const spin = setInterval(() => { if (app.mode === "title") app.world3d.cam.tyaw += 0.0025; }, 16);
   const ui = clear(document.getElementById("ui"));
   const saves = listSaves();
@@ -46,6 +50,7 @@ export async function showTitle(app) {
       saves.length ? btn("Continue", () => { clearInterval(spin); if (!loadGame(saves[0].slot)) setup(app); }, { tip: `${saves[0].name} · day ${saves[0].day}` }) : null,
       saves.length ? btn("Load Game", () => loadMenu(app, spin)) : null,
       btn("Graphics: " + PROFILES[app.prefs.quality].label, (e) => graphicsMenu(app, e.currentTarget), { tip: "Low (Chromebook), Medium or High" }),
+      btn("Sound", () => soundMenu()),
       btn("How to Play", () => help())),
     h("div.title-foot", {}, "Drag to pan · right-drag or Q/E to rotate · wheel to zoom · ", h("a", { href: "../" }, "back to the arcade")));
   ui.appendChild(scr);
@@ -59,7 +64,7 @@ function loadMenu(app, spin) {
 export function help() {
   modal(h("div.small", { html: `
 <p><b>You rule a realm.</b> Time runs day by day; pause with <b>Space</b> and change speed with <b>1–4</b>.</p>
-<p><b>World map:</b> drag to pan, right-drag or <b>Q/E</b> to rotate, wheel to zoom, <b>WASD</b> to move. Click a town, army or fleet to inspect it. With your army or fleet selected, <b>right-click</b> to give orders: march, besiege, attack, embark, land or blockade.</p>
+<p><b>World map:</b> drag to pan, right-drag or <b>Q/E</b> to rotate, wheel to zoom towards the cursor, <b>double-click</b> to swoop down onto a town, <b>WASD</b> to move. Click a town, army or fleet to inspect it. With your army or fleet selected, <b>right-click</b> to give orders: march, besiege, attack, embark, land or blockade.</p>
 <p><b>Towns</b> grow from what you build. Open a town and choose <b>Enter City</b> to place buildings on its plan: farms feed it, houses grow it, workshops turn iron into tools and weapons, harbours and shipyards open the sea. Roads must connect.</p>
 <p><b>The realm:</b> set laws and taxes, appoint the council, grant land to nobles, keep their opinion up and unrest down. With three towns and renown you can proclaim a kingdom.</p>
 <p><b>War:</b> declare with a goal, recruit and raise armies, watch supply and morale, besiege towns (build engines, starve them, offer terms or storm the breach). The war planner lets you stage campaigns, including landings by sea.</p>
@@ -153,7 +158,7 @@ function setup(app) {
         h("div.col.grow", {},
           h("label", {}, "Name"), h("input.inp", { value: o.name, oninput: (e) => (o.name = e.target.value) }),
           h("label", {}, "House"), h("input.inp", { value: o.dynasty, oninput: (e) => (o.dynasty = e.target.value) }),
-          h("div.row", { style: { marginTop: "6px" } }, btn("🎲 Reroll", () => { reroll(); drawLeft(); }, { cls: "small" }), btn(o.female ? "♀ Queen" : "♂ King", () => { o.female = !o.female; reroll(); drawLeft(); }, { cls: "small", tip: "Switch the ruler's sex" })))),
+          h("div.row", { style: { marginTop: "6px" } }, btn("🎲 Reroll", () => { reroll(); drawLeft(); }, { cls: "small" }), btn(o.female ? "♀ Lady" : "♂ Lord", () => { o.female = !o.female; reroll(); drawLeft(); }, { cls: "small", tip: "Switch the ruler's sex" })))),
       h("label", {}, "Age: " + o.age), h("input.slider", { type: "range", min: 16, max: 60, value: o.age, oninput: (e) => { o.age = +e.target.value; drawLeft(); } }),
       h("label", {}, "Culture"),
       h("div.choice-grid", {}, cult.map((c) => h("div.choice" + (o.culture === c ? ".on" : ""), { onclick: () => { o.culture = c; reroll(); drawLeft(); } }, CULTURES[c].name))),

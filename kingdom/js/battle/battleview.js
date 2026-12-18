@@ -14,10 +14,11 @@ import { skill } from "../sim/chars.js";
 import { wallLevel, bcount } from "../sim/city.js";
 import { W, idx, B as BI } from "../world/worldgen.js";
 import { Mesher } from "../render/mesher.js";
-import { soldier, knight, treeGeo, treeGeoLow } from "../render/models.js";
+import { soldier, knight, treeGeo, treeGeoLow, seasonalLeaves } from "../render/models.js";
 import { h, btn, clear, num, bar, toast, modal } from "../ui/dom.js";
 import { armsURL } from "../ui/heraldry.js";
 import { makeNoise } from "../core/util.js";
+import { buildWeather } from "../render/env.js";
 
 const FIELD_W = 150, FIELD_D = 110;
 const SHAPES = ["inf", "rng", "cav"];
@@ -40,6 +41,9 @@ export class BattleView {
     this._input();
     this.cam = { x: 0, z: this.pSign * 12, dist: 58, yaw: this.pSign > 0 ? 0 : Math.PI, pitch: 0.62 };
     this.banner(this.assault ? `The Assault on ${this.town.name}` : "Battle!", this.assault ? "Take the walls" : `${kname(this.sides[0].kid)} against ${kname(this.sides[1].kid)}`);
+    // the rain weakens every bow on the field: say so, as the herald would
+    const wtx = G.s.weather.type;
+    if (wtx === "rain" || wtx === "storm") setTimeout(() => { if (!this.over) this.banner(wtx === "storm" ? "A Storm Breaks" : "Rain on the Field", "Wet bowstrings: every volley loses its bite"); }, 2900);
   }
 
   /* ---------------- forces ---------------- */
@@ -107,7 +111,7 @@ export class BattleView {
     this.hills = biome === BI.HILLS || biome === BI.MOUNTAIN ? 1 : 0.35;
     this.forest = biome === BI.FOREST || biome === BI.PINE ? 1 : biome === BI.GRASS || biome === BI.FARM ? 0.25 : 0.1;
     this.river = !!w.river[i] && !this.assault;
-    const winter = Math.floor((G.s.day % 360) / 90) === 3;
+    const season = Math.floor((G.s.day % 360) / 90), winter = season === 3;
     const nz = makeNoise(G.s.seed + Math.floor(this.where.x * 7 + this.where.y * 13));
     this.hAt = (x, z) => {
       let y = nz.fbm(x * 0.018, z * 0.018, 3) * 6 * this.hills;
@@ -126,7 +130,7 @@ export class BattleView {
       const y = this.hAt(x, z); pos.setY(k, y);
       const n = nz.noise(x * 0.08, z * 0.08);
       c.copy(base).multiplyScalar(0.86 + n * 0.18 + y * 0.02);
-      if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 5) c.setHex(0x6a5a3a);
+      if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 5) c.setHex(winter ? 0xb8b4aa : 0x6a5a3a);
       col.push(c.r, c.g, c.b);
     }
     geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
@@ -137,10 +141,20 @@ export class BattleView {
     this.scene.add(ground);
     // sky, light, fog
     const night = this.app.world3d.night || 0;
-    this.scene.background = new THREE.Color(0x9fb8d0).lerp(new THREE.Color(0x1a2030), night * 0.8);
-    this.scene.fog = new THREE.Fog(this.scene.background, 120, 330);
-    this.scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x5a4a30, 0.9 - night * 0.5));
-    const sun = new THREE.DirectionalLight(0xfff0d8, 2.4 - night * 1.6);
+    // the day's weather on the field: grey skies and rain, snow, or a fog that hides the far ranks
+    const wt = G.s.weather.type;
+    const sky = { rain: 0x8794a0, storm: 0x5e6874, snow: 0xc4ccd4, fog: 0xbcc2c6 }[wt] || 0x9fb8d0;
+    const dim = { rain: 0.72, storm: 0.5, snow: 0.8, fog: 0.75 }[wt] || 1;
+    this.scene.background = new THREE.Color(sky).lerp(new THREE.Color(0x1a2030), night * 0.8);
+    this.scene.fog = wt === "fog" ? new THREE.Fog(this.scene.background, 25, 150) : new THREE.Fog(this.scene.background, wt === "clear" ? 120 : 70, wt === "clear" ? 330 : 260);
+    this.scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x5a4a30, (0.9 - night * 0.5) * (0.85 + dim * 0.15)));
+    const sun = new THREE.DirectionalLight(0xfff0d8, (2.4 - night * 1.6) * dim);
+    this.sun = sun; this.sunI = sun.intensity;
+    if (wt === "rain" || wt === "storm" || wt === "snow") {
+      this.weather = buildWeather({ count: this.Q.weather || 1200 });
+      this.weather.group.scale.setScalar(1.8); // the field is drawn larger than the map
+      this.scene.add(this.weather.group);
+    }
     sun.position.set(60, 90, 40); sun.castShadow = !!this.Q.battleShadow;
     sun.shadow.mapSize.set(this.Q.shadow || 1024, this.Q.shadow || 1024);
     Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 260 });
@@ -152,7 +166,8 @@ export class BattleView {
       for (let z = -gd / 2; z <= gd / 2; z += 2) { const cx = Math.sin(z * 0.04) * 8 + 25; rp.push(cx - 3.6, -0.55, z, cx + 3.6, -0.55, z); }
       const ind = []; for (let k = 0; k < rp.length / 6 - 1; k++) { const a = k * 2; ind.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
       const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.Float32BufferAttribute(rp, 3)); rg.setIndex(ind); rg.computeVertexNormals();
-      this.scene.add(new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ color: 0x3a6e8a, roughness: 0.12, metalness: 0.25, side: THREE.DoubleSide })));
+      // in winter the river is frozen over: pale, dull ice instead of running water
+      this.scene.add(new THREE.Mesh(rg, new THREE.MeshStandardMaterial(winter ? { color: 0xb4c6d2, roughness: 0.35, metalness: 0.05, side: THREE.DoubleSide } : { color: 0x3a6e8a, roughness: 0.12, metalness: 0.25, side: THREE.DoubleSide })));
     }
     // woods round the edges (and in the field when it is forest)
     const trees = [];
@@ -165,6 +180,8 @@ export class BattleView {
     }
     // trees in and around the field get full models; the distant woods are low-poly
     const treeMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
+    const dy = G.s.day % 360, leafU = { value: new THREE.Vector3(season === 2 ? 0.85 : 0, winter ? 1 : 0, Math.max(0, Math.min(1, 1 - Math.abs(dy - 45) / 25))) };
+    treeMat.onBeforeCompile = (sh) => seasonalLeaves(sh, leafU);
     for (const kind of ["pine", "oak"]) for (const nearField of [true, false]) {
       const list = trees.filter(([x, z], i) => (i % 2 === 0) === (kind === "pine") && (Math.abs(x) < FIELD_W * 0.6 && Math.abs(z) < FIELD_D * 0.6) === nearField);
       if (!list.length) continue;
@@ -737,6 +754,11 @@ export class BattleView {
       const y0 = this.hAt(c.x, c.z);
       this.camera.position.set(c.x + Math.sin(c.yaw) * Math.cos(c.pitch) * c.dist, y0 + Math.sin(c.pitch) * c.dist, c.z + Math.cos(c.yaw) * Math.cos(c.pitch) * c.dist);
       this.camera.lookAt(c.x, y0, c.z);
+    }
+    if (this.weather) {
+      const tx = this.followReg && this.alive(this.followReg) ? this.followReg.x : c.x, tz = this.followReg && this.alive(this.followReg) ? this.followReg.z : c.z;
+      this.weather.update(dt, G.s.weather.type, new THREE.Vector3(tx, this.hAt(tx, tz) - 4, tz), G.s.weather.intensity || 0.8, G.s.weather.wind || 0.3);
+      this.sun.intensity = this.sunI + this.weather.flash * 5;
     }
     const el = this.r.domElement;
     if (this.camera.aspect !== el.clientWidth / el.clientHeight) { this.camera.aspect = el.clientWidth / el.clientHeight; this.camera.updateProjectionMatrix(); }

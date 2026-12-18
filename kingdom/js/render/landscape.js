@@ -68,7 +68,7 @@ export function buildRoads(world, T, net, spots, shared) {
     Object.assign(sh.uniforms, shared);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aX; varying vec4 vX; varying vec2 vRU; varying vec2 vRW;")
       .replace("#include <uv_vertex>", "#include <uv_vertex>\nvX = aX; vRU = uv; vRW = (modelMatrix * vec4(position, 1.0)).xz;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nvarying vec4 vX; varying vec2 vRU; varying vec2 vRW;")
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nvarying vec4 vX; varying vec2 vRU; varying vec2 vRW; uniform float uWet;")
       .replace("#include <color_fragment>", `#include <color_fragment>
 {
   float x = vRU.x, v = vRU.y, ex = min(x, 1.0 - x);
@@ -99,7 +99,9 @@ export function buildRoads(world, T, net, spots, shared) {
   // puddles on muddy tracks
   float pud = smoothstep(0.64, 0.72, texture2D(uNoise, vRW * 0.9 + 3.1).b) * vX.z * smoothstep(0.12, 0.3, ex);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.27, 0.3, 0.32), pud * 0.85);
-  diffuseColor.rgb *= 1.0 - uNight * 0.45;
+  // the road colours were picked as screen colours: bring them into linear light to sit in the land, not glow on it
+  diffuseColor.rgb = pow(diffuseColor.rgb, vec3(1.45)) * 1.05;
+  diffuseColor.rgb *= (1.0 - uNight * 0.45) * (1.0 - uWet * 0.35); // darker by night and in the rain
   float kn = smoothstep(0.38, 0.62, texture2D(uFog, vRW / uMapSize).r);
   diffuseColor.a *= smoothstep(0.0, 0.14, ex + en * 0.6) * kn;
 }`);
@@ -142,7 +144,7 @@ export function buildRiverMesh(world, T, chains, spots, shared) {
     Object.assign(sh.uniforms, shared);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute vec3 aX; varying vec3 vX; varying vec2 vRU; varying vec2 vRW;")
       .replace("#include <uv_vertex>", "#include <uv_vertex>\nvX = aX; vRU = uv; vRW = (modelMatrix * vec4(position, 1.0)).xz;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nvarying vec3 vX; varying vec2 vRU; varying vec2 vRW;")
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nuniform float uSnow; varying vec3 vX; varying vec2 vRU; varying vec2 vRW;")
       .replace("#include <color_fragment>", `#include <color_fragment>
 {
   float x = vRU.x, v = vRU.y, ex = min(x, 1.0 - x);
@@ -159,9 +161,14 @@ export function buildRiverMesh(world, T, chains, spots, shared) {
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.9, 0.94, 0.95), foam * 0.85);
   // a little foam where an estuary meets the tide
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.7, 0.78, 0.76), vX.y * smoothstep(0.6, 0.8, r1) * 0.4);
+  // winter: shelf ice creeps out from both banks, and brooks freeze over; fast water and estuaries stay open
+  float frz = smoothstep(0.55, 0.8, uSnow) * (1.0 - smoothstep(0.05, 0.3, vX.x)) * (1.0 - vX.y);
+  float edgeN = texture2D(uNoise, vRW * 0.8).r;
+  float shelf = 1.0 - smoothstep(0.2, 0.3, ex - edgeN * 0.14 - vX.z * 0.5);
+  diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.6, 0.7, 0.77), vec3(0.84, 0.88, 0.92), edgeN), frz * shelf * 0.95);
   float kn = smoothstep(0.38, 0.62, texture2D(uFog, vRW / uMapSize).r);
   diffuseColor.rgb = mix(vec3(0.42, 0.47, 0.48), diffuseColor.rgb, kn);
-  diffuseColor.a = smoothstep(0.0, 0.2, ex) * mix(0.12, 0.92, kn) * (1.0 - vX.y * 0.55);
+  diffuseColor.a = smoothstep(0.0, 0.2 - frz * 0.14, ex) * mix(0.12, 0.92, kn) * (1.0 - vX.y * 0.55);
 }`);
   };
   const mesh = new THREE.Mesh(geo, mat);
@@ -220,7 +227,7 @@ export function buildLakes(world, T, shared) {
     Object.assign(sh.uniforms, shared);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute vec2 aDepth; varying float vDep; varying float vCore; varying vec2 vLW;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvDep = aDepth.x; vCore = aDepth.y; vLW = (modelMatrix * vec4(position, 1.0)).xz;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nvarying float vDep; varying float vCore; varying vec2 vLW;")
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nuniform float uSnow; varying float vDep; varying float vCore; varying vec2 vLW;")
       .replace("#include <color_fragment>", `#include <color_fragment>
 {
   float dd = clamp(vDep / 0.14, 0.0, 1.0);
@@ -231,6 +238,12 @@ export function buildLakes(world, T, shared) {
   // a pale line of lapping water at the shore
   float shore = (1.0 - smoothstep(0.0, 0.012, vDep)) * smoothstep(0.45, 0.6, r2);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.6, 0.66, 0.62), shore * 0.35);
+  // in the depths of winter the lakes freeze: grey-white ice, with darker cracks and wind-swept snow
+  float ice = smoothstep(0.55, 0.8, uSnow) * 0.9;
+  float crack = smoothstep(0.47, 0.5, r1) * (1.0 - smoothstep(0.5, 0.53, r1));
+  float im = texture2D(uNoise, vLW * 0.21).r * 0.6 + texture2D(uNoise, vLW * 0.53).g * 0.4;
+  vec3 iceCol = mix(vec3(0.52, 0.63, 0.71), vec3(0.8, 0.86, 0.9), smoothstep(0.3, 0.75, im)) - crack * 0.14;
+  diffuseColor.rgb = mix(diffuseColor.rgb, iceCol, ice);
   float kn = smoothstep(0.38, 0.62, texture2D(uFog, vLW / uMapSize).r);
   diffuseColor.rgb = mix(vec3(0.42, 0.47, 0.48), diffuseColor.rgb, kn);
   diffuseColor.a = smoothstep(-0.005, 0.02, vDep) * smoothstep(0.2, 0.9, vCore) * mix(0.15, 0.92, kn);

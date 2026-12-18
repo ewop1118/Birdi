@@ -238,8 +238,8 @@ export function buildTerrain(world, townSpots, opts = {}) {
 
   const uniforms = {
     uFog: { value: fogTex }, uPaperGlow: { value: 0.05 },
-    uSnow: { value: 0 }, uTime: { value: 0 }, uOverlay: { value: overlay }, uOverlayAmt: { value: 0.35 }, uCloud: { value: 0.3 }, uWind: { value: new THREE.Vector2(0.6, 0.25) }, uMapSize: { value: new THREE.Vector2(W, H) },
-    uGrid: { value: 0 },
+    uSnow: { value: 0 }, uWet: { value: 0 }, uTime: { value: 0 }, uOverlay: { value: overlay }, uOverlayAmt: { value: 0.35 }, uCloud: { value: 0.3 }, uWind: { value: new THREE.Vector2(0.6, 0.25) }, uMapSize: { value: new THREE.Vector2(W, H) },
+    uGrid: { value: 0 }, uSeason: { value: new THREE.Vector2(0, 0) },
   };
   uniforms.uNoise = { value: noiseTexture() };
   const mat = new THREE.MeshStandardMaterial({ map, roughness: 0.93, metalness: 0, vertexColors: true });
@@ -250,12 +250,13 @@ export function buildTerrain(world, townSpots, opts = {}) {
       .replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvWPos = (modelMatrix * vec4(transformed,1.0)).xyz; vWNorm = normalize(mat3(modelMatrix) * objectNormal);");
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
 varying vec3 vWPos; varying vec3 vWNorm;
-uniform float uSnow; uniform float uTime; uniform sampler2D uOverlay; uniform float uOverlayAmt; uniform float uCloud; uniform vec2 uWind; uniform vec2 uMapSize; uniform float uGrid; uniform sampler2D uNoise; uniform sampler2D uFog; uniform float uPaperGlow;
+uniform float uSnow; uniform float uWet; uniform vec2 uSeason; uniform float uTime; uniform sampler2D uOverlay; uniform float uOverlayAmt; uniform float uCloud; uniform vec2 uWind; uniform vec2 uMapSize; uniform float uGrid; uniform sampler2D uNoise; uniform sampler2D uFog; uniform float uPaperGlow;
 float th(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float tn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(th(i),th(i+vec2(1,0)),f.x), mix(th(i+vec2(0,1)),th(i+vec2(1,1)),f.x), f.y); }
 `)
       .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += paperE;")
-      .replace("#include <map_fragment>", `vec3 paperE = vec3(0.0);
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.45, wetR);")
+      .replace("#include <map_fragment>", `vec3 paperE = vec3(0.0); float wetR = 0.0;
 #include <map_fragment>
 {
   // unexplored land: a ragged edge (noise-warped lookup) between the known world and the chart
@@ -270,11 +271,29 @@ float tn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix
   // fine detail grain close up
   diffuseColor.rgb *= 0.92 + 0.16 * tn(vWPos.xz * 9.0);
   #endif
+  // the year on the grass: fresh green in spring, ripening to tawny gold through the autumn
+  {
+    float grass = clamp((diffuseColor.g - max(diffuseColor.r, diffuseColor.b)) * 9.0, 0.0, 1.0) * (1.0 - rock);
+    float lum = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15));
+    float patchy = 0.55 + 0.45 * tn(vWPos.xz * 0.35);
+    vec3 tawny = vec3(lum * 1.45, lum * 1.12, lum * 0.5);
+    diffuseColor.rgb = mix(diffuseColor.rgb, tawny, grass * uSeason.x * 0.8 * patchy);
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.92, 1.12, 0.82), grass * uSeason.y * 0.6);
+  }
+  // rain: the land darkens and takes a sheen, most in the hollows and on flat ground
+  if (uWet > 0.01) {
+    float flat2 = 1.0 - smoothstep(0.08, 0.3, slope);
+    float pud = smoothstep(0.55, 0.8, tn(vWPos.xz * 1.7)) * flat2;
+    float wet = uWet * (0.55 + 0.45 * pud) * step(0.0, vWPos.y);
+    diffuseColor.rgb *= 1.0 - wet * 0.28;
+    wetR = wet * (0.5 + pud * 0.5);
+  }
   // snow: winter everywhere above the sea, always on high peaks
   float hs = smoothstep(6.6, 8.0, vWPos.y + tn(vWPos.xz*0.7)*1.5);
-  float ws = uSnow * smoothstep(0.15, 0.6, vWPos.y) * (0.6 + 0.4*tn(vWPos.xz*1.3));
-  float sn = clamp(max(hs, ws) * (1.0 - smoothstep(0.55, 0.8, slope)), 0.0, 1.0);
+  float ws = uSnow * smoothstep(0.0, 0.08, vWPos.y) * (0.6 + 0.4*tn(vWPos.xz*1.3));
+  float sn = clamp(max(hs, ws * (1.0 - rock * 0.7)) * (1.0 - smoothstep(0.7, 0.92, slope)), 0.0, 1.0);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93,0.95,0.98), sn);
+  wetR *= 1.0 - sn;
   // political overlay
   vec4 ov = texture2D(uOverlay, vWPos.xz / uMapSize);
   diffuseColor.rgb = mix(diffuseColor.rgb, ov.rgb, ov.a * uOverlayAmt * (1.0 - unexp * 0.6));
@@ -390,7 +409,10 @@ export function paintOverlay(T, mode) {
     bx.putImageData(img, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.globalAlpha = 1;
+    // blurred as it is scaled, so a diagonal frontier is a soft wash rather than a staircase of cells
+    if ("filter" in ctx) ctx.filter = `blur(${S * 0.9}px)`;
     ctx.drawImage(bc, 0, 0, W * S, H * S);
+    if ("filter" in ctx) ctx.filter = "none";
   }
   // borders: thick lines between realms, thin between provinces
   ctx.globalAlpha = 1;

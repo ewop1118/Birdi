@@ -3,6 +3,7 @@
    non-aggression pact, royal marriage, tribute, vassalage), wars with goals and allies, aggressive
    expansion and coalitions, truces, and peace terms priced in war score. AI answers come with the
    reasons, so the player can see why a ruler says no. */
+import { deed } from "./bynames.js";
 import { clamp, dist } from "../core/util.js";
 import { G, K, ST, CH, ctrl, atWar, warBetween, chron, notify, isPlayer, kname, cname, living, ownedBy, heldBy, ageOf, emit } from "./state.js";
 import { LAWS } from "../data/defs.js";
@@ -310,6 +311,7 @@ export function makePeace(w, winner, terms) {
   const loserSide = w.attackers.includes(winner) ? w.defenders : w.attackers;
   const winSide = w.attackers.includes(winner) ? w.attackers : w.defenders;
   const loser = loserSide[0];
+  deed(winner, "peace"); deed(loser, "peace");
   const cede = new Set(terms.cede || []);
   // occupied settlements: ceded ones change hands, the rest go back
   for (const st of s.settlements) {
@@ -342,7 +344,7 @@ export function whitePeace(w) {
   for (const sg of s.sieges.slice()) { const st = ST(sg.sid); if ([...w.attackers, ...w.defenders].includes(sg.kingdom)) { s.sieges.splice(s.sieges.indexOf(sg), 1); st.siege = null; } }
   for (const a of s.armies) if (a.siegeId != null && !s.sieges.some((x) => x.id === a.siegeId)) { a.siegeId = null; a.task = { type: "idle" }; }
   s.wars.splice(s.wars.indexOf(w), 1);
-  chron(`The ${w.name} ends in a white peace.`, "peace", [...w.attackers, ...w.defenders]);
+  chron(`The ${w.name} ends in a white peace. Neither side can claim victory; both bury their dead.`, "peace", [...w.attackers, ...w.defenders]);
   emit("war", null); emit("borders");
 }
 function incomeOf(kid) { const L = K(kid).ledger; return L.length ? Object.values(L[L.length - 1].inc).reduce((a, b) => a + b, 0) : 200; }

@@ -3,6 +3,7 @@
    the "Things to do" tab of a town, the activity dialogs (tavern, market, smith, tournament,
    hunt, fishing, festival), quest offers, the quest tracker, the Journal panel, the search box,
    the "where am I" marker and the new player's guide. */
+import { FEATS, reached } from "../sim/feats.js";
 import { G, K, ST, CH, PK, PC, ctrl, hostile, kname, cname, shortDate, isPlayer } from "../sim/state.js";
 import { RES, RES_INFO } from "../data/defs.js";
 import { POI_TYPES, poi, poiActions, doPoiAction, bandOf } from "../sim/poi.js";
@@ -71,14 +72,19 @@ function resultModal(title, icon, text) {
 }
 
 /* ---------------- caravan inspector ---------------- */
+export function caravanTitle(c) {
+  return c.kind === "peddler" ? `${c.master}, peddler` : c.kind === "procession" ? `The progress of ${c.master}` : c.kind === "envoy" ? `${c.master}, envoy` : `${c.master}'s caravan`;
+}
 export function caravanView(box, c, close) {
   const k = K(c.kid);
   box.append(h("div.ihead", {}, k ? h("img", { src: armsURL(k.arms, 46, 54) }) : h("div.poi-ic", {}, "🐂"), h("div", {},
-    h("h2", {}, c.kind === "peddler" ? `${c.master}, peddler` : `${c.master}'s caravan`),
-    h("div.small", {}, `${c.kind === "peddler" ? "A travelling merchant" : "Merchant caravan"} of ${k ? k.name : "unknown"} · bound for ${ST(c.to)?.name || "?"}`))));
+    h("h2", {}, caravanTitle(c)),
+    h("div.small", {}, `${{ peddler: "A travelling merchant", procession: "A progress", envoy: "An embassy" }[c.kind] || "Merchant caravan"} of ${k ? k.name : "unknown"} · bound for ${ST(c.to)?.name || "?"}`))));
   const body = h("div.pbody");
   box.appendChild(body);
   put(body, 
+    c.kind === "procession" ? h("p", {}, `Heralds, knights and a wagon of gifts. When the progress reaches ${ST(c.to)?.name || "the town"} its people will be gladdened (+happiness, +prosperity) and the crown's standing will grow (+legitimacy).`) :
+    c.kind === "envoy" ? h("p", {}, `An envoy with gifts for your court. When they are received, ${k ? k.name : "their realm"} will think better of you.`) :
     c.kind === "caravan" ? h("p", {}, `Carrying ${num(c.n)} ${RES_INFO[c.res].icon} ${RES_INFO[c.res].name.toLowerCase()} · ${c.guards} guards${c.escort != null ? " · under your escort" : ""}`) : h("p", {}, "Maps, rumours, fine gear and curiosities for sale."),
     c.state === "attacked" ? h("p.bad", {}, "🔥 Under attack by outlaws!") : null,
     armyHint(c.x, c.y));
@@ -91,8 +97,8 @@ export function caravanView(box, c, close) {
       hud().refresh(); close();
     } }, h("b", {}, o.t), h("small", {}, ok === true ? o.tip : ok)));
   });
-  body.appendChild(section("Dealings", list));
-  if (!armyNear(c.x, c.y)) body.appendChild(h("div.row", {}, btn("🧭 Ride to meet them", () => travelTo({ x: c.x, y: c.y, label: c.master + "'s caravan" }), { cls: "gold" })));
+  if (list.childNodes.length) body.appendChild(section("Dealings", list));
+  if (!armyNear(c.x, c.y) && c.kind !== "procession" && c.kind !== "envoy") body.appendChild(h("div.row", {}, btn("🧭 Ride to meet them", () => travelTo({ x: c.x, y: c.y, label: c.master + "'s caravan" }), { cls: "gold" })));
 }
 
 /* ---------------- a town's "Things to do" ---------------- */
@@ -266,13 +272,25 @@ export class Tracker {
 /* ---------------- the Journal panel ---------------- */
 export function journalPanel(el, sub, rerender) {
   const tab = sub.journal || "quests";
-  el.appendChild(tabs([["quests", "Quests"], ["places", "Discoveries"], ["done", "Finished"], ["guide", "Guide"]], tab, (v) => { sub.journal = v; rerender(); }));
+  el.appendChild(tabs([["quests", "Quests"], ["legacy", "Legacy"], ["places", "Discoveries"], ["done", "Finished"], ["guide", "Guide"]], tab, (v) => { sub.journal = v; rerender(); }));
   if (tab === "quests") {
     const qs = activeQuests();
     if (!qs.length) el.appendChild(h("p.muted", {}, "No quests. Visit a tavern (in a town's Things to do tab), listen to villagers, or help travellers on the road."));
     for (const q of qs) el.appendChild(h("div.qcard", {}, h("div.qt", {}, "📜 " + q.title), h("div", {}, "➤ " + questStep(q)), h("div.small.muted", {}, `From ${q.from} · reward ${rewardText(q.reward)} · ${q.deadline - G.s.day} days left`),
       h("div.row", {}, btn("Show on map", () => { const f = focusOf(q); if (f) hud().focus(f); }, { cls: "small" }), questTarget(q) ? btn("🧭 Travel there", () => { const t = questTarget(q); travelTo({ x: t.x, y: t.y, label: t.label, poi: t.poi, sid: t.sid }); }, { cls: "small gold" }) : null,
         btn("Abandon", () => { abandonQuest(q); rerender(); }, { cls: "small red" }))));
+  } else if (tab === "legacy") {
+    const all = FEATS.reduce((n, f) => n + f.tiers.length, 0), got = FEATS.reduce((n, f) => n + reached(f), 0);
+    el.appendChild(h("p.small", {}, `The feats of your house: ${got} of ${all}. Each is won once, for renown and a line in the chronicle, and they carry on from one ruler to the next.`));
+    for (const f of FEATS) {
+      const r = reached(f), v = f.val(), next = f.tiers[r];
+      el.appendChild(h("div.feat", {},
+        h("span.feat-i", {}, f.icon),
+        h("div.grow", {},
+          h("div.feat-n", {}, f.name, r ? h("span.feat-t", {}, " · " + f.tiers[r - 1][1]) : null),
+          h("div.small.muted", {}, next ? `Next: ${next[1]}, ${f.show ? "" : f.fmt ? f.fmt(v, next[0]) : `${num(v)} of ${num(next[0])} ${f.unit}`}`.replace(/, $/, "") : "Every rung climbed.")),
+        h("span.feat-pips", {}, f.tiers.map((t, i) => h("span.pip" + (i < r ? ".on" : ""), { tip: t[1] })))));
+    }
   } else if (tab === "places") {
     el.appendChild(h("p.small", {}, `You know ${Math.round(exploredShare() * 100)}% of the land · ${G.s.settlements.filter(knownSettlement).length} of ${G.s.settlements.length} settlements · ${(G.s.pois || []).filter((p) => p.found && !p.hidden).length} sites.`));
     const byType = {};
@@ -301,7 +319,7 @@ function guideList(el) {
   const s = G.s;
   el.appendChild(h("p.small", {}, "A short path through the game. Each step ticks itself off when you do it."));
   for (const [id, t, d, test] of GUIDE) { const ok = test(s); el.appendChild(h("div.guide-step" + (ok ? ".ok" : ""), {}, h("span.gk", {}, ok ? "✔" : "○"), h("div", {}, h("b", {}, t), h("div.small", {}, d)))); }
-  el.appendChild(section("Controls", h("div.small", {}, "Drag to pan · wheel or pinch to zoom · right-drag or Q/E to rotate · WASD to move · Space to pause · 1–4 for speed · Tab cycles your armies · H returns home · / or Ctrl+F to search · J opens this journal · L toggles labels")));
+  el.appendChild(section("Controls", h("div.small", {}, "Drag to pan · wheel or pinch to zoom (towards the cursor) · double-click to swoop down onto a town · right-drag or Q/E to rotate · WASD to move · Space to pause · 1–4 for speed · Tab cycles your armies · H returns home · / or Ctrl+F to search · J opens this journal · L toggles labels")));
 }
 /* The small checklist card for new players. */
 export class GuideCard {

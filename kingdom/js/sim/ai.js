@@ -183,7 +183,7 @@ function aiWar(k) {
   const c = cands.sort((a, b) => b.score - a.score)[0];
   const goal = c.o.minor && rng.chance(0.4) && sideStrength([c.o.id]) * 3 < strength(k.id) ? { type: "subjugate" } : { type: "conquest", sid: c.target.id };
   declareWar(k.id, c.o.id, goal);
-  if (isPlayer(c.o.id)) notify(`${k.name} has declared war on you!`, "bad");
+  if (isPlayer(c.o.id)) notify(`A herald of ${k.name} rides to your gate and throws down a gauntlet: ${k.name} has declared war on you!`, "bad");
 }
 
 /* Peace: settle wars that have run their course. */

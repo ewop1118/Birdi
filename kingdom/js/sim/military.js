@@ -3,6 +3,7 @@
    forests, marshes and unbridged rivers slow); supply (friendly depots, supply lines, foraging,
    beachhead camps, fleet holds) and attrition; morale; scouting and fog of war; and battles
    (the auto-resolve model is shared by field battles, sallies and siege assaults). */
+import { deed } from "./bynames.js";
 import { UNITS, BUILDINGS } from "../data/defs.js";
 import { clamp, dist } from "../core/util.js";
 import { G, K, ST, CH, AR, FL, ctrl, hostile, isPlayer, chron, notify, seasonIdx, cname, kname, warBetween, emit } from "./state.js";
@@ -426,6 +427,7 @@ export function fieldBattle(attackers, defenders, where) {
     aMor: avg(attackers.map((a) => a.morale)), bMor: avg(defenders.map((a) => a.morale)),
   };
   const r = resolveBattle(A, B, ctx);
+  r.terrain = ctx.terrain; r.river = ctx.river;
   applyResult(attackers, A, r.aLoss);
   applyResult(defenders, B, r.bLoss);
   afterBattle(attackers, defenders, r, where);
@@ -482,6 +484,7 @@ export function afterBattle(winnersOrA, losersOrB, r, where, siegeName = null) {
     income(K(wk), "Plunder", lost(ll) * 0.6);
     const text = `Battle of ${placeName}: ${kname(wk)} defeats ${kname(lk)}. ${total.toLocaleString("en-US")} fell.`;
     chron(text, "battle", [wk, lk]);
+    deed(wk, "won"); deed(lk, "lost");
     if (isPlayer(wk)) G.s.stats.battlesWon++;
     if (isPlayer(lk)) G.s.stats.battlesLost++;
     s.battles.push({ day: s.day, x: where.x, y: where.y, name: "Battle of " + placeName, winner: wk, loser: lk, dead: total, wsz });

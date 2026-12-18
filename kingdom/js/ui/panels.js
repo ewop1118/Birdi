@@ -1,7 +1,8 @@
 /* Sovereign · ui/panels.js
    The great panels behind the sidebar: Realm, Court, Economy, Army, Navy, Diplomacy, War and the
    Chronicle. Each one reads the live state and acts through the simulation's own functions. */
-import { G, K, ST, CH, AR, FL, PK, PC, ctrl, isPlayer, hostile, kname, cname, atWar, ageOf, dateStr, shortDate, ownedBy, heldBy, living, warBetween } from "../sim/state.js";
+import { greeting, answer, ambition, temperament } from "../data/voices.js";
+import { G, K, ST, CH, AR, FL, PK, PC, ctrl, isPlayer, hostile, kname, cname, atWar, ageOf, dateStr, shortDate, ownedBy, heldBy, living, warBetween, rulerTitle } from "../sim/state.js";
 import { LAWS, COUNCIL, RES, RES_INFO, UNITS, UNIT_ORDER, SHIPS, TRAITS } from "../data/defs.js";
 import { lawChangeError, changeLaw, setTax, councilSeats, appoint, demesne, demesneLimit, vassalLords, proclaimError, proclaimKingdom, empireError, proclaimEmpire } from "../sim/realm.js";
 import { courtiers, heirs, opinion, skill, memories, SKILLS } from "../sim/chars.js";
@@ -41,19 +42,22 @@ function render() {
 }
 const rerender = () => { hud().refresh(); render(); };
 const act = (fn, ok) => () => { const e = fn(); if (e) toast(e, "bad"); else if (ok) toast(ok, "good"); rerender(); };
+// like el.append, but skipping the null/false left by conditional parts (append would print "null")
+const app = (el, ...k) => el.append(...k.flat().filter((x) => x != null && x !== false && x !== ""));
 const costText = (c, mult = 1) => Object.entries(c).filter(([, v]) => v).map(([r, v]) => `${r === "gold" ? "🪙" : RES_INFO[r].icon} ${num(v * mult)}`).join(" ");
-const portrait = (c, size = 64, extra = {}) => { const k = c.kingdom != null ? K(c.kingdom) : null; const rank = k && k.ruler === c.id ? k.rank : null; return h("div.portrait-box", { style: { width: size + "px", height: size * 1.1667 + "px" }, html: portraitSVG(c, { age: ageOf(c), color: k ? k.color : "#555", color2: k ? k.color2 : "#ccc", rank, wounded: c.wounds > 0, armor: extra.armor }) }); };
+const portrait = (c, size = 64, extra = {}) => { const k = c.kingdom != null ? K(c.kingdom) : null; const rank = k && k.ruler === c.id ? (k.rank === "king" && /^Republic of/.test(k.name) ? "doge" : k.rank) : null; return h("div.portrait-box", { style: { width: size + "px", height: size * 1.1667 + "px" }, html: portraitSVG(c, { age: ageOf(c), color: k ? k.color : "#555", color2: k ? k.color2 : "#ccc", rank, wounded: c.wounds > 0, armor: extra.armor }) }); };
 
 /* ---------------- realm ---------------- */
 function realm(el) {
   const k = PK(), c = PC();
   el.append(h("div.row", { style: { alignItems: "flex-start" } },
     h("img", { src: armsURL(k.arms, 80, 96), style: { height: "96px" } }),
-    h("div.grow", {}, h("h3", { style: { marginTop: 0 } }, k.name), h("div", {}, `${c.name} ${c.dynasty || ""}, ${titleOf(k, c)} · age ${ageOf(c)}`),
+    h("div.grow", {}, h("h3", { style: { marginTop: 0 } }, k.name), h("div", {}, `${c.name} ${c.dynasty || ""}${c.byname ? " " + c.byname : ""}, ${titleOf(k, c)} · age ${ageOf(c)}`),
       h("div.stats2", {}, stat("Authority", Math.round(k.authority), "Needed to pass laws and keep lords in line"), stat("Legitimacy", Math.round(k.legitimacy), "How rightful your rule seems"),
         stat("Renown", Math.round(c.renown || 0), "Fame from battles, building and diplomacy. Needed for a crown."), stat("Infamy", Math.round(k.infamy), "Aggressive expansion: high infamy unites others against you"),
         stat("War weariness", Math.round(k.exhaustion) + "%"), stat("Settlements", ownedBy(k.id).length))),
     portrait(c, 84)));
+  el.appendChild(lineOf(k, c));
   // crown
   if (k.rank === "count" || k.rank === "duke") {
     const e = proclaimError(k);
@@ -130,6 +134,23 @@ function jobOf(c, k) {
   if (c.spouse != null && CH(c.spouse).id === k.ruler) return "Consort";
   return "Courtier";
 }
+/* the line of rulers, the living one last */
+function lineOf(k, c) {
+  const yrs = (a, b) => { const n = Math.max(0, Math.round((b - a) / 360)); return n < 1 ? "less than a year" : n === 1 ? "a year" : `${n} years`; };
+  const rows = (k.line || []).slice(-8).map((r) => h("div.line-r", {}, h("span.line-n", {}, `${r.name}${r.byname ? " " + r.byname : ""}`), h("span.small.muted", {}, r.from != null ? `reigned ${yrs(r.from, r.to)}, died ${r.how}` : `died ${r.how}`)));
+  rows.push(h("div.line-r.now", {}, h("span.line-n", {}, `${c.name}${c.byname ? " " + c.byname : ""}`), h("span.small", {}, c.reignFrom != null ? `reigning ${yrs(c.reignFrom, G.s.day)}` : "reigning")));
+  return section(`The line of House ${c.dynasty || k.dynasty || ""}`.trim(), h("div.line", {}, rows), (k.line || []).length ? null : h("p.small.muted", {}, "The chroniclers keep the names of every ruler and what the people called them. Yours is the first page."));
+}
+/* the deeds of a reign, and the name they have earned (or will) */
+const DEED_LABEL = [["won", "⚔", "battle won", "battles won"], ["lost", "🏳", "battle lost", "battles lost"], ["towns", "🏰", "town taken", "towns taken"], ["lostTowns", "🔥", "town lost", "towns lost"], ["built", "🔨", "work raised", "works raised"], ["feasts", "🎪", "great feast", "great feasts"], ["peace", "🕊", "peace made", "peaces made"], ["landings", "⛵", "landing", "landings"]];
+function deedsOf(c, mine) {
+  const d = c.deeds || {}, years = c.reignFrom != null ? Math.floor((G.s.day - c.reignFrom) / 360) : 0;
+  const chips = DEED_LABEL.filter(([key]) => d[key]).map(([key, icon, one, many]) => h("span.deed", {}, `${icon} ${num(d[key])} ${d[key] === 1 ? one : many}`));
+  const line = c.byname
+    ? `${mine ? "You are" : c.female ? "She is" : "He is"} known as ${c.name} ${c.byname}.`
+    : years < 2 ? `${mine ? "Your" : "This"} reign is young; the people have not settled on a name yet.` : "No byname has stuck yet: the people wait for something to remember.";
+  return section(`Deeds of the reign${years ? ` · ${years} year${years > 1 ? "s" : ""}` : ""}`, h("div.small", {}, line), chips.length ? h("div.deeds", {}, chips) : h("div.small.muted", {}, "Nothing yet for the chroniclers."));
+}
 export function charSheet(c) {
   const k = c.kingdom != null ? K(c.kingdom) : null;
   const pk = PK();
@@ -141,11 +162,14 @@ export function charSheet(c) {
   if (c.mother != null) fam.push(["Mother", CH(c.mother)]);
   modal(h("div", {},
     h("div.row", { style: { alignItems: "flex-start" } }, portrait(c, 110, { armor: c.gear.armor > 2 }), h("div.grow", {},
-      h("h3", { style: { marginTop: 0 } }, `${c.name} ${c.dynasty || ""}`),
+      h("h3", { style: { marginTop: 0 } }, `${c.name} ${c.dynasty || ""}`, c.byname ? h("span.byname", {}, " " + c.byname) : null),
       h("div.small", {}, `${c.female ? "Woman" : "Man"} of ${ageOf(c)} · ${k ? k.name : "landless"}${c.alive ? "" : " · deceased"}`),
       h("div", {}, c.traits.map((t) => TRAITS[t] ? h("span.trait", { tip: TRAITS[t].desc }, TRAITS[t].name) : null)),
       h("div.stats2", { style: { marginTop: "6px" } }, Object.keys(SKILLS).map((s) => stat(SKILLS[s], skill(c, s)))),
       h("div.small", { style: { marginTop: "4px" } }, `Renown ${Math.round(c.renown || 0)} · Health ${Math.round(c.health * 100)}%${c.wounds ? ` · ${c.wounds} wound${c.wounds > 1 ? "s" : ""}` : ""} · Arms ${"★".repeat(c.gear.weapon)} Armour ${"★".repeat(c.gear.armor)} Horse ${"★".repeat(c.gear.horse)}`))),
+    c.alive ? h("p.small.voice-line", {}, h("b", {}, "Ambition: "), `${ambition(c)}.`) : null,
+    k && k.ruler === c.id && c.alive ? deedsOf(c, c.id === pk.ruler) : null,
+    c.alive && c.id !== pk.ruler ? h("blockquote.voice", {}, h("span", {}, "“" + greeting(c, opinion(c.id, pk.ruler), Math.floor(G.s.day / 30)) + "”")) : null,
     c.id !== pk.ruler ? section(`Opinion of you: ${opinion(c.id, pk.ruler)}`, mem.length ? mem.map((m) => h("div.small", {}, `${m.why}: ${m.v > 0 ? "+" : ""}${Math.round(m.v)}`)) : h("div.small.muted", {}, "No strong memories either way.")) : null,
     fam.length ? section("Family", h("div.row", {}, fam.filter(([, x]) => x).map(([r, x]) => h("div.card.small", {}, `${r}: ${x.name}${x.alive ? ", " + ageOf(x) : " †"}`)))) : null,
     c.kingdom === pk.id && c.id !== pk.ruler && c.alive ? section("Favour", h("div.row", {},
@@ -242,6 +266,7 @@ function military(el) {
 function navy(el) {
   const k = PK();
   const fleets = G.s.fleets.filter((f) => f.kingdom === k.id);
+  const seaRoutes = G.s.routes.filter((r) => r.kid === k.id && r.sea);
   let up = 0; for (const f of fleets) for (const t in f.ships) up += f.ships[t].n * SHIPS[t].up;
   const ports = heldBy(k.id).filter((st) => st.coastal);
   el.append(h("div.stats2", {}, stat("Fleets", fleets.length), stat("Ships", fleets.reduce((a, f) => a + fleetSize(f), 0)), stat("Upkeep", "🪙 " + num(up) + "/mo"), stat("Naval stores", num(realmStock(k.id, "naval")))),
@@ -250,8 +275,8 @@ function navy(el) {
       h("div.small", {}, Object.keys(f.ships).filter((t) => f.ships[t].n).map((t) => `${f.ships[t].n} ${SHIPS[t].name}`).join(", ")),
       h("div.small.muted", {}, `Condition ${Math.round(f.condition * 100)}% · supplies ${Math.round(f.supplies)}d · troops ${l.troops}/${c.troops} · ${f.task.type === "blockade" ? "blockading " + ST(f.task.sid).name : f.docked != null ? "docked at " + ST(f.docked).name : f.task.type}`)); }) : h("p.small.muted", {}, "No fleets. Build docks or a shipyard in a port, then order ships from its Shipyard tab.")),
     section("Ports", ports.length ? h("table.tbl", {}, ports.map((st) => h("tr.click", { onclick: () => hud().focus({ sid: st.id }) }, h("td", {}, st.name), h("td.small", {}, st.b.some((b) => b.t === "shipyard") ? "shipyard" : st.b.some((b) => b.t === "docks") ? "docks" : "no yard"), h("td.small", {}, st.shipQueue.length ? `${st.shipQueue.length} on the slips` : ""), h("td.small" + (st.blockaded ? ".bad" : ""), {}, st.blockaded ? "BLOCKADED" : "")))) : h("p.small.muted", {}, "You hold no ports.")),
-    section("Escorts", h("p.small", {}, "Sea trade routes risk corsairs. Escort one with a fleet of two or more ships:"),
-      G.s.routes.filter((r) => r.kid === k.id && r.sea).map((rt) => h("div.row", {}, h("span.grow", {}, `${ST(rt.from).name} → ${ST(rt.to).name}`), select([["", "— no escort —"], ...fleets.map((f) => [f.id, f.name])], fleets.find((f) => f.task.type === "escort" && f.task.route === rt.id)?.id ?? "", (v) => { for (const f of fleets) if (f.task.type === "escort" && f.task.route === rt.id) f.task = { type: "idle" }; if (v !== "") { const f = FL(+v); f.task = { type: "escort", route: rt.id }; f.path = null; } rerender(); })))));
+    section("Escorts", h("p.small", {}, seaRoutes.length ? "Sea trade routes risk corsairs. Escort one with a fleet of two or more ships:" : "Sea trade routes risk corsairs, and a fleet of two or more ships can escort them. You have no sea routes yet: open one from the Economy panel's Trade Routes tab."),
+      seaRoutes.map((rt) => h("div.row", {}, h("span.grow", {}, `${ST(rt.from).name} → ${ST(rt.to).name}`), select([["", "— no escort —"], ...fleets.map((f) => [f.id, f.name])], fleets.find((f) => f.task.type === "escort" && f.task.route === rt.id)?.id ?? "", (v) => { for (const f of fleets) if (f.task.type === "escort" && f.task.route === rt.id) f.task = { type: "idle" }; if (v !== "") { const f = FL(+v); f.task = { type: "escort", route: rt.id }; f.path = null; } rerender(); })))));
 }
 
 /* ---------------- diplomacy ---------------- */
@@ -259,21 +284,27 @@ function diplomacy(el) {
   const k = PK();
   const others = living().filter((o) => o.id !== k.id && !o.pirate).sort((a, b) => (b.id === sub.dip) - (a.id === sub.dip) || borders(k.id, b.id) - borders(k.id, a.id) || strength(b.id) - strength(a.id));
   if (sub.dip == null || !K(sub.dip)?.alive) sub.dip = others[0] && others[0].id;
+  // your rival is the realm whose rulers hate you most; old friends are those who love you
+  let rival = null, rv = -25;
+  for (const o of others) { const r = relation(o.id, k.id); if (r < rv) { rv = r; rival = o.id; } }
   const list = h("div", { style: { width: "280px", flex: "none", maxHeight: "calc(100vh - 170px)", overflow: "auto" } }, others.map((o) => {
     const r = relation(o.id, k.id);
+    const tag = o.id === rival ? " · ⚔ your rival" : r >= 50 ? " · old friends" : "";
     return h("div.card.click", { style: o.id === sub.dip ? { background: "rgba(216,172,72,.35)" } : {}, onclick: () => { sub.dip = o.id; render(); } },
-      h("div.row", { style: { flexWrap: "nowrap" } }, h("img", { src: armsURL(o.arms, 26, 31) }), h("div.grow", {}, h("b.small", {}, o.name), h("div.small.muted", {}, `${o.rank}${atWar(k.id, o.id) ? " · ⚔ WAR" : k.allies.includes(o.id) ? " · ally" : ""}${borders(k.id, o.id) ? " · neighbour" : ""}`)),
+      h("div.row", { style: { flexWrap: "nowrap" } }, h("img", { src: armsURL(o.arms, 26, 31) }), h("div.grow", {}, h("b.small", {}, o.name), h("div.small.muted", {}, `${rulerTitle(o.id).toLowerCase()}${atWar(k.id, o.id) ? " · ⚔ WAR" : k.allies.includes(o.id) ? " · ally" : ""}${borders(k.id, o.id) ? " · neighbour" : ""}${tag}`)),
         h("span.small" + (r < -20 ? ".bad" : r > 20 ? ".good" : ""), {}, (r > 0 ? "+" : "") + r)));
   }));
   const detail = h("div.grow");
   el.appendChild(h("div.row", { style: { alignItems: "flex-start", flexWrap: "nowrap" } }, list, detail));
   if (sub.dip == null) return;
   const o = K(sub.dip), oc = CH(o.ruler);
-  const r = relation(o.id, k.id);
-  detail.append(h("div.row", { style: { alignItems: "flex-start" } }, h("img", { src: armsURL(o.arms, 64, 76) }), h("div.grow", {},
+  const r = relation(o.id, k.id), war0 = atWar(k.id, o.id);
+  app(detail, h("div.row", { style: { alignItems: "flex-start" } }, h("img", { src: armsURL(o.arms, 64, 76) }), h("div.grow", {},
     h("h3", { style: { marginTop: 0 } }, o.name), h("div.small", {}, `${oc ? `${oc.name} ${oc.dynasty || ""}, ${titleOf(o, oc)}, age ${ageOf(oc)}` : ""}`),
     h("div.small", {}, `${ownedBy(o.id).length} settlements · strength ${num(strength(o.id))} (yours ${num(strength(k.id))})${o.overlord != null ? " · vassal of " + kname(o.overlord) : ""}`),
     h("div", {}, oc ? oc.traits.map((t) => TRAITS[t] ? h("span.trait", { tip: TRAITS[t].desc }, TRAITS[t].name) : null) : null)), oc ? portrait(oc, 64) : null),
+  oc ? h("blockquote.voice", {}, h("span", {}, "“" + greeting(oc, war0 ? Math.min(r, -10) : r, Math.floor(G.s.day / 30)) + "”"), h("cite", {}, `${oc.name}, ${temperament(oc)}`)) : null,
+  o.id === rival ? h("p.small.bad", {}, `${o.name} is your rival: of all the realms, they wish you the most harm. Expect their armies on your borders whenever you are weak.`) : r >= 50 ? h("p.small.good", {}, `You and ${o.name} are old friends. Their court speaks well of you.`) : null,
   section(`Their opinion of you: ${r > 0 ? "+" : ""}${r}`, h("div", {}, relationReasons(o.id, k.id).map(([why, v]) => h("span.chip" + (v > 0 ? ".good" : ".bad"), {}, `${why} ${v > 0 ? "+" : ""}${v}`)))),
   h("div.small", {}, [k.allies.includes(o.id) ? "Allied" : "", k.trades.includes(o.id) ? "Trade agreement" : "", k.naps.includes(o.id) ? "Non-aggression pact" : "", k.truces[o.id] > G.s.day ? `Truce until ${shortDate(k.truces[o.id])}` : ""].filter(Boolean).join(" · ")));
   const war = warBetween(k.id, o.id);
@@ -281,8 +312,8 @@ function diplomacy(el) {
     const e = ev();
     return btn(label, () => {
       const res = ev();
-      if (!res.yes) return modal(h("div", {}, h("p", {}, `${o.name} refuses.`), h("div", {}, res.reasons.map(([w, v]) => h("span.chip" + (v > 0 ? ".good" : ".bad"), {}, `${w} ${v > 0 ? "+" : ""}${v}`))), h("p.small", {}, `Score ${res.score}, needed ${res.need}.`)), { title: "Rejected" });
-      const er = fn(); if (er) toast(er, "bad"); else toast(ok, "good"); rerender();
+      if (!res.yes) return modal(h("div", {}, oc ? h("blockquote.voice", {}, h("span", {}, "“" + answer(oc, false, G.s.day) + "”"), h("cite", {}, oc.name)) : null, h("p", {}, `${o.name} refuses.`), h("div", {}, res.reasons.map(([w, v]) => h("span.chip" + (v > 0 ? ".good" : ".bad"), {}, `${w} ${v > 0 ? "+" : ""}${v}`))), h("p.small", {}, `Score ${res.score}, needed ${res.need}.`)), { title: "Rejected" });
+      const er = fn(); if (er) toast(er, "bad"); else toast(oc ? `${oc.name}: “${answer(oc, true, G.s.day)}” ${ok}` : ok, "good"); rerender();
     }, { tip: `${tip}<br>Likely answer: <b>${e.yes ? "yes" : "no"}</b> (${e.score} vs ${e.need})` });
   };
   const acts = section("Proposals");

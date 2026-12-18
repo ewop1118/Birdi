@@ -1,7 +1,7 @@
 /* Sovereign · ui/hud.js
    The in-game interface on the world map: top bar (realm, goods, date, speed), sidebar of panels,
    map modes, labels, selection and orders, toasts, events and battle prompts. */
-import { G, K, ST, CH, AR, FL, PK, PC, ctrl, hostile, isPlayer, dateStr, season, kname, cname, atWar } from "../sim/state.js";
+import { G, K, ST, CH, AR, FL, PK, PC, ctrl, hostile, isPlayer, dateStr, season, kname, cname, atWar, rankStyle, ageOf, seasonIdx } from "../sim/state.js";
 import { RES, RES_INFO, UNITS } from "../data/defs.js";
 import { realmStock, balance } from "../sim/economy.js";
 import { armySize, orderMove, avgMorale, estimate, UNIT_ICON } from "../sim/military.js";
@@ -19,7 +19,8 @@ import { openPanel, closePanel, currentPanel, refreshPanel } from "./panels.js";
 import { inspect, refreshInspector, closeInspector } from "./inspector.js";
 import { help } from "./title.js";
 import { graphicsBlock } from "./graphics.js";
-import { Tracker, GuideCard, openSearch, offerQuestFrom, huntDialog, fishDialog, travelTo } from "./adventure.js";
+import { soundBlock } from "./sound.js";
+import { Tracker, GuideCard, openSearch, offerQuestFrom, huntDialog, fishDialog, travelTo, caravanTitle } from "./adventure.js";
 import { POI_TYPES, poi, bandOf } from "../sim/poi.js";
 import { CV } from "../sim/caravans.js";
 import { activeQuests, questTarget } from "../sim/quests.js";
@@ -31,6 +32,7 @@ const SIDE = [
   ["navy", "⛵", "Navy"], ["diplomacy", "🕊", "Diplomacy"], ["war", "🗺", "War"], ["journal", "📖", "Journal"], ["chronicle", "📜", "Chronicle"],
 ];
 const WEATHER = { clear: ["☀", "Clear"], rain: ["🌧", "Rain"], fog: ["🌫", "Fog"], storm: ["⛈", "Storm"], snow: ["❄", "Snow"] };
+const CV_ICON = { caravan: "🐂", peddler: "🎒", procession: "🎺", envoy: "🕊" };
 
 export class Hud {
   constructor(app) {
@@ -77,7 +79,7 @@ export class Hud {
 
   refresh() {
     const k = PK(), c = PC();
-    clear(this.badge).append(h("img", { src: armsURL(k.arms, 44, 52) }), h("div", {}, h("div.rn", {}, k.name), h("div.rr", {}, `${c.name} ${c.dynasty || ""} · ${titleOf(k, c)}`)));
+    clear(this.badge).append(h("img", { src: armsURL(k.arms, 44, 52) }), h("div", {}, h("div.rn", {}, k.name), h("div.rr", {}, `${c.name} ${c.byname || c.dynasty || ""} · ${titleOf(k, c)}`)));
     this.updateRes();
     this.updateClock();
   }
@@ -99,7 +101,12 @@ export class Hud {
     this.speedBtns.forEach((b, i) => b.classList.toggle("on", i === this.app.speed));
     const [ic, nm] = WEATHER[s.weather.type] || WEATHER.clear;
     this.weatherEl.textContent = `${ic} ${nm}`;
-    this.weatherEl.dataset.tip = `<b>${nm}</b><br>${s.weather.type === "storm" ? "Ships risk damage at sea; armies march slower." : s.weather.type === "rain" ? "Roads turn to mud: slower marches." : s.weather.type === "snow" ? "Winter attrition for armies in the field." : s.weather.type === "fog" ? "Scouts see less; ambushes are easier." : "Good weather for marching and sailing."}<br>Wind: ${Math.round(s.weather.wind * 100)}%`;
+    this.weatherEl.dataset.tip = `<b>${nm}</b><br>${{
+      storm: "Fleets sail at half speed and may be damaged; galleys fight badly. Armies march 15% slower, archers lose 40% of their bite, fishing boats stay in harbour.",
+      rain: "Roads turn to mud: armies march 15% slower. Wet bowstrings: archers lose 40% of their bite in battle.",
+      snow: "Armies march 30% slower in the snow.",
+      fog: "Fleets feel their way at 80% speed.",
+    }[s.weather.type] || "Good weather for marching and sailing."}${seasonIdx(s.day) === 3 ? "<br>Winter: every march is a quarter slower, foraging finds little, and armies in mountains, pine forests and tundra lose men to the cold." : ""}<br>Wind: ${Math.round(s.weather.wind * 100)}%`;
   }
 
   /* called every animation frame */
@@ -188,7 +195,7 @@ export class Hud {
     else if (o.type === "army") { const a = AR(o.id); if (a) { const est = estimate(armySize(a), isPlayer(a.kingdom) || a.seen); html = `<b>${a.name}</b><br>${kname(a.kingdom)} · ${est.text} men`; } }
     else if (o.type === "fleet") { const f = FL(o.id); if (f) html = `<b>${f.name}</b><br>${kname(f.kingdom)} · ${fleetSize(f)} ships`; }
     else if (o.type === "poi") { const p = poi(o.id); if (p) { const T = POI_TYPES[p.type]; html = `<b>${T.icon} ${p.name}</b><br>${T.name}${p.type === "bandits" ? (bandOf(p) ? " · dangerous" : " · cleared") : ""}<br><i>Click to see what you can do here</i>`; } }
-    else if (o.type === "caravan") { const c = CV(o.id); if (c) html = `<b>${c.kind === "peddler" ? "🎒 " + c.master + ", peddler" : "🐂 " + c.master + "'s caravan"}</b><br>${kname(c.kid)} · to ${ST(c.to)?.name || "?"}<br><i>Click to trade</i>`; }
+    else if (o.type === "caravan") { const c = CV(o.id); if (c) html = `<b>${CV_ICON[c.kind] || "🐂"} ${caravanTitle(c)}</b><br>${kname(c.kid)} · to ${ST(c.to)?.name || "?"}<br><i>${c.kind === "procession" || c.kind === "envoy" ? "Click for details" : "Click to trade"}</i>`; }
     const sel = this.w3.selection;
     if (sel && (sel.type === "army" || sel.type === "fleet")) html += `<br><i>Right-click to order</i>`;
     showTip(html, e.clientX, e.clientY);
@@ -233,7 +240,7 @@ export class Hud {
     for (const c of s.caravans || []) {
       if (!c.seen) continue;
       out.push({ key: "c" + c.id, x: c.x, y: this.w3.groundAt(c.x, c.y) + 0.5, z: c.y, maxDist: c.escort != null ? 120 : 45, obj: { type: "caravan", id: c.id },
-        cls: "caravan" + (c.state === "attacked" ? " danger" : "") + (c.escort != null ? " quest" : ""), html: `<span class="pchip">${c.state === "attacked" ? "🔥" : c.kind === "peddler" ? "🎒" : "🐂"}${d < 40 ? " " + c.master : ""}</span>` });
+        cls: "caravan" + (c.state === "attacked" ? " danger" : "") + (c.escort != null ? " quest" : ""), html: `<span class="pchip">${c.state === "attacked" ? "🔥" : CV_ICON[c.kind] || "🐂"}${d < 40 ? " " + c.master : ""}</span>` });
     }
     for (const q of activeQuests()) {
       if (q.poi != null) continue;
@@ -289,7 +296,7 @@ export class Hud {
     try { text = e.text(p.ctx); } catch (err) { console.error(err); G.s.events.pending.shift(); this.modalOpen = false; return; }
     const m = modal(h("div", {},
       h("div.event-cat", {}, e.cat),
-      h("div.event-art", {}, (typeof e.icon === "function" ? e.icon(p.ctx) : e.icon) || "📜"),
+      h("div.event-head", {}, h("div.event-art", {}, (typeof e.icon === "function" ? e.icon(p.ctx) : e.icon) || "📜"), whoPortrait(e, p.ctx)),
       h("div.event-text", {}, text),
       h("div.event-opts", {}, eventOptions(e, p.ctx).map((o, i) => {
         const allowed = !o.ok || o.ok(p.ctx);
@@ -330,15 +337,23 @@ export class Hud {
     const sum = (o) => Object.values(o || {}).reduce((x, y) => x + y, 0);
     const won = (r.winner === "a") === mineAtt;
     const ours = sum(mineAtt ? r.aLoss : r.bLoss), theirs = sum(mineAtt ? r.bLoss : r.aLoss);
-    modal(h("div", { style: { textAlign: "center" } }, h("div.event-art", {}, won ? "🏆" : "🏳"), h("p.event-text", {}, won ? "The enemy breaks and flees the field!" : "Our lines buckle and the army is driven from the field."),
-      h("p", {}, `Our losses: ${num(ours)} · Enemy losses: ${num(theirs)}`)), { title: won ? "Victory" : "Defeat" });
+    const b = (G.s.battles || []).at(-1), name = b && b.day === G.s.day ? b.name : null;
+    modal(h("div", { style: { textAlign: "center" } }, h("div.event-art", {}, won ? "🏆" : "🏳"), h("p.event-text", {}, battleStory(r, mineAtt, won, ours, theirs)),
+      h("p", {}, `Our losses: ${num(ours)} · Enemy losses: ${num(theirs)}`),
+      name ? h("p.small.muted", {}, `The chroniclers will call it the ${name}.`) : null), { title: won ? (name ? `Victory: the ${name}` : "Victory") : (name ? `Defeat: the ${name}` : "Defeat") });
   }
   gameOver() {
     this._goShown = true;
     this.modalOpen = true;
     const s = G.s, go = s.gameOver;
+    const k = K(s.player.kid), last = k && CH(k.ruler);
+    const line = ((k && k.line) || []).slice();
+    if (last && last.alive) line.push({ name: last.name, byname: last.byname, from: last.reignFrom, to: s.day, how: "" });
+    const yrs = (a, b) => { const n = Math.round((b - a) / 360); return n < 1 ? "under a year" : n === 1 ? "1 year" : `${n} years`; };
+    const years = Math.floor(s.day / 360);
     modal(h("div.gameover", {}, h("p", {}, typeof go === "string" ? go : go.text || "Your house has fallen."),
-      h("p.small", {}, `Battles won ${s.stats.battlesWon}, lost ${s.stats.battlesLost}. Towns taken ${s.stats.sieges}. Days ruled: ${s.day}.`),
+      line.length ? h("div.line", { style: { margin: "10px 0 12px", textAlign: "left" } }, line.map((r) => h("div.line-r", {}, h("span.line-n", {}, `${r.name}${r.byname ? " " + r.byname : ""}`), h("span.small.muted", {}, [r.from != null ? `reigned ${yrs(r.from, r.to)}` : null, r.how ? `died ${r.how}` : null].filter(Boolean).join(", "))))) : null,
+      h("p.small", {}, `${years ? `${years} year${years > 1 ? "s" : ""}` : "Less than a year"} of history. Battles won ${s.stats.battlesWon}, lost ${s.stats.battlesLost}. Towns taken ${s.stats.sieges}.`),
       h("div.row", { style: { justifyContent: "center" } }, btn("Return to title", () => location.reload(), { cls: "gold" }))), { title: "The End of a Reign", close: false });
   }
   menu() {
@@ -415,9 +430,18 @@ export function compText(list) {
   for (const a of list) for (const u in a.units) c[UNITS[u].cls] += a.units[u].n;
   return Object.entries(c).filter(([, n]) => n > 0).map(([k, n]) => `${UNIT_ICON[k]} ${num(n)}`).join("  ");
 }
+/* The face of the person an event is about, when it names one. */
+function whoPortrait(e, ctx) {
+  let c;
+  try { c = e.who ? CH(e.who(ctx)) : null; } catch { c = null; }
+  if (!c) return null;
+  const k = c.kingdom != null ? K(c.kingdom) : null;
+  const rank = k && k.ruler === c.id ? (k.rank === "king" && /^Republic of/.test(k.name) ? "doge" : k.rank) : null;
+  return h("div.event-who", { tip: cname(c.id) }, h("div.portrait-box", { style: { width: "64px", height: "75px" }, html: portraitSVG(c, { age: ageOf(c), color: k ? k.color : "#555", color2: k ? k.color2 : "#ccc", rank }) }), h("div.small", {}, c.name));
+}
 export function titleOf(k, c) {
   const f = c.female;
-  const t = { count: f ? "Countess" : "Count", duke: f ? "Duchess" : "Duke", king: f ? "Queen" : "King", emperor: f ? "Empress" : "Emperor" }[k.rank] || "Lord";
+  const t = rankStyle(k)[f ? 1 : 0];
   return k.landless ? (f ? "Pretender Queen" : "Pretender King") : t;
 }
 function saveMenu() {
@@ -429,6 +453,7 @@ function settings(app) {
   {
     const m = modal(h("div.col", {},
       graphicsBlock(app, () => { m.close(); settings(app); }),
+      soundBlock(() => { m.close(); settings(app); }),
       h("label", {}, "Length of a day and night on the map"),
       h("div.row", {}, [[120, "2 min"], [360, "6 min"], [900, "15 min"], [1e9, "Always day"]].map(([v, l]) => btn(l, () => { setPref("dayLength", v); app.prefs.dayLength = v; app.world3d.dayLength = v; if (v > 1e8) app.world3d.tod = 0.42; m.close(); }, { cls: app.prefs.dayLength === v ? "gold" : "" }))),
       h("label", {}, "Autosave every three months"),
@@ -438,3 +463,28 @@ function settings(app) {
   }
 }
 export { portraitSVG, landError, embarkError, capacity, loaded };
+
+/* a few lines on how the day went, from what really happened in it */
+function battleStory(r, mineAtt, won, ours, theirs) {
+  const me = mineAtt ? r.aStart : r.bStart, foe = mineAtt ? r.bStart : r.aStart, wt = G.s.weather?.type;
+  const pick = (a) => a[(G.s.day + (me | 0)) % a.length];
+  const lines = [];
+  if (r.terrain === "hills") lines.push(pick(["The armies met on broken, rising ground.", "It was fought up and down a long hillside."]));
+  else if (r.terrain === "forest") lines.push(pick(["It was fought among the trees, where no line could stay straight for long.", "The woods broke both armies into knots of struggling men."]));
+  else if (r.river) lines.push(pick(["The fighting swayed back and forth across the ford.", "Men drowned in the river as well as fell on its banks."]));
+  if (won) {
+    if (foe > me * 1.25) lines.push("Outnumbered, your men held their ground, and it was the enemy line that broke first.");
+    else if (r.rounds <= 3) lines.push(pick(["The first charge was enough: the enemy broke and fled before the sun was high.", "It was over almost before it began. The enemy ran."]));
+    else if (r.rounds >= 7) lines.push("It was a long, grinding day; only towards dusk did the enemy give way.");
+    else lines.push(pick(["The enemy line wavered, bent and broke.", "Step by step the enemy were pushed back, until they turned and ran."]));
+    if (theirs > ours * 3) lines.push("The pursuit cut down many more as they fled.");
+  } else {
+    if (me > foe * 1.25) lines.push("For all their numbers, your men could not break the enemy line.");
+    if (ours < theirs) lines.push("Your army sold itself dearly before it gave ground, and left the field in order.");
+    else lines.push(pick(["The line broke, and the retreat became a rout.", "Our lines buckled and the army was driven from the field."]));
+  }
+  if (wt === "rain" || wt === "storm") lines.push("The rain turned the field to mud.");
+  else if (wt === "snow") lines.push("Snow fell on the dead.");
+  else if (wt === "fog") lines.push("In the fog, half the men never saw the enemy until it was upon them.");
+  return lines.join(" ");
+}

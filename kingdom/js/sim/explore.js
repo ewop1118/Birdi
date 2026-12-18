@@ -72,7 +72,7 @@ export function syncKnown(silent) {
       st.known = true;
       if (!silent) {
         s.discovered = (s.discovered || 0) + 1;
-        notify(`Discovered ${st.name}, a ${st.type} of ${K(ctrl(st)).name}.`, "discover", { sid: st.id });
+        notify(`${{ city: `Smoke and spires on the horizon: your scouts have found ${st.name}`, castle: `A castle on the skyline: your scouts have found ${st.name}`, village: `Your scouts come upon ${st.name}, a village`}[st.type] || `Discovered ${st.name}`}, held by ${K(ctrl(st)).name}.`, "discover", { sid: st.id });
       }
     }
   }

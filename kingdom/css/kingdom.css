@@ -99,6 +99,7 @@ select.inp { width: auto; }
 .res .rv { font-weight: 700; font-size: 14px; }
 .res .rd { font-size: 11px; }
 .res.gold .rv { color: var(--gold2); }
+@media (max-width: 1500px) { .res { min-width: 42px; padding: 2px 3px; } .res-strip { gap: 0; } }
 .clock { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-left: 1px solid #4a3420; }
 .clock .date { font-family: var(--cap); font-size: 14px; color: var(--gold2); min-width: 150px; text-align: center; line-height: 1.15; }
 .clock .date small { display: block; font-family: var(--serif); font-size: 12px; color: #c8b490; }
@@ -171,6 +172,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .modal .mtitle { font-size: 22px; text-align: center; margin-bottom: 8px; }
 @keyframes fadein { from { opacity: 0; } }
 .event-art { font-size: 54px; text-align: center; margin: -4px 0 2px; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+.event-head { display: flex; justify-content: center; align-items: center; gap: 18px; } .event-who { text-align: center; } .event-who .portrait-box { margin: 0 auto 2px; }
 .event-cat { text-align: center; font-family: var(--cap); font-size: 11px; letter-spacing: .2em; color: #8a6420; }
 .event-text { font-size: 17px; line-height: 1.45; margin: 10px 0 14px; }
 .event-opts { display: flex; flex-direction: column; gap: 7px; }
@@ -222,6 +224,8 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .city-top, .battle-top { position: absolute; left: 50%; transform: translateX(-50%); top: 70px; padding: 8px 16px; border-radius: 6px; display: flex; gap: 12px; align-items: center; }
 .city-top h2 { margin: 0; font-size: 20px; }
 .city-dock { position: absolute; left: 76px; right: 12px; bottom: 12px; max-height: 32vh; border-radius: 6px; padding: 8px 12px; overflow: auto; }
+.city-dock.foreign { left: 50%; right: auto; transform: translateX(-50%); max-width: min(620px, 70vw); padding: 6px 16px; text-align: center; }
+.city-dock.foreign p { margin: 0; font-style: italic; }
 .battle-dock { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; border-radius: 6px; padding: 8px 12px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 96vw; }
 .battle-side { position: absolute; top: 70px; width: 250px; border-radius: 6px; padding: 8px 12px; font-size: 14px; }
 .battle-side.l { left: 12px; } .battle-side.r { right: 12px; }
@@ -383,3 +387,49 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .ce { padding: 3px 0; border-bottom: 1px dotted rgba(90,60,30,.25); }
 .ce .cd { opacity: .6; margin-right: 6px; font-size: 13px; }
 .ce.good { color: #2e5a1a; } .ce.bad { color: #7a1e16; }
+
+/* ---- sound settings ---- */
+.snd-row { display: grid; grid-template-columns: 86px 1fr 44px; align-items: center; gap: 10px; font-size: 14px; }
+.snd-row b { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink2, #5a4630); }
+
+/* ---- voices: what people say, set like a line from a chronicle ---- */
+blockquote.voice { margin: 8px 0 10px; padding: 8px 12px 8px 14px; border-left: 3px solid #b08a3e; background: linear-gradient(90deg, rgba(216,172,72,.16), rgba(216,172,72,0)); font-style: italic; font-size: 15px; line-height: 1.4; color: #3a2a18; }
+blockquote.voice cite { display: block; margin-top: 3px; font-size: 12px; font-style: normal; color: #7a5a30; letter-spacing: .02em; }
+blockquote.voice cite::before { content: "— "; }
+.voice-line { margin: 4px 0; color: #4a3a22; }
+.town-desc { margin: 4px 0 10px; font-size: 14px; line-height: 1.45; color: #3a2a18; font-style: italic; border-left: 2px solid rgba(176,138,62,.6); padding-left: 10px; }
+.ce.annals { margin: 8px 0; padding: 10px 12px; border: 1px solid rgba(138,104,48,.55); border-radius: 4px; background: linear-gradient(rgba(244,232,204,.9), rgba(232,214,174,.75)); font-style: italic; line-height: 1.45; color: #3a2814; }
+.ce.annals::first-line { font-variant: small-caps; font-style: normal; font-weight: 700; }
+
+/* bynames and the deeds of a reign */
+.byname { font-style: italic; font-weight: 400; color: #8a5a1c; }
+.deeds { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.deed { background: rgba(120, 80, 30, .1); border: 1px solid rgba(120, 80, 30, .25); border-radius: 10px; padding: 1px 8px; font-size: 12px; }
+.ce.byname { font-style: italic; }
+.line { border-left: 2px solid rgba(138,104,48,.5); margin-left: 6px; padding-left: 12px; }
+.line-r { position: relative; display: flex; gap: 10px; align-items: baseline; padding: 2px 0; }
+.line-r::before { content: ""; position: absolute; left: -17px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: #b8955a; }
+.line-r.now::before { background: #c8901c; box-shadow: 0 0 0 3px rgba(200,144,28,.25); }
+.line-n { font-weight: 600; }
+.line-r.now .line-n { color: #6a3e0c; }
+.rumours { margin: 6px 0 8px; padding: 6px 10px; border-left: 3px solid rgba(138,104,48,.45); background: rgba(120,80,30,.06); }
+.rumours-h { font-variant: small-caps; letter-spacing: .06em; font-size: 12px; color: #7a5a2a; }
+.rumours p { margin: 3px 0; font-style: italic; font-size: 13px; line-height: 1.35; }
+/* feats of the house */
+.feat { display: flex; align-items: center; gap: 10px; padding: 6px 4px; border-bottom: 1px solid rgba(138,104,48,.2); }
+.feat-i { font-size: 22px; width: 30px; text-align: center; }
+.feat-n { font-weight: 600; }
+.feat-t { font-weight: 400; font-style: italic; color: #8a5a1c; }
+.feat-pips { display: flex; gap: 4px; }
+.pip { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #9a7a44; background: transparent; }
+.pip.on { background: radial-gradient(circle at 35% 35%, #f6dc8a, #c8901c); border-color: #8a5a10; }
+/* illuminated capitals on the written pieces */
+.ce.annals::first-letter, .town-desc::first-letter {
+  float: left; font-size: 2.6em; line-height: .9; margin: 3px 6px 0 0; padding: 2px 5px 0;
+  font-family: "Cinzel", Georgia, serif; font-style: normal; font-weight: 700; color: #f3e2b0;
+  background: linear-gradient(135deg, #8a1e16, #5a120c); border: 1px solid #c8901c; border-radius: 2px;
+  text-shadow: 0 1px 0 rgba(0,0,0,.4);
+}
+.toast.feat { border-left-color: #c8901c; background-image: linear-gradient(90deg, rgba(200,144,28,.22), transparent 60%); }
+.ce.omen { font-style: italic; color: #3a3a6a; } .ce.feat { color: #7a5210; font-weight: 600; }
+.ce.season { font-style: italic; color: #3e5a3a; } .toast.season { border-left-color: #6a8a5a; }

@@ -1,6 +1,7 @@
 /* Sovereign · ui/inspector.js
    The right-hand inspector for whatever is selected on the map: a settlement (overview, buildings,
    recruitment, shipyard, market, siege), an army (troops, supply, orders, siege works) or a fleet. */
+import { describeTown, rumours } from "./describe.js";
 import { G, K, ST, CH, AR, FL, PK, ctrl, isPlayer, hostile, kname, cname, atWar } from "../sim/state.js";
 import { BUILDINGS, BUILD_ORDER, UNITS, UNIT_ORDER, SHIPS, SHIP_ORDER, SIEGE_ENGINES, RES, RES_INFO } from "../data/defs.js";
 import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, garrisonSize, sellGoods, buyGoods, maxManpower } from "../sim/economy.js";
@@ -43,6 +44,8 @@ function render() {
   const pb = box.querySelector(".pbody"); if (pb) pb.scrollTop = scroll || 0;
 }
 const costText = (c, mult = 1) => Object.entries(c).filter(([, v]) => v).map(([r, v]) => `${r === "gold" ? "🪙" : RES_INFO[r] ? RES_INFO[r].icon : r} ${num(v * mult)}`).join(" ");
+// like el.append, but skipping the null/false/0 left by conditional parts (append would print "null")
+const app = (el, ...k) => el.append(...k.flat().filter((x) => x != null && x !== false && x !== "" && x !== 0));
 const act = (fn) => () => { const e = fn(); if (e) toast(e, "bad"); else hud.refresh(); render(); };
 
 /* ---------------- settlements ---------------- */
@@ -65,13 +68,15 @@ function settlement(st) {
   body.appendChild(tabs(list, tab, (t) => { tab = t; render(); }));
   if (tab === "overview" || !list.some((l) => l[0] === tab)) {
     const todo = foe ? [] : settlementActivities(st);
-    body.append(
+    app(body, 
       todo.length ? h("div.todo-line", { onclick: () => { tab = "todo"; render(); }, tip: "Open the Things to do tab" }, h("b", {}, "Things to do: "), todo.map((a) => h("span.tchip" + (a.ok === true ? "" : ".off"), {}, a.icon + " " + a.name))) : "",
       h("div.row", { style: { marginBottom: "6px" } },
         btn("🏰 Enter City", () => hud.app.enterCity(st.id), { cls: "gold", tip: "See the town up close and lay out its buildings" }),
         !foe && !(todo[0] && todo[0].ok !== "Your ruler must be here") ? btn("🧭 Travel here", () => travelTo({ x: st.x + 0.5, y: st.y + 0.5, label: st.name, sid: st.id }), { tip: "Send your ruler's army here, to visit in person" }) : null,
         mine ? btn("Raise Army", () => raiseDialog(st), { tip: "Form an army from the garrison" }) : null,
         !mine ? btn("Send scouts", act(() => sendScouts(G.s.player.kid, ST(PK().capital ?? st.id), st.x, st.y)), { tip: "40 gold: reveal what is here for a while" }) : null),
+      h("p.town-desc", {}, seen ? describeTown(st) : `Little is known of ${st.name} beyond its name and the smoke of its chimneys. Send scouts, or go there yourself.`),
+      seen ? h("div.rumours", {}, h("div.rumours-h", {}, "Talk in the taverns"), rumours(st).map((r) => h("p", {}, "“" + r + "”"))) : null,
       h("div.stats2", {},
         stat("Population", seen ? num(st.pop) : "?", "Housing " + num(housing(st))),
         stat("Prosperity", seen ? Math.round(st.prosperity) : "?"),
@@ -226,7 +231,7 @@ function army(a) {
   const size = armySize(a);
   const sup = mine ? supplyStatus(a) : null;
   const SUP = { friendly: "Supplied at home", line: "On a supply line", camp: "Supplied from camp", enemy: "Foraging in enemy land", neutral: "Foraging", sea: "At sea" };
-  body.append(h("div.stats2", {},
+  app(body, h("div.stats2", {},
     stat("Men", estimate(size, seen).text), stat("Morale", seen ? Math.round(avgMorale(a) * 100) + "%" : "?"),
     mine ? stat("Food", Math.round(a.food) + " days") : null, mine ? stat("Supply", SUP[sup] || sup) : null,
     mine ? stat("Speed", armySpeed(a).toFixed(1)) : null, stat("Task", taskText(a))),
@@ -237,7 +242,7 @@ function army(a) {
   const here = G.s.settlements.find((st) => Math.hypot(st.x + 0.5 - a.x, st.y + 0.5 - a.y) < 1.3);
   const others = G.s.armies.filter((b) => b !== a && b.kingdom === kid && b.fleet == null && Math.hypot(b.x - a.x, b.y - a.y) < 1.5);
   const gens = courtiers(kid).filter((c) => c.role !== "child" && (!G.s.armies.some((x) => x.commander === c.id) || a.commander === c.id));
-  body.append(section("Orders",
+  app(body, section("Orders",
     h("p.small.muted", {}, "Select the army and right-click the map: a place to march, an enemy town to besiege, an enemy army to attack, one of your fleets to embark."),
     h("div.row", {},
       btn("Halt", act(() => { a.path = null; a.task = { type: "idle" }; })),
@@ -302,7 +307,7 @@ function fleet(f) {
   box.append(h("div.ihead", {}, h("img", { src: armsURL(k.arms, 46, 54) }), h("div", {}, h("h2", {}, f.name), h("div.small", {}, kname(f.kingdom) + (f.admiral != null ? " · Admiral " + cname(f.admiral) : "")))));
   const body = h("div.pbody"); box.appendChild(body);
   const cap = capacity(f), ld = loaded(f);
-  body.append(h("div.stats2", {},
+  app(body, h("div.stats2", {},
     stat("Ships", fleetSize(f)), stat("Strength", num(fleetPower(f))),
     mine ? stat("Condition", Math.round(f.condition * 100) + "%") : null, mine ? stat("Supplies", Math.round(f.supplies) + " days") : null,
     stat("Troops aboard", `${num(ld.troops)} / ${num(cap.troops)}`), stat("Horses", `${num(ld.horses)} / ${num(cap.horses)}`),
@@ -313,7 +318,7 @@ function fleet(f) {
   const le = landError(f);
   const near = G.s.armies.filter((a) => a.kingdom === f.kingdom && a.fleet == null && Math.hypot(a.x - f.x, a.y - f.y) < 2.6);
   const gens = courtiers(f.kingdom).filter((c) => c.role !== "child");
-  body.append(section("Orders",
+  app(body, section("Orders",
     h("p.small.muted", {}, "Right-click the sea to sail, an enemy port to blockade, your port to dock, a beach to land the army aboard, an enemy fleet to attack."),
     h("div.row", {},
       btn("Halt", act(() => { f.path = null; f.task = { type: "idle" }; })),

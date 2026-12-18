@@ -2,6 +2,7 @@
    The decision library. Events fire from the real state of the realm (a drought only where farms
    are, a corsair warning only on a coast, a tax protest only when taxes are high...). Every option
    has immediate effects and many leave lasting ones: modifiers, memories, armies, fleets, plague. */
+import { eulogy, rankWord } from "./bynames.js";
 import { clamp, dist } from "../core/util.js";
 import { G, K, ST, CH, PK, PC, ctrl, heldBy, ownedBy, chron, notify, cname, kname, living, atWar, inWar, enemiesOf, ageOf, WAR, emit } from "./state.js";
 import { addMod, income, expense, garrisonSize, balance, realmStock } from "./economy.js";
@@ -12,7 +13,7 @@ import { civilWar, changeLaw } from "./realm.js";
 import { makeArmy, makeFleet, randomOpenSea, nearestSea } from "./newgame.js";
 import { armySize, addUnits } from "./military.js";
 import { bestTerms } from "./ai.js";
-import { RES_INFO } from "../data/defs.js";
+import { RES_INFO, TRAITS } from "../data/defs.js";
 
 const rng = () => G.rng;
 const pick = (a) => G.rng.pick(a);
@@ -23,6 +24,10 @@ function gold(v) { if (v >= 0) income(PK(), "Events", v); else expense(PK(), "Ev
 function happyAll(v, days, why) { for (const st of mine()) addMod(st, "happy", v, days, why); }
 function legit(v) { PK().legitimacy = clamp(PK().legitimacy + v, 0, 100); }
 function auth(v) { PK().authority = clamp(PK().authority + v, 0, 100); }
+/* The best-stocked of your other towns, if it has grain to spare. */
+function granary(c) { return mine().filter((s) => s.id !== c.sid && s.stock.food > 100).sort((a, b) => b.stock.food - a.stock.food)[0] || null; }
+/* Give a trait with a chance, unless the character already has it or its opposite. */
+function addTrait(c, t, p = 1) { if (c.traits.includes(t) || c.traits.some((x) => TRAITS[x]?.opp === t) || !rng().chance(p)) return; c.traits.push(t); }
 function renown(v) { PC().renown = Math.max(0, (PC().renown || 0) + v); }
 
 /* Each event: id, cat, title, icon, when(ctx) → context or null, text(ctx), options [{t, tip, ok?(c), fx(c) → text}] */
@@ -68,6 +73,73 @@ export const EVENTS = [
     ],
   },
   {
+    id: "frost_fair", cat: "Seasons", icon: "⛸", title: "The Water Has Frozen",
+    when: () => {
+      const d = G.s.day % 360; if (d < 285 || d > 345) return null;
+      const w = G.world, W = w.W;
+      // a town beside a lake, or on a river, where the ice is thick enough to bear a crowd
+      const near = (st) => { if (!w.lake) return false; for (let b = -4; b <= 4; b++) for (let a = -4; a <= 4; a++) { const x = st.x + a, y = st.y + b; if (x >= 0 && y >= 0 && x < W && y < w.H && w.lake[y * W + x]) return true; } return false; };
+      const st = mine().filter((t) => near(t) || (t.terrain && t.terrain.river)).sort((a, b2) => b2.pop - a.pop)[0];
+      return st ? { sid: st.id, lake: near(st) } : null;
+    },
+    text: (c) => `A hard frost has gripped ${ST(c.sid).name} for three weeks, and the ${c.lake ? "mere" : "river"} is frozen from bank to bank. Boys are already sliding on it with bones strapped to their boots; the alewives eye the ice and see a market. The old ferryman says it will hold. The old ferryman has said many things.`,
+    options: [
+      { t: "Proclaim a frost fair (100 gold)", tip: "−100 gold. +8 happiness in the town for three months, +renown. The ice may not hold everywhere.", ok: () => PK().gold >= 100, fx: (c) => {
+        gold(-100); const st = ST(c.sid); addMod(st, "happy", 8, 90, "The frost fair"); renown(10);
+        if (rng().chance(0.18)) { st.pop = Math.max(50, st.pop - 6); addMod(st, "happy", -3, 60, "Drowned at the fair"); return `Booths and braziers crowd the ice: roast ox, hot ale, a pie stall, skittles, even a fiddler. On the third day the ice gives way by the mill and six souls are lost. The fair goes on, quieter.`; }
+        return `For a week ${st.name} lives on the ice: tents and braziers, an ox roasted whole, skaters racing for a ham, and a bear that dances (badly). Songs about your fair will be sung for years.`; } },
+      { t: "Let the people make their own merriment", tip: "+3 happiness in the town.", fx: (c) => { addMod(ST(c.sid), "happy", 3, 60, "Skating on the ice"); return "Nobody waits for a proclamation. By nightfall half the town is on the ice, falling over and laughing about it."; } },
+      { t: "Forbid anyone to set foot on the ice", tip: "No danger, but −2 happiness in the town.", fx: (c) => { addMod(ST(c.sid), "happy", -2, 60, "Forbidden the ice"); return "Watchmen are posted on the banks. The children find a pond the watchmen don't know about."; } },
+    ],
+  },
+  {
+    id: "may_day", cat: "Seasons", icon: "🌸", title: "May Morning",
+    when: () => {
+      const d = G.s.day % 360; if (d < 55 || d > 68) return null;
+      const st = mine().sort((a, b2) => b2.pop - a.pop)[0];
+      return st ? { sid: st.id } : null;
+    },
+    text: (c) => `Before dawn the young folk of ${ST(c.sid).name} went out to the woods to bring in the may, and came back with hawthorn in their hair and a birch trunk on their shoulders for a maypole. The priest has preached twice against it already. The guilds ask whether you will crown a May Queen.`,
+    options: [
+      { t: "Crown a May Queen and pay for the feast (60 gold)", tip: "−60 gold. +6 happiness in the town for four months, +renown.", ok: () => PK().gold >= 60, fx: (c) => { gold(-60); const st = ST(c.sid); addMod(st, "happy", 6, 120, "May Day feast"); renown(6); return `A miller's daughter is crowned with cowslips and walks the streets on a white mare. The maypole goes up in the square, the ribbons tangle exactly as they always do, and ${st.name} dances until the candles are out.`; } },
+      { t: "Let the villages keep the old custom", tip: "+3 happiness in the town.", fx: (c) => { addMod(ST(c.sid), "happy", 3, 60, "Dancing round the maypole"); return "The maypole goes up without anyone's leave, as it has for three hundred years."; } },
+      { t: "Side with the priest and ban the maypole", tip: "+3 legitimacy (the Church approves), −4 happiness in the town.", fx: (c) => { legit(3); addMod(ST(c.sid), "happy", -4, 90, "The maypole banned"); return "The birch is sawn up for firewood. The bishop writes to thank you. The young folk go to the woods anyway, and now they don't come back until morning."; } },
+    ],
+  },
+  {
+    id: "spring_flood", cat: "Seasons", icon: "🌊", title: "The River in Spate",
+    when: () => {
+      const d = G.s.day % 360; if (d < 5 || d > 50) return null;
+      const st = mine().filter((t) => t.terrain && t.terrain.river).sort((a, b2) => b2.pop - a.pop)[0];
+      return st ? { sid: st.id } : null;
+    },
+    text: (c) => `The snow is melting in the hills all at once, and the river at ${ST(c.sid).name} has risen a yard in a night. It is brown and fast and full of branches, and it is already over the lowest meadows. The reeve says the bridge will stand. He wants to know about the warehouses by the water.`,
+    options: [
+      { t: "Bank up the river with timber and stone (40 wood, 30 stone)", tip: "−40 wood, −30 stone from the town. The low town is saved.", ok: (c) => ST(c.sid).stock.wood >= 40 && ST(c.sid).stock.stone >= 30, fx: (c) => { const st = ST(c.sid); st.stock.wood -= 40; st.stock.stone -= 30; addMod(st, "happy", 2, 60, "Saved from the flood"); return "Every cart in the town hauls stone for two days and nights. The water licks the top of the new bank and goes no further. The reeve gets drunk and makes a speech."; } },
+      { t: "Empty the warehouses and let the water have the meadows", tip: "Lose a fifth of the town's food; nobody is hurt.", fx: (c) => { const st = ST(c.sid); st.stock.food = Math.max(0, st.stock.food * 0.8); return `The sacks go up to the church loft and the cattle to the high pasture. The flood takes the low meadows, two haystacks and a mill wheel, then goes down, leaving a fine fat layer of mud that the farmers say will make a good hay year.`; } },
+      { t: "Trust the reeve and do nothing", tip: "Probably nothing happens.", fx: (c) => {
+        const st = ST(c.sid);
+        if (rng().chance(0.4)) { st.stock.food = Math.max(0, st.stock.food * 0.55); addMod(st, "happy", -5, 120, "The flood"); st.pop = Math.max(50, st.pop - 4); return "The reeve was wrong. The water comes through the lower town at night: the warehouses, the tannery, the alehouse. Four are drowned, and half the grain is spoiled."; }
+        return "The river rises to the third step of the quay and stops there, as though it had thought better of it. The reeve is unbearable for a week."; } },
+    ],
+  },
+  {
+    id: "midsummer", cat: "Seasons", icon: "🔥", title: "Midsummer Fires",
+    when: () => {
+      const d = G.s.day % 360; if (d < 105 || d > 118) return null;
+      const st = mine().filter((t) => t.stock.wood > 40).sort((a, b2) => b2.pop - a.pop)[0];
+      return st ? { sid: st.id } : null;
+    },
+    text: (c) => `It is Saint John's Eve, the shortest night of the year. On the hills around ${ST(c.sid).name} the people are piling brushwood for the bonfires, to leap over for luck and drive cartwheels of fire down the slopes. The woodwardens point out that the summer has been dry.`,
+    options: [
+      { t: "Give wood from the town's stores for great fires (30 wood)", tip: "−30 wood. +5 happiness in the town for three months. A dry year: the fire may spread.", fx: (c) => {
+        const st = ST(c.sid); st.stock.wood = Math.max(0, st.stock.wood - 30); addMod(st, "happy", 5, 90, "Midsummer fires");
+        if (rng().chance(0.12)) { st.stock.food = Math.max(0, st.stock.food - 40); addMod(st, "happy", -2, 60, "The barn fire"); return "The fires blaze on every hill and the wheels roll burning to the river. One does not reach it: it finds a tithe barn instead. The harvest of two farms goes up with it."; }
+        return "Fires on every hill as far as the eye can see. Couples leap the embers hand in hand, the cattle are driven through the smoke for health, and the sun comes up on a town that has not slept."; } },
+      { t: "Small fires, well watched", tip: "+2 happiness in the town.", fx: (c) => { addMod(ST(c.sid), "happy", 2, 60, "Midsummer Eve"); return "A bonfire in the square with a watchman and two buckets beside it. Not the stuff of legend, but nobody's barn burns."; } },
+    ],
+  },
+  {
     id: "bumper_harvest", cat: "Economy", icon: "🌾", title: "A Golden Harvest",
     when: () => { const d = G.s.day % 360; return d > 150 && d < 240 && mine().some((s) => has(s, "farm")) ? {} : null; },
     text: () => `The best harvest in living memory: the barns overflow and grain is stacked in churches. What should be done with the surplus?`,
@@ -97,7 +169,7 @@ export const EVENTS = [
   },
   /* ---------------- Political ---------------- */
   {
-    id: "noble_challenge", cat: "Politics", icon: "⚔", title: "A Lord's Defiance",
+    id: "noble_challenge", who: (c) => c.cid, cat: "Politics", icon: "⚔", title: "A Lord's Defiance",
     when: () => { const c = courtiers(PK().id).filter((x) => x.id !== PK().ruler && opinion(x.id, PK().ruler) < 0)[0]; return c ? { cid: c.id } : null; },
     text: (c) => `At the high table, before the whole court, ${cname(c.cid)} refuses to kneel. "I owe my sword to the realm, not to a ${PC().female ? "woman" : "man"} who ${pick(["cannot hold a harbour", "hides behind clerks", "squeezes honest lords dry", "has never seen a battle"])}." The hall falls silent.`,
     options: [
@@ -107,7 +179,7 @@ export const EVENTS = [
     ],
   },
   {
-    id: "corrupt_advisor", cat: "Politics", icon: "🪙", title: "Accusations of Corruption",
+    id: "corrupt_advisor", who: (c) => c.cid, cat: "Politics", icon: "🪙", title: "Accusations of Corruption",
     when: () => { const seat = Object.keys(PK().council).find((s) => PK().council[s] != null); return seat ? { seat, cid: PK().council[seat] } : null; },
     text: (c) => `An anonymous letter claims your ${c.seat}, ${cname(c.cid)}, has been skimming from the treasury: false ledgers, phantom suppliers and a new manor nobody can account for.`,
     options: [
@@ -127,7 +199,7 @@ export const EVENTS = [
     ],
   },
   {
-    id: "independence_demand", cat: "Politics", icon: "🏰", title: "A Lord Demands Independence",
+    id: "independence_demand", who: (c) => c.cid, cat: "Politics", icon: "🏰", title: "A Lord Demands Independence",
     when: () => { const st = ownedBy(PK().id).find((s) => s.holder != null && opinion(s.holder, PK().ruler) < -20); return st ? { sid: st.id, cid: st.holder } : null; },
     text: (c) => `${cname(c.cid)}, lord of ${ST(c.sid).name}, sends a herald: "My family held this land before your house was born. We will rule ourselves." Behind the herald, the castle's banners are already lowered.`,
     options: [
@@ -147,16 +219,26 @@ export const EVENTS = [
     ],
   },
   {
-    id: "succession", cat: "Succession", icon: "👑", title: "The King Is Dead. Long Live the King!", forced: true,
+    id: "succession", who: (c) => c.heir, cat: "Succession", icon: "👑", title: (c) => `The ${rankWord(PK().rank, CH(c.dead)?.female, PK())} Is Dead. Long Live the ${rankWord(PK().rank, CH(c.heir)?.female, PK())}!`, forced: true,
     when: () => null,
-    text: (c) => `${cname(c.dead)} has died ${CH(c.dead).deathCause}. The bells toll across ${PK().name}. Now ${cname(c.heir)} takes up the crown and the burden of the realm. Legitimacy is ${Math.round(PK().legitimacy)}.`,
+    text: (c) => `${cname(c.dead)} has died ${CH(c.dead).deathCause}. The bells toll across ${/ of /.test(PK().name) ? "the " + PK().name : PK().name}. ${eulogy(CH(c.dead), CH(c.dead).died ?? G.s.day)} Now ${cname(c.heir)} takes up the ${PK().rank === "count" || PK().rank === "duke" ? "coronet" : "crown"} and the burden of the realm. Legitimacy is ${Math.round(PK().legitimacy)}.`,
     options: [
       { t: "Hold a grand coronation", tip: "−400 gold; +15 legitimacy, +renown.", ok: () => PK().gold >= 400, fx: () => { gold(-400); legit(15); renown(40); return "Crowned beneath the vaulted nave, the new ruler is cheered through the streets."; } },
       { t: "A modest ceremony", tip: "+5 legitimacy.", fx: () => { legit(5); return "A short service, a quiet oath. There is work to be done."; } },
     ],
   },
   {
-    id: "succession_dispute", cat: "Succession", icon: "⚖", title: "A Disputed Succession", forced: true,
+    id: "comet", cat: "Omens", icon: "☄", title: "A Star with a Tail", forced: true,
+    when: () => null,
+    text: () => `Every night for a week a comet has burned low over ${cap() ? cap().name : "the realm"}, its tail stretched across half the sky. Crowds gather on the walls to stare. Some say it foretells the death of a ${PK().rank === "king" || PK().rank === "emperor" ? "king" : "great lord"}; others, a great victory. Everyone is waiting to hear what you will say.`,
+    options: [
+      { t: "Proclaim it a sign of heaven's favour", tip: "+legitimacy; the doubters may not be convinced.", fx: () => { const z = PC().traits.includes("zealous") || PC().traits.includes("charismatic"); legit(z ? 10 : 6); if (!z && rng().chance(0.35)) { happyAll(-3, 90, "Dread of the comet"); return "The heralds cry it from every cross. Half the realm believes them; the other half bolts its doors at night."; } return "From the cathedral steps you name it heaven's banner over your house. The crowd roars, and believes."; } },
+      { t: "Pay the astrologers to read it (150 gold)", tip: "−150 gold; their reading could go either way.", ok: () => PK().gold >= 150, fx: () => { gold(-150); if (rng().chance(0.65)) { renown(15); happyAll(4, 180, "A lucky star"); return "The astrologers pore over their tables for three days and declare it a lucky star for your house. The news spreads faster than the comet."; } happyAll(-2, 90, "A grim reading"); return "The astrologers find nothing good in the stars and are foolish enough to say so in public."; } },
+      { t: "Order processions and prayers (80 gold)", tip: "−80 gold; calms the people.", ok: () => PK().gold >= 80, fx: () => { gold(-80); happyAll(3, 120, "Processions against the comet"); return "Relics are carried through the streets by candlelight, and the people sleep a little easier."; } },
+    ],
+  },
+  {
+    id: "succession_dispute", who: (c) => c.rival, cat: "Succession", icon: "⚖", title: "A Disputed Succession", forced: true,
     when: () => null,
     text: (c) => `${cname(c.rival)} claims the crown is rightfully theirs and gathers supporters among the lords.`,
     options: [
@@ -166,12 +248,42 @@ export const EVENTS = [
     ],
   },
   {
-    id: "marriage_offer", cat: "Family", icon: "💍", title: "A Marriage Proposal",
+    id: "marriage_offer", who: (c) => c.cid, cat: "Family", icon: "💍", title: "A Marriage Proposal",
     when: () => { const me = PC(); if (me.spouse != null || ageOf(me) > 55) return null; const k = living().filter((x) => !x.pirate && x.id !== PK().id && relation(x.id, PK().id) > 0)[0]; if (!k) return null; const cand = G.s.chars.find((c) => c.alive && c.kingdom === k.id && c.spouse == null && c.female !== me.female && ageOf(c) >= 16 && ageOf(c) < 40 && c.id !== k.ruler); return cand ? { kid: k.id, cid: cand.id } : null; },
     text: (c) => `${kname(c.kid)} proposes a match: ${cname(c.cid)}, aged ${ageOf(CH(c.cid))}, known to be ${CH(c.cid).traits.map((t) => t).slice(0, 2).join(" and ")}. Your realm needs heirs, and an alliance of blood binds houses together.`,
     options: [
       { t: "Accept the match", tip: "You marry; relations with their realm improve greatly. Children may follow.", fx: (c) => { import("./diplomacy.js").then((m) => m.arrangeMarriage(PK().ruler, c.cid)); return "The wedding is celebrated with a week of feasting."; } },
       { t: "Decline politely", tip: "−5 relations.", fx: (c) => { remK(c.kid, PK().id, -5, "Declined a marriage", 24); return "Their envoy hides his disappointment."; } },
+    ],
+  },
+  {
+    id: "tutor", who: (c) => c.cid, cat: "Family", icon: "📜", title: "A Tutor for the Child",
+    when: () => { const ch = PC().children.map(CH).find((c) => c && c.alive && !c.tutored && ageOf(c) >= 6 && ageOf(c) <= 12); return ch ? { cid: ch.id } : null; },
+    text: (c) => { const ch = CH(c.cid); return `${ch.name} is ${ageOf(ch)}, and the household argues over ${ch.female ? "her" : "his"} schooling. Your marshal wants a wooden sword in the child's hand by Easter; the chaplain wants a psalter; your steward, who has seen the accounts, wants someone to learn to count.`; },
+    options: [
+      { t: "Arms and horsemanship", tip: "+3 martial, +2 prowess; may make the child brave.", fx: (c) => { const ch = CH(c.cid); ch.tutored = "arms"; ch.skills.mar = Math.min(20, ch.skills.mar + 3); ch.skills.prw = Math.min(20, ch.skills.prw + 2); addTrait(ch, "brave", 0.4); return `${ch.name} is put up on a pony too big for ${ch.female ? "her" : "him"} and falls off eleven times. On the twelfth ${ch.female ? "she" : "he"} stays on.`; } },
+      { t: "Letters, Latin and the law", tip: "+3 learning, +2 diplomacy; may make the child a scholar.", fx: (c) => { const ch = CH(c.cid); ch.tutored = "letters"; ch.skills.lea = Math.min(20, ch.skills.lea + 3); ch.skills.dip = Math.min(20, ch.skills.dip + 2); addTrait(ch, "scholar", 0.25); return `A tutor arrives from the cathedral school with a satchel of books and a cane. ${ch.name} learns to read in a winter.`; } },
+      { t: "The counting-house (50 gold)", tip: "−50 gold. +4 stewardship; may make the child an administrator.", ok: () => PK().gold >= 50, fx: (c) => { const ch = CH(c.cid); gold(-50); ch.tutored = "ledger"; ch.skills.ste = Math.min(20, ch.skills.ste + 4); addTrait(ch, "administrator", 0.3); return `${ch.name} spends mornings with the clerks of the exchequer, and by summer can find a missing penny in a page of figures.`; } },
+    ],
+  },
+  {
+    id: "coming_of_age", who: (c) => c.cid, cat: "Family", icon: "🗡", title: "Coming of Age",
+    when: () => { const ch = PC().children.map(CH).find((c) => c && c.alive && !c.ofAge && ageOf(c) >= 16 && ageOf(c) <= 18 && c.kingdom === PK().id); return ch ? { cid: ch.id } : null; },
+    text: (c) => { const ch = CH(c.cid); return `${ch.name} has turned ${ageOf(ch)}. ${ch.female ? "She" : "He"} is a grown ${ch.female ? "woman" : "man"} now in the eyes of the court, and the court is watching how you mark it.`; },
+    options: [
+      { t: "A feast and a tourney in their honour (150 gold)", tip: "−150 gold. +renown, the court warms to the child; +4 happiness in the capital.", ok: () => PK().gold >= 150, fx: (c) => { const ch = CH(c.cid); ch.ofAge = true; gold(-150); renown(10); ch.renown = (ch.renown || 0) + 15; for (const k2 of courtiers(PK().id)) remember(k2.id, ch.id, 10, "Feasted at their coming of age", 36); if (cap()) addMod(cap(), "happy", 4, 90, "A coming-of-age feast"); return `Three days of feasting. ${ch.name} rides in the tourney, does not disgrace ${ch.female ? "herself" : "himself"}, and dances until the candles gutter.`; } },
+      { t: "Give them a seat at the council table", tip: "They learn statecraft: +2 to their two best skills.", fx: (c) => { const ch = CH(c.cid); ch.ofAge = true; const top = Object.entries(ch.skills).sort((a, b) => b[1] - a[1]).slice(0, 2); for (const [k2] of top) ch.skills[k2] = Math.min(20, ch.skills[k2] + 2); return `${ch.name} sits at the foot of the council table, says nothing for a month, and then says something sensible.`; } },
+      { t: "A quiet blessing in the chapel", tip: "Nothing more.", fx: (c) => { CH(c.cid).ofAge = true; return "A blessing, a ring, and back to work."; } },
+    ],
+  },
+  {
+    id: "fever", who: () => PK().ruler, cat: "Family", icon: "🤒", title: "A Fever at Court",
+    when: () => { const me = PC(); return ageOf(me) >= 35 && !me.wounds && G.rng.chance(0.5) ? {} : null; },
+    text: () => `You wake soaked and shivering, and by noon you cannot stand. The court physician talks of humours; your confessor talks of your soul; your steward quietly asks where the seal is kept.`,
+    options: [
+      { t: "Send for a physician from the south (120 gold)", tip: "−120 gold. Most likely a quick recovery.", ok: () => PK().gold >= 120, fx: () => { gold(-120); const me = PC(); if (rng().chance(0.85)) return "The physician bleeds you, feeds you barley water and forbids wine. Infuriatingly, it works. You are on your feet within the week."; me.health = Math.max(0.3, me.health - 0.1); return "The fever breaks at last, but it leaves you weaker than before."; } },
+      { t: "Prayers and the relics of the chapel", tip: "+legitimacy if you recover; a risk to your health.", fx: () => { const me = PC(); if (rng().chance(0.65)) { legit(4); return "On the third night the fever breaks. The chaplain calls it a miracle, loudly, in the market square."; } me.health = Math.max(0.3, me.health - 0.15); return "You recover, slowly. Something of the fever stays in your chest on cold mornings."; } },
+      { t: "Rest, broth, and no visitors", tip: "A little risk; nothing spent.", fx: () => { const me = PC(); if (rng().chance(0.75)) return "Two weeks in bed, a great deal of broth, and you are yourself again."; me.health = Math.max(0.3, me.health - 0.1); return "It takes a month to shake off, and longer to stop coughing."; } },
     ],
   },
   /* ---------------- Military ---------------- */
@@ -207,10 +319,10 @@ export const EVENTS = [
   },
   {
     id: "fortress_supplies", cat: "Military", icon: "🏰", title: "A Fortress Asks for Supplies",
-    when: () => { const st = mine().find((s) => s.type === "castle" && s.stock.food < s.pop * 0.1); return st ? { sid: st.id } : null; },
+    when: () => { const st = mine().find((s) => s.type === "castle" && s.id !== PK().capital && s.stock.food < s.pop * 0.1); return st ? { sid: st.id } : null; },
     text: (c) => `The castellan of ${ST(c.sid).name} writes: "Our cellars hold barely a month of bread. If the enemy comes, we cannot endure a siege."`,
     options: [
-      { t: "Send grain from the capital", tip: "Moves food from your capital to the fortress.", ok: () => cap() && cap().stock.food > 100, fx: (c) => { const t = Math.min(cap().stock.food * 0.3, 400); cap().stock.food -= t; ST(c.sid).stock.food += t; return `${Math.round(t)} measures of grain arrive by wagon.`; } },
+      { t: "Send grain from your fullest granary", tip: "Moves food from your best-stocked town to the fortress.", ok: (c) => !!granary(c), fx: (c) => { const src = granary(c); const t = Math.min(src.stock.food * 0.3, 400); src.stock.food -= t; ST(c.sid).stock.food += t; return `${Math.round(t)} measures of grain arrive by wagon from ${src.name}.`; } },
       { t: "Buy food locally", tip: "−120 gold: +250 food at the fortress.", ok: () => PK().gold >= 120, fx: (c) => { gold(-120); ST(c.sid).stock.food += 250; return "The castellan buys up every sack in the valley."; } },
       { t: "Ignore it", tip: "Nothing happens now.", fx: () => "The castellan's next letter is shorter." },
     ],

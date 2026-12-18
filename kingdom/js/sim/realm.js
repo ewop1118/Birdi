@@ -2,6 +2,7 @@
    Ruling a realm: laws, taxes, the council, governors, granting and revoking land, the demesne
    limit, authority and legitimacy, noble factions and their ultimatums, civil wars, peasant
    revolts, succession (with disputes) and titles: from count to duke, king and emperor. */
+import { eulogy } from "./bynames.js";
 import { LAWS, COUNCIL, BUILDINGS } from "../data/defs.js";
 import { clamp, dist } from "../core/util.js";
 import { G, K, ST, CH, ctrl, isPlayer, chron, notify, cname, kname, ownedBy, ageOf, rulerTitle, living, emit } from "./state.js";
@@ -250,6 +251,9 @@ export function processDeaths() {
 }
 function succeed(k, dead) {
   const s = G.s;
+  // the line of rulers: who reigned, for how long, what they were called, and how it ended
+  (k.line = k.line || []).push({ name: dead.name, dynasty: dead.dynasty, byname: dead.byname || null, from: dead.reignFrom ?? null, to: s.day, how: dead.deathCause || "", deeds: dead.deeds || null });
+  if (k.line.length > 24) k.line.shift();
   const H = heirs(k.id);
   const heir = H[0];
   if (!heir) {
@@ -270,6 +274,7 @@ function succeed(k, dead) {
   // armies the old ruler led need a new commander
   for (const a of s.armies) if (a.commander === dead.id) a.commander = heir.id && !minor ? heir.id : null;
   if (k.isPlayer) {
+    chron(eulogy(dead, dead.died ?? s.day), "annals", [k.id]);
     s.events.forced = s.events.forced || { id: "succession", ctx: { kid: k.id, dead: dead.id, heir: heir.id } };
     emit("succession");
   }

@@ -6,14 +6,17 @@
    winter, day and night with lit windows, weather, borders and map modes. Also: strategy camera
    (pan, rotate, zoom, glide to), picking and DOM labels. */
 import * as THREE from "three";
-import { G, K, ST, ctrl, hostile, seasonIdx, on } from "../sim/state.js";
+import { G, K, ST, ctrl, hostile, seasonIdx, on, inWar } from "../sim/state.js";
+import { audio } from "../core/audio.js";
 import { W, H, idx, B as BI, elev } from "../world/worldgen.js";
 import { buildTerrain, paintOverlay, meshHeight, updateFog } from "./terrain.js";
 import { buildSky, buildWater, buildClouds, buildWeather } from "./env.js";
-import { buildTown, buildShip, buildArmy, buildCamp, buildPOI, buildCaravan, treeGeo, treeGeoLow } from "./models.js";
+import { buildTown, buildShip, buildArmy, buildCamp, buildPOI, buildCaravan, buildProcession, buildFestival, treeGeo, treeGeoLow, seasonalLeaves } from "./models.js";
 import { knownSettlement } from "../sim/explore.js";
 import { bandOf } from "../sim/poi.js";
 import { Life } from "./life.js";
+import { Rainbow, Comet } from "./rainbow.js";
+import { Mesher } from "./mesher.js";
 import { Q as profile, Governor, noiseTexture } from "./quality.js";
 import { buildRoads, buildRiverMesh, buildBridges, buildLakes } from "./landscape.js";
 import { roadNetwork, riverNetwork } from "./network.js";
@@ -118,15 +121,17 @@ export class World3D {
     this.shipMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 });
     this.treeMat = snowPatch(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
     const sway = this.treeMat.onBeforeCompile;
+    this.leafU = { value: new THREE.Vector3(0, 0, 0) };
     this.treeMat.onBeforeCompile = (sh) => {
       sway(sh);
+      seasonalLeaves(sh, this.leafU);
       sh.uniforms.uTime = this.shared.uTime;
       sh.uniforms.uFog = this.shared.uFog; sh.uniforms.uMapSize = this.shared.uMapSize;
       // trees stand only on explored land: elsewhere they collapse to nothing in the vertex shader
       sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime; uniform sampler2D uFog; uniform vec2 uMapSize;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 ip = instanceMatrix * vec4(0.0,0.0,0.0,1.0); float sw = sin(uTime*1.3 + ip.x*0.7 + ip.z*0.5) * 0.04 * position.y; transformed.x += sw; transformed.z += sw*0.6; transformed *= smoothstep(0.45, 0.6, texture2D(uFog, ip.xz / uMapSize).r);");
     };
     this.campMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
-    this.ringMat = new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, opacity: 0.85, depthWrite: false });
+    this.ringMat = new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, opacity: 0.7, depthWrite: false, depthTest: false });
     this.pathMat = new THREE.LineDashedMaterial({ color: 0xffe9a0, dashSize: 0.4, gapSize: 0.25, transparent: true, opacity: 0.9, depthTest: false });
     this.smokeTex = makeSmokeTexture();
   }
@@ -182,6 +187,8 @@ export class World3D {
     this.scene.add(this.clouds.mesh);
     this.weather = buildWeather({ count: Q.weather });
     this.scene.add(this.weather.group);
+    this.rainbow = new Rainbow(this.scene);
+    this.comet = new Comet(this.scene);
     this._buildTrees();
     this._buildRing();
     this.setMapMode(this.mapMode);
@@ -192,7 +199,7 @@ export class World3D {
   /* Roads, rivers and bridges as smoothed ribbons following the generated network. */
   _buildLandscape() {
     const world = G.world;
-    const sh = { uFog: this.shared.uFog, uMapSize: this.shared.uMapSize, uNoise: { value: noiseTexture() }, uTime: this.shared.uTime, uNight: this.shared.uNight };
+    const sh = { uFog: this.shared.uFog, uMapSize: this.shared.uMapSize, uNoise: { value: noiseTexture() }, uTime: this.shared.uTime, uNight: this.shared.uNight, uSnow: this.shared.uSnow, uWet: this.T.uniforms.uWet };
     this.rivers = buildRiverMesh(world, this.T, this.riverChains, this.townSpots, sh);
     this.scene.add(this.rivers.mesh);
     const lakes = buildLakes(world, this.T, sh);
@@ -222,10 +229,13 @@ export class World3D {
     const P = buildProps(world, this.T, { roadNet: this.roadNet, rivers: this.riverChains, spots: this.townSpots, towns: this._towns, density: Q.props ?? 0.75, lakeY: (L) => elev(L.level) - 0.035 });
     const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
     mat.onBeforeCompile = (c) => {
-      c.uniforms.uFog = this.shared.uFog; c.uniforms.uMapSize = this.shared.uMapSize; c.uniforms.uNight = this.shared.uNight;
-      c.vertexShader = c.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW;").replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvPW = (modelMatrix * vec4(transformed, 1.0)).xz;");
-      c.fragmentShader = c.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW; uniform sampler2D uFog; uniform vec2 uMapSize; uniform float uNight;")
-        .replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (texture2D(uFog, vPW / uMapSize).r < 0.5) discard;")
+      c.uniforms.uFog = this.shared.uFog; c.uniforms.uMapSize = this.shared.uMapSize; c.uniforms.uNight = this.shared.uNight; c.uniforms.uSnow = this.shared.uSnow; c.uniforms.uSeason = this.T.uniforms.uSeason;
+      c.vertexShader = c.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW; varying float vUpN;").replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvPW = (modelMatrix * vec4(transformed, 1.0)).xz;")
+        .replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\nvUpN = normalize(mat3(modelMatrix) * objectNormal).y;");
+      // in winter snow lies on every upturned face, and the lily pads are gone under the ice
+      c.fragmentShader = c.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW; varying float vUpN; uniform sampler2D uFog; uniform vec2 uMapSize; uniform float uNight; uniform float uSnow; uniform vec2 uSeason;")
+        .replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (texture2D(uFog, vPW / uMapSize).r < 0.5) discard;\nif (uSnow > 0.6 && all(lessThan(abs(vColor.rgb - vec3(0.0782, 0.1946, 0.0356)), vec3(0.004)))) discard;")
+        .replace("#include <color_fragment>", "#include <color_fragment>\n{ float lf = clamp((diffuseColor.g - max(diffuseColor.r, diffuseColor.b)) * 9.0, 0.0, 1.0); float lum = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)); float hv = fract(sin(dot(floor(vPW * 3.0), vec2(12.9898, 78.233))) * 43758.5); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(lum * (1.6 + hv * 0.6), lum * (1.15 - hv * 0.35), lum * 0.35), lf * uSeason.x * 0.85); }\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.94, 0.97), uSnow * smoothstep(0.35, 0.8, vUpN) * 0.8);")
         .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\nif (vColor.r > 0.99 && vColor.g > 0.6 && vColor.g < 0.76 && vColor.b < 0.2) totalEmissiveRadiance += vec3(1.0, 0.75, 0.35) * (0.15 + uNight * 1.6);");
     };
     this.props = P.chunks.map((c) => {
@@ -248,6 +258,39 @@ export class World3D {
       this.scene.add(f);
       return f;
     });
+  }
+  /* What the camera is looking at, for the ambient sound: the nearest known town and its kind,
+     how much sea, forest and river is around, the hour, the weather and whether we are at war. */
+  _audioScene() {
+    const s = G.s, w = G.world, sc = audio.scene, cx = this.cam.x, cz = this.cam.z;
+    let best = null, bd = 1e9;
+    for (const st of s.settlements) {
+      const sp = this.townSpots[st.id]; if (!sp || !knownSettlement(st)) continue;
+      const d = Math.max(0, Math.hypot(sp.x - cx, sp.y - cz) - sp.r);
+      if (d < bd) { bd = d; best = st; }
+    }
+    sc.mode = "map";
+    sc.town = best && bd < 7 ? (best.type === "village" ? "village" : best.type === "castle" ? "castle" : "city") : null;
+    sc.near = bd;
+    sc.fest = best && bd < 7 && (s.fests || []).some((f) => f.sid === best.id && f.rich) ? 1 : 0;
+    sc.size = best ? Math.min(1, 0.25 + best.pop / 5000) * (best.occ != null ? 0.5 : 1) : 0;
+    sc.coastal = best && bd < 5 && best.coastal ? 1 : 0;
+    sc.smithy = best && best.b.some((b) => b.t === "blacksmith" || b.t === "armorer" || b.t === "foundry");
+    let sea = 0, forest = 0, river = 0, n = 0;
+    for (let dy = -6; dy <= 6; dy += 2) for (let dx = -6; dx <= 6; dx += 2) {
+      const x = Math.floor(cx + dx), y = Math.floor(cz + dy);
+      if (x < 0 || y < 0 || x >= W || y >= H) continue;
+      const i = idx(x, y); n++;
+      if (w.h[i] <= 0) sea++;
+      const b = w.biome[i]; if (b === BI.FOREST || b === BI.PINE) forest++;
+      if (w.river[i] && Math.abs(dx) <= 2 && Math.abs(dy) <= 2) river++;
+    }
+    sc.sea = n ? sea / n : 0; sc.forest = n ? forest / n : 0; sc.river = Math.min(1, river / 3);
+    sc.height = this.cam.dist;
+    sc.night = this.night || 0;
+    sc.weather = s.weather.type; sc.wind = s.weather.wind || 0.3;
+    sc.season = seasonIdx(s.day);
+    sc.war = inWar(s.player.kid) ? 1 : 0;
   }
   _updateProps(dt) {
     if (!this.props) return;
@@ -272,6 +315,7 @@ export class World3D {
   }
   clearWorld() {
     if (this.life) { this.life.dispose(); this.life = null; }
+    this._bfKey = null; this._bfMesh = null;
     for (const o of [...this.scene.children]) if (o !== this.hemi && o !== this.sun && o !== this.sun.target && o !== this.fill) { this.scene.remove(o); disposeDeep(o); }
     for (const m of Object.values(this.objects)) if (m instanceof Map) m.clear();
     this.objects.effects = [];
@@ -355,9 +399,8 @@ export class World3D {
       const k = mesh.userData.kind;
       mesh.userData.base.forEach((c, i) => {
         if (k === "oak" || k === "birch" || k === "bush") {
-          if (si === 2) col.setRGB(1.5 + c * 2, 1.0 + c, 0.55); // autumn gold and rust
-          else if (si === 3) col.setRGB(0.85, 0.8, 0.75);
-          else if (si === 0) col.setRGB(1.05 + c, 1.15 + c, 0.95);
+          // autumn and winter colours come from the leaf shader (seasonalLeaves); spring is fresher
+          if (si === 0) col.setRGB(1.05 + c, 1.15 + c, 0.95);
           else col.setRGB(1 + c, 1 + c * 0.5, 1 - c * 0.3);
         } else col.setRGB(1 + c, 1 + c * 0.5, 1 - c * 0.3);
         mesh.setColorAt(i, col);
@@ -409,7 +452,7 @@ export class World3D {
     }
   }
   _buildRing() {
-    const g = new THREE.RingGeometry(0.55, 0.68, 40);
+    const g = new THREE.RingGeometry(0.59, 0.68, 48);
     g.rotateX(-Math.PI / 2);
     this.ring = new THREE.Mesh(g, this.ringMat);
     this.ring.visible = false;
@@ -425,8 +468,10 @@ export class World3D {
      only when it changes state); all caravans share two instanced meshes. */
   _buildSiteObjects() {
     this.objects.pois = new Map();
-    const mk = (peddler) => { const m = new THREE.InstancedMesh(buildCaravan(peddler), this.figMat, 48); m.count = 0; m.castShadow = !!this.Q.shadow; m.frustumCulled = false; this.scene.add(m); return m; };
-    this.cvMesh = { caravan: mk(false), peddler: mk(true) };
+    const mk = (geo, n = 48) => { const m = new THREE.InstancedMesh(geo, this.figMat, n); m.count = 0; m.castShadow = !!this.Q.shadow; m.frustumCulled = false; this.scene.add(m); return m; };
+    this.cvMesh = { caravan: mk(buildCaravan(false)), peddler: mk(buildCaravan(true)), procession: mk(buildProcession(false), 4), envoy: mk(buildProcession(true), 4) };
+    this.cvCap = { caravan: 48, peddler: 48, procession: 4, envoy: 4 };
+    this.festive = new Map();
     this.cvPos = new Map();
     this._dummy = new THREE.Object3D();
   }
@@ -463,13 +508,103 @@ export class World3D {
     for (const [id, o] of this.objects.pois) if (!seen.has(id)) { this._dropPOI(o); this.objects.pois.delete(id); }
   }
   _dropPOI(o) { this.scene.remove(o); disposeDeep(o, true); if (o.userData.fire) o.userData.fire.material.dispose(); }
+  /* A town keeping its feast is hung with bunting, a bonfire burns in its square and foreign ships
+     ride at its quay: added to the detailed town model while it lasts, dropped when it ends. */
+  /* Where a great battle was fought, the dead lie under fresh mounds and rough crosses for a few
+     years, until the grass takes them back. One merged mesh for all of them, rebuilt when the list changes. */
+  _syncBattlefields() {
+    const s = G.s, ex = G.explored;
+    const list = (s.battles || []).filter((b) => s.day - b.day < 1080 && b.dead >= 120 && (!ex || ex[idx(Math.floor(b.x), Math.floor(b.y))]));
+    const key = list.map((b) => b.day + ":" + Math.floor((s.day - b.day) / 180)).join("|");
+    if (key === this._bfKey) return;
+    this._bfKey = key;
+    if (this._bfMesh) { this.scene.remove(this._bfMesh); this._bfMesh.geometry.dispose(); this._bfMesh = null; }
+    if (!list.length) return;
+    const m = new Mesher();
+    for (const b of list) {
+      const rng = new RNG(b.day * 7 + Math.floor(b.x * 13 + b.y)), age = (s.day - b.day) / 1080;
+      const earth = new THREE.Color(0x6a5034).lerp(new THREE.Color(0x5a7a3a), age).getHex();
+      const n = Math.min(9, 2 + Math.floor(b.dead / 250));
+      for (let i = 0; i < n; i++) {
+        const a = rng.range(0, 6.28), r = rng.range(0.15, 0.9), x = b.x + Math.cos(a) * r, z = b.y + Math.sin(a) * r;
+        const y = Math.max(0, this.groundAt(x, z));
+        if (y <= 0.001) continue; // not in the water
+        m.sphere(x, y - 0.03, z, 0.15, earth, 7, 0.3);
+        if (rng.chance(0.7)) m.box(x, y, z - 0.1, 0.022, 0.24, 0.022, 0x5a4028).box(x, y + 0.15, z - 0.1, 0.12, 0.022, 0.022, 0x5a4028);
+      }
+      // a broken banner and a few spears left standing in the field
+      const y0 = Math.max(0, this.groundAt(b.x, b.y));
+      if (y0 > 0.001) {
+        m.box(b.x + 0.3, y0, b.y - 0.25, 0.025, 0.5, 0.025, 0x3a2a1a, 0.4);
+        m.box(b.x + 0.39, y0 + 0.34, b.y - 0.25, 0.17, 0.13, 0.01, age < 0.5 ? new THREE.Color(K(b.loser)?.color || "#888").getHex() : 0x7a7060, 0.4);
+        for (let k = 0; k < 4; k++) m.box(b.x - 0.35 + k * 0.12, y0, b.y + 0.3, 0.016, 0.3, 0.016, 0x4a3a28, rng.range(-0.3, 0.3));
+      }
+    }
+    if (!m.count) return;
+    this._bfMesh = new THREE.Mesh(m.build(), this.townMat);
+    this._bfMesh.receiveShadow = true;
+    this.scene.add(this._bfMesh);
+  }
+  _syncFestive() {
+    const s = G.s, want = new Map();
+    for (const f of s.fests || []) want.set(f.sid, { f, ships: [] });
+    for (const v of s.visits || []) { const w = want.get(v.sid) || { f: null, ships: [] }; w.ships.push(v); want.set(v.sid, w); }
+    for (const [sid, e] of this.festive) {
+      const t = this.objects.towns.get(sid), w = want.get(sid);
+      const key = w ? (w.f ? w.f.kind + w.f.rich : "") + "|" + w.ships.map((v) => v.kid).join(",") : null;
+      if (!w || !t || t.userData.near !== e.inner || e.key !== key) { e.inner.remove(e.grp); disposeDeep(e.grp, true); if (e.fire) e.fire.material.dispose(); this.festive.delete(sid); }
+    }
+    for (const [sid, w] of want) {
+      if (this.festive.has(sid)) continue;
+      const t = this.objects.towns.get(sid);
+      const u = t && t.userData;
+      if (!u || !u.near || !u.plan) continue; // decorated once the camera comes close enough to build the town
+      const key = (w.f ? w.f.kind + w.f.rich : "") + "|" + w.ships.map((v) => v.kid).join(",");
+      const grp = new THREE.Group(), half = u.plan.size / 2;
+      const cx = u.plan.grid.cx - half + 0.5, cz = u.plan.grid.cy - half + 0.5;
+      let fire = null;
+      if (w.f && w.f.rich) {
+        const b = buildFestival(w.f.kind, cx, cz, sid);
+        const m = new THREE.Mesh(b.geo, this.townMat); m.castShadow = !!this.Q.shadow; grp.add(m);
+        if (b.glow) grp.add(new THREE.Mesh(b.glow, this.glowMat));
+        if (b.fire) {
+          fire = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color: 0xffa040, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+          fire.position.set(b.fire.x, 0.2, b.fire.z); fire.scale.setScalar(0.7); grp.add(fire);
+        }
+      }
+      // visiting ships tie up beside the town's own
+      const spot = this.townSpots[sid];
+      w.ships.forEach((v, i) => {
+        const mo = u.plan.moor[(i + 2) % Math.max(1, u.plan.moor.length)];
+        if (!mo) return;
+        const ship = this._shipMesh("cog", v.kid);
+        ship.scale.setScalar(0.65 / TILE * 0.45);
+        // ride further out into the water than the town's own ships
+        const wd = u.plan.grid.waterDir, out = 1.3 + i * 0.6, side = 1.1 * (i % 2 ? -1 : 1);
+        const ox = wd === "E" ? out : wd === "W" ? -out : side, oz = wd === "S" ? out : wd === "N" ? -out : side;
+        ship.position.set(mo.x + (wd === "E" || wd === "W" ? ox : side), -spot.h / TILE + 0.05 / TILE, mo.z + (wd === "N" || wd === "S" ? oz : side));
+        ship.rotation.y = mo.ry + 0.3;
+        ship.userData.bob = Math.random() * 6;
+        grp.add(ship);
+      });
+      u.near.add(grp);
+      this.festive.set(sid, { grp, inner: u.near, fire, key, ships: grp.children.filter((c) => c.isGroup) });
+    }
+  }
+  _updateFestive(dt) {
+    for (const e of this.festive.values()) {
+      if (e.fire) { const k = 0.6 + Math.sin(this.time * 9) * 0.08 + Math.sin(this.time * 23) * 0.05; e.fire.scale.setScalar(k); e.fire.material.opacity = 0.55 + (this.night || 0) * 0.45; }
+      for (const sh of e.ships) sh.rotation.x = Math.sin(this.time * 1.2 + sh.userData.bob) * 0.04;
+    }
+    void dt;
+  }
   _updateCaravans(dt) {
-    const list = G.s.caravans || [], d = this._dummy, n = { caravan: 0, peddler: 0 };
+    const list = G.s.caravans || [], d = this._dummy, n = { caravan: 0, peddler: 0, procession: 0, envoy: 0 };
     const live = new Set();
     for (const c of list) {
       if (!c.seen) continue;
-      const kind = c.kind === "peddler" ? "peddler" : "caravan", m = this.cvMesh[kind];
-      if (n[kind] >= 48) continue;
+      const kind = this.cvMesh[c.kind] ? c.kind : "caravan", m = this.cvMesh[kind];
+      if (n[kind] >= this.cvCap[kind]) continue;
       live.add(c.id);
       let u = this.cvPos.get(c.id);
       if (!u) this.cvPos.set(c.id, (u = { x: c.x, z: c.y, face: 0 }));
@@ -502,7 +637,7 @@ export class World3D {
     this._syncCamps();
   }
   townKey(st) {
-    return st.b.map((b) => b.t + b.x + "," + b.y + ":" + b.lvl + (b.prog ? "p" + Math.ceil((1 - b.prog / Math.max(1, b.total || 1)) * 3) : "")).join("|") + "|" + ctrl(st) + "|" + seasonIdx(G.s.day);
+    return st.b.map((b) => b.t + b.x + "," + b.y + ":" + b.lvl + (b.prog ? "p" + Math.ceil((1 - b.prog / Math.max(1, b.total || 1)) * 3) : "")).join("|") + "|" + ctrl(st) + "|" + seasonIdx(G.s.day) + "|" + Math.round((st.prosperity || 50) / 20) + (K(ctrl(st))?.capital === st.id ? "C" : "") + (st.occ != null ? "O" : "");
   }
   _syncTowns(force) {
     const s = G.s;
@@ -527,11 +662,20 @@ export class World3D {
     grp.userData = { sid: st.id, mills: [], lod: null, near: null, far: null };
     return grp;
   }
+  /* what a town plan needs to know about its place in the realm: is it the seat of a crown, and
+     how great is that crown (more banners round a mighty capital's square) */
+  _townOpts(st) {
+    const k = K(ctrl(st));
+    const capital = !!k && k.capital === st.id;
+    let power = 0;
+    if (capital) for (const o of G.s.settlements) if (ctrl(o) === k.id) power++;
+    return { season: seasonIdx(G.s.day), capital, minor: !!(k && k.minor), power };
+  }
   _townNear(grp) {
     if (grp.userData.near) return grp.userData.near;
     const st = G.s.settlements[grp.userData.sid];
     const spot = this.townSpots[st.id];
-    const t = buildTown(st, { season: seasonIdx(G.s.day) });
+    const t = buildTown(st, this._townOpts(st));
     const inner = new THREE.Group();
     inner.scale.setScalar(TILE);
     grp.add(inner);
@@ -570,6 +714,8 @@ export class World3D {
       (grp.userData.ships = grp.userData.ships || []).push(ship);
     }
     grp.userData.near = inner;
+    grp.userData.plan = { grid: t.grid, moor: t.moor, size: t.size };
+    this._festDirty = true;
     return inner;
   }
   /* The distant version of a town: one simplified mesh plus its windows, built when first needed. */
@@ -577,7 +723,7 @@ export class World3D {
     const u = grp.userData;
     if (u.far) return u.far;
     const st = G.s.settlements[u.sid];
-    const t = buildTown(st, { season: seasonIdx(G.s.day), lod: true, ground: false });
+    const t = buildTown(st, { ...this._townOpts(st), lod: true, ground: false });
     const far = new THREE.Group();
     far.scale.setScalar(TILE);
     if (t.geo) far.add(new THREE.Mesh(t.geo, this.townMat));
@@ -742,8 +888,12 @@ export class World3D {
     if (this._frameN % 10 === 0) { this._syncArmies(); this._syncFleets(); this._syncCamps(); this._syncPOIs(); }
     if (G.exploreDirty && this._frameN % 4 === 0) { G.exploreDirty = false; updateFog(this.T, G.explored); this._lodDirty = true; }
     this._updateCaravans(dt);
+    if (this._festDirty || this._frameN % 30 === 7) { this._festDirty = false; this._syncFestive(); }
+    if (this._frameN % 120 === 41 || (G.s.battles || []).at(-1)?.day !== this._bfN) { this._bfN = (G.s.battles || []).at(-1)?.day; this._syncBattlefields(); }
+    this._updateFestive(dt);
     if (this.life) this.life.update(dt);
     this._updateProps(dt);
+    if (this._frameN % 15 === 0) this._audioScene();
     if (this._frameN % 6 === 1 || this._lodDirty) { this._lodDirty = false; this._updateLod(); }
     // armies glide towards their simulated positions
     for (const o of this.objects.armies.values()) {
@@ -844,18 +994,21 @@ export class World3D {
       c.left = -span; c.right = span; c.top = span; c.bottom = -span; c.near = 10; c.far = 260;
       c.updateProjectionMatrix();
     }
-    const sunCol = new THREE.Color().setRGB(1, 0.94 - dusk * 0.25, 0.85 - dusk * 0.45);
+    // the hours have their own colours: a cool, misty first light and a long golden afternoon
+    const golden = clamp(1 - Math.abs(this.tod - 0.69) / 0.11, 0, 1) * (1 - night) * (1 - storm);
+    const morning = clamp(1 - Math.abs(this.tod - 0.3) / 0.07, 0, 1) * (1 - storm);
+    const sunCol = new THREE.Color().setRGB(1, 0.94 - dusk * 0.25 - golden * 0.14, 0.85 - dusk * 0.45 - golden * 0.3);
     const moonCol = new THREE.Color(0.55, 0.65, 0.9);
     this.sun.color.copy(sunCol).lerp(moonCol, night);
     this.sun.intensity = (2.6 * (1 - night) + 1.05 * night) * (1 - st * 0.4) + this.weather.flash * 4;
     this.hemi.intensity = (0.62 * (1 - night) + 0.46 * night) * (1 - st * 0.15) + this.weather.flash * 1.5;
-    this.hemi.color.setRGB(0.75 - night * 0.35, 0.84 - night * 0.32, 1.0 - night * 0.15);
+    this.hemi.color.setRGB(0.75 - night * 0.35, 0.84 - night * 0.32, 1.0 - night * 0.15).lerp(new THREE.Color(0.98, 0.8, 0.6), golden * 0.4).lerp(new THREE.Color(0.72, 0.82, 1.0), morning * 0.3);
     this.fill.position.copy(t).add(new THREE.Vector3(-sunDir.x, 0.6, -sunDir.z).multiplyScalar(50));
     this.fill.target = this.sun.target;
     // fog follows weather and zoom
-    const fogCol = new THREE.Color(0.62, 0.72, 0.82).lerp(new THREE.Color(0.95, 0.66, 0.45), dusk * 0.5).lerp(new THREE.Color(0.10, 0.14, 0.24), night).lerp(new THREE.Color(0.5, 0.53, 0.57).multiplyScalar(1 - night * 0.7), st * 0.5);
+    const fogCol = new THREE.Color(0.62, 0.72, 0.82).lerp(new THREE.Color(0.86, 0.88, 0.9), morning * 0.6).lerp(new THREE.Color(0.95, 0.72, 0.5), golden * 0.35).lerp(new THREE.Color(0.95, 0.66, 0.45), dusk * 0.5).lerp(new THREE.Color(0.10, 0.14, 0.24), night).lerp(new THREE.Color(0.5, 0.53, 0.57).multiplyScalar(1 - night * 0.7), st * 0.5);
     this.scene.fog.color.copy(fogCol);
-    const fogD = (wt === "fog" ? 0.017 : wt === "storm" ? 0.009 : wt === "rain" || wt === "snow" ? 0.0065 : 0.0032) * (60 / Math.max(25, this.cam.dist)) ** 0.5;
+    const fogD = (wt === "fog" ? 0.017 : wt === "storm" ? 0.009 : wt === "rain" || wt === "snow" ? 0.0065 : 0.0032 * (1 + morning * 1.4)) * (60 / Math.max(25, this.cam.dist)) ** 0.5;
     this.scene.fog.density += (fogD - this.scene.fog.density) * Math.min(1, dt * 0.8);
     // water
     const wu = this.water.u;
@@ -874,12 +1027,24 @@ export class World3D {
     const snowT = seasonIdx(s.day) === 3 ? (wt === "snow" ? 1 : 0.75) : 0;
     this.shared.uSnow.value += (snowT - this.shared.uSnow.value) * Math.min(1, dt * 0.3);
     this.T.uniforms.uSnow.value = this.shared.uSnow.value;
+    // the ground soaks up quickly in the rain and dries slowly after it
+    const wetT = (wt === "rain" || wt === "storm") ? (s.weather.intensity || 0.8) : 0, wu2 = this.T.uniforms.uWet;
+    wu2.value += (wetT - wu2.value) * Math.min(1, dt * (wetT > wu2.value ? 0.25 : 0.04));
     this._seasonTrees(seasonIdx(s.day));
+    // the grass turns with the year: autumn gold creeps in from late summer, spring green fades into summer
+    const dy = ((s.day % 360) + 360) % 360;
+    const aut = dy >= 270 ? 0 : clamp((dy - 165) / 45, 0, 1), spr = dy < 90 ? 1 - dy / 110 : 0;
+    // leaves turn through the autumn and fall by midwinter
+    this.leafU.value.set(dy >= 270 ? 0 : clamp((dy - 190) / 50, 0, 1), dy >= 270 ? clamp((dy - 262) / 18, 0, 1) : 0, clamp(1 - Math.abs(dy - 45) / 25, 0, 1));
+    const su = this.T.uniforms.uSeason.value;
+    su.x += (aut - su.x) * Math.min(1, dt * 0.5); su.y += (spr - su.y) * Math.min(1, dt * 0.5);
     // windows glow at night
     const glow = clamp(night * 1.4 + dusk * 0.4, 0, 1);
     this.winMat.color.setRGB(0.23 + glow * 0.9, 0.16 + glow * 0.62, 0.1 + glow * 0.25);
-    this.renderer.toneMappingExposure = 1.05 + night * 0.25;
+    this.renderer.toneMappingExposure = 1.05 + night * 0.25 + golden * 0.04;
     this.weather.update(dt, wt, new THREE.Vector3(this.cam.x, 0, this.cam.z), (s.weather.intensity || 0.8) * (this.cam.dist < 80 ? 1 : 0.3), s.weather.wind || 0);
+    this.comet.update(!!(s.comet && s.comet.until > s.day), night, this.time, this.camera);
+    this.rainbow.update(dt, wt, (1 - night) * (1 - dusk * 0.5), this.camera, t, this.cam.dist, sunDir);
     this.night = night;
     this.shared.uNight.value = night;
   }
@@ -889,6 +1054,12 @@ export class World3D {
     const c = this.cam;
     const k = 1 - Math.exp(-dt * 7);
     c.x += (c.tx - c.x) * k; c.z += (c.tz - c.z) * k; c.dist += (c.tdist - c.dist) * k; c.yaw += (c.tyaw - c.yaw) * k;
+    // a long journey across the map rises into an arc, so the land is seen passing below
+    // instead of a low skim; the rise eases in and out as the camera sets off and arrives
+    const rem = Math.hypot(c.tx - c.x, c.tz - c.z);
+    const arcT = rem > 10 ? Math.min(70, (rem - 10) * 0.45) : 0;
+    c.arc = (c.arc || 0) + (arcT - (c.arc || 0)) * (1 - Math.exp(-dt * 3));
+    const dist = Math.min(230, c.dist + c.arc);
     if (this._keys) {
       const sp = c.dist * 0.9 * dt;
       const fx = Math.sin(c.yaw), fz = Math.cos(c.yaw);
@@ -900,18 +1071,18 @@ export class World3D {
       if (this._keys.has("e")) c.tyaw -= dt * 1.2;
     }
     c.tx = clamp(c.tx, -10, W + 10); c.tz = clamp(c.tz, -10, H + 10);
-    const pitch = 0.62 + clamp((c.dist - 6) / 140, 0, 1) * 0.68;
+    const pitch = 0.62 + clamp((dist - 6) / 140, 0, 1) * 0.68;
     const ground = Math.max(0, meshHeight(this.T, c.x, c.z));
     const tgt = new THREE.Vector3(c.x, ground, c.z);
-    this.camera.position.set(c.x + Math.sin(c.yaw) * Math.cos(pitch) * c.dist, ground + Math.sin(pitch) * c.dist, c.z + Math.cos(c.yaw) * Math.cos(pitch) * c.dist);
+    this.camera.position.set(c.x + Math.sin(c.yaw) * Math.cos(pitch) * dist, ground + Math.sin(pitch) * dist, c.z + Math.cos(c.yaw) * Math.cos(pitch) * dist);
     const under = meshHeight(this.T, this.camera.position.x, this.camera.position.z);
     if (this.camera.position.y < under + 1) this.camera.position.y = under + 1;
     this.camera.lookAt(tgt);
   }
   /* true when the camera has come to rest (used to idle the frame rate) */
-  settled() { const c = this.cam; return Math.abs(c.tx - c.x) + Math.abs(c.tz - c.z) + Math.abs(c.tdist - c.dist) + Math.abs(c.tyaw - c.yaw) < 0.01 && !(this._keys && this._keys.size); }
+  settled() { const c = this.cam; return Math.abs(c.tx - c.x) + Math.abs(c.tz - c.z) + Math.abs(c.tdist - c.dist) + Math.abs(c.tyaw - c.yaw) + (c.arc || 0) < 0.01 && !(this._keys && this._keys.size); }
   lookAt(x, z, dist = null) { this.cam.tx = x; this.cam.tz = z; if (dist != null) this.cam.tdist = dist; }
-  jumpTo(x, z, dist = null) { this.lookAt(x, z, dist); this.cam.x = x; this.cam.z = z; if (dist != null) this.cam.dist = dist; }
+  jumpTo(x, z, dist = null) { this.lookAt(x, z, dist); this.cam.x = x; this.cam.z = z; if (dist != null) this.cam.dist = dist; this.cam.arc = 0; }
 
   /* ---------------- input & picking ---------------- */
   _bindInput() {
@@ -949,7 +1120,26 @@ export class World3D {
       }
       if (!pointers.size) drag = null;
     });
-    el.addEventListener("wheel", (e) => { e.preventDefault(); this.cam.tdist = clamp(this.cam.tdist * Math.pow(1.0015, e.deltaY), 4, 230); }, { passive: false });
+    el.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const c = this.cam, d0 = c.tdist;
+      c.tdist = clamp(c.tdist * Math.pow(1.0015, e.deltaY), 4, 230);
+      // zoom towards the point under the cursor, so a town can be zoomed into directly
+      if (c.tdist < d0 && this.T) {
+        const now = performance.now();
+        if (!this._wheelHit || now - this._wheelHit.t > 120) { const p = this.pick(e.clientX, e.clientY); this._wheelHit = p ? { t: now, x: p.x, z: p.z } : { t: now }; }
+        const h = this._wheelHit;
+        if (h.x != null) { const f = 1 - c.tdist / d0; c.tx += (h.x - c.tx) * f; c.tz += (h.z - c.tz) * f; }
+      }
+    }, { passive: false });
+    // double-click: swoop down onto a town (or any spot) to see its streets
+    el.addEventListener("dblclick", (e) => {
+      const p = this.T && this.pick(e.clientX, e.clientY);
+      if (!p) return;
+      const st = p.obj && p.obj.type === "settlement" ? G.s.settlements[p.obj.id] : null;
+      if (st) this.lookAt(st.x + 0.5, st.y + 0.5, st.type === "city" ? 7 : 5.5);
+      else this.lookAt(p.x, p.z, Math.max(6, this.cam.tdist * 0.45));
+    });
     window.addEventListener("keydown", (e) => { if (e.target.closest("input,textarea,select")) return; this._keys.add(e.key.toLowerCase()); });
     window.addEventListener("keyup", (e) => this._keys.delete(e.key.toLowerCase()));
     window.addEventListener("blur", () => this._keys.clear());

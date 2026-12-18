@@ -18,6 +18,9 @@ import { DAYS_PER_MONTH } from "../data/defs.js";
 import { dailyExplore } from "./explore.js";
 import { dailyPOIs } from "./poi.js";
 import { dailyCaravans } from "./caravans.js";
+import { dailySpectacles, monthlySpectacles } from "./spectacles.js";
+import { monthlyBynames } from "./bynames.js";
+import { monthlyFeats } from "./feats.js";
 import { dailyQuests } from "./quests.js";
 import { dailyEncounters } from "./encounters.js";
 import "./worldevents.js";
@@ -37,7 +40,42 @@ function weather() {
   w.type = t; w.until = G.s.day + rng.int(3, 9);
   w.intensity = rng.range(0.5, 1);
   if (t === "storm") w.wind = Math.max(w.wind, 0.8);
+  // the turning year, in a line of the chronicle: the first snow of each winter
+  const yr = Math.floor(G.s.day / 360);
+  if (t === "snow" && w.firstSnow !== yr && G.s.day > 30) { w.firstSnow = yr; yearLine(FIRST_SNOW); }
   emit("weather");
+}
+const FIRST_SNOW = [
+  (c) => `The first snow of the winter falls on ${c}. By morning the roofs are white and the market is quiet.`,
+  (c) => `Snow over ${c}: the herds are brought down from the high pastures and the woodpiles are counted twice.`,
+  (c) => `Winter comes to ${c} overnight. The well-rope freezes, and the children are out with sledges before the bells ring.`,
+  (c) => `The first snow. In ${c} the old women say it will be a long winter; they say this every year.`,
+];
+const THAW = [
+  (c) => `The thaw: the ice on the river groans and breaks, and the first boats push off from ${c}.`,
+  (c) => `Spring in ${c}. The lanes are mud to the knee, the lambs are in the fields, and everyone is in a better temper.`,
+  (c) => `Snowdrops under the walls of ${c}, and the ploughs go out. The lean months are over.`,
+  (c) => `The roads open again after the winter. Pedlars and news arrive in ${c} on the same day.`,
+];
+const BLOSSOM = [
+  (c) => `The orchards about ${c} are white and pink with blossom, and the bees are drunk on it.`,
+  (c) => `The cuckoo is heard in the woods above ${c}. The old wives turn the coins in their purses for luck.`,
+  (c) => `Hawthorn in flower along every hedge from ${c}. The cattle go out to the summer pasture.`,
+];
+const GEESE = [
+  (c) => `The geese go over ${c}, calling, heading south. Winter is following them.`,
+  (c) => `Martinmas draws near. In ${c} they count which beasts can be fed through the winter, and which will be salted.`,
+  (c) => `Mists on the river at ${c} every morning now, and the first frost on the stubble.`,
+];
+const HARVEST = [
+  (c) => `The harvest is in around ${c}. Bonfires on the stubble, and the last sheaf is carried home in a garland.`,
+  (c) => `Swallows gather on the roofs of ${c}, ready to go. The apples are picked and the nights draw in.`,
+  (c) => `Autumn: the beech woods around ${c} turn to copper, and the swine are driven in to fatten on the mast.`,
+];
+function yearLine(list) {
+  const k = PK(); if (!k || k.capital == null) return;
+  const c = ST(k.capital);
+  chron(list[(Math.floor(G.s.day / 360) + k.id) % list.length](c.name), "season", [k.id]);
 }
 
 export function tick() {
@@ -46,6 +84,11 @@ export function tick() {
   s.siegeRequests = []; s.embarkRequests = []; s.landRequests = []; s.capitulations = [];
   s.day++;
   weather();
+  const dy = s.day % 360;
+  if (dy === 0 && s.day > 0) yearLine(THAW);
+  else if (dy === 200) yearLine(HARVEST);
+  else if (dy === 42) yearLine(BLOSSOM);
+  else if (dy === 228) yearLine(GEESE);
   dailyEconomy();
   dailyRecruitment();
   dailyShipyards();
@@ -55,6 +98,7 @@ export function tick() {
   dailyCamps();
   dailyPOIs();
   dailyCaravans();
+  dailySpectacles();
   for (const [aid, sid] of s.siegeRequests) { const a = AR(aid); if (a && armySize(a)) startSiege(a, ST(sid)); }
   for (const [aid, fid] of s.embarkRequests) { const a = AR(aid), f = FL(fid); if (a && f) { const e = embark(a, f); if (e && isPlayer(a.kingdom)) notify(e, "bad"); } }
   for (const [fid, x, y] of s.landRequests) { const f = FL(fid); if (f) { const r = landArmy(f, x, y); if (typeof r === "string" && isPlayer(f.kingdom)) notify(r, "bad"); } }
@@ -97,6 +141,9 @@ function monthly() {
   monthlyAI();
   monthlyCorsairs();
   monthlyEventMods();
+  monthlySpectacles();
+  monthlyBynames();
+  monthlyFeats();
   for (const sid of s.pendingRevolts || []) peasantRevolt(ST(sid));
   s.pendingRevolts = [];
   // the named heir of a childless liege
