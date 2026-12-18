@@ -132,7 +132,8 @@ export function monthlySpectacles() {
   if (!(s.comet && s.comet.until > s.day) && s.day > 360 && s.day - (s.lastComet ?? -1e6) > 360 * 30 && rng.chance(1 / 240)) {
     s.comet = { until: s.day + 40, from: s.day };
     s.lastComet = s.day;
-    chron("☄ A comet with a burning tail hangs in the night sky over all the kingdoms. Preachers cry doom from the market crosses; astrologers have never been so busy.", "omen", []);
+    // into everyone's chronicle (the player's included) without a toast: the omen's own scene follows
+    s.chronicle.push({ day: s.day, text: "☄ A comet with a burning tail hangs in the night sky over all the kingdoms. Preachers cry doom from the market crosses; astrologers have never been so busy.", kind: "omen", kids: s.kingdoms.filter((x) => x.alive).map((x) => x.id) });
     s.events.pending.push({ id: "comet", ctx: {} });
   }
   // ---- the annals of the year, written on the first of January

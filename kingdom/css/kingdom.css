@@ -427,3 +427,4 @@ blockquote.voice cite::before { content: "— "; }
   text-shadow: 0 1px 0 rgba(0,0,0,.4);
 }
 .toast.feat { border-left-color: #c8901c; background-image: linear-gradient(90deg, rgba(200,144,28,.22), transparent 60%); }
+.ce.omen { font-style: italic; color: #3a3a6a; } .ce.feat { color: #7a5210; font-weight: 600; }
