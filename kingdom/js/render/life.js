@@ -2,7 +2,7 @@
    The small life of the world map, all of it decorative and cheap:
    - townsfolk walking the streets of towns near the camera, and guards pacing inside the walls
      (two instanced meshes for every person in the world: bodies, tinted per person, and heads);
-   - flocks of birds wheeling over the land by day;
+   - flocks of birds wheeling over the land by day, and skeins of geese on passage in spring and autumn;
    - merchant cogs sailing between known harbours along real sea lanes;
    - families of ducks paddling on the lakes and ponds near the camera;
    - fishing boats that row out from fishing towns in the morning, fish through the day and come
@@ -54,8 +54,8 @@ export class Life {
     w3.scene.add(this.birdMesh);
     this.birds = [];
     for (let f = 0; f < this.flocks; f++) {
-      const fl = { cx: w3.cam.x + (Math.random() - 0.5) * 30, cz: w3.cam.z + (Math.random() - 0.5) * 30, r: 5 + Math.random() * 6, h: 5 + Math.random() * 4, sp: (0.18 + Math.random() * 0.12) * (Math.random() < 0.5 ? -1 : 1), a: Math.random() * 6.28 };
-      for (let k = 0; k < 9; k++) this.birds.push({ fl, da: (k - 4) * 0.05 + Math.random() * 0.03, dr: (Math.random() - 0.5) * 1.2, dh: (Math.random() - 0.5) * 0.8, ph: Math.random() * 6.28 });
+      const fl = { cx: w3.cam.x + (Math.random() - 0.5) * 30, cz: w3.cam.z + (Math.random() - 0.5) * 30, r: 5 + Math.random() * 6, h: 5 + Math.random() * 4, sp: (0.18 + Math.random() * 0.12) * (Math.random() < 0.5 ? -1 : 1), a: Math.random() * 6.28, mig: f === 0 };
+      for (let k = 0; k < 9; k++) this.birds.push({ fl, k, da: (k - 4) * 0.05 + Math.random() * 0.03, dr: (Math.random() - 0.5) * 1.2, dh: (Math.random() - 0.5) * 0.8, ph: Math.random() * 6.28 });
     }
     // ducks: a brown body and a green-headed drake or brown duck, in small families
     const dm = new Mesher();
@@ -392,8 +392,18 @@ export class Life {
     const on = w3.cam.dist > 8 && w3.cam.dist < 130 && (w3.night || 0) < 0.5 && G.s.weather.type !== "storm";
     if (!on) { this.birdMesh.count = 0; return; }
     const d = this.d;
+    // in spring and autumn the first flock is a skein of geese on passage: a V flying straight
+    // north in spring and south in autumn, high over the land
+    const dy = G.s.day % 360, passage = (dy > 20 && dy < 80) ? -1 : (dy > 200 && dy < 260) ? 1 : 0;
     for (const b of this.birds) {
       const fl = b.fl;
+      if (fl.mig && passage && b.k === 0) {
+        const sp = 1.6 * dt;
+        fl.cz += passage * sp; fl.cx += 0.25 * sp;
+        const R = w3.cam.dist * 0.9 + 15;
+        if (Math.abs(fl.cz - w3.cam.z) > R || Math.abs(fl.cx - w3.cam.x) > R) { fl.cz = w3.cam.z - passage * R * 0.95; fl.cx = w3.cam.x + (Math.random() - 0.6) * w3.cam.dist * 0.8; }
+        continue;
+      }
       if (b === this.birds.find((x) => x.fl === fl)) {
         fl.a += fl.sp * dt;
         // drift the flock to stay near the view
@@ -405,11 +415,21 @@ export class Life {
     const cp = w3.camera.position;
     for (const b of this.birds) {
       const fl = b.fl, a = fl.a + b.da, r = fl.r + b.dr;
-      const x = fl.cx + Math.cos(a) * r, z = fl.cz + Math.sin(a) * r;
-      const g = Math.max(0, w3.groundAt(clamp(x, 0, W - 1), clamp(z, 0, G.world.H - 1)));
-      d.position.set(x, g + fl.h + b.dh + Math.sin(this.t * 0.7 + b.ph) * 0.3, z);
-      d.rotation.set(0, -a + (fl.sp > 0 ? 0 : Math.PI), 0);
-      const flap = 0.35 + Math.abs(Math.sin(this.t * 7 + b.ph)) * 0.9;
+      let x, z, flap;
+      if (fl.mig && passage) {
+        const rank = Math.ceil(b.k / 2), side = b.k % 2 ? 1 : -1;
+        x = fl.cx + side * rank * 0.55 - 0.25 * rank * 0.7; z = fl.cz - passage * rank * 0.7;
+        const g = Math.max(0, w3.groundAt(clamp(fl.cx, 0, W - 1), clamp(fl.cz, 0, G.world.H - 1)));
+        d.position.set(x, g + 9 + rank * 0.08, z);
+        d.rotation.set(0, Math.atan2(0.25, passage), 0);
+        flap = 0.4 + Math.abs(Math.sin(this.t * 4 + b.k * 0.5)) * 0.7;
+      } else {
+        x = fl.cx + Math.cos(a) * r; z = fl.cz + Math.sin(a) * r;
+        const g = Math.max(0, w3.groundAt(clamp(x, 0, W - 1), clamp(z, 0, G.world.H - 1)));
+        d.position.set(x, g + fl.h + b.dh + Math.sin(this.t * 0.7 + b.ph) * 0.3, z);
+        d.rotation.set(0, -a + (fl.sp > 0 ? 0 : Math.PI), 0);
+        flap = 0.35 + Math.abs(Math.sin(this.t * 7 + b.ph)) * 0.9;
+      }
       // a bird passing right in front of the lens would fill the screen as a black slab: those keep out of the way
       const cd = d.position.distanceTo(cp), near = clamp((cd - w3.cam.dist * 0.3) / (w3.cam.dist * 0.25), 0, 1);
       d.scale.set(near, flap * near, near);
