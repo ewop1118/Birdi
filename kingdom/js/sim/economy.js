@@ -192,6 +192,7 @@ export function dailyEconomy() {
       b.prog = Math.max(0, b.prog - speed);
       if (!b.prog) {
         b.upg = false;
+        if (isPlayer(st.owner) && b.t !== "road") G.s.year = { ...(G.s.year || {}), built: ((G.s.year || {}).built || 0) + 1 };
         if (isPlayer(st.owner) && b.t !== "road") notify(`${BUILDINGS[b.t].icon} ${builtText(b.t, st, b.lvl, BUILDINGS[b.t].name)}`, "build", { sid: st.id });
         if (b.t === "palace") { k.palaceBonus = true; chron(`A royal palace rises in ${st.name}. The court gathers in its great throne room.`, "build", [k.id]); }
       }

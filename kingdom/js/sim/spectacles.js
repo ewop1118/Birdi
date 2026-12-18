@@ -12,7 +12,7 @@
    - foreign ships tie up at a harbour to trade, and ride at its quay for a few days.
    - a famous visitor comes to court: a troubadour, a master mason, a scholar, a pilgrim abbot.
    - towns that grow past a milestone are written into the chronicle. */
-import { G, K, ST, PK, PC, chron, notify, atWar, inWar, kname, emit, rulerTitle } from "./state.js";
+import { G, K, ST, PK, PC, chron, notify, atWar, inWar, kname, emit, rulerTitle, monthOf, yearOf, cname } from "./state.js";
 import { dist } from "../core/util.js";
 import { personName } from "../data/names.js";
 import { RES_INFO } from "../data/defs.js";
@@ -78,7 +78,7 @@ export function dailySpectacles() {
     s.fests.push({ sid: st.id, kind: F.kind, name: F.name, icon: F.icon, rich, until: s.day + (rich ? 4 : 2) });
     addMod(st, "happy", rich ? 4 : 1, rich ? 90 : 30, F.name);
     if (rich) addMod(st, "trade", 0.12, 10, F.name);
-    if (st.owner === s.player.kid) notify(`${F.icon} ${(rich ? F.rich : F.poor)(st.name)}`, rich ? "good" : "info", { sid: st.id });
+    if (st.owner === s.player.kid) { notify(`${F.icon} ${(rich ? F.rich : F.poor)(st.name)}`, rich ? "good" : "info", { sid: st.id }); tally(rich ? "feasts" : "leanFeasts"); }
   }
   // ---- a ship from abroad at one of the player's harbours
   if (rng.chance(1 / 150)) {
@@ -126,6 +126,9 @@ export function monthlySpectacles() {
   }
   // ---- a famous visitor at court
   if (cap && rng.chance(1 / 16)) visitor(cap);
+  // ---- the annals of the year, written on the first of January
+  if (!s.annalsBase) { s.annalsBase = realmNow(); s.year = s.year || {}; }
+  else if (monthOf(s.day) === 10) annals();
   // ---- towns that pass a milestone
   for (const st of own) {
     const marks = st.marks || (st.marks = []);
@@ -187,3 +190,51 @@ export function spectacleArrives(c) {
   }
 }
 export const isSpectacle = (c) => c.kind === "procession" || c.kind === "envoy";
+
+/* ---------------- the annals ----------------
+   A count of the year's doings, kept as it happens, and turned into a paragraph of the realm's
+   history when the year turns. */
+export function tally(key, n = 1) { const y = G.s.year || (G.s.year = {}); y[key] = (y[key] || 0) + n; }
+function realmNow() {
+  const s = G.s, k = PK();
+  const own = s.settlements.filter((st) => st.owner === k.id);
+  return { day: s.day, pop: own.reduce((a, st) => a + st.pop, 0), towns: own.length, gold: Math.round(k.gold || 0), legit: k.legitimacy || 0 };
+}
+function annals() {
+  const s = G.s, k = PK();
+  const base = s.annalsBase;
+  const now = realmNow();
+  if (!base || now.day - base.day < 200) { s.annalsBase = now; s.year = {}; return; }
+  const y = s.year || {}, yr = yearOf(s.day) - 1;
+  const entries = s.chronicle.filter((e) => e.day > base.day && e.kids.includes(k.id));
+  const count = (kind, re) => entries.filter((e) => e.kind === kind && (!re || re.test(e.text))).length;
+  const lines = [];
+  const dp = now.pop - base.pop, dt = now.towns - base.towns;
+  // the shape of the year
+  const wars = count("war", /declares war/), peace = count("peace"), battles = count("battle"), sieges = count("siege");
+  if (wars || battles > 2 || sieges) lines.push(`It was a year of war${wars ? `: ${wars === 1 ? "a war was declared" : word(wars) + " wars were declared"}` : ""}${battles ? `, ${word(battles)} battle${battles > 1 ? "s were" : " was"} fought` : ""}${sieges ? ` and ${word(sieges)} siege${sieges > 1 ? "s" : ""} laid` : ""}.`);
+  else if (peace) lines.push(`No battle was fought, and the ${peace > 1 ? "wars" : "war"} hanging over the realm ${peace > 1 ? "were" : "was"} ended at the treaty table.`);
+  else lines.push(pickYear(["It was a quiet year, and the realm was glad of it.", "No army crossed the borders, and the fields were tilled in peace.", "The year passed without war, as the best years do."], yr));
+  if (peace && (wars || battles > 2 || sieges)) lines.push(`Peace was made ${peace === 1 ? "once" : peace === 2 ? "twice" : peace + " times"}, and the bells rang for it.`);
+  if (dt > 0) lines.push(`The realm grew by ${word(dt)} town${dt > 1 ? "s" : ""}.`);
+  else if (dt < 0) lines.push(`${word(-dt, true)} town${dt < -1 ? "s were" : " was"} lost, and their names are spoken bitterly at court.`);
+  if (base.pop > 0) {
+    const g = dp / base.pop;
+    lines.push(g > 0.06 ? `The people multiplied: there are ${Math.round(dp).toLocaleString("en-GB")} more souls in the realm than a year ago.` : g < -0.05 ? `The realm counts ${Math.round(-dp).toLocaleString("en-GB")} fewer souls than it did a year ago.` : "The number of the people held steady.");
+  }
+  if (y.built) lines.push(`${word(y.built, true)} work${y.built > 1 ? "s were" : " was"} finished by the masons and carpenters.`);
+  if (y.feasts) lines.push(`${word(y.feasts, true)} feast${y.feasts > 1 ? "s were" : " was"} kept with music and bunting${y.leanFeasts ? `, and ${word(y.leanFeasts)} more in lean fashion` : ""}.`);
+  const births = count("family", /is born/), deaths = count("death");
+  if (births) lines.push(`${births === 1 ? "A child was" : word(births, true) + " children were"} born to the ruling house.`);
+  if (deaths) lines.push(`${deaths === 1 ? "One of note died" : word(deaths, true) + " people of note died"}, and were mourned.`);
+  const dg = now.gold - base.gold;
+  lines.push(dg > 300 ? "The treasury ended the year fuller than it began." : dg < -300 ? "The treasury ended the year emptier than it began." : "The treasury neither fattened nor starved.");
+  const ruler = PC();
+  const text = `The annals of ${yr} for ${/^[A-Z][\w-]* of /.test(k.name) ? "the " + k.name : k.name}, in the reign of ${ruler ? cname(ruler.id) : "the ruler"}. ${lines.join(" ")}`;
+  s.chronicle.push({ day: s.day, text, kind: "annals", kids: [k.id] });
+  notify(`📜 The annals of the year ${yr} have been written. Read them in the Chronicle.`, "info");
+  s.annalsBase = now; s.year = {};
+}
+const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const word = (n, cap = false) => { const w = n < WORDS.length ? WORDS[n] : String(n); return cap ? w[0].toUpperCase() + w.slice(1) : w; };
+function pickYear(arr, yr) { return arr[Math.abs(yr) % arr.length]; }
