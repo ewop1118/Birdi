@@ -8,7 +8,7 @@ import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, garris
 import { autoSpot, housing, storage, wallLevel, garrisonCap, unlocks } from "../sim/city.js";
 import { armySize, recruit, recruitError, recruitDays, raiseArmy, garrisonArmy, splitArmy, mergeArmies, disband, orderMove, avgMorale, supplyStatus, estimate, sendScouts, armySpeed, UNIT_ICON } from "../sim/military.js";
 import { fleetSize, capacity, loaded, orderShip, shipError, orderSail, landError, landArmy, embarkError, embark, scuttle, fleetPower } from "../sim/naval.js";
-import { siegeOf, siegeSummary, orderEngine, assaultError, assault, offerTerms, defenders } from "../sim/siege.js";
+import { siegeOf, siegeSummary, orderEngine, assaultError, assault, offerTerms, defenders, TERMS, termsChance, ransomOf, sallyError, orderSally, setRation, buyOffPrice, buyOff } from "../sim/siege.js";
 import { courtiers } from "../sim/chars.js";
 import { grantLand, setGovernor, revokeLand } from "../sim/realm.js";
 import { h, btn, clear, num, bar, stat, section, tabs, toast, modal, confirmBox, select } from "./dom.js";
@@ -82,7 +82,7 @@ function settlement(st) {
         stat("Prosperity", seen ? Math.round(st.prosperity) : "?"),
         stat("Happiness", seen ? Math.round(st.happy) : "?"),
         stat("Unrest", seen ? Math.round(st.unrest) + "%" : "?"),
-        stat("Walls", ["None", "Palisade", "Stone", "Great", "Mighty"][wallLevel(st)]),
+        stat("Walls", ["None", "Palisade", "Stone", "Great", "Mighty"][wallLevel(st)] + (st.wallDmg > 0.02 && !st.siege ? ` (${Math.round(st.wallDmg * 100)}% broken, mending)` : "")),
         stat("Garrison", estimate(garrisonSize(st), seen).text, "Capacity " + garrisonCap(st)),
         mine ? stat("Recruits", `${Math.floor(st.manpower)} / ${Math.round(maxManpower(st))}`) : null,
         mine ? stat("Food", `${num(st.stock.food)} (${st.foodNeed ? Math.round(st.stock.food / st.foodNeed) + "d" : "—"})`) : null,
@@ -294,9 +294,23 @@ function siegeBox(sg) {
     el.appendChild(h("div.row", { style: { marginTop: "8px" } },
       btn("⚔ Storm the walls", () => hud.app.startAssault(sg), { cls: "red", disabled: ae || false, tip: "Lead the assault on the 3D battlefield" }),
       btn("Auto-assault", act(() => assault(sg)), { disabled: ae || false, tip: "Let the commander lead the assault" }),
-      btn("Offer terms", () => { const r = offerTerms(sg); toast(r.ok ? `${st.name} opens its gates!` : `The garrison refuses (chance was ${Math.round(r.chance * 100)}%).`, r.ok ? "good" : "warn"); hud.refresh(); if (cur && cur.type === "army" && !AR(cur.id)) closeInspector(); else render(); }, { tip: "Promise safe passage for surrender. Better odds when they starve, are breached or demoralised." })));
+    ));
+    // the parley: what the garrison is offered, and how likely they are to take it
+    el.appendChild(h("div.small", { style: { marginTop: "8px" } }, h("b", {}, "Parley with the garrison"), " · each refusal stiffens them"));
+    el.appendChild(h("div.row", { style: { flexWrap: "wrap" } }, Object.entries(TERMS).map(([k, t]) => btn(`${t.name} (${Math.round(termsChance(sg, k) * 100)}%)`, () => {
+      const r = offerTerms(sg, k);
+      toast(r.ok ? `${st.name} opens its gates!` : `The garrison refuses (chance was ${Math.round(r.chance * 100)}%).`, r.ok ? "good" : "warn");
+      hud.refresh(); if (cur && cur.type === "army" && !AR(cur.id)) closeInspector(); else render();
+    }, { cls: "small", tip: t.desc + (k === "ransom" ? ` Ransom: about ${ransomOf(st)} gold.` : "") + " Better odds when they starve, are breached or demoralised." }))));
   }
-  if (defending) el.appendChild(h("p.small", {}, "Your town is besieged! Raise a relief army, or send a fleet to break any blockade."));
+  if (defending) {
+    el.appendChild(h("p.small", {}, "Your town is besieged! Raise a relief army, send a fleet to break any blockade, or act from within the walls:"));
+    const se = sallyError(sg), price = buyOffPrice(sg);
+    el.appendChild(h("div.row", { style: { flexWrap: "wrap" } },
+      btn("⚔ Sally out", act(() => orderSally(sg)), { cls: "small red", disabled: se || false, tip: "The garrison attacks the siege camp. Victory burns their engines; defeat costs men and heart." }),
+      btn(sg.ration ? "Restore full rations" : "Put the town on rations", () => { setRation(sg, !sg.ration); render(); }, { cls: "small" + (sg.ration ? " on" : ""), tip: "Rations make the food last much longer, but wear down the garrison's morale and the townsfolk's mood." }),
+      btn(`Buy them off (${num(price)} gold)`, act(() => buyOff(sg)), { cls: "small gold", disabled: K(ctrl(st)).gold < price, tip: "Pay the besiegers to leave. The price rises when they are winning. Counts toward their war score." })));
+  }
   if (S.log.length) el.appendChild(h("div.small.muted", { style: { marginTop: "6px", maxHeight: "110px", overflow: "auto" } }, S.log.slice(-8).reverse().map((l) => h("div", {}, l))));
   return el;
 }
