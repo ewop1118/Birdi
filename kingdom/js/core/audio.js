@@ -1,7 +1,7 @@
 /* Sovereign · core/audio.js
    All of the game's sound, synthesised in the browser: no audio files are downloaded.
    - Ambience follows the camera: wind over open country and mountains, surf along the coasts,
-     rain and storms, birdsong by day and crickets and owls at night; near a town, the murmur of a
+     rain and storms, birdsong by day (a cuckoo in spring, rooks in autumn and winter) and crickets and owls at night; near a town, the murmur of a
      crowd sized to the town, church bells in cities, a smith's hammer in busy or military places,
      sheep and cattle around villages, gulls and creaking hulls in harbours, sentries' footsteps
      in castles.
@@ -23,7 +23,7 @@ export const audio = {
 };
 let C = null, master, busMusic, busAmb, busUi, noiseBuf;
 const loops = {};
-const timers = { bird: 2, gull: 4, bell: 20, smith: 6, beast: 8, steps: 3, owl: 15, cricket: 0, hull: 5, voice: 3, jig: 4, music: 1 };
+const timers = { bird: 2, gull: 4, bell: 20, smith: 6, beast: 8, steps: 3, owl: 15, cricket: 0, cuckoo: 10, crow: 9, hull: 5, voice: 3, jig: 4, music: 1 };
 let started = false;
 
 /* ---------- start-up ---------- */
@@ -142,6 +142,13 @@ const SFX = {
   cow(t) { tone(busAmb, "sawtooth", 130, 104, t, 1.3, 0.035, { filter: "lowpass", ff: 520, q: 2, a: 0.15 }); },
   steps(t) { for (let i = 0; i < 6; i++) burst(busAmb, "lowpass", 600, 1, t + i * 0.45, 0.05, 0.03); burst(busAmb, "highpass", 5000, 1, t + 0.2, 0.08, 0.008); },
   owl(t) { tone(busAmb, "sine", 410, 380, t, 0.35, 0.03, { a: 0.06 }); tone(busAmb, "sine", 400, 360, t + 0.55, 0.6, 0.03, { a: 0.06 }); },
+  cuckoo(t) { // the spring call from a far wood: a falling third, twice
+    for (let i = 0; i < 2; i++) { tone(busAmb, "sine", 690, 680, t + i * 0.9, 0.28, 0.022, { a: 0.03 }); tone(busAmb, "sine", 555, 545, t + i * 0.9 + 0.34, 0.42, 0.022, { a: 0.03 }); }
+  },
+  crow(t) { // a rook cawing over the winter fields
+    const n = 2 + ((Math.random() * 2) | 0);
+    for (let i = 0; i < n; i++) tone(busAmb, "sawtooth", 620, 520, t + i * 0.38, 0.22, 0.014, { filter: "bandpass", ff: 1300, q: 2.5, a: 0.01 });
+  },
   cricket(t) { for (let i = 0; i < 3; i++) tone(busAmb, "sine", 4600, 4600, t + i * 0.06, 0.03, 0.008); },
   hull(t) { tone(busAmb, "sine", 150, 120, t, 0.35, 0.03, { a: 0.02 }); tone(busAmb, "triangle", 230, 190, t + 0.4, 0.5, 0.012, { a: 0.1 }); },
   voice(t) { // a distant shout or laugh in the crowd
@@ -252,6 +259,8 @@ export function updateAudio(dt) {
   if (map || s.mode === "city") {
     if (T.bird <= 0) { T.bird = 1.5 + Math.random() * 5; if (day > 0.5 && Math.random() < rural * (s.season === 3 ? 0.3 : 1)) SFX.bird(at); }
     if (T.cricket <= 0) { T.cricket = 0.6 + Math.random() * 0.8; if (s.night > 0.6 && s.season !== 3 && !wet && Math.random() < rural) SFX.cricket(at); }
+    if (T.cuckoo <= 0) { T.cuckoo = 14 + Math.random() * 22; if (s.season === 0 && day > 0.5 && s.forest > 0.1 && Math.random() < rural) SFX.cuckoo(at); }
+    if (T.crow <= 0) { T.crow = 9 + Math.random() * 16; if ((s.season === 3 || s.season === 2) && day > 0.4 && Math.random() < rural * 0.7) SFX.crow(at); }
     if (T.owl <= 0) { T.owl = 12 + Math.random() * 20; if (s.night > 0.7 && s.forest > 0.2 && Math.random() < 0.6) SFX.owl(at); }
     if (T.gull <= 0) { T.gull = 4 + Math.random() * 9; if (day > 0.4 && s.sea > 0.15 && (s.coastal || Math.random() < 0.3) && Math.random() < (1 - far)) SFX.gull(at); }
     if (T.hull <= 0) { T.hull = 5 + Math.random() * 8; if (s.coastal && townAmt > 0.3) SFX.hull(at); }
