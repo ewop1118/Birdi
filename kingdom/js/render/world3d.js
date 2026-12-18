@@ -1008,7 +1008,9 @@ export class World3D {
     this.sky.u.uStorm.value += (storm - this.sky.u.uStorm.value) * Math.min(1, dt);
     const st = this.sky.u.uStorm.value;
     const light = new THREE.Vector3().copy(night > 0.5 ? sunDir.clone().negate() : sunDir);
-    if (light.y < 0.08) light.y = 0.08;
+    // the moon rides high, so its shadows stay short and the streets stay readable by night
+    const minY = 0.08 + night * 0.9;
+    if (light.y < minY) light.y = minY;
     const t = new THREE.Vector3(this.cam.x, 0, this.cam.z);
     const span = clamp(this.cam.dist * 0.9, 12, this.Q.shadowSpan || 90);
     this.sun.position.copy(t).addScaledVector(light.normalize(), 120);
@@ -1027,6 +1029,9 @@ export class World3D {
     this.sun.intensity = (2.6 * (1 - night) + 1.05 * night) * (1 - st * 0.4) + this.weather.flash * 4;
     this.hemi.intensity = (0.62 * (1 - night) + 0.46 * night) * (1 - st * 0.15) + this.weather.flash * 1.5;
     this.hemi.color.setRGB(0.75 - night * 0.35, 0.84 - night * 0.32, 1.0 - night * 0.15).lerp(new THREE.Color(0.98, 0.8, 0.6), golden * 0.4).lerp(new THREE.Color(0.72, 0.82, 1.0), morning * 0.3);
+    // by night the walls take the blue of the sky and the glow of the streets, not black
+    this.hemi.groundColor.setRGB(0.35 - night * 0.1, 0.29 - night * 0.04, 0.19 + night * 0.12);
+    this.fill.intensity = 0.25 + night * 0.45;
     this.fill.position.copy(t).add(new THREE.Vector3(-sunDir.x, 0.6, -sunDir.z).multiplyScalar(50));
     this.fill.target = this.sun.target;
     // fog follows weather and zoom

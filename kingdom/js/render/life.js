@@ -109,8 +109,8 @@ export class Life {
     }
     // grazing beasts round the towns that keep pastures: sheep (with lambs in spring) and cattle
     const sm = new Mesher();
-    sm.box(0, 0.014, 0, 0.044, 0.024, 0.026, 0xffffff).box(0.026, 0.02, 0, 0.012, 0.014, 0.012, 0x2a2420)
-      .box(-0.014, 0, -0.008, 0.006, 0.012, 0.006, 0x2a2420).box(0.014, 0, 0.008, 0.006, 0.012, 0.006, 0x2a2420);
+    sm.sphere(0, 0.026, 0, 0.022, 0xffffff, 6, 0.72).box(0.024, 0.022, 0, 0.014, 0.016, 0.013, 0x2a2420).box(0.03, 0.032, 0, 0.004, 0.006, 0.02, 0x2a2420);
+    for (const [lx, lz] of [[0.012, 0.008], [0.012, -0.008], [-0.012, 0.008], [-0.012, -0.008]]) sm.box(lx, 0, lz, 0.005, 0.014, 0.005, 0x2a2420);
     this.flockMax = Q.id === "low" ? 30 : Q.id === "high" ? 90 : 56;
     this.flockMesh = new THREE.InstancedMesh(sm.build(), mat, this.flockMax);
     this.flockMesh.count = 0; this.flockMesh.frustumCulled = false;
