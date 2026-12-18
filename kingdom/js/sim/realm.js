@@ -266,6 +266,7 @@ function succeed(k, dead) {
     return;
   }
   k.ruler = heir.id; heir.role = "ruler"; heir.kingdom = k.id;
+  k.designated = null;
   for (const seat in k.council) if (k.council[seat] === heir.id) k.council[seat] = null;
   for (const st of s.settlements) if (st.holder === heir.id && st.owner === k.id) st.holder = null;
   const minor = ageOf(heir) < 16;
@@ -279,7 +280,7 @@ function succeed(k, dead) {
     emit("succession");
   }
   // disputes: a sibling with a better claim, an elective council, a child heir
-  const rival = H.slice(1).find((c) => ageOf(c) >= 18 && c.traits.includes("ambitious") && opinion(c.id, heir.id) < 0);
+  const rival = H.slice(1).find((c) => ageOf(c) >= 18 && (c.traits.includes("ambitious") || c.passedOver === k.id) && opinion(c.id, heir.id) < 0);
   if (rival && (minor || k.laws.succession === "elective" || G.rng.chance(0.3))) {
     k.claimant = rival.id;
     if (k.isPlayer) G.s.events.queue = (G.s.events.queue || []).concat([{ id: "succession_dispute", ctx: { kid: k.id, rival: rival.id } }]);
