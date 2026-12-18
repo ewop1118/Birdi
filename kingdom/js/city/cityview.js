@@ -235,9 +235,14 @@ export class CityView {
       mesh.setColorAt(i, c.setHex(COLS[i % COLS.length]));
     }
     this.scene.add(mesh);
+    // after dark most go home, and those still about carry a lantern
+    this.lanterns = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffc860 }), n);
+    this.lanterns.count = 0;
+    this.scene.add(this.lanterns);
   }
   _stepWalkers(dt) {
-    const d = new THREE.Object3D();
+    const d = new THREE.Object3D(), night = this.night || 0, fest = !!this.festKey;
+    const shown = Math.max(2, Math.round(this.walkers.length * (fest ? 1 : 1 - night * 0.65))), lit = night > 0.35;
     this.walkers.forEach((w, i) => {
       const dx = w.tx - w.x, dz = w.tz - w.z, L = Math.hypot(dx, dz);
       if (L < 0.03) {
@@ -253,8 +258,12 @@ export class CityView {
       d.position.set(w.x, Math.abs(Math.sin(this.time * 9 + i)) * 0.015 * (L > 0.03 ? 1 : 0), w.z);
       d.updateMatrix();
       this.walkerMesh.setMatrixAt(i, d.matrix);
+      if (lit && i < shown) { d.position.set(w.x + 0.07, 0.15 + Math.sin(this.time * 5 + i) * 0.008, w.z); d.updateMatrix(); this.lanterns.setMatrixAt(i, d.matrix); }
     });
     this.walkerMesh.instanceMatrix.needsUpdate = true;
+    this.walkerMesh.count = shown;
+    this.lanterns.count = lit ? shown : 0;
+    if (lit) this.lanterns.instanceMatrix.needsUpdate = true;
   }
   _ghost() {
     this.ghost = new THREE.Mesh(new THREE.BoxGeometry(1, 0.6, 1).translate(0, 0.3, 0), new THREE.MeshBasicMaterial({ color: 0x40ff60, transparent: true, opacity: 0.35, depthWrite: false }));
