@@ -52,11 +52,12 @@ function realm(el) {
   const k = PK(), c = PC();
   el.append(h("div.row", { style: { alignItems: "flex-start" } },
     h("img", { src: armsURL(k.arms, 80, 96), style: { height: "96px" } }),
-    h("div.grow", {}, h("h3", { style: { marginTop: 0 } }, k.name), h("div", {}, `${c.name} ${c.dynasty || ""}, ${titleOf(k, c)} · age ${ageOf(c)}`),
+    h("div.grow", {}, h("h3", { style: { marginTop: 0 } }, k.name), h("div", {}, `${c.name} ${c.dynasty || ""}${c.byname ? " " + c.byname : ""}, ${titleOf(k, c)} · age ${ageOf(c)}`),
       h("div.stats2", {}, stat("Authority", Math.round(k.authority), "Needed to pass laws and keep lords in line"), stat("Legitimacy", Math.round(k.legitimacy), "How rightful your rule seems"),
         stat("Renown", Math.round(c.renown || 0), "Fame from battles, building and diplomacy. Needed for a crown."), stat("Infamy", Math.round(k.infamy), "Aggressive expansion: high infamy unites others against you"),
         stat("War weariness", Math.round(k.exhaustion) + "%"), stat("Settlements", ownedBy(k.id).length))),
     portrait(c, 84)));
+  el.appendChild(lineOf(k, c));
   // crown
   if (k.rank === "count" || k.rank === "duke") {
     const e = proclaimError(k);
@@ -132,6 +133,13 @@ function jobOf(c, k) {
   if (c.role === "child") return "Child";
   if (c.spouse != null && CH(c.spouse).id === k.ruler) return "Consort";
   return "Courtier";
+}
+/* the line of rulers, the living one last */
+function lineOf(k, c) {
+  const yrs = (a, b) => { const n = Math.max(0, Math.round((b - a) / 360)); return n < 1 ? "less than a year" : n === 1 ? "a year" : `${n} years`; };
+  const rows = (k.line || []).slice(-8).map((r) => h("div.line-r", {}, h("span.line-n", {}, `${r.name}${r.byname ? " " + r.byname : ""}`), h("span.small.muted", {}, r.from != null ? `reigned ${yrs(r.from, r.to)}, died ${r.how}` : `died ${r.how}`)));
+  rows.push(h("div.line-r.now", {}, h("span.line-n", {}, `${c.name}${c.byname ? " " + c.byname : ""}`), h("span.small", {}, c.reignFrom != null ? `reigning ${yrs(c.reignFrom, G.s.day)}` : "reigning")));
+  return section(`The line of House ${c.dynasty || k.dynasty || ""}`.trim(), h("div.line", {}, rows), (k.line || []).length ? null : h("p.small.muted", {}, "The chroniclers keep the names of every ruler and what the people called them. Yours is the first page."));
 }
 /* the deeds of a reign, and the name they have earned (or will) */
 const DEED_LABEL = [["won", "⚔", "battle won", "battles won"], ["lost", "🏳", "battle lost", "battles lost"], ["towns", "🏰", "town taken", "towns taken"], ["lostTowns", "🔥", "town lost", "towns lost"], ["built", "🔨", "work raised", "works raised"], ["feasts", "🎪", "great feast", "great feasts"], ["peace", "🕊", "peace made", "peaces made"], ["landings", "⛵", "landing", "landings"]];

@@ -250,6 +250,9 @@ export function processDeaths() {
 }
 function succeed(k, dead) {
   const s = G.s;
+  // the line of rulers: who reigned, for how long, what they were called, and how it ended
+  (k.line = k.line || []).push({ name: dead.name, dynasty: dead.dynasty, byname: dead.byname || null, from: dead.reignFrom ?? null, to: s.day, how: dead.deathCause || "", deeds: dead.deeds || null });
+  if (k.line.length > 24) k.line.shift();
   const H = heirs(k.id);
   const heir = H[0];
   if (!heir) {

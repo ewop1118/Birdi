@@ -79,7 +79,7 @@ export class Hud {
 
   refresh() {
     const k = PK(), c = PC();
-    clear(this.badge).append(h("img", { src: armsURL(k.arms, 44, 52) }), h("div", {}, h("div.rn", {}, k.name), h("div.rr", {}, `${c.name} ${c.dynasty || ""} · ${titleOf(k, c)}`)));
+    clear(this.badge).append(h("img", { src: armsURL(k.arms, 44, 52) }), h("div", {}, h("div.rn", {}, k.name), h("div.rr", {}, `${c.name} ${c.byname || c.dynasty || ""} · ${titleOf(k, c)}`)));
     this.updateRes();
     this.updateClock();
   }
