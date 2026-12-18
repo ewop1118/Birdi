@@ -3,11 +3,12 @@
    - townsfolk walking the streets of towns near the camera, and guards pacing inside the walls
      (two instanced meshes for every person in the world: bodies, tinted per person, and heads);
    - flocks of birds wheeling over the land by day;
-   - merchant cogs sailing between known harbours along real sea lanes.
+   - merchant cogs sailing between known harbours along real sea lanes;
+   - families of ducks paddling on the lakes and ponds near the camera.
    Nothing here touches the simulation, and the counts follow the graphics profile. */
 import * as THREE from "three";
 import { G, ctrl, K } from "../sim/state.js";
-import { W, idx } from "../world/worldgen.js";
+import { W, idx, elev } from "../world/worldgen.js";
 import { findPath } from "../world/path.js";
 import { seaCost } from "../sim/naval.js";
 import { grid, T_LAND } from "../sim/city.js";
@@ -53,6 +54,15 @@ export class Life {
       const fl = { cx: w3.cam.x + (Math.random() - 0.5) * 30, cz: w3.cam.z + (Math.random() - 0.5) * 30, r: 5 + Math.random() * 6, h: 5 + Math.random() * 4, sp: (0.18 + Math.random() * 0.12) * (Math.random() < 0.5 ? -1 : 1), a: Math.random() * 6.28 };
       for (let k = 0; k < 9; k++) this.birds.push({ fl, da: (k - 4) * 0.05 + Math.random() * 0.03, dr: (Math.random() - 0.5) * 1.2, dh: (Math.random() - 0.5) * 0.8, ph: Math.random() * 6.28 });
     }
+    // ducks: a brown body and a green-headed drake or brown duck, in small families
+    const dm = new Mesher();
+    dm.sphere(0, 0.012, 0, 0.022, 0x7a5a3a, 5, 0.55).sphere(0.02, 0.028, 0, 0.011, 0xffffff, 5).box(0.032, 0.024, 0, 0.012, 0.005, 0.008, 0xd8a030);
+    this.duckMax = Q.id === "low" ? 12 : Q.id === "high" ? 40 : 24;
+    this.duckMesh = new THREE.InstancedMesh(dm.build(), mat, this.duckMax);
+    this.duckMesh.count = 0; this.duckMesh.frustumCulled = false;
+    for (let i = 0; i < this.duckMax; i++) this.duckMesh.setColorAt(i, c.setHex(i % 3 === 0 ? 0x2f6a3a : 0x8a6a48));
+    w3.scene.add(this.duckMesh);
+    this.duckT = 0; this.duckGroups = [];
     // merchant ships
     this.ships = [];
     this.routeT = 0;
@@ -61,7 +71,7 @@ export class Life {
     this.t = 0;
   }
   dispose() {
-    for (const m of [this.bodies, this.heads, this.birdMesh]) { this.w3.scene.remove(m); m.geometry.dispose(); }
+    for (const m of [this.bodies, this.heads, this.birdMesh, this.duckMesh]) { this.w3.scene.remove(m); m.geometry.dispose(); }
     for (const sh of this.ships) this._drop(sh);
   }
 
@@ -70,7 +80,57 @@ export class Life {
     const w3 = this.w3;
     this._people(dt, w3);
     this._birds(dt, w3);
+    this._ducks(dt, w3);
     this._ships(dt, w3);
+  }
+
+  /* ---------- ducks ---------- */
+  _ducks(dt, w3) {
+    const lakes = G.world.lakes || [];
+    if (!lakes.length || w3.cam.dist > 45 || (w3.night || 0) > 0.6) { this.duckMesh.count = 0; return; }
+    this.duckT -= dt;
+    if (this.duckT <= 0) {
+      // every few seconds, settle families on the explored lakes nearest the camera
+      this.duckT = 3;
+      const e = G.explored;
+      const near = lakes.map((L, li) => {
+        // the most open water: the lake cell with the most lake around it
+        if (!L.mid) {
+          const set = new Set(L.cells);
+          let best = L.cells[0], bn = -1;
+          for (const c of L.cells) { const x = c % W, y = (c / W) | 0; let n = 0; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) if (set.has(c + b * W + a)) n++; if (n > bn) { bn = n; best = c; } }
+          L.mid = { c: best, open: bn };
+        }
+        return { L, li, x: (L.mid.c % W) + 0.5, z: ((L.mid.c / W) | 0) + 0.5 };
+      })
+        .filter((o) => (!e || e[idx(Math.floor(o.x), Math.floor(o.z))]) && Math.hypot(o.x - w3.cam.x, o.z - w3.cam.z) < 40)
+        .sort((a, b) => Math.hypot(a.x - w3.cam.x, a.z - w3.cam.z) - Math.hypot(b.x - w3.cam.x, b.z - w3.cam.z));
+      const keep = new Set(near.map((o) => o.li));
+      this.duckGroups = this.duckGroups.filter((g) => keep.has(g.li));
+      for (const o of near) {
+        if (this.duckGroups.length * 5 >= this.duckMax) break;
+        if (this.duckGroups.some((g) => g.li === o.li)) continue;
+        const r = o.L.mid.open >= 20 ? 0.55 : o.L.mid.open >= 12 ? 0.35 : 0.15;
+        this.duckGroups.push({ li: o.li, x: o.x, z: o.z, y: elev(o.L.level) - 0.035, r, a: Math.random() * 6.28, sp: (0.08 + Math.random() * 0.08) * (Math.random() < 0.5 ? -1 : 1), n: 2 + Math.floor(Math.random() * 4) });
+      }
+    }
+    const d = this.d;
+    let i = 0;
+    for (const g of this.duckGroups) {
+      g.a += g.sp * dt;
+      for (let k = 0; k < g.n && i < this.duckMax; k++) {
+        const a = g.a - k * 0.22 * Math.sign(g.sp), rr = g.r * (1 + Math.sin(g.a * 0.7 + k) * 0.15);
+        const x = g.x + Math.cos(a) * rr, z = g.z + Math.sin(a) * rr;
+        d.position.set(x, g.y + Math.sin(this.t * 2 + k) * 0.003, z);
+        const sg = Math.sign(g.sp), tx = -Math.sin(a) * sg, tz = Math.cos(a) * sg;
+        d.rotation.set(0, Math.atan2(-tz, tx), 0);
+        d.scale.setScalar(k === 0 ? 1.1 : 1);
+        d.updateMatrix();
+        this.duckMesh.setMatrixAt(i++, d.matrix);
+      }
+    }
+    this.duckMesh.count = i;
+    this.duckMesh.instanceMatrix.needsUpdate = true;
   }
 
   /* ---------- townsfolk ---------- */

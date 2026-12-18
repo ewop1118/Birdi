@@ -207,6 +207,88 @@ export function generateWorld(seed, layoutId = "continents") {
   world.mass = mass;
   const settlements = sites.map((s, i) => ({ id: i, x: s.x, y: s.y, score: s.score }));
 
+  /* --- 5b. Lakes and ponds ---
+     A few rivers spread into lakes where they cross low, flat ground, and small ponds dot the
+     farmland. Lakes are kept well away from towns, so settlement placement never changes. */
+  const lake = new Uint8Array(N);
+  {
+    const lr = new RNG(seed + 404);
+    const nearSite = (x, y, r) => sites.some((t) => Math.abs(t.x - x) <= r && Math.abs(t.y - y) <= r && Math.hypot(t.x - x, t.y - y) <= r);
+    const grow = (start, size, tol) => {
+      const h0 = h[start], cells = [start], seen = new Set([start]);
+      for (let k = 0; k < cells.length && cells.length < size; k++) {
+        const x = cells[k] % W, y = (cells[k] / W) | 0;
+        const nb = N4.map(([dx, dy]) => [x + dx, y + dy]).filter(([nx, ny]) => inb(nx, ny)).sort(() => lr.next() - 0.5);
+        for (const [nx, ny] of nb) {
+          const j = idx(nx, ny);
+          if (seen.has(j)) continue;
+          seen.add(j);
+          if (h[j] <= 0 || coast[j] || seaDist[j] < 4 || h[j] > h0 + tol || nearSite(nx, ny, 4.5)) continue;
+          cells.push(j);
+          if (cells.length >= size) break;
+        }
+      }
+      return cells;
+    };
+    // a lake keeps its own water level (in height units) for drawing: the lowest of its own
+    // ground and the ground around it, so the surface never hangs above a lower shore. For the
+    // simulation its cells become water (h below 0), which armies cannot cross.
+    world.lakes = [];
+    const dig = (cells, depth) => {
+      const set = new Set(cells);
+      let level = Infinity;
+      for (const j of cells) {
+        level = Math.min(level, h[j]);
+        const x = j % W, y = (j / W) | 0;
+        // the ground two cells around counts too, so a low outlet never sits under the surface
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const nx = x + dx, ny = y + dy; if (inb(nx, ny) && !set.has(idx(nx, ny)) && h[idx(nx, ny)] > 0) level = Math.min(level, h[idx(nx, ny)]); }
+      }
+      world.lakes.push({ cells: cells.slice(), level: Math.max(0.01, level - 0.004), depth });
+      cells.forEach((j, k) => { h[j] = -0.012 - depth * (1 - k / cells.length); lake[j] = 1; river[j] = 0; biome[j] = B.SEA; });
+    };
+    const placed = [];
+    // lakes on rivers
+    const cands = [];
+    for (let i = 0; i < N; i++) {
+      if (!river[i] || h[i] > 0.24 || flow[i] < 130 || seaDist[i] < 7) continue;
+      const x = i % W, y = (i / W) | 0;
+      if (nearSite(x, y, 6)) continue;
+      cands.push(i);
+    }
+    cands.sort(() => lr.next() - 0.5);
+    const nLakes = 2 + Math.floor(lr.next() * 4);
+    for (const i of cands) {
+      if (placed.length >= nLakes) break;
+      const x = i % W, y = (i / W) | 0;
+      if (placed.some(([px, py]) => Math.hypot(px - x, py - y) < 28)) continue;
+      const cells = grow(i, 10 + Math.floor(lr.next() * 34), 0.045);
+      if (cells.length < 8) continue;
+      dig(cells, 0.06);
+      placed.push([x, y]);
+    }
+    // ponds in the countryside
+    let ponds = 0;
+    for (let tries = 0; tries < 600 && ponds < 9; tries++) {
+      const x = 6 + Math.floor(lr.next() * (W - 12)), y = 6 + Math.floor(lr.next() * (H - 12)), i = idx(x, y);
+      const b = biome[i];
+      if (h[i] <= 0 || h[i] > 0.3 || river[i] || seaDist[i] < 5 || !(b === B.GRASS || b === B.FARM || b === B.FOREST || b === B.MARSH)) continue;
+      if (nearSite(x, y, 5) || placed.some(([px, py]) => Math.hypot(px - x, py - y) < 14)) continue;
+      const cells = grow(i, 2 + Math.floor(lr.next() * 4), 0.03);
+      if (cells.length < 2) continue;
+      dig(cells, 0.025);
+      placed.push([x, y]); ponds++;
+    }
+    // wet ground around lakes
+    for (let i = 0; i < N; i++) {
+      if (lake[i] || h[i] <= 0 || h[i] > 0.2) continue;
+      const x = i % W, y = (i / W) | 0;
+      let n = 0; for (const [dx, dy] of N8) { const nx = x + dx, ny = y + dy; if (inb(nx, ny) && lake[idx(nx, ny)]) n++; }
+      if (n >= 3 && (biome[i] === B.GRASS || biome[i] === B.FARM) && lr.chance(0.5)) biome[i] = B.MARSH;
+    }
+  }
+  world.lake = lake;
+  world.flow = flow;
+
   /* --- 6. Provinces --- */
   const cost = new Float32Array(N).fill(Infinity);
   const ph = new Heap();
@@ -280,14 +362,25 @@ export function generateWorld(seed, layoutId = "continents") {
     for (const o of others.slice(0, 3)) if (s.id < o.id || !others.slice(0, 3).includes(s)) edges.push([s, o]);
   });
   const seenEdge = new Set();
-  const landCost = (i) => (h[i] <= 0 ? Infinity : biome[i] === B.PEAK ? Infinity : MOVE_COST[biome[i]] * (world.road[i] ? 0.35 : 1) + (river[i] ? 2 : 0));
+  world.roadPaths = [];
+  const landCost = (i) => (h[i] <= 0 ? Infinity : biome[i] === B.PEAK ? Infinity : MOVE_COST[biome[i]] * (world.road[i] ? 0.35 : 1) + (river[i] ? (world.bridge[i] ? 0.6 : 5 + river[i] * 2) : 0));
+  // crossing a river is costly, so roads cross it squarely and share the bridges already built
   for (const [a, b] of edges) {
     const key = Math.min(a.id, b.id) + ":" + Math.max(a.id, b.id);
     if (seenEdge.has(key)) continue;
     seenEdge.add(key);
     const p = findPath(W, H, idx(a.x, a.y), idx(b.x, b.y), landCost, 4000);
     if (!p || p.cost > Math.hypot(a.x - b.x, a.y - b.y) * 3.2) continue;
+    // a diagonal step that slips between two river cells would cross without a bridge: route
+    // it through one of them so the crossing gets one
+    for (let k = 1; k < p.cells.length; k++) {
+      const c0 = p.cells[k - 1], c1 = p.cells[k], x0 = c0 % W, y0 = (c0 / W) | 0, x1 = c1 % W, y1 = (c1 / W) | 0;
+      if (x0 === x1 || y0 === y1) continue;
+      const o1 = idx(x1, y0), o2 = idx(x0, y1);
+      if (river[o1] && river[o2]) { p.cells.splice(k, 0, world.bridge[o2] && !world.bridge[o1] ? o2 : o1); k++; }
+    }
     for (const c of p.cells) { world.road[c] = 1; if (river[c]) world.bridge[c] = 1; }
+    world.roadPaths.push({ a: a.id, b: b.id, cells: p.cells });
   }
 
   world.settlements = settlements;
