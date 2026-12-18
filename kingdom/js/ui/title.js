@@ -62,7 +62,7 @@ function loadMenu(app, spin) {
 export function help() {
   modal(h("div.small", { html: `
 <p><b>You rule a realm.</b> Time runs day by day; pause with <b>Space</b> and change speed with <b>1–4</b>.</p>
-<p><b>World map:</b> drag to pan, right-drag or <b>Q/E</b> to rotate, wheel to zoom, <b>WASD</b> to move. Click a town, army or fleet to inspect it. With your army or fleet selected, <b>right-click</b> to give orders: march, besiege, attack, embark, land or blockade.</p>
+<p><b>World map:</b> drag to pan, right-drag or <b>Q/E</b> to rotate, wheel to zoom towards the cursor, <b>double-click</b> to swoop down onto a town, <b>WASD</b> to move. Click a town, army or fleet to inspect it. With your army or fleet selected, <b>right-click</b> to give orders: march, besiege, attack, embark, land or blockade.</p>
 <p><b>Towns</b> grow from what you build. Open a town and choose <b>Enter City</b> to place buildings on its plan: farms feed it, houses grow it, workshops turn iron into tools and weapons, harbours and shipyards open the sea. Roads must connect.</p>
 <p><b>The realm:</b> set laws and taxes, appoint the council, grant land to nobles, keep their opinion up and unrest down. With three towns and renown you can proclaim a kingdom.</p>
 <p><b>War:</b> declare with a goal, recruit and raise armies, watch supply and morale, besiege towns (build engines, starve them, offer terms or storm the breach). The war planner lets you stage campaigns, including landings by sea.</p>

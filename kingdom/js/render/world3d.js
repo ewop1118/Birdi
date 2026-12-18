@@ -949,18 +949,21 @@ export class World3D {
       c.left = -span; c.right = span; c.top = span; c.bottom = -span; c.near = 10; c.far = 260;
       c.updateProjectionMatrix();
     }
-    const sunCol = new THREE.Color().setRGB(1, 0.94 - dusk * 0.25, 0.85 - dusk * 0.45);
+    // the hours have their own colours: a cool, misty first light and a long golden afternoon
+    const golden = clamp(1 - Math.abs(this.tod - 0.69) / 0.11, 0, 1) * (1 - night) * (1 - storm);
+    const morning = clamp(1 - Math.abs(this.tod - 0.3) / 0.07, 0, 1) * (1 - storm);
+    const sunCol = new THREE.Color().setRGB(1, 0.94 - dusk * 0.25 - golden * 0.14, 0.85 - dusk * 0.45 - golden * 0.3);
     const moonCol = new THREE.Color(0.55, 0.65, 0.9);
     this.sun.color.copy(sunCol).lerp(moonCol, night);
     this.sun.intensity = (2.6 * (1 - night) + 1.05 * night) * (1 - st * 0.4) + this.weather.flash * 4;
     this.hemi.intensity = (0.62 * (1 - night) + 0.46 * night) * (1 - st * 0.15) + this.weather.flash * 1.5;
-    this.hemi.color.setRGB(0.75 - night * 0.35, 0.84 - night * 0.32, 1.0 - night * 0.15);
+    this.hemi.color.setRGB(0.75 - night * 0.35, 0.84 - night * 0.32, 1.0 - night * 0.15).lerp(new THREE.Color(0.98, 0.8, 0.6), golden * 0.4).lerp(new THREE.Color(0.72, 0.82, 1.0), morning * 0.3);
     this.fill.position.copy(t).add(new THREE.Vector3(-sunDir.x, 0.6, -sunDir.z).multiplyScalar(50));
     this.fill.target = this.sun.target;
     // fog follows weather and zoom
-    const fogCol = new THREE.Color(0.62, 0.72, 0.82).lerp(new THREE.Color(0.95, 0.66, 0.45), dusk * 0.5).lerp(new THREE.Color(0.10, 0.14, 0.24), night).lerp(new THREE.Color(0.5, 0.53, 0.57).multiplyScalar(1 - night * 0.7), st * 0.5);
+    const fogCol = new THREE.Color(0.62, 0.72, 0.82).lerp(new THREE.Color(0.86, 0.88, 0.9), morning * 0.6).lerp(new THREE.Color(0.95, 0.72, 0.5), golden * 0.35).lerp(new THREE.Color(0.95, 0.66, 0.45), dusk * 0.5).lerp(new THREE.Color(0.10, 0.14, 0.24), night).lerp(new THREE.Color(0.5, 0.53, 0.57).multiplyScalar(1 - night * 0.7), st * 0.5);
     this.scene.fog.color.copy(fogCol);
-    const fogD = (wt === "fog" ? 0.017 : wt === "storm" ? 0.009 : wt === "rain" || wt === "snow" ? 0.0065 : 0.0032) * (60 / Math.max(25, this.cam.dist)) ** 0.5;
+    const fogD = (wt === "fog" ? 0.017 : wt === "storm" ? 0.009 : wt === "rain" || wt === "snow" ? 0.0065 : 0.0032 * (1 + morning * 1.4)) * (60 / Math.max(25, this.cam.dist)) ** 0.5;
     this.scene.fog.density += (fogD - this.scene.fog.density) * Math.min(1, dt * 0.8);
     // water
     const wu = this.water.u;
@@ -983,7 +986,7 @@ export class World3D {
     // windows glow at night
     const glow = clamp(night * 1.4 + dusk * 0.4, 0, 1);
     this.winMat.color.setRGB(0.23 + glow * 0.9, 0.16 + glow * 0.62, 0.1 + glow * 0.25);
-    this.renderer.toneMappingExposure = 1.05 + night * 0.25;
+    this.renderer.toneMappingExposure = 1.05 + night * 0.25 + golden * 0.04;
     this.weather.update(dt, wt, new THREE.Vector3(this.cam.x, 0, this.cam.z), (s.weather.intensity || 0.8) * (this.cam.dist < 80 ? 1 : 0.3), s.weather.wind || 0);
     this.night = night;
     this.shared.uNight.value = night;
@@ -994,6 +997,12 @@ export class World3D {
     const c = this.cam;
     const k = 1 - Math.exp(-dt * 7);
     c.x += (c.tx - c.x) * k; c.z += (c.tz - c.z) * k; c.dist += (c.tdist - c.dist) * k; c.yaw += (c.tyaw - c.yaw) * k;
+    // a long journey across the map rises into an arc, so the land is seen passing below
+    // instead of a low skim; the rise eases in and out as the camera sets off and arrives
+    const rem = Math.hypot(c.tx - c.x, c.tz - c.z);
+    const arcT = rem > 10 ? Math.min(70, (rem - 10) * 0.45) : 0;
+    c.arc = (c.arc || 0) + (arcT - (c.arc || 0)) * (1 - Math.exp(-dt * 3));
+    const dist = Math.min(230, c.dist + c.arc);
     if (this._keys) {
       const sp = c.dist * 0.9 * dt;
       const fx = Math.sin(c.yaw), fz = Math.cos(c.yaw);
@@ -1005,18 +1014,18 @@ export class World3D {
       if (this._keys.has("e")) c.tyaw -= dt * 1.2;
     }
     c.tx = clamp(c.tx, -10, W + 10); c.tz = clamp(c.tz, -10, H + 10);
-    const pitch = 0.62 + clamp((c.dist - 6) / 140, 0, 1) * 0.68;
+    const pitch = 0.62 + clamp((dist - 6) / 140, 0, 1) * 0.68;
     const ground = Math.max(0, meshHeight(this.T, c.x, c.z));
     const tgt = new THREE.Vector3(c.x, ground, c.z);
-    this.camera.position.set(c.x + Math.sin(c.yaw) * Math.cos(pitch) * c.dist, ground + Math.sin(pitch) * c.dist, c.z + Math.cos(c.yaw) * Math.cos(pitch) * c.dist);
+    this.camera.position.set(c.x + Math.sin(c.yaw) * Math.cos(pitch) * dist, ground + Math.sin(pitch) * dist, c.z + Math.cos(c.yaw) * Math.cos(pitch) * dist);
     const under = meshHeight(this.T, this.camera.position.x, this.camera.position.z);
     if (this.camera.position.y < under + 1) this.camera.position.y = under + 1;
     this.camera.lookAt(tgt);
   }
   /* true when the camera has come to rest (used to idle the frame rate) */
-  settled() { const c = this.cam; return Math.abs(c.tx - c.x) + Math.abs(c.tz - c.z) + Math.abs(c.tdist - c.dist) + Math.abs(c.tyaw - c.yaw) < 0.01 && !(this._keys && this._keys.size); }
+  settled() { const c = this.cam; return Math.abs(c.tx - c.x) + Math.abs(c.tz - c.z) + Math.abs(c.tdist - c.dist) + Math.abs(c.tyaw - c.yaw) + (c.arc || 0) < 0.01 && !(this._keys && this._keys.size); }
   lookAt(x, z, dist = null) { this.cam.tx = x; this.cam.tz = z; if (dist != null) this.cam.tdist = dist; }
-  jumpTo(x, z, dist = null) { this.lookAt(x, z, dist); this.cam.x = x; this.cam.z = z; if (dist != null) this.cam.dist = dist; }
+  jumpTo(x, z, dist = null) { this.lookAt(x, z, dist); this.cam.x = x; this.cam.z = z; if (dist != null) this.cam.dist = dist; this.cam.arc = 0; }
 
   /* ---------------- input & picking ---------------- */
   _bindInput() {
@@ -1054,7 +1063,26 @@ export class World3D {
       }
       if (!pointers.size) drag = null;
     });
-    el.addEventListener("wheel", (e) => { e.preventDefault(); this.cam.tdist = clamp(this.cam.tdist * Math.pow(1.0015, e.deltaY), 4, 230); }, { passive: false });
+    el.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const c = this.cam, d0 = c.tdist;
+      c.tdist = clamp(c.tdist * Math.pow(1.0015, e.deltaY), 4, 230);
+      // zoom towards the point under the cursor, so a town can be zoomed into directly
+      if (c.tdist < d0 && this.T) {
+        const now = performance.now();
+        if (!this._wheelHit || now - this._wheelHit.t > 120) { const p = this.pick(e.clientX, e.clientY); this._wheelHit = p ? { t: now, x: p.x, z: p.z } : { t: now }; }
+        const h = this._wheelHit;
+        if (h.x != null) { const f = 1 - c.tdist / d0; c.tx += (h.x - c.tx) * f; c.tz += (h.z - c.tz) * f; }
+      }
+    }, { passive: false });
+    // double-click: swoop down onto a town (or any spot) to see its streets
+    el.addEventListener("dblclick", (e) => {
+      const p = this.T && this.pick(e.clientX, e.clientY);
+      if (!p) return;
+      const st = p.obj && p.obj.type === "settlement" ? G.s.settlements[p.obj.id] : null;
+      if (st) this.lookAt(st.x + 0.5, st.y + 0.5, st.type === "city" ? 7 : 5.5);
+      else this.lookAt(p.x, p.z, Math.max(6, this.cam.tdist * 0.45));
+    });
     window.addEventListener("keydown", (e) => { if (e.target.closest("input,textarea,select")) return; this._keys.add(e.key.toLowerCase()); });
     window.addEventListener("keyup", (e) => this._keys.delete(e.key.toLowerCase()));
     window.addEventListener("blur", () => this._keys.clear());

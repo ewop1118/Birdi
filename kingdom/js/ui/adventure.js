@@ -306,7 +306,7 @@ function guideList(el) {
   const s = G.s;
   el.appendChild(h("p.small", {}, "A short path through the game. Each step ticks itself off when you do it."));
   for (const [id, t, d, test] of GUIDE) { const ok = test(s); el.appendChild(h("div.guide-step" + (ok ? ".ok" : ""), {}, h("span.gk", {}, ok ? "✔" : "○"), h("div", {}, h("b", {}, t), h("div.small", {}, d)))); }
-  el.appendChild(section("Controls", h("div.small", {}, "Drag to pan · wheel or pinch to zoom · right-drag or Q/E to rotate · WASD to move · Space to pause · 1–4 for speed · Tab cycles your armies · H returns home · / or Ctrl+F to search · J opens this journal · L toggles labels")));
+  el.appendChild(section("Controls", h("div.small", {}, "Drag to pan · wheel or pinch to zoom (towards the cursor) · double-click to swoop down onto a town · right-drag or Q/E to rotate · WASD to move · Space to pause · 1–4 for speed · Tab cycles your armies · H returns home · / or Ctrl+F to search · J opens this journal · L toggles labels")));
 }
 /* The small checklist card for new players. */
 export class GuideCard {
