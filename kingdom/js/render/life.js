@@ -402,6 +402,7 @@ export class Life {
       }
     }
     let i = 0;
+    const cp = w3.camera.position;
     for (const b of this.birds) {
       const fl = b.fl, a = fl.a + b.da, r = fl.r + b.dr;
       const x = fl.cx + Math.cos(a) * r, z = fl.cz + Math.sin(a) * r;
@@ -409,7 +410,9 @@ export class Life {
       d.position.set(x, g + fl.h + b.dh + Math.sin(this.t * 0.7 + b.ph) * 0.3, z);
       d.rotation.set(0, -a + (fl.sp > 0 ? 0 : Math.PI), 0);
       const flap = 0.35 + Math.abs(Math.sin(this.t * 7 + b.ph)) * 0.9;
-      d.scale.set(1, flap, 1);
+      // a bird passing right in front of the lens would fill the screen as a black slab: those keep out of the way
+      const cd = d.position.distanceTo(cp), near = clamp((cd - w3.cam.dist * 0.3) / (w3.cam.dist * 0.25), 0, 1);
+      d.scale.set(near, flap * near, near);
       d.updateMatrix();
       this.birdMesh.setMatrixAt(i++, d.matrix);
     }

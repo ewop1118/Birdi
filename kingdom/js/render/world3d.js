@@ -227,13 +227,13 @@ export class World3D {
     const P = buildProps(world, this.T, { roadNet: this.roadNet, rivers: this.riverChains, spots: this.townSpots, towns: this._towns, density: Q.props ?? 0.75, lakeY: (L) => elev(L.level) - 0.035 });
     const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
     mat.onBeforeCompile = (c) => {
-      c.uniforms.uFog = this.shared.uFog; c.uniforms.uMapSize = this.shared.uMapSize; c.uniforms.uNight = this.shared.uNight; c.uniforms.uSnow = this.shared.uSnow;
+      c.uniforms.uFog = this.shared.uFog; c.uniforms.uMapSize = this.shared.uMapSize; c.uniforms.uNight = this.shared.uNight; c.uniforms.uSnow = this.shared.uSnow; c.uniforms.uSeason = this.T.uniforms.uSeason;
       c.vertexShader = c.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW; varying float vUpN;").replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvPW = (modelMatrix * vec4(transformed, 1.0)).xz;")
         .replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\nvUpN = normalize(mat3(modelMatrix) * objectNormal).y;");
       // in winter snow lies on every upturned face, and the lily pads are gone under the ice
-      c.fragmentShader = c.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW; varying float vUpN; uniform sampler2D uFog; uniform vec2 uMapSize; uniform float uNight; uniform float uSnow;")
+      c.fragmentShader = c.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW; varying float vUpN; uniform sampler2D uFog; uniform vec2 uMapSize; uniform float uNight; uniform float uSnow; uniform vec2 uSeason;")
         .replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (texture2D(uFog, vPW / uMapSize).r < 0.5) discard;\nif (uSnow > 0.6 && all(lessThan(abs(vColor.rgb - vec3(0.0782, 0.1946, 0.0356)), vec3(0.004)))) discard;")
-        .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.94, 0.97), uSnow * smoothstep(0.35, 0.8, vUpN) * 0.8);")
+        .replace("#include <color_fragment>", "#include <color_fragment>\n{ float lf = clamp((diffuseColor.g - max(diffuseColor.r, diffuseColor.b)) * 9.0, 0.0, 1.0); float lum = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)); float hv = fract(sin(dot(floor(vPW * 3.0), vec2(12.9898, 78.233))) * 43758.5); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(lum * (1.6 + hv * 0.6), lum * (1.15 - hv * 0.35), lum * 0.35), lf * uSeason.x * 0.85); }\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.94, 0.97), uSnow * smoothstep(0.35, 0.8, vUpN) * 0.8);")
         .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\nif (vColor.r > 0.99 && vColor.g > 0.6 && vColor.g < 0.76 && vColor.b < 0.2) totalEmissiveRadiance += vec3(1.0, 0.75, 0.35) * (0.15 + uNight * 1.6);");
     };
     this.props = P.chunks.map((c) => {
@@ -397,7 +397,7 @@ export class World3D {
       const k = mesh.userData.kind;
       mesh.userData.base.forEach((c, i) => {
         if (k === "oak" || k === "birch" || k === "bush") {
-          if (si === 2) col.setRGB(1.5 + c * 2, 1.0 + c, 0.55); // autumn gold and rust
+          if (si === 2) col.setRGB(2.1 + c * 2.5, 1.05 + c * 0.6, 0.4); // autumn gold and rust
           else if (si === 3) col.setRGB(0.85, 0.8, 0.75);
           else if (si === 0) col.setRGB(1.05 + c, 1.15 + c, 0.95);
           else col.setRGB(1 + c, 1 + c * 0.5, 1 - c * 0.3);
@@ -1027,6 +1027,11 @@ export class World3D {
     this.shared.uSnow.value += (snowT - this.shared.uSnow.value) * Math.min(1, dt * 0.3);
     this.T.uniforms.uSnow.value = this.shared.uSnow.value;
     this._seasonTrees(seasonIdx(s.day));
+    // the grass turns with the year: autumn gold creeps in from late summer, spring green fades into summer
+    const dy = ((s.day % 360) + 360) % 360;
+    const aut = dy >= 270 ? 0 : clamp((dy - 165) / 45, 0, 1), spr = dy < 90 ? 1 - dy / 110 : 0;
+    const su = this.T.uniforms.uSeason.value;
+    su.x += (aut - su.x) * Math.min(1, dt * 0.5); su.y += (spr - su.y) * Math.min(1, dt * 0.5);
     // windows glow at night
     const glow = clamp(night * 1.4 + dusk * 0.4, 0, 1);
     this.winMat.color.setRGB(0.23 + glow * 0.9, 0.16 + glow * 0.62, 0.1 + glow * 0.25);

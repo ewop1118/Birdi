@@ -266,6 +266,7 @@ function military(el) {
 function navy(el) {
   const k = PK();
   const fleets = G.s.fleets.filter((f) => f.kingdom === k.id);
+  const seaRoutes = G.s.routes.filter((r) => r.kid === k.id && r.sea);
   let up = 0; for (const f of fleets) for (const t in f.ships) up += f.ships[t].n * SHIPS[t].up;
   const ports = heldBy(k.id).filter((st) => st.coastal);
   el.append(h("div.stats2", {}, stat("Fleets", fleets.length), stat("Ships", fleets.reduce((a, f) => a + fleetSize(f), 0)), stat("Upkeep", "🪙 " + num(up) + "/mo"), stat("Naval stores", num(realmStock(k.id, "naval")))),
@@ -274,8 +275,8 @@ function navy(el) {
       h("div.small", {}, Object.keys(f.ships).filter((t) => f.ships[t].n).map((t) => `${f.ships[t].n} ${SHIPS[t].name}`).join(", ")),
       h("div.small.muted", {}, `Condition ${Math.round(f.condition * 100)}% · supplies ${Math.round(f.supplies)}d · troops ${l.troops}/${c.troops} · ${f.task.type === "blockade" ? "blockading " + ST(f.task.sid).name : f.docked != null ? "docked at " + ST(f.docked).name : f.task.type}`)); }) : h("p.small.muted", {}, "No fleets. Build docks or a shipyard in a port, then order ships from its Shipyard tab.")),
     section("Ports", ports.length ? h("table.tbl", {}, ports.map((st) => h("tr.click", { onclick: () => hud().focus({ sid: st.id }) }, h("td", {}, st.name), h("td.small", {}, st.b.some((b) => b.t === "shipyard") ? "shipyard" : st.b.some((b) => b.t === "docks") ? "docks" : "no yard"), h("td.small", {}, st.shipQueue.length ? `${st.shipQueue.length} on the slips` : ""), h("td.small" + (st.blockaded ? ".bad" : ""), {}, st.blockaded ? "BLOCKADED" : "")))) : h("p.small.muted", {}, "You hold no ports.")),
-    section("Escorts", h("p.small", {}, "Sea trade routes risk corsairs. Escort one with a fleet of two or more ships:"),
-      G.s.routes.filter((r) => r.kid === k.id && r.sea).map((rt) => h("div.row", {}, h("span.grow", {}, `${ST(rt.from).name} → ${ST(rt.to).name}`), select([["", "— no escort —"], ...fleets.map((f) => [f.id, f.name])], fleets.find((f) => f.task.type === "escort" && f.task.route === rt.id)?.id ?? "", (v) => { for (const f of fleets) if (f.task.type === "escort" && f.task.route === rt.id) f.task = { type: "idle" }; if (v !== "") { const f = FL(+v); f.task = { type: "escort", route: rt.id }; f.path = null; } rerender(); })))));
+    section("Escorts", h("p.small", {}, seaRoutes.length ? "Sea trade routes risk corsairs. Escort one with a fleet of two or more ships:" : "Sea trade routes risk corsairs, and a fleet of two or more ships can escort them. You have no sea routes yet: open one from the Economy panel's Trade Routes tab."),
+      seaRoutes.map((rt) => h("div.row", {}, h("span.grow", {}, `${ST(rt.from).name} → ${ST(rt.to).name}`), select([["", "— no escort —"], ...fleets.map((f) => [f.id, f.name])], fleets.find((f) => f.task.type === "escort" && f.task.route === rt.id)?.id ?? "", (v) => { for (const f of fleets) if (f.task.type === "escort" && f.task.route === rt.id) f.task = { type: "idle" }; if (v !== "") { const f = FL(+v); f.task = { type: "escort", route: rt.id }; f.path = null; } rerender(); })))));
 }
 
 /* ---------------- diplomacy ---------------- */
