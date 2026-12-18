@@ -69,6 +69,26 @@ export const EVENTS = [
     ],
   },
   {
+    id: "frost_fair", cat: "Seasons", icon: "⛸", title: "The Water Has Frozen",
+    when: () => {
+      const d = G.s.day % 360; if (d < 285 || d > 345) return null;
+      const w = G.world, W = w.W;
+      // a town beside a lake, or on a river, where the ice is thick enough to bear a crowd
+      const near = (st) => { if (!w.lake) return false; for (let b = -4; b <= 4; b++) for (let a = -4; a <= 4; a++) { const x = st.x + a, y = st.y + b; if (x >= 0 && y >= 0 && x < W && y < w.H && w.lake[y * W + x]) return true; } return false; };
+      const st = mine().filter((t) => t.type !== "castle" && (near(t) || (t.terrain && t.terrain.river))).sort((a, b2) => b2.pop - a.pop)[0];
+      return st ? { sid: st.id, lake: near(st) } : null;
+    },
+    text: (c) => `A hard frost has gripped ${ST(c.sid).name} for three weeks, and the ${c.lake ? "mere" : "river"} is frozen from bank to bank. Boys are already sliding on it with bones strapped to their boots; the alewives eye the ice and see a market. The old ferryman says it will hold. The old ferryman has said many things.`,
+    options: [
+      { t: "Proclaim a frost fair (100 gold)", tip: "−100 gold. +8 happiness in the town for three months, +renown. The ice may not hold everywhere.", ok: () => PK().gold >= 100, fx: (c) => {
+        gold(-100); const st = ST(c.sid); addMod(st, "happy", 8, 90, "The frost fair"); renown(10);
+        if (rng().chance(0.18)) { st.pop = Math.max(50, st.pop - 6); addMod(st, "happy", -3, 60, "Drowned at the fair"); return `Booths and braziers crowd the ice: roast ox, hot ale, a pie stall, skittles, even a fiddler. On the third day the ice gives way by the mill and six souls are lost. The fair goes on, quieter.`; }
+        return `For a week ${st.name} lives on the ice: tents and braziers, an ox roasted whole, skaters racing for a ham, and a bear that dances (badly). Songs about your fair will be sung for years.`; } },
+      { t: "Let the people make their own merriment", tip: "+3 happiness in the town.", fx: (c) => { addMod(ST(c.sid), "happy", 3, 60, "Skating on the ice"); return "Nobody waits for a proclamation. By nightfall half the town is on the ice, falling over and laughing about it."; } },
+      { t: "Forbid anyone to set foot on the ice", tip: "No danger, but −2 happiness in the town.", fx: (c) => { addMod(ST(c.sid), "happy", -2, 60, "Forbidden the ice"); return "Watchmen are posted on the banks. The children find a pond the watchmen don't know about."; } },
+    ],
+  },
+  {
     id: "bumper_harvest", cat: "Economy", icon: "🌾", title: "A Golden Harvest",
     when: () => { const d = G.s.day % 360; return d > 150 && d < 240 && mine().some((s) => has(s, "farm")) ? {} : null; },
     text: () => `The best harvest in living memory: the barns overflow and grain is stacked in churches. What should be done with the surplus?`,
