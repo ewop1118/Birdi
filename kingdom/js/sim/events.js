@@ -13,7 +13,7 @@ import { civilWar, changeLaw } from "./realm.js";
 import { makeArmy, makeFleet, randomOpenSea, nearestSea } from "./newgame.js";
 import { armySize, addUnits } from "./military.js";
 import { bestTerms } from "./ai.js";
-import { RES_INFO } from "../data/defs.js";
+import { RES_INFO, TRAITS } from "../data/defs.js";
 
 const rng = () => G.rng;
 const pick = (a) => G.rng.pick(a);
@@ -24,6 +24,8 @@ function gold(v) { if (v >= 0) income(PK(), "Events", v); else expense(PK(), "Ev
 function happyAll(v, days, why) { for (const st of mine()) addMod(st, "happy", v, days, why); }
 function legit(v) { PK().legitimacy = clamp(PK().legitimacy + v, 0, 100); }
 function auth(v) { PK().authority = clamp(PK().authority + v, 0, 100); }
+/* Give a trait with a chance, unless the character already has it or its opposite. */
+function addTrait(c, t, p = 1) { if (c.traits.includes(t) || c.traits.some((x) => TRAITS[x]?.opp === t) || !rng().chance(p)) return; c.traits.push(t); }
 function renown(v) { PC().renown = Math.max(0, (PC().renown || 0) + v); }
 
 /* Each event: id, cat, title, icon, when(ctx) → context or null, text(ctx), options [{t, tip, ok?(c), fx(c) → text}] */
@@ -203,6 +205,36 @@ export const EVENTS = [
     options: [
       { t: "Accept the match", tip: "You marry; relations with their realm improve greatly. Children may follow.", fx: (c) => { import("./diplomacy.js").then((m) => m.arrangeMarriage(PK().ruler, c.cid)); return "The wedding is celebrated with a week of feasting."; } },
       { t: "Decline politely", tip: "−5 relations.", fx: (c) => { remK(c.kid, PK().id, -5, "Declined a marriage", 24); return "Their envoy hides his disappointment."; } },
+    ],
+  },
+  {
+    id: "tutor", cat: "Family", icon: "📜", title: "A Tutor for the Child",
+    when: () => { const ch = PC().children.map(CH).find((c) => c && c.alive && !c.tutored && ageOf(c) >= 6 && ageOf(c) <= 12); return ch ? { cid: ch.id } : null; },
+    text: (c) => { const ch = CH(c.cid); return `${ch.name} is ${ageOf(ch)}, and the household argues over ${ch.female ? "her" : "his"} schooling. Your marshal wants a wooden sword in the child's hand by Easter; the chaplain wants a psalter; your steward, who has seen the accounts, wants someone to learn to count.`; },
+    options: [
+      { t: "Arms and horsemanship", tip: "+3 martial, +2 prowess; may make the child brave.", fx: (c) => { const ch = CH(c.cid); ch.tutored = "arms"; ch.skills.mar = Math.min(20, ch.skills.mar + 3); ch.skills.prw = Math.min(20, ch.skills.prw + 2); addTrait(ch, "brave", 0.4); return `${ch.name} is put up on a pony too big for ${ch.female ? "her" : "him"} and falls off eleven times. On the twelfth ${ch.female ? "she" : "he"} stays on.`; } },
+      { t: "Letters, Latin and the law", tip: "+3 learning, +2 diplomacy; may make the child a scholar.", fx: (c) => { const ch = CH(c.cid); ch.tutored = "letters"; ch.skills.lea = Math.min(20, ch.skills.lea + 3); ch.skills.dip = Math.min(20, ch.skills.dip + 2); addTrait(ch, "scholar", 0.25); return `A tutor arrives from the cathedral school with a satchel of books and a cane. ${ch.name} learns to read in a winter.`; } },
+      { t: "The counting-house (50 gold)", tip: "−50 gold. +4 stewardship; may make the child an administrator.", ok: () => PK().gold >= 50, fx: (c) => { const ch = CH(c.cid); gold(-50); ch.tutored = "ledger"; ch.skills.ste = Math.min(20, ch.skills.ste + 4); addTrait(ch, "administrator", 0.3); return `${ch.name} spends mornings with the clerks of the exchequer, and by summer can find a missing penny in a page of figures.`; } },
+    ],
+  },
+  {
+    id: "coming_of_age", cat: "Family", icon: "🗡", title: "Coming of Age",
+    when: () => { const ch = PC().children.map(CH).find((c) => c && c.alive && !c.ofAge && ageOf(c) >= 16 && ageOf(c) <= 18 && c.kingdom === PK().id); return ch ? { cid: ch.id } : null; },
+    text: (c) => { const ch = CH(c.cid); return `${ch.name} has turned ${ageOf(ch)}. ${ch.female ? "She" : "He"} is a grown ${ch.female ? "woman" : "man"} now in the eyes of the court, and the court is watching how you mark it.`; },
+    options: [
+      { t: "A feast and a tourney in their honour (150 gold)", tip: "−150 gold. +renown, the court warms to the child; +4 happiness in the capital.", ok: () => PK().gold >= 150, fx: (c) => { const ch = CH(c.cid); ch.ofAge = true; gold(-150); renown(10); ch.renown = (ch.renown || 0) + 15; for (const k2 of courtiers(PK().id)) remember(k2.id, ch.id, 10, "Feasted at their coming of age", 36); if (cap()) addMod(cap(), "happy", 4, 90, "A coming-of-age feast"); return `Three days of feasting. ${ch.name} rides in the tourney, does not disgrace ${ch.female ? "herself" : "himself"}, and dances until the candles gutter.`; } },
+      { t: "Give them a seat at the council table", tip: "They learn statecraft: +2 to their two best skills.", fx: (c) => { const ch = CH(c.cid); ch.ofAge = true; const top = Object.entries(ch.skills).sort((a, b) => b[1] - a[1]).slice(0, 2); for (const [k2] of top) ch.skills[k2] = Math.min(20, ch.skills[k2] + 2); return `${ch.name} sits at the foot of the council table, says nothing for a month, and then says something sensible.`; } },
+      { t: "A quiet blessing in the chapel", tip: "Nothing more.", fx: (c) => { CH(c.cid).ofAge = true; return "A blessing, a ring, and back to work."; } },
+    ],
+  },
+  {
+    id: "fever", cat: "Family", icon: "🤒", title: "A Fever at Court",
+    when: () => { const me = PC(); return ageOf(me) >= 35 && !me.wounds && G.rng.chance(0.5) ? {} : null; },
+    text: () => `You wake soaked and shivering, and by noon you cannot stand. The court physician talks of humours; your confessor talks of your soul; your steward quietly asks where the seal is kept.`,
+    options: [
+      { t: "Send for a physician from the south (120 gold)", tip: "−120 gold. Most likely a quick recovery.", ok: () => PK().gold >= 120, fx: () => { gold(-120); const me = PC(); if (rng().chance(0.85)) return "The physician bleeds you, feeds you barley water and forbids wine. Infuriatingly, it works. You are on your feet within the week."; me.health = Math.max(0.3, me.health - 0.1); return "The fever breaks at last, but it leaves you weaker than before."; } },
+      { t: "Prayers and the relics of the chapel", tip: "+legitimacy if you recover; a risk to your health.", fx: () => { const me = PC(); if (rng().chance(0.65)) { legit(4); return "On the third night the fever breaks. The chaplain calls it a miracle, loudly, in the market square."; } me.health = Math.max(0.3, me.health - 0.15); return "You recover, slowly. Something of the fever stays in your chest on cold mornings."; } },
+      { t: "Rest, broth, and no visitors", tip: "A little risk; nothing spent.", fx: () => { const me = PC(); if (rng().chance(0.75)) return "Two weeks in bed, a great deal of broth, and you are yourself again."; me.health = Math.max(0.3, me.health - 0.1); return "It takes a month to shake off, and longer to stop coughing."; } },
     ],
   },
   /* ---------------- Military ---------------- */
