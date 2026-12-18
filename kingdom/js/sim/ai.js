@@ -233,6 +233,15 @@ export function bestTerms(w, winner, score) {
 }
 
 /* ---------------- Generals (every few days) ---------------- */
+/* A general who finds no road (or a captain no sea lane) to a place doesn't ask again for two months:
+   a failed search scans the whole map, and the AI used to repeat it every five days. */
+function tryRoute(order, u, x, y, task) {
+  const day = G.s.day, key = Math.floor(x) + "," + Math.floor(y);
+  if (u.noRoute && u.noRoute.key === key && u.noRoute.until > day) return "no route";
+  const e = order(u, x, y, task);
+  if (e) u.noRoute = { key, until: day + 60 }; else if (u.noRoute) delete u.noRoute;
+  return e;
+}
 export function aiGenerals() {
   const s = G.s;
   for (const a of s.armies.slice()) {
@@ -242,7 +251,7 @@ export function aiGenerals() {
     const foes = enemiesOf(a.kingdom).filter((e) => !K(e).pirate);
     if (!foes.length) {
       // peace: return home and garrison
-      if (!a.moving && a.fleet == null && a.home != null && ST(a.home) && ctrl(ST(a.home)) === a.kingdom && dist(a.x, a.y, ST(a.home).x, ST(a.home).y) > 2 && G.rng.chance(0.3)) orderMove(a, ST(a.home).x, ST(a.home).y, { type: "station", sid: a.home });
+      if (!a.moving && a.fleet == null && a.home != null && ST(a.home) && ctrl(ST(a.home)) === a.kingdom && dist(a.x, a.y, ST(a.home).x, ST(a.home).y) > 2 && G.rng.chance(0.3)) tryRoute(orderMove, a, ST(a.home).x, ST(a.home).y, { type: "station", sid: a.home });
       continue;
     }
     if (a.siegeId != null || a.fleet != null || a.morale < 0.4) continue;
@@ -251,10 +260,10 @@ export function aiGenerals() {
     // 1. invaders in our land
     const threats = s.armies.filter((e) => foes.includes(e.kingdom) && e.fleet == null && dist(e.x, e.y, a.x, a.y) < 28 && heldBy(a.kingdom).some((st) => dist(st.x, st.y, e.x, e.y) < 10));
     const weak = threats.filter((e) => power(e.units) < power(a.units) * 1.1).sort((x, y) => dist(x.x, x.y, a.x, a.y) - dist(y.x, y.y, a.x, a.y))[0];
-    if (weak) { orderMove(a, weak.x, weak.y, { type: "intercept", target: weak.id }); continue; }
+    if (weak) { tryRoute(orderMove, a, weak.x, weak.y, { type: "intercept", target: weak.id }); continue; }
     // relieve a besieged town of ours
     const besieged = heldBy(a.kingdom).find((st) => st.siege && dist(st.x, st.y, a.x, a.y) < 35);
-    if (besieged) { const sg = s.sieges.find((x) => x.id === besieged.siege); const att = sg ? sg.armies.map(AR).filter(Boolean).reduce((x, e) => x + power(e.units), 0) : 0; if (att < power(a.units) * 1.2) { orderMove(a, besieged.x, besieged.y, { type: "relieve", sid: besieged.id }); continue; } }
+    if (besieged) { const sg = s.sieges.find((x) => x.id === besieged.siege); const att = sg ? sg.armies.map(AR).filter(Boolean).reduce((x, e) => x + power(e.units), 0) : 0; if (att < power(a.units) * 1.2) { tryRoute(orderMove, a, besieged.x, besieged.y, { type: "relieve", sid: besieged.id }); continue; } }
     if (a.moving) continue;
     if (size < 250) continue;
     // 2. besiege the nearest enemy settlement we can reach
@@ -262,7 +271,7 @@ export function aiGenerals() {
     let sent = false;
     for (const st of targets.slice(0, 4)) {
       if (G.world.mass[idx(st.x, st.y)] === G.world.mass[idx(Math.floor(a.x), Math.floor(a.y))]) {
-        if (orderMove(a, st.x, st.y, { type: "siege", sid: st.id }) == null) { sent = true; break; }
+        if (tryRoute(orderMove, a, st.x, st.y, { type: "siege", sid: st.id }) == null) { sent = true; break; }
       }
     }
     if (sent) continue;
@@ -278,13 +287,13 @@ export function aiGenerals() {
     if (f.moving) continue;
     if (foes.length && fleetSize(f) >= 3 && f.condition > 0.5 && f.task.type !== "blockade") {
       const port = s.settlements.filter((st) => foes.includes(ctrl(st)) && st.dock).sort((x, y) => dist(x.dock.x, x.dock.y, f.x, f.y) - dist(y.dock.x, y.dock.y, f.x, f.y))[0];
-      if (port && dist(port.dock.x, port.dock.y, f.x, f.y) < 60) orderSail(f, port.dock.x, port.dock.y, { type: "blockade", sid: port.id });
+      if (port && dist(port.dock.x, port.dock.y, f.x, f.y) < 60) tryRoute(orderSail, f, port.dock.x, port.dock.y, { type: "blockade", sid: port.id });
     } else if (!foes.length && f.docked == null && f.task.type !== "patrol") {
       const home = s.settlements.filter((st) => ctrl(st) === f.kingdom && st.dock).sort((x, y) => dist(x.dock.x, x.dock.y, f.x, f.y) - dist(y.dock.x, y.dock.y, f.x, f.y))[0];
-      if (home) orderSail(f, home.dock.x, home.dock.y, { type: "dock", sid: home.id });
+      if (home) tryRoute(orderSail, f, home.dock.x, home.dock.y, { type: "dock", sid: home.id });
     } else if (f.condition < 0.45 && f.docked == null) {
       const home = s.settlements.filter((st) => ctrl(st) === f.kingdom && st.dock).sort((x, y) => dist(x.dock.x, x.dock.y, f.x, f.y) - dist(y.dock.x, y.dock.y, f.x, f.y))[0];
-      if (home) orderSail(f, home.dock.x, home.dock.y, { type: "dock", sid: home.id });
+      if (home) tryRoute(orderSail, f, home.dock.x, home.dock.y, { type: "dock", sid: home.id });
     }
   }
 }
