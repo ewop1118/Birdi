@@ -9,6 +9,7 @@ import { dailyRecruitment, dailyArmies, dailyScouts, detectEncounters, fieldBatt
 import { dailyShipyards, dailyFleets, dailyCamps, navalEncounters, navalBattle, embark, landArmy, monthlyCorsairs } from "./naval.js";
 import { dailySieges, startSiege } from "./siege.js";
 import { monthlyChars } from "./chars.js";
+import { monthlyLaws } from "./laws.js";
 import { monthlyRealm, processDeaths, cleanupRealms, peasantRevolt } from "./realm.js";
 import { monthlyDiplomacy, declareWar, makePeace, usurp } from "./diplomacy.js";
 import { monthlyAI, aiGenerals, bestTerms } from "./ai.js";
@@ -137,6 +138,7 @@ function monthly() {
   monthlyUpkeep();
   monthlyChars();
   monthlyRealm();
+  monthlyLaws();
   monthlyDiplomacy();
   monthlyAI();
   monthlyCorsairs();

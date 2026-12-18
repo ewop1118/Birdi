@@ -14,7 +14,7 @@ import { builtText } from "../data/writing.js";
 
 export const lawVal = (k, key) => {
   let v = 0;
-  for (const cat in k.laws) { const o = LAWS[cat].opts[k.laws[cat]]; if (o && o[key]) v += o[key]; }
+  for (const cat in k.laws) { const o = LAWS[cat] && LAWS[cat].opts[k.laws[cat]]; if (o && o[key]) v += o[key]; }
   return v;
 };
 export const modSum = (list, key) => (list || []).reduce((a, m) => a + (m.key === key ? m.v : 0), 0);
@@ -276,7 +276,7 @@ export function monthlySettlements() {
     st.income = { tax, trade: trade + tariff, sea };
     if (st.occ != null) { income(ctl, "Occupied lands", (tax + trade) * 0.5); continue; }
     if (st.holder != null && CH(st.holder) && CH(st.holder).alive && CH(st.holder).kingdom === k.id) {
-      const share = LAWS.authority.opts[k.laws.authority].vassalTax;
+      const share = lawVal(k, "vassalTax"); // crown authority, and shield-money under scutage
       income(k, "Vassal taxes", (tax + trade + tariff) * share);
     } else {
       income(k, "Taxes", tax);
