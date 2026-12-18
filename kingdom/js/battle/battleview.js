@@ -18,6 +18,7 @@ import { soldier, knight, treeGeo, treeGeoLow, seasonalLeaves } from "../render/
 import { h, btn, clear, num, bar, toast, modal } from "../ui/dom.js";
 import { armsURL } from "../ui/heraldry.js";
 import { makeNoise } from "../core/util.js";
+import { buildWeather } from "../render/env.js";
 
 const FIELD_W = 150, FIELD_D = 110;
 const SHAPES = ["inf", "rng", "cav"];
@@ -40,6 +41,9 @@ export class BattleView {
     this._input();
     this.cam = { x: 0, z: this.pSign * 12, dist: 58, yaw: this.pSign > 0 ? 0 : Math.PI, pitch: 0.62 };
     this.banner(this.assault ? `The Assault on ${this.town.name}` : "Battle!", this.assault ? "Take the walls" : `${kname(this.sides[0].kid)} against ${kname(this.sides[1].kid)}`);
+    // the rain weakens every bow on the field: say so, as the herald would
+    const wtx = G.s.weather.type;
+    if (wtx === "rain" || wtx === "storm") setTimeout(() => { if (!this.over) this.banner(wtx === "storm" ? "A Storm Breaks" : "Rain on the Field", "Wet bowstrings: every volley loses its bite"); }, 2900);
   }
 
   /* ---------------- forces ---------------- */
@@ -137,10 +141,20 @@ export class BattleView {
     this.scene.add(ground);
     // sky, light, fog
     const night = this.app.world3d.night || 0;
-    this.scene.background = new THREE.Color(0x9fb8d0).lerp(new THREE.Color(0x1a2030), night * 0.8);
-    this.scene.fog = new THREE.Fog(this.scene.background, 120, 330);
-    this.scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x5a4a30, 0.9 - night * 0.5));
-    const sun = new THREE.DirectionalLight(0xfff0d8, 2.4 - night * 1.6);
+    // the day's weather on the field: grey skies and rain, snow, or a fog that hides the far ranks
+    const wt = G.s.weather.type;
+    const sky = { rain: 0x8794a0, storm: 0x5e6874, snow: 0xc4ccd4, fog: 0xbcc2c6 }[wt] || 0x9fb8d0;
+    const dim = { rain: 0.72, storm: 0.5, snow: 0.8, fog: 0.75 }[wt] || 1;
+    this.scene.background = new THREE.Color(sky).lerp(new THREE.Color(0x1a2030), night * 0.8);
+    this.scene.fog = wt === "fog" ? new THREE.Fog(this.scene.background, 25, 150) : new THREE.Fog(this.scene.background, wt === "clear" ? 120 : 70, wt === "clear" ? 330 : 260);
+    this.scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x5a4a30, (0.9 - night * 0.5) * (0.85 + dim * 0.15)));
+    const sun = new THREE.DirectionalLight(0xfff0d8, (2.4 - night * 1.6) * dim);
+    this.sun = sun; this.sunI = sun.intensity;
+    if (wt === "rain" || wt === "storm" || wt === "snow") {
+      this.weather = buildWeather({ count: this.Q.weather || 1200 });
+      this.weather.group.scale.setScalar(1.8); // the field is drawn larger than the map
+      this.scene.add(this.weather.group);
+    }
     sun.position.set(60, 90, 40); sun.castShadow = !!this.Q.battleShadow;
     sun.shadow.mapSize.set(this.Q.shadow || 1024, this.Q.shadow || 1024);
     Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 260 });
@@ -740,6 +754,11 @@ export class BattleView {
       const y0 = this.hAt(c.x, c.z);
       this.camera.position.set(c.x + Math.sin(c.yaw) * Math.cos(c.pitch) * c.dist, y0 + Math.sin(c.pitch) * c.dist, c.z + Math.cos(c.yaw) * Math.cos(c.pitch) * c.dist);
       this.camera.lookAt(c.x, y0, c.z);
+    }
+    if (this.weather) {
+      const tx = this.followReg && this.alive(this.followReg) ? this.followReg.x : c.x, tz = this.followReg && this.alive(this.followReg) ? this.followReg.z : c.z;
+      this.weather.update(dt, G.s.weather.type, new THREE.Vector3(tx, this.hAt(tx, tz) - 4, tz), G.s.weather.intensity || 0.8, G.s.weather.wind || 0.3);
+      this.sun.intensity = this.sunI + this.weather.flash * 5;
     }
     const el = this.r.domElement;
     if (this.camera.aspect !== el.clientWidth / el.clientHeight) { this.camera.aspect = el.clientWidth / el.clientHeight; this.camera.updateProjectionMatrix(); }
