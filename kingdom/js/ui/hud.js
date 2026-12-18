@@ -1,7 +1,7 @@
 /* Sovereign · ui/hud.js
    The in-game interface on the world map: top bar (realm, goods, date, speed), sidebar of panels,
    map modes, labels, selection and orders, toasts, events and battle prompts. */
-import { G, K, ST, CH, AR, FL, PK, PC, ctrl, hostile, isPlayer, dateStr, season, kname, cname, atWar } from "../sim/state.js";
+import { G, K, ST, CH, AR, FL, PK, PC, ctrl, hostile, isPlayer, dateStr, season, kname, cname, atWar, rankStyle } from "../sim/state.js";
 import { RES, RES_INFO, UNITS } from "../data/defs.js";
 import { realmStock, balance } from "../sim/economy.js";
 import { armySize, orderMove, avgMorale, estimate, UNIT_ICON } from "../sim/military.js";
@@ -427,7 +427,7 @@ export function compText(list) {
 }
 export function titleOf(k, c) {
   const f = c.female;
-  const t = { count: f ? "Countess" : "Count", duke: f ? "Duchess" : "Duke", king: f ? "Queen" : "King", emperor: f ? "Empress" : "Emperor" }[k.rank] || "Lord";
+  const t = rankStyle(k)[f ? 1 : 0];
   return k.landless ? (f ? "Pretender Queen" : "Pretender King") : t;
 }
 function saveMenu() {

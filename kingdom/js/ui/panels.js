@@ -2,7 +2,7 @@
    The great panels behind the sidebar: Realm, Court, Economy, Army, Navy, Diplomacy, War and the
    Chronicle. Each one reads the live state and acts through the simulation's own functions. */
 import { greeting, answer, ambition, temperament } from "../data/voices.js";
-import { G, K, ST, CH, AR, FL, PK, PC, ctrl, isPlayer, hostile, kname, cname, atWar, ageOf, dateStr, shortDate, ownedBy, heldBy, living, warBetween } from "../sim/state.js";
+import { G, K, ST, CH, AR, FL, PK, PC, ctrl, isPlayer, hostile, kname, cname, atWar, ageOf, dateStr, shortDate, ownedBy, heldBy, living, warBetween, rulerTitle } from "../sim/state.js";
 import { LAWS, COUNCIL, RES, RES_INFO, UNITS, UNIT_ORDER, SHIPS, TRAITS } from "../data/defs.js";
 import { lawChangeError, changeLaw, setTax, councilSeats, appoint, demesne, demesneLimit, vassalLords, proclaimError, proclaimKingdom, empireError, proclaimEmpire } from "../sim/realm.js";
 import { courtiers, heirs, opinion, skill, memories, SKILLS } from "../sim/chars.js";
@@ -45,7 +45,7 @@ const act = (fn, ok) => () => { const e = fn(); if (e) toast(e, "bad"); else if 
 // like el.append, but skipping the null/false left by conditional parts (append would print "null")
 const app = (el, ...k) => el.append(...k.flat().filter((x) => x != null && x !== false && x !== ""));
 const costText = (c, mult = 1) => Object.entries(c).filter(([, v]) => v).map(([r, v]) => `${r === "gold" ? "🪙" : RES_INFO[r].icon} ${num(v * mult)}`).join(" ");
-const portrait = (c, size = 64, extra = {}) => { const k = c.kingdom != null ? K(c.kingdom) : null; const rank = k && k.ruler === c.id ? k.rank : null; return h("div.portrait-box", { style: { width: size + "px", height: size * 1.1667 + "px" }, html: portraitSVG(c, { age: ageOf(c), color: k ? k.color : "#555", color2: k ? k.color2 : "#ccc", rank, wounded: c.wounds > 0, armor: extra.armor }) }); };
+const portrait = (c, size = 64, extra = {}) => { const k = c.kingdom != null ? K(c.kingdom) : null; const rank = k && k.ruler === c.id ? (k.rank === "king" && /^Republic of/.test(k.name) ? "doge" : k.rank) : null; return h("div.portrait-box", { style: { width: size + "px", height: size * 1.1667 + "px" }, html: portraitSVG(c, { age: ageOf(c), color: k ? k.color : "#555", color2: k ? k.color2 : "#ccc", rank, wounded: c.wounds > 0, armor: extra.armor }) }); };
 
 /* ---------------- realm ---------------- */
 function realm(el) {
@@ -290,7 +290,7 @@ function diplomacy(el) {
     const r = relation(o.id, k.id);
     const tag = o.id === rival ? " · ⚔ your rival" : r >= 50 ? " · old friends" : "";
     return h("div.card.click", { style: o.id === sub.dip ? { background: "rgba(216,172,72,.35)" } : {}, onclick: () => { sub.dip = o.id; render(); } },
-      h("div.row", { style: { flexWrap: "nowrap" } }, h("img", { src: armsURL(o.arms, 26, 31) }), h("div.grow", {}, h("b.small", {}, o.name), h("div.small.muted", {}, `${o.rank}${atWar(k.id, o.id) ? " · ⚔ WAR" : k.allies.includes(o.id) ? " · ally" : ""}${borders(k.id, o.id) ? " · neighbour" : ""}${tag}`)),
+      h("div.row", { style: { flexWrap: "nowrap" } }, h("img", { src: armsURL(o.arms, 26, 31) }), h("div.grow", {}, h("b.small", {}, o.name), h("div.small.muted", {}, `${rulerTitle(o.id).toLowerCase()}${atWar(k.id, o.id) ? " · ⚔ WAR" : k.allies.includes(o.id) ? " · ally" : ""}${borders(k.id, o.id) ? " · neighbour" : ""}${tag}`)),
         h("span.small" + (r < -20 ? ".bad" : r > 20 ? ".good" : ""), {}, (r > 0 ? "+" : "") + r)));
   }));
   const detail = h("div.grow");

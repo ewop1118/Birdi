@@ -64,6 +64,8 @@ export function portraitSVG(c, opts = {}) {
   if (crown === "emperor") s += `<path d="M36 30 L36 12 L44 20 L52 8 L60 18 L68 8 L76 20 L84 12 L84 30 Z" fill="#e0b440" stroke="#8a6a20" stroke-width="1.2"/><circle cx="60" cy="24" r="3" fill="#b02030"/><circle cx="46" cy="25" r="2" fill="#2050a0"/><circle cx="74" cy="25" r="2" fill="#2050a0"/>`;
   else if (crown === "king") s += `<path d="M38 30 L38 16 L46 23 L53 13 L60 22 L67 13 L74 23 L82 16 L82 30 Z" fill="#d8ac38" stroke="#8a6a20" stroke-width="1.2"/><circle cx="60" cy="26" r="2.4" fill="#b02030"/>`;
   else if (crown === "duke") s += `<path d="M38 30 L38 20 Q49 15 60 20 Q71 15 82 20 L82 30 Z" fill="#d0a640" stroke="#8a6a20" stroke-width="1"/><circle cx="48" cy="20" r="1.8" fill="#f0e0c0"/><circle cx="60" cy="19" r="1.8" fill="#f0e0c0"/><circle cx="72" cy="20" r="1.8" fill="#f0e0c0"/>`;
+  // the doge's corno: a stiff cap of red brocade rising to a horn at the back, over a white coif
+  else if (crown === "doge") s += `<path d="M34 34 Q34 22 44 18 Q56 13 70 9 Q78 6 82 10 Q86 22 86 34 Z" fill="#b8302a" stroke="#6a1a14" stroke-width="1.2"/><path d="M34 34 L86 34 L86 30 L34 30 Z" fill="#d8ac38"/><path d="M48 22 Q60 18 74 14" stroke="#e0b860" stroke-width="1.4" fill="none"/>`;
   else if (crown === "count") s += `<path d="M39 30 L39 23 L81 23 L81 30 Z" fill="#c09a48" stroke="#7a5a20" stroke-width="1"/>`;
   if (opts.wounded) s += `<path d="M70 40 L78 48" stroke="#8a2020" stroke-width="2"/><path d="M38 36 Q46 30 52 36" stroke="#e8e0d0" stroke-width="4" fill="none" opacity="0.8"/>`;
   s += `</g>`;

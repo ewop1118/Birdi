@@ -3,7 +3,7 @@
    after a few years the strongest of them becomes a byname, "the Builder", "Lionheart", "Lackland",
    and a long reign without great deeds falls back on character: "the Just", "the Cruel", "the Old".
    A greater deed later can replace an earlier name. */
-import { G, K, CH, chron, notify, ageOf, rulerTitle } from "./state.js";
+import { G, K, CH, chron, notify, ageOf, rulerTitle, rankStyle } from "./state.js";
 
 /* count a deed for the ruler of realm kid */
 export function deed(kid, key, n = 1) {
@@ -122,5 +122,4 @@ export function eulogy(c, to = G.s.day) {
   if (c.byname) t += ` History will remember ${c.female ? "her" : "him"} as ${c.name} ${c.byname}.`;
   return t.replace(/^./, (x) => x.toUpperCase());
 }
-const RANKS = { emperor: ["Emperor", "Empress"], king: ["King", "Queen"], duke: ["Duke", "Duchess"], count: ["Count", "Countess"] };
-export function rankWord(rank, female) { const r = RANKS[rank] || ["Lord", "Lady"]; return r[female ? 1 : 0]; }
+export function rankWord(rank, female, k) { return rankStyle(k, rank)[female ? 1 : 0]; }

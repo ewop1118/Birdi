@@ -74,15 +74,19 @@ export function cname(cid) {
   if (!c) return "Nobody";
   return c.name + (c.dynasty ? " " + c.dynasty : "") + (c.byname ? " " + c.byname : "");
 }
+/* A crowned realm's ruler takes the style of its land: the doge of a republic, the tsar of a
+   tsardom. [male, female], or null for the plain King and Queen. */
+const STYLES = [[/^Republic of/, "Doge", "Dogaressa"], [/^Tsardom of/, "Tsar", "Tsaritsa"], [/^Principality of/, "Grand Prince", "Grand Princess"], [/^Jarldom of/, "Jarl", "Jarl"], [/^High Kingdom of/, "High King", "High Queen"]];
+export function rankStyle(k, rank = k && k.rank) {
+  const RK = { emperor: ["Emperor", "Empress"], king: ["King", "Queen"], duke: ["Duke", "Duchess"], count: ["Count", "Countess"] };
+  if (rank === "king" && k && k.name) for (const [re, m, f] of STYLES) if (re.test(k.name)) return [m, f];
+  return RK[rank] || ["Lord", "Lady"];
+}
 export function rulerTitle(kid) {
   const k = K(kid);
   if (k.pirate) return "Corsair Captain";
   if (k.rebel != null) return "Rebel Leader";
   const r = CH(k.ruler);
   const f = r && r.female;
-  if (k.rank === "emperor") return f ? "Empress" : "Emperor";
-  if (k.rank === "king") return f ? "Queen" : "King";
-  if (k.rank === "duke") return f ? "Duchess" : "Duke";
-  if (k.rank === "count") return f ? "Countess" : "Count";
-  return f ? "Lady" : "Lord";
+  return rankStyle(k)[f ? 1 : 0];
 }

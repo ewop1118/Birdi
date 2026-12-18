@@ -148,7 +148,7 @@ export const EVENTS = [
     ],
   },
   {
-    id: "succession", cat: "Succession", icon: "👑", title: (c) => `The ${rankWord(PK().rank, CH(c.dead)?.female)} Is Dead. Long Live the ${rankWord(PK().rank, CH(c.heir)?.female)}!`, forced: true,
+    id: "succession", cat: "Succession", icon: "👑", title: (c) => `The ${rankWord(PK().rank, CH(c.dead)?.female, PK())} Is Dead. Long Live the ${rankWord(PK().rank, CH(c.heir)?.female, PK())}!`, forced: true,
     when: () => null,
     text: (c) => `${cname(c.dead)} has died ${CH(c.dead).deathCause}. The bells toll across ${/ of /.test(PK().name) ? "the " + PK().name : PK().name}. ${eulogy(CH(c.dead), CH(c.dead).died ?? G.s.day)} Now ${cname(c.heir)} takes up the ${PK().rank === "count" || PK().rank === "duke" ? "coronet" : "crown"} and the burden of the realm. Legitimacy is ${Math.round(PK().legitimacy)}.`,
     options: [
