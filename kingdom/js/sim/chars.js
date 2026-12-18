@@ -10,13 +10,21 @@ export const SKILLS = { mar: "Martial", ste: "Stewardship", dip: "Diplomacy", in
 const PERSONAL = ["brave", "craven", "ambitious", "content", "greedy", "generous", "honest", "deceitful", "just", "arbitrary", "wrathful", "calm", "cruel", "kind", "zealous", "cynical", "diligent", "lazy", "paranoid", "trusting"];
 const EDU = ["strategist", "administrator", "seafarer", "scholar", "schemer", "charismatic", "giant", "frail"];
 
+/* A name not already worn by someone living at the same court, so the court list stays readable
+   (a few tries; a crowded court may still repeat one). */
+function freshName(rng, culture, female, kid) {
+  let n = personName(rng, culture, female);
+  if (kid == null) return n;
+  for (let t = 0; t < 4 && G.s.chars.some((c) => c.alive && c.kingdom === kid && c.name === n); t++) n = personName(rng, culture, female);
+  return n;
+}
 export function makeChar(o) {
   const s = G.s, rng = G.rng;
   const female = o.female != null ? o.female : rng.chance(0.5);
   const age = o.age != null ? o.age : rng.int(16, 60);
   const c = {
     id: s.chars.length,
-    name: o.name || personName(rng, o.culture, female),
+    name: o.name || freshName(rng, o.culture, female, o.kingdom),
     dynasty: o.dynasty != null ? o.dynasty : dynastyName(rng, o.culture),
     culture: o.culture, female,
     born: s.day - age * 360 - rng.int(0, 359),
