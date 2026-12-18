@@ -96,7 +96,7 @@ export const EVENTS = [
     id: "may_day", cat: "Seasons", icon: "🌸", title: "May Morning",
     when: () => {
       const d = G.s.day % 360; if (d < 55 || d > 68) return null;
-      const st = mine().filter((t) => t.type !== "castle").sort((a, b2) => b2.pop - a.pop)[0];
+      const st = mine().sort((a, b2) => b2.pop - a.pop)[0];
       return st ? { sid: st.id } : null;
     },
     text: (c) => `Before dawn the young folk of ${ST(c.sid).name} went out to the woods to bring in the may, and came back with hawthorn in their hair and a birch trunk on their shoulders for a maypole. The priest has preached twice against it already. The guilds ask whether you will crown a May Queen.`,
@@ -110,7 +110,7 @@ export const EVENTS = [
     id: "midsummer", cat: "Seasons", icon: "🔥", title: "Midsummer Fires",
     when: () => {
       const d = G.s.day % 360; if (d < 105 || d > 118) return null;
-      const st = mine().filter((t) => t.type !== "castle" && t.stock.wood > 40).sort((a, b2) => b2.pop - a.pop)[0];
+      const st = mine().filter((t) => t.stock.wood > 40).sort((a, b2) => b2.pop - a.pop)[0];
       return st ? { sid: st.id } : null;
     },
     text: (c) => `It is Saint John's Eve, the shortest night of the year. On the hills around ${ST(c.sid).name} the people are piling brushwood for the bonfires, to leap over for luck and drive cartwheels of fire down the slopes. The woodwardens point out that the summer has been dry.`,
