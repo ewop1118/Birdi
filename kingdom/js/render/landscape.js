@@ -142,7 +142,7 @@ export function buildRiverMesh(world, T, chains, spots, shared) {
     Object.assign(sh.uniforms, shared);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute vec3 aX; varying vec3 vX; varying vec2 vRU; varying vec2 vRW;")
       .replace("#include <uv_vertex>", "#include <uv_vertex>\nvX = aX; vRU = uv; vRW = (modelMatrix * vec4(position, 1.0)).xz;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nvarying vec3 vX; varying vec2 vRU; varying vec2 vRW;")
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nuniform float uSnow; varying vec3 vX; varying vec2 vRU; varying vec2 vRW;")
       .replace("#include <color_fragment>", `#include <color_fragment>
 {
   float x = vRU.x, v = vRU.y, ex = min(x, 1.0 - x);
@@ -159,9 +159,14 @@ export function buildRiverMesh(world, T, chains, spots, shared) {
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.9, 0.94, 0.95), foam * 0.85);
   // a little foam where an estuary meets the tide
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.7, 0.78, 0.76), vX.y * smoothstep(0.6, 0.8, r1) * 0.4);
+  // winter: shelf ice creeps out from both banks, and brooks freeze over; fast water and estuaries stay open
+  float frz = smoothstep(0.55, 0.8, uSnow) * (1.0 - smoothstep(0.05, 0.3, vX.x)) * (1.0 - vX.y);
+  float edgeN = texture2D(uNoise, vRW * 0.8).r;
+  float shelf = 1.0 - smoothstep(0.2, 0.3, ex - edgeN * 0.14 - vX.z * 0.5);
+  diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.6, 0.7, 0.77), vec3(0.84, 0.88, 0.92), edgeN), frz * shelf * 0.95);
   float kn = smoothstep(0.38, 0.62, texture2D(uFog, vRW / uMapSize).r);
   diffuseColor.rgb = mix(vec3(0.42, 0.47, 0.48), diffuseColor.rgb, kn);
-  diffuseColor.a = smoothstep(0.0, 0.2, ex) * mix(0.12, 0.92, kn) * (1.0 - vX.y * 0.55);
+  diffuseColor.a = smoothstep(0.0, 0.2 - frz * 0.14, ex) * mix(0.12, 0.92, kn) * (1.0 - vX.y * 0.55);
 }`);
   };
   const mesh = new THREE.Mesh(geo, mat);
