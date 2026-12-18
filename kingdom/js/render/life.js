@@ -6,6 +6,7 @@
    - merchant cogs sailing between known harbours along real sea lanes;
    - families of ducks paddling on the lakes and ponds near the camera.
    Nothing here touches the simulation, and the counts follow the graphics profile. */
+import { festival } from "../sim/spectacles.js";
 import * as THREE from "three";
 import { G, ctrl, K } from "../sim/state.js";
 import { W, idx, elev } from "../world/worldgen.js";
@@ -177,8 +178,9 @@ export class Life {
     this.marketHour = tod > 0.3 && tod < 0.5;
     for (const [st] of towns) {
       if (st.siege) continue;
-      const busy = rhythm * clamp(0.45 + (st.prosperity || 50) / 100 - Math.max(0, (st.unrest || 0) - 40) / 100, 0.3, 1.3);
-      const n = Math.min(this.maxPeople - total, clamp(Math.round(st.pop / 90 * busy), 3, st.type === "city" ? 46 : 26));
+      const fest = festival(st.id);
+      const busy = (fest ? Math.max(rhythm, 0.6) * (fest.rich ? 1.7 : 1.1) : rhythm) * clamp(0.45 + (st.prosperity || 50) / 100 - Math.max(0, (st.unrest || 0) - 40) / 100, 0.3, 1.3);
+      const n = Math.min(this.maxPeople - total, clamp(Math.round(st.pop / 90 * busy), 3, (st.type === "city" ? 46 : 26) * (fest ? 1.4 : 1)));
       if (n <= 0) break;
       want.set(st.id, n); total += n;
     }

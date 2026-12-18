@@ -18,6 +18,7 @@ import { DAYS_PER_MONTH } from "../data/defs.js";
 import { dailyExplore } from "./explore.js";
 import { dailyPOIs } from "./poi.js";
 import { dailyCaravans } from "./caravans.js";
+import { dailySpectacles, monthlySpectacles } from "./spectacles.js";
 import { dailyQuests } from "./quests.js";
 import { dailyEncounters } from "./encounters.js";
 import "./worldevents.js";
@@ -55,6 +56,7 @@ export function tick() {
   dailyCamps();
   dailyPOIs();
   dailyCaravans();
+  dailySpectacles();
   for (const [aid, sid] of s.siegeRequests) { const a = AR(aid); if (a && armySize(a)) startSiege(a, ST(sid)); }
   for (const [aid, fid] of s.embarkRequests) { const a = AR(aid), f = FL(fid); if (a && f) { const e = embark(a, f); if (e && isPlayer(a.kingdom)) notify(e, "bad"); } }
   for (const [fid, x, y] of s.landRequests) { const f = FL(fid); if (f) { const r = landArmy(f, x, y); if (typeof r === "string" && isPlayer(f.kingdom)) notify(r, "bad"); } }
@@ -97,6 +99,7 @@ function monthly() {
   monthlyAI();
   monthlyCorsairs();
   monthlyEventMods();
+  monthlySpectacles();
   for (const sid of s.pendingRevolts || []) peasantRevolt(ST(sid));
   s.pendingRevolts = [];
   // the named heir of a childless liege

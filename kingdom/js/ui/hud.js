@@ -20,7 +20,7 @@ import { inspect, refreshInspector, closeInspector } from "./inspector.js";
 import { help } from "./title.js";
 import { graphicsBlock } from "./graphics.js";
 import { soundBlock } from "./sound.js";
-import { Tracker, GuideCard, openSearch, offerQuestFrom, huntDialog, fishDialog, travelTo } from "./adventure.js";
+import { Tracker, GuideCard, openSearch, offerQuestFrom, huntDialog, fishDialog, travelTo, caravanTitle } from "./adventure.js";
 import { POI_TYPES, poi, bandOf } from "../sim/poi.js";
 import { CV } from "../sim/caravans.js";
 import { activeQuests, questTarget } from "../sim/quests.js";
@@ -32,6 +32,7 @@ const SIDE = [
   ["navy", "⛵", "Navy"], ["diplomacy", "🕊", "Diplomacy"], ["war", "🗺", "War"], ["journal", "📖", "Journal"], ["chronicle", "📜", "Chronicle"],
 ];
 const WEATHER = { clear: ["☀", "Clear"], rain: ["🌧", "Rain"], fog: ["🌫", "Fog"], storm: ["⛈", "Storm"], snow: ["❄", "Snow"] };
+const CV_ICON = { caravan: "🐂", peddler: "🎒", procession: "🎺", envoy: "🕊" };
 
 export class Hud {
   constructor(app) {
@@ -189,7 +190,7 @@ export class Hud {
     else if (o.type === "army") { const a = AR(o.id); if (a) { const est = estimate(armySize(a), isPlayer(a.kingdom) || a.seen); html = `<b>${a.name}</b><br>${kname(a.kingdom)} · ${est.text} men`; } }
     else if (o.type === "fleet") { const f = FL(o.id); if (f) html = `<b>${f.name}</b><br>${kname(f.kingdom)} · ${fleetSize(f)} ships`; }
     else if (o.type === "poi") { const p = poi(o.id); if (p) { const T = POI_TYPES[p.type]; html = `<b>${T.icon} ${p.name}</b><br>${T.name}${p.type === "bandits" ? (bandOf(p) ? " · dangerous" : " · cleared") : ""}<br><i>Click to see what you can do here</i>`; } }
-    else if (o.type === "caravan") { const c = CV(o.id); if (c) html = `<b>${c.kind === "peddler" ? "🎒 " + c.master + ", peddler" : "🐂 " + c.master + "'s caravan"}</b><br>${kname(c.kid)} · to ${ST(c.to)?.name || "?"}<br><i>Click to trade</i>`; }
+    else if (o.type === "caravan") { const c = CV(o.id); if (c) html = `<b>${CV_ICON[c.kind] || "🐂"} ${caravanTitle(c)}</b><br>${kname(c.kid)} · to ${ST(c.to)?.name || "?"}<br><i>${c.kind === "procession" || c.kind === "envoy" ? "Click for details" : "Click to trade"}</i>`; }
     const sel = this.w3.selection;
     if (sel && (sel.type === "army" || sel.type === "fleet")) html += `<br><i>Right-click to order</i>`;
     showTip(html, e.clientX, e.clientY);
@@ -234,7 +235,7 @@ export class Hud {
     for (const c of s.caravans || []) {
       if (!c.seen) continue;
       out.push({ key: "c" + c.id, x: c.x, y: this.w3.groundAt(c.x, c.y) + 0.5, z: c.y, maxDist: c.escort != null ? 120 : 45, obj: { type: "caravan", id: c.id },
-        cls: "caravan" + (c.state === "attacked" ? " danger" : "") + (c.escort != null ? " quest" : ""), html: `<span class="pchip">${c.state === "attacked" ? "🔥" : c.kind === "peddler" ? "🎒" : "🐂"}${d < 40 ? " " + c.master : ""}</span>` });
+        cls: "caravan" + (c.state === "attacked" ? " danger" : "") + (c.escort != null ? " quest" : ""), html: `<span class="pchip">${c.state === "attacked" ? "🔥" : CV_ICON[c.kind] || "🐂"}${d < 40 ? " " + c.master : ""}</span>` });
     }
     for (const q of activeQuests()) {
       if (q.poi != null) continue;

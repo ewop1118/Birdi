@@ -166,7 +166,7 @@ app.enterCity = async (sid) => {
   const { CityView } = await import("./city/cityview.js");
   setSpeed(0);
   app.mode = "city";
-  { const st = ST(sid), sc = audio.scene; sc.town = st.type === "village" ? "village" : st.type === "castle" ? "castle" : "city"; sc.near = 0; sc.size = Math.min(1, 0.25 + st.pop / 5000); sc.coastal = st.coastal ? 1 : 0; sc.height = 15; }
+  { const st = ST(sid), sc = audio.scene; sc.town = st.type === "village" ? "village" : st.type === "castle" ? "castle" : "city"; sc.near = 0; sc.size = Math.min(1, 0.25 + st.pop / 5000); sc.coastal = st.coastal ? 1 : 0; sc.height = 15; sc.fest = (G.s.fests || []).some((f) => f.sid === sid && f.rich) ? 1 : 0; }
   app.cityView = new CityView(app, sid, () => { app.cityView = null; app.mode = "map"; app.hud.refresh(); document.querySelector(".city-ui")?.remove(); });
 };
 app.startBattle = async () => {

@@ -342,7 +342,7 @@ export function whitePeace(w) {
   for (const sg of s.sieges.slice()) { const st = ST(sg.sid); if ([...w.attackers, ...w.defenders].includes(sg.kingdom)) { s.sieges.splice(s.sieges.indexOf(sg), 1); st.siege = null; } }
   for (const a of s.armies) if (a.siegeId != null && !s.sieges.some((x) => x.id === a.siegeId)) { a.siegeId = null; a.task = { type: "idle" }; }
   s.wars.splice(s.wars.indexOf(w), 1);
-  chron(`The ${w.name} ends in a white peace.`, "peace", [...w.attackers, ...w.defenders]);
+  chron(`The ${w.name} ends in a white peace. Neither side can claim victory; both bury their dead.`, "peace", [...w.attackers, ...w.defenders]);
   emit("war", null); emit("borders");
 }
 function incomeOf(kid) { const L = K(kid).ledger; return L.length ? Object.values(L[L.length - 1].inc).reduce((a, b) => a + b, 0) : 200; }

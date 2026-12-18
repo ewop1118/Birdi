@@ -176,3 +176,19 @@ export function seedTown(st, list) {
     st.b.push({ t, x: spot.x, y: spot.y, lvl, prog: 0 });
   }
 }
+
+/* What a settlement lives by, read from what it has built: the sea, the earth, the sword or the
+   market. The capital of a realm outranks them all. Drives the props that tell its story. */
+export function townCharacter(st, capital = false) {
+  const lv = (t) => st.b.reduce((a, b) => a + (b.t === t && !b.prog ? b.lvl : 0), 0);
+  const score = {
+    fishing: lv("fishery") * 2 + lv("docks") + lv("harbor") * 0.5 + (st.coastal ? 0.5 : 0),
+    mining: lv("mine") * 2 + lv("quarry") * 1.6 + lv("foundry") + lv("blacksmith") * 0.4,
+    military: lv("barracks") * 2 + lv("range") * 1.5 + lv("stable") + lv("keep") * 0.8 + (st.type === "castle" ? 1.5 : 0),
+    trade: lv("market") * 1.4 + lv("guild") * 2 + lv("warehouse") + lv("harbor") * 0.6 + lv("workshop") * 0.6,
+    farming: lv("farm") * 0.8 + lv("pasture") + lv("mill") + 0.6,
+  };
+  let best = "farming";
+  for (const k in score) if (score[k] > score[best]) best = k;
+  return capital ? "capital:" + best : best;
+}

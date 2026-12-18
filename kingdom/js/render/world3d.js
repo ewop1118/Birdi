@@ -11,7 +11,7 @@ import { audio } from "../core/audio.js";
 import { W, H, idx, B as BI, elev } from "../world/worldgen.js";
 import { buildTerrain, paintOverlay, meshHeight, updateFog } from "./terrain.js";
 import { buildSky, buildWater, buildClouds, buildWeather } from "./env.js";
-import { buildTown, buildShip, buildArmy, buildCamp, buildPOI, buildCaravan, treeGeo, treeGeoLow } from "./models.js";
+import { buildTown, buildShip, buildArmy, buildCamp, buildPOI, buildCaravan, buildProcession, buildFestival, treeGeo, treeGeoLow } from "./models.js";
 import { knownSettlement } from "../sim/explore.js";
 import { bandOf } from "../sim/poi.js";
 import { Life } from "./life.js";
@@ -263,6 +263,7 @@ export class World3D {
     sc.mode = "map";
     sc.town = best && bd < 7 ? (best.type === "village" ? "village" : best.type === "castle" ? "castle" : "city") : null;
     sc.near = bd;
+    sc.fest = best && bd < 7 && (s.fests || []).some((f) => f.sid === best.id && f.rich) ? 1 : 0;
     sc.size = best ? Math.min(1, 0.25 + best.pop / 5000) * (best.occ != null ? 0.5 : 1) : 0;
     sc.coastal = best && bd < 5 && best.coastal ? 1 : 0;
     sc.smithy = best && best.b.some((b) => b.t === "blacksmith" || b.t === "armorer" || b.t === "foundry");
@@ -458,8 +459,10 @@ export class World3D {
      only when it changes state); all caravans share two instanced meshes. */
   _buildSiteObjects() {
     this.objects.pois = new Map();
-    const mk = (peddler) => { const m = new THREE.InstancedMesh(buildCaravan(peddler), this.figMat, 48); m.count = 0; m.castShadow = !!this.Q.shadow; m.frustumCulled = false; this.scene.add(m); return m; };
-    this.cvMesh = { caravan: mk(false), peddler: mk(true) };
+    const mk = (geo, n = 48) => { const m = new THREE.InstancedMesh(geo, this.figMat, n); m.count = 0; m.castShadow = !!this.Q.shadow; m.frustumCulled = false; this.scene.add(m); return m; };
+    this.cvMesh = { caravan: mk(buildCaravan(false)), peddler: mk(buildCaravan(true)), procession: mk(buildProcession(false), 4), envoy: mk(buildProcession(true), 4) };
+    this.cvCap = { caravan: 48, peddler: 48, procession: 4, envoy: 4 };
+    this.festive = new Map();
     this.cvPos = new Map();
     this._dummy = new THREE.Object3D();
   }
@@ -496,13 +499,68 @@ export class World3D {
     for (const [id, o] of this.objects.pois) if (!seen.has(id)) { this._dropPOI(o); this.objects.pois.delete(id); }
   }
   _dropPOI(o) { this.scene.remove(o); disposeDeep(o, true); if (o.userData.fire) o.userData.fire.material.dispose(); }
+  /* A town keeping its feast is hung with bunting, a bonfire burns in its square and foreign ships
+     ride at its quay: added to the detailed town model while it lasts, dropped when it ends. */
+  _syncFestive() {
+    const s = G.s, want = new Map();
+    for (const f of s.fests || []) want.set(f.sid, { f, ships: [] });
+    for (const v of s.visits || []) { const w = want.get(v.sid) || { f: null, ships: [] }; w.ships.push(v); want.set(v.sid, w); }
+    for (const [sid, e] of this.festive) {
+      const t = this.objects.towns.get(sid), w = want.get(sid);
+      const key = w ? (w.f ? w.f.kind + w.f.rich : "") + "|" + w.ships.map((v) => v.kid).join(",") : null;
+      if (!w || !t || t.userData.near !== e.inner || e.key !== key) { e.inner.remove(e.grp); disposeDeep(e.grp, true); if (e.fire) e.fire.material.dispose(); this.festive.delete(sid); }
+    }
+    for (const [sid, w] of want) {
+      if (this.festive.has(sid)) continue;
+      const t = this.objects.towns.get(sid);
+      const u = t && t.userData;
+      if (!u || !u.near || !u.plan) continue; // decorated once the camera comes close enough to build the town
+      const key = (w.f ? w.f.kind + w.f.rich : "") + "|" + w.ships.map((v) => v.kid).join(",");
+      const grp = new THREE.Group(), half = u.plan.size / 2;
+      const cx = u.plan.grid.cx - half + 0.5, cz = u.plan.grid.cy - half + 0.5;
+      let fire = null;
+      if (w.f && w.f.rich) {
+        const b = buildFestival(w.f.kind, cx, cz, sid);
+        const m = new THREE.Mesh(b.geo, this.townMat); m.castShadow = !!this.Q.shadow; grp.add(m);
+        if (b.glow) grp.add(new THREE.Mesh(b.glow, this.glowMat));
+        if (b.fire) {
+          fire = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color: 0xffa040, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+          fire.position.set(b.fire.x, 0.2, b.fire.z); fire.scale.setScalar(0.7); grp.add(fire);
+        }
+      }
+      // visiting ships tie up beside the town's own
+      const spot = this.townSpots[sid];
+      w.ships.forEach((v, i) => {
+        const mo = u.plan.moor[(i + 2) % Math.max(1, u.plan.moor.length)];
+        if (!mo) return;
+        const ship = this._shipMesh("cog", v.kid);
+        ship.scale.setScalar(0.65 / TILE * 0.45);
+        // ride further out into the water than the town's own ships
+        const wd = u.plan.grid.waterDir, out = 1.3 + i * 0.6, side = 1.1 * (i % 2 ? -1 : 1);
+        const ox = wd === "E" ? out : wd === "W" ? -out : side, oz = wd === "S" ? out : wd === "N" ? -out : side;
+        ship.position.set(mo.x + (wd === "E" || wd === "W" ? ox : side), -spot.h / TILE + 0.05 / TILE, mo.z + (wd === "N" || wd === "S" ? oz : side));
+        ship.rotation.y = mo.ry + 0.3;
+        ship.userData.bob = Math.random() * 6;
+        grp.add(ship);
+      });
+      u.near.add(grp);
+      this.festive.set(sid, { grp, inner: u.near, fire, key, ships: grp.children.filter((c) => c.isGroup) });
+    }
+  }
+  _updateFestive(dt) {
+    for (const e of this.festive.values()) {
+      if (e.fire) { const k = 0.6 + Math.sin(this.time * 9) * 0.08 + Math.sin(this.time * 23) * 0.05; e.fire.scale.setScalar(k); e.fire.material.opacity = 0.55 + (this.night || 0) * 0.45; }
+      for (const sh of e.ships) sh.rotation.x = Math.sin(this.time * 1.2 + sh.userData.bob) * 0.04;
+    }
+    void dt;
+  }
   _updateCaravans(dt) {
-    const list = G.s.caravans || [], d = this._dummy, n = { caravan: 0, peddler: 0 };
+    const list = G.s.caravans || [], d = this._dummy, n = { caravan: 0, peddler: 0, procession: 0, envoy: 0 };
     const live = new Set();
     for (const c of list) {
       if (!c.seen) continue;
-      const kind = c.kind === "peddler" ? "peddler" : "caravan", m = this.cvMesh[kind];
-      if (n[kind] >= 48) continue;
+      const kind = this.cvMesh[c.kind] ? c.kind : "caravan", m = this.cvMesh[kind];
+      if (n[kind] >= this.cvCap[kind]) continue;
       live.add(c.id);
       let u = this.cvPos.get(c.id);
       if (!u) this.cvPos.set(c.id, (u = { x: c.x, z: c.y, face: 0 }));
@@ -535,7 +593,7 @@ export class World3D {
     this._syncCamps();
   }
   townKey(st) {
-    return st.b.map((b) => b.t + b.x + "," + b.y + ":" + b.lvl + (b.prog ? "p" + Math.ceil((1 - b.prog / Math.max(1, b.total || 1)) * 3) : "")).join("|") + "|" + ctrl(st) + "|" + seasonIdx(G.s.day);
+    return st.b.map((b) => b.t + b.x + "," + b.y + ":" + b.lvl + (b.prog ? "p" + Math.ceil((1 - b.prog / Math.max(1, b.total || 1)) * 3) : "")).join("|") + "|" + ctrl(st) + "|" + seasonIdx(G.s.day) + "|" + Math.round((st.prosperity || 50) / 20) + (K(ctrl(st))?.capital === st.id ? "C" : "") + (st.occ != null ? "O" : "");
   }
   _syncTowns(force) {
     const s = G.s;
@@ -612,6 +670,7 @@ export class World3D {
       (grp.userData.ships = grp.userData.ships || []).push(ship);
     }
     grp.userData.near = inner;
+    grp.userData.plan = { grid: t.grid, moor: t.moor, size: t.size };
     return inner;
   }
   /* The distant version of a town: one simplified mesh plus its windows, built when first needed. */
@@ -784,6 +843,8 @@ export class World3D {
     if (this._frameN % 10 === 0) { this._syncArmies(); this._syncFleets(); this._syncCamps(); this._syncPOIs(); }
     if (G.exploreDirty && this._frameN % 4 === 0) { G.exploreDirty = false; updateFog(this.T, G.explored); this._lodDirty = true; }
     this._updateCaravans(dt);
+    if (this._frameN % 30 === 7) this._syncFestive();
+    this._updateFestive(dt);
     if (this.life) this.life.update(dt);
     this._updateProps(dt);
     if (this._frameN % 15 === 0) this._audioScene();

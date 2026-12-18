@@ -71,14 +71,19 @@ function resultModal(title, icon, text) {
 }
 
 /* ---------------- caravan inspector ---------------- */
+export function caravanTitle(c) {
+  return c.kind === "peddler" ? `${c.master}, peddler` : c.kind === "procession" ? `The progress of ${c.master}` : c.kind === "envoy" ? `${c.master}, envoy` : `${c.master}'s caravan`;
+}
 export function caravanView(box, c, close) {
   const k = K(c.kid);
   box.append(h("div.ihead", {}, k ? h("img", { src: armsURL(k.arms, 46, 54) }) : h("div.poi-ic", {}, "🐂"), h("div", {},
-    h("h2", {}, c.kind === "peddler" ? `${c.master}, peddler` : `${c.master}'s caravan`),
-    h("div.small", {}, `${c.kind === "peddler" ? "A travelling merchant" : "Merchant caravan"} of ${k ? k.name : "unknown"} · bound for ${ST(c.to)?.name || "?"}`))));
+    h("h2", {}, caravanTitle(c)),
+    h("div.small", {}, `${{ peddler: "A travelling merchant", procession: "A progress", envoy: "An embassy" }[c.kind] || "Merchant caravan"} of ${k ? k.name : "unknown"} · bound for ${ST(c.to)?.name || "?"}`))));
   const body = h("div.pbody");
   box.appendChild(body);
   put(body, 
+    c.kind === "procession" ? h("p", {}, `Heralds, knights and a wagon of gifts. When the progress reaches ${ST(c.to)?.name || "the town"} its people will be gladdened (+happiness, +prosperity) and the crown's standing will grow (+legitimacy).`) :
+    c.kind === "envoy" ? h("p", {}, `An envoy with gifts for your court. When they are received, ${k ? k.name : "their realm"} will think better of you.`) :
     c.kind === "caravan" ? h("p", {}, `Carrying ${num(c.n)} ${RES_INFO[c.res].icon} ${RES_INFO[c.res].name.toLowerCase()} · ${c.guards} guards${c.escort != null ? " · under your escort" : ""}`) : h("p", {}, "Maps, rumours, fine gear and curiosities for sale."),
     c.state === "attacked" ? h("p.bad", {}, "🔥 Under attack by outlaws!") : null,
     armyHint(c.x, c.y));
@@ -91,8 +96,8 @@ export function caravanView(box, c, close) {
       hud().refresh(); close();
     } }, h("b", {}, o.t), h("small", {}, ok === true ? o.tip : ok)));
   });
-  body.appendChild(section("Dealings", list));
-  if (!armyNear(c.x, c.y)) body.appendChild(h("div.row", {}, btn("🧭 Ride to meet them", () => travelTo({ x: c.x, y: c.y, label: c.master + "'s caravan" }), { cls: "gold" })));
+  if (list.childNodes.length) body.appendChild(section("Dealings", list));
+  if (!armyNear(c.x, c.y) && c.kind !== "procession" && c.kind !== "envoy") body.appendChild(h("div.row", {}, btn("🧭 Ride to meet them", () => travelTo({ x: c.x, y: c.y, label: c.master + "'s caravan" }), { cls: "gold" })));
 }
 
 /* ---------------- a town's "Things to do" ---------------- */

@@ -12,7 +12,7 @@ import * as THREE from "three";
 import { Mesher, shade, mixHex } from "./mesher.js";
 import { BUILDINGS } from "../data/defs.js";
 import { CULTURES } from "../data/names.js";
-import { grid, isPerimeter, T_LAND, T_WATER, T_RIVER } from "../sim/city.js";
+import { grid, isPerimeter, townCharacter, T_LAND, T_WATER, T_RIVER } from "../sim/city.js";
 import { RNG } from "../core/util.js";
 
 const STONE = 0x9a9488, STONE_D = 0x77726a, WOOD = 0x6b4a2e, WOOD_L = 0x8a6a44, DIRT = 0x8a7656, PAVE = 0x8c8478, THATCH = 0xb89a5a, DARK = 0x2a2420;
@@ -344,22 +344,6 @@ export function buildTown(st, opts = {}) {
   if (!keepB && st.type !== "village") extra.flags.push({ x: tx(g.cx), y: 0.9, z: tx(g.cy), h: 0.22, pole: true });
   if (st.type === "village") extra.flags.push({ x: tx(g.cx) + 0.3, y: 0.7, z: tx(g.cy), h: 0.18, pole: true });
   return { geo: m.count ? m.build() : null, win: win.count ? win.build() : null, glow: glow.count ? glow.build() : null, scaf: scaf.count ? scaf.build() : null, ...extra, size: g.size, grid: g };
-}
-
-/* What a settlement lives by, read from what it has built: the sea, the earth, the sword or the
-   market. The capital of a realm outranks them all. Drives the props that tell its story. */
-export function townCharacter(st, capital = false) {
-  const lv = (t) => st.b.reduce((a, b) => a + (b.t === t && !b.prog ? b.lvl : 0), 0);
-  const score = {
-    fishing: lv("fishery") * 2 + lv("docks") + lv("harbor") * 0.5 + (st.coastal ? 0.5 : 0),
-    mining: lv("mine") * 2 + lv("quarry") * 1.6 + lv("foundry") + lv("blacksmith") * 0.4,
-    military: lv("barracks") * 2 + lv("range") * 1.5 + lv("stable") + lv("keep") * 0.8 + (st.type === "castle" ? 1.5 : 0),
-    trade: lv("market") * 1.4 + lv("guild") * 2 + lv("warehouse") + lv("harbor") * 0.6 + lv("workshop") * 0.6,
-    farming: lv("farm") * 0.8 + lv("pasture") + lv("mill") + 0.6,
-  };
-  let best = "farming";
-  for (const k in score) if (score[k] > score[best]) best = k;
-  return capital ? "capital:" + best : best;
 }
 
 /* Residential lanes, market stalls, gardens, orchards, haystacks and pens fill the empty tiles of
@@ -725,6 +709,63 @@ export function buildCaravan(peddler = false) {
   if (!peddler) { soldier(m, -0.28, 0, 0.14, 0.42, 0x8a7a60, Math.PI / 2, true); soldier(m, 0.12, 0, -0.18, 0.42, 0x8a7a60, Math.PI / 2, true); }
   else soldier(m, 0.0, 0, 0.16, 0.42, 0x6a4a8a, Math.PI / 2, false);
   return m.build();
+}
+
+/* A royal progress (heralds, knights, a gilded wagon and the standard) or an envoy's small train. */
+export function buildProcession(envoy = false) {
+  const m = new Mesher();
+  const cloth = envoy ? 0xe8e4d8 : 0xb02828, trim = 0xd8b048;
+  if (!envoy) {
+    m.box(-0.05, 0.05, 0, 0.26, 0.05, 0.15, WOOD).box(-0.05, 0.1, 0, 0.24, 0.1, 0.14, cloth).gable(-0.05, 0.2, 0, 0.26, 0.05, 0.16, trim);
+    for (const [x, z] of [[-0.14, 0.085], [0.04, 0.085], [-0.14, -0.085], [0.04, -0.085]]) m.cyl(x, 0, z, 0.045, 0.012, trim, 6);
+    horse(m, 0.26, 0, 0.05, 0.6, 0xe8e0d0, Math.PI / 2); horse(m, 0.26, 0, -0.05, 0.6, 0xe8e0d0, Math.PI / 2);
+    for (const [x, z] of [[0.62, 0.07], [0.62, -0.07], [-0.42, 0.07], [-0.42, -0.07]]) knight(m, x, 0, z, 0.62, cloth, Math.PI / 2);
+    // the standard and the herald who rides before it
+    m.box(0.62, 0.15, 0.07, 0.012, 0.5, 0.012, WOOD).box(0.6, 0.5, 0.07, 0.008, 0.13, 0.13, trim);
+    knight(m, 0.9, 0, 0, 0.58, trim, Math.PI / 2);
+  } else {
+    knight(m, 0.3, 0, 0, 0.62, cloth, Math.PI / 2);
+    horse(m, -0.05, 0, 0.04, 0.55, 0x6a5040, Math.PI / 2);
+    m.box(-0.05, 0.14, 0.04, 0.16, 0.08, 0.12, 0x8a6a44);
+    knight(m, -0.38, 0, -0.04, 0.58, 0x5a6a8a, Math.PI / 2);
+    m.box(0.3, 0.15, 0.07, 0.012, 0.45, 0.012, WOOD).box(0.28, 0.46, 0.07, 0.008, 0.11, 0.11, 0xf0f0f0);
+  }
+  return m.build();
+}
+
+/* Bunting strung across the square, garlands and a maypole or bonfire for a town's feast, in town
+   tile units round the plaza centre (cx, cz). Returns the geometry and where the fire burns. */
+export function buildFestival(kind, cx, cz, seed = 1) {
+  const m = new Mesher();
+  const rng = new RNG(seed);
+  const cols = [0xc83030, 0xe8c040, 0x3060b0, 0xf0f0e8, 0x38884a];
+  const H = 0.85;
+  // strings of pennants from the square out along the four streets
+  for (const [dx, dz] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+    const x1 = cx + dx * 1.5, z1 = cz + dz * 1.5;
+    m.box(x1, 0, z1, 0.05, H + 0.1, 0.05, WOOD);
+    const n = 8, ang = Math.atan2(-(z1 - cz), x1 - cx);
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, sag = Math.sin(t * Math.PI) * 0.12;
+      const x = cx + (x1 - cx) * t, z = cz + (z1 - cz) * t;
+      m.cone(x, H - sag - 0.16, z, 0.065, 0.15, cols[(i + seed) % cols.length], 3, ang);
+      if (i < n) m.box((x + cx + (x1 - cx) * (i + 1) / n) / 2, H - sag, (z + cz + (z1 - cz) * (i + 1) / n) / 2, 0.012, 0.012, Math.hypot(x1 - cx, z1 - cz) / n, 0xe8e0c8, ang + Math.PI / 2);
+    }
+  }
+  // a pole at the heart of the square, ribboned and crowned with a garland
+  m.cyl(cx + 0.32, 0, cz + 0.32, 0.035, H + 0.4, 0xe8e0c8, 6);
+  for (let k = 0; k < 6; k++) m.cyl(cx + 0.32, 0.15 + k * 0.17, cz + 0.32, 0.045, 0.05, cols[k % cols.length], 6);
+  m.cyl(cx + 0.32, H + 0.32, cz + 0.32, 0.14, 0.06, 0x3a7a2a, 10);
+  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; m.box(cx + 0.32 + Math.cos(a) * 0.2, H * 0.55, cz + 0.32 + Math.sin(a) * 0.2, 0.012, H * 0.6, 0.012, cols[k % cols.length], 0); }
+  // trestle tables for the feast
+  for (let k = 0; k < 2; k++) { const tx = cx - 0.6 + k * 0.25, tz = cz + rng.range(0.5, 0.8); m.box(tx, 0.06, tz, 0.08, 0.02, 0.4, WOOD_L).box(tx, 0, tz - 0.15, 0.06, 0.06, 0.02, WOOD).box(tx, 0, tz + 0.15, 0.06, 0.06, 0.02, WOOD); }
+  // the bonfire (lit at night) for the winter and harvest feasts
+  const fire = kind === "mining" || kind === "farming" || kind === "procession" || kind === "capital" ? { x: cx - 0.45, z: cz - 0.45 } : null;
+  if (fire) { for (let k = 0; k < 5; k++) m.box(fire.x, 0, fire.z, 0.025, 0.14, 0.025, WOOD, k * 1.2); m.cyl(fire.x, 0, fire.z, 0.09, 0.02, STONE_D, 7); }
+  // a lantern string for the Lantern Wake
+  const glow = new Mesher();
+  if (kind === "mining" || kind === "capital" || kind === "trade") for (const [dx, dz] of [[1, 1], [-1, -1]]) for (let i = 1; i < 6; i++) { const t = i / 6; glow.sphere(cx + dx * 1.5 * t, H - Math.sin(t * Math.PI) * 0.12 - 0.04, cz - dz * 1.5 * t, 0.045, 0xffc860, 5); }
+  return { geo: m.build(), glow: glow.count ? glow.build() : null, fire };
 }
 
 /* ---------- Trees ---------- */

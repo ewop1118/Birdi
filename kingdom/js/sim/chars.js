@@ -164,7 +164,7 @@ export function monthlyChars() {
       kid.skills = inheritSkills(h, c, rng);
       kid.look = { ...(rng.chance(0.5) ? h.look : c.look), hairStyle: rng.int(0, 4), beard: rng.int(0, 4) };
       c.children.push(kid.id); h.children.push(kid.id);
-      if (h.kingdom != null && K(h.kingdom).ruler === h.id) chron(`A ${kid.female ? "daughter" : "son"}, ${kid.name}, is born to ${cname(h.id)}.`, "family", [h.kingdom]);
+      if (h.kingdom != null && K(h.kingdom).ruler === h.id) chron(`A ${kid.female ? "daughter" : "son"}, ${kid.name}, is born to ${cname(h.id)}. ${["The bells are rung and wine is sent out to the towns.", "The midwives say the child has a strong grip and a louder voice.", "Bonfires are lit on the hills to carry the news."][kid.id % 3]}`, "family", [h.kingdom]);
     }
   }
   // AI marriages for unmarried adults in ruling families
@@ -190,7 +190,7 @@ export function marry(aId, bId, announce = true) {
   // the wife joins the husband's court (or the ruler's court, whichever is the realm's ruler)
   const ra = a.kingdom != null && K(a.kingdom).ruler === aId, rb = b.kingdom != null && K(b.kingdom).ruler === bId;
   if (ra && !rb) b.kingdom = a.kingdom; else if (rb && !ra) a.kingdom = b.kingdom; else if (a.female) a.kingdom = b.kingdom; else b.kingdom = a.kingdom;
-  if (announce) chron(`${cname(aId)} marries ${cname(bId)}.`, "family", [a.kingdom, b.kingdom].filter((x) => x != null));
+  if (announce) chron(`${cname(aId)} marries ${cname(bId)}. ${["The wedding feast lasts three days, and the bards are paid twice.", "The two houses drink to the match from a single cup.", "Rose petals are thrown from the church door, and the poor are fed."][(aId + bId) % 3]}`, "family", [a.kingdom, b.kingdom].filter((x) => x != null));
 }
 
 export function die(c, how) {

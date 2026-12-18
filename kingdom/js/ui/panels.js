@@ -1,6 +1,7 @@
 /* Sovereign · ui/panels.js
    The great panels behind the sidebar: Realm, Court, Economy, Army, Navy, Diplomacy, War and the
    Chronicle. Each one reads the live state and acts through the simulation's own functions. */
+import { greeting, answer, ambition, temperament } from "../data/voices.js";
 import { G, K, ST, CH, AR, FL, PK, PC, ctrl, isPlayer, hostile, kname, cname, atWar, ageOf, dateStr, shortDate, ownedBy, heldBy, living, warBetween } from "../sim/state.js";
 import { LAWS, COUNCIL, RES, RES_INFO, UNITS, UNIT_ORDER, SHIPS, TRAITS } from "../data/defs.js";
 import { lawChangeError, changeLaw, setTax, councilSeats, appoint, demesne, demesneLimit, vassalLords, proclaimError, proclaimKingdom, empireError, proclaimEmpire } from "../sim/realm.js";
@@ -146,6 +147,8 @@ export function charSheet(c) {
       h("div", {}, c.traits.map((t) => TRAITS[t] ? h("span.trait", { tip: TRAITS[t].desc }, TRAITS[t].name) : null)),
       h("div.stats2", { style: { marginTop: "6px" } }, Object.keys(SKILLS).map((s) => stat(SKILLS[s], skill(c, s)))),
       h("div.small", { style: { marginTop: "4px" } }, `Renown ${Math.round(c.renown || 0)} · Health ${Math.round(c.health * 100)}%${c.wounds ? ` · ${c.wounds} wound${c.wounds > 1 ? "s" : ""}` : ""} · Arms ${"★".repeat(c.gear.weapon)} Armour ${"★".repeat(c.gear.armor)} Horse ${"★".repeat(c.gear.horse)}`))),
+    c.alive ? h("p.small.voice-line", {}, h("b", {}, "Ambition: "), `${ambition(c)}.`) : null,
+    c.alive && c.id !== pk.ruler ? h("blockquote.voice", {}, h("span", {}, "“" + greeting(c, opinion(c.id, pk.ruler), Math.floor(G.s.day / 30)) + "”")) : null,
     c.id !== pk.ruler ? section(`Opinion of you: ${opinion(c.id, pk.ruler)}`, mem.length ? mem.map((m) => h("div.small", {}, `${m.why}: ${m.v > 0 ? "+" : ""}${Math.round(m.v)}`)) : h("div.small.muted", {}, "No strong memories either way.")) : null,
     fam.length ? section("Family", h("div.row", {}, fam.filter(([, x]) => x).map(([r, x]) => h("div.card.small", {}, `${r}: ${x.name}${x.alive ? ", " + ageOf(x) : " †"}`)))) : null,
     c.kingdom === pk.id && c.id !== pk.ruler && c.alive ? section("Favour", h("div.row", {},
@@ -269,11 +272,12 @@ function diplomacy(el) {
   el.appendChild(h("div.row", { style: { alignItems: "flex-start", flexWrap: "nowrap" } }, list, detail));
   if (sub.dip == null) return;
   const o = K(sub.dip), oc = CH(o.ruler);
-  const r = relation(o.id, k.id);
+  const r = relation(o.id, k.id), war0 = atWar(k.id, o.id);
   detail.append(h("div.row", { style: { alignItems: "flex-start" } }, h("img", { src: armsURL(o.arms, 64, 76) }), h("div.grow", {},
     h("h3", { style: { marginTop: 0 } }, o.name), h("div.small", {}, `${oc ? `${oc.name} ${oc.dynasty || ""}, ${titleOf(o, oc)}, age ${ageOf(oc)}` : ""}`),
     h("div.small", {}, `${ownedBy(o.id).length} settlements · strength ${num(strength(o.id))} (yours ${num(strength(k.id))})${o.overlord != null ? " · vassal of " + kname(o.overlord) : ""}`),
     h("div", {}, oc ? oc.traits.map((t) => TRAITS[t] ? h("span.trait", { tip: TRAITS[t].desc }, TRAITS[t].name) : null) : null)), oc ? portrait(oc, 64) : null),
+  oc ? h("blockquote.voice", {}, h("span", {}, "“" + greeting(oc, war0 ? Math.min(r, -10) : r, Math.floor(G.s.day / 30)) + "”"), h("cite", {}, `${oc.name}, ${temperament(oc)}`)) : null,
   section(`Their opinion of you: ${r > 0 ? "+" : ""}${r}`, h("div", {}, relationReasons(o.id, k.id).map(([why, v]) => h("span.chip" + (v > 0 ? ".good" : ".bad"), {}, `${why} ${v > 0 ? "+" : ""}${v}`)))),
   h("div.small", {}, [k.allies.includes(o.id) ? "Allied" : "", k.trades.includes(o.id) ? "Trade agreement" : "", k.naps.includes(o.id) ? "Non-aggression pact" : "", k.truces[o.id] > G.s.day ? `Truce until ${shortDate(k.truces[o.id])}` : ""].filter(Boolean).join(" · ")));
   const war = warBetween(k.id, o.id);
@@ -281,8 +285,8 @@ function diplomacy(el) {
     const e = ev();
     return btn(label, () => {
       const res = ev();
-      if (!res.yes) return modal(h("div", {}, h("p", {}, `${o.name} refuses.`), h("div", {}, res.reasons.map(([w, v]) => h("span.chip" + (v > 0 ? ".good" : ".bad"), {}, `${w} ${v > 0 ? "+" : ""}${v}`))), h("p.small", {}, `Score ${res.score}, needed ${res.need}.`)), { title: "Rejected" });
-      const er = fn(); if (er) toast(er, "bad"); else toast(ok, "good"); rerender();
+      if (!res.yes) return modal(h("div", {}, oc ? h("blockquote.voice", {}, h("span", {}, "“" + answer(oc, false, G.s.day) + "”"), h("cite", {}, oc.name)) : null, h("p", {}, `${o.name} refuses.`), h("div", {}, res.reasons.map(([w, v]) => h("span.chip" + (v > 0 ? ".good" : ".bad"), {}, `${w} ${v > 0 ? "+" : ""}${v}`))), h("p.small", {}, `Score ${res.score}, needed ${res.need}.`)), { title: "Rejected" });
+      const er = fn(); if (er) toast(er, "bad"); else toast(oc ? `${oc.name}: “${answer(oc, true, G.s.day)}” ${ok}` : ok, "good"); rerender();
     }, { tip: `${tip}<br>Likely answer: <b>${e.yes ? "yes" : "no"}</b> (${e.score} vs ${e.need})` });
   };
   const acts = section("Proposals");

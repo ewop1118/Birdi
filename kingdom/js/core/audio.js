@@ -19,11 +19,11 @@ const DEF = { master: 0.8, music: 0.3, ambient: 0.7, ui: 0.6, muted: false };
 export const audio = {
   vol: { ...DEF, ...(getPref("audio", {}) || {}) },
   ctx: null,
-  scene: { town: null, near: 0, size: 0, coastal: 0, sea: 0, forest: 0, height: 40, night: 0, weather: "clear", wind: 0.3, season: 1, war: 0, mode: "map" },
+  scene: { town: null, fest: 0, near: 0, size: 0, coastal: 0, sea: 0, forest: 0, height: 40, night: 0, weather: "clear", wind: 0.3, season: 1, war: 0, mode: "map" },
 };
 let C = null, master, busMusic, busAmb, busUi, noiseBuf;
 const loops = {};
-const timers = { bird: 2, gull: 4, bell: 20, smith: 6, beast: 8, steps: 3, owl: 15, cricket: 0, hull: 5, voice: 3, music: 1 };
+const timers = { bird: 2, gull: 4, bell: 20, smith: 6, beast: 8, steps: 3, owl: 15, cricket: 0, hull: 5, voice: 3, jig: 4, music: 1 };
 let started = false;
 
 /* ---------- start-up ---------- */
@@ -116,6 +116,19 @@ const SFX = {
   },
   gull(t) {
     for (let i = 0; i < 2 + ((Math.random() * 3) | 0); i++) { const tt = t + i * 0.32; tone(busAmb, "sawtooth", 1250, 820, tt, 0.26, 0.022, { filter: "bandpass", ff: 1500, q: 2, vib: 13, vibAmt: 40 }); }
+  },
+  jig(t) { // a pipe and tabor somewhere in the square: a bar or two of a dance tune in 6/8
+    const scale = [0, 2, 4, 5, 7, 9, 11, 12], root = 523.25 * (Math.random() < 0.5 ? 1 : 0.89);
+    let d = Math.floor(Math.random() * 3) + 2;
+    const beat = 0.15, bars = 2 + ((Math.random() * 2) | 0);
+    for (let i = 0; i < bars * 6; i++) {
+      if (i % 6 === 5 && Math.random() < 0.5) continue;
+      d = Math.max(0, Math.min(7, d + Math.round((Math.random() - 0.5) * 3)));
+      if (i === bars * 6 - 1) d = 0;
+      const f = root * Math.pow(2, scale[d] / 12);
+      tone(busAmb, "triangle", f, f, t + i * beat, beat * (i % 3 === 0 ? 1.6 : 0.9), 0.03, { a: 0.012, vib: 5.5, vibAmt: f * 0.006 });
+      if (i % 3 === 0) burst(busAmb, "bandpass", 180, 1.2, t + i * beat, 0.09, i % 6 === 0 ? 0.09 : 0.05);
+    }
   },
   bell(t, n = 3) { // inharmonic church-bell partials
     const f = 196 + Math.random() * 60;
@@ -214,12 +227,13 @@ export function updateAudio(dt) {
   const day = 1 - s.night, far = Math.min(1, Math.max(0, (s.height - 20) / 90));
   const storm = s.weather === "storm" ? 1 : 0, wet = s.weather === "rain" || storm ? 1 : 0;
   const townAmt = s.town ? Math.max(0, 1 - s.near / 7) * (1 - far) : 0;
+  const fest = s.fest ? 1 : 0; // a feast fills the streets day and night
   const lvl = {
     wind: 0.03 + far * 0.05 + s.wind * 0.04 + storm * 0.045 + (s.weather === "snow" ? 0.03 : 0),
     surf: s.sea * (0.09 - far * 0.05),
     rain: wet * (0.04 + storm * 0.03),
-    crowdA: townAmt * s.size * (0.4 + day * 0.6) * 0.07,
-    crowdB: townAmt * s.size * (0.3 + day * 0.7) * 0.035,
+    crowdA: townAmt * s.size * (0.4 + Math.max(day, fest * 0.8) * 0.6) * 0.07 * (1 + fest * 0.7),
+    crowdB: townAmt * s.size * (0.3 + Math.max(day, fest * 0.8) * 0.7) * 0.035 * (1 + fest * 0.9),
     crowdC: townAmt * s.size * day * 0.012,
     water: (s.river || 0) * 0.03 * (1 - far),
   };
@@ -245,6 +259,7 @@ export function updateAudio(dt) {
     if (T.smith <= 0) { T.smith = 7 + Math.random() * 12; if (townAmt > 0.3 && day > 0.5 && (s.town === "castle" || s.size > 0.5 || s.smithy)) SFX.smith(at); }
     if (T.beast <= 0) { T.beast = 6 + Math.random() * 12; if (day > 0.3 && s.town === "village" && townAmt > 0.2) (Math.random() < 0.6 ? SFX.sheep : SFX.cow)(at); }
     if (T.steps <= 0) { T.steps = 8 + Math.random() * 10; if (s.town === "castle" && townAmt > 0.4) SFX.steps(at); }
+    if (T.jig <= 0) { T.jig = 3 + Math.random() * 5; if (fest && townAmt > 0.25) SFX.jig(at); }
     if (T.voice <= 0) { T.voice = 0.8 + Math.random() * 2.5; if (townAmt * s.size * day > 0.25) SFX.voice(at); }
   }
   if (T.music <= 0) { T.music = audio.vol.music > 0.01 && !audio.vol.muted ? musicStep() : 2; }

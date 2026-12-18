@@ -16,6 +16,7 @@ import { personName } from "../data/names.js";
 import { isExplored, revealRegion } from "./explore.js";
 import { bandOf } from "./poi.js";
 import { armyNear, gold, canPay, goods, legit, renown, homeTown } from "./adventure.js";
+import { spectacleArrives, isSpectacle } from "./spectacles.js";
 
 const CARGO = ["food", "wood", "iron", "tools", "weapons", "luxury", "livestock", "stone", "naval"];
 export const CV = (id) => (G.s.caravans || []).find((c) => c.id === id);
@@ -67,7 +68,8 @@ export function dailyCaravans() {
     }
     c.seen = isExplored(c.x, c.y);
     if (c.pathI >= c.path.length - 1) { arrive(c); continue; }
-    // outlaws strike at caravans passing near their camps
+    // outlaws strike at caravans passing near their camps (never at a royal progress or an envoy's train)
+    if (isSpectacle(c)) continue;
     for (const p of s.pois || []) {
       if (p.type !== "bandits" || p.cleared || Math.abs(p.x - c.x) > 4 || dist(p.x, p.y, c.x, c.y) > 4) continue;
       const band = bandOf(p);
@@ -85,6 +87,7 @@ function arrive(c) {
   const s = G.s;
   s.caravans.splice(s.caravans.indexOf(c), 1);
   const to = ST(c.to);
+  if (isSpectacle(c)) { spectacleArrives(c); return; }
   if (c.kind === "caravan" && to) {
     to.prosperity = Math.min(100, to.prosperity + 0.4);
     to.stock[c.res] = (to.stock[c.res] || 0) + c.n * 0.6;
@@ -110,6 +113,7 @@ export function lost(c, why) {
 
 /* ---------------- dealing with a caravan ---------------- */
 export function caravanActions(c) {
+  if (isSpectacle(c)) return [];
   const a = armyNear(c.x, c.y, 1.8);
   const there = a ? true : "One of your armies must meet the caravan";
   const L = [];
