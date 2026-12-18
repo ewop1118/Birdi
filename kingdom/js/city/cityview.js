@@ -242,7 +242,30 @@ export class CityView {
     const mix = [[ROLE.peasant, 3], [ROLE.farmer, has("farm", "pasture", "mill") * 1.2 + (walled ? 0 : 1.5)], [ROLE.worker, has("blacksmith", "foundry", "armorer", "workshop", "lumber", "quarry", "mine", "docks", "shipyard") * 0.9],
       [ROLE.merchant, has("market", "guild", "warehouse") * 0.8 + 0.3], [ROLE.fisher, has("fishery", "harbor", "docks") * 0.9], [ROLE.monk, has("church") * 0.5], [ROLE.noble, has("keep", "palace") * 0.4]];
     const tot = mix.reduce((a, r) => a + r[1], 0);
-    const work = { [ROLE.worker]: POSE.work, [ROLE.farmer]: POSE.hoe };
+    const work = { [ROLE.worker]: POSE.work, [ROLE.farmer]: POSE.hoe, [ROLE.fisher]: POSE.fish };
+    // where each trade works: the street beside the door of its buildings, facing in
+    const roadSet = (this.roadSet = new Set(roads.map(([x, y]) => x + "," + y)));
+    const siteTypes = {
+      [ROLE.worker]: ["blacksmith", "foundry", "armorer", "workshop", "lumber", "quarry", "mine", "shipyard", "docks"],
+      [ROLE.farmer]: ["farm", "pasture", "mill"], [ROLE.fisher]: ["fishery", "harbor", "docks"], [ROLE.merchant]: ["market", "guild", "warehouse"],
+      [ROLE.monk]: ["church"], [ROLE.noble]: ["keep", "palace"], [ROLE.guard]: ["gatehouse", "barracks", "tower", "keep"], [ROLE.peasant]: ["house", "tavern", "market"],
+    };
+    this.sites = {};
+    for (const [role, types] of Object.entries(siteTypes)) {
+      const out = [];
+      for (const b of st.b) {
+        if (!ok(b) || !types.includes(b.t)) continue;
+        const sz = (BUILDINGS[b.t] && BUILDINGS[b.t].size) || 1;
+        for (let k = 0; k < sz; k++) {
+          const hit = [[k, -1], [k, sz], [-1, k], [sz, k]].map(([ox, oy]) => [b.x + ox, b.y + oy]).find(([rx, ry]) => roadSet.has(rx + "," + ry));
+          if (!hit) continue;
+          const [rx, ry] = hit, bx = Math.min(Math.max(rx, b.x), b.x + sz - 1), by = Math.min(Math.max(ry, b.y), b.y + sz - 1);
+          out.push({ x: rx, y: ry, px: rx + (bx - rx) * 0.38 - this.half + 0.5, pz: ry + (by - ry) * 0.38 - this.half + 0.5, face: Math.atan2(bx - rx, by - ry) });
+          break;
+        }
+      }
+      this.sites[role] = out;
+    }
     const k = K(ctrl(st));
     this.walkers = [];
     for (let i = 0; i < n; i++) {
@@ -255,7 +278,7 @@ export class CityView {
       const col = new THREE.Color();
       if (role === ROLE.guard) col.set(k ? k.color : "#7a2a2a"); else col.setHex([0x7a3a2a, 0x3a5a7a, 0x5a6a3a, 0x8a7a5a, 0x6a4a6a, 0xa08040, 0x4a4a4a, 0x9a3030][i % 8]);
       const w = { x: x - this.half + 0.5 + (Math.random() - 0.5) * 0.6, z: y - this.half + 0.5 + (Math.random() - 0.5) * 0.6, tx: 0, tz: 0, sp: (role === ROLE.guard ? 0.42 : 0.28 + Math.random() * 0.25) * (kid ? 1.3 : 1), wait: Math.random() * 3,
-        role, fem, col, act: work[role] || POSE.none, pose: POSE.none, carry: Math.random() < 0.3, face: Math.random() * 6.28, ph: Math.random() * 6.28, size: (kid ? 0.66 : 0.95 + Math.random() * 0.1) * 1.4 };
+        role, fem, col, act: work[role] || POSE.none, route: [], leg: Math.random() < 0.5 ? 0 : 1, pose: POSE.none, carry: Math.random() < 0.3, face: Math.random() * 6.28, ph: Math.random() * 6.28, size: (kid ? 0.66 : 0.95 + Math.random() * 0.1) * 1.4 };
       w.tx = w.x; w.tz = w.z;
       this.walkers.push(w);
     }
@@ -264,6 +287,45 @@ export class CityView {
     this.lanterns = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffc860 }), n);
     this.lanterns.count = 0;
     this.scene.add(this.lanterns);
+  }
+  /* the next errand: out to the place of one's trade, then back to the street or the square */
+  _errand(w) {
+    const R = Math.random, pick = (a) => (a && a.length ? a[Math.floor(R() * a.length)] : null);
+    w.leg++;
+    const site = w.leg % 2 ? pick(this.sites[w.role]) : null;
+    let tx, ty, goal;
+    if (site) { tx = site.x; ty = site.y; goal = { px: site.px, pz: site.pz, face: site.face, act: w.act, stay: w.act ? 6 + R() * 8 : 2 + R() * 4 }; }
+    else {
+      [tx, ty] = pick(this.roads);
+      goal = { px: tx - this.half + 0.5 + (R() - 0.5) * 0.5, pz: ty - this.half + 0.5 + (R() - 0.5) * 0.5, face: null, act: POSE.none, stay: R() * 3 };
+      // on the square, stand round the fountain or well rather than in it
+      if (tx === this.g.cx && ty === this.g.cy) { const a = R() * Math.PI * 2; goal.px = tx - this.half + 0.5 + Math.cos(a) * 0.42; goal.pz = ty - this.half + 0.5 + Math.sin(a) * 0.42; goal.face = Math.atan2(-Math.cos(a), -Math.sin(a)); }
+    }
+    const gx = Math.round(w.x + this.half - 0.5), gy = Math.round(w.z + this.half - 0.5);
+    const path = this._cvRoute(gx, gy, tx, ty);
+    if (!path) { w.goal = { ...goal, stay: 1 }; w.route = [[goal.px, goal.pz]]; return; }
+    // keep to one side of the street
+    const lane = w.lane ?? (w.lane = (R() - 0.5) * 0.36);
+    const off = (x, y) => (x === this.g.cx && y === this.g.cy ? [lane < 0 ? -0.42 : 0.42, lane < 0 ? -0.42 : 0.42] : [lane, lane * 0.6]); // around the fountain
+    w.route = path.map(([x, y]) => { const [ox, oz] = off(x, y); return [x - this.half + 0.5 + ox, y - this.half + 0.5 + oz]; });
+    w.route.push([goal.px, goal.pz]);
+    w.goal = goal;
+    if (R() < 0.2) w.carry = !w.carry;
+    w.pose = w.carry ? POSE.carry : POSE.none;
+  }
+  /* breadth-first along the streets */
+  _cvRoute(sx, sy, tx, ty) {
+    const key = (x, y) => x + "," + y, prev = new Map([[key(sx, sy), null]]), q = [[sx, sy]];
+    for (let h = 0; h < q.length; h++) {
+      const [x, y] = q[h];
+      if (x === tx && y === ty) { const out = []; for (let k = key(x, y); k; k = prev.get(k)) { const [a, b] = k.split(",").map(Number); out.push([a, b]); } return out.reverse().slice(1); }
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy, k = key(nx, ny);
+        if (prev.has(k) || !(this.roadSet.has(k) || (nx === tx && ny === ty))) continue;
+        prev.set(k, key(x, y)); q.push([nx, ny]);
+      }
+    }
+    return null;
   }
   _stepWalkers(dt) {
     const d = new THREE.Object3D(), night = this.night || 0, fest = !!this.festKey;
@@ -274,17 +336,12 @@ export class CityView {
       const dx = w.tx - w.x, dz = w.tz - w.z, L = Math.hypot(dx, dz);
       let gait = 0;
       if (L < 0.03) {
-        w.wait -= dt;
-        if (w.wait <= 0) { // pick a neighbouring street tile
-          const gx = Math.round(w.x + this.half - 0.5), gy = Math.round(w.z + this.half - 0.5);
-          const nb = this.roads.filter(([x, y]) => Math.abs(x - gx) + Math.abs(y - gy) === 1);
-          const [x, y] = nb.length ? nb[Math.floor(Math.random() * nb.length)] : this.roads[Math.floor(Math.random() * this.roads.length)];
-          w.tx = x - this.half + 0.5 + (Math.random() - 0.5) * 0.5; w.tz = y - this.half + 0.5 + (Math.random() - 0.5) * 0.5;
-          // a stop now and then: to work, if this is someone with work to do, or to look about
-          w.wait = Math.random() < 0.3 ? (w.act ? 4 + Math.random() * 6 : 1 + Math.random() * 3) : 0;
-          w.pose = w.wait > 0 ? w.act : w.carry ? POSE.carry : POSE.none;
-          if (Math.random() < 0.15) w.carry = !w.carry;
-        }
+        if (w.route.length) [w.tx, w.tz] = w.route.shift();
+        else if (w.goal) { // at the place of the errand: work there facing in, or stand a while
+          if (!w.atGoal) { w.atGoal = true; w.wait = w.goal.stay; w.pose = w.goal.act; if (w.goal.face != null) w.face = w.goal.face; }
+          w.wait -= dt;
+          if (w.wait <= 0) { w.atGoal = false; w.goal = null; }
+        } else this._errand(w);
       } else {
         const s = Math.min(L, w.sp * dt);
         w.x += (dx / L) * s; w.z += (dz / L) * s;
