@@ -411,3 +411,11 @@ blockquote.voice cite::before { content: "— "; }
 .rumours { margin: 6px 0 8px; padding: 6px 10px; border-left: 3px solid rgba(138,104,48,.45); background: rgba(120,80,30,.06); }
 .rumours-h { font-variant: small-caps; letter-spacing: .06em; font-size: 12px; color: #7a5a2a; }
 .rumours p { margin: 3px 0; font-style: italic; font-size: 13px; line-height: 1.35; }
+/* feats of the house */
+.feat { display: flex; align-items: center; gap: 10px; padding: 6px 4px; border-bottom: 1px solid rgba(138,104,48,.2); }
+.feat-i { font-size: 22px; width: 30px; text-align: center; }
+.feat-n { font-weight: 600; }
+.feat-t { font-weight: 400; font-style: italic; color: #8a5a1c; }
+.feat-pips { display: flex; gap: 4px; }
+.pip { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #9a7a44; background: transparent; }
+.pip.on { background: radial-gradient(circle at 35% 35%, #f6dc8a, #c8901c); border-color: #8a5a10; }

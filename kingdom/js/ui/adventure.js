@@ -3,6 +3,7 @@
    the "Things to do" tab of a town, the activity dialogs (tavern, market, smith, tournament,
    hunt, fishing, festival), quest offers, the quest tracker, the Journal panel, the search box,
    the "where am I" marker and the new player's guide. */
+import { FEATS, reached } from "../sim/feats.js";
 import { G, K, ST, CH, PK, PC, ctrl, hostile, kname, cname, shortDate, isPlayer } from "../sim/state.js";
 import { RES, RES_INFO } from "../data/defs.js";
 import { POI_TYPES, poi, poiActions, doPoiAction, bandOf } from "../sim/poi.js";
@@ -271,13 +272,25 @@ export class Tracker {
 /* ---------------- the Journal panel ---------------- */
 export function journalPanel(el, sub, rerender) {
   const tab = sub.journal || "quests";
-  el.appendChild(tabs([["quests", "Quests"], ["places", "Discoveries"], ["done", "Finished"], ["guide", "Guide"]], tab, (v) => { sub.journal = v; rerender(); }));
+  el.appendChild(tabs([["quests", "Quests"], ["legacy", "Legacy"], ["places", "Discoveries"], ["done", "Finished"], ["guide", "Guide"]], tab, (v) => { sub.journal = v; rerender(); }));
   if (tab === "quests") {
     const qs = activeQuests();
     if (!qs.length) el.appendChild(h("p.muted", {}, "No quests. Visit a tavern (in a town's Things to do tab), listen to villagers, or help travellers on the road."));
     for (const q of qs) el.appendChild(h("div.qcard", {}, h("div.qt", {}, "📜 " + q.title), h("div", {}, "➤ " + questStep(q)), h("div.small.muted", {}, `From ${q.from} · reward ${rewardText(q.reward)} · ${q.deadline - G.s.day} days left`),
       h("div.row", {}, btn("Show on map", () => { const f = focusOf(q); if (f) hud().focus(f); }, { cls: "small" }), questTarget(q) ? btn("🧭 Travel there", () => { const t = questTarget(q); travelTo({ x: t.x, y: t.y, label: t.label, poi: t.poi, sid: t.sid }); }, { cls: "small gold" }) : null,
         btn("Abandon", () => { abandonQuest(q); rerender(); }, { cls: "small red" }))));
+  } else if (tab === "legacy") {
+    const all = FEATS.reduce((n, f) => n + f.tiers.length, 0), got = FEATS.reduce((n, f) => n + reached(f), 0);
+    el.appendChild(h("p.small", {}, `The feats of your house: ${got} of ${all}. Each is won once, for renown and a line in the chronicle, and they carry on from one ruler to the next.`));
+    for (const f of FEATS) {
+      const r = reached(f), v = f.val(), next = f.tiers[r];
+      el.appendChild(h("div.feat", {},
+        h("span.feat-i", {}, f.icon),
+        h("div.grow", {},
+          h("div.feat-n", {}, f.name, r ? h("span.feat-t", {}, " · " + f.tiers[r - 1][1]) : null),
+          h("div.small.muted", {}, next ? `Next: ${next[1]}, ${f.show ? "" : f.fmt ? f.fmt(v, next[0]) : `${num(v)} of ${num(next[0])} ${f.unit}`}`.replace(/, $/, "") : "Every rung climbed.")),
+        h("span.feat-pips", {}, f.tiers.map((t, i) => h("span.pip" + (i < r ? ".on" : ""), { tip: t[1] })))));
+    }
   } else if (tab === "places") {
     el.appendChild(h("p.small", {}, `You know ${Math.round(exploredShare() * 100)}% of the land · ${G.s.settlements.filter(knownSettlement).length} of ${G.s.settlements.length} settlements · ${(G.s.pois || []).filter((p) => p.found && !p.hidden).length} sites.`));
     const byType = {};
