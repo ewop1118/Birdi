@@ -1,7 +1,7 @@
 /* Sovereign · ui/hud.js
    The in-game interface on the world map: top bar (realm, goods, date, speed), sidebar of panels,
    map modes, labels, selection and orders, toasts, events and battle prompts. */
-import { G, K, ST, CH, AR, FL, PK, PC, ctrl, hostile, isPlayer, dateStr, season, kname, cname, atWar, rankStyle, ageOf } from "../sim/state.js";
+import { G, K, ST, CH, AR, FL, PK, PC, ctrl, hostile, isPlayer, dateStr, season, kname, cname, atWar, rankStyle, ageOf, seasonIdx } from "../sim/state.js";
 import { RES, RES_INFO, UNITS } from "../data/defs.js";
 import { realmStock, balance } from "../sim/economy.js";
 import { armySize, orderMove, avgMorale, estimate, UNIT_ICON } from "../sim/military.js";
@@ -101,7 +101,12 @@ export class Hud {
     this.speedBtns.forEach((b, i) => b.classList.toggle("on", i === this.app.speed));
     const [ic, nm] = WEATHER[s.weather.type] || WEATHER.clear;
     this.weatherEl.textContent = `${ic} ${nm}`;
-    this.weatherEl.dataset.tip = `<b>${nm}</b><br>${s.weather.type === "storm" ? "Ships risk damage at sea; armies march slower." : s.weather.type === "rain" ? "Roads turn to mud: slower marches." : s.weather.type === "snow" ? "Winter attrition for armies in the field." : s.weather.type === "fog" ? "Scouts see less; ambushes are easier." : "Good weather for marching and sailing."}<br>Wind: ${Math.round(s.weather.wind * 100)}%`;
+    this.weatherEl.dataset.tip = `<b>${nm}</b><br>${{
+      storm: "Fleets sail at half speed and may be damaged; galleys fight badly. Armies march 15% slower, archers lose 40% of their bite, fishing boats stay in harbour.",
+      rain: "Roads turn to mud: armies march 15% slower. Wet bowstrings: archers lose 40% of their bite in battle.",
+      snow: "Armies march 30% slower in the snow.",
+      fog: "Fleets feel their way at 80% speed.",
+    }[s.weather.type] || "Good weather for marching and sailing."}${seasonIdx(s.day) === 3 ? "<br>Winter: every march is a quarter slower, foraging finds little, and armies in mountains, pine forests and tundra lose men to the cold." : ""}<br>Wind: ${Math.round(s.weather.wind * 100)}%`;
   }
 
   /* called every animation frame */
