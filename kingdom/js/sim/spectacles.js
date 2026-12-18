@@ -238,8 +238,25 @@ function annals() {
   if (deaths) lines.push(`${deaths === 1 ? "One of note died" : word(deaths, true) + " people of note died"}, and were mourned.`);
   const dg = now.gold - base.gold;
   lines.push(dg > 300 ? "The treasury ended the year fuller than it began." : dg < -300 ? "The treasury ended the year emptier than it began." : "The treasury neither fattened nor starved.");
+  // the chronicler: a monk or nun of the house who keeps the annals for half a lifetime, and sometimes
+  // cannot help writing in the margin
+  const cap = k.capital != null ? ST(k.capital) : s.settlements.find((st) => st.owner === k.id);
+  let ch = s.chronicler, handover = "";
+  if (!ch || s.day - ch.from > 360 * (22 + (ch.seed % 12))) {
+    const seed = Math.floor(G.rng.next() * 1000), female = G.rng.chance(0.4);
+    const fresh = { name: `${female ? "Sister" : "Brother"} ${personName(G.rng, cap ? cap.culture : s.settlements[0].culture, female).split(" ")[0]}`, from: s.day, seed };
+    if (ch) handover = ` ${ch.name}, who kept these annals for ${word(Math.round((s.day - ch.from) / 360))} years, has gone to their rest; ${fresh.name} takes up the pen.`;
+    ch = s.chronicler = fresh;
+  }
+  const lost = dt < 0, war = wars || battles > 2 || sieges, quiet = !war && !peace;
+  const notes = lost ? ["May God keep us from another such year.", "I write this with a heavy hand."]
+    : war ? ["The candles burn low, and there is much to write.", "Pray for the men in the field."]
+    : y.feasts > 1 ? ["The ale at the feasts was the best I have tasted in years.", "My ears still ring with the pipes."]
+    : quiet ? ["Little to write. Thanks be.", "The ink lasted the whole year."] : ["The year turns, and the house endures."];
+  const margin = G.rng.chance(0.45) ? ` (In the margin, in a smaller hand: “${notes[(yr + ch.seed) % notes.length]}”)` : "";
   const ruler = PC();
-  const text = `The annals of ${yr} for ${/^[A-Z][\w-]* of /.test(k.name) ? "the " + k.name : k.name}, in the reign of ${ruler ? cname(ruler.id) : "the ruler"}. ${lines.join(" ")}`;
+  const text0 = `The annals of ${yr} for ${/^[A-Z][\w-]* of /.test(k.name) ? "the " + k.name : k.name}, in the reign of ${ruler ? cname(ruler.id) : "the ruler"}. ${lines.join(" ")}`;
+  const text = `${text0}${margin} — ${ch.name}, chronicler of the house.${handover}`;
   s.chronicle.push({ day: s.day, text, kind: "annals", kids: [k.id] });
   notify(`📜 The annals of the year ${yr} have been written. Read them in the Chronicle.`, "info");
   s.annalsBase = now; s.year = {};
