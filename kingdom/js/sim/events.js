@@ -24,6 +24,8 @@ function gold(v) { if (v >= 0) income(PK(), "Events", v); else expense(PK(), "Ev
 function happyAll(v, days, why) { for (const st of mine()) addMod(st, "happy", v, days, why); }
 function legit(v) { PK().legitimacy = clamp(PK().legitimacy + v, 0, 100); }
 function auth(v) { PK().authority = clamp(PK().authority + v, 0, 100); }
+/* The best-stocked of your other towns, if it has grain to spare. */
+function granary(c) { return mine().filter((s) => s.id !== c.sid && s.stock.food > 100).sort((a, b) => b.stock.food - a.stock.food)[0] || null; }
 /* Give a trait with a chance, unless the character already has it or its opposite. */
 function addTrait(c, t, p = 1) { if (c.traits.includes(t) || c.traits.some((x) => TRAITS[x]?.opp === t) || !rng().chance(p)) return; c.traits.push(t); }
 function renown(v) { PC().renown = Math.max(0, (PC().renown || 0) + v); }
@@ -270,10 +272,10 @@ export const EVENTS = [
   },
   {
     id: "fortress_supplies", cat: "Military", icon: "🏰", title: "A Fortress Asks for Supplies",
-    when: () => { const st = mine().find((s) => s.type === "castle" && s.stock.food < s.pop * 0.1); return st ? { sid: st.id } : null; },
+    when: () => { const st = mine().find((s) => s.type === "castle" && s.id !== PK().capital && s.stock.food < s.pop * 0.1); return st ? { sid: st.id } : null; },
     text: (c) => `The castellan of ${ST(c.sid).name} writes: "Our cellars hold barely a month of bread. If the enemy comes, we cannot endure a siege."`,
     options: [
-      { t: "Send grain from the capital", tip: "Moves food from your capital to the fortress.", ok: () => cap() && cap().stock.food > 100, fx: (c) => { const t = Math.min(cap().stock.food * 0.3, 400); cap().stock.food -= t; ST(c.sid).stock.food += t; return `${Math.round(t)} measures of grain arrive by wagon.`; } },
+      { t: "Send grain from your fullest granary", tip: "Moves food from your best-stocked town to the fortress.", ok: (c) => !!granary(c), fx: (c) => { const src = granary(c); const t = Math.min(src.stock.food * 0.3, 400); src.stock.food -= t; ST(c.sid).stock.food += t; return `${Math.round(t)} measures of grain arrive by wagon from ${src.name}.`; } },
       { t: "Buy food locally", tip: "−120 gold: +250 food at the fortress.", ok: () => PK().gold >= 120, fx: (c) => { gold(-120); ST(c.sid).stock.food += 250; return "The castellan buys up every sack in the valley."; } },
       { t: "Ignore it", tip: "Nothing happens now.", fx: () => "The castellan's next letter is shorter." },
     ],
