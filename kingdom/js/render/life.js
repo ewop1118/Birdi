@@ -49,6 +49,22 @@ export class Life {
     this.people = [];
     this.towns = new Map();
     this._smokeInit(Q);
+    // carts: a horse in the shafts of a two-wheeled cart with its load; facing +z, the way it goes
+    this.cartMax = Q.id === "low" ? 8 : Q.id === "high" ? 28 : 16;
+    const cm = new Mesher();
+    const HORSE = 0x6a4a30, HDARK = 0x2a2018;
+    cm.box(0, 0.1, 0.1, 0.07, 0.075, 0.2, HORSE).box(0, 0.16, 0.22, 0.045, 0.08, 0.05, HORSE).box(0, 0.2, 0.26, 0.04, 0.04, 0.09, HORSE).box(0, 0.19, 0.195, 0.012, 0.06, 0.05, HDARK);
+    for (const [lx, lz] of [[0.025, 0.18], [-0.025, 0.18], [0.025, 0.03], [-0.025, 0.03]]) cm.box(lx, 0, lz, 0.018, 0.1, 0.018, HORSE).box(lx, 0, lz, 0.02, 0.015, 0.02, HDARK);
+    cm.box(0, 0.13, -0.005, 0.012, 0.06, 0.012, HDARK); // the tail
+    cm.box(0.045, 0.085, 0.02, 0.008, 0.008, 0.2, 0x5a3a22).box(-0.045, 0.085, 0.02, 0.008, 0.008, 0.2, 0x5a3a22); // shafts
+    cm.box(0, 0.07, -0.13, 0.15, 0.025, 0.22, 0x8a6a44).box(0.073, 0.095, -0.13, 0.006, 0.04, 0.22, 0x6b4a2e).box(-0.073, 0.095, -0.13, 0.006, 0.04, 0.22, 0x6b4a2e);
+    for (const wx of [0.085, -0.085]) cm.addGeo(new THREE.CylinderGeometry(1, 1, 1, 10).toNonIndexed(), 0x4a3422, wx, 0.055, -0.13, 0.055, 0.014, 0.055, 0, 0, Math.PI / 2);
+    // the load, tinted per cart: sacks of grain, barrels, timber or hay
+    cm.sphere(-0.035, 0.115, -0.08, 0.035, 0xffffff, 5, 0.8).sphere(0.03, 0.115, -0.11, 0.035, 0xffffff, 5, 0.8).cyl(0, 0.095, -0.18, 0.035, 0.07, 0xffffff, 6);
+    this.cartMesh = new THREE.InstancedMesh(cm.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }), this.cartMax);
+    this.cartMesh.count = 0; this.cartMesh.frustumCulled = false;
+    w3.scene.add(this.cartMesh);
+    this.carts = [];
     const c = new THREE.Color();
     // birds: a shallow V, flapped by squashing the instance
     const bm = new Mesher();
@@ -125,7 +141,7 @@ export class Life {
     this.t = 0;
   }
   dispose() {
-    this.crowd.dispose(); this.w3.scene.remove(this.smoke); this.smoke.geometry.dispose(); this.smoke.material.dispose();
+    this.crowd.dispose(); this.w3.scene.remove(this.cartMesh); this.cartMesh.geometry.dispose(); this.w3.scene.remove(this.smoke); this.smoke.geometry.dispose(); this.smoke.material.dispose();
     for (const m of [this.birdMesh, this.duckMesh, this.skateMesh, this.boatMesh, this.flockMesh, this.flies].filter(Boolean)) { this.w3.scene.remove(m); m.geometry.dispose(); }
     for (const sh of this.ships) this._drop(sh);
   }
@@ -450,14 +466,15 @@ export class Life {
       market: doorsOf(["market", "guild", "warehouse", "tavern"]),
       church: doorsOf(["church"]),
       keep: doorsOf(["keep", "palace", "barracks"]),
+      harbour: st.b.some((b) => !b.prog && ["harbor", "docks", "shipyard", "warehouse"].includes(b.t)),
     };
     this.towns.set(st.id, T);
     return T;
   }
   /* breadth-first over the streets (and, failing that, over any open ground) */
-  _route(T, sx, sy, tx, ty) {
+  _route(T, sx, sy, tx, ty, streetsOnly = false) {
     const n = T.n, goal = ty * n + tx;
-    for (const streets of [true, false]) {
+    for (const streets of streetsOnly ? [true] : [true, false]) {
       const prev = new Int16Array(n * n).fill(-1), q = [sy * n + sx];
       prev[q[0]] = q[0];
       for (let h = 0; h < q.length; h++) {
@@ -498,6 +515,8 @@ export class Life {
       case ROLE.monk: dest = out ? pick(T.church) || pick(T.plaza) : pick(T.plaza); stay = 5 + R() * 8; break;
       case ROLE.noble: dest = out ? pick(T.plaza) || pick(T.market) : pick(T.keep) || pick(T.plaza); stay = 4 + R() * 8; break;
       default:
+        // in a harbour town many go down to the quays and come back bent under a sack
+        if (T.shore.length && T.harbour && R() < 0.45) { dest = out ? pick(T.shore) : pick(T.market) || pick(T.plaza); carry = !out; stay = out ? 3 + R() * 4 : 2 + R() * 3; break; }
         if (out) dest = this.marketHour && R() < 0.6 ? pick(T.plaza) : pick(R() < 0.5 ? T.market : T.homes) || pick(T.plaza);
         else dest = p.home;
         carry = R() < (out ? 0.25 : 0.5);
@@ -524,7 +543,7 @@ export class Life {
         return;
       }
       p.look = null;
-      this._next(p);
+      if (p.cart) this._cartNext(p); else this._next(p);
       return;
     }
     const [tx, tz] = p.path[0];
@@ -540,7 +559,7 @@ export class Life {
   }
   _people(dt, w3) {
     const close = w3.cam.dist < 34;
-    if (!close) { if (this.people.length) { this.crowd.hide(); this.people.length = 0; } this._assignT = 0; return; }
+    if (!close) { if (this.people.length) { this.crowd.hide(); this.people.length = 0; } this.carts.length = 0; this.cartMesh.count = 0; this._assignT = 0; return; }
     this._assignT -= dt;
     if (this._assignT <= 0) { this._assignT = 1.2; this._assign(w3); }
     const d = this.d, cp = w3.camera.position, crowd = this.crowd;
@@ -559,6 +578,38 @@ export class Life {
       crowd.set(near, d.matrix, p.col, p.ph, p.gait, p.role + (p.fem ? 8 : 0), p.pose);
     }
     crowd.commit();
+    // carts on the streets
+    const cm = this.cartMesh;
+    let nc = 0;
+    for (const c of this.carts) {
+      this._walk(c, dt);
+      const sp = c.spot, half = c.T.n / 2;
+      const moving = c.path.length > 0;
+      d.position.set(sp.x + (c.x - half + 0.5) * TILE, sp.h + (moving ? Math.abs(Math.sin(this.t * 7 + c.ph)) * 0.002 : 0), sp.y + (c.z - half + 0.5) * TILE);
+      d.rotation.set(0, c.face, 0);
+      d.scale.setScalar(boost);
+      d.updateMatrix();
+      cm.setMatrixAt(nc, d.matrix);
+      cm.setColorAt(nc, c.col);
+      nc++;
+    }
+    cm.count = nc;
+    if (nc) { cm.instanceMatrix.needsUpdate = true; cm.instanceColor.needsUpdate = true; }
+  }
+  /* a carter's round: in at the gate with a load, to the market, a workshop or a field, a while
+     unloading there, and back out through the gate */
+  _cartNext(c) {
+    const T = c.T, R = Math.random, pick = (a) => (a && a.length ? a[Math.floor(R() * a.length)] : null);
+    c.leg = (c.leg || 0) + 1;
+    const dest = c.leg % 2 ? pick(R() < 0.5 ? T.market : T.shops) || pick(T.fields) || pick(T.plaza) : pick(T.gates) || pick(T.walls) || pick(T.plaza);
+    if (!dest) { c.wait = 5; return; }
+    const sx = clamp(Math.round(c.x), 0, T.n - 1), sy = clamp(Math.round(c.z), 0, T.n - 1);
+    const path = sx === dest.x && sy === dest.y ? [] : this._route(T, sx, sy, dest.x, dest.y, true);
+    if (!path || !path.length) { c.wait = 3; return; }
+    // carts keep to the middle of the street
+    c.path = path.map(([x, y]) => [x + c.lane, y + c.lane]);
+    c.dest = dest; c.act = POSE.none; c.stay = 6 + R() * 10;
+    c.col.setHex(pick([0xc8b890, 0xd8c890, 0x8a6a44, 0xb89a5a, 0x9a8a70]));
   }
   _assign(w3) {
     const s = G.s, cp = w3.camera.position;
@@ -626,6 +677,25 @@ export class Life {
         };
         if (role === ROLE.guard) { const kk = K(ctrl(st)); p.col.set(kk ? kk.color : "#7a2a2a"); } else p.col.setHex(dress(role, fem));
         this.people.push(p);
+      }
+    }
+    // carts: the busier and richer the town, the more of them, by day only
+    const cwant = new Map();
+    let ctot = 0;
+    for (const [sid, n] of want) {
+      const st = s.settlements[sid], T = this.towns.get(sid);
+      if (!T || T.gates.length + T.walls.length === 0 || this.night) continue;
+      const k = Math.min(this.cartMax - ctot, Math.round(clamp(n / 14, 0, st.type === "city" ? 4 : 2)));
+      if (k > 0) { cwant.set(sid, k); ctot += k; }
+    }
+    const chave = new Map();
+    this.carts = this.carts.filter((c) => { const w = cwant.get(c.sid) || 0, h = chave.get(c.sid) || 0; if (h >= w || c.T !== this.towns.get(c.sid)) return false; chave.set(c.sid, h + 1); return true; });
+    for (const [sid, k] of cwant) {
+      const T = this.towns.get(sid), sp = w3.townSpots[sid];
+      for (let j = chave.get(sid) || 0; j < k; j++) {
+        const start = T.gates[Math.floor(Math.random() * T.gates.length)] || T.walls[0];
+        this.carts.push({ cart: true, sid, spot: sp, T, x: start.x, z: start.y, path: [], face: Math.random() * 6.28, wait: Math.random() * 6, stay: 0, ph: Math.random() * 6.28,
+          gait: 0, pose: 0, act: 0, lane: (Math.random() - 0.5) * 0.2, leg: 0, sp: 0.26 + Math.random() * 0.06, col: new THREE.Color(0xc8b890) });
       }
     }
   }
