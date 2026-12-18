@@ -784,6 +784,25 @@ export function treeGeoLow(kind) {
   else m.addGeo(new THREE.OctahedronGeometry(1, 0), 0x4a6a2a, 0, 0.04, 0, 0.08, 0.06, 0.08);
   return m.build();
 }
+/* Seasons in the broadleaf woods, done in the shader so evergreens stay green: leaves are told apart
+   by colour (much greener than they are blue; pine needles are bluer), then turn gold and rust in
+   autumn (uLeaf.x) and bare grey-brown in winter (uLeaf.y), each tree its own shade. */
+export function seasonalLeaves(sh, uLeaf) {
+  sh.uniforms.uLeaf = uLeaf;
+  sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vTreeP;").replace("#include <begin_vertex>", "#include <begin_vertex>\n#ifdef USE_INSTANCING\nvTreeP = (instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xz;\n#else\nvTreeP = vec2(0.0);\n#endif");
+  sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vTreeP; uniform vec2 uLeaf;").replace("#include <color_fragment>", `#include <color_fragment>
+{
+  vec3 lc = diffuseColor.rgb;
+  float leaf = step(lc.b * 4.3, lc.g) * step(lc.r * 1.6, lc.g);
+  float th = fract(sin(dot(floor(vTreeP * 3.0), vec2(12.9898, 78.233))) * 43758.5453);
+  float lum = dot(lc, vec3(0.3, 0.6, 0.1)) * 3.3;
+  vec3 aut = mix(vec3(0.95, 0.62, 0.12), vec3(0.78, 0.26, 0.07), th) * lum * (0.85 + th * 0.3);
+  aut = mix(aut, lc, step(0.8, th) * 0.6);
+  vec3 bare = vec3(0.36, 0.31, 0.27) * lum * (0.9 + th * 0.2);
+  diffuseColor.rgb = mix(lc, aut, leaf * uLeaf.x);
+  diffuseColor.rgb = mix(diffuseColor.rgb, bare, leaf * uLeaf.y);
+}`);
+}
 export function treeGeo(kind) {
   const m = new Mesher();
   if (kind === "pine") {

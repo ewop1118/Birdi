@@ -11,7 +11,7 @@ import { audio } from "../core/audio.js";
 import { W, H, idx, B as BI, elev } from "../world/worldgen.js";
 import { buildTerrain, paintOverlay, meshHeight, updateFog } from "./terrain.js";
 import { buildSky, buildWater, buildClouds, buildWeather } from "./env.js";
-import { buildTown, buildShip, buildArmy, buildCamp, buildPOI, buildCaravan, buildProcession, buildFestival, treeGeo, treeGeoLow } from "./models.js";
+import { buildTown, buildShip, buildArmy, buildCamp, buildPOI, buildCaravan, buildProcession, buildFestival, treeGeo, treeGeoLow, seasonalLeaves } from "./models.js";
 import { knownSettlement } from "../sim/explore.js";
 import { bandOf } from "../sim/poi.js";
 import { Life } from "./life.js";
@@ -121,8 +121,10 @@ export class World3D {
     this.shipMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 });
     this.treeMat = snowPatch(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
     const sway = this.treeMat.onBeforeCompile;
+    this.leafU = { value: new THREE.Vector2(0, 0) };
     this.treeMat.onBeforeCompile = (sh) => {
       sway(sh);
+      seasonalLeaves(sh, this.leafU);
       sh.uniforms.uTime = this.shared.uTime;
       sh.uniforms.uFog = this.shared.uFog; sh.uniforms.uMapSize = this.shared.uMapSize;
       // trees stand only on explored land: elsewhere they collapse to nothing in the vertex shader
@@ -397,9 +399,8 @@ export class World3D {
       const k = mesh.userData.kind;
       mesh.userData.base.forEach((c, i) => {
         if (k === "oak" || k === "birch" || k === "bush") {
-          if (si === 2) col.setRGB(2.1 + c * 2.5, 1.05 + c * 0.6, 0.4); // autumn gold and rust
-          else if (si === 3) col.setRGB(0.85, 0.8, 0.75);
-          else if (si === 0) col.setRGB(1.05 + c, 1.15 + c, 0.95);
+          // autumn and winter colours come from the leaf shader (seasonalLeaves); spring is fresher
+          if (si === 0) col.setRGB(1.05 + c, 1.15 + c, 0.95);
           else col.setRGB(1 + c, 1 + c * 0.5, 1 - c * 0.3);
         } else col.setRGB(1 + c, 1 + c * 0.5, 1 - c * 0.3);
         mesh.setColorAt(i, col);
@@ -1030,6 +1031,8 @@ export class World3D {
     // the grass turns with the year: autumn gold creeps in from late summer, spring green fades into summer
     const dy = ((s.day % 360) + 360) % 360;
     const aut = dy >= 270 ? 0 : clamp((dy - 165) / 45, 0, 1), spr = dy < 90 ? 1 - dy / 110 : 0;
+    // leaves turn through the autumn and fall by midwinter
+    this.leafU.value.set(dy >= 270 ? 0 : clamp((dy - 190) / 50, 0, 1), dy >= 270 ? clamp((dy - 262) / 18, 0, 1) : 0);
     const su = this.T.uniforms.uSeason.value;
     su.x += (aut - su.x) * Math.min(1, dt * 0.5); su.y += (spr - su.y) * Math.min(1, dt * 0.5);
     // windows glow at night

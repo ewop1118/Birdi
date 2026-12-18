@@ -14,7 +14,7 @@ import { skill } from "../sim/chars.js";
 import { wallLevel, bcount } from "../sim/city.js";
 import { W, idx, B as BI } from "../world/worldgen.js";
 import { Mesher } from "../render/mesher.js";
-import { soldier, knight, treeGeo, treeGeoLow } from "../render/models.js";
+import { soldier, knight, treeGeo, treeGeoLow, seasonalLeaves } from "../render/models.js";
 import { h, btn, clear, num, bar, toast, modal } from "../ui/dom.js";
 import { armsURL } from "../ui/heraldry.js";
 import { makeNoise } from "../core/util.js";
@@ -107,7 +107,7 @@ export class BattleView {
     this.hills = biome === BI.HILLS || biome === BI.MOUNTAIN ? 1 : 0.35;
     this.forest = biome === BI.FOREST || biome === BI.PINE ? 1 : biome === BI.GRASS || biome === BI.FARM ? 0.25 : 0.1;
     this.river = !!w.river[i] && !this.assault;
-    const winter = Math.floor((G.s.day % 360) / 90) === 3;
+    const season = Math.floor((G.s.day % 360) / 90), winter = season === 3;
     const nz = makeNoise(G.s.seed + Math.floor(this.where.x * 7 + this.where.y * 13));
     this.hAt = (x, z) => {
       let y = nz.fbm(x * 0.018, z * 0.018, 3) * 6 * this.hills;
@@ -126,7 +126,7 @@ export class BattleView {
       const y = this.hAt(x, z); pos.setY(k, y);
       const n = nz.noise(x * 0.08, z * 0.08);
       c.copy(base).multiplyScalar(0.86 + n * 0.18 + y * 0.02);
-      if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 5) c.setHex(0x6a5a3a);
+      if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 5) c.setHex(winter ? 0xb8b4aa : 0x6a5a3a);
       col.push(c.r, c.g, c.b);
     }
     geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
@@ -152,7 +152,8 @@ export class BattleView {
       for (let z = -gd / 2; z <= gd / 2; z += 2) { const cx = Math.sin(z * 0.04) * 8 + 25; rp.push(cx - 3.6, -0.55, z, cx + 3.6, -0.55, z); }
       const ind = []; for (let k = 0; k < rp.length / 6 - 1; k++) { const a = k * 2; ind.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
       const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.Float32BufferAttribute(rp, 3)); rg.setIndex(ind); rg.computeVertexNormals();
-      this.scene.add(new THREE.Mesh(rg, new THREE.MeshStandardMaterial({ color: 0x3a6e8a, roughness: 0.12, metalness: 0.25, side: THREE.DoubleSide })));
+      // in winter the river is frozen over: pale, dull ice instead of running water
+      this.scene.add(new THREE.Mesh(rg, new THREE.MeshStandardMaterial(winter ? { color: 0xb4c6d2, roughness: 0.35, metalness: 0.05, side: THREE.DoubleSide } : { color: 0x3a6e8a, roughness: 0.12, metalness: 0.25, side: THREE.DoubleSide })));
     }
     // woods round the edges (and in the field when it is forest)
     const trees = [];
@@ -165,6 +166,8 @@ export class BattleView {
     }
     // trees in and around the field get full models; the distant woods are low-poly
     const treeMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
+    const leafU = { value: new THREE.Vector2(season === 2 ? 0.85 : 0, winter ? 1 : 0) };
+    treeMat.onBeforeCompile = (sh) => seasonalLeaves(sh, leafU);
     for (const kind of ["pine", "oak"]) for (const nearField of [true, false]) {
       const list = trees.filter(([x, z], i) => (i % 2 === 0) === (kind === "pine") && (Math.abs(x) < FIELD_W * 0.6 && Math.abs(z) < FIELD_D * 0.6) === nearField);
       if (!list.length) continue;
