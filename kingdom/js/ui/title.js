@@ -32,11 +32,13 @@ export async function showTitle(app) {
   // a living world behind the title
   const seed = Math.floor(Math.random() * 1e6);
   newGame({ seed, layout: "continents", startType: "free", ruler: { name: "Nobody" } });
+  // the backdrop shows the whole world, not one count's corner of it under the fog of the unknown
+  if (G.explored) { G.explored.fill(1); for (const x of G.s.settlements) x.known = true; for (const p of G.s.pois || []) if (!p.hidden) p.found = true; G.exploreDirty = true; }
   app.mode = "title";
   app.world3d.buildWorld();
   const st = G.s.settlements.filter((x) => x.type === "city").sort((a, b) => b.pop - a.pop)[0];
   app.world3d.jumpTo(st.x + 0.5, st.y + 0.5, 22);
-  app.world3d.tod = 0.3;
+  app.world3d.tod = 0.64; // the long gold of a late afternoon
   const spin = setInterval(() => { if (app.mode === "title") app.world3d.cam.tyaw += 0.0025; }, 16);
   const ui = clear(document.getElementById("ui"));
   const saves = listSaves();

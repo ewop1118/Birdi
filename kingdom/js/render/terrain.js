@@ -390,7 +390,10 @@ export function paintOverlay(T, mode) {
     bx.putImageData(img, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.globalAlpha = 1;
+    // blurred as it is scaled, so a diagonal frontier is a soft wash rather than a staircase of cells
+    if ("filter" in ctx) ctx.filter = `blur(${S * 0.9}px)`;
     ctx.drawImage(bc, 0, 0, W * S, H * S);
+    if ("filter" in ctx) ctx.filter = "none";
   }
   // borders: thick lines between realms, thin between provinces
   ctx.globalAlpha = 1;
