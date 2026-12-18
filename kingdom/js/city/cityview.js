@@ -12,6 +12,7 @@ import { grid, occupant, T_LAND, T_WATER, T_RIVER, housing, isPerimeter } from "
 import { buildTown, buildShip, buildFestival } from "../render/models.js";
 import { festival } from "../sim/spectacles.js";
 import { Mesher } from "../render/mesher.js";
+import { Crowd, ROLE, POSE } from "../render/folk.js";
 import { h, btn, clear, num, toast, confirmBox } from "../ui/dom.js";
 import { armsURL } from "../ui/heraldry.js";
 
@@ -226,29 +227,40 @@ export class CityView {
   }
   _key() { return this.st.b.map((b) => b.t + b.x + "," + b.y + b.lvl + (b.prog ? "p" + Math.ceil(b.prog / Math.max(1, b.total) * 3) : "")).join("|"); }
 
-  /* townsfolk on the streets: a handful of figures per hundred people */
+  /* townsfolk on the streets: a handful of figures per hundred people, each in the clothes of a
+     trade the town has, walking the streets and stopping to work at the places of that trade */
   _walkers() {
-    const roads = this.st.b.filter((b) => b.t === "road" && !b.prog).map((b) => [b.x, b.y]);
+    const st = this.st, ok = (b) => !b.prog && b.x >= 0;
+    const roads = st.b.filter((b) => b.t === "road" && ok(b)).map((b) => [b.x, b.y]);
     roads.push([this.g.cx, this.g.cy]);
     this.roads = roads;
-    const n = Math.min(this.Q.cityWalkers || 70, Math.max(6, Math.round(this.st.pop / 90)));
-    const m = new Mesher();
-    m.cyl(0, 0, 0, 0.055, 0.2, 0xffffff, 6).sphere(0, 0.25, 0, 0.05, 0xe8c3a4, 6);
-    const geo = m.build();
-    const mesh = (this.walkerMesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }), n));
-    mesh.castShadow = true;
-    const COLS = [0x7a3a2a, 0x3a5a7a, 0x5a6a3a, 0x8a7a5a, 0x6a4a6a, 0xa08040, 0x4a4a4a, 0x9a3030];
-    const c = new THREE.Color();
+    const n = Math.min(this.Q.cityWalkers || 70, Math.max(6, Math.round(st.pop / 70)));
+    if (this.crowd) this.crowd.dispose();
+    this.crowd = new Crowd(this.scene, n, { shadow: true });
+    const has = (...t) => st.b.filter((b) => ok(b) && t.includes(b.t)).length;
+    const walled = st.type !== "village";
+    const mix = [[ROLE.peasant, 3], [ROLE.farmer, has("farm", "pasture", "mill") * 1.2 + (walled ? 0 : 1.5)], [ROLE.worker, has("blacksmith", "foundry", "armorer", "workshop", "lumber", "quarry", "mine", "docks", "shipyard") * 0.9],
+      [ROLE.merchant, has("market", "guild", "warehouse") * 0.8 + 0.3], [ROLE.fisher, has("fishery", "harbor", "docks") * 0.9], [ROLE.monk, has("church") * 0.5], [ROLE.noble, has("keep", "palace") * 0.4]];
+    const tot = mix.reduce((a, r) => a + r[1], 0);
+    const work = { [ROLE.worker]: POSE.work, [ROLE.farmer]: POSE.hoe };
+    const k = K(ctrl(st));
     this.walkers = [];
     for (let i = 0; i < n; i++) {
+      let role = ROLE.peasant;
+      if (walled && i % 7 === 0) role = ROLE.guard;
+      else { let r = Math.random() * tot; for (const [ro, wt] of mix) if ((r -= wt) <= 0) { role = ro; break; } }
+      const fem = role !== ROLE.guard && role !== ROLE.monk && Math.random() < (role === ROLE.peasant || role === ROLE.merchant ? 0.5 : 0.25);
+      const kid = role === ROLE.peasant && Math.random() < 0.18;
       const [x, y] = roads[Math.floor(Math.random() * roads.length)];
-      const w = { x: x - this.half + 0.5 + (Math.random() - 0.5) * 0.6, z: y - this.half + 0.5 + (Math.random() - 0.5) * 0.6, tx: 0, tz: 0, sp: 0.25 + Math.random() * 0.3, wait: Math.random() * 3 };
+      const col = new THREE.Color();
+      if (role === ROLE.guard) col.set(k ? k.color : "#7a2a2a"); else col.setHex([0x7a3a2a, 0x3a5a7a, 0x5a6a3a, 0x8a7a5a, 0x6a4a6a, 0xa08040, 0x4a4a4a, 0x9a3030][i % 8]);
+      const w = { x: x - this.half + 0.5 + (Math.random() - 0.5) * 0.6, z: y - this.half + 0.5 + (Math.random() - 0.5) * 0.6, tx: 0, tz: 0, sp: (role === ROLE.guard ? 0.42 : 0.28 + Math.random() * 0.25) * (kid ? 1.3 : 1), wait: Math.random() * 3,
+        role, fem, col, act: work[role] || POSE.none, pose: POSE.none, carry: Math.random() < 0.3, face: Math.random() * 6.28, ph: Math.random() * 6.28, size: (kid ? 0.66 : 0.95 + Math.random() * 0.1) * 1.4 };
       w.tx = w.x; w.tz = w.z;
       this.walkers.push(w);
-      mesh.setColorAt(i, c.setHex(COLS[i % COLS.length]));
     }
-    this.scene.add(mesh);
     // after dark most go home, and those still about carry a lantern
+    if (this.lanterns) { this.scene.remove(this.lanterns); this.lanterns.geometry.dispose(); }
     this.lanterns = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffc860 }), n);
     this.lanterns.count = 0;
     this.scene.add(this.lanterns);
@@ -256,8 +268,11 @@ export class CityView {
   _stepWalkers(dt) {
     const d = new THREE.Object3D(), night = this.night || 0, fest = !!this.festKey;
     const shown = Math.max(2, Math.round(this.walkers.length * (fest ? 1 : 1 - night * 0.65))), lit = night > 0.35;
+    this.crowd.begin(this.time);
     this.walkers.forEach((w, i) => {
+      if (i >= shown) return;
       const dx = w.tx - w.x, dz = w.tz - w.z, L = Math.hypot(dx, dz);
+      let gait = 0;
       if (L < 0.03) {
         w.wait -= dt;
         if (w.wait <= 0) { // pick a neighbouring street tile
@@ -265,16 +280,27 @@ export class CityView {
           const nb = this.roads.filter(([x, y]) => Math.abs(x - gx) + Math.abs(y - gy) === 1);
           const [x, y] = nb.length ? nb[Math.floor(Math.random() * nb.length)] : this.roads[Math.floor(Math.random() * this.roads.length)];
           w.tx = x - this.half + 0.5 + (Math.random() - 0.5) * 0.5; w.tz = y - this.half + 0.5 + (Math.random() - 0.5) * 0.5;
-          w.wait = Math.random() < 0.3 ? 1 + Math.random() * 3 : 0;
+          // a stop now and then: to work, if this is someone with work to do, or to look about
+          w.wait = Math.random() < 0.3 ? (w.act ? 4 + Math.random() * 6 : 1 + Math.random() * 3) : 0;
+          w.pose = w.wait > 0 ? w.act : w.carry ? POSE.carry : POSE.none;
+          if (Math.random() < 0.15) w.carry = !w.carry;
         }
-      } else { const s = Math.min(L, w.sp * dt); w.x += (dx / L) * s; w.z += (dz / L) * s; }
-      d.position.set(w.x, Math.abs(Math.sin(this.time * 9 + i)) * 0.015 * (L > 0.03 ? 1 : 0), w.z);
+      } else {
+        const s = Math.min(L, w.sp * dt);
+        w.x += (dx / L) * s; w.z += (dz / L) * s;
+        let df = Math.atan2(dx, dz) - w.face;
+        while (df > Math.PI) df -= Math.PI * 2;
+        while (df < -Math.PI) df += Math.PI * 2;
+        w.face += df * Math.min(1, dt * 8);
+        gait = Math.min(1, w.sp / 0.45);
+        if (w.pose !== POSE.carry) w.pose = w.carry ? POSE.carry : POSE.none;
+      }
+      d.position.set(w.x, 0, w.z); d.rotation.set(0, w.face, 0); d.scale.setScalar(w.size);
       d.updateMatrix();
-      this.walkerMesh.setMatrixAt(i, d.matrix);
-      if (lit && i < shown) { d.position.set(w.x + 0.07, 0.15 + Math.sin(this.time * 5 + i) * 0.008, w.z); d.updateMatrix(); this.lanterns.setMatrixAt(i, d.matrix); }
+      this.crowd.set(0, d.matrix, w.col, w.ph, gait, w.role + (w.fem ? 8 : 0), lit ? POSE.none : w.pose);
+      if (lit) { d.position.set(w.x + Math.cos(w.face) * 0.06, 0.15 + Math.sin(this.time * 5 + i) * 0.008, w.z - Math.sin(w.face) * 0.06); d.rotation.set(0, 0, 0); d.scale.setScalar(1); d.updateMatrix(); this.lanterns.setMatrixAt(i, d.matrix); }
     });
-    this.walkerMesh.instanceMatrix.needsUpdate = true;
-    this.walkerMesh.count = shown;
+    this.crowd.commit();
     this.lanterns.count = lit ? shown : 0;
     if (lit) this.lanterns.instanceMatrix.needsUpdate = true;
   }
@@ -339,7 +365,7 @@ export class CityView {
         btn("Demolish", () => confirmBox(`Pull down the ${d.name.toLowerCase()}?`, () => { demolish(st, b); this.info.style.display = "none"; this.selBox.visible = false; this.refresh(); }), { cls: "red small" })) : null),
     h("button.x", { onclick: () => { this.info.style.display = "none"; this.selBox.visible = false; } }, "✕"));
   }
-  refresh() { this._town(); this.scene.remove(this.walkerMesh); this._walkers(); this.renderUI(); }
+  refresh() { this._town(); this._walkers(); this.renderUI(); }
 
   _input() {
     const el = this.r.domElement;

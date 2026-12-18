@@ -14,13 +14,26 @@ import { G, ctrl, K } from "../sim/state.js";
 import { W, idx, elev } from "../world/worldgen.js";
 import { findPath } from "../world/path.js";
 import { seaCost } from "../sim/naval.js";
-import { grid, T_LAND, bcount } from "../sim/city.js";
+import { grid, T_LAND, T_WATER, bcount } from "../sim/city.js";
+import { BUILDINGS } from "../data/defs.js";
+import { Crowd, ROLE, POSE } from "./folk.js";
 import { knownSettlement } from "../sim/explore.js";
 import { Mesher } from "./mesher.js";
 import { clamp, dist } from "../core/util.js";
 
 const TILE = 0.28;
-const TUNICS = [0x8a3a2a, 0x3a5a8a, 0x5a7a3a, 0x8a7a4a, 0x6a4a7a, 0xa08060, 0x7a2a2a, 0x4a6a6a, 0xb0a080, 0x5a4a3a];
+/* clothes by trade: undyed wool and russet for the poor, madder and woad for townsfolk, deep dyes for the rich */
+const DRESS = {
+  0: [0x8a7a5a, 0x7a5a3a, 0x9a8a6a, 0x6a6a4a, 0x8a4a3a, 0x5a6a7a, 0xa89878],
+  1: [0x6a2a2a, 0x2a4a3a, 0x5a3a1a, 0x3a3a5a, 0x7a5a2a],
+  3: [0x7a1a2a, 0x1a2a6a, 0x4a1a5a, 0x1a4a2a, 0x8a6a1a],
+  4: [0x6a5a4a, 0x5a5048, 0x7a6248, 0x4a4a42],
+  5: [0x9a8a5a, 0x7a6a3a, 0x6a7a4a, 0xa09060],
+  6: [0x4a5a6a, 0x5a6a6a, 0x3a4a5a, 0x6a6a5a],
+  7: [0x5a4030, 0x3a3430, 0x6a6058, 0x2a2626],
+};
+const WOMEN = [0x9a3a3a, 0x3a5a8a, 0x6a7a3a, 0x8a6a8a, 0xb09060, 0x4a6a6a, 0x9a6a3a, 0x7a3a5a];
+const dress = (role, fem) => { const a = fem && (role === 0 || role === 1) ? WOMEN : DRESS[role] || DRESS[0]; return a[Math.floor(Math.random() * a.length)]; };
 const angDiff = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
 
 export class Life {
@@ -30,18 +43,12 @@ export class Life {
     this.maxPeople = Q.id === "low" ? 90 : Q.id === "high" ? 420 : 220;
     this.maxShips = Q.id === "low" ? 3 : Q.id === "high" ? 10 : 6;
     this.flocks = Q.id === "low" ? 1 : Q.id === "high" ? 4 : 2;
-    // people: legs and tunic in one mesh (tinted per instance), the head in another
-    const b = new Mesher();
-    b.box(-0.012, 0, 0, 0.014, 0.026, 0.014, 0x9a9a9a).box(0.012, 0, 0, 0.014, 0.026, 0.014, 0x9a9a9a).box(0, 0.024, 0, 0.042, 0.03, 0.024, 0xffffff);
-    const hd = new Mesher();
-    hd.sphere(0, 0.064, 0, 0.012, 0xe0b890, 5);
+    // people: low-poly villagers in their trades, drawn and animated by one shared crowd mesh
+    this.crowd = new Crowd(w3.scene, this.maxPeople);
     const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
-    this.bodies = new THREE.InstancedMesh(b.build(), mat, this.maxPeople);
-    this.heads = new THREE.InstancedMesh(hd.build(), mat, this.maxPeople);
-    for (const m of [this.bodies, this.heads]) { m.count = 0; m.frustumCulled = false; w3.scene.add(m); }
-    const c = new THREE.Color();
-    for (let i = 0; i < this.maxPeople; i++) this.bodies.setColorAt(i, c.setHex(TUNICS[i % TUNICS.length]));
     this.people = [];
+    this.towns = new Map();
+    const c = new THREE.Color();
     // birds: a shallow V, flapped by squashing the instance
     const bm = new Mesher();
     bm.box(-0.09, 0, 0, 0.18, 0.012, 0.05, 0x2a2420, 0).box(0.09, 0, 0, 0.18, 0.012, 0.05, 0x2a2420, 0);
@@ -117,7 +124,8 @@ export class Life {
     this.t = 0;
   }
   dispose() {
-    for (const m of [this.bodies, this.heads, this.birdMesh, this.duckMesh, this.skateMesh, this.boatMesh, this.flockMesh, this.flies].filter(Boolean)) { this.w3.scene.remove(m); m.geometry.dispose(); }
+    this.crowd.dispose();
+    for (const m of [this.birdMesh, this.duckMesh, this.skateMesh, this.boatMesh, this.flockMesh, this.flies].filter(Boolean)) { this.w3.scene.remove(m); m.geometry.dispose(); }
     for (const sh of this.ships) this._drop(sh);
   }
 
@@ -370,29 +378,185 @@ export class Life {
     this.duckMesh.instanceMatrix.needsUpdate = true;
   }
 
-  /* ---------- townsfolk ---------- */
+  /* ---------- townsfolk ----------
+     Each person has a trade and a home, and goes about the day along the streets: farmers to their
+     fields with a hoe, smiths to the forge, fishers to the quay to cast a line, merchants to the
+     market, monks to the church, nobles between the keep and the square, guards to the gates and
+     along the walls. Paths run over road tiles where the streets connect, and over open ground
+     where they don't, never over water. */
+  _town(st, g) {
+    const key = st.b.map((b) => b.t[0] + b.x + "," + b.y + (b.prog ? "p" : "")).join("");
+    let T = this.towns.get(st.id);
+    if (T && T.key === key && T.g === g) return T;
+    const n = g.size, road = new Uint8Array(n * n), occ = new Array(n * n).fill(null);
+    for (const b of st.b) {
+      if (b.x < 0 || !BUILDINGS[b.t]) continue;
+      const sz = BUILDINGS[b.t].size || 1;
+      for (let dy = 0; dy < sz; dy++) for (let dx = 0; dx < sz; dx++) {
+        const i = (b.y + dy) * n + b.x + dx;
+        if (i < 0 || i >= n * n) continue;
+        occ[i] = b;
+        if (BUILDINGS[b.t].isRoad && !b.prog) road[i] = 1;
+      }
+    }
+    road[g.cy * n + g.cx] = 1;
+    const tile = (x, y) => (x < 0 || y < 0 || x >= n || y >= n ? -1 : g.tiles[y * n + x]);
+    const walk = (x, y) => { const t = tile(x, y); return t === T_LAND || (t >= 0 && t !== T_WATER && road[y * n + x]); };
+    const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    // the doorstep of each finished building: the street tile beside it, stepped toward the door
+    const doorsOf = (types) => {
+      const out = [];
+      for (const b of st.b) {
+        if (b.x < 0 || b.prog || !types.includes(b.t)) continue;
+        const sz = BUILDINGS[b.t].size || 1;
+        let best = null;
+        for (let k = 0; k < sz && !best; k++) for (const [ox, oy] of [[k, -1], [k, sz], [-1, k], [sz, k]]) {
+          const rx = b.x + ox, ry = b.y + oy;
+          if (!walk(rx, ry)) continue;
+          const bx = clamp(rx, b.x, b.x + sz - 1), by = clamp(ry, b.y, b.y + sz - 1);
+          const s = { x: rx, y: ry, px: rx + (bx - rx) * 0.4, pz: ry + (by - ry) * 0.4, face: Math.atan2(bx - rx, by - ry), b };
+          if (road[ry * n + rx]) { best = s; break; }
+          best = best || s;
+        }
+        if (best) out.push(best);
+      }
+      return out;
+    };
+    // the quayside: land tiles on open water, with the edge of the quay toward the water
+    const shore = [];
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      if (tile(x, y) !== T_LAND || (occ[y * n + x] && !BUILDINGS[occ[y * n + x].t].isRoad)) continue;
+      for (const [dx, dy] of N4) if (tile(x + dx, y + dy) === T_WATER) { shore.push({ x, y, px: x + dx * 0.36, pz: y + dy * 0.36, face: Math.atan2(dx, dy) }); break; }
+    }
+    // gates: the streets nearest the edge of the plan; the guard stands facing out
+    const edge = [];
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (road[y * n + x] && tile(x, y) === T_LAND) {
+      const dE = Math.min(x, y, n - 1 - x, n - 1 - y);
+      if (dE <= 2) { const ox = x < 3 ? -1 : x > n - 4 ? 1 : 0, oy = y < 3 ? -1 : y > n - 4 ? 1 : 0; edge.push({ x, y, px: x, pz: y, face: Math.atan2(ox, oy), d: dE }); }
+    }
+    edge.sort((a, b) => a.d - b.d);
+    const plaza = [];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (walk(g.cx + dx, g.cy + dy)) plaza.push({ x: g.cx + dx, y: g.cy + dy, px: g.cx + dx * 0.8, pz: g.cy + dy * 0.8, face: Math.atan2(-dx, -dy) });
+    const land = [];
+    for (let y = 1; y < n - 1; y++) for (let x = 1; x < n - 1; x++) if (tile(x, y) === T_LAND && !occ[y * n + x]) land.push({ x, y, px: x, pz: y });
+    T = {
+      key, g, n, road, walk, plaza, shore, land,
+      gates: edge.slice(0, Math.max(2, Math.ceil(edge.length / 3))), walls: edge,
+      homes: doorsOf(["house"]),
+      fields: doorsOf(["farm", "pasture", "mill"]).map((s) => ({ ...s, px: s.b.x + 0.3 + Math.random() * 0.4, pz: s.b.y + 0.3 + Math.random() * 0.4 })),
+      shops: doorsOf(["blacksmith", "foundry", "armorer", "workshop", "lumber", "quarry", "mine", "shipyard", "docks", "stable"]),
+      market: doorsOf(["market", "guild", "warehouse", "tavern"]),
+      church: doorsOf(["church"]),
+      keep: doorsOf(["keep", "palace", "barracks"]),
+    };
+    this.towns.set(st.id, T);
+    return T;
+  }
+  /* breadth-first over the streets (and, failing that, over any open ground) */
+  _route(T, sx, sy, tx, ty) {
+    const n = T.n, goal = ty * n + tx;
+    for (const streets of [true, false]) {
+      const prev = new Int16Array(n * n).fill(-1), q = [sy * n + sx];
+      prev[q[0]] = q[0];
+      for (let h = 0; h < q.length; h++) {
+        const i = q[h];
+        if (i === goal) {
+          const path = [];
+          for (let k = goal; k !== q[0]; k = prev[k]) path.push([k % n, (k / n) | 0]);
+          return path.reverse();
+        }
+        const x = i % n, y = (i / n) | 0;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nx = x + dx, ny = y + dy, j = ny * n + nx;
+          if (nx < 0 || ny < 0 || nx >= n || ny >= n || prev[j] >= 0) continue;
+          if (j !== goal && !(streets ? T.road[j] : T.walk(nx, ny))) continue;
+          if (j === goal && !T.walk(nx, ny)) continue;
+          prev[j] = i; q.push(j);
+        }
+      }
+    }
+    return null;
+  }
+  /* what this person does next */
+  _next(p) {
+    const T = p.T, R = Math.random, pick = (a) => (a && a.length ? a[Math.floor(R() * a.length)] : null);
+    const tod = this.w3.tod ?? 0.4, evening = tod > 0.7 || tod < 0.26;
+    let dest, stay, act = POSE.none, carry = false;
+    p.leg = (p.leg || 0) + 1;
+    const out = p.leg % 2 === 1; // go to work, then come back
+    switch (p.role) {
+      case ROLE.guard:
+        if (p.watch) { dest = p.home; stay = 12 + R() * 14; } // the gate watch shifts its weight and stays
+        else { dest = pick(T.walls) || pick(T.plaza); stay = 1 + R() * 2; }
+        break;
+      case ROLE.farmer: dest = out && !evening ? pick(T.fields) || pick(T.land) : p.home; act = out ? POSE.hoe : POSE.none; stay = out ? 10 + R() * 12 : 3 + R() * 5; carry = !out && R() < 0.5; break;
+      case ROLE.fisher: dest = out && !evening ? pick(T.shore) : p.home; act = out ? POSE.fish : POSE.none; stay = out ? 14 + R() * 16 : 3 + R() * 4; carry = !out; break;
+      case ROLE.worker: dest = out ? pick(T.shops) : R() < 0.5 ? pick(T.market) || pick(T.plaza) : p.home; act = out ? POSE.work : POSE.none; stay = out ? 9 + R() * 10 : 3 + R() * 4; carry = !out && R() < 0.4; break;
+      case ROLE.merchant: dest = out || this.marketHour ? pick(T.plaza) || pick(T.market) : pick(T.market) || p.home; stay = 6 + R() * 10; carry = R() < 0.35; break;
+      case ROLE.monk: dest = out ? pick(T.church) || pick(T.plaza) : pick(T.plaza); stay = 5 + R() * 8; break;
+      case ROLE.noble: dest = out ? pick(T.plaza) || pick(T.market) : pick(T.keep) || pick(T.plaza); stay = 4 + R() * 8; break;
+      default:
+        if (out) dest = this.marketHour && R() < 0.6 ? pick(T.plaza) : pick(R() < 0.5 ? T.market : T.homes) || pick(T.plaza);
+        else dest = p.home;
+        carry = R() < (out ? 0.25 : 0.5);
+        stay = 2 + R() * 6;
+    }
+    dest = dest || p.home || pick(T.plaza) || pick(T.land);
+    if (!dest) { p.wait = 5; return; }
+    const sx = clamp(Math.round(p.x), 0, T.n - 1), sy = clamp(Math.round(p.z), 0, T.n - 1);
+    const path = sx === dest.x && sy === dest.y ? [] : this._route(T, sx, sy, dest.x, dest.y);
+    if (!path) { p.wait = 2; return; }
+    // keep to one side of the street, as people do
+    p.path = path.slice(0, -1).map(([x, y]) => [x + p.lane, y + p.lane * 0.6]);
+    p.path.push([dest.px + (R() - 0.5) * 0.14, dest.pz + (R() - 0.5) * 0.14]);
+    p.dest = dest; p.act = act; p.stay = stay; p.carry = carry; p.pose = carry ? POSE.carry : POSE.none;
+  }
+  _walk(p, dt) {
+    if (!p.path.length) {
+      if (p.wait > 0) {
+        p.wait -= dt; p.gait = 0;
+        // people at rest turn now and then to look about; workers face their work
+        if (p.dest && p.dest.face != null && p.act !== POSE.none) p.face += angDiff(p.face, p.dest.face) * Math.min(1, dt * 4);
+        else if (Math.random() < dt * 0.15) p.look = p.face + (Math.random() - 0.5) * 2.5;
+        if (p.look != null && p.act === POSE.none) p.face += angDiff(p.face, p.look) * Math.min(1, dt * 3);
+        return;
+      }
+      p.look = null;
+      this._next(p);
+      return;
+    }
+    const [tx, tz] = p.path[0];
+    const dx = tx - p.x, dz = tz - p.z, L = Math.hypot(dx, dz), step = p.sp * dt;
+    p.gait = Math.min(1, p.sp / 0.5);
+    if (L <= step) {
+      p.x = tx; p.z = tz; p.path.shift();
+      if (!p.path.length) { p.wait = p.stay; p.pose = p.act; }
+      return;
+    }
+    p.x += (dx / L) * step; p.z += (dz / L) * step;
+    p.face += angDiff(p.face, Math.atan2(dx, dz)) * Math.min(1, dt * 8);
+  }
   _people(dt, w3) {
     const close = w3.cam.dist < 34;
-    if (!close) { this.bodies.count = 0; this.heads.count = 0; this.people.length = 0; this._assignT = 0; return; }
+    if (!close) { if (this.people.length) { this.crowd.hide(); this.people.length = 0; } this._assignT = 0; return; }
     this._assignT -= dt;
     if (this._assignT <= 0) { this._assignT = 1.2; this._assign(w3); }
-    const d = this.d, n = this.people.length;
-    for (let i = 0; i < n; i++) {
-      const p = this.people[i];
+    const d = this.d, cp = w3.camera.position, crowd = this.crowd;
+    // at a distance people are drawn a little larger than life, so a street still reads as busy
+    const boost = TILE * (1.25 + clamp((w3.cam.dist - 8) / 22, 0, 1) * 0.75);
+    crowd.begin(this.t);
+    for (const p of this.people) {
       this._walk(p, dt);
-      const sp = p.spot, half = p.g.size / 2;
+      const sp = p.spot, half = p.T.n / 2;
       const wx = sp.x + (p.x - half + 0.5) * TILE, wz = sp.y + (p.z - half + 0.5) * TILE;
-      const moving = p.wait <= 0;
-      d.position.set(wx, sp.h + (moving ? Math.abs(Math.sin(this.t * 9 + p.ph)) * 0.006 : 0), wz);
+      const near = Math.hypot(wx - cp.x, sp.h - cp.y, wz - cp.z) < 8 ? 0 : 1;
+      d.position.set(wx, sp.h, wz);
       d.rotation.set(0, p.face, 0);
-      d.scale.setScalar(p.guard ? 1.8 : 1.6);
+      d.scale.setScalar(boost * p.size);
       d.updateMatrix();
-      this.bodies.setMatrixAt(i, d.matrix);
-      this.heads.setMatrixAt(i, d.matrix);
+      crowd.set(near, d.matrix, p.col, p.ph, p.gait, p.role + (p.fem ? 8 : 0), p.pose);
     }
-    this.bodies.count = n; this.heads.count = n;
-    this.bodies.instanceMatrix.needsUpdate = true; this.heads.instanceMatrix.needsUpdate = true;
-    if (this._colDirty) { this._colDirty = false; this.bodies.instanceColor.needsUpdate = true; }
+    crowd.commit();
   }
   _assign(w3) {
     const s = G.s, cp = w3.camera.position;
@@ -411,68 +575,57 @@ export class Life {
     // but for the watch; a prosperous town bustles, a struggling one is half deserted
     const tod = w3.tod ?? 0.4;
     const rhythm = tod < 0.24 || tod > 0.8 ? 0.15 : tod < 0.3 ? 0.5 : tod < 0.46 ? 1 : tod < 0.55 ? 0.75 : tod < 0.7 ? 0.9 : 0.45;
+    this.night = rhythm < 0.2;
     this.marketHour = tod > 0.3 && tod < 0.5;
     for (const [st] of towns) {
       if (st.siege) continue;
       const fest = festival(st.id);
       const busy = (fest ? Math.max(rhythm, 0.6) * (fest.rich ? 1.7 : 1.1) : rhythm) * clamp(0.45 + (st.prosperity || 50) / 100 - Math.max(0, (st.unrest || 0) - 40) / 100, 0.3, 1.3);
-      const n = Math.min(this.maxPeople - total, clamp(Math.round(st.pop / 90 * busy), 3, (st.type === "city" ? 46 : 26) * (fest ? 1.4 : 1)));
+      const n = Math.min(this.maxPeople - total, clamp(Math.round(st.pop / 55 * busy), 4, (st.type === "city" ? 56 : st.type === "village" ? 24 : 34) * (fest ? 1.4 : 1)));
       if (n <= 0) break;
       want.set(st.id, n); total += n;
     }
     // keep people who still belong to a wanted town, then top up or trim
     const have = new Map();
-    this.people = this.people.filter((p) => { const w = want.get(p.sid) || 0, h = have.get(p.sid) || 0; if (h >= w) return false; have.set(p.sid, h + 1); return true; });
+    this.people = this.people.filter((p) => { const w = want.get(p.sid) || 0, h = have.get(p.sid) || 0; if (h >= w || p.T !== this.towns.get(p.sid)) return false; have.set(p.sid, h + 1); return true; });
     for (const [sid, n] of want) {
       const st = s.settlements[sid], g = grid(st), sp = w3.townSpots[sid];
-      const land = [];
-      for (let y = 1; y < g.size - 1; y++) for (let x = 1; x < g.size - 1; x++) if (g.tiles[y * g.size + x] === T_LAND) land.push([x, y]);
-      if (!land.length) continue;
+      const T = this._town(st, g);
+      if (!T.land.length && !T.plaza.length) continue;
+      // who lives here follows what the town does for a living
       const walled = st.type !== "village";
+      const mix = [
+        [ROLE.peasant, 3],
+        [ROLE.farmer, (bcount(st, "farm") + bcount(st, "pasture")) * 1.2 + (st.type === "village" ? 1.5 : 0)],
+        [ROLE.fisher, T.shore.length ? (bcount(st, "fishery") + bcount(st, "harbor") + bcount(st, "docks")) * 1.2 + 0.6 : 0],
+        [ROLE.worker, T.shops.length * 0.9],
+        [ROLE.merchant, (bcount(st, "market") + bcount(st, "guild") + bcount(st, "warehouse")) * 0.8 + (st.type === "city" ? 1 : 0.2)],
+        [ROLE.monk, T.church.length * 0.5],
+        [ROLE.noble, T.keep.length * 0.35 + (st.capital ? 0.5 : 0)],
+      ];
+      const tot = mix.reduce((a, r) => a + r[1], 0);
       for (let k = have.get(sid) || 0; k < n; k++) {
-        const guard = walled && k % 7 === 0;
-        const [x, y] = guard ? [0.6, 0.6 + Math.random() * (g.size - 2.2)] : land[Math.floor(Math.random() * land.length)];
-        const p = { sid, spot: sp, g, land, x: x + (Math.random() - 0.5) * 0.5, z: y + (Math.random() - 0.5) * 0.5, tx: 0, tz: 0, axis: 0, face: 0, wait: Math.random() * 3, ph: Math.random() * 6.28, guard, sp: guard ? 0.55 : 0.4 + Math.random() * 0.35 };
-        this._target(p);
+        let role = ROLE.peasant;
+        if (walled && (k % 6 === 0 || (this.night && k % 2 === 0))) role = ROLE.guard;
+        else if (!this.night) { let r = Math.random() * tot; for (const [ro, w] of mix) { if ((r -= w) <= 0) { role = ro; break; } } }
+        const fem = role === ROLE.guard || role === ROLE.monk ? false : Math.random() < (role === ROLE.peasant || role === ROLE.merchant ? 0.5 : 0.25);
+        const kid = role === ROLE.peasant && Math.random() < 0.18;
+        const watch = role === ROLE.guard && k % 12 === 0 && T.gates.length > 0;
+        const home = watch ? T.gates[(k / 12) % T.gates.length | 0] : role === ROLE.guard ? T.walls[Math.floor(Math.random() * T.walls.length)] : T.homes[Math.floor(Math.random() * T.homes.length)] || T.plaza[0] || T.land[0];
+        // start somewhere along the way rather than all at their doors
+        const start = Math.random() < 0.5 ? home : T.plaza[Math.floor(Math.random() * T.plaza.length)] || T.land[Math.floor(Math.random() * T.land.length)] || home;
+        if (!start) continue;
+        const p = {
+          sid, spot: sp, T, role, fem, watch, home, x: start.px ?? start.x, z: start.pz ?? start.y, path: [], face: Math.random() * 6.28,
+          wait: Math.random() * 3, stay: 0, ph: Math.random() * 6.28, gait: 0, pose: POSE.none, act: POSE.none,
+          lane: (Math.random() - 0.5) * 0.36, leg: Math.random() < 0.5 ? 0 : 1, size: kid ? 0.66 : 0.95 + Math.random() * 0.1,
+          sp: (role === ROLE.guard ? 0.42 : role === ROLE.noble || role === ROLE.monk ? 0.3 : 0.34 + Math.random() * 0.14) * (kid ? 1.25 : 1),
+          col: new THREE.Color(),
+        };
+        if (role === ROLE.guard) { const kk = K(ctrl(st)); p.col.set(kk ? kk.color : "#7a2a2a"); } else p.col.setHex(dress(role, fem));
         this.people.push(p);
       }
     }
-    // guards wear their lord's colours
-    const c = new THREE.Color();
-    this.people.forEach((p, i) => {
-      if (p.guard) { const k = K(ctrl(G.s.settlements[p.sid])); c.set(k ? k.color : "#7a2a2a"); }
-      else c.setHex(TUNICS[(p.sid * 7 + i) % TUNICS.length]);
-      this.bodies.setColorAt(i, c);
-    });
-    this._colDirty = true;
-  }
-  _target(p) {
-    if (p.guard) {
-      // pace the inside of the walls, corner to corner
-      const m = 0.6, M = p.g.size - 1.6;
-      const corners = [[m, m], [M, m], [M, M], [m, M]];
-      p.ci = ((p.ci ?? Math.floor(Math.random() * 4)) + 1) % 4;
-      [p.tx, p.tz] = corners[p.ci];
-      p.axis = Math.abs(p.tx - p.x) > Math.abs(p.tz - p.z) ? 0 : 1;
-      return;
-    }
-    // in market hours most folk head for the square
-    let [x, y] = p.land[Math.floor(Math.random() * p.land.length)];
-    if (this.marketHour && Math.random() < 0.55) { x = p.g.cx + Math.round((Math.random() - 0.5) * 3); y = p.g.cy + Math.round((Math.random() - 0.5) * 3); }
-    p.tx = x + (Math.random() - 0.5) * 0.4; p.tz = y + (Math.random() - 0.5) * 0.4;
-    p.axis = Math.random() < 0.5 ? 0 : 1; // walk along one street, then turn down the other
-  }
-  _walk(p, dt) {
-    if (p.wait > 0) { p.wait -= dt; return; }
-    const step = p.sp * dt;
-    const dx = p.tx - p.x, dz = p.tz - p.z;
-    if (Math.abs(dx) < 0.03 && Math.abs(dz) < 0.03) { p.wait = p.guard ? 0.8 + Math.random() : 1 + Math.random() * 5; this._target(p); return; }
-    let mx = 0, mz = 0;
-    if ((p.axis === 0 && Math.abs(dx) >= 0.03) || Math.abs(dz) < 0.03) mx = Math.sign(dx) * Math.min(step, Math.abs(dx));
-    else mz = Math.sign(dz) * Math.min(step, Math.abs(dz));
-    p.x += mx; p.z += mz;
-    const f = Math.atan2(mx, mz);
-    p.face += angDiff(p.face, f) * Math.min(1, dt * 10);
   }
 
   /* ---------- birds ---------- */
