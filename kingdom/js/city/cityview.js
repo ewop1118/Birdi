@@ -72,6 +72,8 @@ export class CityView {
     const tod = w3.tod ?? 0.4, ang = (tod - 0.25) * Math.PI * 2;
     const sunY = Math.sin(ang), sunX = Math.cos(ang);
     const night = cl01((0.05 - sunY) / 0.25), dusk = cl01(1 - Math.abs(sunY - 0.08) / 0.3);
+    const snowT = seasonIdx(G.s.day) === 3 ? (G.s.weather?.type === "snow" ? 1 : 0.75) : 0;
+    w3.shared.uSnow.value += (snowT - w3.shared.uSnow.value) * Math.min(1, dt * 0.3);
     const wt = G.s.weather?.type || "clear", storm = wt === "storm" ? 1 : wt === "rain" ? 0.55 : wt === "snow" ? 0.4 : wt === "fog" ? 0.3 : 0;
     const golden = cl01(1 - Math.abs(tod - 0.69) / 0.11) * (1 - night) * (1 - storm);
     const morning = cl01(1 - Math.abs(tod - 0.3) / 0.07) * (1 - storm);
@@ -130,10 +132,11 @@ export class CityView {
     wg.rotateX(-Math.PI / 2);
     this.waterMat = new THREE.MeshStandardMaterial({ color: 0x2c6a88, roughness: 0.15, metalness: 0.2, transparent: true, opacity: 0.85 });
     this.waterU = { uTime: { value: 0 }, uNoise: { value: noiseTexture() } };
+    const snowU = this.app.world3d.shared.uSnow;
     this.waterMat.onBeforeCompile = (sh) => {
-      sh.uniforms.uTime = this.waterU.uTime; sh.uniforms.uNoise = this.waterU.uNoise;
+      sh.uniforms.uTime = this.waterU.uTime; sh.uniforms.uNoise = this.waterU.uNoise; sh.uniforms.uSnow = snowU;
       sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float uTime; varying vec2 vWp;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWp = position.xz;");
-      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime; uniform sampler2D uNoise; varying vec2 vWp;").replace("#include <color_fragment>", "#include <color_fragment>\nfloat w = texture2D(uNoise, vWp*0.09 + vec2(uTime*0.012, uTime*0.007)).b + texture2D(uNoise, vWp*0.05 - vec2(uTime*0.009, -uTime*0.004)).g; diffuseColor.rgb += vec3(0.07,0.1,0.11)*smoothstep(1.05,1.45,w) - vec3(0.03,0.03,0.02)*smoothstep(0.9,0.5,w);");
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uTime; uniform sampler2D uNoise; uniform float uSnow; varying vec2 vWp;").replace("#include <color_fragment>", "#include <color_fragment>\nfloat w = texture2D(uNoise, vWp*0.09 + vec2(uTime*0.012, uTime*0.007)).b + texture2D(uNoise, vWp*0.05 - vec2(uTime*0.009, -uTime*0.004)).g; diffuseColor.rgb += vec3(0.07,0.1,0.11)*smoothstep(1.05,1.45,w) - vec3(0.03,0.03,0.02)*smoothstep(0.9,0.5,w);\n{ float ice = smoothstep(0.55, 0.8, uSnow); float im = texture2D(uNoise, vWp*0.11).r; float cr = texture2D(uNoise, vWp*0.23).g; float crack = smoothstep(0.47, 0.5, cr) * (1.0 - smoothstep(0.5, 0.53, cr)); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.55,0.66,0.74), vec3(0.82,0.88,0.92), smoothstep(0.3,0.8,im)) - crack*0.15, ice * 0.92); diffuseColor.a = mix(diffuseColor.a, 1.0, ice); }");
     };
     const water = new THREE.Mesh(wg, this.waterMat);
     water.position.y = -0.12;
@@ -156,7 +159,17 @@ export class CityView {
     const st = this.st, kid = ctrl(st), k = K(kid);
     const t = buildTown(st, { season: seasonIdx(G.s.day), city: true, ground: true });
     const grp = (this.townGroup = new THREE.Group());
-    const mat = (this.townMat = this.townMat || new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }));
+    if (!this.townMat) {
+      // snow settles on the roofs and every upturned face in winter, as on the map
+      this.townMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
+      const snowU = this.app.world3d.shared.uSnow;
+      this.townMat.onBeforeCompile = (sh) => {
+        sh.uniforms.uSnow = snowU;
+        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vUpN; varying vec3 vSW;").replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\nvUpN = normalize(mat3(modelMatrix) * objectNormal).y;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvSW = (modelMatrix * vec4(position, 1.0)).xyz;");
+        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vUpN; varying vec3 vSW; uniform float uSnow;").replace("#include <color_fragment>", "#include <color_fragment>\nfloat sdr = fract(sin(dot(floor(vSW.xz * 6.0), vec2(12.9898, 78.233))) * 43758.5);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.95, 0.98), uSnow * smoothstep(0.35, 0.75, vUpN) * step(0.08, vSW.y) * (0.75 + sdr * 0.2));");
+      };
+    }
+    const mat = this.townMat;
     if (t.geo) { const m = new THREE.Mesh(t.geo, mat); m.castShadow = true; m.receiveShadow = true; grp.add(m); }
     this.winMat = this.winMat || new THREE.MeshBasicMaterial({ color: 0x3a2a1a, side: THREE.DoubleSide });
     if (t.win) grp.add(new THREE.Mesh(t.win, this.winMat));
