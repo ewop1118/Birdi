@@ -202,7 +202,7 @@ export function buildProps(world, T, o) {
       // halfway between the shore cell and the lake: the waterline
       const x = (sx + lx) / 2 + 0.5 + (rng.next() - 0.5) * 0.4, z = (sy + ly) / 2 + 0.5 + (rng.next() - 0.5) * 0.4;
       if (chance(0.35)) reeds(x, z, 4 + Math.floor(rng.next() * 4));
-      if (chance(0.12)) { const lxp = lx + 0.5 + (rng.next() - 0.5) * 0.5, lzp = ly + 0.5 + (rng.next() - 0.5) * 0.5; const m = M(lxp, lzp); const y = o.lakeY(L); for (let k = 0; k < 3; k++) m.cyl(lxp + (rng.next() - 0.5) * 0.15, y + 0.004, lzp + (rng.next() - 0.5) * 0.15, 0.025, 0.004, 0x4f7a34, 6); }
+      if (chance(0.12)) { const lxp = lx + 0.5 + (rng.next() - 0.5) * 0.5, lzp = ly + 0.5 + (rng.next() - 0.5) * 0.5; const m = M(lxp, lzp); const y = o.lakeY(L); for (let k = 0; k < 3; k++) m.cyl(lxp + (rng.next() - 0.5) * 0.15, y + 0.004, lzp + (rng.next() - 0.5) * 0.15, 0.025, 0.004, 0x4f7a35, 6); }
     }
     // a jetty and a rowing boat on the bigger lakes
     if (L.cells.length >= 12 && shore.length) {

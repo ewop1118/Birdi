@@ -65,6 +65,13 @@ export class Life {
     this.duckMesh.count = 0; this.duckMesh.frustumCulled = false;
     for (let i = 0; i < this.duckMax; i++) this.duckMesh.setColorAt(i, c.setHex(i % 3 === 0 ? 0x2f6a3a : 0x8a6a48));
     w3.scene.add(this.duckMesh);
+    // when the lakes freeze the ducks leave, and the townsfolk come out to skate in long loops
+    const sk = new Mesher();
+    sk.box(-0.01, 0, 0, 0.012, 0.026, 0.012, 0x3a3028).box(0.01, 0, 0, 0.012, 0.026, 0.012, 0x3a3028).box(0, 0.024, 0, 0.04, 0.03, 0.024, 0xffffff).sphere(0, 0.064, 0, 0.012, 0xe0b890, 5).box(0, 0.08, 0, 0.026, 0.01, 0.026, 0xffffff);
+    this.skateMesh = new THREE.InstancedMesh(sk.build(), mat, this.duckMax);
+    this.skateMesh.count = 0; this.skateMesh.frustumCulled = false;
+    for (let i = 0; i < this.duckMax; i++) this.skateMesh.setColorAt(i, c.setHex([0xa03028, 0x2f4a7a, 0x6a7a30, 0x8a5a2a, 0x7a2a5a][i % 5]));
+    w3.scene.add(this.skateMesh);
     this.duckT = 0; this.duckGroups = [];
     // fishing boats: a little hull, a mast and a patched brown sail
     const fm = new Mesher();
@@ -101,7 +108,7 @@ export class Life {
     this.t = 0;
   }
   dispose() {
-    for (const m of [this.bodies, this.heads, this.birdMesh, this.duckMesh, this.boatMesh, this.flies].filter(Boolean)) { this.w3.scene.remove(m); m.geometry.dispose(); }
+    for (const m of [this.bodies, this.heads, this.birdMesh, this.duckMesh, this.skateMesh, this.boatMesh, this.flies].filter(Boolean)) { this.w3.scene.remove(m); m.geometry.dispose(); }
     for (const sh of this.ships) this._drop(sh);
   }
 
@@ -205,7 +212,8 @@ export class Life {
   /* ---------- ducks ---------- */
   _ducks(dt, w3) {
     const lakes = G.world.lakes || [];
-    if (!lakes.length || w3.cam.dist > 45 || (w3.night || 0) > 0.6) { this.duckMesh.count = 0; return; }
+    const frozen = (w3.shared.uSnow.value || 0) > 0.6;
+    if (!lakes.length || w3.cam.dist > 45 || (w3.night || 0) > 0.6) { this.duckMesh.count = 0; this.skateMesh.count = 0; return; }
     this.duckT -= dt;
     if (this.duckT <= 0) {
       // every few seconds, settle families on the explored lakes nearest the camera
@@ -234,6 +242,29 @@ export class Life {
     }
     const d = this.d;
     let i = 0;
+    if (frozen) {
+      // skaters glide in wide ovals, each a little behind the last, leaning into the turn
+      this.duckMesh.count = 0;
+      for (const g of this.duckGroups) {
+        g.a += g.sp * dt * 2.2;
+        const R = Math.max(0.3, g.r * 1.6);
+        for (let k = 0; k < g.n + 1 && i < this.duckMax; k++) {
+          const a = g.a - k * 0.5 * Math.sign(g.sp) + (k % 2) * 0.12, rr = R * (0.8 + ((k * 37) % 10) / 25);
+          const x = g.x + Math.cos(a) * rr * 1.3, z = g.z + Math.sin(a) * rr * 0.8;
+          d.position.set(x, g.y + 0.035, z);
+          const sg = Math.sign(g.sp), tx = -Math.sin(a) * sg * 1.3, tz = Math.cos(a) * sg * 0.8;
+          d.rotation.set(0.22 * sg + Math.sin(this.t * 3 + k) * 0.05, Math.atan2(-tz, tx), 0, "YXZ");
+          d.scale.setScalar(1);
+          d.updateMatrix();
+          this.skateMesh.setMatrixAt(i++, d.matrix);
+        }
+      }
+      d.rotation.order = "XYZ";
+      this.skateMesh.count = i;
+      this.skateMesh.instanceMatrix.needsUpdate = true;
+      return;
+    }
+    this.skateMesh.count = 0;
     for (const g of this.duckGroups) {
       g.a += g.sp * dt;
       for (let k = 0; k < g.n && i < this.duckMax; k++) {

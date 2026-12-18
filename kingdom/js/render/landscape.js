@@ -234,7 +234,8 @@ export function buildLakes(world, T, shared) {
   // in the depths of winter the lakes freeze: grey-white ice, with darker cracks and wind-swept snow
   float ice = smoothstep(0.55, 0.8, uSnow) * 0.9;
   float crack = smoothstep(0.47, 0.5, r1) * (1.0 - smoothstep(0.5, 0.53, r1));
-  vec3 iceCol = mix(vec3(0.5, 0.62, 0.7), vec3(0.78, 0.85, 0.9), smoothstep(0.3, 0.85, r2)) - crack * 0.16;
+  float im = texture2D(uNoise, vLW * 0.21).r * 0.6 + texture2D(uNoise, vLW * 0.53).g * 0.4;
+  vec3 iceCol = mix(vec3(0.52, 0.63, 0.71), vec3(0.8, 0.86, 0.9), smoothstep(0.3, 0.75, im)) - crack * 0.14;
   diffuseColor.rgb = mix(diffuseColor.rgb, iceCol, ice);
   float kn = smoothstep(0.38, 0.62, texture2D(uFog, vLW / uMapSize).r);
   diffuseColor.rgb = mix(vec3(0.42, 0.47, 0.48), diffuseColor.rgb, kn);

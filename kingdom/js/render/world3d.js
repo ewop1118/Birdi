@@ -227,10 +227,13 @@ export class World3D {
     const P = buildProps(world, this.T, { roadNet: this.roadNet, rivers: this.riverChains, spots: this.townSpots, towns: this._towns, density: Q.props ?? 0.75, lakeY: (L) => elev(L.level) - 0.035 });
     const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
     mat.onBeforeCompile = (c) => {
-      c.uniforms.uFog = this.shared.uFog; c.uniforms.uMapSize = this.shared.uMapSize; c.uniforms.uNight = this.shared.uNight;
-      c.vertexShader = c.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW;").replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvPW = (modelMatrix * vec4(transformed, 1.0)).xz;");
-      c.fragmentShader = c.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW; uniform sampler2D uFog; uniform vec2 uMapSize; uniform float uNight;")
-        .replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (texture2D(uFog, vPW / uMapSize).r < 0.5) discard;")
+      c.uniforms.uFog = this.shared.uFog; c.uniforms.uMapSize = this.shared.uMapSize; c.uniforms.uNight = this.shared.uNight; c.uniforms.uSnow = this.shared.uSnow;
+      c.vertexShader = c.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW; varying float vUpN;").replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvPW = (modelMatrix * vec4(transformed, 1.0)).xz;")
+        .replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\nvUpN = normalize(mat3(modelMatrix) * objectNormal).y;");
+      // in winter snow lies on every upturned face, and the lily pads are gone under the ice
+      c.fragmentShader = c.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec2 vPW; varying float vUpN; uniform sampler2D uFog; uniform vec2 uMapSize; uniform float uNight; uniform float uSnow;")
+        .replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>\nif (texture2D(uFog, vPW / uMapSize).r < 0.5) discard;\nif (uSnow > 0.6 && all(lessThan(abs(vColor.rgb - vec3(0.0782, 0.1946, 0.0356)), vec3(0.004)))) discard;")
+        .replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.94, 0.97), uSnow * smoothstep(0.35, 0.8, vUpN) * 0.8);")
         .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\nif (vColor.r > 0.99 && vColor.g > 0.6 && vColor.g < 0.76 && vColor.b < 0.2) totalEmissiveRadiance += vec3(1.0, 0.75, 0.35) * (0.15 + uNight * 1.6);");
     };
     this.props = P.chunks.map((c) => {
