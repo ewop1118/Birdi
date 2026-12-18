@@ -90,6 +90,12 @@ export function rumours(st) {
   // the ruler
   const r = k && CH(k.ruler);
   if (r && r.byname && out.length < 2) out.push((st.happy ?? 50) >= 45 ? `They drink to ${r.name} ${r.byname} here, and mean it.` : `They call ${r.name} "${r.byname}" here too, though not always kindly.`);
+  // news from over the border
+  if (out.length < 2) {
+    const near = G.s.settlements.filter((o) => ctrl(o) !== kid && Math.hypot(o.x - st.x, o.y - st.y) < 30).sort((a, b) => Math.hypot(a.x - st.x, a.y - st.y) - Math.hypot(b.x - st.x, b.y - st.y));
+    const fk = near.map((o) => K(ctrl(o))).find((x) => x && !x.pirate && x.rebel == null && CH(x.ruler)?.byname);
+    if (fk && (seed % 3 !== 0)) { const fr = CH(fk.ruler); out.push(pick([`Carters from ${theK(fk.name)} say their ruler is called ${fr.name} ${fr.byname} these days, and not for nothing.`, `"${fr.name} ${fr.byname}," the pedlar said, and spat. "You'll hear more of that one."`], seed + 4)); }
+  }
   // and when nothing much is happening, the small talk of the place
   if (out.length < 2) out.push(pick(LOCAL[townCharacter(st, false).replace("capital:", "")] || LOCAL.farming, seed + 3));
   return out.slice(0, 2);
