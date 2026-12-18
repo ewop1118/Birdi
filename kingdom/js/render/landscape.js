@@ -68,7 +68,7 @@ export function buildRoads(world, T, net, spots, shared) {
     Object.assign(sh.uniforms, shared);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aX; varying vec4 vX; varying vec2 vRU; varying vec2 vRW;")
       .replace("#include <uv_vertex>", "#include <uv_vertex>\nvX = aX; vRU = uv; vRW = (modelMatrix * vec4(position, 1.0)).xz;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nvarying vec4 vX; varying vec2 vRU; varying vec2 vRW;")
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nvarying vec4 vX; varying vec2 vRU; varying vec2 vRW; uniform float uWet;")
       .replace("#include <color_fragment>", `#include <color_fragment>
 {
   float x = vRU.x, v = vRU.y, ex = min(x, 1.0 - x);
@@ -99,7 +99,9 @@ export function buildRoads(world, T, net, spots, shared) {
   // puddles on muddy tracks
   float pud = smoothstep(0.64, 0.72, texture2D(uNoise, vRW * 0.9 + 3.1).b) * vX.z * smoothstep(0.12, 0.3, ex);
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.27, 0.3, 0.32), pud * 0.85);
-  diffuseColor.rgb *= 1.0 - uNight * 0.45;
+  // the road colours were picked as screen colours: bring them into linear light to sit in the land, not glow on it
+  diffuseColor.rgb = pow(diffuseColor.rgb, vec3(1.45)) * 1.05;
+  diffuseColor.rgb *= (1.0 - uNight * 0.45) * (1.0 - uWet * 0.35); // darker by night and in the rain
   float kn = smoothstep(0.38, 0.62, texture2D(uFog, vRW / uMapSize).r);
   diffuseColor.a *= smoothstep(0.0, 0.14, ex + en * 0.6) * kn;
 }`);

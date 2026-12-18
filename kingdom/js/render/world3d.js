@@ -199,7 +199,7 @@ export class World3D {
   /* Roads, rivers and bridges as smoothed ribbons following the generated network. */
   _buildLandscape() {
     const world = G.world;
-    const sh = { uFog: this.shared.uFog, uMapSize: this.shared.uMapSize, uNoise: { value: noiseTexture() }, uTime: this.shared.uTime, uNight: this.shared.uNight, uSnow: this.shared.uSnow };
+    const sh = { uFog: this.shared.uFog, uMapSize: this.shared.uMapSize, uNoise: { value: noiseTexture() }, uTime: this.shared.uTime, uNight: this.shared.uNight, uSnow: this.shared.uSnow, uWet: this.T.uniforms.uWet };
     this.rivers = buildRiverMesh(world, this.T, this.riverChains, this.townSpots, sh);
     this.scene.add(this.rivers.mesh);
     const lakes = buildLakes(world, this.T, sh);
@@ -1027,6 +1027,9 @@ export class World3D {
     const snowT = seasonIdx(s.day) === 3 ? (wt === "snow" ? 1 : 0.75) : 0;
     this.shared.uSnow.value += (snowT - this.shared.uSnow.value) * Math.min(1, dt * 0.3);
     this.T.uniforms.uSnow.value = this.shared.uSnow.value;
+    // the ground soaks up quickly in the rain and dries slowly after it
+    const wetT = (wt === "rain" || wt === "storm") ? (s.weather.intensity || 0.8) : 0, wu2 = this.T.uniforms.uWet;
+    wu2.value += (wetT - wu2.value) * Math.min(1, dt * (wetT > wu2.value ? 0.25 : 0.04));
     this._seasonTrees(seasonIdx(s.day));
     // the grass turns with the year: autumn gold creeps in from late summer, spring green fades into summer
     const dy = ((s.day % 360) + 360) % 360;
