@@ -68,7 +68,7 @@ export function buildRoads(world, T, net, spots, shared) {
     Object.assign(sh.uniforms, shared);
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 aX; varying vec4 vX; varying vec2 vRU; varying vec2 vRW;")
       .replace("#include <uv_vertex>", "#include <uv_vertex>\nvX = aX; vRU = uv; vRW = (modelMatrix * vec4(position, 1.0)).xz;");
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nvarying vec4 vX; varying vec2 vRU; varying vec2 vRW; uniform float uWet;")
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + fogChunk + "\nvarying vec4 vX; varying vec2 vRU; varying vec2 vRW; uniform float uWet; uniform float uSnow;")
       .replace("#include <color_fragment>", `#include <color_fragment>
 {
   float x = vRU.x, v = vRU.y, ex = min(x, 1.0 - x);
@@ -101,6 +101,9 @@ export function buildRoads(world, T, net, spots, shared) {
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.27, 0.3, 0.32), pud * 0.85);
   // the road colours were picked as screen colours: bring them into linear light to sit in the land, not glow on it
   diffuseColor.rgb = pow(diffuseColor.rgb, vec3(1.45)) * 1.05;
+  // winter: snow lies on the way, trodden grey-brown down the wheel ruts and the middle
+  float trod = max(max(1.0 - smoothstep(0.03, 0.1, abs(x - 0.3)), 1.0 - smoothstep(0.03, 0.1, abs(x - 0.7))), (1.0 - smoothstep(0.0, 0.16, abs(x - 0.5))) * 0.6) * step(0.2, vX.x);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.88, 0.9), uSnow * (0.9 - trod * 0.55) * (0.85 + 0.15 * nn.b));
   diffuseColor.rgb *= (1.0 - uNight * 0.45) * (1.0 - uWet * 0.35); // darker by night and in the rain
   float kn = smoothstep(0.38, 0.62, texture2D(uFog, vRW / uMapSize).r);
   diffuseColor.a *= smoothstep(0.0, 0.14, ex + en * 0.6) * kn;
