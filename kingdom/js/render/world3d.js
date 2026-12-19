@@ -909,6 +909,22 @@ export class World3D {
     for (let i = 0; i < 4; i++) this._smoke(sp.x + (Math.random() - 0.5) * sp.r, sp.h + 0.05, sp.y + (Math.random() - 0.5) * sp.r, 0xc8b898, 2.2, 0.25, 0.15);
     for (let i = 0; i < 10; i++) this._smoke(sp.x + (Math.random() - 0.5) * sp.r * 0.8, sp.h + 0.2 + Math.random() * 0.3, sp.y + (Math.random() - 0.5) * sp.r * 0.8, 0xffd060, 1.2 + Math.random() * 0.8, 0.06, 0.18 + Math.random() * 0.2, true);
   }
+  /* a town's troubles, seen from the map: a sickly haze hangs over a plague town, and a town near
+     revolt smokes with riot fires, embers rising from its streets */
+  _troubles() {
+    for (const st of G.s.settlements) {
+      if (!st.plague && (st.unrest || 0) < 55) continue;
+      const sp = this.townSpots[st.id];
+      if (!sp || !this._near(sp.x, sp.y, 50) || !knownSettlement(st)) continue;
+      const rx = () => (Math.random() - 0.5) * sp.r * 1.1;
+      if (st.plague) this._smoke(sp.x + rx(), sp.h + 0.08, sp.y + rx(), 0x8a9a60, 5, 0.8 + Math.random() * 0.4, 0.05, false, true);
+      if ((st.unrest || 0) >= 55) {
+        const x = sp.x + rx() * 0.8, z = sp.y + rx() * 0.8;
+        for (let k = 0; k < 2; k++) this._smoke(x + (Math.random() - 0.5) * 0.15, sp.h + 0.1, z + (Math.random() - 0.5) * 0.15, 0x2a2420, 5, 0.55, 0.28, false, true);
+        if (Math.random() < (st.unrest - 45) / 60) for (let k = 0; k < 3; k++) this._smoke(x + (Math.random() - 0.5) * 0.12, sp.h + 0.06, z + (Math.random() - 0.5) * 0.12, 0xff7a2a, 0.8 + Math.random() * 0.6, 0.09, 0.35 + Math.random() * 0.2, true);
+      }
+    }
+  }
   /* where an order was given: two rings ripple out on the ground, gold for a march, red for an attack */
   orderPing(x, z, hostile = false) {
     if (!this.T) return;
@@ -924,13 +940,13 @@ export class World3D {
       (this._pings = this._pings || []).push(ring);
     }
   }
-  _smoke(x, y, z, color, life = 3, size = 0.6, vy = 0.35, glow = false) {
-    if (!glow && (Math.random() > this.Q.smoke || this.objects.effects.length > 120 * this.Q.smoke)) return;
+  _smoke(x, y, z, color, life = 3, size = 0.6, vy = 0.35, glow = false, force = false) {
+    if (!glow && ((!force && Math.random() > this.Q.smoke) || this.objects.effects.length > 120 * Math.max(0.6, this.Q.smoke))) return;
     if (glow && this.objects.effects.length > 160) return;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color, transparent: true, opacity: 0.6, depthWrite: false, blending: glow ? THREE.AdditiveBlending : THREE.NormalBlending }));
     sp.position.set(x, y, z);
     sp.scale.setScalar(size);
-    sp.userData = { life, t: 0, vy, size };
+    sp.userData = { life, t: 0, vy, size, op: force ? 0.85 : 0.6 };
     this.scene.add(sp);
     this.objects.effects.push(sp);
   }
@@ -1020,10 +1036,12 @@ export class World3D {
       sp.position.y += u.vy * dt;
       sp.position.x += s.weather.wind * dt * 0.3;
       sp.scale.setScalar(u.size * (1 + u.t * 0.6));
-      sp.material.opacity = 0.6 * (1 - u.t / u.life);
+      sp.material.opacity = u.op * Math.min(1, u.t * 4) * (1 - u.t / u.life);
       if (u.t >= u.life) { this.scene.remove(sp); sp.material.dispose(); return false; }
       return true;
     });
+    this._troubleT = (this._troubleT || 0) - dt;
+    if (this._troubleT <= 0) { this._troubleT = 0.7; this._troubles(); }
     if (this._pings && this._pings.length) this._pings = this._pings.filter((r) => {
       const u = r.userData;
       u.t += dt;
