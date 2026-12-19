@@ -3,7 +3,7 @@
    decree can't be cried again for a year. They are the ruler's levers for a crisis: a jubilee to
    win back a sullen realm, the ban to refill the levies before a war, the hue and cry to put down
    unrest, corvée labour to hurry the works, and clipped coin when the treasury is empty. */
-import { G, K, PC, chron, notify, isPlayer } from "./state.js";
+import { G, PC, chron, notify, isPlayer, emit } from "./state.js";
 import { addMod, expense, income } from "./economy.js";
 import { maxManpower } from "./economy.js";
 
@@ -51,6 +51,6 @@ export function proclaim(k, id) {
   (k.decrees = k.decrees || {})[id] = G.s.day;
   const text = d.fx(k);
   chron(`${d.icon} ${text}`, isPlayer(k.id) ? "realm" : "world", [k.id]);
-  if (isPlayer(k.id)) { notify(`${d.icon} ${d.name}: done.`, "good"); const pc = PC(); if (pc && id === "jubilee") pc.renown = (pc.renown || 0) + 3; }
+  if (isPlayer(k.id)) { emit("decree", { id }); notify(`${d.icon} ${d.name}: done.`, "good"); const pc = PC(); if (pc && id === "jubilee") pc.renown = (pc.renown || 0) + 3; }
   return null;
 }

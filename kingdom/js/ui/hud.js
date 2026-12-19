@@ -134,6 +134,8 @@ export class Hud {
     if (what === "navalReport" && G.s.lastNaval) { const n = G.s.lastNaval; toast(`Sea battle: ${n.winnerName} defeats ${n.loserName}. Ships lost ${n.lostA}/${n.lostB}${n.prizes ? `, ${n.prizes} taken as prizes` : ""}.`, n.playerWon ? "good" : "bad"); }
     if (what === "battle") this._battleFx = true;
     if (what === "built") sfx("built");
+    // a decree is cried: trumpets for a jubilee, the war drum for the ban, the bell for the rest
+    if (what === "decree" && data) sfx(data.id === "jubilee" ? "fanfare" : data.id === "ban" ? "drum" : "bell");
     if (what === "quest") { this.tracker.update(true); this.guide.update(); }
     if (what === "activity" && G.s) { this.select(null); if (G.s.pendingBattle) return; if (window.__sov) { const d = data; if (d && d.act === "hunt") huntDialog({ poi: d.poi }); else if (d && d.act === "fish") fishDialog(null); } }
     if (what === "questOffer") { const d = data; const p = d && poi(d.poi); if (p) offerQuestFrom(p); }
