@@ -732,6 +732,23 @@ export class BattleView {
     const ring = new THREE.Mesh(new THREE.RingGeometry(13.4, 14, 60).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xf0e0b0, transparent: true, opacity: 0.35, depthWrite: false }));
     ring.position.y = 0.4;
     grp.add(pole, flag, ring);
+    // the place itself, so it is worth the name: a wayside cross and fingerpost at the crossroads,
+    // a cairn with an unlit beacon on the ridge, a great oak in the forest
+    const lm = new Mesher(0);
+    if (name === "the Crossroads") {
+      lm.box(3, 0, 2, 1.2, 0.5, 1.2, 0x8a8478).box(3, 0.5, 2, 0.35, 3.2, 0.35, 0x9a9488).box(3, 2.7, 2, 1.6, 0.35, 0.35, 0x9a9488);
+      lm.box(-3, 0, -2.5, 0.2, 3, 0.2, 0x5a3e26).box(-2.6, 2.5, -2.5, 1.2, 0.35, 0.08, 0x8a6a3a, 0.4).box(-3.2, 2, -2.5, 1.1, 0.35, 0.08, 0x8a6a3a, -0.6);
+      lm.plane(0, 0.12, 0, 26, 2.4, 0x8a7a54).plane(0, 0.13, 0, 2.4, 26, 0x8a7a54);
+    } else if (name === "the Ridge") {
+      for (let k = 0; k < 9; k++) lm.sphere(Math.cos(k) * 1.2, 0, Math.sin(k) * 1.2, 0.8 + (k % 3) * 0.2, 0x8a8478, 5, 0.7);
+      lm.sphere(0, 0.8, 0, 1, 0x7a7468, 5, 0.8);
+      lm.box(2.5, 0, 0, 0.3, 4.2, 0.3, 0x5a3e26).box(2.5, 4.2, 0, 1.4, 0.8, 1.4, 0x3a2a1a);
+      for (let k = 0; k < 6; k++) lm.box(2.5 + Math.cos(k) * 0.3, 5, Math.sin(k) * 0.3, 0.12, 0.8, 0.12, 0x6a4a2a, k);
+    } else if (name === "the Old Oak") {
+      lm.cyl(4, 0, 3, 0.9, 5, 0x4a3420, 8, 0.6);
+      for (const [ox, oy, oz, r] of [[0, 7, 0, 4], [2.4, 6, 1.5, 3], [-2.2, 6.2, -1, 3.2], [0.5, 8.5, -1.5, 2.8]]) lm.sphere(4 + ox, oy, 3 + oz, r, 0x3a5a24, 7, 0.8);
+    }
+    if (lm.count) { const lmm = new THREE.Mesh(lm.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 })); lmm.castShadow = lmm.receiveShadow = true; grp.add(lmm); }
     grp.position.set(x, this.hAt(x, z), z);
     this.scene.add(grp);
     this.obj = { x, z, name, c: 0, holder: null, mat, flag };
