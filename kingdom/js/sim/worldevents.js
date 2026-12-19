@@ -9,7 +9,7 @@ import { dist } from "../core/util.js";
 import { registerEvents } from "./events.js";
 import { addMod } from "./economy.js";
 import { has } from "./city.js";
-import { armySize, addUnits } from "./military.js";
+import { armySize, addUnits, addXp } from "./military.js";
 import { gold, canPay, legit, auth, renown, happyNear } from "./adventure.js";
 
 const mine = () => G.s.settlements.filter((st) => st.owner === G.s.player.kid && st.occ == null);
@@ -107,6 +107,45 @@ registerEvents([
       { t: `Swear a feud against ${kname(c.kid)}`, tip: "They become your sworn rival: relations −25, border incidents, and wars are likelier on both sides. +8 authority and +5 renown at once.", fx: () => { makeRivals(G.s.player.kid, c.kid, "The oath is sworn over a drawn sword."); auth(8); renown(5); return "The hall cheers. Somewhere across the border, a spy writes it all down."; } },
       { t: "We have enough enemies", tip: "+2 legitimacy (the chaplain approves).", fx: () => { legit(2); return "The marshal shrugs and refills his cup."; } },
     ],
+  },
+  /* ---- the town charters at work ---- */
+  {
+    id: "charter_fair", cat: "Economy", icon: "⚖", title: (c) => `The Charter Fair of ${ST(c.sid).name}`,
+    when: () => { const st = mine().find((x) => x.charter === "market" && !x.siege && G.rng.chance(0.35)); return st ? { sid: st.id } : null; },
+    text: (c) => `It is fair week in ${ST(c.sid).name}. Under the charter's bunting, cloth-merchants from three realms haggle beside pie-sellers and a bear-leader, and the reeve asks how the crown would have its share.`,
+    options: (c) => {
+      const st = ST(c.sid), toll = Math.round(40 + st.pop / 25);
+      return [
+        { t: "Levy the fair tolls", tip: `+${toll} gold; the stallholders grumble (−4 happiness for 4 months).`, fx: () => { gold(toll, "Tolls"); addMod(st, "happy", -4, 120, "Fair tolls"); return "The toll-collectors' chests are heavy by Sunday."; } },
+        { t: "Let it run toll-free", tip: "Trade in the town +15% for 6 months.", fx: () => { addMod(st, "trade", 0.15, 180, "A free fair"); return "Word goes round the roads: next year the merchants will come in their hundreds."; } },
+        { t: "Sponsor a joust for the crowds", tip: "−80 gold: +5 renown, happiness +6 for 3 months.", ok: () => canPay(80), fx: () => { gold(-80); renown(5); addMod(st, "happy", 6, 90, "The fair joust"); return "Two knights splinter their lances under the bunting. The crowd will talk of nothing else till Michaelmas."; } },
+      ];
+    },
+  },
+  {
+    id: "muster_day", cat: "Military", icon: "⚔", title: (c) => `Muster Day in ${ST(c.sid).name}`,
+    when: () => { const st = mine().find((x) => x.charter === "muster" && !x.siege && G.rng.chance(0.35)); return st ? { sid: st.id } : null; },
+    text: (c) => `By the muster rolls every household of ${ST(c.sid).name} sends a man to the meadow with his bill or bow. They stand in their ranks, more or less, and the sergeants await your word.`,
+    options: (c) => {
+      const st = ST(c.sid), n = Math.max(10, Math.round(st.pop / 60));
+      return [
+        { t: "Drill them till dusk", tip: "The town's garrison gains experience.", fx: () => { addXp(st.garrison, 0.12); return "By the last light they can wheel and level pikes without killing one another. Mostly."; } },
+        { t: "Take the likeliest into the garrison", tip: `+${n} levy spearmen in ${st.name}; −3 happiness for 4 months.`, fx: () => { addUnits(st.garrison, "levy", n, 0.2); addMod(st, "happy", -3, 120, "Men taken at the muster"); return `${n} young men stay behind when the others go home. Their mothers are not pleased.`; } },
+        { t: "Send them home to the harvest", tip: "+5 happiness for 3 months.", fx: () => { addMod(st, "happy", 5, 90, "An easy muster"); return "A short muster and a barrel of ale. The town drinks your health."; } },
+      ];
+    },
+  },
+  {
+    id: "liberties_petition", cat: "Realm", icon: "🕊", title: (c) => `The Burghers of ${ST(c.sid).name} Petition`,
+    when: () => { const st = mine().find((x) => x.charter === "liberties" && G.rng.chance(0.3)); return st ? { sid: st.id } : null; },
+    text: (c) => `Emboldened by their liberties, the burghers of ${ST(c.sid).name} ask for more: the right to wall their own market, keep their own watch, and pay their dues in one sum at Michaelmas.`,
+    options: (c) => {
+      const st = ST(c.sid);
+      return [
+        { t: "Grant it", tip: "+2 legitimacy, happiness +8 for a year, taxes −10% there for a year.", fx: () => { legit(2); addMod(st, "happy", 8, 360, "Liberties widened"); addMod(st, "tax", -0.1, 360, "Dues in one sum"); return "The petition is sealed, and the burghers ring every bell in town."; } },
+        { t: "Refuse: the crown's rights are not for sale", tip: "+3 authority; unrest +15 there.", fx: () => { auth(3); st.unrest = Math.min(100, (st.unrest || 0) + 15); return "The burghers go home with long faces. Someone chalks an insult on the reeve's door."; } },
+      ];
+    },
   },
 ]);
 export const WORLD_EVENTS = true;
