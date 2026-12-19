@@ -674,6 +674,12 @@ export function buildTown(st, opts = {}) {
   // the plaza, and the streets winding out from it (the city view keeps its tiles square, for building on)
   const ring = townRing(st, g);
   extra.ring = opts.city ? null : ring;
+  // inside a castle's walls the ward is beaten earth, worn by hooves and carts, not lawn: one
+  // irregular floor following the ring, a little inside the walls
+  if (st.type === "castle" && !opts.city && !opts.lod && !g.waterDir) {
+    const sh = new THREE.Shape(ring.pts.map(([px2, pz2]) => new THREE.Vector2(px2 * 0.9, -pz2 * 0.9)));
+    m.addGeo(new THREE.ShapeGeometry(sh).toNonIndexed(), mixHex(DIRT, 0x7a8a4a, 0.28), tx(half - 0.5), 0.003, tx(half - 0.5), 1, 1, 1, -Math.PI / 2, 0, 0);
+  }
   if (opts.city) m.plane(tx(g.cx), 0.01, tx(g.cy), 1.0, 1.0, PAVE);
   else {
     square(m, g, tx, new RNG(st.id * 991 + 5), st.type === "city" || opts.capital ? "city" : st.type, Math.max(0, Math.min(1, (st.prosperity || 50) / 100)));
@@ -1050,6 +1056,10 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
       for (let k = 0; k < 4; k++) m.box(cx - 0.18 + k * 0.12, 0.14, cz, 0.08, 0.07, 0.006, fr.pick([0xe8e0d0, 0xd8c8a0, 0x8a3a3a, 0x3a5a8a]));
     } else if (r < 0.94) { // a woodshed
       m.box(cx, 0, cz, 0.3, 0.14, 0.2, WOOD).gable(cx, 0.14, cz, 0.36, 0.07, 0.26, THATCH);
+    } else { // a hen house on legs, its run fenced with wattle, and the hens about it
+      m.box(cx - 0.1, 0.05, cz, 0.18, 0.1, 0.14, WOOD).gable(cx - 0.1, 0.15, cz, 0.22, 0.06, 0.18, THATCH).box(cx + 0.02, 0, cz, 0.12, 0.012, 0.04, WOOD_L, 0, 0);
+      for (const [ax, az, w2, d2] of [[0.12, -0.25, 0.5, 0.02], [0.12, 0.25, 0.5, 0.02], [0.37, 0, 0.02, 0.5]]) m.box(cx + ax, 0, cz + az, w2, 0.05, d2, 0x7a6040);
+      for (let k = 0; k < 4; k++) m.sphere(cx + fr.range(0.02, 0.3), 0.018, cz + fr.range(-0.18, 0.18), 0.018, fr.pick([0xe8e0d0, 0x9a5a2a, 0x3a3028]), 4, 0.8);
     }
   }
   extra.houses = houses;
