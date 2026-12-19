@@ -173,6 +173,7 @@ const UI = {
     for (let i = 0; i < 3; i++) { burst(busUi, "bandpass", 700, 2, t + i * 0.13, 0.06, 0.07, 0.002); tone(busUi, "sine", 180, 120, t + i * 0.13, 0.08, 0.05); }
     tone(busUi, "triangle", 784, 784, t + 0.45, 0.4, 0.04); tone(busUi, "triangle", 1175, 1175, t + 0.55, 0.55, 0.03);
   },
+  order(t) { tone(busUi, "sine", 140, 90, t, 0.14, 0.09); burst(busUi, "bandpass", 1400, 1.5, t + 0.02, 0.1, 0.04, 0.01); tone(busUi, "triangle", 587, 587, t + 0.06, 0.2, 0.025); },
   fanfare(t) { [523, 659, 784, 1046].forEach((f, i) => tone(busUi, "sawtooth", f, f, t + i * 0.16, i === 3 ? 0.9 : 0.22, 0.03, { filter: "lowpass", ff: 2200 })); },
 };
 let lastUi = 0;

@@ -909,6 +909,21 @@ export class World3D {
     for (let i = 0; i < 4; i++) this._smoke(sp.x + (Math.random() - 0.5) * sp.r, sp.h + 0.05, sp.y + (Math.random() - 0.5) * sp.r, 0xc8b898, 2.2, 0.25, 0.15);
     for (let i = 0; i < 10; i++) this._smoke(sp.x + (Math.random() - 0.5) * sp.r * 0.8, sp.h + 0.2 + Math.random() * 0.3, sp.y + (Math.random() - 0.5) * sp.r * 0.8, 0xffd060, 1.2 + Math.random() * 0.8, 0.06, 0.18 + Math.random() * 0.2, true);
   }
+  /* where an order was given: two rings ripple out on the ground, gold for a march, red for an attack */
+  orderPing(x, z, hostile = false) {
+    if (!this.T) return;
+    if (!this._pingGeo) this._pingGeo = new THREE.RingGeometry(0.82, 1, 32).rotateX(-Math.PI / 2);
+    const y = Math.max(meshHeight(this.T, x, z), 0) + 0.04;
+    for (let k = 0; k < 2; k++) {
+      const mat = new THREE.MeshBasicMaterial({ color: hostile ? 0xff5a3a : 0xffd870, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending });
+      const ring = new THREE.Mesh(this._pingGeo, mat);
+      ring.position.set(x, y, z);
+      ring.userData = { t: -k * 0.18, life: 0.75 };
+      ring.renderOrder = 5;
+      this.scene.add(ring);
+      (this._pings = this._pings || []).push(ring);
+    }
+  }
   _smoke(x, y, z, color, life = 3, size = 0.6, vy = 0.35, glow = false) {
     if (!glow && (Math.random() > this.Q.smoke || this.objects.effects.length > 120 * this.Q.smoke)) return;
     if (glow && this.objects.effects.length > 160) return;
@@ -1007,6 +1022,15 @@ export class World3D {
       sp.scale.setScalar(u.size * (1 + u.t * 0.6));
       sp.material.opacity = 0.6 * (1 - u.t / u.life);
       if (u.t >= u.life) { this.scene.remove(sp); sp.material.dispose(); return false; }
+      return true;
+    });
+    if (this._pings && this._pings.length) this._pings = this._pings.filter((r) => {
+      const u = r.userData;
+      u.t += dt;
+      const f = Math.max(0, u.t / u.life);
+      r.scale.setScalar(0.15 + f * 0.7 * Math.max(1, this.cam.dist / 14));
+      r.material.opacity = u.t < 0 ? 0 : 0.9 * (1 - f);
+      if (u.t >= u.life) { this.scene.remove(r); r.material.dispose(); return false; }
       return true;
     });
     // selection

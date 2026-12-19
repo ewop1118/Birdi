@@ -181,14 +181,21 @@ export class Hud {
       if (!a || !isPlayer(a.kingdom)) return;
       const msg = armyOrder(a, hit);
       if (msg) toast(msg, "bad");
+      else this.pingOrder(a.task, a.dest ? { x: a.dest.x + 0.5, z: a.dest.y + 0.5 } : hit);
       refreshInspector();
     } else if (sel.type === "fleet") {
       const f = FL(sel.id);
       if (!f || !isPlayer(f.kingdom)) return;
       const msg = fleetOrder(f, hit);
       if (msg) toast(msg, "bad");
+      else this.pingOrder(f.task, hit);
       refreshInspector();
     }
+  }
+  pingOrder(task, hit) {
+    const hostileTask = task && ["siege", "intercept", "attack", "blockade", "raid"].includes(task.type);
+    if (hit && hit.x != null && hit.z != null) this.w3.orderPing(hit.x, hit.z, hostileTask);
+    sfx(hostileTask ? "drum" : "order");
   }
   onHover(hit, e) {
     if (!hit || !hit.obj || this.modalOpen) { showTip(null); return; }
