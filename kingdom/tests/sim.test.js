@@ -15,10 +15,11 @@ import { save, load } from "../js/sim/save.js";
 import { startBuild, canBuild } from "../js/sim/economy.js";
 import { autoSpot } from "../js/sim/city.js";
 import { recruit, battleHonour } from "../js/sim/military.js";
+import { stirFeud, mediateFeud } from "../js/sim/intrigue.js";
 import { sealCharter, charterError, charterCost } from "../js/sim/charters.js";
 import { monthlySettlements } from "../js/sim/economy.js";
 import { ETHOS, ensureIdentity, makeRivals, endRivalry, isRival, monthlyWorld } from "../js/sim/identity.js";
-import { relation } from "../js/sim/diplomacy.js";
+import { relation, remK } from "../js/sim/diplomacy.js";
 import { connected, occupant } from "../js/sim/city.js";
 import { BUILDINGS } from "../js/data/defs.js";
 
@@ -118,6 +119,22 @@ function run(startType, seed, years) {
     ok(isRival(x, y) && isRival(y, x) && relation(x, y) <= r0 - 20, `${startType}: rivalry sours relations (${r0} -> ${relation(x, y)})`);
     endRivalry(x, y, "Test.");
     ok(!isRival(x, y) && !isRival(y, x), `${startType}: rivalry can end`);
+  }
+  // the player can stir up a feud between two realms, and broker an end to one
+  {
+    const me = G.s.kingdoms.find((k) => k.id === G.s.player.kid), inf0 = me.infamy || 0;
+    const [p1, p2] = realms.filter((k) => k.alive && !(me.allies || []).includes(k.id)).slice(0, 2).map((k) => k.id);
+    if (p1 != null && p2 != null && !isRival(p1, p2) && !(G.s.kingdoms.find((k) => k.id === p1).allies || []).includes(p2)) {
+      me.gold = Math.max(me.gold, 0) + 1000; me.meddled = -1e6;
+      const e1 = stirFeud(me.id, p1, p2);
+      ok(!e1 && (isRival(p1, p2) || me.infamy > inf0), `${startType}: stirring a feud works or is found out (${e1 || (isRival(p1, p2) ? "rivals" : "caught")})`);
+      if (!isRival(p1, p2)) makeRivals(p1, p2, "Test.");
+      {
+        me.meddled = -1e6; for (const x of [p1, p2]) remK(x, me.id, 60, "Test", 12);
+        const e2 = mediateFeud(me.id, p1, p2);
+        ok(e2 ? /mistrusts/.test(e2) : !isRival(p1, p2), `${startType}: mediation ends a feud, or is refused by those who mistrust us (${e2 || "ok"})`);
+      }
+    }
   }
   let worldErr = null;
   try { for (let i = 0; i < 40; i++) monthlyWorld(); } catch (e) { worldErr = e.message; }

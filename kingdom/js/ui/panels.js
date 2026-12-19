@@ -11,6 +11,7 @@ import { armySize, avgMorale, supplyStatus, power } from "../sim/military.js";
 import { fleetSize, capacity, loaded, fleetPower } from "../sim/naval.js";
 import { relation, relationReasons, strength, evalAlliance, evalTrade, evalNap, evalVassalize, evalTribute, evalMarriage, makeAlliance, breakAlliance, makeTrade, makeNap, sendGift, makeVassal, demandTribute, arrangeMarriage, eligible, GOALS, goalText, warError, declareWar, evalPeace, makePeace, whitePeace, termsCost, settlementValue, borders } from "../sim/diplomacy.js";
 import { ethosOf } from "../sim/identity.js";
+import { MEDIATE_COST, STIR_COST, mediateError, mediateFeud, stirError, stirFeud, stirChance } from "../sim/intrigue.js";
 import { bestTerms } from "../sim/ai.js";
 import { brief, createCampaign, cancelCampaign, beachesNear } from "../sim/campaign.js";
 import { siegeOf, siegeSummary } from "../sim/siege.js";
@@ -330,6 +331,32 @@ function diplomacy(el) {
     acts.appendChild(warBox(k, o));
   } else acts.appendChild(peaceBox(k, war));
   detail.appendChild(acts);
+  if (!o.pirate) detail.appendChild(feudBox(k, o));
+}
+/* other realms' feuds: broker peace between rivals, or set two neighbours against each other */
+function feudBox(k, o) {
+  const rivals = (o.rivals || []).filter((r) => r !== k.id && K(r) && K(r).alive);
+  const others = living().filter((x) => x.id !== o.id && x.id !== k.id && !x.pirate && !(o.rivals || []).includes(x.id)).sort((a, b) => a.name.localeCompare(b.name));
+  const pick = { id: others[0] ? others[0].id : null };
+  const el = section("Feuds and intrigue");
+  for (const r of rivals) {
+    const e = mediateError(k.id, o.id, r);
+    el.appendChild(h("div.row", { style: { alignItems: "center", gap: "8px", marginBottom: "4px" } },
+      h("span.small", {}, `⚔ Sworn rival of ${kname(r)}`),
+      btn(`🕊 Mediate · ${MEDIATE_COST}🪙`, act(() => mediateFeud(k.id, o.id, r), "The feud is laid to rest."), { cls: "small", tip: "End their feud: both sides think better of you (+15), and your ruler gains renown.", disabled: e ? `End their feud (${e})` : false })));
+  }
+  if (others.length) {
+    const sel = select(others.map((x) => [x.id, x.name]), pick.id, (v) => { pick.id = +v; });
+    el.appendChild(h("div.row", { style: { alignItems: "center", gap: "6px", flexWrap: "wrap" } },
+      h("span.small", {}, "Set them against"), sel,
+      btn(`🗡 Stir a feud · ${STIR_COST}🪙`, () => {
+        const e = stirError(k.id, o.id, pick.id);
+        if (e) return toast(e, "bad");
+        confirmBox(`Have your agents forge letters between ${o.name} and ${K(pick.id).name}? About a ${Math.round(stirChance(k.id) * 100)}% chance it works; if they are caught, both realms (and others) will think worse of you.`, act(() => stirFeud(k.id, o.id, pick.id)));
+      }, { cls: "small", tip: `Your spymaster's skill decides the odds (now ${Math.round(stirChance(k.id) * 100)}%). Sworn rivals fight each other and court you less.` })));
+  }
+  if (!rivals.length && !others.length) el.appendChild(h("p.small.muted", {}, "No feuds to meddle in."));
+  return el;
 }
 function marriageBox(k, o) {
   return section("A Royal Marriage", h("p.small.muted", {}, `Matches are made through courtship: pay court to someone of ${o.name}, then negotiate the terms with their family. A marriage binds the houses and can carry an alliance.`),
