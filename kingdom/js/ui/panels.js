@@ -321,7 +321,7 @@ function diplomacy(el) {
   const list = h("div", { style: { width: "280px", flex: "none", maxHeight: "calc(100vh - 170px)", overflow: "auto" } }, others.map((o) => {
     const r = relation(o.id, k.id);
     const e = ethosOf(o);
-    const tag = (sworn.has(o.id) ? " · ⚔ sworn rival" : o.id === rival ? " · ⚔ your rival" : r >= 50 ? " · old friends" : "") + (e ? ` · ${e.icon} ${e.tag}` : "");
+    const tag = (sworn.has(o.id) ? " · ⚔ sworn rival" : o.id === rival ? " · ⚔ your rival" : r >= 50 ? " · old friends" : "") + (e ? ` · ${e.icon} ${e.tag}` : "") + (inGoldenAge(o) ? " · ✨ golden age" : "");
     return h("div.card.click", { style: o.id === sub.dip ? { background: "rgba(216,172,72,.35)" } : {}, onclick: () => { sub.dip = o.id; render(); } },
       h("div.row", { style: { flexWrap: "nowrap" } }, h("img", { src: armsURL(o.arms, 26, 31) }), h("div.grow", {}, h("b.small", {}, o.name), h("div.small.muted", {}, `${rulerTitle(o.id).toLowerCase()}${atWar(k.id, o.id) ? " · ⚔ WAR" : k.allies.includes(o.id) ? " · ally" : ""}${borders(k.id, o.id) ? " · neighbour" : ""}${tag}`)),
         h("span.small" + (r < -20 ? ".bad" : r > 20 ? ".good" : ""), {}, (r > 0 ? "+" : "") + r)));
