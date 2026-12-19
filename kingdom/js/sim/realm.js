@@ -257,6 +257,26 @@ function succeed(k, dead) {
   const H = heirs(k.id);
   const heir = H[0];
   if (!heir) {
+    // once in a reign's story the house is saved by a kinsman from a cadet branch: a lord of the
+    // court with the old blood in him, who takes the name and the crown, but not its full respect
+    if (k.isPlayer && !k.cousinCalled) {
+      const lord = courtiers(k.id).filter((c) => c.alive && ageOf(c) >= 16).sort((a, b) => (b.renown || 0) + skill(b, "dip") + skill(b, "mar") - (a.renown || 0) - skill(a, "dip") - skill(a, "mar"))[0];
+      if (lord) {
+        k.cousinCalled = true;
+        const was = cname(lord.id);
+        lord.dynasty = dead.dynasty;
+        k.ruler = lord.id; lord.role = "ruler"; lord.kingdom = k.id; lord.reignFrom = s.day;
+        for (const seat in k.council) if (k.council[seat] === lord.id) k.council[seat] = null;
+        for (const st of s.settlements) if (st.holder === lord.id && st.owner === k.id) st.holder = null;
+        k.legitimacy = Math.min(k.legitimacy, 20); k.authority = Math.max(0, (k.authority || 0) - 15);
+        for (const a of s.armies) if (a.commander === dead.id) a.commander = lord.id;
+        chron(`${cname(dead.id)} dies ${dead.deathCause} with no child to follow. The council finds the old blood in ${was}, of a cadet branch, who takes the name of House ${dead.dynasty} and the throne of ${k.name}. Many whisper that the line is broken.`, "death", [k.id]);
+        chron(eulogy(dead, dead.died ?? s.day), "annals", [k.id]);
+        notify(`👑 ${cname(dead.id)} is dead without an heir. A kinsman, ${cname(lord.id)}, takes the throne: legitimacy has fallen to ${Math.round(k.legitimacy)}. Marry and have children: this will not happen twice.`, "bad");
+        emit("succession");
+        return;
+      }
+    }
     if (k.isPlayer) { s.gameOver = { reason: "dynasty", text: `${cname(dead.id)} died ${dead.deathCause}, leaving no heir. House ${dead.dynasty} is extinct, and ${k.name} passes to strangers.` }; emit("gameover"); return; }
     if (k.rebel != null || k.peasant) { kill(k.id, `With its leader dead, the ${k.name} collapses.`); for (const st of ownedBy(k.id)) { st.owner = k.rebel; } return; }
     // a lord of the realm takes the crown: a new dynasty

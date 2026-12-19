@@ -16,6 +16,8 @@ import { startBuild, canBuild } from "../js/sim/economy.js";
 import { autoSpot } from "../js/sim/city.js";
 import { recruit, battleHonour } from "../js/sim/military.js";
 import { stirFeud, mediateFeud } from "../js/sim/intrigue.js";
+import { heirs as heirsOf, die as dieChar } from "../js/sim/chars.js";
+import { processDeaths } from "../js/sim/realm.js";
 import { sealCharter, charterError, charterCost } from "../js/sim/charters.js";
 import { monthlySettlements } from "../js/sim/economy.js";
 import { ETHOS, ensureIdentity, makeRivals, endRivalry, isRival, monthlyWorld } from "../js/sim/identity.js";
@@ -158,6 +160,15 @@ function charterTest(startType) {
     ok(town.income.trade > before * 1.1 || before === 0, `${startType}: market charter raises trade (${before.toFixed(1)} -> ${town.income.trade.toFixed(1)})`);
     ok(!!charterError(ck.id, town, "granary"), `${startType}: charters wait a year`);
   }
+}
+// a ruler who dies without an heir is followed, once, by a kinsman of a cadet branch
+{
+  newGame({ seed: 404, layout: "continents", startType: "free", ruler: { name: "Test", focus: "warrior" } });
+  const k = G.s.kingdoms.find((x) => x.id === G.s.player.kid), r0 = G.s.chars[k.ruler];
+  for (const c of G.s.chars) if (c && c.alive && c.id !== r0.id && heirsOf(k.id).some((h) => h.id === c.id)) c.alive = false;
+  const noHeirs = !heirsOf(k.id).length;
+  dieChar(r0, "of a fever"); processDeaths();
+  ok(!noHeirs || (!G.s.gameOver && k.ruler !== r0.id && k.cousinCalled), `a kinsman takes an heirless throne (${G.s.gameOver ? "game over" : G.s.chars[k.ruler].name})`);
 }
 run("free", 101, 6);
 run("vassal", 202, 4);
