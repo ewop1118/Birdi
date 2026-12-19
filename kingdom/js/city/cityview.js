@@ -118,6 +118,20 @@ export class CityView {
       if (t === T_WATER || t === T_RIVER) { m.box(px, -0.35, pz, 1, 0.2, 1, 0x8a7a5a); continue; }
       const shadeV = 0.9 + rng() * 0.15;
       m.plane(px, 0, pz, 1, 1, mulHex(grass, shadeV)); // the top is all that shows: 2 triangles, not 12
+      if (!inside) {
+        // the countryside round the plan: tufts of rough grass, wild flowers, field stones and
+        // here and there a strip field, so the town doesn't sit on a billiard table
+        // (only outside the plan, so nothing pokes through what the player builds)
+        const tuft = mulHex(grass, 0.72), d = Math.max(-x - 1, -y - 1, x - N, y - N);
+        for (let k = 0; k < 3; k++) if (rng() < 0.6) m.cone(px + rng() * 0.9 - 0.45, 0, pz + rng() * 0.9 - 0.45, 0.04 + rng() * 0.03, 0.07 + rng() * 0.06, tuft, 4);
+        if (season < 2 && rng() < 0.18) for (let k = 0; k < 4; k++) m.sphere(px + rng() * 0.6 - 0.3, 0.03, pz + rng() * 0.6 - 0.3, 0.025, [0xe8d040, 0xf0f0f0, 0xc04a6a, 0x8a6ac0][(k + x) & 3], 4, 0.7);
+        if (rng() < 0.05) m.sphere(px + rng() * 0.6 - 0.3, 0, pz + rng() * 0.6 - 0.3, 0.07 + rng() * 0.08, 0x8a8478, 5, 0.6);
+        if (d >= 2 && d < 6 && ((x * 7 + y * 13) & 15) === 3 && season !== 3) {
+          const rot = (x + y) & 1, fc = season === 2 ? 0xc8a848 : season === 1 ? 0xb8b048 : 0x7aa040;
+          for (let k = 0; k < 4; k++) m.box(px + (rot ? (k - 1.5) * 0.22 : 0), 0, pz + (rot ? 0 : (k - 1.5) * 0.22), rot ? 0.16 : 0.95, 0.03, rot ? 0.95 : 0.16, k % 2 ? fc : mulHex(fc, 0.8));
+          continue;
+        }
+      }
       if (!inside && rng() < 0.08) { // trees around the town
         const tx = px + rng() * 0.6 - 0.3, tz = pz + rng() * 0.6 - 0.3, s = 0.7 + rng() * 0.6;
         m.cyl(tx, 0, tz, 0.06 * s, 0.4 * s, 0x5a3e26, 5);
