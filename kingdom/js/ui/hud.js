@@ -3,6 +3,7 @@
    map modes, labels, selection and orders, toasts, events and battle prompts. */
 import { G, K, ST, CH, AR, FL, PK, PC, ctrl, hostile, isPlayer, dateStr, season, kname, cname, atWar, rankStyle, ageOf, seasonIdx } from "../sim/state.js";
 import { RES, RES_INFO, UNITS } from "../data/defs.js";
+import { sfx } from "../core/audio.js";
 import { realmStock, balance } from "../sim/economy.js";
 import { armySize, orderMove, avgMorale, estimate, UNIT_ICON } from "../sim/military.js";
 import { fleetSize, orderSail, landError, embarkError, capacity, loaded } from "../sim/naval.js";
@@ -132,6 +133,7 @@ export class Hud {
     if (what === "realm" || what === "borders" || what === "rank") { this.refresh(); refreshPanel(); }
     if (what === "navalReport" && G.s.lastNaval) { const n = G.s.lastNaval; toast(`Sea battle: ${n.winnerName} defeats ${n.loserName}. Ships lost ${n.lostA}/${n.lostB}${n.prizes ? `, ${n.prizes} taken as prizes` : ""}.`, n.playerWon ? "good" : "bad"); }
     if (what === "battle") this._battleFx = true;
+    if (what === "built") sfx("built");
     if (what === "quest") { this.tracker.update(true); this.guide.update(); }
     if (what === "activity" && G.s) { this.select(null); if (G.s.pendingBattle) return; if (window.__sov) { const d = data; if (d && d.act === "hunt") huntDialog({ poi: d.poi }); else if (d && d.act === "fish") fishDialog(null); } }
     if (what === "questOffer") { const d = data; const p = d && poi(d.poi); if (p) offerQuestFrom(p); }

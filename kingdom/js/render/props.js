@@ -69,8 +69,9 @@ export function buildProps(world, T, o) {
   };
   const lantern = (x, z) => {
     const m = M(x, z), y = gy(x, z);
-    m.box(x, y - 0.01, z, 0.016, 0.17, 0.016, WOOD_D).box(x, y + 0.155, z, 0.035, 0.035, 0.035, LAMP).box(x, y + 0.19, z, 0.045, 0.012, 0.045, WOOD_D);
-    lights.push([x, y + 0.17, z]);
+    // at the scale of the town's houses (a cottage stands about 0.12 high)
+    m.box(x, y - 0.01, z, 0.011, 0.1, 0.011, WOOD_D).box(x, y + 0.085, z, 0.022, 0.022, 0.022, LAMP).box(x, y + 0.107, z, 0.03, 0.008, 0.03, WOOD_D);
+    lights.push([x, y + 0.095, z]);
   };
   const cart = (x, z, ry, wreck = false) => {
     const m = M(x, z), y = gy(x, z), c = Math.cos(ry), s = Math.sin(ry);
@@ -98,8 +99,8 @@ export function buildProps(world, T, o) {
   };
   const signpost = (x, z, dirs) => {
     const m = M(x, z), y = gy(x, z);
-    m.box(x, y - 0.01, z, 0.02, 0.2, 0.02, WOOD_D);
-    dirs.slice(0, 3).forEach((d, k) => { const ry = Math.atan2(-d[1], d[0]); m.box(x + d[0] * 0.05, y + 0.16 - k * 0.035, z + d[1] * 0.05, 0.09, 0.025, 0.008, WOOD_L, ry); });
+    m.box(x, y - 0.01, z, 0.013, 0.13, 0.013, WOOD_D);
+    dirs.slice(0, 3).forEach((d, k) => { const ry = Math.atan2(-d[1], d[0]); m.box(x + d[0] * 0.032, y + 0.105 - k * 0.022, z + d[1] * 0.032, 0.058, 0.016, 0.006, WOOD_L, ry); });
   };
   const reeds = (x, z, n = 5) => {
     const m = M(x, z), y = Math.max(0, gy(x, z));

@@ -7,7 +7,7 @@
 import { deed } from "./bynames.js";
 import { BUILDINGS, RES, RES_INFO, LAWS, UNITS, SHIPS } from "../data/defs.js";
 import { clamp } from "../core/util.js";
-import { G, K, ST, CH, ctrl, heldBy, seasonIdx, chron, notify, isPlayer, atWar, hostile } from "./state.js";
+import { G, K, ST, CH, ctrl, heldBy, seasonIdx, chron, notify, isPlayer, atWar, hostile, emit } from "./state.js";
 import { bcount, has, housing, storage, connected, invalidateRoads, placeError, autoSpot, isPerimeter, grid } from "./city.js";
 import { skill } from "./chars.js";
 import { builtText } from "../data/writing.js";
@@ -196,6 +196,7 @@ export function dailyEconomy() {
         if (BUILDINGS[b.t].isRoad) invalidateRoads(st);
         if (b.t !== "road") deed(st.owner, "built");
         if (isPlayer(st.owner) && b.t !== "road") G.s.year = { ...(G.s.year || {}), built: ((G.s.year || {}).built || 0) + 1 };
+        if (isPlayer(st.owner) && b.t !== "road") emit("built", { sid: st.id, t: b.t });
         if (isPlayer(st.owner) && b.t !== "road") notify(`${BUILDINGS[b.t].icon} ${builtText(b.t, st, b.lvl, BUILDINGS[b.t].name)}`, "build", { sid: st.id });
         if (b.t === "palace") { k.palaceBonus = true; chron(`A royal palace rises in ${st.name}. The court gathers in its great throne room.`, "build", [k.id]); }
       }

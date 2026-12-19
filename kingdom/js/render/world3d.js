@@ -29,6 +29,12 @@ import { UNITS } from "../data/defs.js";
 import { RNG, clamp } from "../core/util.js";
 
 export const TILE = 0.28;
+/* smooth value noise in [0, 1] for the density of woodland */
+function standNoise(x, y) {
+  const h = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+  return (h(xi, yi) * (1 - u) + h(xi + 1, yi) * u) * (1 - v) + (h(xi, yi + 1) * (1 - u) + h(xi + 1, yi + 1) * u) * v;
+}
 
 export class World3D {
   constructor(container, opts = {}) {
@@ -357,17 +363,22 @@ export class World3D {
         for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < W && ny < H) { const j = idx(nx, ny); if (world.river[j] >= 2 || (world.lake && world.lake[j])) wet = true; } }
         if (wet && rng.chance(0.65)) { n = 2; kind = rng.chance(0.45) ? "birch" : "oak"; }
       }
+      // woods grow in stands and thin out into glades: a slow density field over the map, and within
+      // each cell the trees gather round one or two clump centres rather than spreading evenly
+      const dense = n >= 4 ? 0.45 + 1.1 * standNoise(x * 0.16, y * 0.16) : 1;
       // fractional densities: keep the expected count, not a rounded one
-      const want = n * Q.trees;
+      const want = n * Q.trees * dense;
       n = Math.floor(want) + (rng.next() < want % 1 ? 1 : 0);
+      const c1x = rng.next(), c1z = rng.next(), c2x = rng.next(), c2z = rng.next();
       for (let k = 0; k < n; k++) {
-        const fx = x + rng.next(), fz = y + rng.next();
+        const two = k % 2, sp = 0.18 + rng.next() * 0.2;
+        const fx = x + Math.min(0.999, Math.max(0, (two ? c2x : c1x) + rng.gauss() * sp)), fz = y + Math.min(0.999, Math.max(0, (two ? c2z : c1z) + rng.gauss() * sp));
         if (near(fx, fz)) continue;
         const kk = kind === "oak" && b === BI.FOREST && rng.chance(0.25) ? "pine" : kind;
         const key = Math.floor(fx / CH) + Math.floor(fz / CH) * NX;
         let c = chunks.get(key);
         if (!c) chunks.set(key, (c = { cx: (Math.floor(fx / CH) + 0.5) * CH, cz: (Math.floor(fz / CH) + 0.5) * CH, kinds: {} }));
-        (c.kinds[kk] = c.kinds[kk] || []).push([fx, fz, rng.range(0.7, 1.35), rng.next() * 6.28, rng.range(-0.08, 0.08)]);
+        (c.kinds[kk] = c.kinds[kk] || []).push([fx, fz, rng.range(0.7, 1.35) * (dense !== 1 ? 1.15 + dense * 0.25 : 1), rng.next() * 6.28, rng.range(-0.08, 0.08)]);
       }
     }
     this.trees = [];
@@ -636,6 +647,7 @@ export class World3D {
   _onSim(what, data) {
     if (!this.T) return;
     if (what === "battle" && data && data.where) this.battleEffect(data.where.x, data.where.y, true);
+    if (what === "built" && data && this.townSpots[data.sid]) this.builtEffect(data.sid);
     if (what === "borders" || what === "war" || what === "diplo") this._overlayDirty = true;
     if (what === "month") { this._townsDirty = true; this._overlayDirty = true; }
   }
@@ -889,9 +901,17 @@ export class World3D {
     const n = big ? 14 : 6;
     for (let i = 0; i < n; i++) this._smoke(x + (Math.random() - 0.5) * 1.2, meshHeight(this.T, x, z) + 0.1, z + (Math.random() - 0.5) * 1.2, big ? 0xb8a890 : 0x9a9a9a, 3 + Math.random() * 2, 0.9);
   }
-  _smoke(x, y, z, color, life = 3, size = 0.6, vy = 0.35) {
-    if (Math.random() > this.Q.smoke || this.objects.effects.length > 120 * this.Q.smoke) return;
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color, transparent: true, opacity: 0.6, depthWrite: false }));
+  /* a building finished in one of our towns: a shower of gold motes and a puff of mason's dust */
+  builtEffect(sid) {
+    const sp = this.townSpots[sid];
+    if (!this._near(sp.x, sp.y, 60)) return;
+    for (let i = 0; i < 4; i++) this._smoke(sp.x + (Math.random() - 0.5) * sp.r, sp.h + 0.05, sp.y + (Math.random() - 0.5) * sp.r, 0xc8b898, 2.2, 0.25, 0.15);
+    for (let i = 0; i < 10; i++) this._smoke(sp.x + (Math.random() - 0.5) * sp.r * 0.8, sp.h + 0.2 + Math.random() * 0.3, sp.y + (Math.random() - 0.5) * sp.r * 0.8, 0xffd060, 1.2 + Math.random() * 0.8, 0.06, 0.18 + Math.random() * 0.2, true);
+  }
+  _smoke(x, y, z, color, life = 3, size = 0.6, vy = 0.35, glow = false) {
+    if (!glow && (Math.random() > this.Q.smoke || this.objects.effects.length > 120 * this.Q.smoke)) return;
+    if (glow && this.objects.effects.length > 160) return;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color, transparent: true, opacity: 0.6, depthWrite: false, blending: glow ? THREE.AdditiveBlending : THREE.NormalBlending }));
     sp.position.set(x, y, z);
     sp.scale.setScalar(size);
     sp.userData = { life, t: 0, vy, size };

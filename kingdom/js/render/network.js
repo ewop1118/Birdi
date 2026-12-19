@@ -132,9 +132,10 @@ export function roadNetwork(world, info) {
     else if (b === B.MARSH || (prosp < 38 && c < 2)) surf = SURF.MUD;
     else if (world.coast[i] || b === B.BEACH || b === B.ARID) surf = SURF.SAND;
     else if (c === 2 || (c === 1 && prosp > 62)) surf = SURF.GRAVEL;
-    // roads widen as they near a big town, and narrow through mountains
+    // roads are wide enough to read from afar out in the country, and narrow as they come in to a
+    // town, to meet its streets at their width; they narrow through mountains too
     let w = ROAD_W[c];
-    if (t && d < t.r + 5 && t.type !== "village") w *= 1 + 0.25 * (1 - clamp((d - t.r) / 5, 0, 1));
+    if (t && d < t.r + 5) w *= 0.62 + 0.38 * clamp((d - t.r) / 5, 0, 1);
     if (surf === SURF.STONE) w *= 0.8;
     // colour and surface flags are carried as numbers so smoothing blends one surface into the next
     const col = SURF_COL[surf].slice();

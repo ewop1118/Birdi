@@ -371,15 +371,34 @@ const B = {
     m.box(x, 0.55, z, extra.wx ? 0.04 : 0.74, 0.04, extra.wz ? 0.04 : 0.74, WOOD);
   },
   keep(m, win, glow, x, z, lvl, P, rng) {
-    // 2x2 footprint centred at x,z
-    const h = 1.2 + lvl * 0.35;
-    m.box(x, 0, z, 1.3, h, 1.3, STONE, 0, 0.04);
-    crenels(m, x, h, z, 1.3, 1.3, 0.12, STONE);
+    // 2x2 footprint centred at x,z: a great tower on a battered plinth, string courses and flat
+    // buttresses breaking up its faces, arrow slits, a forebuilding whose stair climbs to the door on
+    // the first floor, and a lead roof with a watch turret behind the battlements
+    const h = 1.2 + lvl * 0.35, W2 = 1.3, ST2 = mixHex(STONE, 0x8a8a78, 0.15);
+    m.box(x, 0, z, W2 + 0.12, 0.16, W2 + 0.12, mixHex(STONE_D, 0x6a7058, 0.2), 0, 0.02).box(x, 0.16, z, W2 + 0.05, 0.06, W2 + 0.05, STONE_D);
+    m.box(x, 0, z, W2, h, W2, ST2, 0, 0.04);
+    for (const f of [0.36, 0.7]) m.box(x, h * f, z, W2 + 0.03, 0.035, W2 + 0.03, STONE_D);
+    crenels(m, x, h, z, W2, W2, 0.12, STONE);
+    for (const [ox, oz, ry] of [[0, W2 / 2, 0], [0, -W2 / 2, 0], [W2 / 2, 0, Math.PI / 2], [-W2 / 2, 0, Math.PI / 2]]) {
+      // a flat buttress up the middle of each face, slits either side
+      m.box(x + ox * 1.02, 0, z + oz * 1.02, 0.14, h * 0.96, 0.05, STONE, ry);
+      if (m.lod) continue;
+      for (const sd of [-0.32, 0.32]) for (let f = 0; f < 3; f++) {
+        const sx = ry ? 0 : sd, sz = ry ? sd : 0;
+        m.box(x + ox * 1.01 + sx, 0.35 + f * h * 0.27, z + oz * 1.01 + sz, ry ? 0.012 : 0.03, 0.1, ry ? 0.03 : 0.012, DARK);
+      }
+    }
     for (const [ox, oz] of [[0.65, 0.65], [-0.65, 0.65], [0.65, -0.65], [-0.65, -0.65]]) roundTower(m, win, x + ox, z + oz, 0.2, h + 0.3, P.pick(P.roof), STONE, lvl > 1);
-    m.box(x, h, z, 0.6, 0.35, 0.6, STONE_D);
-    m.box(x, 0, z + 0.66, 0.26, 0.34, 0.03, DARK);
-    for (const s of [-1, 1]) for (let f = 0; f < 3; f++) win.quadV(x + s * 0.3, 0.3 + f * h * 0.27, z + 0.655, 0.06, 0.1, 0xffc070);
-    m.box(x, h + 0.35, z, 0.02, 0.4, 0.02, WOOD);
+    // the roof: lead behind the parapet, and a little turret for the watch
+    m.hip(x, h, z, W2 - 0.18, 0.28, W2 - 0.18, 0x5a5e66).box(x + 0.25, h, z - 0.25, 0.26, 0.42, 0.26, STONE_D);
+    crenels(m, x + 0.25, h + 0.42, z - 0.25, 0.26, 0.26, 0.06, STONE_D);
+    // the forebuilding: a stair along the front face up to a door on the first floor
+    m.box(x - 0.3, 0, z + 0.78, 0.5, 0.5, 0.26, ST2).box(x - 0.3, 0.5, z + 0.78, 0.54, 0.03, 0.3, STONE_D);
+    for (let k = 0; k < 5; k++) m.box(x + 0.12 + k * 0.07, 0, z + 0.8, 0.07, 0.1 + k * 0.08, 0.18, STONE_D);
+    m.box(x - 0.3, 0.2, z + 0.915, 0.14, 0.22, 0.012, DARK);
+    m.box(x + 0.2, 0, z + 0.66, 0.2, 0.3, 0.03, DARK);
+    for (const s2 of [-1, 1]) for (let f = 0; f < 3; f++) win.quadV(x + s2 * 0.3, 0.3 + f * h * 0.27, z + 0.66, 0.06, 0.1, 0xffc070);
+    m.box(x + 0.25, h + 0.42, z - 0.25, 0.02, 0.4, 0.02, WOOD);
   },
   palace(m, win, glow, x, z, lvl, P, rng, s, extra) {
     m.box(x, 0, z, 1.7, 0.9, 1.1, 0xe8e0d0);
@@ -612,7 +631,7 @@ export function buildTown(st, opts = {}) {
   }
   // flags on the keep and gates
   const keepB = st.b.find((b) => b.t === "keep" && !b.prog);
-  if (keepB) extra.flags.push({ x: tx(keepB.x) + 0.5, y: 1.2 + keepB.lvl * 0.35 + 0.75, z: tx(keepB.y) + 0.5, h: 0.32 });
+  if (keepB) extra.flags.push({ x: tx(keepB.x) + 0.75, y: 1.2 + keepB.lvl * 0.35 + 0.8, z: tx(keepB.y) + 0.25, h: 0.32 });
   if (!keepB && st.type !== "village") extra.flags.push({ x: tx(g.cx), y: 0.9, z: tx(g.cy), h: 0.22, pole: true });
   if (st.type === "village") extra.flags.push({ x: tx(g.cx) + 0.3, y: 0.7, z: tx(g.cy), h: 0.18, pole: true });
   const chimneys = CHIMNEYS || [];
@@ -706,7 +725,11 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
     }
     const wallC = stone ? mixHex(STONE, P.pick(P.wall), 0.35) : village && wealth < 0.45 ? mixHex(P.pick(P.wall), 0x9a8058, 0.4) : P.pick(P.wall);
     const roofC = (village || dist === "farm") && wealth < 0.6 ? mixHex(THATCH, P.pick(P.roof), 0.25) : P.pick(P.roof);
-    house(m, win, hx, hz, w, d, hgt, Math.min(0.3, hgt * 0.6), wallC, roofC, fr, ry, !stone);
+    // no two roofs weathered alike: a little lighter or darker, and on the poorer houses a patch of
+    // moss or a sun-bleached thatch
+    let rc = shade(roofC, fr.range(0.84, 1.1));
+    if (fr.chance(0.12 + neglect * 0.3)) rc = mixHex(rc, fr.chance(0.5) ? 0x5a6a3a : 0xb8a878, fr.range(0.12, 0.3));
+    house(m, win, hx, hz, w, d, hgt, Math.min(0.3, hgt * 0.6), shade(wallC, fr.range(0.92, 1.05)), rc, fr, ry, !stone);
     if (lod) return;
     // a jettied upper storey on a tall timber house
     if (!stone && hgt > 0.42 && fr.chance(0.5)) m.box(hx, hgt * 0.55, hz, w + 0.04, hgt * 0.45, d + 0.05, wallC, ry);
@@ -745,6 +768,7 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
   const order = [];
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) order.push([(ring ? Math.hypot(x - g.cx, y - g.cy) * R / Math.max(1, ring.rAt(tx(x), tx(y))) : Math.hypot(x - g.cx, y - g.cy)) + fr.next() * 1.2, x, y]);
   order.sort((a, b) => a[0] - b[0]);
+  let drills = 0;
   for (const [, x, y] of order) {
     const i = y * S + x;
     if (used[i] || g.tiles[i] !== T_LAND) continue;
@@ -832,7 +856,8 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
     if (!shrine && dc > 3 && fr.chance(0.2)) { wayShrine(m, cx, cz, P); shrine = true; continue; }
     if (neglect > 0.25 && fr.chance(neglect * 0.35)) { rubble(m, fr, cx, cz, 0.18); weeds(m, fr, cx, cz, season); continue; }
     if (dist === "close") { churchyard(m, fr, cx, cz, season); continue; }
-    if (dist === "garrison" || (trade === "military" && fr.chance(0.4))) { drillYard(m, fr, cx, cz, P); continue; }
+    // a yard or two for drilling, not a ring of straw men round the whole town
+    if ((dist === "garrison" || (trade === "military" && fr.chance(0.15))) && drills < (city ? 3 : 2)) { drills++; drillYard(m, fr, cx, cz, P); continue; }
     if (dist === "noble" || (capital && dc < 4.5 && fr.chance(0.4))) { courtGarden(m, fr, cx, cz, season, flowers); continue; }
     if (trade === "fishing" && (shore(x, y) || fr.chance(0.35))) { fishingYard(m, fr, cx, cz, extra); continue; }
     if (dist === "harbour") { if (seaSide(x, y) && !village && fr.chance(0.5)) quayCrane(m, fr, cx, cz, x, y, g, S); else tradeYard(m, fr, cx, cz, stalls); continue; }

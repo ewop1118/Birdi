@@ -169,6 +169,10 @@ const UI = {
   coin(t) { for (let i = 0; i < 3; i++) tone(busUi, "square", 2400 + i * 300, 2400 + i * 300, t + i * 0.05, 0.08, 0.012, { filter: "highpass", ff: 1500 }); },
   drum(t) { for (let i = 0; i < 3; i++) { tone(busUi, "sine", 90, 50, t + i * 0.28, 0.4, 0.2); burst(busUi, "lowpass", 300, 1, t + i * 0.28, 0.12, 0.08); } },
   bell(t) { SFX.bell.call(null, t, 2); },
+  built(t) { // three knocks of the mason's mallet, then a bright chime
+    for (let i = 0; i < 3; i++) { burst(busUi, "bandpass", 700, 2, t + i * 0.13, 0.06, 0.07, 0.002); tone(busUi, "sine", 180, 120, t + i * 0.13, 0.08, 0.05); }
+    tone(busUi, "triangle", 784, 784, t + 0.45, 0.4, 0.04); tone(busUi, "triangle", 1175, 1175, t + 0.55, 0.55, 0.03);
+  },
   fanfare(t) { [523, 659, 784, 1046].forEach((f, i) => tone(busUi, "sawtooth", f, f, t + i * 0.16, i === 3 ? 0.9 : 0.22, 0.03, { filter: "lowpass", ff: 2200 })); },
 };
 let lastUi = 0;
