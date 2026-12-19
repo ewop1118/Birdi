@@ -28,6 +28,8 @@ export const FEATS = [
     tiers: [[2, "The Line Continues"], [3, "Three Generations"], [5, "An Ancient House"]] },
   { id: "rank", icon: "⚜", name: "Rank", unit: "", val: () => RANK[PK().rank] || 1, show: () => PK().rank,
     tiers: [[2, "A Duke's Coronet"], [3, "A Royal Crown"], [4, "An Imperial Diadem"]] },
+  { id: "works", icon: "⛪", name: "Great Works", unit: "great buildings standing", val: () => mine().reduce((n, st) => n + st.b.filter((b) => !b.prog && (b.t === "cathedral" || b.t === "palace" || (b.t === "keep" && b.lvl >= 2) || (b.t === "walls" && b.lvl >= 3))).length, 0),
+    tiers: [[1, "A Monument Raised"], [3, "A Builder's Reign"], [6, "Stones That Outlast Kings"]] },
 ];
 
 /* the rungs climbed so far on one ladder */
