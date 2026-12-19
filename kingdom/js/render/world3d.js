@@ -648,6 +648,7 @@ export class World3D {
     if (!this.T) return;
     if (what === "battle" && data && data.where) this.battleEffect(data.where.x, data.where.y, true);
     if (what === "built" && data && this.townSpots[data.sid]) this.builtEffect(data.sid);
+    if (what === "charter" && data && this.townSpots[data.sid]) { this._townsDirty = true; this.builtEffect(data.sid); }
     if (what === "borders" || what === "war" || what === "diplo") this._overlayDirty = true;
     if (what === "month") { this._townsDirty = true; this._overlayDirty = true; }
   }
@@ -658,7 +659,7 @@ export class World3D {
     this._syncCamps();
   }
   townKey(st) {
-    return st.b.map((b) => b.t + b.x + "," + b.y + ":" + b.lvl + (b.prog ? "p" + Math.ceil((1 - b.prog / Math.max(1, b.total || 1)) * 3) : "")).join("|") + "|" + ctrl(st) + "|" + seasonIdx(G.s.day) + "|" + Math.round((st.prosperity || 50) / 20) + (K(ctrl(st))?.capital === st.id ? "C" : "") + (st.occ != null ? "O" : "") + (st.wallDmg > 0.15 ? "W" + Math.ceil(st.wallDmg * 4) : "");
+    return st.b.map((b) => b.t + b.x + "," + b.y + ":" + b.lvl + (b.prog ? "p" + Math.ceil((1 - b.prog / Math.max(1, b.total || 1)) * 3) : "")).join("|") + "|" + ctrl(st) + "|" + seasonIdx(G.s.day) + "|" + Math.round((st.prosperity || 50) / 20) + (K(ctrl(st))?.capital === st.id ? "C" : "") + (st.occ != null ? "O" : "") + (st.wallDmg > 0.15 ? "W" + Math.ceil(st.wallDmg * 4) : "") + (st.charter || "");
   }
   _syncTowns(force) {
     const s = G.s;

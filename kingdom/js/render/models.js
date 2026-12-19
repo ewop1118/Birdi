@@ -226,6 +226,80 @@ function square(m, g, tx, rng, kind, wealth) {
   m.cyl(px, 0, pz, 0.48, 0.0115, mixHex(col, STONE_D, 0.4), 12);
 }
 
+/* what a town's charter puts in its square: bunting for a market, a maypole for liberties,
+   butts for the muster, ricks for the granary, a crane for the masons */
+function charterSigns(m0, kind, px, pz, rng, P, village) {
+  const rot = (ox, oz, ry) => [Math.cos(ry) * ox + Math.sin(ry) * oz, -Math.sin(ry) * ox + Math.cos(ry) * oz];
+  // drawn at a larger scale about the square's centre, so they read from the map
+  const S = 1.7, X = (x) => px + (x - px) * S, Z = (z) => pz + (z - pz) * S;
+  const m = {
+    box(x, y, z, w, h, d, c, ry) { m0.box(X(x), y * S, Z(z), w * S, h * S, d * S, c, ry); return m; },
+    cyl(x, y, z, r, h, c, seg, r2) { m0.cyl(X(x), y * S, Z(z), r * S, h * S, c, seg, r2 != null ? r2 * S : null); return m; },
+    cone(x, y, z, r, h, c, seg) { m0.cone(X(x), y * S, Z(z), r * S, h * S, c, seg); return m; },
+  };
+  const a0 = rng.next() * 6.283, R = (village ? 0.66 : 0.92) / S;
+  const at = (a, r) => [px + Math.cos(a) * r, pz + Math.sin(a) * r];
+  if (kind === "market") {
+    // four poles round the square with pennant strings slung between them
+    const cols = [0xc83a2a, 0xe8c04a, 0x2a5aa8, 0xf0e8d8, 0x3a8a4a];
+    const poles = [0, 1, 2, 3].map((i) => at(a0 + i * 1.571, R + 0.08));
+    for (const [x, z] of poles) m.cyl(x, 0, z, 0.014, 0.42, WOOD, 5);
+    for (let i = 0; i < 4; i++) {
+      const [x1, z1] = poles[i], [x2, z2] = poles[(i + 1) % 4];
+      const ry = -Math.atan2(z2 - z1, x2 - x1);
+      for (let k = 1; k < 8; k++) {
+        const t = k / 8, sag = Math.sin(t * Math.PI) * 0.08;
+        m.box(x1 + (x2 - x1) * t, 0.33 - sag, z1 + (z2 - z1) * t, 0.04, 0.06, 0.006, cols[(k + i) % cols.length], ry);
+      }
+    }
+    // a pair of striped stalls
+    for (const da of [0.6, -0.6]) {
+      const [x, z] = at(a0 + 0.785 + da, R * 0.85), ry = -(a0 + 0.785 + da);
+      m.box(x, 0, z, 0.22, 0.1, 0.12, WOOD_L, ry).box(x, 0.17, z, 0.26, 0.02, 0.16, rng.pick([0xc83a2a, 0x2a5aa8, 0x3a8a4a]), ry);
+      for (const s of [-1, 1]) { const [ox, oz] = rot(s * 0.11, 0, ry); m.box(x + ox, 0, z + oz, 0.015, 0.17, 0.015, WOOD, ry); }
+    }
+  } else if (kind === "liberties") {
+    const [x, z] = at(a0, R);
+    m.cyl(x, 0, z, 0.06, 0.015, 0x6a8a3e, 8).cyl(x, 0, z, 0.016, 0.75, 0xe8dcc0, 6, 0.01);
+    m.cyl(x, 0.6, z, 0.07, 0.03, 0x4a7a3a, 8).cone(x, 0.75, z, 0.025, 0.06, 0xd8b040, 5);
+    const cols = [0xc83a2a, 0x2a5aa8, 0xe8c04a, 0xf0f0f0, 0x8a3aa8, 0x3a8a4a];
+    for (let i = 0; i < 6; i++) {
+      // ribbons from the crown down to the dancers' hands
+      const a = i * 1.047 + 0.3, ex = x + Math.cos(a) * 0.26, ez = z + Math.sin(a) * 0.26;
+      for (let k = 1; k < 6; k++) { const t = k / 6; m.box(x + (ex - x) * t, 0.6 - t * 0.42, z + (ez - z) * t, 0.012, 0.012, 0.012, cols[i]); }
+      m.box(ex, 0.18, ez, 0.006, 0.05, 0.006, cols[i]);
+      m.box(ex, 0, ez, 0.03, 0.09, 0.03, rng.pick(P.wall)).box(ex, 0.09, ez, 0.022, 0.022, 0.022, 0xd8b090);
+    }
+  } else if (kind === "muster") {
+    for (let i = -1; i <= 1; i++) {
+      const [x, z] = at(a0 + i * 0.32, R);
+      m.cyl(x, 0, z, 0.012, 0.2, WOOD, 4).cyl(x, 0.12, z, 0.065, 0.02, 0xd8c070, 10);
+      m.cyl(x, 0.122, z, 0.04, 0.021, 0xc83a2a, 10).cyl(x, 0.124, z, 0.015, 0.022, 0xf0e8d8, 8);
+    }
+    const [x, z] = at(a0 + 1.4, R), ry = -(a0 + 1.4);
+    m.box(x, 0, z, 0.3, 0.02, 0.05, WOOD, ry);
+    for (let k = -2; k <= 2; k++) { const [ox, oz] = rot(k * 0.06, 0, ry); m.cyl(x + ox, 0, z + oz, 0.006, 0.26, WOOD_L, 4).cone(x + ox, 0.26, z + oz, 0.012, 0.04, 0x9aa0a8, 4); }
+  } else if (kind === "granary") {
+    for (let i = 0; i < 3; i++) {
+      const [x, z] = at(a0 + i * 0.45, R + rng.range(-0.05, 0.08));
+      m.cyl(x, 0, z, 0.1, 0.1, THATCH, 8).cone(x, 0.1, z, 0.1, 0.09, shade(THATCH, 0.9), 8);
+    }
+    const [x, z] = at(a0 + 2.2, R);
+    for (let k = 0; k < 5; k++) m.box(x + (k % 3) * 0.055 - 0.05, k < 3 ? 0 : 0.045, z + (k < 3 ? 0 : 0.02), 0.05, 0.045, 0.04, 0xc8b088, rng.range(0, 0.4));
+  } else if (kind === "masons") {
+    const [x, z] = at(a0, R), ry = -a0;
+    // a treadwheel crane: an A-frame, a jib and a hanging block
+    for (const s of [-1, 1]) { const [ox, oz] = rot(0, s * 0.07, ry); m.box(x + ox, 0, z + oz, 0.02, 0.55, 0.02, WOOD, ry); }
+    const [jx, jz] = rot(-0.15, 0, ry);
+    m.box(x + jx, 0.52, z + jz, 0.42, 0.025, 0.025, WOOD, ry);
+    const [hx, hz] = rot(-0.34, 0, ry);
+    m.box(x + hx, 0.3, z + hz, 0.004, 0.22, 0.004, 0x3a3020).box(x + hx, 0.22, z + hz, 0.07, 0.06, 0.06, STONE, ry);
+    m.cyl(x, 0.02, z, 0.12, 0.03, WOOD_L, 10);
+    const [bx, bz] = at(a0 + 0.7, R);
+    for (let k = 0; k < 4; k++) m.box(bx + (k % 2) * 0.09, (k >> 1) * 0.06, bz + rng.range(-0.02, 0.02), 0.08, 0.06, 0.07, mixHex(STONE, 0xe0d8c0, 0.3), rng.range(-0.2, 0.2));
+  }
+}
+
 /* ---------- each building type, centred at (x, z) in tile units ---------- */
 const B = {
   house(m, win, glow, x, z, lvl, P, rng) {
@@ -525,6 +599,7 @@ export function buildTown(st, opts = {}) {
       m.cyl(px, 0, pz, 0.04, 0.24, STONE_D, 8).cyl(px, 0.2, pz, 0.12, 0.03, STONE, 8, 0.06).cyl(px, 0.226, pz, 0.1, 0.004, 0x5a8ab0, 8).cone(px, 0.23, pz, 0.025, 0.08, STONE, 6);
     } else if (st.type !== "village") m.cyl(px, 0, pz, 0.14, 0.12, STONE, 10).cyl(px, 0.12, pz, 0.08, 0.04, 0x4a7aa0, 10);
     else well(m, px, pz); // the village well, with its little roof
+    if (st.charter && !opts.lod) charterSigns(m, st.charter, px, pz, new RNG(st.id * 313 + 9), P, st.type === "village");
   }
   for (const b of st.b) {
     if (isPerimeter(b.t)) continue;

@@ -15,6 +15,8 @@ import { save, load } from "../js/sim/save.js";
 import { startBuild, canBuild } from "../js/sim/economy.js";
 import { autoSpot } from "../js/sim/city.js";
 import { recruit } from "../js/sim/military.js";
+import { sealCharter, charterError, charterCost } from "../js/sim/charters.js";
+import { monthlySettlements } from "../js/sim/economy.js";
 import { ETHOS, ensureIdentity, makeRivals, endRivalry, isRival, monthlyWorld } from "../js/sim/identity.js";
 import { relation } from "../js/sim/diplomacy.js";
 import { connected, occupant } from "../js/sim/city.js";
@@ -40,6 +42,7 @@ function run(startType, seed, years) {
     ok(spot && !canBuild(s.player.kid, st, "farm", spot.x, spot.y), `${startType}: a farm can be placed`);
     if (spot) startBuild(s.player.kid, st, "farm", spot.x, spot.y);
     recruit(s.player.kid, st, "levy", 30);
+    charterTest(startType);
   }
   // exploration and the world beyond the towns
   ok(s.pois.length > 40, `${startType}: ${s.pois.length} sites generated`);
@@ -121,6 +124,21 @@ function run(startType, seed, years) {
   const slow = (st, b) => { if (b.x < 0 || BUILDINGS[b.t].isRoad) return true; const sz = BUILDINGS[b.t].size || 1;
     for (let yy = b.y - 1; yy <= b.y + sz; yy++) for (let xx = b.x - 1; xx <= b.x + sz; xx++) { if ((xx === b.x - 1 || xx === b.x + sz) === (yy === b.y - 1 || yy === b.y + sz)) continue; const o = occupant(st, xx, yy); if (o && (o.t === "plaza" || (BUILDINGS[o.t] && BUILDINGS[o.t].isRoad && !o.prog))) return true; } return false; };
   ok(G.s.settlements.every((st) => st.b.every((b) => connected(st, b) === slow(st, b))), `${startType}: road connections agree`);
+  ok(G.s.settlements.some((st) => st.charter && st.owner !== G.s.player.kid), `${startType}: AI realms charter towns (${G.s.settlements.filter((st) => st.charter).length})`);
+}
+function charterTest(startType) {
+  // a town charter costs gold, changes the town and can't be swapped straight back
+  const ck = G.s.kingdoms.find((k) => k.id === G.s.player.kid);
+  const town = G.s.settlements.find((st) => st.owner === ck.id && st.occ == null && st.charter !== "market" && !st.siege);
+  if (town) {
+    town.charterDay = -1e6; ck.gold += 2000;
+    monthlySettlements(); const before = town.income.trade, g0 = ck.gold;
+    const e = sealCharter(ck.id, town, "market");
+    monthlySettlements();
+    ok(!e && town.charter === "market" && ck.gold <= g0 - charterCost(town, "market") + 2000, `${startType}: market charter sealed (${e || "ok"})`);
+    ok(town.income.trade > before * 1.1 || before === 0, `${startType}: market charter raises trade (${before.toFixed(1)} -> ${town.income.trade.toFixed(1)})`);
+    ok(!!charterError(ck.id, town, "granary"), `${startType}: charters wait a year`);
+  }
 }
 run("free", 101, 6);
 run("vassal", 202, 4);

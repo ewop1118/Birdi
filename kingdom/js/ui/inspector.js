@@ -11,6 +11,7 @@ import { fleetSize, capacity, loaded, orderShip, shipError, orderSail, landError
 import { siegeOf, siegeSummary, orderEngine, assaultError, assault, offerTerms, defenders, TERMS, termsChance, ransomOf, sallyError, orderSally, setRation, buyOffPrice, buyOff } from "../sim/siege.js";
 import { courtiers } from "../sim/chars.js";
 import { grantLand, setGovernor, revokeLand } from "../sim/realm.js";
+import { CHARTERS, charterError, charterCost, sealCharter } from "../sim/charters.js";
 import { h, btn, clear, num, bar, stat, section, tabs, toast, modal, confirmBox, select } from "./dom.js";
 import { armsURL } from "./heraldry.js";
 import { compText } from "./hud.js";
@@ -93,6 +94,7 @@ function settlement(st) {
       mine ? section("Garrison", unitsTable(st.garrison)) : null,
       mine && st.queue.length ? section("In training", h("div.small", {}, st.queue.map((q) => `${q.n} ${UNITS[q.u].name} (${q.days}d)`).join(" · "))) : null,
       own ? section("Lordship", lordship(st)) : null,
+      own ? section("Town charter", charterBox(st)) : st.charter && seen ? h("div.small", { style: { marginTop: "6px" } }, `${CHARTERS[st.charter].icon} ${CHARTERS[st.charter].name}`) : null,
       mine ? section("Goods in store", h("div.small", {}, RES.filter((r) => st.stock[r] >= 1).map((r) => h("span.chip", { tip: RES_INFO[r].name }, `${RES_INFO[r].icon} ${num(st.stock[r])}`)), h("div.muted", {}, `Storage ${num(storage(st))}`))) : null,
       section("Buildings", h("div.small", {}, summarizeBuildings(st))));
   } else if (tab === "todo") body.appendChild(activitiesTab(st, () => render()));
@@ -111,6 +113,15 @@ function summarizeBuildings(st) {
   const c = {};
   for (const b of st.b) if (b.t !== "road") { const key = b.t; c[key] = c[key] || { n: 0, lvl: 0, prog: 0 }; c[key].n++; c[key].lvl = Math.max(c[key].lvl, b.lvl); if (b.prog) c[key].prog++; }
   return Object.entries(c).map(([t, v]) => h("span.chip", { tip: BUILDINGS[t].desc }, `${BUILDINGS[t].icon} ${BUILDINGS[t].name}${v.n > 1 ? " ×" + v.n : ""}${v.lvl > 1 ? " " + "I".repeat(v.lvl) : ""}${v.prog ? " 🔨" : ""}`));
+}
+function charterBox(st) {
+  const c = st.charter && CHARTERS[st.charter];
+  return h("div.col", {},
+    c ? h("div.small", {}, h("b", {}, `${c.icon} ${c.name}: `), c.desc) : h("div.small.muted", {}, "No charter yet. Each town may hold one; a new one can be sealed a year after the last."),
+    h("div.row", { style: { flexWrap: "wrap", gap: "4px" } }, Object.entries(CHARTERS).filter(([id]) => id !== st.charter).map(([id, d]) => {
+      const e = charterError(G.s.player.kid, st, id);
+      return btn(`${d.icon} ${d.name} · ${charterCost(st, id)}🪙`, act(() => sealCharter(G.s.player.kid, st, id)), { cls: "small", tip: d.desc, disabled: e ? `${d.desc} (${e})` : false });
+    })));
 }
 function lordship(st) {
   const k = PK();

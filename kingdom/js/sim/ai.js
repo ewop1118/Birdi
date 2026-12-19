@@ -15,6 +15,7 @@ import { orderShip, shipError, fleetSize, capacity, loaded, embark, embarkError,
 import { declareWar, evalAlliance, evalTrade, makeAlliance, makeTrade, relation, strength, sideStrength, borders, evalPeace, makePeace, whitePeace, termsCost, settlementValue, remK } from "./diplomacy.js";
 import { findPath } from "../world/path.js";
 import { W, idx } from "../world/worldgen.js";
+import { aiCharters } from "./charters.js";
 import { favouredBuilding, warBias, ethosOf, isRival, monthlyRivals, monthlyWorld } from "./identity.js";
 import { startSiege, siegeOf, assault, assaultError } from "./siege.js";
 
@@ -31,6 +32,7 @@ export function monthlyAI() {
     aiDiplomacy(k);
     aiWar(k);
     aiPeace(k);
+    aiCharters(k, G.rng);
   }
   monthlyRivals();
   monthlyWorld();
