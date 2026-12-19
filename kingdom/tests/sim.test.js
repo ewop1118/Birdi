@@ -14,7 +14,7 @@ import { generateWorld, LAYOUTS } from "../js/world/worldgen.js";
 import { save, load } from "../js/sim/save.js";
 import { startBuild, canBuild } from "../js/sim/economy.js";
 import { autoSpot } from "../js/sim/city.js";
-import { recruit } from "../js/sim/military.js";
+import { recruit, battleHonour } from "../js/sim/military.js";
 import { sealCharter, charterError, charterCost } from "../js/sim/charters.js";
 import { monthlySettlements } from "../js/sim/economy.js";
 import { ETHOS, ensureIdentity, makeRivals, endRivalry, isRival, monthlyWorld } from "../js/sim/identity.js";
@@ -43,6 +43,8 @@ function run(startType, seed, years) {
     if (spot) startBuild(s.player.kid, st, "farm", spot.x, spot.y);
     recruit(s.player.kid, st, "levy", 30);
     charterTest(startType);
+    const ar = s.armies.find((a) => a.kingdom === s.player.kid);
+    if (ar) { const t0 = ar.title; for (let i = 0; i < 3; i++) battleHonour(ar, "Testfield"); ok(t0 || (ar.title && ar.honours.length === 3), `${startType}: three victories name an army (${ar.title})`); }
   }
   // exploration and the world beyond the towns
   ok(s.pois.length > 40, `${startType}: ${s.pois.length} sites generated`);

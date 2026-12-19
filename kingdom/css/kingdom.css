@@ -435,3 +435,4 @@ blockquote.voice cite::before { content: "— "; }
 .ce.omen { font-style: italic; color: #3a3a6a; } .ce.feat { color: #7a5210; font-weight: 600; }
 .ce.world { color: #23466a; } .card.ethos { background: rgba(240,228,200,.6); border-color: rgba(138,104,48,.55); }
 .ce.season { font-style: italic; color: #3e5a3a; } .toast.season { border-left-color: #6a8a5a; }
+.honours { margin: 4px 0 6px; padding: 5px 8px; border-left: 3px solid var(--gold); background: rgba(240,228,200,.45); border-radius: 3px; }

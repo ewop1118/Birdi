@@ -247,6 +247,9 @@ function army(a) {
     mine ? stat("Food", Math.round(a.food) + " days") : null, mine ? stat("Supply", SUP[sup] || sup) : null,
     mine ? stat("Speed", armySpeed(a).toFixed(1)) : null, stat("Task", taskText(a))),
   h("div.small", { style: { margin: "4px 0" } }, compText([a])),
+  a.title || (a.honours && a.honours.length) ? h("div.honours", { tip: a.title ? "A named army: morale recovers faster and it breaks less badly in defeat." : "Battles this army has won. Three victories earn it a name." },
+    a.title ? h("b", {}, `🎖 ${a.title[0].toUpperCase() + a.title.slice(1)} `) : null,
+    h("span.small", {}, (a.honours || []).map((n) => "⚔ " + n).join(" · "))) : null,
   seen ? unitsTable(a.units, { est: !mine }) : h("p.small.muted", {}, "Send scouts or a spymaster to learn more."));
   if (!mine) return;
   const kid = a.kingdom;
