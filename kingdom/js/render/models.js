@@ -693,7 +693,11 @@ export function buildTown(st, opts = {}) {
       m.cyl(px, 0, pz, 0.3, 0.07, STONE, 8).cyl(px, 0.068, pz, 0.27, 0.004, 0x4a7aa0, 8);
       m.cyl(px, 0, pz, 0.04, 0.24, STONE_D, 8).cyl(px, 0.2, pz, 0.12, 0.03, STONE, 8, 0.06).cyl(px, 0.226, pz, 0.1, 0.004, 0x5a8ab0, 8).cone(px, 0.23, pz, 0.025, 0.08, STONE, 6);
     } else if (st.type !== "village") m.cyl(px, 0, pz, 0.14, 0.12, STONE, 10).cyl(px, 0.12, pz, 0.08, 0.04, 0x4a7aa0, 10);
-    else well(m, px, pz); // the village well, with its little roof
+    else {
+      well(m, px, pz); // the village well, with its little roof
+      // and a lantern on a post beside it, the one light on the green after dark
+      if (!opts.lod) { m.box(px + 0.42, 0, pz - 0.2, 0.025, 0.32, 0.025, WOOD).box(px + 0.42, 0.31, pz - 0.2, 0.1, 0.015, 0.015, WOOD); win.box(px + 0.46, 0.24, pz - 0.2, 0.04, 0.05, 0.04, 0xffc070); if (extra.lamps) extra.lamps.push(px + 0.46, pz - 0.2); }
+    }
     if (st.charter && !opts.lod) charterSigns(m, st.charter, px, pz, new RNG(st.id * 313 + 9), P, st.type === "village");
   }
   for (const b of st.b) {
