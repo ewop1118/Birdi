@@ -114,8 +114,12 @@ export class World3D {
     const snowPatch = (mat) => {
       mat.onBeforeCompile = (sh) => {
         sh.uniforms.uSnow = this.shared.uSnow;
-        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vUpN;").replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\nvUpN = normalize(mat3(modelMatrix) * objectNormal).y;");
-        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vUpN; uniform float uSnow;").replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92,0.94,0.97), uSnow * smoothstep(0.45, 0.8, vUpN) * 0.85);");
+        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vUpN; varying vec2 vSW;").replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\nvUpN = normalize(mat3(modelMatrix) * objectNormal).y;")
+          .replace("#include <begin_vertex>", "#include <begin_vertex>\nvSW = (modelMatrix * vec4(transformed, 1.0)).xz;");
+        // snow lies thick on roofs but the ground between is trodden and patchy, so winter towns keep
+        // some colour: a smooth value noise at about a house's width breaks the cover up
+        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vUpN; varying vec2 vSW; uniform float uSnow;\nfloat snH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat snN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(snH(i), snH(i + vec2(1.0, 0.0)), f.x), mix(snH(i + vec2(0.0, 1.0)), snH(i + vec2(1.0, 1.0)), f.x), f.y); }")
+          .replace("#include <color_fragment>", "#include <color_fragment>\n{ float flat_ = smoothstep(0.96, 0.995, vUpN); float pn = snN(vSW * 4.0) * 0.65 + snN(vSW * 13.0) * 0.35; float cover = mix(0.88, smoothstep(0.25, 0.7, pn) * 0.75 + 0.1, flat_); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.86,0.89,0.95), vec3(0.95,0.96,0.98), pn), uSnow * smoothstep(0.45, 0.8, vUpN) * cover); }");
       };
       return mat;
     };
@@ -1096,6 +1100,13 @@ export class World3D {
     this.hemi.color.setRGB(0.75 - night * 0.35, 0.84 - night * 0.32, 1.0 - night * 0.15).lerp(new THREE.Color(0.98, 0.8, 0.6), golden * 0.4).lerp(new THREE.Color(0.72, 0.82, 1.0), morning * 0.3);
     // by night the walls take the blue of the sky and the glow of the streets, not black
     this.hemi.groundColor.setRGB(0.35 - night * 0.1, 0.29 - night * 0.04, 0.19 + night * 0.12);
+    // snow throws the light back: winter days are lower and bluer so the white doesn't glare
+    const sn = this.shared.uSnow.value;
+    if (sn > 0.01) {
+      this.sun.intensity *= 1 - sn * 0.2;
+      this.hemi.intensity *= 1 - sn * 0.12;
+      this.sun.color.lerp(new THREE.Color(0.86, 0.9, 1.0), sn * 0.35 * (1 - night));
+    }
     this.fill.intensity = 0.25 + night * 0.45;
     this.fill.position.copy(t).add(new THREE.Vector3(-sunDir.x, 0.6, -sunDir.z).multiplyScalar(50));
     this.fill.target = this.sun.target;
