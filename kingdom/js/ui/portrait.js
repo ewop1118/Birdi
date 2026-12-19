@@ -12,7 +12,11 @@ export function portraitSVG(c, opts = {}) {
   const grey = Math.max(0, Math.min(1, (age - 42) / 25));
   const hair = mix(HAIR[L.hair % HAIR.length], "#c8c4bc", grey);
   const skin = SKIN[L.skin % SKIN.length];
-  const robe = opts.color || "#7a2a2a", trim = opts.color2 || "#d8b860";
+  // each person dresses a little differently: the house colour, dyed toward a cloth of their own
+  const hsh = ((c.id ?? 7) * 2654435761) >>> 0;
+  const CLOTH = ["#6a2a2a", "#2a4a6a", "#3a5a2a", "#5a3a6a", "#7a5a2a", "#2a2a2a", "#6a6a5a", "#8a3a1a"];
+  const robe = opts.color && !crown0(opts) ? mix(opts.color, CLOTH[hsh % CLOTH.length], 0.5) : opts.color || "#7a2a2a", trim = opts.color2 || "#d8b860";
+  const role = opts.role;
   const jaw = 30 * (L.jaw || 1);
   const fem = !!c.female;
   const child = age < 14;
@@ -29,7 +33,12 @@ export function portraitSVG(c, opts = {}) {
   // shoulders & robe
   s += `<path d="M8 140 Q12 104 40 98 L80 98 Q108 104 112 140 Z" fill="${robe}"/>`;
   s += `<path d="M40 98 L60 122 L80 98" fill="none" stroke="${trim}" stroke-width="4"/>`;
-  if (opts.armor) s += `<path d="M14 140 Q18 110 42 103 L78 103 Q102 110 106 140 Z" fill="#8a9098" opacity="0.85"/><path d="M42 103 L60 118 L78 103" fill="none" stroke="#c8ccd0" stroke-width="2"/>`;
+  // a fur collar for the well-to-do
+  if (((hsh >> 4) % 3 === 0 || crown0(opts)) && !child) s += `<path d="M30 102 Q44 96 50 104 Q60 110 70 104 Q76 96 90 102 Q84 112 70 110 Q60 116 50 110 Q36 112 30 102 Z" fill="${(hsh >> 6) % 2 ? "#e8e2d4" : "#6a4a2a"}"/>`;
+  // badges of office
+  if (role === "chancellor" || role === "steward") s += `<path d="M42 100 Q60 ${role === "chancellor" ? 128 : 120} 78 100" fill="none" stroke="#e0b440" stroke-width="2.4" stroke-dasharray="3 1.5"/>` + (role === "chancellor" ? `<circle cx="60" cy="126" r="4.5" fill="#e0b440" stroke="#8a6a20"/>` : `<path d="M58 118 L58 132 M58 128 L63 128 M58 124 L62 124" stroke="#c8a040" stroke-width="2.2" fill="none"/>`);
+  if (role === "chaplain") s += `<path d="M50 100 L48 140 M70 100 L72 140" stroke="#f0ead8" stroke-width="6"/><path d="M46 126 L50 126 M70 126 L74 126" stroke="#c8a040" stroke-width="1.6"/>`;
+  if (opts.armor || role === "marshal") s += `<path d="M14 140 Q18 110 42 103 L78 103 Q102 110 106 140 Z" fill="#8a9098" opacity="0.85"/><path d="M42 103 L60 118 L78 103" fill="none" stroke="#c8ccd0" stroke-width="2"/>`;
   // neck
   s += `<rect x="50" y="80" width="20" height="22" rx="6" fill="${shade(skin, 0.85)}"/>`;
   // head
@@ -67,6 +76,15 @@ export function portraitSVG(c, opts = {}) {
   // the doge's corno: a stiff cap of red brocade rising to a horn at the back, over a white coif
   else if (crown === "doge") s += `<path d="M34 34 Q34 22 44 18 Q56 13 70 9 Q78 6 82 10 Q86 22 86 34 Z" fill="#b8302a" stroke="#6a1a14" stroke-width="1.2"/><path d="M34 34 L86 34 L86 30 L34 30 Z" fill="#d8ac38"/><path d="M48 22 Q60 18 74 14" stroke="#e0b860" stroke-width="1.4" fill="none"/>`;
   else if (crown === "count") s += `<path d="M39 30 L39 23 L81 23 L81 30 Z" fill="#c09a48" stroke="#7a5a20" stroke-width="1"/>`;
+  if (!crown && !child && !dead) {
+    const hw = (hsh >> 9) % 6;
+    if (role === "spymaster") s += `<path d="M28 60 Q26 12 60 12 Q94 12 92 60 L86 62 Q86 26 60 24 Q34 26 34 62 Z" fill="${shade(robe, 0.55)}"/>`;
+    else if (role === "admiral") s += `<path d="M34 30 Q36 18 60 17 Q84 18 86 30 Z" fill="#1e3050"/><path d="M30 31 L90 31" stroke="#1e3050" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="22" r="2.2" fill="#e0b440"/>`;
+    else if (fem && hw === 1) s += `<path d="M30 56 Q28 14 60 14 Q92 14 90 56 L94 96 Q86 80 84 46 Q80 26 60 25 Q40 26 36 46 Q34 80 26 96 Z" fill="#ece6da" opacity="0.95"/>`;
+    else if (fem && hw === 2) s += `<path d="M38 27 Q60 20 82 27" stroke="#d8b050" stroke-width="2.4" fill="none"/><circle cx="60" cy="23" r="2" fill="#40a080"/>`;
+    else if (!fem && hw === 1) s += `<path d="M35 30 Q38 14 60 14 Q82 14 85 30 Q60 24 35 30 Z" fill="${shade(robe, 0.8)}"/><path d="M35 30 Q60 24 85 30" stroke="${shade(robe, 0.6)}" stroke-width="3" fill="none"/>`;
+    else if (!fem && hw === 2) s += `<path d="M32 32 Q34 12 62 12 Q90 14 88 30 Q100 34 98 48 Q94 36 84 34 Q60 26 32 32 Z" fill="${shade(CLOTH[(hsh >> 12) % CLOTH.length], 1.1)}"/>`;
+  }
   if (opts.wounded) s += `<path d="M70 40 L78 48" stroke="#8a2020" stroke-width="2"/><path d="M38 36 Q46 30 52 36" stroke="#e8e0d0" stroke-width="4" fill="none" opacity="0.8"/>`;
   s += `</g>`;
   if (dead) s += `<path d="M0 0 L120 140 M120 0 L0 140" stroke="#000" stroke-width="2" opacity="0.4"/>`;
@@ -74,6 +92,7 @@ export function portraitSVG(c, opts = {}) {
   return s;
 }
 
+function crown0(opts) { return !!opts.rank; }
 function hex(c) { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function toHex(r, g, b) { return "#" + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join(""); }
 function shade(c, f) { const [r, g, b] = hex(c); return toHex(r * f, g * f, b * f); }
