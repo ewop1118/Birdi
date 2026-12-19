@@ -579,6 +579,22 @@ export function buildTown(st, opts = {}) {
         // a low parapet and mooring bollards along the quay's edge
         m.box(tx(x) + dx * 0.46, 0, tx(y) + dy * 0.46, dx ? 0.08 : 1.0, 0.06, dy ? 0.08 : 1.0, STONE_D);
         if ((x + y) % 2) m.cyl(tx(x) + dx * 0.36 + dy * 0.2, 0, tx(y) + dy * 0.36 + dx * 0.2, 0.035, 0.08, STONE_D, 6);
+        // the life of the quay where nothing is built: cargo waiting, nets drying, rope coiled
+        if (!opts.lod && !st.b.some((b) => b.x === x && b.y === y && b.t !== "road")) {
+          const hq = (x * 73 + y * 151 + st.id * 17) % 7, qx = tx(x) + dx * 0.33, qz = tx(y) + dy * 0.33, ry = dx ? Math.PI / 2 : 0;
+          const sx = dy, sz = dx; // along the quay
+          if (hq === 0 || hq === 3) {
+            for (let k = 0; k < 3; k++) m.box(qx + sx * (k * 0.13 - 0.2), k === 2 ? 0.1 : 0, qz + sz * (k * 0.13 - 0.2) + (k === 2 ? 0 : 0), 0.11, 0.1, 0.11, k % 2 ? WOOD : WOOD_L, ry + k * 0.2);
+            for (let k = 0; k < 2; k++) m.cyl(qx + sx * (0.2 + k * 0.1), 0, qz + sz * (0.2 + k * 0.1), 0.045, 0.1, WOOD, 7);
+          } else if (hq === 1) {
+            for (const o of [-0.25, 0.25]) m.box(qx + sx * o, 0, qz + sz * o, 0.02, 0.16, 0.02, WOOD);
+            m.box(qx, 0.08, qz, dx ? 0.01 : 0.48, 0.09, dy ? 0.01 : 0.48, 0x3a4a3a);
+            m.cyl(qx - sx * 0.1 - dx * 0.12, 0, qz - sz * 0.1 - dy * 0.12, 0.06, 0.025, 0x8a7a50, 8);
+          } else if (hq === 5) {
+            m.box(qx, 0, qz, 0.3, 0.07, 0.2, WOOD_L, ry).cyl(qx + sx * 0.25, 0, qz + sz * 0.25, 0.05, 0.03, 0x8a7a50, 8);
+            m.box(qx - sx * 0.25, 0, qz - sz * 0.25, 0.12, 0.08, 0.12, 0xc8b088, ry);
+          }
+        }
       } else for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nx = x + dx, ny = y + dy, out = nx < 0 || ny < 0 || nx >= S || ny >= S;
         if (out || g.tiles[ny * S + nx] !== T_WATER) continue;
