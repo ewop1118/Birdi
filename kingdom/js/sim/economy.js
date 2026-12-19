@@ -88,8 +88,9 @@ export function canBuild(kid, st, t, x, y) {
   if (st.siege) return "Under siege";
   if (d.needsDeposit && !st.deposits.includes(d.needsDeposit)) return `Needs ${d.needsDeposit} in the province`;
   if (d.coast && !st.coastal) return "Needs a coast";
+  if (d.notVillage && st.type === "village") return "Towns and cities only";
   if (d.needs) for (const n of d.needs) if (!st.b.some((b) => b.t === n)) return `Needs ${BUILDINGS[n].name}`;
-  if (isPerimeter(t) || t === "keep" || t === "palace") {
+  if (isPerimeter(t) || t === "keep" || t === "palace" || t === "cathedral") {
     const ex = st.b.find((b) => b.t === t);
     if (ex && t !== "tower") return ex.prog ? "Already under construction" : ex.lvl >= d.max ? "Fully built" : "Upgrade it instead";
     if (t === "tower" && st.b.filter((b) => b.t === "tower").reduce((a, b) => a + b.lvl, 0) >= d.max) return "No room for more towers";
@@ -200,6 +201,13 @@ export function dailyEconomy() {
         if (isPlayer(st.owner) && b.t !== "road") G.s.year = { ...(G.s.year || {}), built: ((G.s.year || {}).built || 0) + 1 };
         if (isPlayer(st.owner) && b.t !== "road") emit("built", { sid: st.id, t: b.t });
         if (isPlayer(st.owner) && b.t !== "road") notify(`${BUILDINGS[b.t].icon} ${builtText(b.t, st, b.lvl, BUILDINGS[b.t].name)}`, "build", { sid: st.id });
+        if (b.t === "cathedral" && !b.upg) {
+          // years of work and a fortune in stone: the consecration is a day the realm remembers
+          k.legitimacy = Math.min(100, k.legitimacy + 8);
+          const rc = CH(k.ruler); if (rc) rc.renown = (rc.renown || 0) + 25;
+          chron(`The cathedral of ${st.name} is consecrated in ${k.name}. Bishops ride in from every see, the choir sings from dawn, and pilgrims fill the roads for a month.`, "build", [k.id]);
+          addMod(st, "trade", 0.25, 90, "Pilgrims at the new cathedral");
+        }
         if (b.t === "palace") { k.palaceBonus = true; chron(`A royal palace rises in ${st.name}. The court gathers in its great throne room.`, "build", [k.id]); }
       }
     }
@@ -249,7 +257,7 @@ export function monthlySettlements() {
     const cap = housing(st);
     let g = 0.006 + charterFx(st, "growth") + (st.happy - 50) / 6000 + lawVal(k, "growth") * 0.005 + modSum(st.mods, "growth");
     if (st.starving) g = -0.03;
-    if (st.plague) g -= 0.04 * (has(st, "church") ? 0.5 : 1);
+    if (st.plague) g -= 0.04 * (has(st, "church") || has(st, "cathedral") ? 0.5 : 1);
     if (st.siege) g -= 0.01;
     if (st.pop > cap) g = Math.min(g, -0.015);
     st.pop = Math.max(80, Math.round(st.pop * (1 + g)));
@@ -257,10 +265,10 @@ export function monthlySettlements() {
     if (st.plague) {
       st.plague--;
       if (!st.plague) { if (isPlayer(st.owner)) notify(`The plague has passed in ${st.name}. The bells ring again, and the shutters come down from the windows.`, "info"); }
-      else for (const nid of st.neighbors) { const n = ST(nid); if (!n.plague && rng.chance(has(n, "church") ? 0.08 : 0.18)) { n.plague = rng.int(2, 4); if (isPlayer(n.owner)) notify(`Plague has spread to ${n.name}!`, "bad", { sid: n.id }); } }
+      else for (const nid of st.neighbors) { const n = ST(nid); if (!n.plague && rng.chance(has(n, "cathedral") ? 0.04 : has(n, "church") ? 0.08 : 0.18)) { n.plague = rng.int(2, 4); if (isPlayer(n.owner)) notify(`Plague has spread to ${n.name}!`, "bad", { sid: n.id }); } }
     }
     // prosperity
-    const ptarget = 20 + st.happy * 0.35 + bcount(st, "market") * 6 + bcount(st, "guild") * 8 + bcount(st, "harbor") * 5 + (st.onRiver ? 4 : 0) - st.dev * 40 - (st.siege ? 20 : 0) - (st.blockaded ? 10 : 0);
+    const ptarget = 20 + st.happy * 0.35 + bcount(st, "market") * 6 + bcount(st, "guild") * 8 + bcount(st, "harbor") * 5 + bcount(st, "cathedral") * 4 + (st.onRiver ? 4 : 0) - st.dev * 40 - (st.siege ? 20 : 0) - (st.blockaded ? 10 : 0);
     st.prosperity = clamp(st.prosperity + clamp(ptarget - st.prosperity, -3, 2), 0, 100);
     st.dev = Math.max(0, st.dev - 0.06);
     // manpower
@@ -270,7 +278,7 @@ export function monthlySettlements() {
     // taxes and trade go to whoever controls the place
     const pf = 0.5 + st.prosperity / 100;
     let tax = st.pop * k.taxRate * 0.9 * pf * (1 + councilSkill(k, "steward") * 0.015) * (1 + modSum(st.mods, "tax") + modSum(k.mods, "tax") + charterFx(st, "tax"));
-    let trade = (st.pop / 100) * 2.2 * (1 + bcount(st, "market") * 0.25 + bcount(st, "guild") * 0.4) * pf;
+    let trade = (st.pop / 100) * 2.2 * (1 + bcount(st, "market") * 0.25 + bcount(st, "guild") * 0.4 + bcount(st, "cathedral") * BUILDINGS.cathedral.trade) * pf;
     let sea = st.coastal ? (st.pop / 100) * 1.2 * (1 + bcount(st, "harbor") * 1.4) * pf : 0;
     if (st.blockaded) sea = 0;
     if (st.pirateThreat) sea *= 0.5;

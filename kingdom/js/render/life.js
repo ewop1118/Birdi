@@ -468,7 +468,7 @@ export class Life {
       fields: doorsOf(["farm", "pasture", "mill"]).map((s) => ({ ...s, px: s.b.x + 0.3 + Math.random() * 0.4, pz: s.b.y + 0.3 + Math.random() * 0.4 })),
       shops: doorsOf(["blacksmith", "foundry", "armorer", "workshop", "lumber", "quarry", "mine", "shipyard", "docks", "stable"]),
       market: doorsOf(["market", "guild", "warehouse", "tavern"]),
-      church: doorsOf(["church"]),
+      church: doorsOf(["church", "cathedral"]),
       keep: doorsOf(["keep", "palace", "barracks"]),
       harbour: st.b.some((b) => !b.prog && ["harbor", "docks", "shipyard", "warehouse"].includes(b.t)),
     };

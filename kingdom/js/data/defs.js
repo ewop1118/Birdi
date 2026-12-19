@@ -42,6 +42,7 @@ export const BUILDINGS = {
   warehouse: { name: "Warehouse", cat: "Trade", icon: "📦", cost: { gold: 100, wood: 40 }, days: 7, max: 3, desc: "+600 storage per level for every good; stockpiles above the cap spoil.", storage: 600 },
   tavern: { name: "Tavern", cat: "Civic", icon: "🍺", cost: { gold: 90, wood: 25 }, days: 6, max: 2, desc: "+4 happiness per level, brings rumours (enemy movements) and lets you hire mercenaries here.", happy: 4, intel: 1 },
   church: { name: "Church", cat: "Civic", icon: "⛪", cost: { gold: 200, stone: 60, wood: 20 }, days: 16, max: 3, desc: "+5 happiness and +0.2 legitimacy a month per level; halves the spread of plague.", happy: 5, piety: 0.2 },
+  cathedral: { name: "Cathedral", cat: "Civic", icon: "⛪", cost: { gold: 1400, stone: 400, wood: 80, luxury: 15 }, days: 70, max: 1, size: 2, needs: ["church"], notVillage: true, desc: "A great church that takes years to raise: +10 happiness, +1 legitimacy a month, keeps plague out of the town half the time, and pilgrims bring trade. Needs a church; towns and cities only.", happy: 10, piety: 1, trade: 0.1 },
   guild: { name: "Trade district", cat: "Trade", icon: "🏦", cost: { gold: 400, stone: 40, wood: 40 }, days: 18, max: 2, desc: "Merchant guilds: +40% trade income and 1 luxury a day per level. Needs a market.", trade: 0.4, prod: { luxury: 1 }, needs: ["market"] },
   harbor: { name: "Harbour", cat: "Naval", icon: "⚓", cost: { gold: 300, wood: 60, stone: 40 }, days: 16, max: 3, desc: "Quays and cranes: +35% sea trade per level, ships resupply and repair here, and docked fleets defend the port.", seaTrade: 0.35, coast: true },
   docks: { name: "Docks", cat: "Naval", icon: "🛶", cost: { gold: 160, wood: 60 }, days: 10, max: 2, desc: "Builds longships and cogs, and 0.8 naval stores a day per level.", coast: true, prod: { naval: 0.8 }, unlocks: "smallships" },
@@ -54,7 +55,7 @@ export const BUILDINGS = {
   road: { name: "Road", cat: "Civic", icon: "🛣", cost: { gold: 10 }, days: 1, max: 1, desc: "Paved streets. Buildings must touch a road to work.", isRoad: true },
   bridge: { name: "Bridge", cat: "Civic", icon: "🌉", cost: { gold: 60, stone: 30, wood: 10 }, days: 6, max: 1, desc: "Carries a road over the river.", isRoad: true, river: true },
 };
-export const BUILD_ORDER = ["road", "bridge", "house", "farm", "mill", "pasture", "fishery", "lumber", "quarry", "mine", "blacksmith", "foundry", "armorer", "workshop", "market", "warehouse", "guild", "tavern", "church", "barracks", "range", "stable", "harbor", "docks", "shipyard", "walls", "tower", "gatehouse", "keep", "palace"];
+export const BUILD_ORDER = ["road", "bridge", "house", "farm", "mill", "pasture", "fishery", "lumber", "quarry", "mine", "blacksmith", "foundry", "armorer", "workshop", "market", "warehouse", "guild", "tavern", "church", "cathedral", "barracks", "range", "stable", "harbor", "docks", "shipyard", "walls", "tower", "gatehouse", "keep", "palace"];
 
 /* ---------------- Troops ----------------
    atk: melee, def: armour, hp, rng: ranged strength (0 = none), spd: map & field speed, chg: charge,

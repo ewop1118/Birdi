@@ -52,6 +52,7 @@ function aiBuild(k) {
     if (st.pop > 0.9 * (st.type === "city" ? 1800 + bcount(st, "house") * 140 : 450 + bcount(st, "house") * 140)) want.push("house");
     if (!has(st, "market") && st.type !== "castle") want.push("market");
     if (!has(st, "church") && st.pop > 900) want.push("church");
+    else if (has(st, "church") && !has(st, "cathedral") && st.type !== "village" && st.pop > 2200 && k.gold > 2600 && rng.chance(0.25)) want.push("cathedral");
     if (bcount(st, "walls") < (st.type === "city" ? 2 : 1) && (inWar(k.id) || rng.chance(0.3))) want.push("walls");
     if (!has(st, "barracks") && st.type !== "village") want.push("barracks");
     if (st.deposits.includes("iron") && !has(st, "mine")) want.push("mine");

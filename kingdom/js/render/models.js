@@ -443,6 +443,48 @@ const B = {
     for (let i = 0; i < 3; i++) win.quadV(x - 0.05 + i * 0.15, h * 0.35, z + w / 2 + 0.005, 0.05, 0.14, 0xffb060);
     win.addGeo(new THREE.CircleGeometry(0.06, 10).toNonIndexed(), 0xffb060, x + 0.08 + len / 2 + 0.005, h * 0.75, z, 1, 1, 1, 0, Math.PI / 2, 0);
   },
+  cathedral(m, win, glow, x, z, lvl, P, rng, s, extra) {
+    // a great church filling its two-by-two plot: a tall nave with lower aisles and flying
+    // buttresses, a transept, a round apse at the east end, twin towers at the west front with
+    // spires, a lantern spire over the crossing and a rose window over the doors
+    const roof = shade(P.pick(P.roof), 0.8), lead = 0x5a6470, ST1 = mixHex(STONE, 0xe8dcc0, 0.35), gold = 0xd8b030;
+    const L = 1.5, W = 0.46, H = 0.82, x0 = x - L / 2;
+    m.box(x, 0, z, L, H, W, ST1).gable(x, H, z, L + 0.04, 0.36, W + 0.06, lead);
+    for (const sd of [-1, 1]) {
+      // aisles with their lean-to roofs, and the buttresses leaping from them to the nave
+      m.box(x + 0.02, 0, z + sd * (W / 2 + 0.12), L - 0.16, 0.46, 0.24, ST1).box(x + 0.02, 0.46, z + sd * (W / 2 + 0.12), L - 0.12, 0.05, 0.28, lead);
+      for (let i = 0; i < 5; i++) {
+        const bx = x0 + 0.26 + i * 0.26;
+        m.box(bx, 0, z + sd * (W / 2 + 0.27), 0.06, 0.62, 0.07, STONE).cone(bx, 0.62, z + sd * (W / 2 + 0.27), 0.04, 0.12, STONE, 4, Math.PI / 4);
+        m.box(bx, 0.6, z + sd * (W / 2 + 0.13), 0.04, 0.035, 0.3, STONE, 0);
+        win.quadV(bx + 0.13, 0.48, z + sd * (W / 2 + 0.005), 0.06, 0.2, 0xffb060, sd < 0 ? Math.PI : 0);
+        win.quadV(bx + 0.13, 0.12, z + sd * (W / 2 + 0.24 + 0.005), 0.05, 0.2, 0xffb060, sd < 0 ? Math.PI : 0);
+      }
+    }
+    // the transept and its gables
+    m.box(x + 0.3, 0, z, 0.34, H * 0.92, W + 0.78, ST1).gable(x + 0.3, H * 0.92, z, 0.38, 0.32, W + 0.82, lead, Math.PI / 2);
+    for (const sd of [-1, 1]) win.addGeo(new THREE.CircleGeometry(0.075, 10).toNonIndexed(), 0xffb060, x + 0.3, H * 0.62, z + sd * ((W + 0.78) / 2 + 0.006), 1, 1, 1, 0, sd < 0 ? Math.PI : 0, 0);
+    // the apse
+    m.cyl(x + L / 2, 0, z, W / 2 + 0.02, H * 0.85, ST1, 10).cone(x + L / 2, H * 0.85, z, W / 2 + 0.05, 0.24, lead, 10);
+    // the lantern spire over the crossing
+    m.box(x + 0.3, H, z, 0.24, 0.34, 0.24, ST1).cone(x + 0.3, H + 0.34, z, 0.18, 0.7, lead, 8, Math.PI / 8);
+    m.box(x + 0.3, H + 1.02, z, 0.012, 0.12, 0.012, gold).box(x + 0.3, H + 1.09, z, 0.06, 0.012, 0.012, gold);
+    // the west front: twin towers, a great door and the rose window between them
+    const TH = H + 0.62;
+    for (const sd of [-1, 1]) {
+      const tz = z + sd * 0.24;
+      m.box(x0 - 0.04, 0, tz, 0.3, TH, 0.26, ST1).box(x0 - 0.04, TH, tz, 0.33, 0.05, 0.29, STONE);
+      m.cone(x0 - 0.04, TH + 0.05, tz, 0.17, 0.62, lead, 8, Math.PI / 8).box(x0 - 0.04, TH + 0.66, tz, 0.01, 0.07, 0.01, gold);
+      for (let f = 0; f < 3; f++) win.quadV(x0 - 0.195, 0.3 + f * 0.36, tz, 0.05, 0.16, 0xffb060, -Math.PI / 2);
+      for (const ox of [-0.13, 0.13]) for (const oz of [-0.11, 0.11]) m.cone(x0 - 0.04 + ox, TH + 0.05, tz + oz, 0.025, 0.12, STONE, 4, Math.PI / 4);
+    }
+    m.box(x0 - 0.16, 0, z, 0.06, 0.3, 0.16, DARK).gable(x0 - 0.16, 0.3, z, 0.1, 0.08, 0.2, STONE, Math.PI / 2);
+    win.addGeo(new THREE.CircleGeometry(0.1, 12).toNonIndexed(), 0xffb060, x0 - 0.002, H * 0.66, z, 1, 1, 1, 0, -Math.PI / 2, 0);
+    // the cathedral close: paving before the west door and a few graves along the south side
+    m.plane(x0 - 0.12, 0.008, z, 0.36, 0.9, PAVE);
+    if (!m.lod) for (let i = 0; i < 6; i++) m.box(x0 + 0.3 + i * 0.18, 0, z + W / 2 + 0.46 + (i % 2) * 0.06, 0.04, 0.07, 0.015, STONE_D);
+    extra.flags.push({ x: x0 - 0.04, y: TH + 0.75, z: z - 0.24, h: 0.15 });
+  },
   guild(m, win, glow, x, z, lvl, P, rng) {
     const h = 0.7 + lvl * 0.15;
     m.box(x, 0, z, 0.6, h, 0.5, P.pick(P.wall));
@@ -799,7 +841,7 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
   const seaSide = (x, y) => { for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (g.tiles[(y + dy) * S + (x + dx)] === T_WATER) return true; return false; };
   const district = (x, y, dc) => {
     if (near(["keep", "palace", "guild"], x, y, 1) || (capital && !opts.minor && dc < 3.3)) return "noble";
-    if (near(["church"], x, y, 1)) return "close";
+    if (near(["church", "cathedral"], x, y, 1)) return "close";
     if (seaSide(x, y) || near(["harbor", "docks", "shipyard", "warehouse", "fishery"], x, y, 1)) return "harbour";
     if (near(["blacksmith", "foundry", "armorer", "workshop", "lumber", "quarry", "mine"], x, y, 1)) return "craft";
     if (near(["barracks", "range", "stable"], x, y, 1)) return "garrison";

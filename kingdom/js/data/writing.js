@@ -23,6 +23,7 @@ export const BUILT = {
   market: [(n, l) => l > 1 ? `The market of ${n} is enlarged with a covered hall. Merchants from further afield now make the journey.` : `${n} has a market cross and a charter for a weekly market. The first stalls go up before dawn.`],
   warehouse: [(n) => `A great timber warehouse is finished at ${n}. Its clerks are already arguing over what goes on which floor.`],
   tavern: [(n) => `A new tavern opens its doors in ${n}. By nightfall it is full of drovers, soldiers and rumour.`],
+  cathedral: [(n) => `After years of dust and scaffolding the cathedral of ${n} stands finished: towers, spires and a rose window that burns red at sunset. Masons who started it as boys see it done as grey-beards.`],
   church: [(n, l) => l > 2 ? `The great church of ${n} is consecrated, its spire visible from three valleys. Pilgrims are already on the road.` : l > 1 ? `The church of ${n} is rebuilt in stone, with glass in its windows. The bishop comes to bless it.` : `A church is raised in ${n}. On the first Sunday the whole town crowds in, and the bell is rung until the ringers tire.`],
   guild: [(n) => `The guild halls of ${n} open around the market. Merchants in furs hold their first feast and drink to their monopolies.`],
   harbor: [(n) => `The new quays of ${n} are finished, with a crane that lifts a cart's load in one swing. Ships from distant ports can now tie up safely.`],

@@ -154,7 +154,7 @@ export function monthlyRealm() {
     if (over > 0) addMod(k, "tax", -0.12 * over, 31, "Over the demesne limit");
     // authority and legitimacy
     let piety = 0;
-    for (const st of ownedBy(k.id)) piety += bcount(st, "church") * BUILDINGS.church.piety;
+    for (const st of ownedBy(k.id)) piety += bcount(st, "church") * BUILDINGS.church.piety + bcount(st, "cathedral") * BUILDINGS.cathedral.piety;
     const lawP = LAWS.faith.opts[k.laws.faith].piety || 0;
     const capAuth = 60 + (k.palaceBonus ? 20 : 0) + (k.rank === "king" ? 10 : k.rank === "emperor" ? 20 : 0);
     k.authority = clamp(k.authority + (capAuth - k.authority) * 0.05 + skill(CH(k.ruler), "int") * 0.02, 0, 100);
