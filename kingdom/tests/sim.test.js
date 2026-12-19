@@ -77,8 +77,8 @@ function run(startType, seed, years) {
     const st = s.settlements.find((x) => x.owner === s.player.kid);
     if (st) {
       const foe = s.armies.find((a) => a.kingdom !== s.player.kid) || s.armies[0];
-      for (const id of ["famine", "host_sighted", "guild_charter", "fair_on_the_road", "charter_fair", "muster_day", "liberties_petition"]) {
-        const e = eventDef(id), ctx = { sid: st.id, aid: foe.id, n: 300, kid: foe.kingdom };
+      for (const id of ["famine", "host_sighted", "guild_charter", "fair_on_the_road", "charter_fair", "muster_day", "liberties_petition", "plot_uncovered"]) {
+        const e = eventDef(id), other = s.kingdoms.find((k) => k.alive && !k.pirate && k.id !== s.player.kid && k.id !== foe.kingdom), ctx = { sid: st.id, aid: foe.id, n: id === "plot_uncovered" ? other.id : 300, kid: foe.kingdom };
         const tx = e.text(ctx), ti = typeof e.title === "function" ? e.title(ctx) : e.title;
         let n = 0; for (const o of eventOptions(e, ctx)) { const out = o.fx(ctx); if (typeof out === "string" && out.length) n++; }
         try { e.when(); } catch (err) { ok(false, id + " when() threw " + err.message); }

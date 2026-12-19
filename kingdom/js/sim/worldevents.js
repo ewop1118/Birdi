@@ -108,6 +108,31 @@ registerEvents([
       { t: "We have enough enemies", tip: "+2 legitimacy (the chaplain approves).", fx: () => { legit(2); return "The marshal shrugs and refills his cup."; } },
     ],
   },
+  /* ---- a rival's intrigue turned up by your own people ---- */
+  {
+    id: "plot_uncovered", cat: "Diplomacy", icon: "🗡", title: (c) => `Forged Letters from ${kname(c.kid)}`,
+    when: () => {
+      const pk = G.s.player.kid, k = K(pk);
+      if (!G.rng.chance(0.25)) return null;
+      const r = (k.rivals || []).map(K).find((o) => o && o.alive);
+      if (!r) return null;
+      const n = living().find((o) => o.id !== pk && o.id !== r.id && !o.pirate && !(r.rivals || []).includes(o.id));
+      return n ? { kid: r.id, n: n.id } : null;
+    },
+    text: (c) => `Your spymaster lays a packet on the table: letters in your own hand, they claim, promising to seize the border towns of ${kname(c.n)}. You never wrote them. The seals are good forgeries, and the courier was paid in the coin of ${kname(c.kid)}.`,
+    options: (c) => [
+      { t: "Expose the plot before every court", tip: `+6 renown; ${kname(c.n)} thinks better of you (+10), and every realm thinks worse of ${kname(c.kid)} (−8).`, fx: () => {
+        renown(6); remK(c.n, G.s.player.kid, 10, "Warned us of a plot", 36);
+        for (const o of living()) if (o.id !== c.kid && !o.pirate) remK(o.id, c.kid, -8, "Caught forging letters", 36);
+        return `The forgeries are read aloud in three courts. ${kname(c.kid)}'s envoys find doors closing in their faces.`;
+      } },
+      { t: "Send the letters on, with a twist", tip: `Rewrite them to point at ${kname(c.kid)}: ${kname(c.n)} and ${kname(c.kid)} become sworn rivals; −2 legitimacy if it ever comes out (it will, in part).`, fx: () => {
+        makeRivals(c.n, c.kid, "Letters were found that each side swears it never wrote."); legit(-2);
+        return `Your clerks work by candlelight. A week later ${kname(c.n)} expels the envoys of ${kname(c.kid)}.`;
+      } },
+      { t: "Burn them quietly", tip: "Nothing changes; +2 authority for a steady hand.", fx: () => { auth(2); return "The letters curl in the brazier. Your spymaster looks disappointed."; } },
+    ],
+  },
   /* ---- the town charters at work ---- */
   {
     id: "charter_fair", cat: "Economy", icon: "⚖", title: (c) => `The Charter Fair of ${ST(c.sid).name}`,
