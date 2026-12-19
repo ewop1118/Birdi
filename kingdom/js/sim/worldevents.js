@@ -148,6 +148,31 @@ registerEvents([
     },
   },
   {
+    id: "cathedral_relic", cat: "Faith", icon: "✝", title: (c) => `A Relic for ${ST(c.sid).name}`,
+    when: () => { const st = mine().find((x) => has(x, "cathedral") && !x.relic && !x.siege && G.rng.chance(0.25)); return st ? { sid: st.id } : null; },
+    text: (c) => `A travelling friar comes to the new cathedral of ${ST(c.sid).name} with a reliquary of beaten silver: the finger-bone of a saint, he swears, carried out of the East. The chapter would give a great deal to enshrine it. The friar would take a great deal more.`,
+    options: (c) => {
+      const st = ST(c.sid);
+      return [
+        { t: "Buy it for the cathedral", tip: "−300 gold: legitimacy +6, and pilgrims bring the town +20% trade for a year.", ok: () => canPay(300), fx: () => { gold(-300); legit(6); st.relic = true; addMod(st, "trade", 0.2, 360, "Pilgrims to the relic"); return "The bone is set in a golden shrine behind the high altar. By Easter the inns are full of pilgrims."; } },
+        { t: "Have the bishop examine it first", tip: "Half the time it is true and the friar sells it for 120; otherwise the fraud is exposed (+3 renown).", fx: () => { if (G.rng.chance(0.5)) { if (!canPay(120)) return "The bishop pronounces it genuine, but the treasury cannot meet even the friar's lowered price. He takes it on to another town."; gold(-120); legit(4); st.relic = true; addMod(st, "trade", 0.12, 360, "Pilgrims to the relic"); return "The bishop pronounces it genuine and beats the friar down to a fair price. The shrine is consecrated at Whitsun."; } renown(3); return "The \"saint's finger\" turns out to be a pig's knuckle. The friar leaves town in the stocks, and the story is told in every tavern."; } },
+        { t: "Send him on his way", tip: "Nothing changes.", fx: () => "The friar shrugs and takes his silver box to the next town down the road." },
+      ];
+    },
+  },
+  {
+    id: "burgher_council", cat: "Economy", icon: "🏙", title: (c) => `The Burghers of ${ST(c.sid).name}`,
+    when: () => { const st = mine().find((x) => x.raisedDay != null && G.s.day - x.raisedDay < 200 && !x.burghers && !x.siege); return st ? { sid: st.id } : null; },
+    text: (c) => `Now that ${ST(c.sid).name} is a city, its richest merchants come to court in furred gowns. They ask for a city council of their own, to keep the peace and the streets and to set the market tolls. In return they offer a handsome gift.`,
+    options: (c) => {
+      const st = ST(c.sid), gift = Math.round(150 + st.pop / 12);
+      return [
+        { t: "Grant them a council", tip: `+${gift} gold; trade +10% and happiness +5 for two years; authority −4.`, fx: () => { st.burghers = "granted"; gold(gift, "Burghers' gift"); addMod(st, "trade", 0.1, 720, "A burghers' council"); addMod(st, "happy", 5, 720, "A burghers' council"); auth(-4); return `The council of ${st.name} sits for the first time under a painted ceiling, and the city's seal is cut in silver.`; } },
+        { t: "Keep the city under your reeve", tip: "Authority +3; the burghers sulk (happiness −6 for a year).", fx: () => { st.burghers = "refused"; auth(3); addMod(st, "happy", -6, 360, "No council for the burghers"); return "The merchants bow stiffly and go home. Your reeve keeps the keys of the city."; } },
+      ];
+    },
+  },
+  {
     id: "muster_day", cat: "Military", icon: "⚔", title: (c) => `Muster Day in ${ST(c.sid).name}`,
     when: () => { const st = mine().find((x) => x.charter === "muster" && !x.siege && G.rng.chance(0.35)); return st ? { sid: st.id } : null; },
     text: (c) => `By the muster rolls every household of ${ST(c.sid).name} sends a man to the meadow with his bill or bow. They stand in their ranks, more or less, and the sergeants await your word.`,
