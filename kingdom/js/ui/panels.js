@@ -442,6 +442,21 @@ function war(el) {
         h("div.small", {}, `War score ${Math.round(w.attackers.includes(k.id) ? w.score : -w.score)} · our weariness ${Math.round(k.exhaustion)}%`),
         btn("Negotiate", () => { sub.dip = enemy[0]; openPanel("diplomacy"); }, { cls: "small" })));
     }
+    // the wider picture: the strength of your neighbours, and the wars others are fighting
+    const mine = strength(k.id);
+    const near = living().filter((o) => o.id !== k.id && !o.pirate && borders(k.id, o.id)).sort((a, b) => strength(b.id) - strength(a.id));
+    if (near.length) el.appendChild(section("Your neighbours", h("table.tbl", {},
+      h("tr", {}, h("th", {}, "Realm"), h("th.r", {}, "Strength"), h("th.r", {}, "vs ours"), h("th.r", {}, "Opinion"), h("th", {})),
+      near.map((o) => {
+        const st = strength(o.id), ratio = st / Math.max(1, mine), r = relation(o.id, k.id);
+        return h("tr.click", { onclick: () => { sub.dip = o.id; openPanel("diplomacy"); } },
+          h("td", {}, o.name + ((k.rivals || []).includes(o.id) ? " ⚔" : "") + (k.allies.includes(o.id) ? " 🤝" : "")),
+          h("td.r", {}, num(st)), h("td.r" + (ratio > 1.4 ? ".bad" : ratio < 0.7 ? ".good" : ""), {}, `×${ratio.toFixed(1)}`),
+          h("td.r" + (r < -20 ? ".bad" : r > 20 ? ".good" : ""), {}, (r > 0 ? "+" : "") + r),
+          h("td.small.muted", {}, atWar(k.id, o.id) ? "at war" : r < -30 && ratio > 1 ? "a threat" : ""));
+      })), h("p.small.muted", {}, "Strength weighs field armies, garrisons, fleets and vassals. Click a realm to treat with it.")));
+    const abroad = G.s.wars.filter((w) => !w.attackers.includes(k.id) && !w.defenders.includes(k.id));
+    if (abroad.length) el.appendChild(section("Wars abroad", abroad.slice(0, 10).map((w) => h("div.small", {}, `⚔ ${w.name}: ${w.attackers.map(kname).join(", ")} against ${w.defenders.map(kname).join(", ")} · ${Math.abs(Math.round(w.score)) < 10 ? "evenly fought" : (w.score > 0 ? "the attackers lead" : "the defenders lead")}`))));
     const battles = G.s.battles.filter((b) => isPlayer(b.winner) || isPlayer(b.loser)).slice(-8).reverse();
     if (battles.length) el.appendChild(section("Recent battles", battles.map((b) => h("div.small", { style: { cursor: "pointer" }, onclick: () => hud().focus({ x: b.x, y: b.y }) }, `${shortDate(b.day)} · ${b.name}: ${isPlayer(b.winner) ? "victory" : "defeat"} (${num(b.dead)} fell)`))));
   } else if (t === "plan") planner(el, k);
