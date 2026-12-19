@@ -11,7 +11,8 @@ import { CV, caravanActions, doCaravanAction } from "../sim/caravans.js";
 import { activeQuests, questStep, questTarget, acceptQuest, abandonQuest, boardFor, makeQuest, rewardText, focusOf, canHandIn, questHandIn, MAX_QUESTS } from "../sim/quests.js";
 import { settlementActivities, tavernRumour, tavernRound, tavernDice, mercOffer, hireMercs, buyPrice, sellPrice, marketBuy, marketSell, marketTips, GEAR, gearCost, upgradeGear, FESTIVALS, holdFestival, audience, startTournament, TOURNEY_ROUNDS, tourneyRound, HUNTS, hunt, FISHING, fish, cooldown } from "../sim/activities.js";
 import { rulerArmy, rulerPos, myArmies, armyNear, provinceOf, controllerAt, realmHas } from "../sim/adventure.js";
-import { exploredShare, knownSettlement } from "../sim/explore.js";
+import { exploredShare, knownSettlement, isExplored } from "../sim/explore.js";
+const isExploredAt = (q) => isExplored(Math.floor(q.x), Math.floor(q.y));
 import { armySize, orderMove } from "../sim/military.js";
 import { dist } from "../core/util.js";
 import { h, btn, clear, num, section, tabs, toast, modal } from "./dom.js";
@@ -275,7 +276,19 @@ export function journalPanel(el, sub, rerender) {
   el.appendChild(tabs([["quests", "Quests"], ["legacy", "Legacy"], ["places", "Discoveries"], ["done", "Finished"], ["guide", "Guide"]], tab, (v) => { sub.journal = v; rerender(); }));
   if (tab === "quests") {
     const qs = activeQuests();
-    if (!qs.length) el.appendChild(h("p.muted", {}, "No quests. Visit a tavern (in a town's Things to do tab), listen to villagers, or help travellers on the road."));
+    if (!qs.length) {
+      el.appendChild(h("p.muted", {}, "No quests. Visit a tavern (in a town's Things to do tab), listen to villagers, or help travellers on the road."));
+      // somewhere to start: the nearest taverns where work is to be had, and travellers on the roads
+      const p = rulerPos(), from = p ? { x: p.x, y: p.y } : null;
+      const near = (a) => (from ? dist(a.x, a.y, from.x, from.y) : 0);
+      const taverns = G.s.settlements.filter((st) => knownSettlement(st) && st.b.some((b) => b.t === "tavern" && !b.prog) && !hostile(G.s.player.kid, ctrl(st))).sort((a, b) => near(a) - near(b)).slice(0, 5);
+      if (taverns.length) el.appendChild(section("Where work is to be found", h("div.col", {}, taverns.map((st) => h("div.row", { style: { alignItems: "center", gap: "8px" } },
+        h("span.grow", {}, `🍺 The tavern at ${st.name}`, h("span.small.muted", {}, ` · ${kname(ctrl(st))}${from ? ` · ${Math.round(near(st))} leagues` : ""}`)),
+        btn("Show", () => hud().focus({ sid: st.id }), { cls: "small" }),
+        btn("🧭 Travel there", () => travelTo({ x: st.x, y: st.y, label: st.name, sid: st.id }), { cls: "small gold" }))))));
+      const roads = (G.s.caravans || []).filter((c) => from && near(c) < 25).length, camps = (G.s.pois || []).filter((q) => (q.type === "bandits" || q.type === "den") && !q.cleared && isExploredAt(q) && from && near(q) < 25).length;
+      if (roads || camps) el.appendChild(h("p.small", {}, `Within a few days' ride: ${roads ? `${roads} caravan${roads > 1 ? "s" : ""} and peddler${roads > 1 ? "s" : ""} on the roads` : ""}${roads && camps ? ", " : ""}${camps ? `${camps} outlaw camp${camps > 1 ? "s" : ""}` : ""}. Click them on the map to deal with them.`));
+    }
     for (const q of qs) el.appendChild(h("div.qcard", {}, h("div.qt", {}, "📜 " + q.title), h("div", {}, "➤ " + questStep(q)), h("div.small.muted", {}, `From ${q.from} · reward ${rewardText(q.reward)} · ${q.deadline - G.s.day} days left`),
       h("div.row", {}, btn("Show on map", () => { const f = focusOf(q); if (f) hud().focus(f); }, { cls: "small" }), questTarget(q) ? btn("🧭 Travel there", () => { const t = questTarget(q); travelTo({ x: t.x, y: t.y, label: t.label, poi: t.poi, sid: t.sid }); }, { cls: "small gold" }) : null,
         btn("Abandon", () => { abandonQuest(q); rerender(); }, { cls: "small red" }))));
