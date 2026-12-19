@@ -146,10 +146,13 @@ export class BattleView {
     this.hAt = (x, z) => {
       let y = nz.fbm(x * 0.018, z * 0.018, 3) * 6 * this.hills;
       y *= Math.min(1, Math.abs(z) / 30 + 0.35); // flatter in the middle
-      if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 4) y -= 1.2;
+      // the river cuts its bed, except at the ford, where a gravel bar runs across just under the water
+      if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 4) y -= 1.2 - 0.62 * fordAt(z);
       return y;
     };
     const S = this.Q.shaderLow ? 3 : 2, gw = FIELD_W * 2.4, gd = FIELD_D * 2.4;
+    function fordAt(z) { return Math.max(0, Math.min(1, (6 - Math.abs(z)) / 2.5)); }
+    this.fordAt = fordAt;
     const geo = new THREE.PlaneGeometry(gw, gd, gw / S, gd / S);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position, col = [];
@@ -206,6 +209,21 @@ export class BattleView {
       const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.Float32BufferAttribute(rp, 3)); rg.setIndex(ind); rg.computeVertexNormals();
       // in winter the river is frozen over: pale, dull ice instead of running water
       this.scene.add(new THREE.Mesh(rg, new THREE.MeshStandardMaterial(winter ? { color: 0xb4c6d2, roughness: 0.35, metalness: 0.05, side: THREE.DoubleSide } : { color: 0x3a6e8a, roughness: 0.12, metalness: 0.25, side: THREE.DoubleSide })));
+      // the ford: shallows over pale gravel, a line of big stones to mark the way across, and the
+      // banks trodden down to it on either side
+      const fm = new Mesher(0);
+      {
+        // pale shallows over the gravel bar, following the river and tapering into deep water
+        const fp = [], fc = [], c1 = new THREE.Color(winter ? 0xc8d4dc : 0x6a9a9a), c2 = new THREE.Color(winter ? 0xb4c6d2 : 0x3a6e8a);
+        for (let z = -7; z <= 7.01; z += 0.5) { const cx = Math.sin(z * 0.04) * 8 + 25, w = 3.62; fp.push(cx - w, -0.535, z, cx + w, -0.535, z); const t = fordAt(z); const c = c2.clone().lerp(c1, t); fc.push(c.r, c.g, c.b, c.r, c.g, c.b); }
+        const ind = []; for (let k = 0; k < fp.length / 6 - 1; k++) { const a = k * 2; ind.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+        const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.Float32BufferAttribute(fp, 3)); sg.setAttribute("color", new THREE.Float32BufferAttribute(fc, 3)); sg.setIndex(ind); sg.computeVertexNormals();
+        this.scene.add(new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.2, metalness: 0.15, side: THREE.DoubleSide })));
+      }
+      for (let k = 0; k < 14; k++) { const zz = -4 + (k % 7) * 1.3 + Math.random() * 0.5, xx = 21.5 + (k < 7 ? 0 : 7) + Math.random() * 0.6 - 0.3; fm.sphere(xx, -0.5, zz, 0.35 + Math.random() * 0.25, 0x7a7468, 5, 0.6); }
+      for (let x2 = 21.8; x2 < 28.5; x2 += 0.9) fm.sphere(x2, -0.52, -1.6 + Math.sin(x2) * 0.3, 0.22, 0x8a8478, 5, 0.5);
+      const fg = new THREE.Mesh(fm.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }));
+      fg.receiveShadow = true; this.scene.add(fg);
     }
     // woods round the edges (and in the field when it is forest)
     const trees = [];
@@ -496,7 +514,7 @@ export class BattleView {
   }
   _ground(r) {
     let f = 1;
-    if (this.river && Math.abs(r.x - Math.sin(r.z * 0.04) * 8 - 25) < 4) f *= 0.4;
+    if (this.river && Math.abs(r.x - Math.sin(r.z * 0.04) * 8 - 25) < 4) f *= 0.4 + 0.35 * this.fordAt(r.z); // the ford is shallow
     return f;
   }
   _inGap(x) { return (this.gaps || []).some((g) => Math.abs(x - g.x) < g.w / 2 + 1); }
