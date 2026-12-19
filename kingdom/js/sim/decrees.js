@@ -11,7 +11,7 @@ export const DECREE_WAIT = 360;
 
 export const DECREES = {
   jubilee: { name: "Proclaim a jubilee", icon: "🎉", desc: "Feasts, alms and pardons in every town: +8 happiness for four months and +3 legitimacy.", cost: (k) => ({ gold: Math.round(150 + towns(k).length * 40) }),
-    fx: (k) => { addMod(k, "happy", 8, 120, "The jubilee"); k.legitimacy = Math.min(100, k.legitimacy + 3); return `A jubilee is proclaimed in ${k.name}. Debtors are pardoned, the poor are fed at the castle gates and every town drinks the ruler's health.`; } },
+    fx: (k) => { addMod(k, "happy", 8, 120, "The jubilee"); G.s.fests = G.s.fests || []; for (const st of towns(k)) G.s.fests.push({ sid: st.id, kind: "jubilee", name: "The Jubilee", icon: "🎉", rich: true, until: G.s.day + 5 }); k.legitimacy = Math.min(100, k.legitimacy + 3); return `A jubilee is proclaimed in ${k.name}. Debtors are pardoned, the poor are fed at the castle gates and every town drinks the ruler's health.`; } },
   ban: { name: "Call the ban", icon: "📯", desc: "Summon every man owed service: all towns refill their recruits at once, but the realm grumbles (−5 happiness for three months).", cost: () => ({ authority: 15 }),
     fx: (k) => { for (const st of towns(k)) st.manpower = Math.max(st.manpower, maxManpower(st)); addMod(k, "happy", -5, 90, "The ban was called"); return `The ban is cried in every market of ${k.name}: every man who owes service is to come armed to the muster.`; } },
   hue: { name: "Raise the hue and cry", icon: "⚖", desc: "Sheriffs and posses hunt down troublemakers: unrest −25 in every town, but the heavy hand costs authority.", cost: () => ({ authority: 10 }),
