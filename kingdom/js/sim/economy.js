@@ -255,7 +255,7 @@ export function monthlySettlements() {
     if (st.unrest >= 100 && !st.siege && !k.pirate) { st.unrest = 40; G.s.pendingRevolts = (G.s.pendingRevolts || []).concat(st.id); }
     // population
     const cap = housing(st);
-    let g = 0.006 + charterFx(st, "growth") + (st.happy - 50) / 6000 + lawVal(k, "growth") * 0.005 + modSum(st.mods, "growth");
+    let g = 0.006 + charterFx(st, "growth") + (st.happy - 50) / 6000 + lawVal(k, "growth") * 0.005 + modSum(st.mods, "growth") + modSum(k.mods, "growth");
     if (st.starving) g = -0.03;
     if (st.plague) g -= 0.04 * (has(st, "church") || has(st, "cathedral") ? 0.5 : 1);
     if (st.siege) g -= 0.01;

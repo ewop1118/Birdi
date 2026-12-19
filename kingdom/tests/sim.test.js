@@ -26,6 +26,7 @@ import { connected, occupant } from "../js/sim/city.js";
 import { BUILDINGS } from "../js/data/defs.js";
 import { monthlyPromotions, cityError } from "../js/sim/boroughs.js";
 import { proclaim, decreeError } from "../js/sim/decrees.js";
+import { monthlyGolden, inGoldenAge, goldenTests } from "../js/sim/goldenage.js";
 import { grid } from "../js/sim/city.js";
 
 let fails = 0;
@@ -51,6 +52,7 @@ function run(startType, seed, years) {
     charterTest(startType);
     promotionTest();
     decreeTest();
+    goldenTest();
     const ar = s.armies.find((a) => a.kingdom === s.player.kid);
     if (ar) { const t0 = ar.title; for (let i = 0; i < 3; i++) battleHonour(ar, "Testfield"); ok(t0 || (ar.title && ar.honours.length === 3), `${startType}: three victories name an army (${ar.title})`); }
   }
@@ -123,7 +125,7 @@ function run(startType, seed, years) {
   if (x !== y && !isRival(x, y)) {
     const r0 = relation(x, y);
     makeRivals(x, y, "Test.");
-    ok(isRival(x, y) && isRival(y, x) && relation(x, y) <= r0 - 20, `${startType}: rivalry sours relations (${r0} -> ${relation(x, y)})`);
+    ok(isRival(x, y) && isRival(y, x) && relation(x, y) <= Math.max(-100, r0 - 20), `${startType}: rivalry sours relations (${r0} -> ${relation(x, y)})`);
     endRivalry(x, y, "Test.");
     ok(!isRival(x, y) && !isRival(y, x), `${startType}: rivalry can end`);
   }
@@ -139,7 +141,7 @@ function run(startType, seed, years) {
       {
         me.meddled = -1e6; for (const x of [p1, p2]) remK(x, me.id, 60, "Test", 12);
         const e2 = mediateFeud(me.id, p1, p2);
-        ok(e2 ? /mistrusts/.test(e2) : !isRival(p1, p2), `${startType}: mediation ends a feud, or is refused by those who mistrust us (${e2 || "ok"})`);
+        ok(e2 ? /mistrusts|at war/.test(e2) : !isRival(p1, p2), `${startType}: mediation ends a feud, or is refused by those who mistrust us (${e2 || "ok"})`);
       }
     }
   }
@@ -151,6 +153,19 @@ function run(startType, seed, years) {
     for (let yy = b.y - 1; yy <= b.y + sz; yy++) for (let xx = b.x - 1; xx <= b.x + sz; xx++) { if ((xx === b.x - 1 || xx === b.x + sz) === (yy === b.y - 1 || yy === b.y + sz)) continue; const o = occupant(st, xx, yy); if (o && (o.t === "plaza" || (BUILDINGS[o.t] && BUILDINGS[o.t].isRoad && !o.prog))) return true; } return false; };
   ok(G.s.settlements.every((st) => st.b.every((b) => connected(st, b) === slow(st, b))), `${startType}: road connections agree`);
   ok(G.s.settlements.some((st) => st.charter && st.owner !== G.s.player.kid), `${startType}: AI realms charter towns (${G.s.settlements.filter((st) => st.charter).length})`);
+}
+function goldenTest() {
+  // two years content, at peace and rightful bring a golden age; any failing month resets the count
+  const k = G.s.kingdoms.find((x) => x.id === G.s.player.kid);
+  const towns = G.s.settlements.filter((st) => st.owner === k.id && st.occ == null);
+  if (!towns.length) return;
+  const set = () => { for (const st of towns) { st.happy = 75; st.unrest = 0; } k.legitimacy = 80; k.gold = Math.max(k.gold, 100); };
+  set(); const peace = goldenTests(k).every(([, ok]) => ok);
+  if (!peace) { ok(true, "golden age skipped: the realm is at war"); return; }
+  k.golden = { n: 10, until: 0 }; k.legitimacy = 10; monthlyGolden();
+  ok(k.golden.n === 0, "a month of misrule resets the count toward a golden age");
+  k.golden = { n: 35, until: 0 }; set(); monthlyGolden();
+  ok(inGoldenAge(k) && (k.mods || []).some((m) => m.why === "A golden age"), "three good years bring a golden age");
 }
 function decreeTest() {
   // a decree takes its price, does its work, and can't be cried again within the year

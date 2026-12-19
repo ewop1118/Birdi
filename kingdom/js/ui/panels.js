@@ -11,6 +11,7 @@ import { armySize, avgMorale, supplyStatus, power } from "../sim/military.js";
 import { fleetSize, capacity, loaded, fleetPower } from "../sim/naval.js";
 import { relation, relationReasons, strength, evalAlliance, evalTrade, evalNap, evalVassalize, evalTribute, evalMarriage, makeAlliance, breakAlliance, makeTrade, makeNap, sendGift, makeVassal, demandTribute, arrangeMarriage, eligible, GOALS, goalText, warError, declareWar, evalPeace, makePeace, whitePeace, termsCost, settlementValue, borders } from "../sim/diplomacy.js";
 import { ethosOf } from "../sim/identity.js";
+import { inGoldenAge, goldenTests, GOLDEN_NEED } from "../sim/goldenage.js";
 import { DECREES, decreeError, proclaim, decreeCostText } from "../sim/decrees.js";
 import { CHARTERS } from "../sim/charters.js";
 import { MEDIATE_COST, STIR_COST, mediateError, mediateFeud, stirError, stirFeud, stirChance } from "../sim/intrigue.js";
@@ -78,6 +79,14 @@ function realm(el) {
   const taxOut = h("b", {}, Math.round(k.taxRate * 100) + "%");
   el.appendChild(section("Taxation", h("div.row", {}, h("span", {}, "Tax rate"), h("div.grow", {}, slider(0, 35, 1, Math.round(k.taxRate * 100), (v) => { setTax(k, v / 100); taxOut.textContent = v + "%"; })), taxOut),
     h("p.small.muted", {}, "Higher taxes fill the treasury but lower happiness; unhappy towns grow restless and may revolt.")));
+  // the golden age: a goal to steer toward, or the good years themselves
+  {
+    const g = k.golden || { n: 0 };
+    if (inGoldenAge(k)) el.appendChild(section("✨ " + g.name.replace(/^the /, "The "), h("p.small", {}, `Trade +15%, taxes +10%, faster growth and +4 happiness in every town for another ${Math.ceil((g.until - G.s.day) / 360)} years.`)));
+    else el.appendChild(section("Towards a golden age", h("p.small.muted", {}, `Keep the realm content, at peace and rightfully ruled for ${GOLDEN_NEED} months together and it enters a golden age of ten years: more trade, taxes, growth and happiness.`),
+      h("div.row", {}, h("span.small", { style: { width: "130px", flex: "none" } }, `${g.n || 0} of ${GOLDEN_NEED} months`), h("div.grow", {}, bar(g.n || 0, GOLDEN_NEED))),
+      h("div.small", {}, goldenTests(k).map(([t, ok]) => h("span.chip" + (ok ? "" : ".bad"), {}, `${ok ? "✓" : "✗"} ${t}`)))));
+  }
   // royal decrees: realm-wide acts with a price and a year's wait
   el.appendChild(section("Royal decrees", h("p.small.muted", {}, "Acts of the crown that reach every town at once. Each has a price, and the same decree can't be cried again for a year."),
     h("div.col", {}, Object.entries(DECREES).map(([id, d]) => {
