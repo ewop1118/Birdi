@@ -2,7 +2,7 @@
    panel. Each costs something real (gold, authority or goodwill), lasts a season or so, and the same
    decree can't be cried again for a year. They are the ruler's levers for a crisis: a jubilee to
    win back a sullen realm, the ban to refill the levies before a war, the hue and cry to put down
-   unrest, corvée labour to hurry the works, and clipped coin when the treasury is empty. */
+   unrest, corvée labour to hurry the works, the granaries opened in a famine, and clipped coin when the treasury is empty. */
 import { G, PC, chron, notify, isPlayer, emit } from "./state.js";
 import { addMod, expense, income } from "./economy.js";
 import { maxManpower } from "./economy.js";
@@ -20,8 +20,25 @@ export const DECREES = {
     fx: (k) => { addMod(k, "build", 0.5, 120, "Corvée labour"); addMod(k, "happy", -4, 120, "Corvée labour"); return `Corvée labour is ordered in ${k.name}. Every village sends its men with picks and barrows to the lord's works.`; } },
   clip: { name: "Clip the coinage", icon: "🪙", desc: "Mint lighter coin: an immediate windfall, but trade suffers for a year (−15%) and legitimacy falls by 6.", cost: () => ({ legitimacy: 6 }),
     fx: (k) => { const g = Math.round(200 + towns(k).reduce((a, st) => a + st.pop, 0) * 0.04); income(k, "Clipped coin", g); addMod(k, "trade", -0.15, 360, "Clipped coin"); return `The mint at ${k.name} strikes a lighter penny: ${g} gold for the treasury, and merchants who bite every coin twice.`; } },
+  dole: { name: "Open the royal granaries", icon: "🌾", desc: "Grain is carted from the towns with full barns to those going hungry, until each has a month's bread; the fed towns are grateful (+6 happiness for two months).", cost: (k) => ({ gold: Math.round(60 + towns(k).length * 15) }),
+    need: (k) => (hungry(k).length ? null : "No town is short of bread"),
+    fx: (k) => {
+      const short = hungry(k), give = towns(k).filter((st) => !short.includes(st)).sort((a, b) => spare(b) - spare(a));
+      let moved = 0, fed = 0;
+      for (const st of short) {
+        let want = Math.max(0, need(st) * 30 - (st.stock.food || 0));
+        for (const src of give) { if (want <= 0) break; const t = Math.min(want, spare(src)); if (t <= 0) continue; src.stock.food -= t; st.stock.food = (st.stock.food || 0) + t; want -= t; moved += t; }
+        if (want <= 0) { fed++; st.starving = false; addMod(st, "happy", 6, 60, "Royal grain"); }
+      }
+      return moved > 0 ? `The royal granaries of ${k.name} are opened: ${Math.round(moved)} measures of grain go by cart to the hungry, and ${fed} of ${short.length} towns are fed for a month.` : `The granaries of ${k.name} are opened, but they stand empty: no town has bread to spare.`;
+    } },
 };
 
+// a town short of bread: starving, or with less than ten days' food in its barns
+const need = (st) => st.foodNeed || (st.pop / 100) * 0.85; // before its first day a town's need is estimated
+const hungry = (k) => towns(k).filter((st) => need(st) > 0 && (st.starving || (st.stock.food || 0) < need(st) * 10));
+// what a town can give and still keep two months' bread for itself
+const spare = (st) => Math.max(0, (st.stock.food || 0) - need(st) * 60);
 const towns = (k) => G.s.settlements.filter((st) => st.owner === k.id && st.occ == null);
 
 export function decreeCostText(k, id) {
@@ -39,6 +56,7 @@ export function decreeError(k, id) {
   if (c.authority && k.authority < c.authority + 5) return `Needs ${c.authority + 5} authority`;
   if (c.legitimacy && k.legitimacy < c.legitimacy + 10) return `Needs ${c.legitimacy + 10} legitimacy`;
   if (!towns(k).length) return "You hold no towns";
+  if (d.need) { const n = d.need(k); if (n) return n; }
   return null;
 }
 export function proclaim(k, id) {

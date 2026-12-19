@@ -180,6 +180,13 @@ function decreeTest() {
   ok(proclaim(k, "ban") == null && town.manpower > 0 && k.authority < a0, "calling the ban refills the levies for authority");
   town.unrest = 50; proclaim(k, "hue");
   ok(town.unrest <= 25, "the hue and cry puts down unrest");
+  const mine = G.s.settlements.filter((st) => st.owner === k.id && st.occ == null);
+  if (mine.length > 1) {
+    for (const st of mine) { st.foodNeed = st.foodNeed || 5; st.stock.food = st.foodNeed * 200; }
+    ok(decreeError(k, "dole") != null, "the granaries stay shut while nobody is hungry");
+    mine[0].stock.food = 0; mine[0].starving = true;
+    ok(proclaim(k, "dole") == null && mine[0].stock.food >= mine[0].foodNeed * 30 - 1e-6 && !mine[0].starving, "opening the granaries feeds a hungry town from the full ones");
+  }
   const gc = k.gold; proclaim(k, "clip");
   ok(k.gold > gc && (k.mods || []).some((m) => m.key === "trade" && m.v < 0), "clipped coin fills the treasury and hurts trade");
 }

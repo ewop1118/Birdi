@@ -34,11 +34,12 @@ export function monthlyAI() {
     aiWar(k);
     aiPeace(k);
     aiCharters(k, G.rng);
-    // decrees in a crisis: the hue and cry when towns seethe, the ban when war comes
+    // decrees in a crisis: the hue and cry when towns seethe, the ban when war comes, grain in a famine
     if (G.rng.chance(0.15)) {
       const mineT = G.s.settlements.filter((st) => st.owner === k.id && st.occ == null);
       if (mineT.some((st) => st.unrest > 60)) proclaim(k, "hue");
       else if (inWar(k.id) && mineT.reduce((a, st) => a + st.manpower, 0) < mineT.length * 40) proclaim(k, "ban");
+      else if (mineT.some((st) => st.starving)) proclaim(k, "dole");
     }
   }
   monthlyRivals();
