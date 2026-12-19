@@ -191,7 +191,7 @@ export function dailyEconomy() {
     for (const b of st.b) {
       if (!b.prog) continue;
       if (sieged) continue;
-      let speed = 1 + charterFx(st, "build");
+      let speed = 1 + charterFx(st, "build") + modSum(K(st.owner).mods, "build");
       if (st.stock.tools > 0.3) { take("tools", 0.15); speed += 0.35; }
       b.prog = Math.max(0, b.prog - speed);
       if (!b.prog) {

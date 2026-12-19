@@ -25,6 +25,7 @@ import { relation, remK } from "../js/sim/diplomacy.js";
 import { connected, occupant } from "../js/sim/city.js";
 import { BUILDINGS } from "../js/data/defs.js";
 import { monthlyPromotions, cityError } from "../js/sim/boroughs.js";
+import { proclaim, decreeError } from "../js/sim/decrees.js";
 import { grid } from "../js/sim/city.js";
 
 let fails = 0;
@@ -49,6 +50,7 @@ function run(startType, seed, years) {
     recruit(s.player.kid, st, "levy", 30);
     charterTest(startType);
     promotionTest();
+    decreeTest();
     const ar = s.armies.find((a) => a.kingdom === s.player.kid);
     if (ar) { const t0 = ar.title; for (let i = 0; i < 3; i++) battleHonour(ar, "Testfield"); ok(t0 || (ar.title && ar.honours.length === 3), `${startType}: three victories name an army (${ar.title})`); }
   }
@@ -149,6 +151,22 @@ function run(startType, seed, years) {
     for (let yy = b.y - 1; yy <= b.y + sz; yy++) for (let xx = b.x - 1; xx <= b.x + sz; xx++) { if ((xx === b.x - 1 || xx === b.x + sz) === (yy === b.y - 1 || yy === b.y + sz)) continue; const o = occupant(st, xx, yy); if (o && (o.t === "plaza" || (BUILDINGS[o.t] && BUILDINGS[o.t].isRoad && !o.prog))) return true; } return false; };
   ok(G.s.settlements.every((st) => st.b.every((b) => connected(st, b) === slow(st, b))), `${startType}: road connections agree`);
   ok(G.s.settlements.some((st) => st.charter && st.owner !== G.s.player.kid), `${startType}: AI realms charter towns (${G.s.settlements.filter((st) => st.charter).length})`);
+}
+function decreeTest() {
+  // a decree takes its price, does its work, and can't be cried again within the year
+  const k = G.s.kingdoms.find((x) => x.id === G.s.player.kid);
+  const town = G.s.settlements.find((st) => st.owner === k.id && st.occ == null);
+  if (!town) return;
+  k.gold += 3000; k.authority = 80; k.legitimacy = 80;
+  const g0 = k.gold;
+  ok(proclaim(k, "jubilee") == null && k.gold < g0 && (k.mods || []).some((m) => m.why === "The jubilee"), "a jubilee costs gold and gladdens the realm");
+  ok(decreeError(k, "jubilee") != null, "the same decree waits a year");
+  town.manpower = 0; const a0 = k.authority;
+  ok(proclaim(k, "ban") == null && town.manpower > 0 && k.authority < a0, "calling the ban refills the levies for authority");
+  town.unrest = 50; proclaim(k, "hue");
+  ok(town.unrest <= 25, "the hue and cry puts down unrest");
+  const gc = k.gold; proclaim(k, "clip");
+  ok(k.gold > gc && (k.mods || []).some((m) => m.key === "trade" && m.v < 0), "clipped coin fills the treasury and hurts trade");
 }
 function promotionTest() {
   // a big, rich, content village becomes a city, keeping its plan and every building in place

@@ -11,6 +11,7 @@ import { armySize, avgMorale, supplyStatus, power } from "../sim/military.js";
 import { fleetSize, capacity, loaded, fleetPower } from "../sim/naval.js";
 import { relation, relationReasons, strength, evalAlliance, evalTrade, evalNap, evalVassalize, evalTribute, evalMarriage, makeAlliance, breakAlliance, makeTrade, makeNap, sendGift, makeVassal, demandTribute, arrangeMarriage, eligible, GOALS, goalText, warError, declareWar, evalPeace, makePeace, whitePeace, termsCost, settlementValue, borders } from "../sim/diplomacy.js";
 import { ethosOf } from "../sim/identity.js";
+import { DECREES, decreeError, proclaim, decreeCostText } from "../sim/decrees.js";
 import { CHARTERS } from "../sim/charters.js";
 import { MEDIATE_COST, STIR_COST, mediateError, mediateFeud, stirError, stirFeud, stirChance } from "../sim/intrigue.js";
 import { bestTerms } from "../sim/ai.js";
@@ -77,6 +78,14 @@ function realm(el) {
   const taxOut = h("b", {}, Math.round(k.taxRate * 100) + "%");
   el.appendChild(section("Taxation", h("div.row", {}, h("span", {}, "Tax rate"), h("div.grow", {}, slider(0, 35, 1, Math.round(k.taxRate * 100), (v) => { setTax(k, v / 100); taxOut.textContent = v + "%"; })), taxOut),
     h("p.small.muted", {}, "Higher taxes fill the treasury but lower happiness; unhappy towns grow restless and may revolt.")));
+  // royal decrees: realm-wide acts with a price and a year's wait
+  el.appendChild(section("Royal decrees", h("p.small.muted", {}, "Acts of the crown that reach every town at once. Each has a price, and the same decree can't be cried again for a year."),
+    h("div.col", {}, Object.entries(DECREES).map(([id, d]) => {
+      const e = decreeError(k, id);
+      return h("div.row", { style: { alignItems: "center", gap: "8px", marginBottom: "4px" } },
+        btn(`${d.icon} ${d.name}`, act(() => proclaim(k, id)), { cls: "small", disabled: e || false, tip: d.desc }),
+        h("span.small" + (e ? ".muted" : ""), { style: { flex: "1" } }, e ? e : `${d.desc} Costs ${decreeCostText(k, id)}.`));
+    }))));
   // laws, the bill before the council, and the record of legislation
   el.appendChild(lawsSection(k, { portrait, rerender }));
   // council

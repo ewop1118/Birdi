@@ -4,6 +4,7 @@
    that suit their temperament and strength, seek allies and trade, offer or demand peace. Every few
    days their generals pick targets: intercept invaders, besiege the nearest enemy town, or ship an
    army across the sea, land it on a beach and lay siege. Admirals blockade enemy ports. */
+import { proclaim } from "./decrees.js";
 import { BUILDINGS, UNITS, SHIPS } from "../data/defs.js";
 import { clamp, dist } from "../core/util.js";
 import { G, K, ST, CH, AR, FL, ctrl, hostile, atWar, warBetween, enemiesOf, isPlayer, chron, notify, living, ownedBy, heldBy, kArmies, kFleets, inWar, emit } from "./state.js";
@@ -33,6 +34,12 @@ export function monthlyAI() {
     aiWar(k);
     aiPeace(k);
     aiCharters(k, G.rng);
+    // decrees in a crisis: the hue and cry when towns seethe, the ban when war comes
+    if (G.rng.chance(0.15)) {
+      const mineT = G.s.settlements.filter((st) => st.owner === k.id && st.occ == null);
+      if (mineT.some((st) => st.unrest > 60)) proclaim(k, "hue");
+      else if (inWar(k.id) && mineT.reduce((a, st) => a + st.manpower, 0) < mineT.length * 40) proclaim(k, "ban");
+    }
   }
   monthlyRivals();
   monthlyWorld();
