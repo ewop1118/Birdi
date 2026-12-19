@@ -144,6 +144,7 @@ export class World3D {
     this.ringMat = new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, opacity: 0.7, depthWrite: false, depthTest: false });
     this.pathMat = new THREE.LineDashedMaterial({ color: 0xffe9a0, dashSize: 0.4, gapSize: 0.25, transparent: true, opacity: 0.9, depthTest: false });
     this.smokeTex = makeSmokeTexture();
+    this.poolMat = new THREE.MeshBasicMaterial({ map: this.smokeTex, color: 0xff8a34, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: true });
   }
   flagMaterial(kid, kind = "banner") {
     const key = kid + kind;
@@ -727,6 +728,16 @@ export class World3D {
     }
     if (t.win) inner.add(new THREE.Mesh(t.win, this.winMat));
     if (t.glow) inner.add(new THREE.Mesh(t.glow, this.glowMat));
+    // by night each street lamp throws a warm pool of light on the cobbles, and the square glows
+    if (t.lamps && t.lamps.length && g) {
+      const pos = [], uv = [], add = (x, z, r) => { pos.push(x - r, 0.03, z - r, x - r, 0.03, z + r, x + r, 0.03, z - r, x + r, 0.03, z - r, x - r, 0.03, z + r, x + r, 0.03, z + r); uv.push(0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1); };
+      for (let i = 0; i < t.lamps.length; i += 2) add(t.lamps[i], t.lamps[i + 1], 0.55);
+      add(g.cx - g.size / 2 + 0.5, g.cy - g.size / 2 + 0.5, 1.6);
+      const bg = new THREE.BufferGeometry();
+      bg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      bg.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+      const pm = new THREE.Mesh(bg, this.poolMat); pm.renderOrder = 2; inner.add(pm);
+    }
     if (t.scaf) { const m = new THREE.Mesh(t.scaf, this.scafMat); m.castShadow = true; inner.add(m); }
     grp.userData.mills = [];
     for (const ml of t.mills) {
@@ -1146,6 +1157,7 @@ export class World3D {
     // windows glow at night
     const glow = clamp(night * 1.4 + dusk * 0.4, 0, 1);
     this.winMat.color.setRGB(0.23 + glow * 0.9, 0.16 + glow * 0.62, 0.1 + glow * 0.25);
+    if (this.poolMat) { this.poolMat.opacity = Math.max(0, night * 1.2 - 0.2) * 0.42; this.poolMat.visible = this.poolMat.opacity > 0.01; }
     this.renderer.toneMappingExposure = 1.05 + night * 0.25 + golden * 0.04;
     this.weather.update(dt, wt, new THREE.Vector3(this.cam.x, 0, this.cam.z), (s.weather.intensity || 0.8) * (this.cam.dist < 80 ? 1 : 0.3), s.weather.wind || 0);
     this.comet.update(!!(s.comet && s.comet.until > s.day), night, this.time, this.camera);

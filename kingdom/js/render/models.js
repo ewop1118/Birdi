@@ -565,6 +565,7 @@ const B = {
       const lx = x + (k % 4 ? 0.43 : -0.43), lz = z + 0.43;
       m.box(lx, 0, lz, 0.025, 0.3, 0.025, DARK).box(lx, 0.29, lz, 0.05, 0.012, 0.05, DARK);
       win.box(lx, 0.25, lz, 0.04, 0.045, 0.04, 0xffc070);
+      if (extra.lamps) extra.lamps.push(lx, lz);
     } else if (extra.kind === "village" && Math.abs(k) % 5 === 1) {
       // a fingerpost where the lane leaves the green
       m.box(x + 0.4, 0, z + 0.4, 0.02, 0.22, 0.02, WOOD).box(x + 0.4, 0.17, z + 0.4, 0.14, 0.03, 0.008, WOOD_L, 0.6).box(x + 0.4, 0.12, z + 0.4, 0.12, 0.03, 0.008, WOOD_L, -0.5);
@@ -613,7 +614,7 @@ export function buildTown(st, opts = {}) {
   const P = palette(st.culture, rng);
   const L = opts.lod ? 1 : 0;
   const m = new Mesher(L), win = new Mesher(L), glow = new Mesher(L), scaf = new Mesher(L);
-  const extra = { mills: [], flags: [], moor: [], wx: 0, wz: 0, city: opts.city, riverAxis: g.riverAxis, kind: st.type };
+  const extra = { mills: [], flags: [], moor: [], lamps: opts.lod ? null : [], wx: 0, wz: 0, city: opts.city, riverAxis: g.riverAxis, kind: st.type };
   if (g.waterDir) { extra.wx = g.waterDir === "E" ? 1 : g.waterDir === "W" ? -1 : 0; extra.wz = g.waterDir === "S" ? 1 : g.waterDir === "N" ? -1 : 0; }
   const half = g.size / 2;
   const tx = (x) => x - half + 0.5;
