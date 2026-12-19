@@ -171,6 +171,7 @@ function ringWalls(m, win, st, g, ring, P, rng, walls, towers, gate) {
    the next, its course wandering a little either side so the lanes bend, widen and narrow */
 function streets(m, st, g, tx, city) {
   const S = g.size, half = S / 2, at = new Uint8Array(S * S);
+  const open = st.type !== "castle" && !st.b.some((b) => b.t === "walls");
   for (const b of st.b) if (b.x >= 0 && !b.prog && (b.t === "road" || b.t === "bridge") && b.x < S && b.y < S) at[b.y * S + b.x] = b.t === "road" ? 1 : 2;
   const ph = (st.id * 0.37) % 6.283;
   const node = (x, y) => at[y * S + x] === 2 ? [tx(x), tx(y)] : [tx(x) + 0.15 * Math.sin(0.83 * y + 0.4 * x + ph), tx(y) + 0.15 * Math.sin(0.79 * x + 0.45 * y + ph * 1.7)];
@@ -207,7 +208,27 @@ function streets(m, st, g, tx, city) {
     // a street at the edge of the plan runs on out to meet the road beyond
     if (at[y * S + x] === 1) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx, ny = y + dy;
-      if (nx < 0 || ny < 0 || nx >= S || ny >= S) ribbon(a, [tx(x) + dx * 0.55, tx(y) + dy * 0.55], w, 0);
+      if (nx < 0 || ny < 0 || nx >= S || ny >= S) {
+        ribbon(a, [tx(x) + dx * 0.55, tx(y) + dy * 0.55], w, 0);
+      }
+    }
+    // where a lane runs out of an unwalled place: a pair of gateposts and a board with its name
+    if (open && !m.lod && at[y * S + x] === 1 && Math.hypot(x - g.cx, y - g.cy) > 2.5) {
+      const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < S && ny < S && (at[ny * S + nx] || (nx === g.cx && ny === g.cy)); });
+      if (nb.length === 1) {
+        const dx = -nb[0][0], dy = -nb[0][1];
+        if (Math.hypot(x + dx - g.cx, y + dy - g.cy) > Math.hypot(x - g.cx, y - g.cy)) {
+          const ex = a[0] + dx * 0.3, ez = a[1] + dy * 0.3, px = dy, pz = dx, hw = w / 2 + 0.06;
+          for (const sd of [-1, 1]) {
+            const qx = ex + px * hw * sd, qz = ez + pz * hw * sd;
+            m.box(qx, 0, qz, 0.08, 0.05, 0.08, STONE_D).box(qx, 0.05, qz, 0.05, 0.3, 0.05, 0x4a3420).cone(qx, 0.35, qz, 0.04, 0.05, 0x3a2a18, 4);
+          }
+          m.box(ex, 0.3, ez, px ? w + 0.2 : 0.04, 0.035, pz ? w + 0.2 : 0.04, 0x4a3420);
+          // the name board hangs from the beam on two short chains
+          m.box(ex, 0.19, ez, px ? 0.22 : 0.015, 0.08, pz ? 0.22 : 0.015, 0xe0cc9a);
+          for (const sd of [-1, 1]) m.box(ex + px * 0.08 * sd, 0.27, ez + pz * 0.08 * sd, 0.006, 0.04, 0.006, DARK);
+        }
+      }
     }
   }
   void half;
