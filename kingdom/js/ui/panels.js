@@ -11,6 +11,7 @@ import { armySize, avgMorale, supplyStatus, power } from "../sim/military.js";
 import { fleetSize, capacity, loaded, fleetPower } from "../sim/naval.js";
 import { relation, relationReasons, strength, evalAlliance, evalTrade, evalNap, evalVassalize, evalTribute, evalMarriage, makeAlliance, breakAlliance, makeTrade, makeNap, sendGift, makeVassal, demandTribute, arrangeMarriage, eligible, GOALS, goalText, warError, declareWar, evalPeace, makePeace, whitePeace, termsCost, settlementValue, borders } from "../sim/diplomacy.js";
 import { ethosOf } from "../sim/identity.js";
+import { CHARTERS } from "../sim/charters.js";
 import { MEDIATE_COST, STIR_COST, mediateError, mediateFeud, stirError, stirFeud, stirChance } from "../sim/intrigue.js";
 import { bestTerms } from "../sim/ai.js";
 import { brief, createCampaign, cancelCampaign, beachesNear } from "../sim/campaign.js";
@@ -179,8 +180,22 @@ export function charSheet(c) {
 function economy(el) {
   const k = PK();
   const t = sub.econ || "ledger";
-  el.appendChild(tabs([["ledger", "Ledger"], ["goods", "Goods & Policies"], ["routes", "Trade Routes"], ["loans", "Loans"]], t, (v) => { sub.econ = v; render(); }));
-  if (t === "ledger") {
+  el.appendChild(tabs([["ledger", "Ledger"], ["towns", "Towns"], ["goods", "Goods & Policies"], ["routes", "Trade Routes"], ["loans", "Loans"]], t, (v) => { sub.econ = v; render(); }));
+  if (t === "towns") {
+    // every town at a glance: what it yields, how it fares, and the charter it holds
+    const towns = ownedBy(k.id).slice().sort((a, b) => (b.income.tax + b.income.trade) - (a.income.tax + a.income.trade));
+    const ch = (st) => (st.charter ? `${CHARTERS[st.charter].icon} ${CHARTERS[st.charter].name}` : "—");
+    el.append(h("p.small", {}, "Click a town to go there. Charters are sealed from the town's own inspector (Overview, Town charter)."),
+      h("table.tbl", {}, h("tr", {}, h("th", {}, "Town"), h("th.r", {}, "People"), h("th.r", {}, "Prosp."), h("th.r", {}, "Happy"), h("th.r", {}, "Unrest"), h("th.r", {}, "Food"), h("th.r", {}, "🪙/mo"), h("th", {}, "Charter")),
+        towns.map((st) => h("tr.click", { onclick: () => hud().focus({ sid: st.id }) },
+          h("td", {}, (k.capital === st.id ? "♛ " : "") + st.name + (st.siege ? " ⚔" : "") + (st.plague ? " ☠" : "")),
+          h("td.r", {}, num(st.pop)), h("td.r", {}, Math.round(st.prosperity)),
+          h("td.r" + (st.happy < 35 ? ".bad" : st.happy > 65 ? ".good" : ""), {}, Math.round(st.happy)),
+          h("td.r" + (st.unrest > 30 ? ".bad" : ""), {}, Math.round(st.unrest) + "%"),
+          h("td.r" + (st.starving ? ".bad" : ""), {}, st.foodNeed ? Math.round(st.stock.food / st.foodNeed) + "d" : "—"),
+          h("td.r", {}, num(st.income.tax + st.income.trade)),
+          h("td.small", {}, ch(st))))));
+  } else if (t === "ledger") {
     const last = k.ledger[k.ledger.length - 1];
     const inc = last ? last.inc : k.month.inc, exp = last ? last.exp : k.month.exp;
     const ti = Object.values(inc).reduce((a, b) => a + b, 0), te = Object.values(exp).reduce((a, b) => a + b, 0);
