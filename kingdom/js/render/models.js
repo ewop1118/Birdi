@@ -176,6 +176,8 @@ function streets(m, st, g, tx, city) {
   const node = (x, y) => at[y * S + x] === 2 ? [tx(x), tx(y)] : [tx(x) + 0.15 * Math.sin(0.83 * y + 0.4 * x + ph), tx(y) + 0.15 * Math.sin(0.79 * x + 0.45 * y + ph * 1.7)];
   const wide = (x, y) => (city ? 0.56 : 0.44) + 0.1 * Math.sin(x * 1.9 + y * 2.3 + ph);
   const col = city ? mixHex(PAVE, DIRT, 0.25) : 0x9a8a6a;
+  const gutter = city ? mixHex(col, STONE_D, 0.45) : mixHex(col, 0x6a5a40, 0.45);
+  const patch = city ? mixHex(col, 0xb0a894, 0.35) : mixHex(col, 0x7a8a4a, 0.4);
   const ribbon = (a, b, w, bend) => {
     const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
     if (len < 0.01) return;
@@ -183,7 +185,11 @@ function streets(m, st, g, tx, city) {
     const nx = -dz / len, nz = dx / len, mx = (a[0] + b[0]) / 2 + nx * bend, mz = (a[1] + b[1]) / 2 + nz * bend;
     for (const [p, q] of [[a, [mx, mz]], [[mx, mz], b]]) {
       const ex = q[0] - p[0], ez = q[1] - p[1], l2 = Math.hypot(ex, ez);
-      m.plane((p[0] + q[0]) / 2, 0.012, (p[1] + q[1]) / 2, l2 + 0.04, w, col, Math.atan2(-ez, ex));
+      const ry = Math.atan2(-ez, ex), cx = (p[0] + q[0]) / 2, cz = (p[1] + q[1]) / 2;
+      m.plane(cx, 0.012, cz, l2 + 0.04, w, col, ry);
+      // a city street has a gutter down its crown; a lane, the two ruts of the carts
+      if (city) m.plane(cx, 0.0135, cz, l2 + 0.02, 0.05, gutter, ry);
+      else for (const sd of [-0.11, 0.11]) m.plane(cx - Math.sin(ry) * sd, 0.0135, cz - Math.cos(ry) * sd, l2, 0.035, gutter, ry);
     }
     m.cyl(mx, 0, mz, w / 2, 0.0125, col, 8);
   };
@@ -191,6 +197,9 @@ function streets(m, st, g, tx, city) {
     if (!at[y * S + x]) continue;
     const a = node(x, y), w = wide(x, y);
     if (at[y * S + x] === 1) m.cyl(a[0], 0, a[1], w / 2, 0.0125, col, 8);
+    // mended setts in a street, a tuft of grass in a lane
+    const hsh = Math.sin(x * 12.9898 + y * 78.233 + ph) * 43758.5453 % 1;
+    if (at[y * S + x] === 1 && Math.abs(hsh) < 0.22) m.cyl(a[0] + hsh * 0.6, 0, a[1] - hsh * 0.5, 0.1 + Math.abs(hsh) * 0.3, 0.013, patch, 7);
     for (const [dx, dy] of [[1, 0], [0, 1]]) {
       const nx = x + dx, ny = y + dy;
       if (nx < S && ny < S && at[ny * S + nx]) ribbon(a, node(nx, ny), (w + wide(nx, ny)) / 2, 0.07 * Math.sin(x * 2.1 + y * 1.3 + ph));
@@ -876,7 +885,7 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
     const ry = facing(x, y);
     const nearF = dc / R;
     const denseD = dist === "home" || dist === "market" || dist === "noble" || dist === "harbour";
-    let p = (city ? 1.05 : castle ? 0.68 : village ? 0.95 : 0.7) * crowd * (1.3 - nearF * (village ? 0.9 : 0.5)) * (capital ? 1.2 : 1);
+    let p = (city ? 1.05 : castle ? 0.8 : village ? 0.95 : 0.7) * crowd * (1.3 - nearF * (village ? 0.9 : 0.5)) * (capital ? 1.2 : 1);
     if (ring && ins < 0) p *= walls ? 0.45 : 0.6;
     if (dist === "farm") p *= village ? (dc < R * 0.6 ? 1.3 : 0.6) : 0.35; else if (dist === "close" || dist === "garrison") p *= 0.3; else if (dist === "craft") p *= 0.7;
     if (houses < maxHouses && fr.next() < p) {
@@ -934,6 +943,8 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
     // a yard or two for drilling, not a ring of straw men round the whole town
     if ((dist === "garrison" || (trade === "military" && fr.chance(0.15))) && drills < (city ? 3 : 2)) { drills++; drillYard(m, fr, cx, cz, P); continue; }
     if (dist === "noble" || (capital && dc < 4.5 && fr.chance(0.4))) { courtGarden(m, fr, cx, cz, season, flowers); continue; }
+    // the bailey of a castle: stores, the farrier's forge, the stable and the wains of the household
+    if (castle && ins > 0 && fr.chance(0.45)) { bailey(m, win, fr, cx, cz, ry, P); continue; }
     if (trade === "fishing" && (shore(x, y) || fr.chance(0.35))) { fishingYard(m, fr, cx, cz, extra); continue; }
     if (dist === "harbour") { if (seaSide(x, y) && !village && fr.chance(0.5)) quayCrane(m, fr, cx, cz, x, y, g, S); else tradeYard(m, fr, cx, cz, stalls); continue; }
     if (trade === "mining" && fr.chance(0.45)) { miningYard(m, fr, cx, cz); continue; }
@@ -1072,6 +1083,46 @@ function miningYard(m, fr, x, z) {
   m.box(x + 0.15, 0.02, z + 0.12, 0.12, 0.07, 0.16, 0x4a4038, ry).sphere(x + 0.15, 0.09, z + 0.12, 0.05, 0x7a6a5a, 4, 0.6);
   if (fr.chance(0.6)) m.box(x - 0.2, 0, z + 0.2, 0.24, 0.13, 0.18, WOOD).box(x - 0.2, 0.13, z + 0.2, 0.28, 0.03, 0.22, 0x5a5048);
   else for (let k = 0; k < 4; k++) m.box(x - 0.25 + k * 0.03, 0.02 + (k % 2) * 0.03, z + 0.22, 0.3, 0.025, 0.025, WOOD_L, Math.PI / 2 * (k % 2));
+}
+function bailey(m, win, fr, x, z, ry, P) {
+  const rot = (ox, oz) => [Math.cos(ry) * ox + Math.sin(ry) * oz, -Math.sin(ry) * ox + Math.cos(ry) * oz];
+  const r = fr.next();
+  if (r < 0.3) {
+    // a lean-to store against the curtain: barrels, sacks and a stack of casks
+    const [sx, sz] = rot(0, -0.22);
+    m.box(x + sx, 0, z + sz, 0.6, 0.16, 0.24, mixHex(STONE, P.pick(P.wall), 0.4), ry).box(x + sx, 0.16, z + sz, 0.66, 0.03, 0.3, P.pick(P.roof), ry);
+    for (let k = 0; k < 4; k++) { const [bx, bz] = rot(-0.24 + k * 0.13, 0.1 + fr.range(-0.03, 0.03)); m.cyl(x + bx, 0, z + bz, 0.045, 0.1, WOOD, 7); }
+    const [cx2, cz2] = rot(0.2, 0.28); m.box(x + cx2, 0, z + cz2, 0.12, 0.05, 0.08, 0xc8b088, fr.next());
+  } else if (r < 0.55) {
+    // the farrier's forge: an open shed, the hearth glowing, the anvil before it
+    const [fx, fz] = rot(-0.1, 0);
+    for (const [ox, oz] of [[-0.18, -0.14], [0.18, -0.14], [-0.18, 0.14], [0.18, 0.14]]) { const [px, pz] = rot(ox - 0.1, oz); m.box(x + px, 0, z + pz, 0.025, 0.2, 0.025, WOOD); }
+    m.gable(x + fx, 0.2, z + fz, 0.44, 0.1, 0.36, P.pick(P.roof), ry);
+    const [hx, hz] = rot(-0.2, -0.06); m.box(x + hx, 0, z + hz, 0.14, 0.07, 0.12, STONE_D, ry);
+    win.box(x + hx, 0.07, z + hz, 0.08, 0.008, 0.07, 0xff8a30, ry);
+    const [ax, az] = rot(0.02, 0.06); m.box(x + ax, 0, z + az, 0.04, 0.05, 0.03, WOOD, ry).box(x + ax, 0.05, z + az, 0.07, 0.02, 0.03, 0x5a5e66, ry);
+    const [tx2, tz2] = rot(0.3, 0.2); m.box(x + tx2, 0, z + tz2, 0.2, 0.04, 0.06, WOOD_L, ry).box(x + tx2, 0.04, z + tz2, 0.18, 0.004, 0.04, 0x3a5a70, ry);
+  } else if (r < 0.78) {
+    // a stable range with horses at the rail
+    const [sx, sz] = rot(0, -0.18);
+    m.box(x + sx, 0, z + sz, 0.7, 0.18, 0.26, WOOD_L, ry).gable(x + sx, 0.18, z + sz, 0.74, 0.1, 0.32, THATCH, ry);
+    for (let k = 0; k < 3; k++) { const [dx, dz] = rot(-0.22 + k * 0.22, -0.045); m.box(x + dx, 0.02, z + dz, 0.12, 0.12, 0.01, DARK, ry); }
+    const [rx, rz] = rot(0, 0.18); m.box(x + rx, 0.08, z + rz, 0.6, 0.015, 0.015, WOOD, ry);
+    for (let k = 0; k < 2; k++) {
+      const [hx, hz] = rot(-0.15 + k * 0.3, 0.27), c = fr.pick([0x5a3a22, 0x2a2018, 0x8a6a4a, 0xd8d0c0]);
+      m.box(x + hx, 0.06, z + hz, 0.05, 0.06, 0.14, c, ry);
+      for (const [lx, lz] of [[-0.018, -0.05], [0.018, -0.05], [-0.018, 0.05], [0.018, 0.05]]) { const [qx, qz] = rot(-0.15 + k * 0.3 + lx, 0.27 + lz); m.box(x + qx, 0, z + qz, 0.014, 0.06, 0.014, c, ry); }
+      const [nx, nz] = rot(-0.15 + k * 0.3, 0.27 - 0.09); m.box(x + nx, 0.1, z + nz, 0.035, 0.07, 0.05, c, ry);
+    }
+  } else {
+    // a hay wain and the household's carts
+    for (let k = 0; k < 2; k++) {
+      const [cx2, cz2] = rot(-0.2 + k * 0.38, fr.range(-0.12, 0.12)), a = ry + fr.range(-0.4, 0.4);
+      m.box(x + cx2, 0.04, z + cz2, 0.26, 0.05, 0.15, WOOD_L, a).cyl(x + cx2, 0, z + cz2, 0.045, 0.02, WOOD, 6);
+      if (!k) m.box(x + cx2, 0.09, z + cz2, 0.24, 0.08, 0.14, THATCH, a);
+      else for (let j = 0; j < 3; j++) m.cyl(x + cx2 - 0.06 + j * 0.06, 0.09, z + cz2, 0.035, 0.08, WOOD, 6);
+    }
+  }
 }
 function drillYard(m, fr, x, z, P) {
   // straw men on posts, an archery butt, a weapon rack and a soldier's tent
