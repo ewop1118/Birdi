@@ -3,7 +3,7 @@
    simulation runs years of history without errors while staying sane. Run: node kingdom/tests/sim.test.js */
 import { newGame } from "../js/sim/newgame.js";
 import { tick, resolvePendingBattle } from "../js/sim/sim.js";
-import { G } from "../js/sim/state.js";
+import { G, K as K0 } from "../js/sim/state.js";
 import { resolveEvent, eventDef, eventOptions } from "../js/sim/events.js";
 import { poiActions, doPoiAction, bandOf } from "../js/sim/poi.js";
 import { makeQuest, acceptQuest, activeQuests } from "../js/sim/quests.js";
@@ -24,6 +24,8 @@ import { ETHOS, ensureIdentity, makeRivals, endRivalry, isRival, monthlyWorld } 
 import { relation, remK } from "../js/sim/diplomacy.js";
 import { connected, occupant } from "../js/sim/city.js";
 import { BUILDINGS } from "../js/data/defs.js";
+import { monthlyPromotions, cityError } from "../js/sim/boroughs.js";
+import { grid } from "../js/sim/city.js";
 
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; console.error("FAIL:", m); } else console.log("ok -", m); };
@@ -46,6 +48,7 @@ function run(startType, seed, years) {
     if (spot) startBuild(s.player.kid, st, "farm", spot.x, spot.y);
     recruit(s.player.kid, st, "levy", 30);
     charterTest(startType);
+    promotionTest();
     const ar = s.armies.find((a) => a.kingdom === s.player.kid);
     if (ar) { const t0 = ar.title; for (let i = 0; i < 3; i++) battleHonour(ar, "Testfield"); ok(t0 || (ar.title && ar.honours.length === 3), `${startType}: three victories name an army (${ar.title})`); }
   }
@@ -146,6 +149,17 @@ function run(startType, seed, years) {
     for (let yy = b.y - 1; yy <= b.y + sz; yy++) for (let xx = b.x - 1; xx <= b.x + sz; xx++) { if ((xx === b.x - 1 || xx === b.x + sz) === (yy === b.y - 1 || yy === b.y + sz)) continue; const o = occupant(st, xx, yy); if (o && (o.t === "plaza" || (BUILDINGS[o.t] && BUILDINGS[o.t].isRoad && !o.prog))) return true; } return false; };
   ok(G.s.settlements.every((st) => st.b.every((b) => connected(st, b) === slow(st, b))), `${startType}: road connections agree`);
   ok(G.s.settlements.some((st) => st.charter && st.owner !== G.s.player.kid), `${startType}: AI realms charter towns (${G.s.settlements.filter((st) => st.charter).length})`);
+}
+function promotionTest() {
+  // a big, rich, content village becomes a city, keeping its plan and every building in place
+  const v = G.s.settlements.find((st) => st.type !== "city" && st.occ == null && !st.siege);
+  if (!v) return;
+  ok(cityError(v) != null, "a small town is not yet ready to be a city");
+  Object.assign(v, { pop: 2600, prosperity: 70, happy: 70 }); v.stock.food = 5000; K0(v.owner).lastRaised = -1e9;
+  for (const t of ["market", "church"]) if (!v.b.some((b) => b.t === t)) { const sp = autoSpot(v, t); if (sp) v.b.push({ t, x: sp.x, y: sp.y, lvl: 1, prog: 0 }); }
+  const size0 = grid(v).size, spots = v.b.map((b) => b.t + b.x + "," + b.y).join("|"), was = v.type;
+  monthlyPromotions();
+  ok(v.type === "city" && grid(v).size === size0 && v.b.filter((b) => b.t !== "walls").map((b) => b.t + b.x + "," + b.y).join("|") === spots.split("|").filter((x) => !x.startsWith("walls")).join("|"), `a ${was} grown large is raised to a city, its plan unchanged`);
 }
 function charterTest(startType) {
   // a town charter costs gold, changes the town and can't be swapped straight back

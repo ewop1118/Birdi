@@ -23,6 +23,7 @@ import { dailyCaravans } from "./caravans.js";
 import { dailySpectacles, monthlySpectacles } from "./spectacles.js";
 import { monthlyBynames } from "./bynames.js";
 import { monthlyFeats } from "./feats.js";
+import { monthlyPromotions } from "./boroughs.js";
 import { dailyQuests } from "./quests.js";
 import { dailyEncounters } from "./encounters.js";
 import "./worldevents.js";
@@ -133,6 +134,7 @@ export function tick() {
 function monthly() {
   const s = G.s;
   monthlySettlements();
+  monthlyPromotions();
   monthlyPrices();
   monthlyPolicies();
   monthlyRoutes();

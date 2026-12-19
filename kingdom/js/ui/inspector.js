@@ -5,13 +5,14 @@ import { describeTown, rumours } from "./describe.js";
 import { G, K, ST, CH, AR, FL, PK, ctrl, isPlayer, hostile, kname, cname, atWar } from "../sim/state.js";
 import { BUILDINGS, BUILD_ORDER, UNITS, UNIT_ORDER, SHIPS, SHIP_ORDER, SIEGE_ENGINES, RES, RES_INFO } from "../data/defs.js";
 import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, garrisonSize, sellGoods, buyGoods, maxManpower } from "../sim/economy.js";
-import { autoSpot, housing, storage, wallLevel, garrisonCap, unlocks } from "../sim/city.js";
+import { autoSpot, housing, storage, wallLevel, garrisonCap, unlocks, has } from "../sim/city.js";
 import { armySize, recruit, recruitError, recruitDays, raiseArmy, garrisonArmy, splitArmy, mergeArmies, disband, orderMove, avgMorale, supplyStatus, estimate, sendScouts, armySpeed, UNIT_ICON } from "../sim/military.js";
 import { fleetSize, capacity, loaded, orderShip, shipError, orderSail, landError, landArmy, embarkError, embark, scuttle, fleetPower } from "../sim/naval.js";
 import { siegeOf, siegeSummary, orderEngine, assaultError, assault, offerTerms, defenders, TERMS, termsChance, ransomOf, sallyError, orderSally, setRation, buyOffPrice, buyOff } from "../sim/siege.js";
 import { courtiers } from "../sim/chars.js";
 import { grantLand, setGovernor, revokeLand } from "../sim/realm.js";
 import { CHARTERS, charterError, charterCost, sealCharter } from "../sim/charters.js";
+import { CITY_POP, CITY_PROSPERITY } from "../sim/boroughs.js";
 import { h, btn, clear, num, bar, stat, section, tabs, toast, modal, confirmBox, select } from "./dom.js";
 import { armsURL } from "./heraldry.js";
 import { compText } from "./hud.js";
@@ -94,6 +95,7 @@ function settlement(st) {
       mine ? section("Garrison", unitsTable(st.garrison)) : null,
       mine && st.queue.length ? section("In training", h("div.small", {}, st.queue.map((q) => `${q.n} ${UNITS[q.u].name} (${q.days}d)`).join(" · "))) : null,
       own ? section("Lordship", lordship(st)) : null,
+      own && st.type !== "city" ? cityPath(st) : null,
       own ? section("Town charter", charterBox(st)) : st.charter && seen ? h("div.small", { style: { marginTop: "6px" } }, `${CHARTERS[st.charter].icon} ${CHARTERS[st.charter].name}`) : null,
       mine ? section("Goods in store", h("div.small", {}, RES.filter((r) => st.stock[r] >= 1).map((r) => h("span.chip", { tip: RES_INFO[r].name }, `${RES_INFO[r].icon} ${num(st.stock[r])}`)), h("div.muted", {}, `Storage ${num(storage(st))}`))) : null,
       section("Buildings", h("div.small", {}, summarizeBuildings(st))));
@@ -113,6 +115,14 @@ function summarizeBuildings(st) {
   const c = {};
   for (const b of st.b) if (b.t !== "road") { const key = b.t; c[key] = c[key] || { n: 0, lvl: 0, prog: 0 }; c[key].n++; c[key].lvl = Math.max(c[key].lvl, b.lvl); if (b.prog) c[key].prog++; }
   return Object.entries(c).map(([t, v]) => h("span.chip", { tip: BUILDINGS[t].desc }, `${BUILDINGS[t].icon} ${BUILDINGS[t].name}${v.n > 1 ? " ×" + v.n : ""}${v.lvl > 1 ? " " + "I".repeat(v.lvl) : ""}${v.prog ? " 🔨" : ""}`));
+}
+/* how near a town is to being raised to a city, which happens by itself when it gets there */
+function cityPath(st) {
+  const p = Math.min(1, st.pop / CITY_POP), q = Math.min(1, (st.prosperity || 0) / CITY_PROSPERITY);
+  return h("div.small", { style: { marginTop: "6px" }, title: "A town with a market and a church that reaches both marks, and is fed and content, is raised to a city (a realm can raise one every two years): more housing, storage, garrison and trade. Its streets stay as they are." },
+    h("div.muted", {}, "🏙 Growing towards a city" + (has(st, "market") ? "" : " · needs a market") + (has(st, "church") || has(st, "cathedral") ? "" : " · needs a church")),
+    h("div.row", {}, h("span", { style: { width: "130px", flex: "none" } }, `People ${Math.round(st.pop)}/${CITY_POP}`), h("div.grow", {}, bar(p, 1))),
+    h("div.row", {}, h("span", { style: { width: "130px", flex: "none" } }, `Prosperity ${Math.round(st.prosperity || 0)}/${CITY_PROSPERITY}`), h("div.grow", {}, bar(q, 1))));
 }
 function charterBox(st) {
   const c = st.charter && CHARTERS[st.charter];
