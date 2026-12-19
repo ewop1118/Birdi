@@ -249,7 +249,7 @@ function supply(a) {
     if (isPlayer(a.kingdom) && G.s.day % 7 === 0) notify(`${a.name} is starving! Men are deserting.`, "bad", { army: a.id });
   } else {
     const pay = k.gold >= 0 ? 1 : 0.3;
-    a.morale = clamp(a.morale + (base * pay - a.morale) * 0.05, 0.05, 1.2);
+    a.morale = clamp(a.morale + (base * pay + (a.title ? 0.08 : 0) - a.morale) * 0.05, 0.05, 1.2);
   }
   const p = provinceAt(a.x, a.y);
   if (p >= 0) {
@@ -457,7 +457,7 @@ export function afterBattle(winnersOrA, losersOrB, r, where, siegeName = null) {
   const lost = (o) => Object.values(o).reduce((x, y) => x + y, 0);
   for (const a of W1) { a.morale = Math.min(1.2, a.morale + 0.1); addXp(a.units, 0.06); }
   for (const a of L1) {
-    a.morale = 0.25; addXp(a.units, 0.03);
+    a.morale = a.title ? 0.38 : 0.25; addXp(a.units, 0.03);
     // retreat towards home
     const home = G.s.settlements.filter((o) => ctrl(o) === a.kingdom && !o.siege).sort((x, y) => dist(x.x, x.y, a.x, a.y) - dist(y.x, y.y, a.x, a.y))[0];
     if (home && a.fleet == null) orderMove(a, home.x, home.y, { type: "station", sid: home.id });
@@ -476,6 +476,7 @@ export function afterBattle(winnersOrA, losersOrB, r, where, siegeName = null) {
   const wsz = W1.reduce((x, a) => x + armySize(a), 0);
   const total = lost(wl) + lost(ll);
   const placeName = siegeName || nearName(where);
+  if (wk != null && lk != null) for (const a of W1) if (armySize(a)) battleHonour(a, placeName);
   if (wk != null && lk != null) {
     const war = warBetween(wk, lk);
     if (war) addScore(war, wk, clamp(lost(ll) / 60 + 2, 2, 25));
@@ -491,6 +492,21 @@ export function afterBattle(winnersOrA, losersOrB, r, where, siegeName = null) {
     if (s.battles.length > 80) s.battles.shift();
   }
   emit("battle", { where, r });
+}
+/* Battle honours: an army remembers where it won, and after three victories the soldiers give it a
+   name of their own, which steadies it (it rallies faster and breaks less badly) */
+const EPITHETS = ["the Iron Host", "the Unbroken", "the Old Guard", "the Red Company", "the Lions", "the Grey Wolves", "the Hammer", "the Ever-Victorious", "the Black Banners", "the Shield Wall", "the Thunder", "the Stags"];
+export function battleHonour(a, place) {
+  a.honours = (a.honours || []).concat(place).slice(-8);
+  a.wins = (a.wins || 0) + 1;
+  if (a.title || a.wins < 3) return;
+  const used = new Set(G.s.armies.filter((o) => o.kingdom === a.kingdom && o.title).map((o) => o.title));
+  const free = EPITHETS.filter((e) => !used.has(e));
+  a.title = free.length ? G.rng.pick(free) : "the Veterans";
+  if (isPlayer(a.kingdom)) {
+    notify(`🎖 After ${a.wins} victories the men of ${a.name} call themselves ${a.title}. They will rally faster and hold harder.`, "good", { army: a.id });
+    chron(`${a.name} wins its third field at ${place}; the soldiers name themselves ${a.title}.`, "feat", [a.kingdom]);
+  }
 }
 export function nearName(p) {
   let best = null, bd = 1e9;

@@ -1,6 +1,7 @@
 /* Sovereign · main.js
    Boot, title screen, the game loop and the hand-off between the world map, the city view and the
    battle view. The simulation lives in sim/, the 3D in render/, the interface in ui/. */
+import { monthlyFeats } from "./sim/feats.js";
 import { G, PK, on, ST } from "./sim/state.js";
 import { newGame } from "./sim/newgame.js";
 import { tick } from "./sim/sim.js";
@@ -65,6 +66,7 @@ async function boot() {
 /* ---------- starting and loading ---------- */
 export function startGame(opts) {
   newGame(opts);
+  monthlyFeats(); // what the house starts with is marked as held (silently), so the ladders read true from day one
   enterGame();
   const k = PK();
   toast(`Long live ${k.name}!`, "good");

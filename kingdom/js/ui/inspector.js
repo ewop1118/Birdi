@@ -5,12 +5,14 @@ import { describeTown, rumours } from "./describe.js";
 import { G, K, ST, CH, AR, FL, PK, ctrl, isPlayer, hostile, kname, cname, atWar } from "../sim/state.js";
 import { BUILDINGS, BUILD_ORDER, UNITS, UNIT_ORDER, SHIPS, SHIP_ORDER, SIEGE_ENGINES, RES, RES_INFO } from "../data/defs.js";
 import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, garrisonSize, sellGoods, buyGoods, maxManpower } from "../sim/economy.js";
-import { autoSpot, housing, storage, wallLevel, garrisonCap, unlocks } from "../sim/city.js";
+import { autoSpot, housing, storage, wallLevel, garrisonCap, unlocks, has } from "../sim/city.js";
 import { armySize, recruit, recruitError, recruitDays, raiseArmy, garrisonArmy, splitArmy, mergeArmies, disband, orderMove, avgMorale, supplyStatus, estimate, sendScouts, armySpeed, UNIT_ICON } from "../sim/military.js";
 import { fleetSize, capacity, loaded, orderShip, shipError, orderSail, landError, landArmy, embarkError, embark, scuttle, fleetPower } from "../sim/naval.js";
 import { siegeOf, siegeSummary, orderEngine, assaultError, assault, offerTerms, defenders, TERMS, termsChance, ransomOf, sallyError, orderSally, setRation, buyOffPrice, buyOff } from "../sim/siege.js";
 import { courtiers } from "../sim/chars.js";
 import { grantLand, setGovernor, revokeLand } from "../sim/realm.js";
+import { CHARTERS, charterError, charterCost, sealCharter } from "../sim/charters.js";
+import { CITY_POP, CITY_PROSPERITY } from "../sim/boroughs.js";
 import { h, btn, clear, num, bar, stat, section, tabs, toast, modal, confirmBox, select } from "./dom.js";
 import { armsURL } from "./heraldry.js";
 import { compText } from "./hud.js";
@@ -93,6 +95,8 @@ function settlement(st) {
       mine ? section("Garrison", unitsTable(st.garrison)) : null,
       mine && st.queue.length ? section("In training", h("div.small", {}, st.queue.map((q) => `${q.n} ${UNITS[q.u].name} (${q.days}d)`).join(" · "))) : null,
       own ? section("Lordship", lordship(st)) : null,
+      own && st.type !== "city" ? cityPath(st) : null,
+      own ? section("Town charter", charterBox(st)) : st.charter && seen ? h("div.small", { style: { marginTop: "6px" } }, `${CHARTERS[st.charter].icon} ${CHARTERS[st.charter].name}`) : null,
       mine ? section("Goods in store", h("div.small", {}, RES.filter((r) => st.stock[r] >= 1).map((r) => h("span.chip", { tip: RES_INFO[r].name }, `${RES_INFO[r].icon} ${num(st.stock[r])}`)), h("div.muted", {}, `Storage ${num(storage(st))}`))) : null,
       section("Buildings", h("div.small", {}, summarizeBuildings(st))));
   } else if (tab === "todo") body.appendChild(activitiesTab(st, () => render()));
@@ -111,6 +115,23 @@ function summarizeBuildings(st) {
   const c = {};
   for (const b of st.b) if (b.t !== "road") { const key = b.t; c[key] = c[key] || { n: 0, lvl: 0, prog: 0 }; c[key].n++; c[key].lvl = Math.max(c[key].lvl, b.lvl); if (b.prog) c[key].prog++; }
   return Object.entries(c).map(([t, v]) => h("span.chip", { tip: BUILDINGS[t].desc }, `${BUILDINGS[t].icon} ${BUILDINGS[t].name}${v.n > 1 ? " ×" + v.n : ""}${v.lvl > 1 ? " " + "I".repeat(v.lvl) : ""}${v.prog ? " 🔨" : ""}`));
+}
+/* how near a town is to being raised to a city, which happens by itself when it gets there */
+function cityPath(st) {
+  const p = Math.min(1, st.pop / CITY_POP), q = Math.min(1, (st.prosperity || 0) / CITY_PROSPERITY);
+  return h("div.small", { style: { marginTop: "6px" }, title: "A town with a market and a church that reaches both marks, and is fed and content, is raised to a city (a realm can raise one every two years): more housing, storage, garrison and trade. Its streets stay as they are." },
+    h("div.muted", {}, "🏙 Growing towards a city" + (has(st, "market") ? "" : " · needs a market") + (has(st, "church") || has(st, "cathedral") ? "" : " · needs a church")),
+    h("div.row", {}, h("span", { style: { width: "130px", flex: "none" } }, `People ${Math.round(st.pop)}/${CITY_POP}`), h("div.grow", {}, bar(p, 1))),
+    h("div.row", {}, h("span", { style: { width: "130px", flex: "none" } }, `Prosperity ${Math.round(st.prosperity || 0)}/${CITY_PROSPERITY}`), h("div.grow", {}, bar(q, 1))));
+}
+function charterBox(st) {
+  const c = st.charter && CHARTERS[st.charter];
+  return h("div.col", {},
+    c ? h("div.small", {}, h("b", {}, `${c.icon} ${c.name}: `), c.desc) : h("div.small.muted", {}, "No charter yet. Each town may hold one; a new one can be sealed a year after the last."),
+    h("div.row", { style: { flexWrap: "wrap", gap: "4px" } }, Object.entries(CHARTERS).filter(([id]) => id !== st.charter).map(([id, d]) => {
+      const e = charterError(G.s.player.kid, st, id);
+      return btn(`${d.icon} ${d.name} · ${charterCost(st, id)}🪙`, act(() => sealCharter(G.s.player.kid, st, id)), { cls: "small", tip: d.desc, disabled: e ? `${d.desc} (${e})` : false });
+    })));
 }
 function lordship(st) {
   const k = PK();
@@ -236,6 +257,9 @@ function army(a) {
     mine ? stat("Food", Math.round(a.food) + " days") : null, mine ? stat("Supply", SUP[sup] || sup) : null,
     mine ? stat("Speed", armySpeed(a).toFixed(1)) : null, stat("Task", taskText(a))),
   h("div.small", { style: { margin: "4px 0" } }, compText([a])),
+  a.title || (a.honours && a.honours.length) ? h("div.honours", { tip: a.title ? "A named army: morale recovers faster and it breaks less badly in defeat." : "Battles this army has won. Three victories earn it a name." },
+    a.title ? h("b", {}, `🎖 ${a.title[0].toUpperCase() + a.title.slice(1)} `) : null,
+    h("span.small", {}, (a.honours || []).map((n) => "⚔ " + n).join(" · "))) : null,
   seen ? unitsTable(a.units, { est: !mine }) : h("p.small.muted", {}, "Send scouts or a spymaster to learn more."));
   if (!mine) return;
   const kid = a.kingdom;

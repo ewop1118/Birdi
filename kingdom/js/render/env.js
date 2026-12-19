@@ -113,7 +113,9 @@ void main(){
   col = mix(col, vec3(0.92,0.95,0.95)*(1.0-uNight*0.7), foam*0.7);
   float a = mix(0.8, 1.0, smoothstep(0.0, 0.3, depth));
   // uncharted waters: a pale engraved sea with ripple lines following the coast
-  float kn = smoothstep(0.38, 0.62, texture2D(uFog, clamp(uv, 0.0, 1.0)).r);
+  // the same ragged, noise-warped edge as the land's, so the chart's border never follows the cell grid
+  vec2 fwq = (texture2D(uNoise, vW.xz * 0.045).gb - 0.5) * 1.8 + (texture2D(uNoise, vW.xz * 0.16).gb - 0.5) * 0.5;
+  float kn = smoothstep(0.36, 0.64, texture2D(uFog, clamp(uv + fwq / uMap, 0.0, 1.0)).r);
   if (kn < 0.998) {
     float pn = texture2D(uNoise, vW.xz * 0.03).r;
     vec3 sea = mix(vec3(0.60, 0.67, 0.64), vec3(0.53, 0.61, 0.60), pn);

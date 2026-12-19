@@ -25,7 +25,7 @@ export function dynastyBlock(k, c) {
       const e = designateError(k, c2.id);
       return h("tr", {}, h("td", { style: { width: "34px" } }, ctx.portrait(c2, 30)), h("td.small", {}, `${i + 1}. ${cname(c2.id)}`, h("div.muted", {}, `age ${ageOf(c2)}${k.designated === c2.id ? " · named heir" : ""}${c2.passedOver === k.id ? " · passed over, resentful" : ""}`)),
         h("td.r", {}, i > 0 ? btn("Name as heir", () => { const er = designate(k, c2.id); if (er) toast(er, "bad"); else toast(`${c2.name} is named heir.`, "good"); ctx.rerender(); }, { cls: "small", disabled: e || false, tip: (e || "Costs 25 authority.") + " Whoever is passed over will resent it and may press a claim when you die." }) : null));
-    })) : h("p.small.bad", {}, "No heir! Seek a match."));
+    })) : h("p.small.bad", {}, "No heir! Seek a match. " + (k.cousinCalled ? "The house has already been saved once by a distant kinsman: if your ruler dies now, the game ends." : "If your ruler dies now, a kinsman of a cadet branch can take the throne, but only once, and at a heavy cost in legitimacy.")));
   // schooling
   const kids = G.s.chars.filter((c2) => canEducate(c2) && c2.kingdom === k.id && CH(k.ruler) && c2.dynasty === CH(k.ruler).dynasty);
   if (kids.length) el.append(h("div.small", { style: { marginTop: "6px" } }, h("b", {}, "Schooling")),

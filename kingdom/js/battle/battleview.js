@@ -146,10 +146,13 @@ export class BattleView {
     this.hAt = (x, z) => {
       let y = nz.fbm(x * 0.018, z * 0.018, 3) * 6 * this.hills;
       y *= Math.min(1, Math.abs(z) / 30 + 0.35); // flatter in the middle
-      if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 4) y -= 1.2;
+      // the river cuts its bed, except at the ford, where a gravel bar runs across just under the water
+      if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 4) y -= 1.2 - 0.62 * fordAt(z);
       return y;
     };
     const S = this.Q.shaderLow ? 3 : 2, gw = FIELD_W * 2.4, gd = FIELD_D * 2.4;
+    function fordAt(z) { return Math.max(0, Math.min(1, (6 - Math.abs(z)) / 2.5)); }
+    this.fordAt = fordAt;
     const geo = new THREE.PlaneGeometry(gw, gd, gw / S, gd / S);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position, col = [];
@@ -160,6 +163,14 @@ export class BattleView {
       const y = this.hAt(x, z); pos.setY(k, y);
       const n = nz.noise(x * 0.08, z * 0.08);
       c.copy(base).multiplyScalar(0.86 + n * 0.18 + y * 0.02);
+      // the patchwork of the countryside: strips of ripening corn or fresh plough among the grass
+      if (!winter && this.forest < 1) {
+        const pn = nz.noise(x * 0.011 + 40, z * 0.011 - 17);
+        if (pn > 0.42) c.lerp(this._patch || (this._patch = new THREE.Color(season === 1 || season === 2 ? 0xb0a050 : 0x6a7a3a)), Math.min(1, (pn - 0.42) * 5) * 0.5);
+      }
+      // a cart track winds across the field
+      const tw = Math.abs(x - (Math.sin(z * 0.013 + 1.3) * 30 - 20));
+      if (tw < 2.4) c.lerp(winter ? new THREE.Color(0xc8c0b0) : new THREE.Color(0x8a7656), (1 - tw / 2.4) * 0.75);
       if (this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 5) c.setHex(winter ? 0xb8b4aa : 0x6a5a3a);
       col.push(c.r, c.g, c.b);
     }
@@ -198,6 +209,21 @@ export class BattleView {
       const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.Float32BufferAttribute(rp, 3)); rg.setIndex(ind); rg.computeVertexNormals();
       // in winter the river is frozen over: pale, dull ice instead of running water
       this.scene.add(new THREE.Mesh(rg, new THREE.MeshStandardMaterial(winter ? { color: 0xb4c6d2, roughness: 0.35, metalness: 0.05, side: THREE.DoubleSide } : { color: 0x3a6e8a, roughness: 0.12, metalness: 0.25, side: THREE.DoubleSide })));
+      // the ford: shallows over pale gravel, a line of big stones to mark the way across, and the
+      // banks trodden down to it on either side
+      const fm = new Mesher(0);
+      {
+        // pale shallows over the gravel bar, following the river and tapering into deep water
+        const fp = [], fc = [], c1 = new THREE.Color(winter ? 0xc8d4dc : 0x6a9a9a), c2 = new THREE.Color(winter ? 0xb4c6d2 : 0x3a6e8a);
+        for (let z = -7; z <= 7.01; z += 0.5) { const cx = Math.sin(z * 0.04) * 8 + 25, w = 3.62; fp.push(cx - w, -0.535, z, cx + w, -0.535, z); const t = fordAt(z); const c = c2.clone().lerp(c1, t); fc.push(c.r, c.g, c.b, c.r, c.g, c.b); }
+        const ind = []; for (let k = 0; k < fp.length / 6 - 1; k++) { const a = k * 2; ind.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+        const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.Float32BufferAttribute(fp, 3)); sg.setAttribute("color", new THREE.Float32BufferAttribute(fc, 3)); sg.setIndex(ind); sg.computeVertexNormals();
+        this.scene.add(new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.2, metalness: 0.15, side: THREE.DoubleSide })));
+      }
+      for (let k = 0; k < 14; k++) { const zz = -4 + (k % 7) * 1.3 + Math.random() * 0.5, xx = 21.5 + (k < 7 ? 0 : 7) + Math.random() * 0.6 - 0.3; fm.sphere(xx, -0.5, zz, 0.35 + Math.random() * 0.25, 0x7a7468, 5, 0.6); }
+      for (let x2 = 21.8; x2 < 28.5; x2 += 0.9) fm.sphere(x2, -0.52, -1.6 + Math.sin(x2) * 0.3, 0.22, 0x8a8478, 5, 0.5);
+      const fg = new THREE.Mesh(fm.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }));
+      fg.receiveShadow = true; this.scene.add(fg);
     }
     // woods round the edges (and in the field when it is forest)
     const trees = [];
@@ -222,7 +248,37 @@ export class BattleView {
       im.computeBoundingSphere();
       this.scene.add(im);
     }
+    this._dressing(nz, winter, season);
     if (this.assault) this._walls();
+  }
+  /* stones, briars and tussocks scattered over the field, and a few wildflowers in summer: one mesh */
+  _dressing(nz, winter, season) {
+    const m = new Mesher(this.Q.shaderLow ? 1 : 0), n = this.Q.shaderLow ? 0.5 : 1;
+    const rnd = (a) => (Math.random() - 0.5) * a;
+    const grass = winter ? 0xc8d0d0 : season === 2 ? 0x8a8a40 : 0x5a7a30, shrub = winter ? 0x8a9488 : season === 2 ? 0x8a6a30 : 0x3e6a2a;
+    for (let k = 0; k < 70 * n; k++) {
+      const x = rnd(FIELD_W * 1.6), z = rnd(FIELD_D * 1.6), y = this.hAt(x, z);
+      if ((this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 6) || (Math.abs(x) < FIELD_W * 0.5 && Math.abs(z) < FIELD_D * 0.5 && Math.random() < 0.85)) continue;
+      const r = 0.5 + Math.random() * 1.4;
+      m.sphere(x, y - r * 0.3, z, r, Math.random() < 0.5 ? 0x8a8478 : 0x9a9488, 5, 0.6);
+    }
+    for (let k = 0; k < 110 * n; k++) {
+      const x = rnd(FIELD_W * 1.8), z = rnd(FIELD_D * 1.8), y = this.hAt(x, z);
+      if ((this.river && Math.abs(x - Math.sin(z * 0.04) * 8 - 25) < 6) || (Math.abs(x) < FIELD_W * 0.5 && Math.abs(z) < FIELD_D * 0.5)) continue;
+      const r = 1 + Math.random() * 1.6;
+      m.sphere(x, y + r * 0.4, z, r, shrub, 6, 0.75);
+    }
+    for (let k = 0; k < 260 * n; k++) {
+      const x = rnd(FIELD_W * 1.5), z = rnd(FIELD_D * 1.5), y = this.hAt(x, z);
+      m.cone(x, y, z, 0.35 + Math.random() * 0.3, 0.8 + Math.random() * 0.8, grass, 4);
+    }
+    if (season < 2 && !winter) for (let k = 0; k < 160 * n; k++) {
+      const x = rnd(FIELD_W * 1.4), z = rnd(FIELD_D * 1.4), y = this.hAt(x, z);
+      m.box(x, y, z, 0.35, 0.35, 0.35, [0xe0d040, 0xd84a3a, 0xf0f0e8, 0x9a6ad8][k % 4]);
+    }
+    const mesh = new THREE.Mesh(m.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
+    mesh.receiveShadow = true;
+    this.scene.add(mesh);
   }
   _walls() {
     const m = new Mesher(), lvl = this.wallLvl;
@@ -458,7 +514,7 @@ export class BattleView {
   }
   _ground(r) {
     let f = 1;
-    if (this.river && Math.abs(r.x - Math.sin(r.z * 0.04) * 8 - 25) < 4) f *= 0.4;
+    if (this.river && Math.abs(r.x - Math.sin(r.z * 0.04) * 8 - 25) < 4) f *= 0.4 + 0.35 * this.fordAt(r.z); // the ford is shallow
     return f;
   }
   _inGap(x) { return (this.gaps || []).some((g) => Math.abs(x - g.x) < g.w / 2 + 1); }
@@ -676,6 +732,23 @@ export class BattleView {
     const ring = new THREE.Mesh(new THREE.RingGeometry(13.4, 14, 60).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xf0e0b0, transparent: true, opacity: 0.35, depthWrite: false }));
     ring.position.y = 0.4;
     grp.add(pole, flag, ring);
+    // the place itself, so it is worth the name: a wayside cross and fingerpost at the crossroads,
+    // a cairn with an unlit beacon on the ridge, a great oak in the forest
+    const lm = new Mesher(0);
+    if (name === "the Crossroads") {
+      lm.box(3, 0, 2, 1.2, 0.5, 1.2, 0x8a8478).box(3, 0.5, 2, 0.35, 3.2, 0.35, 0x9a9488).box(3, 2.7, 2, 1.6, 0.35, 0.35, 0x9a9488);
+      lm.box(-3, 0, -2.5, 0.2, 3, 0.2, 0x5a3e26).box(-2.6, 2.5, -2.5, 1.2, 0.35, 0.08, 0x8a6a3a, 0.4).box(-3.2, 2, -2.5, 1.1, 0.35, 0.08, 0x8a6a3a, -0.6);
+      lm.plane(0, 0.12, 0, 26, 2.4, 0x8a7a54).plane(0, 0.13, 0, 2.4, 26, 0x8a7a54);
+    } else if (name === "the Ridge") {
+      for (let k = 0; k < 9; k++) lm.sphere(Math.cos(k) * 1.2, 0, Math.sin(k) * 1.2, 0.8 + (k % 3) * 0.2, 0x8a8478, 5, 0.7);
+      lm.sphere(0, 0.8, 0, 1, 0x7a7468, 5, 0.8);
+      lm.box(2.5, 0, 0, 0.3, 4.2, 0.3, 0x5a3e26).box(2.5, 4.2, 0, 1.4, 0.8, 1.4, 0x3a2a1a);
+      for (let k = 0; k < 6; k++) lm.box(2.5 + Math.cos(k) * 0.3, 5, Math.sin(k) * 0.3, 0.12, 0.8, 0.12, 0x6a4a2a, k);
+    } else if (name === "the Old Oak") {
+      lm.cyl(4, 0, 3, 0.9, 5, 0x4a3420, 8, 0.6);
+      for (const [ox, oy, oz, r] of [[0, 7, 0, 4], [2.4, 6, 1.5, 3], [-2.2, 6.2, -1, 3.2], [0.5, 8.5, -1.5, 2.8]]) lm.sphere(4 + ox, oy, 3 + oz, r, 0x3a5a24, 7, 0.8);
+    }
+    if (lm.count) { const lmm = new THREE.Mesh(lm.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 })); lmm.castShadow = lmm.receiveShadow = true; grp.add(lmm); }
     grp.position.set(x, this.hAt(x, z), z);
     this.scene.add(grp);
     this.obj = { x, z, name, c: 0, holder: null, mat, flag };
@@ -763,7 +836,7 @@ export class BattleView {
     this.dock = h("div.battle-dock.parch");
     this.ui.append(this.left, this.right, this.dock);
     document.getElementById("ui").appendChild(this.ui);
-    for (const el of document.querySelectorAll(".topbar, .sidebar, .mapmodes, .weather-chip, .inspector, .panel")) el.classList.add("hidden");
+    for (const el of document.querySelectorAll(".topbar, .sidebar, .mapmodes, .weather-chip, .inspector, .panel, .guide-card, .where-btn, .map-legend, .tracker")) el.classList.add("hidden");
     this.app.world3d.labelLayer.style.display = "none";
     for (const s of this.sides) s.start = armyMen(s.units);
     this.renderDock();

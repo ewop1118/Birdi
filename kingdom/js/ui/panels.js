@@ -11,6 +11,10 @@ import { armySize, avgMorale, supplyStatus, power } from "../sim/military.js";
 import { fleetSize, capacity, loaded, fleetPower } from "../sim/naval.js";
 import { relation, relationReasons, strength, evalAlliance, evalTrade, evalNap, evalVassalize, evalTribute, evalMarriage, makeAlliance, breakAlliance, makeTrade, makeNap, sendGift, makeVassal, demandTribute, arrangeMarriage, eligible, GOALS, goalText, warError, declareWar, evalPeace, makePeace, whitePeace, termsCost, settlementValue, borders } from "../sim/diplomacy.js";
 import { ethosOf } from "../sim/identity.js";
+import { inGoldenAge, goldenTests, GOLDEN_NEED } from "../sim/goldenage.js";
+import { DECREES, decreeError, proclaim, decreeCostText } from "../sim/decrees.js";
+import { CHARTERS } from "../sim/charters.js";
+import { MEDIATE_COST, STIR_COST, mediateError, mediateFeud, stirError, stirFeud, stirChance } from "../sim/intrigue.js";
 import { bestTerms } from "../sim/ai.js";
 import { brief, createCampaign, cancelCampaign, beachesNear } from "../sim/campaign.js";
 import { siegeOf, siegeSummary } from "../sim/siege.js";
@@ -48,7 +52,7 @@ const act = (fn, ok) => () => { const e = fn(); if (e) toast(e, "bad"); else if 
 // like el.append, but skipping the null/false left by conditional parts (append would print "null")
 const app = (el, ...k) => el.append(...k.flat().filter((x) => x != null && x !== false && x !== ""));
 const costText = (c, mult = 1) => Object.entries(c).filter(([, v]) => v).map(([r, v]) => `${r === "gold" ? "🪙" : RES_INFO[r].icon} ${num(v * mult)}`).join(" ");
-const portrait = (c, size = 64, extra = {}) => { const k = c.kingdom != null ? K(c.kingdom) : null; const rank = k && k.ruler === c.id ? (k.rank === "king" && /^Republic of/.test(k.name) ? "doge" : k.rank) : null; return h("div.portrait-box", { style: { width: size + "px", height: size * 1.1667 + "px" }, html: portraitSVG(c, { age: ageOf(c), color: k ? k.color : "#555", color2: k ? k.color2 : "#ccc", rank, wounded: c.wounds > 0, armor: extra.armor }) }); };
+const portrait = (c, size = 64, extra = {}) => { const k = c.kingdom != null ? K(c.kingdom) : null; const rank = k && k.ruler === c.id ? (k.rank === "king" && /^Republic of/.test(k.name) ? "doge" : k.rank) : null; return h("div.portrait-box", { style: { width: size + "px", height: size * 1.1667 + "px" }, html: portraitSVG(c, { age: ageOf(c), color: k ? k.color : "#555", color2: k ? k.color2 : "#ccc", rank, wounded: c.wounds > 0, armor: extra.armor, role: k && k.council ? (Object.entries(k.council).find(([, id]) => id === c.id) || [])[0] : null }) }); };
 
 /* ---------------- realm ---------------- */
 function realm(el) {
@@ -75,6 +79,22 @@ function realm(el) {
   const taxOut = h("b", {}, Math.round(k.taxRate * 100) + "%");
   el.appendChild(section("Taxation", h("div.row", {}, h("span", {}, "Tax rate"), h("div.grow", {}, slider(0, 35, 1, Math.round(k.taxRate * 100), (v) => { setTax(k, v / 100); taxOut.textContent = v + "%"; })), taxOut),
     h("p.small.muted", {}, "Higher taxes fill the treasury but lower happiness; unhappy towns grow restless and may revolt.")));
+  // the golden age: a goal to steer toward, or the good years themselves
+  {
+    const g = k.golden || { n: 0 };
+    if (inGoldenAge(k)) el.appendChild(section("✨ " + g.name.replace(/^the /, "The "), h("p.small", {}, `Trade +15%, taxes +10%, faster growth and +4 happiness in every town for another ${Math.ceil((g.until - G.s.day) / 360)} years.`)));
+    else el.appendChild(section("Towards a golden age", h("p.small.muted", {}, `Keep the realm content, at peace and rightfully ruled for ${GOLDEN_NEED} months together and it enters a golden age of ten years: more trade, taxes, growth and happiness.`),
+      h("div.row", {}, h("span.small", { style: { width: "130px", flex: "none" } }, `${g.n || 0} of ${GOLDEN_NEED} months`), h("div.grow", {}, bar(g.n || 0, GOLDEN_NEED))),
+      h("div.small", {}, goldenTests(k).map(([t, ok]) => h("span.chip" + (ok ? "" : ".bad"), {}, `${ok ? "✓" : "✗"} ${t}`)))));
+  }
+  // royal decrees: realm-wide acts with a price and a year's wait
+  el.appendChild(section("Royal decrees", h("p.small.muted", {}, "Acts of the crown that reach every town at once. Each has a price, and the same decree can't be cried again for a year."),
+    h("div.col", {}, Object.entries(DECREES).map(([id, d]) => {
+      const e = decreeError(k, id);
+      return h("div.row", { style: { alignItems: "center", gap: "8px", marginBottom: "4px" } },
+        btn(`${d.icon} ${d.name}`, act(() => proclaim(k, id)), { cls: "small", disabled: e || false, tip: d.desc }),
+        h("span.small" + (e ? ".muted" : ""), { style: { flex: "1" } }, e ? e : `${d.desc} Costs ${decreeCostText(k, id)}.`));
+    }))));
   // laws, the bill before the council, and the record of legislation
   el.appendChild(lawsSection(k, { portrait, rerender }));
   // council
@@ -178,8 +198,22 @@ export function charSheet(c) {
 function economy(el) {
   const k = PK();
   const t = sub.econ || "ledger";
-  el.appendChild(tabs([["ledger", "Ledger"], ["goods", "Goods & Policies"], ["routes", "Trade Routes"], ["loans", "Loans"]], t, (v) => { sub.econ = v; render(); }));
-  if (t === "ledger") {
+  el.appendChild(tabs([["ledger", "Ledger"], ["towns", "Towns"], ["goods", "Goods & Policies"], ["routes", "Trade Routes"], ["loans", "Loans"]], t, (v) => { sub.econ = v; render(); }));
+  if (t === "towns") {
+    // every town at a glance: what it yields, how it fares, and the charter it holds
+    const towns = ownedBy(k.id).slice().sort((a, b) => (b.income.tax + b.income.trade) - (a.income.tax + a.income.trade));
+    const ch = (st) => (st.charter ? `${CHARTERS[st.charter].icon} ${CHARTERS[st.charter].name}` : "—");
+    el.append(h("p.small", {}, "Click a town to go there. Charters are sealed from the town's own inspector (Overview, Town charter)."),
+      h("table.tbl", {}, h("tr", {}, h("th", {}, "Town"), h("th.r", {}, "People"), h("th.r", {}, "Prosp."), h("th.r", {}, "Happy"), h("th.r", {}, "Unrest"), h("th.r", {}, "Food"), h("th.r", {}, "🪙/mo"), h("th", {}, "Charter")),
+        towns.map((st) => h("tr.click", { onclick: () => hud().focus({ sid: st.id }) },
+          h("td", {}, (k.capital === st.id ? "♛ " : "") + st.name + (st.siege ? " ⚔" : "") + (st.plague ? " ☠" : "")),
+          h("td.r", {}, num(st.pop)), h("td.r", {}, Math.round(st.prosperity)),
+          h("td.r" + (st.happy < 35 ? ".bad" : st.happy > 65 ? ".good" : ""), {}, Math.round(st.happy)),
+          h("td.r" + (st.unrest > 30 ? ".bad" : ""), {}, Math.round(st.unrest) + "%"),
+          h("td.r" + (st.starving ? ".bad" : ""), {}, st.foodNeed ? Math.round(st.stock.food / st.foodNeed) + "d" : "—"),
+          h("td.r", {}, num(st.income.tax + st.income.trade)),
+          h("td.small", {}, ch(st))))));
+  } else if (t === "ledger") {
     const last = k.ledger[k.ledger.length - 1];
     const inc = last ? last.inc : k.month.inc, exp = last ? last.exp : k.month.exp;
     const ti = Object.values(inc).reduce((a, b) => a + b, 0), te = Object.values(exp).reduce((a, b) => a + b, 0);
@@ -287,7 +321,7 @@ function diplomacy(el) {
   const list = h("div", { style: { width: "280px", flex: "none", maxHeight: "calc(100vh - 170px)", overflow: "auto" } }, others.map((o) => {
     const r = relation(o.id, k.id);
     const e = ethosOf(o);
-    const tag = (sworn.has(o.id) ? " · ⚔ sworn rival" : o.id === rival ? " · ⚔ your rival" : r >= 50 ? " · old friends" : "") + (e ? ` · ${e.icon} ${e.tag}` : "");
+    const tag = (sworn.has(o.id) ? " · ⚔ sworn rival" : o.id === rival ? " · ⚔ your rival" : r >= 50 ? " · old friends" : "") + (e ? ` · ${e.icon} ${e.tag}` : "") + (inGoldenAge(o) ? " · ✨ golden age" : "");
     return h("div.card.click", { style: o.id === sub.dip ? { background: "rgba(216,172,72,.35)" } : {}, onclick: () => { sub.dip = o.id; render(); } },
       h("div.row", { style: { flexWrap: "nowrap" } }, h("img", { src: armsURL(o.arms, 26, 31) }), h("div.grow", {}, h("b.small", {}, o.name), h("div.small.muted", {}, `${rulerTitle(o.id).toLowerCase()}${atWar(k.id, o.id) ? " · ⚔ WAR" : k.allies.includes(o.id) ? " · ally" : ""}${borders(k.id, o.id) ? " · neighbour" : ""}${tag}`)),
         h("span.small" + (r < -20 ? ".bad" : r > 20 ? ".good" : ""), {}, (r > 0 ? "+" : "") + r)));
@@ -330,6 +364,32 @@ function diplomacy(el) {
     acts.appendChild(warBox(k, o));
   } else acts.appendChild(peaceBox(k, war));
   detail.appendChild(acts);
+  if (!o.pirate) detail.appendChild(feudBox(k, o));
+}
+/* other realms' feuds: broker peace between rivals, or set two neighbours against each other */
+function feudBox(k, o) {
+  const rivals = (o.rivals || []).filter((r) => r !== k.id && K(r) && K(r).alive);
+  const others = living().filter((x) => x.id !== o.id && x.id !== k.id && !x.pirate && !(o.rivals || []).includes(x.id)).sort((a, b) => a.name.localeCompare(b.name));
+  const pick = { id: others[0] ? others[0].id : null };
+  const el = section("Feuds and intrigue");
+  for (const r of rivals) {
+    const e = mediateError(k.id, o.id, r);
+    el.appendChild(h("div.row", { style: { alignItems: "center", gap: "8px", marginBottom: "4px" } },
+      h("span.small", {}, `⚔ Sworn rival of ${kname(r)}`),
+      btn(`🕊 Mediate · ${MEDIATE_COST}🪙`, act(() => mediateFeud(k.id, o.id, r), "The feud is laid to rest."), { cls: "small", tip: "End their feud: both sides think better of you (+15), and your ruler gains renown.", disabled: e ? `End their feud (${e})` : false })));
+  }
+  if (others.length) {
+    const sel = select(others.map((x) => [x.id, x.name]), pick.id, (v) => { pick.id = +v; });
+    el.appendChild(h("div.row", { style: { alignItems: "center", gap: "6px", flexWrap: "wrap" } },
+      h("span.small", {}, "Set them against"), sel,
+      btn(`🗡 Stir a feud · ${STIR_COST}🪙`, () => {
+        const e = stirError(k.id, o.id, pick.id);
+        if (e) return toast(e, "bad");
+        confirmBox(`Have your agents forge letters between ${o.name} and ${K(pick.id).name}? About a ${Math.round(stirChance(k.id) * 100)}% chance it works; if they are caught, both realms (and others) will think worse of you.`, act(() => stirFeud(k.id, o.id, pick.id)));
+      }, { cls: "small", tip: `Your spymaster's skill decides the odds (now ${Math.round(stirChance(k.id) * 100)}%). Sworn rivals fight each other and court you less.` })));
+  }
+  if (!rivals.length && !others.length) el.appendChild(h("p.small.muted", {}, "No feuds to meddle in."));
+  return el;
 }
 function marriageBox(k, o) {
   return section("A Royal Marriage", h("p.small.muted", {}, `Matches are made through courtship: pay court to someone of ${o.name}, then negotiate the terms with their family. A marriage binds the houses and can carry an alliance.`),
@@ -400,6 +460,21 @@ function war(el) {
         h("div.small", {}, `War score ${Math.round(w.attackers.includes(k.id) ? w.score : -w.score)} · our weariness ${Math.round(k.exhaustion)}%`),
         btn("Negotiate", () => { sub.dip = enemy[0]; openPanel("diplomacy"); }, { cls: "small" })));
     }
+    // the wider picture: the strength of your neighbours, and the wars others are fighting
+    const mine = strength(k.id);
+    const near = living().filter((o) => o.id !== k.id && !o.pirate && borders(k.id, o.id)).sort((a, b) => strength(b.id) - strength(a.id));
+    if (near.length) el.appendChild(section("Your neighbours", h("table.tbl", {},
+      h("tr", {}, h("th", {}, "Realm"), h("th.r", {}, "Strength"), h("th.r", {}, "vs ours"), h("th.r", {}, "Opinion"), h("th", {})),
+      near.map((o) => {
+        const st = strength(o.id), ratio = st / Math.max(1, mine), r = relation(o.id, k.id);
+        return h("tr.click", { onclick: () => { sub.dip = o.id; openPanel("diplomacy"); } },
+          h("td", {}, o.name + ((k.rivals || []).includes(o.id) ? " ⚔" : "") + (k.allies.includes(o.id) ? " 🤝" : "")),
+          h("td.r", {}, num(st)), h("td.r" + (ratio > 1.4 ? ".bad" : ratio < 0.7 ? ".good" : ""), {}, `×${ratio.toFixed(1)}`),
+          h("td.r" + (r < -20 ? ".bad" : r > 20 ? ".good" : ""), {}, (r > 0 ? "+" : "") + r),
+          h("td.small.muted", {}, atWar(k.id, o.id) ? "at war" : r < -30 && ratio > 1 ? "a threat" : ""));
+      })), h("p.small.muted", {}, "Strength weighs field armies, garrisons, fleets and vassals. Click a realm to treat with it.")));
+    const abroad = G.s.wars.filter((w) => !w.attackers.includes(k.id) && !w.defenders.includes(k.id));
+    if (abroad.length) el.appendChild(section("Wars abroad", abroad.slice(0, 10).map((w) => h("div.small", {}, `⚔ ${w.name}: ${w.attackers.map(kname).join(", ")} against ${w.defenders.map(kname).join(", ")} · ${Math.abs(Math.round(w.score)) < 10 ? "evenly fought" : (w.score > 0 ? "the attackers lead" : "the defenders lead")}`))));
     const battles = G.s.battles.filter((b) => isPlayer(b.winner) || isPlayer(b.loser)).slice(-8).reverse();
     if (battles.length) el.appendChild(section("Recent battles", battles.map((b) => h("div.small", { style: { cursor: "pointer" }, onclick: () => hud().focus({ x: b.x, y: b.y }) }, `${shortDate(b.day)} · ${b.name}: ${isPlayer(b.winner) ? "victory" : "defeat"} (${num(b.dead)} fell)`))));
   } else if (t === "plan") planner(el, k);

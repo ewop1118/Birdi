@@ -168,6 +168,29 @@ export function buildTerrain(world, townSpots, opts = {}) {
   };
   const cols = new Float32Array(W * H * 3);
   for (let i = 0; i < W * H; i++) { const c = cellCol(i); cols[i * 3] = c[0]; cols[i * 3 + 1] = c[1]; cols[i * 3 + 2] = c[2]; }
+  // sea cells that a town's level ground has lifted above the water take the colour of the dry land
+  // beside them (or of a beach), so a plan's edge never shows as a square of sea-coloured ground
+  const meshH = (cx, cy) => {
+    // the highest vertex over the cell: at coarse resolutions a cell's centre can fall on a low corner
+    let m = -9;
+    for (let j = Math.floor(cy * res); j <= Math.ceil((cy + 1) * res); j++) for (let i = Math.floor(cx * res); i <= Math.ceil((cx + 1) * res); i++) m = Math.max(m, heights[clamp(j, 0, VH - 1) * VW + clamp(i, 0, VW - 1)]);
+    return m;
+  };
+  for (const t of townSpots) {
+    const rr = Math.ceil(t.r + 1.5);
+    for (let y = Math.max(0, Math.floor(t.y) - rr); y <= Math.min(H - 1, Math.floor(t.y) + rr); y++) for (let x = Math.max(0, Math.floor(t.x) - rr); x <= Math.min(W - 1, Math.floor(t.x) + rr); x++) {
+      const i = idx(x, y), bi = world.biome[i];
+      if ((bi !== B.SEA && bi !== B.DEEP) || (world.lake && world.lake[i]) || meshH(x, y) < 0.03) continue;
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+        const j = idx(xx, yy), bj = world.biome[j]; if (bj === B.SEA || bj === B.DEEP) continue;
+        r += cols[j * 3]; g += cols[j * 3 + 1]; b += cols[j * 3 + 2]; n++;
+      }
+      const sand = BIOME_COL[B.BEACH], c = n ? [r / n, g / n, b / n] : sand;
+      for (let k = 0; k < 3; k++) cols[i * 3 + k] = c[k] * 0.55 + sand[k] * 0.45;
+    }
+  }
   // forest canopy painted into the ground: from a distance (and on Low, with fewer 3D trees)
   // woods still read as dense, clumpy canopy instead of flat green
   const fw = new Float32Array(W * H);

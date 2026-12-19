@@ -4,6 +4,7 @@
    that suit their temperament and strength, seek allies and trade, offer or demand peace. Every few
    days their generals pick targets: intercept invaders, besiege the nearest enemy town, or ship an
    army across the sea, land it on a beach and lay siege. Admirals blockade enemy ports. */
+import { proclaim } from "./decrees.js";
 import { BUILDINGS, UNITS, SHIPS } from "../data/defs.js";
 import { clamp, dist } from "../core/util.js";
 import { G, K, ST, CH, AR, FL, ctrl, hostile, atWar, warBetween, enemiesOf, isPlayer, chron, notify, living, ownedBy, heldBy, kArmies, kFleets, inWar, emit } from "./state.js";
@@ -15,6 +16,7 @@ import { orderShip, shipError, fleetSize, capacity, loaded, embark, embarkError,
 import { declareWar, evalAlliance, evalTrade, makeAlliance, makeTrade, relation, strength, sideStrength, borders, evalPeace, makePeace, whitePeace, termsCost, settlementValue, remK } from "./diplomacy.js";
 import { findPath } from "../world/path.js";
 import { W, idx } from "../world/worldgen.js";
+import { aiCharters } from "./charters.js";
 import { favouredBuilding, warBias, ethosOf, isRival, monthlyRivals, monthlyWorld } from "./identity.js";
 import { startSiege, siegeOf, assault, assaultError } from "./siege.js";
 
@@ -31,6 +33,14 @@ export function monthlyAI() {
     aiDiplomacy(k);
     aiWar(k);
     aiPeace(k);
+    aiCharters(k, G.rng);
+    // decrees in a crisis: the hue and cry when towns seethe, the ban when war comes, grain in a famine
+    if (G.rng.chance(0.15)) {
+      const mineT = G.s.settlements.filter((st) => st.owner === k.id && st.occ == null);
+      if (mineT.some((st) => st.unrest > 60)) proclaim(k, "hue");
+      else if (inWar(k.id) && mineT.reduce((a, st) => a + st.manpower, 0) < mineT.length * 40) proclaim(k, "ban");
+      else if (mineT.some((st) => st.starving)) proclaim(k, "dole");
+    }
   }
   monthlyRivals();
   monthlyWorld();
@@ -50,6 +60,7 @@ function aiBuild(k) {
     if (st.pop > 0.9 * (st.type === "city" ? 1800 + bcount(st, "house") * 140 : 450 + bcount(st, "house") * 140)) want.push("house");
     if (!has(st, "market") && st.type !== "castle") want.push("market");
     if (!has(st, "church") && st.pop > 900) want.push("church");
+    else if (has(st, "church") && !has(st, "cathedral") && st.type !== "village" && st.pop > 2200 && k.gold > 2600 && rng.chance(0.25)) want.push("cathedral");
     if (bcount(st, "walls") < (st.type === "city" ? 2 : 1) && (inWar(k.id) || rng.chance(0.3))) want.push("walls");
     if (!has(st, "barracks") && st.type !== "village") want.push("barracks");
     if (st.deposits.includes("iron") && !has(st, "mine")) want.push("mine");

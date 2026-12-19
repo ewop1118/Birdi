@@ -31,7 +31,7 @@ export function worldWet(w, wx, wz) {
 export function grid(st) {
   let g = gridCache.get(st.id);
   if (g && g.seed === G.s.seed && g.w === G.world) return g;
-  const size = st.type === "city" ? 16 : 12;
+  const size = st.plan || (st.type === "city" ? 16 : 12); // a town raised to a city keeps its plan
   const tiles = new Uint8Array(size * size);
   const rng = new RNG(G.s.seed * 31 + st.id * 977);
   const w = G.world, half = size / 2;

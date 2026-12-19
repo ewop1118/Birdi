@@ -7,10 +7,11 @@
 import { deed } from "./bynames.js";
 import { BUILDINGS, RES, RES_INFO, LAWS, UNITS, SHIPS } from "../data/defs.js";
 import { clamp } from "../core/util.js";
-import { G, K, ST, CH, ctrl, heldBy, seasonIdx, chron, notify, isPlayer, atWar, hostile } from "./state.js";
+import { G, K, ST, CH, ctrl, heldBy, seasonIdx, chron, notify, isPlayer, atWar, hostile, emit } from "./state.js";
 import { bcount, has, housing, storage, connected, invalidateRoads, placeError, autoSpot, isPerimeter, grid } from "./city.js";
 import { skill } from "./chars.js";
 import { builtText } from "../data/writing.js";
+import { charterFx } from "./charters.js";
 
 export const lawVal = (k, key) => {
   let v = 0;
@@ -87,8 +88,9 @@ export function canBuild(kid, st, t, x, y) {
   if (st.siege) return "Under siege";
   if (d.needsDeposit && !st.deposits.includes(d.needsDeposit)) return `Needs ${d.needsDeposit} in the province`;
   if (d.coast && !st.coastal) return "Needs a coast";
+  if (d.notVillage && st.type === "village") return "Towns and cities only";
   if (d.needs) for (const n of d.needs) if (!st.b.some((b) => b.t === n)) return `Needs ${BUILDINGS[n].name}`;
-  if (isPerimeter(t) || t === "keep" || t === "palace") {
+  if (isPerimeter(t) || t === "keep" || t === "palace" || t === "cathedral") {
     const ex = st.b.find((b) => b.t === t);
     if (ex && t !== "tower") return ex.prog ? "Already under construction" : ex.lvl >= d.max ? "Fully built" : "Upgrade it instead";
     if (t === "tower" && st.b.filter((b) => b.t === "tower").reduce((a, b) => a + b.lvl, 0) >= d.max) return "No room for more towers";
@@ -146,6 +148,7 @@ export function dailyEconomy() {
     let need = 0;
     for (const b of st.b) if (!b.prog && BUILDINGS[b.t].workers) need += BUILDINGS[b.t].workers * b.lvl;
     const work = clamp((st.pop * 0.55) / Math.max(1, need), 0.2, 1) * (1 + lawVal(k, "work")) * (1 - st.dev * 0.7) * (1 + modSum(st.mods, "prod"));
+    const foodCh = 1 + charterFx(st, "food");
     const sieged = !!st.siege;
     const millB = 1 + bcount(st, "mill") * BUILDINGS.mill.farmBoost;
     const drought = modSum(s.events.mods, "drought") && st.terrain.fert < 2 ? 0.5 : 1;
@@ -154,9 +157,9 @@ export function dailyEconomy() {
       const d = BUILDINGS[b.t], L = b.lvl * work;
       if (d.prod) for (const r in d.prod) {
         let v = d.prod[r] * L;
-        if (b.t === "farm") v *= (0.45 + st.terrain.fert * 0.75) * SEASON_FOOD[si] * millB * (1 + lawVal(k, "food")) * drought * (sieged ? 0 : 1);
+        if (b.t === "farm") v *= (0.45 + st.terrain.fert * 0.75) * SEASON_FOOD[si] * millB * (1 + lawVal(k, "food")) * drought * (sieged ? 0 : 1) * foodCh;
         if (b.t === "pasture") v *= (0.7 + st.terrain.fert * 0.4) * (sieged ? 0.2 : 1);
-        if (b.t === "fishery") v *= SEASON_FISH[si] * (st.blockaded ? 0.1 : 1) * (G.s.weather.type === "storm" ? 0.4 : 1);
+        if (b.t === "fishery") v *= SEASON_FISH[si] * (st.blockaded ? 0.1 : 1) * (G.s.weather.type === "storm" ? 0.4 : 1) * foodCh;
         if (b.t === "lumber") v *= 0.5 + st.terrain.forest * 2;
         if (b.t === "quarry") v *= 0.5 + st.terrain.hills * 2.2 + (st.deposits.includes("stone") ? 0.5 : 0);
         if (b.t === "mine") v *= 0.8 + st.terrain.hills * 1.5;
@@ -188,15 +191,23 @@ export function dailyEconomy() {
     for (const b of st.b) {
       if (!b.prog) continue;
       if (sieged) continue;
-      let speed = 1;
-      if (st.stock.tools > 0.3) { take("tools", 0.15); speed = 1.35; }
+      let speed = 1 + charterFx(st, "build") + modSum(K(st.owner).mods, "build");
+      if (st.stock.tools > 0.3) { take("tools", 0.15); speed += 0.35; }
       b.prog = Math.max(0, b.prog - speed);
       if (!b.prog) {
         b.upg = false;
         if (BUILDINGS[b.t].isRoad) invalidateRoads(st);
         if (b.t !== "road") deed(st.owner, "built");
         if (isPlayer(st.owner) && b.t !== "road") G.s.year = { ...(G.s.year || {}), built: ((G.s.year || {}).built || 0) + 1 };
+        if (isPlayer(st.owner) && b.t !== "road") emit("built", { sid: st.id, t: b.t });
         if (isPlayer(st.owner) && b.t !== "road") notify(`${BUILDINGS[b.t].icon} ${builtText(b.t, st, b.lvl, BUILDINGS[b.t].name)}`, "build", { sid: st.id });
+        if (b.t === "cathedral" && !b.upg) {
+          // years of work and a fortune in stone: the consecration is a day the realm remembers
+          k.legitimacy = Math.min(100, k.legitimacy + 8);
+          const rc = CH(k.ruler); if (rc) rc.renown = (rc.renown || 0) + 25;
+          chron(`The cathedral of ${st.name} is consecrated in ${k.name}. Bishops ride in from every see, the choir sings from dawn, and pilgrims fill the roads for a month.`, "build", [k.id]);
+          addMod(st, "trade", 0.25, 90, "Pilgrims at the new cathedral");
+        }
         if (b.t === "palace") { k.palaceBonus = true; chron(`A royal palace rises in ${st.name}. The court gathers in its great throne room.`, "build", [k.id]); }
       }
     }
@@ -227,7 +238,7 @@ export function monthlySettlements() {
     let target = 55 - (k.taxRate - 0.1) * 160;
     for (const b of st.b) if (!b.prog && BUILDINGS[b.t].happy && connected(st, b)) target += BUILDINGS[b.t].happy * b.lvl;
     target += lawVal(k, "happy") + modSum(st.mods, "happy") + modSum(k.mods, "happy");
-    target += councilSkill(k, "chaplain") * 0.4;
+    target += councilSkill(k, "chaplain") * 0.4 + charterFx(st, "happy");
     if (st.starving) target -= 22; else if (st.stock.food > st.foodNeed * 60) target += 4;
     if (st.occ != null) target -= 20;
     if (st.culture !== k.culture) target -= 7 + (k.laws.faith === "zealotry" ? 10 : 0);
@@ -240,13 +251,13 @@ export function monthlySettlements() {
     st.happy = clamp(st.happy + (st.happyTarget - st.happy) * 0.25, 0, 100);
     // unrest and revolt
     if (st.happy < 30) st.unrest = clamp(st.unrest + (30 - st.happy) / 2.5 + lawVal(k, "revolt") * 3, 0, 100);
-    else st.unrest = Math.max(0, st.unrest - 8);
+    else st.unrest = Math.max(0, st.unrest - 8 - charterFx(st, "unrest"));
     if (st.unrest >= 100 && !st.siege && !k.pirate) { st.unrest = 40; G.s.pendingRevolts = (G.s.pendingRevolts || []).concat(st.id); }
     // population
     const cap = housing(st);
-    let g = 0.006 + (st.happy - 50) / 6000 + lawVal(k, "growth") * 0.005 + modSum(st.mods, "growth");
+    let g = 0.006 + charterFx(st, "growth") + (st.happy - 50) / 6000 + lawVal(k, "growth") * 0.005 + modSum(st.mods, "growth") + modSum(k.mods, "growth");
     if (st.starving) g = -0.03;
-    if (st.plague) g -= 0.04 * (has(st, "church") ? 0.5 : 1);
+    if (st.plague) g -= 0.04 * (has(st, "church") || has(st, "cathedral") ? 0.5 : 1);
     if (st.siege) g -= 0.01;
     if (st.pop > cap) g = Math.min(g, -0.015);
     st.pop = Math.max(80, Math.round(st.pop * (1 + g)));
@@ -254,10 +265,10 @@ export function monthlySettlements() {
     if (st.plague) {
       st.plague--;
       if (!st.plague) { if (isPlayer(st.owner)) notify(`The plague has passed in ${st.name}. The bells ring again, and the shutters come down from the windows.`, "info"); }
-      else for (const nid of st.neighbors) { const n = ST(nid); if (!n.plague && rng.chance(has(n, "church") ? 0.08 : 0.18)) { n.plague = rng.int(2, 4); if (isPlayer(n.owner)) notify(`Plague has spread to ${n.name}!`, "bad", { sid: n.id }); } }
+      else for (const nid of st.neighbors) { const n = ST(nid); if (!n.plague && rng.chance(has(n, "cathedral") ? 0.04 : has(n, "church") ? 0.08 : 0.18)) { n.plague = rng.int(2, 4); if (isPlayer(n.owner)) notify(`Plague has spread to ${n.name}!`, "bad", { sid: n.id }); } }
     }
     // prosperity
-    const ptarget = 20 + st.happy * 0.35 + bcount(st, "market") * 6 + bcount(st, "guild") * 8 + bcount(st, "harbor") * 5 + (st.onRiver ? 4 : 0) - st.dev * 40 - (st.siege ? 20 : 0) - (st.blockaded ? 10 : 0);
+    const ptarget = 20 + st.happy * 0.35 + bcount(st, "market") * 6 + bcount(st, "guild") * 8 + bcount(st, "harbor") * 5 + bcount(st, "cathedral") * 4 + (st.onRiver ? 4 : 0) - st.dev * 40 - (st.siege ? 20 : 0) - (st.blockaded ? 10 : 0);
     st.prosperity = clamp(st.prosperity + clamp(ptarget - st.prosperity, -3, 2), 0, 100);
     st.dev = Math.max(0, st.dev - 0.06);
     // manpower
@@ -266,12 +277,12 @@ export function monthlySettlements() {
     st.maxManpower = maxMp;
     // taxes and trade go to whoever controls the place
     const pf = 0.5 + st.prosperity / 100;
-    let tax = st.pop * k.taxRate * 0.9 * pf * (1 + councilSkill(k, "steward") * 0.015) * (1 + modSum(st.mods, "tax") + modSum(k.mods, "tax"));
-    let trade = (st.pop / 100) * 2.2 * (1 + bcount(st, "market") * 0.25 + bcount(st, "guild") * 0.4) * pf;
+    let tax = st.pop * k.taxRate * 0.9 * pf * (1 + councilSkill(k, "steward") * 0.015) * (1 + modSum(st.mods, "tax") + modSum(k.mods, "tax") + charterFx(st, "tax"));
+    let trade = (st.pop / 100) * 2.2 * (1 + bcount(st, "market") * 0.25 + bcount(st, "guild") * 0.4 + bcount(st, "cathedral") * BUILDINGS.cathedral.trade) * pf;
     let sea = st.coastal ? (st.pop / 100) * 1.2 * (1 + bcount(st, "harbor") * 1.4) * pf : 0;
     if (st.blockaded) sea = 0;
     if (st.pirateThreat) sea *= 0.5;
-    trade = (trade + sea) * (1 + lawVal(k, "trade") + modSum(st.mods, "trade") + modSum(k.mods, "trade"));
+    trade = (trade + sea) * (1 + charterFx(st, "trade") + lawVal(k, "trade") + modSum(st.mods, "trade") + modSum(k.mods, "trade"));
     const tariff = trade * lawVal(k, "tariff") * 2;
     if (st.siege) { tax *= 0.2; trade *= 0.1; }
     st.income = { tax, trade: trade + tariff, sea };
@@ -288,7 +299,7 @@ export function monthlySettlements() {
 }
 export function maxManpower(st) {
   const k = K(st.owner);
-  return Math.round((st.pop * 0.06 * lawVal(k, "manpower") + bcount(st, "barracks") * BUILDINGS.barracks.manpower) * (st.holder != null ? 0.6 : 1));
+  return Math.round((st.pop * 0.06 * lawVal(k, "manpower") + bcount(st, "barracks") * BUILDINGS.barracks.manpower) * (st.holder != null ? 0.6 : 1) * (1 + charterFx(st, "manpower")));
 }
 
 /* ---------------- Prices and merchants ---------------- */

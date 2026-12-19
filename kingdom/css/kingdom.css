@@ -126,8 +126,9 @@ select.inp { width: auto; }
 .panel .pbody { flex: 1; overflow: auto; padding: 8px 14px 14px; }
 .panel .x, .modal .x, .inspector .x { position: absolute; right: 8px; top: 8px; border: 0; background: none; font-size: 18px; color: #6a4a24; cursor: pointer; }
 @keyframes slidein { from { transform: translateX(-16px); opacity: 0; } }
+@keyframes slideinR { from { transform: translateX(18px); opacity: 0; } }
 
-.inspector { position: absolute; right: 12px; top: 110px; width: 360px; max-height: calc(100vh - 170px); border-radius: 6px; display: flex; flex-direction: column; z-index: 5; animation: slidein .18s ease-out; }
+.inspector { position: absolute; right: 12px; top: 110px; width: 360px; max-height: calc(100vh - 170px); border-radius: 6px; display: flex; flex-direction: column; z-index: 5; animation: slideinR .2s ease-out; }
 .inspector .pbody { overflow: auto; padding: 10px 14px 14px; }
 .inspector .ihead { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid rgba(90,60,30,.35); }
 .inspector .ihead h2 { margin: 0; font-size: 18px; line-height: 1.1; }
@@ -434,3 +435,4 @@ blockquote.voice cite::before { content: "— "; }
 .ce.omen { font-style: italic; color: #3a3a6a; } .ce.feat { color: #7a5210; font-weight: 600; }
 .ce.world { color: #23466a; } .card.ethos { background: rgba(240,228,200,.6); border-color: rgba(138,104,48,.55); }
 .ce.season { font-style: italic; color: #3e5a3a; } .toast.season { border-left-color: #6a8a5a; }
+.honours { margin: 4px 0 6px; padding: 5px 8px; border-left: 3px solid var(--gold); background: rgba(240,228,200,.45); border-radius: 3px; }

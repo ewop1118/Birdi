@@ -3,7 +3,7 @@
    simulation runs years of history without errors while staying sane. Run: node kingdom/tests/sim.test.js */
 import { newGame } from "../js/sim/newgame.js";
 import { tick, resolvePendingBattle } from "../js/sim/sim.js";
-import { G } from "../js/sim/state.js";
+import { G, K as K0 } from "../js/sim/state.js";
 import { resolveEvent, eventDef, eventOptions } from "../js/sim/events.js";
 import { poiActions, doPoiAction, bandOf } from "../js/sim/poi.js";
 import { makeQuest, acceptQuest, activeQuests } from "../js/sim/quests.js";
@@ -14,11 +14,20 @@ import { generateWorld, LAYOUTS } from "../js/world/worldgen.js";
 import { save, load } from "../js/sim/save.js";
 import { startBuild, canBuild } from "../js/sim/economy.js";
 import { autoSpot } from "../js/sim/city.js";
-import { recruit } from "../js/sim/military.js";
+import { recruit, battleHonour } from "../js/sim/military.js";
+import { stirFeud, mediateFeud } from "../js/sim/intrigue.js";
+import { heirs as heirsOf, die as dieChar } from "../js/sim/chars.js";
+import { processDeaths } from "../js/sim/realm.js";
+import { sealCharter, charterError, charterCost } from "../js/sim/charters.js";
+import { monthlySettlements } from "../js/sim/economy.js";
 import { ETHOS, ensureIdentity, makeRivals, endRivalry, isRival, monthlyWorld } from "../js/sim/identity.js";
-import { relation } from "../js/sim/diplomacy.js";
+import { relation, remK } from "../js/sim/diplomacy.js";
 import { connected, occupant } from "../js/sim/city.js";
 import { BUILDINGS } from "../js/data/defs.js";
+import { monthlyPromotions, cityError } from "../js/sim/boroughs.js";
+import { proclaim, decreeError } from "../js/sim/decrees.js";
+import { monthlyGolden, inGoldenAge, goldenTests } from "../js/sim/goldenage.js";
+import { grid } from "../js/sim/city.js";
 
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; console.error("FAIL:", m); } else console.log("ok -", m); };
@@ -40,6 +49,12 @@ function run(startType, seed, years) {
     ok(spot && !canBuild(s.player.kid, st, "farm", spot.x, spot.y), `${startType}: a farm can be placed`);
     if (spot) startBuild(s.player.kid, st, "farm", spot.x, spot.y);
     recruit(s.player.kid, st, "levy", 30);
+    charterTest(startType);
+    promotionTest();
+    decreeTest();
+    goldenTest();
+    const ar = s.armies.find((a) => a.kingdom === s.player.kid);
+    if (ar) { const t0 = ar.title; for (let i = 0; i < 3; i++) battleHonour(ar, "Testfield"); ok(t0 || (ar.title && ar.honours.length === 3), `${startType}: three victories name an army (${ar.title})`); }
   }
   // exploration and the world beyond the towns
   ok(s.pois.length > 40, `${startType}: ${s.pois.length} sites generated`);
@@ -71,8 +86,8 @@ function run(startType, seed, years) {
     const st = s.settlements.find((x) => x.owner === s.player.kid);
     if (st) {
       const foe = s.armies.find((a) => a.kingdom !== s.player.kid) || s.armies[0];
-      for (const id of ["famine", "host_sighted", "guild_charter", "fair_on_the_road"]) {
-        const e = eventDef(id), ctx = { sid: st.id, aid: foe.id, n: 300, kid: foe.kingdom };
+      for (const id of ["famine", "host_sighted", "guild_charter", "fair_on_the_road", "charter_fair", "muster_day", "liberties_petition", "plot_uncovered", "cathedral_relic", "burgher_council"]) {
+        const e = eventDef(id), other = s.kingdoms.find((k) => k.alive && !k.pirate && k.id !== s.player.kid && k.id !== foe.kingdom), ctx = { sid: st.id, aid: foe.id, n: id === "plot_uncovered" ? other.id : 300, kid: foe.kingdom };
         const tx = e.text(ctx), ti = typeof e.title === "function" ? e.title(ctx) : e.title;
         let n = 0; for (const o of eventOptions(e, ctx)) { const out = o.fx(ctx); if (typeof out === "string" && out.length) n++; }
         try { e.when(); } catch (err) { ok(false, id + " when() threw " + err.message); }
@@ -110,9 +125,25 @@ function run(startType, seed, years) {
   if (x !== y && !isRival(x, y)) {
     const r0 = relation(x, y);
     makeRivals(x, y, "Test.");
-    ok(isRival(x, y) && isRival(y, x) && relation(x, y) <= r0 - 20, `${startType}: rivalry sours relations (${r0} -> ${relation(x, y)})`);
+    ok(isRival(x, y) && isRival(y, x) && relation(x, y) <= Math.max(-100, r0 - 20), `${startType}: rivalry sours relations (${r0} -> ${relation(x, y)})`);
     endRivalry(x, y, "Test.");
     ok(!isRival(x, y) && !isRival(y, x), `${startType}: rivalry can end`);
+  }
+  // the player can stir up a feud between two realms, and broker an end to one
+  {
+    const me = G.s.kingdoms.find((k) => k.id === G.s.player.kid), inf0 = me.infamy || 0;
+    const [p1, p2] = realms.filter((k) => k.alive && !(me.allies || []).includes(k.id)).slice(0, 2).map((k) => k.id);
+    if (p1 != null && p2 != null && !isRival(p1, p2) && !(G.s.kingdoms.find((k) => k.id === p1).allies || []).includes(p2)) {
+      me.gold = Math.max(me.gold, 0) + 1000; me.meddled = -1e6;
+      const e1 = stirFeud(me.id, p1, p2);
+      ok(!e1 && (isRival(p1, p2) || me.infamy > inf0), `${startType}: stirring a feud works or is found out (${e1 || (isRival(p1, p2) ? "rivals" : "caught")})`);
+      if (!isRival(p1, p2)) makeRivals(p1, p2, "Test.");
+      {
+        me.meddled = -1e6; for (const x of [p1, p2]) remK(x, me.id, 60, "Test", 12);
+        const e2 = mediateFeud(me.id, p1, p2);
+        ok(e2 ? /mistrusts|at war/.test(e2) : !isRival(p1, p2), `${startType}: mediation ends a feud, or is refused by those who mistrust us (${e2 || "ok"})`);
+      }
+    }
   }
   let worldErr = null;
   try { for (let i = 0; i < 40; i++) monthlyWorld(); } catch (e) { worldErr = e.message; }
@@ -121,6 +152,77 @@ function run(startType, seed, years) {
   const slow = (st, b) => { if (b.x < 0 || BUILDINGS[b.t].isRoad) return true; const sz = BUILDINGS[b.t].size || 1;
     for (let yy = b.y - 1; yy <= b.y + sz; yy++) for (let xx = b.x - 1; xx <= b.x + sz; xx++) { if ((xx === b.x - 1 || xx === b.x + sz) === (yy === b.y - 1 || yy === b.y + sz)) continue; const o = occupant(st, xx, yy); if (o && (o.t === "plaza" || (BUILDINGS[o.t] && BUILDINGS[o.t].isRoad && !o.prog))) return true; } return false; };
   ok(G.s.settlements.every((st) => st.b.every((b) => connected(st, b) === slow(st, b))), `${startType}: road connections agree`);
+  ok(G.s.settlements.some((st) => st.charter && st.owner !== G.s.player.kid), `${startType}: AI realms charter towns (${G.s.settlements.filter((st) => st.charter).length})`);
+}
+function goldenTest() {
+  // two years content, at peace and rightful bring a golden age; any failing month resets the count
+  const k = G.s.kingdoms.find((x) => x.id === G.s.player.kid);
+  const towns = G.s.settlements.filter((st) => st.owner === k.id && st.occ == null);
+  if (!towns.length) return;
+  const set = () => { for (const st of towns) { st.happy = 75; st.unrest = 0; } k.legitimacy = 80; k.gold = Math.max(k.gold, 100); };
+  set(); const peace = goldenTests(k).every(([, ok]) => ok);
+  if (!peace) { ok(true, "golden age skipped: the realm is at war"); return; }
+  k.golden = { n: 10, until: 0 }; k.legitimacy = 10; monthlyGolden();
+  ok(k.golden.n === 0, "a month of misrule resets the count toward a golden age");
+  k.golden = { n: 35, until: 0 }; set(); monthlyGolden();
+  ok(inGoldenAge(k) && (k.mods || []).some((m) => m.why === "A golden age"), "three good years bring a golden age");
+}
+function decreeTest() {
+  // a decree takes its price, does its work, and can't be cried again within the year
+  const k = G.s.kingdoms.find((x) => x.id === G.s.player.kid);
+  const town = G.s.settlements.find((st) => st.owner === k.id && st.occ == null);
+  if (!town) return;
+  k.gold += 3000; k.authority = 80; k.legitimacy = 80;
+  const g0 = k.gold;
+  ok(proclaim(k, "jubilee") == null && k.gold < g0 && (k.mods || []).some((m) => m.why === "The jubilee"), "a jubilee costs gold and gladdens the realm");
+  ok(decreeError(k, "jubilee") != null, "the same decree waits a year");
+  town.manpower = 0; const a0 = k.authority;
+  ok(proclaim(k, "ban") == null && town.manpower > 0 && k.authority < a0, "calling the ban refills the levies for authority");
+  town.unrest = 50; proclaim(k, "hue");
+  ok(town.unrest <= 25, "the hue and cry puts down unrest");
+  const mine = G.s.settlements.filter((st) => st.owner === k.id && st.occ == null);
+  if (mine.length > 1) {
+    for (const st of mine) { st.foodNeed = st.foodNeed || 5; st.stock.food = st.foodNeed * 200; }
+    ok(decreeError(k, "dole") != null, "the granaries stay shut while nobody is hungry");
+    mine[0].stock.food = 0; mine[0].starving = true;
+    ok(proclaim(k, "dole") == null && mine[0].stock.food >= mine[0].foodNeed * 30 - 1e-6 && !mine[0].starving, "opening the granaries feeds a hungry town from the full ones");
+  }
+  const gc = k.gold; proclaim(k, "clip");
+  ok(k.gold > gc && (k.mods || []).some((m) => m.key === "trade" && m.v < 0), "clipped coin fills the treasury and hurts trade");
+}
+function promotionTest() {
+  // a big, rich, content village becomes a city, keeping its plan and every building in place
+  const v = G.s.settlements.find((st) => st.type !== "city" && st.occ == null && !st.siege);
+  if (!v) return;
+  ok(cityError(v) != null, "a small town is not yet ready to be a city");
+  Object.assign(v, { pop: 2600, prosperity: 70, happy: 70 }); v.stock.food = 5000; K0(v.owner).lastRaised = -1e9;
+  for (const t of ["market", "church"]) if (!v.b.some((b) => b.t === t)) { const sp = autoSpot(v, t); if (sp) v.b.push({ t, x: sp.x, y: sp.y, lvl: 1, prog: 0 }); }
+  const size0 = grid(v).size, spots = v.b.map((b) => b.t + b.x + "," + b.y).join("|"), was = v.type;
+  monthlyPromotions();
+  ok(v.type === "city" && grid(v).size === size0 && v.b.filter((b) => b.t !== "walls").map((b) => b.t + b.x + "," + b.y).join("|") === spots.split("|").filter((x) => !x.startsWith("walls")).join("|"), `a ${was} grown large is raised to a city, its plan unchanged`);
+}
+function charterTest(startType) {
+  // a town charter costs gold, changes the town and can't be swapped straight back
+  const ck = G.s.kingdoms.find((k) => k.id === G.s.player.kid);
+  const town = G.s.settlements.find((st) => st.owner === ck.id && st.occ == null && st.charter !== "market" && !st.siege);
+  if (town) {
+    town.charterDay = -1e6; ck.gold += 2000;
+    monthlySettlements(); const before = town.income.trade, g0 = ck.gold;
+    const e = sealCharter(ck.id, town, "market");
+    monthlySettlements();
+    ok(!e && town.charter === "market" && ck.gold <= g0 - charterCost(town, "market") + 2000, `${startType}: market charter sealed (${e || "ok"})`);
+    ok(town.income.trade > before * 1.1 || before === 0, `${startType}: market charter raises trade (${before.toFixed(1)} -> ${town.income.trade.toFixed(1)})`);
+    ok(!!charterError(ck.id, town, "granary"), `${startType}: charters wait a year`);
+  }
+}
+// a ruler who dies without an heir is followed, once, by a kinsman of a cadet branch
+{
+  newGame({ seed: 404, layout: "continents", startType: "free", ruler: { name: "Test", focus: "warrior" } });
+  const k = G.s.kingdoms.find((x) => x.id === G.s.player.kid), r0 = G.s.chars[k.ruler];
+  for (const c of G.s.chars) if (c && c.alive && c.id !== r0.id && heirsOf(k.id).some((h) => h.id === c.id)) c.alive = false;
+  const noHeirs = !heirsOf(k.id).length;
+  dieChar(r0, "of a fever"); processDeaths();
+  ok(!noHeirs || (!G.s.gameOver && k.ruler !== r0.id && k.cousinCalled), `a kinsman takes an heirless throne (${G.s.gameOver ? "game over" : G.s.chars[k.ruler].name})`);
 }
 run("free", 101, 6);
 run("vassal", 202, 4);

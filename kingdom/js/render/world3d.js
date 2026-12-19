@@ -29,6 +29,12 @@ import { UNITS } from "../data/defs.js";
 import { RNG, clamp } from "../core/util.js";
 
 export const TILE = 0.28;
+/* smooth value noise in [0, 1] for the density of woodland */
+function standNoise(x, y) {
+  const h = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+  return (h(xi, yi) * (1 - u) + h(xi + 1, yi) * u) * (1 - v) + (h(xi, yi + 1) * (1 - u) + h(xi + 1, yi + 1) * u) * v;
+}
 
 export class World3D {
   constructor(container, opts = {}) {
@@ -108,8 +114,12 @@ export class World3D {
     const snowPatch = (mat) => {
       mat.onBeforeCompile = (sh) => {
         sh.uniforms.uSnow = this.shared.uSnow;
-        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vUpN;").replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\nvUpN = normalize(mat3(modelMatrix) * objectNormal).y;");
-        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vUpN; uniform float uSnow;").replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92,0.94,0.97), uSnow * smoothstep(0.45, 0.8, vUpN) * 0.85);");
+        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vUpN; varying vec2 vSW;").replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\nvUpN = normalize(mat3(modelMatrix) * objectNormal).y;")
+          .replace("#include <begin_vertex>", "#include <begin_vertex>\nvSW = (modelMatrix * vec4(transformed, 1.0)).xz;");
+        // snow lies thick on roofs but the ground between is trodden and patchy, so winter towns keep
+        // some colour: a smooth value noise at about a house's width breaks the cover up
+        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vUpN; varying vec2 vSW; uniform float uSnow;\nfloat snH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat snN(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(snH(i), snH(i + vec2(1.0, 0.0)), f.x), mix(snH(i + vec2(0.0, 1.0)), snH(i + vec2(1.0, 1.0)), f.x), f.y); }")
+          .replace("#include <color_fragment>", "#include <color_fragment>\n{ float flat_ = smoothstep(0.96, 0.995, vUpN); float pn = snN(vSW * 4.0) * 0.65 + snN(vSW * 13.0) * 0.35; float cover = mix(0.88, smoothstep(0.25, 0.7, pn) * 0.75 + 0.1, flat_); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.86,0.89,0.95), vec3(0.95,0.96,0.98), pn), uSnow * smoothstep(0.45, 0.8, vUpN) * cover); }");
       };
       return mat;
     };
@@ -134,6 +144,7 @@ export class World3D {
     this.ringMat = new THREE.MeshBasicMaterial({ color: 0xf0c860, transparent: true, opacity: 0.7, depthWrite: false, depthTest: false });
     this.pathMat = new THREE.LineDashedMaterial({ color: 0xffe9a0, dashSize: 0.4, gapSize: 0.25, transparent: true, opacity: 0.9, depthTest: false });
     this.smokeTex = makeSmokeTexture();
+    this.poolMat = new THREE.MeshBasicMaterial({ map: this.smokeTex, color: 0xff8a34, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: true });
   }
   flagMaterial(kid, kind = "banner") {
     const key = kid + kind;
@@ -357,17 +368,22 @@ export class World3D {
         for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < W && ny < H) { const j = idx(nx, ny); if (world.river[j] >= 2 || (world.lake && world.lake[j])) wet = true; } }
         if (wet && rng.chance(0.65)) { n = 2; kind = rng.chance(0.45) ? "birch" : "oak"; }
       }
+      // woods grow in stands and thin out into glades: a slow density field over the map, and within
+      // each cell the trees gather round one or two clump centres rather than spreading evenly
+      const dense = n >= 4 ? 0.45 + 1.1 * standNoise(x * 0.16, y * 0.16) : 1;
       // fractional densities: keep the expected count, not a rounded one
-      const want = n * Q.trees;
+      const want = n * Q.trees * dense;
       n = Math.floor(want) + (rng.next() < want % 1 ? 1 : 0);
+      const c1x = rng.next(), c1z = rng.next(), c2x = rng.next(), c2z = rng.next();
       for (let k = 0; k < n; k++) {
-        const fx = x + rng.next(), fz = y + rng.next();
+        const two = k % 2, sp = 0.18 + rng.next() * 0.2;
+        const fx = x + Math.min(0.999, Math.max(0, (two ? c2x : c1x) + rng.gauss() * sp)), fz = y + Math.min(0.999, Math.max(0, (two ? c2z : c1z) + rng.gauss() * sp));
         if (near(fx, fz)) continue;
         const kk = kind === "oak" && b === BI.FOREST && rng.chance(0.25) ? "pine" : kind;
         const key = Math.floor(fx / CH) + Math.floor(fz / CH) * NX;
         let c = chunks.get(key);
         if (!c) chunks.set(key, (c = { cx: (Math.floor(fx / CH) + 0.5) * CH, cz: (Math.floor(fz / CH) + 0.5) * CH, kinds: {} }));
-        (c.kinds[kk] = c.kinds[kk] || []).push([fx, fz, rng.range(0.7, 1.35), rng.next() * 6.28, rng.range(-0.08, 0.08)]);
+        (c.kinds[kk] = c.kinds[kk] || []).push([fx, fz, rng.range(0.7, 1.35) * (dense !== 1 ? 1.15 + dense * 0.25 : 1), rng.next() * 6.28, rng.range(-0.08, 0.08)]);
       }
     }
     this.trees = [];
@@ -636,6 +652,8 @@ export class World3D {
   _onSim(what, data) {
     if (!this.T) return;
     if (what === "battle" && data && data.where) this.battleEffect(data.where.x, data.where.y, true);
+    if (what === "built" && data && this.townSpots[data.sid]) this.builtEffect(data.sid);
+    if (what === "charter" && data && this.townSpots[data.sid]) { this._townsDirty = true; this.builtEffect(data.sid); }
     if (what === "borders" || what === "war" || what === "diplo") this._overlayDirty = true;
     if (what === "month") { this._townsDirty = true; this._overlayDirty = true; }
   }
@@ -646,7 +664,7 @@ export class World3D {
     this._syncCamps();
   }
   townKey(st) {
-    return st.b.map((b) => b.t + b.x + "," + b.y + ":" + b.lvl + (b.prog ? "p" + Math.ceil((1 - b.prog / Math.max(1, b.total || 1)) * 3) : "")).join("|") + "|" + ctrl(st) + "|" + seasonIdx(G.s.day) + "|" + Math.round((st.prosperity || 50) / 20) + (K(ctrl(st))?.capital === st.id ? "C" : "") + (st.occ != null ? "O" : "") + (st.wallDmg > 0.15 ? "W" + Math.ceil(st.wallDmg * 4) : "");
+    return st.b.map((b) => b.t + b.x + "," + b.y + ":" + b.lvl + (b.prog ? "p" + Math.ceil((1 - b.prog / Math.max(1, b.total || 1)) * 3) : "")).join("|") + "|" + ctrl(st) + "|" + seasonIdx(G.s.day) + "|" + Math.round((st.prosperity || 50) / 20) + (K(ctrl(st))?.capital === st.id ? "C" : "") + (st.occ != null ? "O" : "") + (st.wallDmg > 0.15 ? "W" + Math.ceil(st.wallDmg * 4) : "") + (st.charter || "") + st.type;
   }
   _syncTowns(force) {
     const s = G.s;
@@ -710,6 +728,16 @@ export class World3D {
     }
     if (t.win) inner.add(new THREE.Mesh(t.win, this.winMat));
     if (t.glow) inner.add(new THREE.Mesh(t.glow, this.glowMat));
+    // by night each street lamp throws a warm pool of light on the cobbles, and the square glows
+    if (t.lamps && t.lamps.length && g) {
+      const pos = [], uv = [], add = (x, z, r) => { pos.push(x - r, 0.03, z - r, x - r, 0.03, z + r, x + r, 0.03, z - r, x + r, 0.03, z - r, x - r, 0.03, z + r, x + r, 0.03, z + r); uv.push(0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1); };
+      for (let i = 0; i < t.lamps.length; i += 2) add(t.lamps[i], t.lamps[i + 1], 0.55);
+      add(g.cx - g.size / 2 + 0.5, g.cy - g.size / 2 + 0.5, 1.6);
+      const bg = new THREE.BufferGeometry();
+      bg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      bg.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+      const pm = new THREE.Mesh(bg, this.poolMat); pm.renderOrder = 2; inner.add(pm);
+    }
     if (t.scaf) { const m = new THREE.Mesh(t.scaf, this.scafMat); m.castShadow = true; inner.add(m); }
     grp.userData.mills = [];
     for (const ml of t.mills) {
@@ -889,12 +917,51 @@ export class World3D {
     const n = big ? 14 : 6;
     for (let i = 0; i < n; i++) this._smoke(x + (Math.random() - 0.5) * 1.2, meshHeight(this.T, x, z) + 0.1, z + (Math.random() - 0.5) * 1.2, big ? 0xb8a890 : 0x9a9a9a, 3 + Math.random() * 2, 0.9);
   }
-  _smoke(x, y, z, color, life = 3, size = 0.6, vy = 0.35) {
-    if (Math.random() > this.Q.smoke || this.objects.effects.length > 120 * this.Q.smoke) return;
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color, transparent: true, opacity: 0.6, depthWrite: false }));
+  /* a building finished in one of our towns: a shower of gold motes and a puff of mason's dust */
+  builtEffect(sid) {
+    const sp = this.townSpots[sid];
+    if (!this._near(sp.x, sp.y, 60)) return;
+    for (let i = 0; i < 4; i++) this._smoke(sp.x + (Math.random() - 0.5) * sp.r, sp.h + 0.05, sp.y + (Math.random() - 0.5) * sp.r, 0xc8b898, 2.2, 0.25, 0.15);
+    for (let i = 0; i < 10; i++) this._smoke(sp.x + (Math.random() - 0.5) * sp.r * 0.8, sp.h + 0.2 + Math.random() * 0.3, sp.y + (Math.random() - 0.5) * sp.r * 0.8, 0xffd060, 1.2 + Math.random() * 0.8, 0.06, 0.18 + Math.random() * 0.2, true);
+  }
+  /* a town's troubles, seen from the map: a sickly haze hangs over a plague town, and a town near
+     revolt smokes with riot fires, embers rising from its streets */
+  _troubles() {
+    for (const st of G.s.settlements) {
+      if (!st.plague && (st.unrest || 0) < 55) continue;
+      const sp = this.townSpots[st.id];
+      if (!sp || !this._near(sp.x, sp.y, 50) || !knownSettlement(st)) continue;
+      const rx = () => (Math.random() - 0.5) * sp.r * 1.1;
+      if (st.plague) this._smoke(sp.x + rx(), sp.h + 0.08, sp.y + rx(), 0x8a9a60, 5, 0.8 + Math.random() * 0.4, 0.05, false, true);
+      if ((st.unrest || 0) >= 55) {
+        const x = sp.x + rx() * 0.8, z = sp.y + rx() * 0.8;
+        for (let k = 0; k < 2; k++) this._smoke(x + (Math.random() - 0.5) * 0.15, sp.h + 0.1, z + (Math.random() - 0.5) * 0.15, 0x2a2420, 5, 0.55, 0.28, false, true);
+        if (Math.random() < (st.unrest - 45) / 60) for (let k = 0; k < 3; k++) this._smoke(x + (Math.random() - 0.5) * 0.12, sp.h + 0.06, z + (Math.random() - 0.5) * 0.12, 0xff7a2a, 0.8 + Math.random() * 0.6, 0.09, 0.35 + Math.random() * 0.2, true);
+      }
+    }
+  }
+  /* where an order was given: two rings ripple out on the ground, gold for a march, red for an attack */
+  orderPing(x, z, hostile = false) {
+    if (!this.T) return;
+    if (!this._pingGeo) this._pingGeo = new THREE.RingGeometry(0.82, 1, 32).rotateX(-Math.PI / 2);
+    const y = Math.max(meshHeight(this.T, x, z), 0) + 0.04;
+    for (let k = 0; k < 2; k++) {
+      const mat = new THREE.MeshBasicMaterial({ color: hostile ? 0xff5a3a : 0xffd870, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending });
+      const ring = new THREE.Mesh(this._pingGeo, mat);
+      ring.position.set(x, y, z);
+      ring.userData = { t: -k * 0.18, life: 0.75 };
+      ring.renderOrder = 5;
+      this.scene.add(ring);
+      (this._pings = this._pings || []).push(ring);
+    }
+  }
+  _smoke(x, y, z, color, life = 3, size = 0.6, vy = 0.35, glow = false, force = false) {
+    if (!glow && ((!force && Math.random() > this.Q.smoke) || this.objects.effects.length > 120 * Math.max(0.6, this.Q.smoke))) return;
+    if (glow && this.objects.effects.length > 160) return;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex, color, transparent: true, opacity: 0.6, depthWrite: false, blending: glow ? THREE.AdditiveBlending : THREE.NormalBlending }));
     sp.position.set(x, y, z);
     sp.scale.setScalar(size);
-    sp.userData = { life, t: 0, vy, size };
+    sp.userData = { life, t: 0, vy, size, op: force ? 0.85 : 0.6 };
     this.scene.add(sp);
     this.objects.effects.push(sp);
   }
@@ -984,8 +1051,19 @@ export class World3D {
       sp.position.y += u.vy * dt;
       sp.position.x += s.weather.wind * dt * 0.3;
       sp.scale.setScalar(u.size * (1 + u.t * 0.6));
-      sp.material.opacity = 0.6 * (1 - u.t / u.life);
+      sp.material.opacity = u.op * Math.min(1, u.t * 4) * (1 - u.t / u.life);
       if (u.t >= u.life) { this.scene.remove(sp); sp.material.dispose(); return false; }
+      return true;
+    });
+    this._troubleT = (this._troubleT || 0) - dt;
+    if (this._troubleT <= 0) { this._troubleT = 0.7; this._troubles(); }
+    if (this._pings && this._pings.length) this._pings = this._pings.filter((r) => {
+      const u = r.userData;
+      u.t += dt;
+      const f = Math.max(0, u.t / u.life);
+      r.scale.setScalar(0.15 + f * 0.7 * Math.max(1, this.cam.dist / 14));
+      r.material.opacity = u.t < 0 ? 0 : 0.9 * (1 - f);
+      if (u.t >= u.life) { this.scene.remove(r); r.material.dispose(); return false; }
       return true;
     });
     // selection
@@ -1033,6 +1111,13 @@ export class World3D {
     this.hemi.color.setRGB(0.75 - night * 0.35, 0.84 - night * 0.32, 1.0 - night * 0.15).lerp(new THREE.Color(0.98, 0.8, 0.6), golden * 0.4).lerp(new THREE.Color(0.72, 0.82, 1.0), morning * 0.3);
     // by night the walls take the blue of the sky and the glow of the streets, not black
     this.hemi.groundColor.setRGB(0.35 - night * 0.1, 0.29 - night * 0.04, 0.19 + night * 0.12);
+    // snow throws the light back: winter days are lower and bluer so the white doesn't glare
+    const sn = this.shared.uSnow.value;
+    if (sn > 0.01) {
+      this.sun.intensity *= 1 - sn * 0.2;
+      this.hemi.intensity *= 1 - sn * 0.12;
+      this.sun.color.lerp(new THREE.Color(0.86, 0.9, 1.0), sn * 0.35 * (1 - night));
+    }
     this.fill.intensity = 0.25 + night * 0.45;
     this.fill.position.copy(t).add(new THREE.Vector3(-sunDir.x, 0.6, -sunDir.z).multiplyScalar(50));
     this.fill.target = this.sun.target;
@@ -1072,6 +1157,7 @@ export class World3D {
     // windows glow at night
     const glow = clamp(night * 1.4 + dusk * 0.4, 0, 1);
     this.winMat.color.setRGB(0.23 + glow * 0.9, 0.16 + glow * 0.62, 0.1 + glow * 0.25);
+    if (this.poolMat) { this.poolMat.opacity = Math.max(0, night * 1.2 - 0.2) * 0.42; this.poolMat.visible = this.poolMat.opacity > 0.01; }
     this.renderer.toneMappingExposure = 1.05 + night * 0.25 + golden * 0.04;
     this.weather.update(dt, wt, new THREE.Vector3(this.cam.x, 0, this.cam.z), (s.weather.intensity || 0.8) * (this.cam.dist < 80 ? 1 : 0.3), s.weather.wind || 0);
     this.comet.update(!!(s.comet && s.comet.until > s.day), night, this.time, this.camera);

@@ -171,11 +171,14 @@ function ringWalls(m, win, st, g, ring, P, rng, walls, towers, gate) {
    the next, its course wandering a little either side so the lanes bend, widen and narrow */
 function streets(m, st, g, tx, city) {
   const S = g.size, half = S / 2, at = new Uint8Array(S * S);
+  const open = st.type !== "castle" && !st.b.some((b) => b.t === "walls");
   for (const b of st.b) if (b.x >= 0 && !b.prog && (b.t === "road" || b.t === "bridge") && b.x < S && b.y < S) at[b.y * S + b.x] = b.t === "road" ? 1 : 2;
   const ph = (st.id * 0.37) % 6.283;
   const node = (x, y) => at[y * S + x] === 2 ? [tx(x), tx(y)] : [tx(x) + 0.15 * Math.sin(0.83 * y + 0.4 * x + ph), tx(y) + 0.15 * Math.sin(0.79 * x + 0.45 * y + ph * 1.7)];
   const wide = (x, y) => (city ? 0.56 : 0.44) + 0.1 * Math.sin(x * 1.9 + y * 2.3 + ph);
   const col = city ? mixHex(PAVE, DIRT, 0.25) : 0x9a8a6a;
+  const gutter = city ? mixHex(col, STONE_D, 0.45) : mixHex(col, 0x6a5a40, 0.45);
+  const patch = city ? mixHex(col, 0xb0a894, 0.35) : mixHex(col, 0x7a8a4a, 0.4);
   const ribbon = (a, b, w, bend) => {
     const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz);
     if (len < 0.01) return;
@@ -183,7 +186,11 @@ function streets(m, st, g, tx, city) {
     const nx = -dz / len, nz = dx / len, mx = (a[0] + b[0]) / 2 + nx * bend, mz = (a[1] + b[1]) / 2 + nz * bend;
     for (const [p, q] of [[a, [mx, mz]], [[mx, mz], b]]) {
       const ex = q[0] - p[0], ez = q[1] - p[1], l2 = Math.hypot(ex, ez);
-      m.plane((p[0] + q[0]) / 2, 0.012, (p[1] + q[1]) / 2, l2 + 0.04, w, col, Math.atan2(-ez, ex));
+      const ry = Math.atan2(-ez, ex), cx = (p[0] + q[0]) / 2, cz = (p[1] + q[1]) / 2;
+      m.plane(cx, 0.012, cz, l2 + 0.04, w, col, ry);
+      // a city street has a gutter down its crown; a lane, the two ruts of the carts
+      if (city) m.plane(cx, 0.0135, cz, l2 + 0.02, 0.05, gutter, ry);
+      else for (const sd of [-0.11, 0.11]) m.plane(cx - Math.sin(ry) * sd, 0.0135, cz - Math.cos(ry) * sd, l2, 0.035, gutter, ry);
     }
     m.cyl(mx, 0, mz, w / 2, 0.0125, col, 8);
   };
@@ -191,6 +198,9 @@ function streets(m, st, g, tx, city) {
     if (!at[y * S + x]) continue;
     const a = node(x, y), w = wide(x, y);
     if (at[y * S + x] === 1) m.cyl(a[0], 0, a[1], w / 2, 0.0125, col, 8);
+    // mended setts in a street, a tuft of grass in a lane
+    const hsh = Math.sin(x * 12.9898 + y * 78.233 + ph) * 43758.5453 % 1;
+    if (at[y * S + x] === 1 && Math.abs(hsh) < 0.22) m.cyl(a[0] + hsh * 0.6, 0, a[1] - hsh * 0.5, 0.1 + Math.abs(hsh) * 0.3, 0.013, patch, 7);
     for (const [dx, dy] of [[1, 0], [0, 1]]) {
       const nx = x + dx, ny = y + dy;
       if (nx < S && ny < S && at[ny * S + nx]) ribbon(a, node(nx, ny), (w + wide(nx, ny)) / 2, 0.07 * Math.sin(x * 2.1 + y * 1.3 + ph));
@@ -198,7 +208,27 @@ function streets(m, st, g, tx, city) {
     // a street at the edge of the plan runs on out to meet the road beyond
     if (at[y * S + x] === 1) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx, ny = y + dy;
-      if (nx < 0 || ny < 0 || nx >= S || ny >= S) ribbon(a, [tx(x) + dx * 0.55, tx(y) + dy * 0.55], w, 0);
+      if (nx < 0 || ny < 0 || nx >= S || ny >= S) {
+        ribbon(a, [tx(x) + dx * 0.55, tx(y) + dy * 0.55], w, 0);
+      }
+    }
+    // where a lane runs out of an unwalled place: a pair of gateposts and a board with its name
+    if (open && !m.lod && at[y * S + x] === 1 && Math.hypot(x - g.cx, y - g.cy) > 2.5) {
+      const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < S && ny < S && (at[ny * S + nx] || (nx === g.cx && ny === g.cy)); });
+      if (nb.length === 1) {
+        const dx = -nb[0][0], dy = -nb[0][1];
+        if (Math.hypot(x + dx - g.cx, y + dy - g.cy) > Math.hypot(x - g.cx, y - g.cy)) {
+          const ex = a[0] + dx * 0.3, ez = a[1] + dy * 0.3, px = dy, pz = dx, hw = w / 2 + 0.06;
+          for (const sd of [-1, 1]) {
+            const qx = ex + px * hw * sd, qz = ez + pz * hw * sd;
+            m.box(qx, 0, qz, 0.08, 0.05, 0.08, STONE_D).box(qx, 0.05, qz, 0.05, 0.3, 0.05, 0x4a3420).cone(qx, 0.35, qz, 0.04, 0.05, 0x3a2a18, 4);
+          }
+          m.box(ex, 0.3, ez, px ? w + 0.2 : 0.04, 0.035, pz ? w + 0.2 : 0.04, 0x4a3420);
+          // the name board hangs from the beam on two short chains
+          m.box(ex, 0.19, ez, px ? 0.22 : 0.015, 0.08, pz ? 0.22 : 0.015, 0xe0cc9a);
+          for (const sd of [-1, 1]) m.box(ex + px * 0.08 * sd, 0.27, ez + pz * 0.08 * sd, 0.006, 0.04, 0.006, DARK);
+        }
+      }
     }
   }
   void half;
@@ -224,6 +254,80 @@ function square(m, g, tx, rng, kind, wealth) {
   }
   // a ring of darker setts round the fountain
   m.cyl(px, 0, pz, 0.48, 0.0115, mixHex(col, STONE_D, 0.4), 12);
+}
+
+/* what a town's charter puts in its square: bunting for a market, a maypole for liberties,
+   butts for the muster, ricks for the granary, a crane for the masons */
+function charterSigns(m0, kind, px, pz, rng, P, village) {
+  const rot = (ox, oz, ry) => [Math.cos(ry) * ox + Math.sin(ry) * oz, -Math.sin(ry) * ox + Math.cos(ry) * oz];
+  // drawn at a larger scale about the square's centre, so they read from the map
+  const S = 1.7, X = (x) => px + (x - px) * S, Z = (z) => pz + (z - pz) * S;
+  const m = {
+    box(x, y, z, w, h, d, c, ry) { m0.box(X(x), y * S, Z(z), w * S, h * S, d * S, c, ry); return m; },
+    cyl(x, y, z, r, h, c, seg, r2) { m0.cyl(X(x), y * S, Z(z), r * S, h * S, c, seg, r2 != null ? r2 * S : null); return m; },
+    cone(x, y, z, r, h, c, seg) { m0.cone(X(x), y * S, Z(z), r * S, h * S, c, seg); return m; },
+  };
+  const a0 = rng.next() * 6.283, R = (village ? 0.66 : 0.92) / S;
+  const at = (a, r) => [px + Math.cos(a) * r, pz + Math.sin(a) * r];
+  if (kind === "market") {
+    // four poles round the square with pennant strings slung between them
+    const cols = [0xc83a2a, 0xe8c04a, 0x2a5aa8, 0xf0e8d8, 0x3a8a4a];
+    const poles = [0, 1, 2, 3].map((i) => at(a0 + i * 1.571, R + 0.08));
+    for (const [x, z] of poles) m.cyl(x, 0, z, 0.014, 0.42, WOOD, 5);
+    for (let i = 0; i < 4; i++) {
+      const [x1, z1] = poles[i], [x2, z2] = poles[(i + 1) % 4];
+      const ry = -Math.atan2(z2 - z1, x2 - x1);
+      for (let k = 1; k < 8; k++) {
+        const t = k / 8, sag = Math.sin(t * Math.PI) * 0.08;
+        m.box(x1 + (x2 - x1) * t, 0.33 - sag, z1 + (z2 - z1) * t, 0.04, 0.06, 0.006, cols[(k + i) % cols.length], ry);
+      }
+    }
+    // a pair of striped stalls
+    for (const da of [0.6, -0.6]) {
+      const [x, z] = at(a0 + 0.785 + da, R * 0.85), ry = -(a0 + 0.785 + da);
+      m.box(x, 0, z, 0.22, 0.1, 0.12, WOOD_L, ry).box(x, 0.17, z, 0.26, 0.02, 0.16, rng.pick([0xc83a2a, 0x2a5aa8, 0x3a8a4a]), ry);
+      for (const s of [-1, 1]) { const [ox, oz] = rot(s * 0.11, 0, ry); m.box(x + ox, 0, z + oz, 0.015, 0.17, 0.015, WOOD, ry); }
+    }
+  } else if (kind === "liberties") {
+    const [x, z] = at(a0, R);
+    m.cyl(x, 0, z, 0.06, 0.015, 0x6a8a3e, 8).cyl(x, 0, z, 0.016, 0.75, 0xe8dcc0, 6, 0.01);
+    m.cyl(x, 0.6, z, 0.07, 0.03, 0x4a7a3a, 8).cone(x, 0.75, z, 0.025, 0.06, 0xd8b040, 5);
+    const cols = [0xc83a2a, 0x2a5aa8, 0xe8c04a, 0xf0f0f0, 0x8a3aa8, 0x3a8a4a];
+    for (let i = 0; i < 6; i++) {
+      // ribbons from the crown down to the dancers' hands
+      const a = i * 1.047 + 0.3, ex = x + Math.cos(a) * 0.26, ez = z + Math.sin(a) * 0.26;
+      for (let k = 1; k < 6; k++) { const t = k / 6; m.box(x + (ex - x) * t, 0.6 - t * 0.42, z + (ez - z) * t, 0.012, 0.012, 0.012, cols[i]); }
+      m.box(ex, 0.18, ez, 0.006, 0.05, 0.006, cols[i]);
+      m.box(ex, 0, ez, 0.03, 0.09, 0.03, rng.pick(P.wall)).box(ex, 0.09, ez, 0.022, 0.022, 0.022, 0xd8b090);
+    }
+  } else if (kind === "muster") {
+    for (let i = -1; i <= 1; i++) {
+      const [x, z] = at(a0 + i * 0.32, R);
+      m.cyl(x, 0, z, 0.012, 0.2, WOOD, 4).cyl(x, 0.12, z, 0.065, 0.02, 0xd8c070, 10);
+      m.cyl(x, 0.122, z, 0.04, 0.021, 0xc83a2a, 10).cyl(x, 0.124, z, 0.015, 0.022, 0xf0e8d8, 8);
+    }
+    const [x, z] = at(a0 + 1.4, R), ry = -(a0 + 1.4);
+    m.box(x, 0, z, 0.3, 0.02, 0.05, WOOD, ry);
+    for (let k = -2; k <= 2; k++) { const [ox, oz] = rot(k * 0.06, 0, ry); m.cyl(x + ox, 0, z + oz, 0.006, 0.26, WOOD_L, 4).cone(x + ox, 0.26, z + oz, 0.012, 0.04, 0x9aa0a8, 4); }
+  } else if (kind === "granary") {
+    for (let i = 0; i < 3; i++) {
+      const [x, z] = at(a0 + i * 0.45, R + rng.range(-0.05, 0.08));
+      m.cyl(x, 0, z, 0.1, 0.1, THATCH, 8).cone(x, 0.1, z, 0.1, 0.09, shade(THATCH, 0.9), 8);
+    }
+    const [x, z] = at(a0 + 2.2, R);
+    for (let k = 0; k < 5; k++) m.box(x + (k % 3) * 0.055 - 0.05, k < 3 ? 0 : 0.045, z + (k < 3 ? 0 : 0.02), 0.05, 0.045, 0.04, 0xc8b088, rng.range(0, 0.4));
+  } else if (kind === "masons") {
+    const [x, z] = at(a0, R), ry = -a0;
+    // a treadwheel crane: an A-frame, a jib and a hanging block
+    for (const s of [-1, 1]) { const [ox, oz] = rot(0, s * 0.07, ry); m.box(x + ox, 0, z + oz, 0.02, 0.55, 0.02, WOOD, ry); }
+    const [jx, jz] = rot(-0.15, 0, ry);
+    m.box(x + jx, 0.52, z + jz, 0.42, 0.025, 0.025, WOOD, ry);
+    const [hx, hz] = rot(-0.34, 0, ry);
+    m.box(x + hx, 0.3, z + hz, 0.004, 0.22, 0.004, 0x3a3020).box(x + hx, 0.22, z + hz, 0.07, 0.06, 0.06, STONE, ry);
+    m.cyl(x, 0.02, z, 0.12, 0.03, WOOD_L, 10);
+    const [bx, bz] = at(a0 + 0.7, R);
+    for (let k = 0; k < 4; k++) m.box(bx + (k % 2) * 0.09, (k >> 1) * 0.06, bz + rng.range(-0.02, 0.02), 0.08, 0.06, 0.07, mixHex(STONE, 0xe0d8c0, 0.3), rng.range(-0.2, 0.2));
+  }
 }
 
 /* ---------- each building type, centred at (x, z) in tile units ---------- */
@@ -339,6 +443,48 @@ const B = {
     for (let i = 0; i < 3; i++) win.quadV(x - 0.05 + i * 0.15, h * 0.35, z + w / 2 + 0.005, 0.05, 0.14, 0xffb060);
     win.addGeo(new THREE.CircleGeometry(0.06, 10).toNonIndexed(), 0xffb060, x + 0.08 + len / 2 + 0.005, h * 0.75, z, 1, 1, 1, 0, Math.PI / 2, 0);
   },
+  cathedral(m, win, glow, x, z, lvl, P, rng, s, extra) {
+    // a great church filling its two-by-two plot: a tall nave with lower aisles and flying
+    // buttresses, a transept, a round apse at the east end, twin towers at the west front with
+    // spires, a lantern spire over the crossing and a rose window over the doors
+    const roof = shade(P.pick(P.roof), 0.8), lead = 0x5a6470, ST1 = mixHex(STONE, 0xe8dcc0, 0.35), gold = 0xd8b030;
+    const L = 1.5, W = 0.46, H = 0.82, x0 = x - L / 2;
+    m.box(x, 0, z, L, H, W, ST1).gable(x, H, z, L + 0.04, 0.36, W + 0.06, lead);
+    for (const sd of [-1, 1]) {
+      // aisles with their lean-to roofs, and the buttresses leaping from them to the nave
+      m.box(x + 0.02, 0, z + sd * (W / 2 + 0.12), L - 0.16, 0.46, 0.24, ST1).box(x + 0.02, 0.46, z + sd * (W / 2 + 0.12), L - 0.12, 0.05, 0.28, lead);
+      for (let i = 0; i < 5; i++) {
+        const bx = x0 + 0.26 + i * 0.26;
+        m.box(bx, 0, z + sd * (W / 2 + 0.27), 0.06, 0.62, 0.07, STONE).cone(bx, 0.62, z + sd * (W / 2 + 0.27), 0.04, 0.12, STONE, 4, Math.PI / 4);
+        m.box(bx, 0.6, z + sd * (W / 2 + 0.13), 0.04, 0.035, 0.3, STONE, 0);
+        win.quadV(bx + 0.13, 0.48, z + sd * (W / 2 + 0.005), 0.06, 0.2, 0xffb060, sd < 0 ? Math.PI : 0);
+        win.quadV(bx + 0.13, 0.12, z + sd * (W / 2 + 0.24 + 0.005), 0.05, 0.2, 0xffb060, sd < 0 ? Math.PI : 0);
+      }
+    }
+    // the transept and its gables
+    m.box(x + 0.3, 0, z, 0.34, H * 0.92, W + 0.78, ST1).gable(x + 0.3, H * 0.92, z, 0.38, 0.32, W + 0.82, lead, Math.PI / 2);
+    for (const sd of [-1, 1]) win.addGeo(new THREE.CircleGeometry(0.075, 10).toNonIndexed(), 0xffb060, x + 0.3, H * 0.62, z + sd * ((W + 0.78) / 2 + 0.006), 1, 1, 1, 0, sd < 0 ? Math.PI : 0, 0);
+    // the apse
+    m.cyl(x + L / 2, 0, z, W / 2 + 0.02, H * 0.85, ST1, 10).cone(x + L / 2, H * 0.85, z, W / 2 + 0.05, 0.24, lead, 10);
+    // the lantern spire over the crossing
+    m.box(x + 0.3, H, z, 0.24, 0.34, 0.24, ST1).cone(x + 0.3, H + 0.34, z, 0.18, 0.7, lead, 8, Math.PI / 8);
+    m.box(x + 0.3, H + 1.02, z, 0.012, 0.12, 0.012, gold).box(x + 0.3, H + 1.09, z, 0.06, 0.012, 0.012, gold);
+    // the west front: twin towers, a great door and the rose window between them
+    const TH = H + 0.62;
+    for (const sd of [-1, 1]) {
+      const tz = z + sd * 0.24;
+      m.box(x0 - 0.04, 0, tz, 0.3, TH, 0.26, ST1).box(x0 - 0.04, TH, tz, 0.33, 0.05, 0.29, STONE);
+      m.cone(x0 - 0.04, TH + 0.05, tz, 0.17, 0.62, lead, 8, Math.PI / 8).box(x0 - 0.04, TH + 0.66, tz, 0.01, 0.07, 0.01, gold);
+      for (let f = 0; f < 3; f++) win.quadV(x0 - 0.195, 0.3 + f * 0.36, tz, 0.05, 0.16, 0xffb060, -Math.PI / 2);
+      for (const ox of [-0.13, 0.13]) for (const oz of [-0.11, 0.11]) m.cone(x0 - 0.04 + ox, TH + 0.05, tz + oz, 0.025, 0.12, STONE, 4, Math.PI / 4);
+    }
+    m.box(x0 - 0.16, 0, z, 0.06, 0.3, 0.16, DARK).gable(x0 - 0.16, 0.3, z, 0.1, 0.08, 0.2, STONE, Math.PI / 2);
+    win.addGeo(new THREE.CircleGeometry(0.1, 12).toNonIndexed(), 0xffb060, x0 - 0.002, H * 0.66, z, 1, 1, 1, 0, -Math.PI / 2, 0);
+    // the cathedral close: paving before the west door and a few graves along the south side
+    m.plane(x0 - 0.12, 0.008, z, 0.36, 0.9, PAVE);
+    if (!m.lod) for (let i = 0; i < 6; i++) m.box(x0 + 0.3 + i * 0.18, 0, z + W / 2 + 0.46 + (i % 2) * 0.06, 0.04, 0.07, 0.015, STONE_D);
+    extra.flags.push({ x: x0 - 0.04, y: TH + 0.75, z: z - 0.24, h: 0.15 });
+  },
   guild(m, win, glow, x, z, lvl, P, rng) {
     const h = 0.7 + lvl * 0.15;
     m.box(x, 0, z, 0.6, h, 0.5, P.pick(P.wall));
@@ -371,15 +517,34 @@ const B = {
     m.box(x, 0.55, z, extra.wx ? 0.04 : 0.74, 0.04, extra.wz ? 0.04 : 0.74, WOOD);
   },
   keep(m, win, glow, x, z, lvl, P, rng) {
-    // 2x2 footprint centred at x,z
-    const h = 1.2 + lvl * 0.35;
-    m.box(x, 0, z, 1.3, h, 1.3, STONE, 0, 0.04);
-    crenels(m, x, h, z, 1.3, 1.3, 0.12, STONE);
+    // 2x2 footprint centred at x,z: a great tower on a battered plinth, string courses and flat
+    // buttresses breaking up its faces, arrow slits, a forebuilding whose stair climbs to the door on
+    // the first floor, and a lead roof with a watch turret behind the battlements
+    const h = 1.2 + lvl * 0.35, W2 = 1.3, ST2 = mixHex(STONE, 0x8a8a78, 0.15);
+    m.box(x, 0, z, W2 + 0.12, 0.16, W2 + 0.12, mixHex(STONE_D, 0x6a7058, 0.2), 0, 0.02).box(x, 0.16, z, W2 + 0.05, 0.06, W2 + 0.05, STONE_D);
+    m.box(x, 0, z, W2, h, W2, ST2, 0, 0.04);
+    for (const f of [0.36, 0.7]) m.box(x, h * f, z, W2 + 0.03, 0.035, W2 + 0.03, STONE_D);
+    crenels(m, x, h, z, W2, W2, 0.12, STONE);
+    for (const [ox, oz, ry] of [[0, W2 / 2, 0], [0, -W2 / 2, 0], [W2 / 2, 0, Math.PI / 2], [-W2 / 2, 0, Math.PI / 2]]) {
+      // a flat buttress up the middle of each face, slits either side
+      m.box(x + ox * 1.02, 0, z + oz * 1.02, 0.14, h * 0.96, 0.05, STONE, ry);
+      if (m.lod) continue;
+      for (const sd of [-0.32, 0.32]) for (let f = 0; f < 3; f++) {
+        const sx = ry ? 0 : sd, sz = ry ? sd : 0;
+        m.box(x + ox * 1.01 + sx, 0.35 + f * h * 0.27, z + oz * 1.01 + sz, ry ? 0.012 : 0.03, 0.1, ry ? 0.03 : 0.012, DARK);
+      }
+    }
     for (const [ox, oz] of [[0.65, 0.65], [-0.65, 0.65], [0.65, -0.65], [-0.65, -0.65]]) roundTower(m, win, x + ox, z + oz, 0.2, h + 0.3, P.pick(P.roof), STONE, lvl > 1);
-    m.box(x, h, z, 0.6, 0.35, 0.6, STONE_D);
-    m.box(x, 0, z + 0.66, 0.26, 0.34, 0.03, DARK);
-    for (const s of [-1, 1]) for (let f = 0; f < 3; f++) win.quadV(x + s * 0.3, 0.3 + f * h * 0.27, z + 0.655, 0.06, 0.1, 0xffc070);
-    m.box(x, h + 0.35, z, 0.02, 0.4, 0.02, WOOD);
+    // the roof: lead behind the parapet, and a little turret for the watch
+    m.hip(x, h, z, W2 - 0.18, 0.28, W2 - 0.18, 0x5a5e66).box(x + 0.25, h, z - 0.25, 0.26, 0.42, 0.26, STONE_D);
+    crenels(m, x + 0.25, h + 0.42, z - 0.25, 0.26, 0.26, 0.06, STONE_D);
+    // the forebuilding: a stair along the front face up to a door on the first floor
+    m.box(x - 0.3, 0, z + 0.78, 0.5, 0.5, 0.26, ST2).box(x - 0.3, 0.5, z + 0.78, 0.54, 0.03, 0.3, STONE_D);
+    for (let k = 0; k < 5; k++) m.box(x + 0.12 + k * 0.07, 0, z + 0.8, 0.07, 0.1 + k * 0.08, 0.18, STONE_D);
+    m.box(x - 0.3, 0.2, z + 0.915, 0.14, 0.22, 0.012, DARK);
+    m.box(x + 0.2, 0, z + 0.66, 0.2, 0.3, 0.03, DARK);
+    for (const s2 of [-1, 1]) for (let f = 0; f < 3; f++) win.quadV(x + s2 * 0.3, 0.3 + f * h * 0.27, z + 0.66, 0.06, 0.1, 0xffc070);
+    m.box(x + 0.25, h + 0.42, z - 0.25, 0.02, 0.4, 0.02, WOOD);
   },
   palace(m, win, glow, x, z, lvl, P, rng, s, extra) {
     m.box(x, 0, z, 1.7, 0.9, 1.1, 0xe8e0d0);
@@ -400,6 +565,7 @@ const B = {
       const lx = x + (k % 4 ? 0.43 : -0.43), lz = z + 0.43;
       m.box(lx, 0, lz, 0.025, 0.3, 0.025, DARK).box(lx, 0.29, lz, 0.05, 0.012, 0.05, DARK);
       win.box(lx, 0.25, lz, 0.04, 0.045, 0.04, 0xffc070);
+      if (extra.lamps) extra.lamps.push(lx, lz);
     } else if (extra.kind === "village" && Math.abs(k) % 5 === 1) {
       // a fingerpost where the lane leaves the green
       m.box(x + 0.4, 0, z + 0.4, 0.02, 0.22, 0.02, WOOD).box(x + 0.4, 0.17, z + 0.4, 0.14, 0.03, 0.008, WOOD_L, 0.6).box(x + 0.4, 0.12, z + 0.4, 0.12, 0.03, 0.008, WOOD_L, -0.5);
@@ -448,7 +614,7 @@ export function buildTown(st, opts = {}) {
   const P = palette(st.culture, rng);
   const L = opts.lod ? 1 : 0;
   const m = new Mesher(L), win = new Mesher(L), glow = new Mesher(L), scaf = new Mesher(L);
-  const extra = { mills: [], flags: [], moor: [], wx: 0, wz: 0, city: opts.city, riverAxis: g.riverAxis, kind: st.type };
+  const extra = { mills: [], flags: [], moor: [], lamps: opts.lod ? null : [], wx: 0, wz: 0, city: opts.city, riverAxis: g.riverAxis, kind: st.type };
   if (g.waterDir) { extra.wx = g.waterDir === "E" ? 1 : g.waterDir === "W" ? -1 : 0; extra.wz = g.waterDir === "S" ? 1 : g.waterDir === "N" ? -1 : 0; }
   const half = g.size / 2;
   const tx = (x) => x - half + 0.5;
@@ -477,6 +643,22 @@ export function buildTown(st, opts = {}) {
         // a low parapet and mooring bollards along the quay's edge
         m.box(tx(x) + dx * 0.46, 0, tx(y) + dy * 0.46, dx ? 0.08 : 1.0, 0.06, dy ? 0.08 : 1.0, STONE_D);
         if ((x + y) % 2) m.cyl(tx(x) + dx * 0.36 + dy * 0.2, 0, tx(y) + dy * 0.36 + dx * 0.2, 0.035, 0.08, STONE_D, 6);
+        // the life of the quay where nothing is built: cargo waiting, nets drying, rope coiled
+        if (!opts.lod && !st.b.some((b) => b.x === x && b.y === y && b.t !== "road")) {
+          const hq = (x * 73 + y * 151 + st.id * 17) % 7, qx = tx(x) + dx * 0.33, qz = tx(y) + dy * 0.33, ry = dx ? Math.PI / 2 : 0;
+          const sx = dy, sz = dx; // along the quay
+          if (hq === 0 || hq === 3) {
+            for (let k = 0; k < 3; k++) m.box(qx + sx * (k * 0.13 - 0.2), k === 2 ? 0.1 : 0, qz + sz * (k * 0.13 - 0.2) + (k === 2 ? 0 : 0), 0.11, 0.1, 0.11, k % 2 ? WOOD : WOOD_L, ry + k * 0.2);
+            for (let k = 0; k < 2; k++) m.cyl(qx + sx * (0.2 + k * 0.1), 0, qz + sz * (0.2 + k * 0.1), 0.045, 0.1, WOOD, 7);
+          } else if (hq === 1) {
+            for (const o of [-0.25, 0.25]) m.box(qx + sx * o, 0, qz + sz * o, 0.02, 0.16, 0.02, WOOD);
+            m.box(qx, 0.08, qz, dx ? 0.01 : 0.48, 0.09, dy ? 0.01 : 0.48, 0x3a4a3a);
+            m.cyl(qx - sx * 0.1 - dx * 0.12, 0, qz - sz * 0.1 - dy * 0.12, 0.06, 0.025, 0x8a7a50, 8);
+          } else if (hq === 5) {
+            m.box(qx, 0, qz, 0.3, 0.07, 0.2, WOOD_L, ry).cyl(qx + sx * 0.25, 0, qz + sz * 0.25, 0.05, 0.03, 0x8a7a50, 8);
+            m.box(qx - sx * 0.25, 0, qz - sz * 0.25, 0.12, 0.08, 0.12, 0xc8b088, ry);
+          }
+        }
       } else for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nx = x + dx, ny = y + dy, out = nx < 0 || ny < 0 || nx >= S || ny >= S;
         if (out || g.tiles[ny * S + nx] !== T_WATER) continue;
@@ -493,6 +675,12 @@ export function buildTown(st, opts = {}) {
   // the plaza, and the streets winding out from it (the city view keeps its tiles square, for building on)
   const ring = townRing(st, g);
   extra.ring = opts.city ? null : ring;
+  // inside a castle's walls the ward is beaten earth, worn by hooves and carts, not lawn: one
+  // irregular floor following the ring, a little inside the walls
+  if (st.type === "castle" && !opts.city && !opts.lod && !g.waterDir) {
+    const sh = new THREE.Shape(ring.pts.map(([px2, pz2]) => new THREE.Vector2(px2 * 0.9, -pz2 * 0.9)));
+    m.addGeo(new THREE.ShapeGeometry(sh).toNonIndexed(), mixHex(DIRT, 0x7a8a4a, 0.28), tx(half - 0.5), 0.003, tx(half - 0.5), 1, 1, 1, -Math.PI / 2, 0, 0);
+  }
   if (opts.city) m.plane(tx(g.cx), 0.01, tx(g.cy), 1.0, 1.0, PAVE);
   else {
     square(m, g, tx, new RNG(st.id * 991 + 5), st.type === "city" || opts.capital ? "city" : st.type, Math.max(0, Math.min(1, (st.prosperity || 50) / 100)));
@@ -505,7 +693,12 @@ export function buildTown(st, opts = {}) {
       m.cyl(px, 0, pz, 0.3, 0.07, STONE, 8).cyl(px, 0.068, pz, 0.27, 0.004, 0x4a7aa0, 8);
       m.cyl(px, 0, pz, 0.04, 0.24, STONE_D, 8).cyl(px, 0.2, pz, 0.12, 0.03, STONE, 8, 0.06).cyl(px, 0.226, pz, 0.1, 0.004, 0x5a8ab0, 8).cone(px, 0.23, pz, 0.025, 0.08, STONE, 6);
     } else if (st.type !== "village") m.cyl(px, 0, pz, 0.14, 0.12, STONE, 10).cyl(px, 0.12, pz, 0.08, 0.04, 0x4a7aa0, 10);
-    else well(m, px, pz); // the village well, with its little roof
+    else {
+      well(m, px, pz); // the village well, with its little roof
+      // and a lantern on a post beside it, the one light on the green after dark
+      if (!opts.lod) { m.box(px + 0.42, 0, pz - 0.2, 0.025, 0.32, 0.025, WOOD).box(px + 0.42, 0.31, pz - 0.2, 0.1, 0.015, 0.015, WOOD); win.box(px + 0.46, 0.24, pz - 0.2, 0.04, 0.05, 0.04, 0xffc070); if (extra.lamps) extra.lamps.push(px + 0.46, pz - 0.2); }
+    }
+    if (st.charter && !opts.lod) charterSigns(m, st.charter, px, pz, new RNG(st.id * 313 + 9), P, st.type === "village");
   }
   for (const b of st.b) {
     if (isPerimeter(b.t)) continue;
@@ -612,7 +805,7 @@ export function buildTown(st, opts = {}) {
   }
   // flags on the keep and gates
   const keepB = st.b.find((b) => b.t === "keep" && !b.prog);
-  if (keepB) extra.flags.push({ x: tx(keepB.x) + 0.5, y: 1.2 + keepB.lvl * 0.35 + 0.75, z: tx(keepB.y) + 0.5, h: 0.32 });
+  if (keepB) extra.flags.push({ x: tx(keepB.x) + 0.75, y: 1.2 + keepB.lvl * 0.35 + 0.8, z: tx(keepB.y) + 0.25, h: 0.32 });
   if (!keepB && st.type !== "village") extra.flags.push({ x: tx(g.cx), y: 0.9, z: tx(g.cy), h: 0.22, pole: true });
   if (st.type === "village") extra.flags.push({ x: tx(g.cx) + 0.3, y: 0.7, z: tx(g.cy), h: 0.18, pole: true });
   const chimneys = CHIMNEYS || [];
@@ -659,7 +852,7 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
   const seaSide = (x, y) => { for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (g.tiles[(y + dy) * S + (x + dx)] === T_WATER) return true; return false; };
   const district = (x, y, dc) => {
     if (near(["keep", "palace", "guild"], x, y, 1) || (capital && !opts.minor && dc < 3.3)) return "noble";
-    if (near(["church"], x, y, 1)) return "close";
+    if (near(["church", "cathedral"], x, y, 1)) return "close";
     if (seaSide(x, y) || near(["harbor", "docks", "shipyard", "warehouse", "fishery"], x, y, 1)) return "harbour";
     if (near(["blacksmith", "foundry", "armorer", "workshop", "lumber", "quarry", "mine"], x, y, 1)) return "craft";
     if (near(["barracks", "range", "stable"], x, y, 1)) return "garrison";
@@ -706,7 +899,11 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
     }
     const wallC = stone ? mixHex(STONE, P.pick(P.wall), 0.35) : village && wealth < 0.45 ? mixHex(P.pick(P.wall), 0x9a8058, 0.4) : P.pick(P.wall);
     const roofC = (village || dist === "farm") && wealth < 0.6 ? mixHex(THATCH, P.pick(P.roof), 0.25) : P.pick(P.roof);
-    house(m, win, hx, hz, w, d, hgt, Math.min(0.3, hgt * 0.6), wallC, roofC, fr, ry, !stone);
+    // no two roofs weathered alike: a little lighter or darker, and on the poorer houses a patch of
+    // moss or a sun-bleached thatch
+    let rc = shade(roofC, fr.range(0.84, 1.1));
+    if (fr.chance(0.12 + neglect * 0.3)) rc = mixHex(rc, fr.chance(0.5) ? 0x5a6a3a : 0xb8a878, fr.range(0.12, 0.3));
+    house(m, win, hx, hz, w, d, hgt, Math.min(0.3, hgt * 0.6), shade(wallC, fr.range(0.92, 1.05)), rc, fr, ry, !stone);
     if (lod) return;
     // a jettied upper storey on a tall timber house
     if (!stone && hgt > 0.42 && fr.chance(0.5)) m.box(hx, hgt * 0.55, hz, w + 0.04, hgt * 0.45, d + 0.05, wallC, ry);
@@ -745,6 +942,7 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
   const order = [];
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) order.push([(ring ? Math.hypot(x - g.cx, y - g.cy) * R / Math.max(1, ring.rAt(tx(x), tx(y))) : Math.hypot(x - g.cx, y - g.cy)) + fr.next() * 1.2, x, y]);
   order.sort((a, b) => a[0] - b[0]);
+  let drills = 0;
   for (const [, x, y] of order) {
     const i = y * S + x;
     if (used[i] || g.tiles[i] !== T_LAND) continue;
@@ -777,7 +975,7 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
     const ry = facing(x, y);
     const nearF = dc / R;
     const denseD = dist === "home" || dist === "market" || dist === "noble" || dist === "harbour";
-    let p = (city ? 1.05 : castle ? 0.68 : village ? 0.95 : 0.7) * crowd * (1.3 - nearF * (village ? 0.9 : 0.5)) * (capital ? 1.2 : 1);
+    let p = (city ? 1.05 : castle ? 0.8 : village ? 0.95 : 0.7) * crowd * (1.3 - nearF * (village ? 0.9 : 0.5)) * (capital ? 1.2 : 1);
     if (ring && ins < 0) p *= walls ? 0.45 : 0.6;
     if (dist === "farm") p *= village ? (dc < R * 0.6 ? 1.3 : 0.6) : 0.35; else if (dist === "close" || dist === "garrison") p *= 0.3; else if (dist === "craft") p *= 0.7;
     if (houses < maxHouses && fr.next() < p) {
@@ -832,8 +1030,11 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
     if (!shrine && dc > 3 && fr.chance(0.2)) { wayShrine(m, cx, cz, P); shrine = true; continue; }
     if (neglect > 0.25 && fr.chance(neglect * 0.35)) { rubble(m, fr, cx, cz, 0.18); weeds(m, fr, cx, cz, season); continue; }
     if (dist === "close") { churchyard(m, fr, cx, cz, season); continue; }
-    if (dist === "garrison" || (trade === "military" && fr.chance(0.4))) { drillYard(m, fr, cx, cz, P); continue; }
+    // a yard or two for drilling, not a ring of straw men round the whole town
+    if ((dist === "garrison" || (trade === "military" && fr.chance(0.15))) && drills < (city ? 3 : 2)) { drills++; drillYard(m, fr, cx, cz, P); continue; }
     if (dist === "noble" || (capital && dc < 4.5 && fr.chance(0.4))) { courtGarden(m, fr, cx, cz, season, flowers); continue; }
+    // the bailey of a castle: stores, the farrier's forge, the stable and the wains of the household
+    if (castle && ins > 0 && fr.chance(0.45)) { bailey(m, win, fr, cx, cz, ry, P); continue; }
     if (trade === "fishing" && (shore(x, y) || fr.chance(0.35))) { fishingYard(m, fr, cx, cz, extra); continue; }
     if (dist === "harbour") { if (seaSide(x, y) && !village && fr.chance(0.5)) quayCrane(m, fr, cx, cz, x, y, g, S); else tradeYard(m, fr, cx, cz, stalls); continue; }
     if (trade === "mining" && fr.chance(0.45)) { miningYard(m, fr, cx, cz); continue; }
@@ -860,6 +1061,10 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
       for (let k = 0; k < 4; k++) m.box(cx - 0.18 + k * 0.12, 0.14, cz, 0.08, 0.07, 0.006, fr.pick([0xe8e0d0, 0xd8c8a0, 0x8a3a3a, 0x3a5a8a]));
     } else if (r < 0.94) { // a woodshed
       m.box(cx, 0, cz, 0.3, 0.14, 0.2, WOOD).gable(cx, 0.14, cz, 0.36, 0.07, 0.26, THATCH);
+    } else { // a hen house on legs, its run fenced with wattle, and the hens about it
+      m.box(cx - 0.1, 0.05, cz, 0.18, 0.1, 0.14, WOOD).gable(cx - 0.1, 0.15, cz, 0.22, 0.06, 0.18, THATCH).box(cx + 0.02, 0, cz, 0.12, 0.012, 0.04, WOOD_L, 0, 0);
+      for (const [ax, az, w2, d2] of [[0.12, -0.25, 0.5, 0.02], [0.12, 0.25, 0.5, 0.02], [0.37, 0, 0.02, 0.5]]) m.box(cx + ax, 0, cz + az, w2, 0.05, d2, 0x7a6040);
+      for (let k = 0; k < 4; k++) m.sphere(cx + fr.range(0.02, 0.3), 0.018, cz + fr.range(-0.18, 0.18), 0.018, fr.pick([0xe8e0d0, 0x9a5a2a, 0x3a3028]), 4, 0.8);
     }
   }
   extra.houses = houses;
@@ -972,6 +1177,46 @@ function miningYard(m, fr, x, z) {
   m.box(x + 0.15, 0.02, z + 0.12, 0.12, 0.07, 0.16, 0x4a4038, ry).sphere(x + 0.15, 0.09, z + 0.12, 0.05, 0x7a6a5a, 4, 0.6);
   if (fr.chance(0.6)) m.box(x - 0.2, 0, z + 0.2, 0.24, 0.13, 0.18, WOOD).box(x - 0.2, 0.13, z + 0.2, 0.28, 0.03, 0.22, 0x5a5048);
   else for (let k = 0; k < 4; k++) m.box(x - 0.25 + k * 0.03, 0.02 + (k % 2) * 0.03, z + 0.22, 0.3, 0.025, 0.025, WOOD_L, Math.PI / 2 * (k % 2));
+}
+function bailey(m, win, fr, x, z, ry, P) {
+  const rot = (ox, oz) => [Math.cos(ry) * ox + Math.sin(ry) * oz, -Math.sin(ry) * ox + Math.cos(ry) * oz];
+  const r = fr.next();
+  if (r < 0.3) {
+    // a lean-to store against the curtain: barrels, sacks and a stack of casks
+    const [sx, sz] = rot(0, -0.22);
+    m.box(x + sx, 0, z + sz, 0.6, 0.16, 0.24, mixHex(STONE, P.pick(P.wall), 0.4), ry).box(x + sx, 0.16, z + sz, 0.66, 0.03, 0.3, P.pick(P.roof), ry);
+    for (let k = 0; k < 4; k++) { const [bx, bz] = rot(-0.24 + k * 0.13, 0.1 + fr.range(-0.03, 0.03)); m.cyl(x + bx, 0, z + bz, 0.045, 0.1, WOOD, 7); }
+    const [cx2, cz2] = rot(0.2, 0.28); m.box(x + cx2, 0, z + cz2, 0.12, 0.05, 0.08, 0xc8b088, fr.next());
+  } else if (r < 0.55) {
+    // the farrier's forge: an open shed, the hearth glowing, the anvil before it
+    const [fx, fz] = rot(-0.1, 0);
+    for (const [ox, oz] of [[-0.18, -0.14], [0.18, -0.14], [-0.18, 0.14], [0.18, 0.14]]) { const [px, pz] = rot(ox - 0.1, oz); m.box(x + px, 0, z + pz, 0.025, 0.2, 0.025, WOOD); }
+    m.gable(x + fx, 0.2, z + fz, 0.44, 0.1, 0.36, P.pick(P.roof), ry);
+    const [hx, hz] = rot(-0.2, -0.06); m.box(x + hx, 0, z + hz, 0.14, 0.07, 0.12, STONE_D, ry);
+    win.box(x + hx, 0.07, z + hz, 0.08, 0.008, 0.07, 0xff8a30, ry);
+    const [ax, az] = rot(0.02, 0.06); m.box(x + ax, 0, z + az, 0.04, 0.05, 0.03, WOOD, ry).box(x + ax, 0.05, z + az, 0.07, 0.02, 0.03, 0x5a5e66, ry);
+    const [tx2, tz2] = rot(0.3, 0.2); m.box(x + tx2, 0, z + tz2, 0.2, 0.04, 0.06, WOOD_L, ry).box(x + tx2, 0.04, z + tz2, 0.18, 0.004, 0.04, 0x3a5a70, ry);
+  } else if (r < 0.78) {
+    // a stable range with horses at the rail
+    const [sx, sz] = rot(0, -0.18);
+    m.box(x + sx, 0, z + sz, 0.7, 0.18, 0.26, WOOD_L, ry).gable(x + sx, 0.18, z + sz, 0.74, 0.1, 0.32, THATCH, ry);
+    for (let k = 0; k < 3; k++) { const [dx, dz] = rot(-0.22 + k * 0.22, -0.045); m.box(x + dx, 0.02, z + dz, 0.12, 0.12, 0.01, DARK, ry); }
+    const [rx, rz] = rot(0, 0.18); m.box(x + rx, 0.08, z + rz, 0.6, 0.015, 0.015, WOOD, ry);
+    for (let k = 0; k < 2; k++) {
+      const [hx, hz] = rot(-0.15 + k * 0.3, 0.27), c = fr.pick([0x5a3a22, 0x2a2018, 0x8a6a4a, 0xd8d0c0]);
+      m.box(x + hx, 0.06, z + hz, 0.05, 0.06, 0.14, c, ry);
+      for (const [lx, lz] of [[-0.018, -0.05], [0.018, -0.05], [-0.018, 0.05], [0.018, 0.05]]) { const [qx, qz] = rot(-0.15 + k * 0.3 + lx, 0.27 + lz); m.box(x + qx, 0, z + qz, 0.014, 0.06, 0.014, c, ry); }
+      const [nx, nz] = rot(-0.15 + k * 0.3, 0.27 - 0.09); m.box(x + nx, 0.1, z + nz, 0.035, 0.07, 0.05, c, ry);
+    }
+  } else {
+    // a hay wain and the household's carts
+    for (let k = 0; k < 2; k++) {
+      const [cx2, cz2] = rot(-0.2 + k * 0.38, fr.range(-0.12, 0.12)), a = ry + fr.range(-0.4, 0.4);
+      m.box(x + cx2, 0.04, z + cz2, 0.26, 0.05, 0.15, WOOD_L, a).cyl(x + cx2, 0, z + cz2, 0.045, 0.02, WOOD, 6);
+      if (!k) m.box(x + cx2, 0.09, z + cz2, 0.24, 0.08, 0.14, THATCH, a);
+      else for (let j = 0; j < 3; j++) m.cyl(x + cx2 - 0.06 + j * 0.06, 0.09, z + cz2, 0.035, 0.08, WOOD, 6);
+    }
+  }
 }
 function drillYard(m, fr, x, z, P) {
   // straw men on posts, an archery butt, a weapon rack and a soldier's tent

@@ -48,6 +48,7 @@ export function describeTown(st) {
   const pride = [];
   if (has(st, "church")) pride.push("its church");
   if (has(st, "palace")) pride.push("the royal palace");
+  if (has(st, "cathedral")) pride.push("the cathedral");
   else if (has(st, "keep")) pride.push("the keep");
   if (has(st, "harbor")) pride.push("its harbour");
   if (has(st, "guild")) pride.push("its guild halls");
