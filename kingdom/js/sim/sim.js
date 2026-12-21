@@ -29,6 +29,7 @@ import { monthlyOccupation } from "./warcommand.js";
 import { dailyQuests } from "./quests.js";
 import { dailyEncounters } from "./encounters.js";
 import "./worldevents.js";
+import "./storyevents.js";
 
 const WEATHER = [
   [["clear", 4], ["rain", 4], ["fog", 2], ["storm", 1]],

@@ -52,9 +52,10 @@ export const shortDate = (day) => `${MONTHS[monthOf(day)].slice(0, 3)} ${yearOf(
 export const ageOf = (c) => Math.floor((G.s.day - c.born) / 360);
 
 /* ---- Chronicle and notifications ---- */
-export function chron(text, kind = "info", kids = []) {
+export function chron(text, kind = "info", kids = [], cat = null) {
   const s = G.s;
   const entry = { day: s.day, text, kind, kids };
+  if (cat) entry.cat = cat;
   s.chronicle.push(entry);
   if (s.chronicle.length > 600) s.chronicle.splice(0, s.chronicle.length - 600);
   if (kids.includes(s.player.kid) || kind === "world") notify(text, kind);

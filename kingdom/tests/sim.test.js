@@ -4,7 +4,7 @@
 import { newGame } from "../js/sim/newgame.js";
 import { tick, resolvePendingBattle } from "../js/sim/sim.js";
 import { G, K as K0 } from "../js/sim/state.js";
-import { resolveEvent, eventDef, eventOptions } from "../js/sim/events.js";
+import { resolveEvent, eventDef, eventOptions, rollEvents, followUp, eventText } from "../js/sim/events.js";
 import { poiActions, doPoiAction, bandOf } from "../js/sim/poi.js";
 import { makeQuest, acceptQuest, activeQuests } from "../js/sim/quests.js";
 import { caravanActions } from "../js/sim/caravans.js";
@@ -38,6 +38,65 @@ const ok = (c, m) => { if (!c) { fails++; console.error("FAIL:", m); } else cons
 for (const l of Object.keys(LAYOUTS)) {
   const w = generateWorld(4242, l);
   ok(w.settlements.length >= 40, `${l}: ${w.settlements.length} settlements`);
+}
+
+
+/* every story event: its situation can be found, described and decided without an error; sequels arrive; the director paces itself */
+function storyTest() {
+  const ids = ["noble_land", "noble_audience", "noble_motives", "noble_gratitude", "noble_opposition", "noble_defects", "governor_corrupt", "governor_verdict", "governor_scandal",
+    "merchant_delegation", "company_rises", "investor_district", "patron_honour", "general_attack", "soldiers_wages", "wages_due", "naval_expedition", "expedition_return",
+    "religious_movement", "movement_grows", "ambassador_audience", "loan_repaid"];
+  const errs = [];
+  let found = 0;
+  const pk = G.s.player.kid, k = G.s.kingdoms[pk];
+  k.gold = 5000;
+  // contexts for sequels, borrowed from the situations that lead to them
+  const base = {};
+  for (const id of ids) {
+    const e = eventDef(id);
+    if (!e) { errs.push(id + ": missing"); continue; }
+    let ctx = null;
+    try { ctx = e.when ? e.when() : null; } catch (x) { errs.push(id + " when: " + x.message); }
+    if (ctx) { found++; base[id] = ctx; }
+  }
+  const lord = G.s.chars.find((c) => c && c.alive && c.kingdom === pk && c.id !== k.ruler);
+  const town = G.s.settlements.find((st) => st.owner === pk && st.id !== k.capital) || G.s.settlements[k.capital];
+  const other = G.s.kingdoms.find((x) => x.alive && x.id !== pk && !x.pirate);
+  const fleet = G.s.fleets.find((f) => f.kingdom === pk);
+  const fake = { cid: lord && lord.id, sid: town.id, guilty: true, kid: other.id, house: "House of Test", t: "tavern", x: 0, y: 0, name: "Master Test", cost: 100, fid: fleet && fleet.id, aid: (G.s.armies.find((a) => a.kingdom === pk) || {}).id, stake: 1, roll: 0.7, favoured: true, sum: 100, held: [], to: other.id };
+  for (const id of ids) {
+    const e = eventDef(id); if (!e) continue;
+    for (let i = 0; ; i++) {
+      const ctx = { ...fake, ...(base[id] || {}) };
+      let opts;
+      try {
+        if (typeof e.title === "function") e.title(ctx);
+        e.text(ctx); if (e.info) e.info(ctx); if (e.inspect) e.inspect(ctx); if (e.still) e.still(ctx); if (e.who) e.who(ctx);
+        opts = eventOptions(e, ctx);
+      } catch (x) { errs.push(id + " show: " + x.message); break; }
+      if (i >= opts.length) break;
+      try { if (!opts[i].ok || opts[i].ok()) opts[i].fx(ctx); } catch (x) { errs.push(`${id} option ${i}: ${x.message}`); }
+      k.gold = 5000;
+    }
+  }
+  ok(!errs.length, `story events: ${ids.length} shown and decided, ${found} arose from the realm as it is${errs.length ? " — " + errs.join("; ") : ""}`);
+  // a sequel arrives when it is due, and through the pop-up queue
+  G.s.events.pending = []; G.s.events.lastDay = -100;
+  followUp("wages_due", 3, { cost: 50 });
+  for (let d = 0; d < 5 && !G.s.events.pending.length; d++) { G.s.day++; rollEvents(); }
+  ok(G.s.events.pending.some((p) => p.id === "wages_due" && p.chain), "a sequel of an earlier decision arrives when it falls due");
+  if (G.s.events.pending.length) { const t = eventText(G.s.events.pending[0]); resolveEvent(0); ok(G.s.events.hist.at(-1).id === "wages_due" && t, "the decision is remembered in the event history"); }
+  // pacing: never two chance events within a few days of each other, and no repeats in a row
+  G.s.events.pending = []; G.s.events.chains = []; G.s.events.queue = [];
+  const days = [];
+  for (let d = 0; d < 720; d++) {
+    G.s.day++; rollEvents();
+    if (G.s.events.pending.length) { days.push(G.s.day); try { resolveEvent(0); } catch { G.s.events.pending = []; } }
+  }
+  const gaps = days.slice(1).map((d, i) => d - days[i]);
+  const ids2 = G.s.events.hist.slice(-days.length).map((h) => h.id);
+  ok(days.length >= 3 && days.length <= 30 && gaps.every((g) => g >= 5), `the event director paces itself: ${days.length} decisions in two years, shortest gap ${Math.min(...gaps)} days`);
+  ok(ids2.every((id, i) => i === 0 || id !== ids2[i - 1]), "no event comes twice in a row");
 }
 
 function run(startType, seed, years) {
@@ -267,6 +326,7 @@ function charterTest(startType) {
 run("free", 101, 6);
 run("vassal", 202, 4);
 run("pretender", 303, 3);
+{ newGame({ seed: 606, layout: "continents", startType: "free", ruler: { name: "Test", focus: "warrior" } }); storyTest(); }
 for (const seed of [404, 505]) { newGame({ seed, layout: "continents", startType: "free", ruler: { name: "Test", focus: "warrior" } }); warCommandTest("war" + seed); }
 console.log(fails ? `${fails} failures` : "All simulation tests passed");
 process.exit(fails ? 1 : 0);
