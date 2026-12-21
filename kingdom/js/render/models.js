@@ -14,6 +14,8 @@ import { BUILDINGS } from "../data/defs.js";
 import { CULTURES } from "../data/names.js";
 import { grid, isPerimeter, townCharacter, T_LAND, T_WATER, T_RIVER } from "../sim/city.js";
 import { RNG } from "../core/util.js";
+import { ctrl } from "../sim/state.js";
+import { VILLAGE_CORE } from "./countryside.js";
 
 const STONE = 0x9a9488, STONE_D = 0x77726a, WOOD = 0x6b4a2e, WOOD_L = 0x8a6a44, DIRT = 0x8a7656, PAVE = 0x8c8478, THATCH = 0xb89a5a, DARK = 0x2a2420;
 
@@ -22,29 +24,90 @@ export function palette(culture, rng) {
   return { roof: c.roof, wall: c.wall, pick: (arr) => arr[Math.floor(rng.next() * arr.length)] };
 }
 
+/* ---------- architectural styles ----------
+   Every realm builds in its own way: its culture sets the bones (steep timber gables in the
+   north, low tiled roofs and plastered walls in the south, stone in the highlands) and the realm
+   itself, seeded by its id, tilts them (a taste for hipped roofs, for stone ground floors, for
+   whitewash, for spires or flat battlements on its towers). Wealth decides how much of it is in
+   stone. buildTown sets STYLE for the town it is building; house() and the towers read it. */
+const CULTURE_STYLE = {
+  anglic: { pitch: 1, hip: 0.15, timber: 0.75, stoneBase: 0.25, plaster: 0.2, cap: "cone", tall: 1 },
+  norse: { pitch: 1.45, hip: 0.05, timber: 0.2, stoneBase: 0.1, plaster: 0, cap: "cone", tall: 0.9, wood: true },
+  frankish: { pitch: 1.3, hip: 0.35, timber: 0.55, stoneBase: 0.4, plaster: 0.35, cap: "spire", tall: 1.15 },
+  iberian: { pitch: 0.55, hip: 0.45, timber: 0.05, stoneBase: 0.3, plaster: 0.8, cap: "flat", tall: 0.95 },
+  slavic: { pitch: 1.25, hip: 0.3, timber: 0.3, stoneBase: 0.15, plaster: 0.3, cap: "spire", tall: 0.95, wood: true },
+  italic: { pitch: 0.5, hip: 0.55, timber: 0.05, stoneBase: 0.55, plaster: 0.6, cap: "flat", tall: 1.25 },
+  gaelic: { pitch: 1.15, hip: 0.1, timber: 0.15, stoneBase: 0.6, plaster: 0.25, cap: "cone", tall: 0.85 },
+};
+let STYLE = CULTURE_STYLE.anglic;
+const BUILT_BY = new Map();
+export function archStyle(culture, realmId = 0, wealth = 0.5) {
+  const b = CULTURE_STYLE[culture] || CULTURE_STYLE.anglic, r = new RNG(((realmId + 1) * 2654435761) >>> 0);
+  const t = (v, sp) => Math.max(0, Math.min(1, v + r.range(-sp, sp)));
+  const caps = ["cone", "spire", "flat"];
+  return {
+    pitch: b.pitch * r.range(0.88, 1.12), hip: t(b.hip, 0.15), timber: t(b.timber, 0.15) * (1 - wealth * 0.3), stoneBase: t(b.stoneBase + wealth * 0.25, 0.15),
+    plaster: t(b.plaster, 0.2), cap: r.chance(0.7) ? b.cap : r.pick(caps), tall: b.tall * (0.9 + wealth * 0.25), wood: !!b.wood,
+    tint: r.pick([0xffffff, 0xfff4e0, 0xf0e8ff, 0xffeedd, 0xeef4ff]),
+  };
+}
+const PLASTER = [0xefe6d2, 0xe8dcc0, 0xf2ead8, 0xe6d6b8, 0xdcd0bc];
+
 /* ---------- houses ---------- */
 // while a town is being built, the tops of its chimneys are collected here for the smoke
 let CHIMNEYS = null;
 function house(m, win, x, z, w, d, h, roofH, wallC, roofC, rng, ry = 0, timber = true) {
-  m.box(x, 0, z, w, h, d, wallC, ry, 0.06);
-  if (timber && !m.lod) {
-    // dark timber beams on the corners and a jettied upper floor line
-    const c = Math.cos(ry), s = Math.sin(ry);
-    for (const [ox, oz] of [[w / 2, d / 2], [-w / 2, d / 2], [w / 2, -d / 2], [-w / 2, -d / 2]]) m.box(x + c * ox + s * oz, 0, z - s * ox + c * oz, 0.04, h, 0.04, WOOD, ry);
+  const S = STYLE, c = Math.cos(ry), s = Math.sin(ry);
+  const at = (ox, oz) => [x + c * ox + s * oz, z - s * ox + c * oz];
+  h *= S.tall;
+  roofH *= S.pitch;
+  // what it is built of: plaster, a stone ground floor under a timber or plaster upper storey, or
+  // timber framing all the way up
+  const plaster = !timber || rng.chance(S.plaster);
+  if (plaster && rng.chance(0.6)) wallC = mixHex(wallC, rng.pick(PLASTER), 0.55);
+  const twoTone = !m.lod && h > 0.3 && rng.chance(S.stoneBase);
+  if (twoTone) {
+    m.box(x, 0, z, w, h * 0.46, d, mixHex(STONE, wallC, 0.25), ry, 0.05);
+    // the upper storey oversails the street a little (jettied)
+    m.box(x, h * 0.46, z, w + 0.05, h * 0.54, d + 0.05, wallC, ry, 0.05);
+  } else m.box(x, 0, z, w, h, d, wallC, ry, 0.06);
+  if (timber && !plaster && !m.lod && rng.chance(S.timber + 0.25)) {
+    // dark timber framing: corner posts, the floor line and a brace or two
+    for (const [ox, oz] of [[w / 2, d / 2], [-w / 2, d / 2], [w / 2, -d / 2], [-w / 2, -d / 2]]) { const [px, pz] = at(ox, oz); m.box(px, 0, pz, 0.04, h, 0.04, WOOD, ry); }
     m.box(x, h * 0.5, z, w + 0.02, 0.03, d + 0.02, WOOD, ry);
+    if (w > 0.3) for (const side of [1, -1]) { const [px, pz] = at(0, side * (d / 2 + 0.004)); m.box(px, h * 0.12, pz, 0.03, h * 0.34, 0.012, WOOD, ry); }
   }
-  m.gable(x, h, z, w + 0.08, roofH, d + 0.1, roofC, ry);
+  // the roof: a hipped roof, or a gable; a long house may throw out a cross gable or a wing
+  const hip = rng.chance(S.hip);
+  if (hip) m.hip(x, h, z, w + 0.1, roofH * 0.95, d + 0.12, roofC, ry);
+  else m.gable(x, h, z, w + 0.08, roofH, d + 0.1, roofC, ry);
+  if (!m.lod && w > 0.34) {
+    const r = rng.next();
+    if (r < 0.28) {
+      // a cross gable over the front door
+      const [px, pz] = at(rng.range(-0.15, 0.15) * w, d * 0.18);
+      m.gable(px, h * 0.82, pz, d * 0.55, roofH * 0.95 + h * 0.18, w * 0.32, roofC, ry + Math.PI / 2);
+    } else if (r < 0.48) {
+      // a back wing, making an L
+      const side = rng.chance(0.5) ? 1 : -1, ww = w * 0.42, wd = d * 0.8;
+      const [px, pz] = at(side * (w / 2 - ww / 2), -(d / 2 + wd / 2 - 0.02));
+      m.box(px, 0, pz, ww, h * 0.78, wd, shade(wallC, 0.95), ry, 0.05).gable(px, h * 0.78, pz, wd + 0.06, roofH * 0.8, ww + 0.06, roofC, ry + Math.PI / 2);
+    } else if (r < 0.62 && roofH > 0.12) {
+      // dormers in the roof
+      for (const ox of [-w * 0.22, w * 0.22]) { const [px, pz] = at(ox, d * 0.22); m.box(px, h + roofH * 0.1, pz, 0.07, 0.07, 0.07, wallC, ry).gable(px, h + roofH * 0.1 + 0.07, pz, 0.09, 0.05, 0.09, roofC, ry + Math.PI / 2); }
+    }
+  }
   if (rng.chance(0.5) && !m.lod) {
-    const chx = x + Math.cos(ry) * w * 0.3, chz = z - Math.sin(ry) * w * 0.3;
-    m.box(chx, h + roofH * 0.3, chz, 0.07, roofH * 0.9, 0.07, STONE_D, ry);
+    const [chx, chz] = at(w * 0.3 * (rng.chance(0.5) ? 1 : -1), 0);
+    m.box(chx, h + roofH * 0.3, chz, 0.07, roofH * 0.9, 0.07, S.wood ? WOOD : STONE_D, ry);
     if (CHIMNEYS) CHIMNEYS.push(chx, h + roofH * 1.2, chz); // the smoke rises from here
   }
   // windows (lit at night)
   const floors = h > 0.5 ? 2 : 1;
   for (let f = 0; f < floors; f++) for (const side of [1, -1]) {
-    const c = Math.cos(ry), s = Math.sin(ry), oz = (d / 2 + 0.005) * side;
+    const oz = (d / 2 + (twoTone && f ? 0.03 : 0.005)) * side;
     if (win.lod) { win.quadV(x + s * oz, 0.12 + f * h * 0.5, z + c * oz, w * 0.6, 0.08, 0xffc070, ry + (side < 0 ? Math.PI : 0)); continue; }
-    for (const ox of [-w * 0.25, w * 0.25]) win.quadV(x + c * ox + s * oz, 0.12 + f * h * 0.5, z - s * ox + c * oz, 0.07, 0.09, 0xffc070, ry + (side < 0 ? Math.PI : 0));
+    for (const ox of w > 0.4 ? [-w * 0.3, 0, w * 0.3] : [-w * 0.25, w * 0.25]) win.quadV(x + c * ox + s * oz, 0.12 + f * h * 0.5, z - s * ox + c * oz, 0.07, 0.09, 0xffc070, ry + (side < 0 ? Math.PI : 0));
   }
 }
 function crenels(m, x, y, z, w, d, size, color) {
@@ -55,7 +118,9 @@ function crenels(m, x, y, z, w, d, size, color) {
 }
 function roundTower(m, win, x, z, r, h, roofC, stone = STONE, cone = true) {
   m.cyl(x, 0, z, r, h, stone, 10);
-  if (cone) m.cone(x, h, z, r * 1.25, r * 2.2, roofC, 10);
+  if (cone && STYLE.cap === "spire") m.cone(x, h, z, r * 1.15, r * 3.4, roofC, 8);
+  else if (cone && STYLE.cap === "flat") { m.cyl(x, h, z, r * 1.12, 0.06, stone, 10); for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; m.box(x + Math.cos(a) * r * 1.02, h + 0.06, z + Math.sin(a) * r * 1.02, 0.07, 0.07, 0.07, stone); } m.cone(x, h + 0.06, z, r * 0.7, r * 0.9, roofC, 8); }
+  else if (cone) m.cone(x, h, z, r * 1.25, r * 2.2, roofC, 10);
   else { m.cyl(x, h, z, r * 1.12, 0.06, stone, 10); for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; m.box(x + Math.cos(a) * r * 1.02, h + 0.06, z + Math.sin(a) * r * 1.02, 0.07, 0.07, 0.07, stone); } }
   win.quadV(x, h * 0.55, z + r + 0.005, 0.05, 0.08, 0xffc070);
 }
@@ -612,6 +677,9 @@ export function buildTown(st, opts = {}) {
   const g = grid(st);
   const rng = new RNG(st.id * 7717 + 3);
   const P = palette(st.culture, rng);
+  // a town keeps the style of the realm that built it, whoever takes it later
+  if (!BUILT_BY.has(st.id)) BUILT_BY.set(st.id, ctrl(st) ?? 0);
+  STYLE = archStyle(st.culture, BUILT_BY.get(st.id), Math.max(0, Math.min(1, ((st.prosperity ?? 50) - 20) / 70)));
   const L = opts.lod ? 1 : 0;
   const m = new Mesher(L), win = new Mesher(L), glow = new Mesher(L), scaf = new Mesher(L);
   const extra = { mills: [], flags: [], moor: [], lamps: opts.lod ? null : [], wx: 0, wz: 0, city: opts.city, riverAxis: g.riverAxis, kind: st.type };
@@ -842,7 +910,7 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
   // which tiles touch the water (for the fishing shore) and how far they sit from the square
   const shore = (x, y) => { for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const t = g.tiles[(y + dy) * S + (x + dx)]; if (t === T_WATER || t === T_RIVER) return true; } return false; };
   let houses = 0, wells = 0, shrine = false;
-  const maxHouses = (city ? 110 : castle ? 48 : village ? 26 : 34) + (capital ? (opts.minor ? 16 : 40) : 0);
+  const maxHouses = (city ? 150 : castle ? 70 : village ? 30 : 50) + (capital ? (opts.minor ? 20 : 50) : 0);
   // banners at the corners of the square: a capital flies more of them the greater its realm
   const wantBanners = lod ? 0 : capital ? 2 + Math.min(2, Math.floor((opts.power || 0) / 4)) : city && wealth > 0.6 ? 1 : 0;
   const corners = [[0.46, 0.46], [-0.46, -0.46], [0.46, -0.46], [-0.46, 0.46]];
@@ -949,6 +1017,11 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
     // a village's strand: the tiles at the water's edge are left as open beach (the ground there
     // slopes down to the sea, see the terrain), with only a boat drawn up now and then
     if (village && (seaSide(x, y) || (opts.landAt && opts.landAt(tx(x), tx(y)) < -0.25))) { if (!lod && fr.chance(0.3)) m.hull(tx(x) + fr.range(-0.2, 0.2), 0.02, tx(y) + fr.range(-0.2, 0.2), 0.32, 0.12, 0.06, WOOD, fr.next() * 6.28); continue; }
+    // beyond a village's core the open fields begin (drawn with the countryside), so the plan
+    // leaves that ground to them rather than scattering pens and garden plots over it
+    if (village && !opts.city && !opts.fill && Math.hypot(x - g.cx, y - g.cy) > S * VILLAGE_CORE + 0.5) continue;
+    // so too beyond a town's ring: its faubourgs and fields are the countryside's
+    if (!village && ring && !opts.city && !opts.fill && inRing(x, y) < -0.75) continue;
     const ins = inRing(x, y);
     if (ring ? walls && Math.abs(ins) < 0.62 : walls && (x === 0 || y === 0 || x === S - 1 || y === S - 1)) continue;
     const dc = Math.hypot(x - g.cx, y - g.cy);
@@ -956,7 +1029,7 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
     const mk = markAt.get(i);
     if (mk) { landmark(m, win, mk, cx, cz, Math.atan2(g.cx - x, g.cy - y), P, fr, wealth); continue; }
     // the square: market stalls, and the realm's banners on tall poles
-    if (!village && dc < 2.2) {
+    if (!village && dc < (city || capital ? 1.9 : 1.5)) {
       if (!lod && !ring) m.plane(cx, 0.006, cz, 1.0, 1.0, mixHex(PAVE, DIRT, 0.35 - wealth * 0.25));
       if (fr.chance(0.75 - neglect * 0.4)) {
         const n = trade === "trade" || capital ? 3 : 2;
@@ -977,6 +1050,8 @@ function fillTown(st, g, m, win, P, rng, tx, extra, season, opts = {}) {
     const denseD = dist === "home" || dist === "market" || dist === "noble" || dist === "harbour";
     let p = (city ? 1.05 : castle ? 0.8 : village ? 0.95 : 0.7) * crowd * (1.3 - nearF * (village ? 0.9 : 0.5)) * (capital ? 1.2 : 1);
     if (ring && ins < 0) p *= walls ? 0.45 : 0.6;
+    // inside walls every yard is precious: the town packs itself in
+    else if (walls && ins > 0.6) p *= 1.55;
     if (dist === "farm") p *= village ? (dc < R * 0.6 ? 1.3 : 0.6) : 0.35; else if (dist === "close" || dist === "garrison") p *= 0.3; else if (dist === "craft") p *= 0.7;
     if (houses < maxHouses && fr.next() < p) {
       if ((city || capital || (castle && crowd > 0.5)) && denseD) {
