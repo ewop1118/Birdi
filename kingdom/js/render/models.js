@@ -704,7 +704,20 @@ export function buildTown(st, opts = {}) {
       if (!edge) continue;
       // (a village has no quay: its ground slopes down to the water, and the tile is left open as
       // beach; see fillTown)
-      if (stone) m.box(tx(x), -drop - 0.2, tx(y), 1.0, drop + 0.2 + 0.012, 1.0, mixHex(STONE, PAVE, 0.4));
+      // a town high above the water steps down to it in battered terraces, not one sheer cliff
+      // of masonry: the quay itself stands at most a storey high, and each terrace below it
+      // reaches further out and sits darker with weed and wet
+      const sheer = Math.min(drop, 1.1);
+      if (stone) m.box(tx(x), -sheer - 0.2, tx(y), 1.0, sheer + 0.2 + 0.012, 1.0, mixHex(STONE, PAVE, 0.4));
+      if (stone && drop > sheer) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= S || ny >= S || g.tiles[ny * S + nx] !== T_WATER) continue;
+        const steps = Math.min(6, Math.ceil((drop - sheer) / 0.9));
+        for (let k = 1; k <= steps; k++) {
+          const top = -sheer - (k - 1) * ((drop - sheer) / steps), out = 0.5 + k * 0.22, h = (drop - sheer) / steps + 0.25;
+          m.box(tx(x) + dx * (out - 0.11), top - h, tx(y) + dy * (out - 0.11), dx ? 0.24 : 1.0, h, dy ? 0.24 : 1.0, mixHex(STONE_D, 0x4a5a48, Math.min(0.6, k * 0.12)));
+        }
+      }
       if (stone) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nx = x + dx, ny = y + dy;
         if (nx < 0 || ny < 0 || nx >= S || ny >= S || g.tiles[ny * S + nx] !== T_WATER) continue;
