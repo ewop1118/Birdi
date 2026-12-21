@@ -158,6 +158,68 @@ export function buildCountry(st, ctx) {
     return true;
   };
 
+  // ---------------- defences beyond the walls: a moat, and round a great city an outer wall ----------------
+  const wallLvl = st.b.filter((b2) => b2.t === "walls" && !b2.prog).reduce((a2, b2) => a2 + (b2.lvl || 1), 0) + (st.type === "castle" ? 1 : 0);
+  const towersN = st.b.filter((b2) => b2.t === "tower" && !b2.prog).reduce((a2, b2) => a2 + (b2.lvl || 1), 0);
+  const cross = (ax, az, bx, bz) => segs.some(([cx2, cz2, dx2, dz2]) => {
+    const d1 = (dx2 - cx2) * (az - cz2) - (dz2 - cz2) * (ax - cx2), d2 = (dx2 - cx2) * (bz - cz2) - (dz2 - cz2) * (bx - cx2);
+    const d3 = (bx - ax) * (cz2 - az) - (bz - az) * (cx2 - ax), d4 = (bx - ax) * (dz2 - az) - (bz - az) * (dx2 - ax);
+    return d1 * d2 < 0 && d3 * d4 < 0;
+  });
+  const ringPts = (gap, N) => {
+    const out = [];
+    for (let i = 0; i < N; i++) { const a = (i / N) * 6.2832, ux = Math.cos(a), uz = Math.sin(a); const r = ring.rAt(ux, uz) * TL + gap; out.push([spot.x + ux * r, spot.y + uz * r]); }
+    return out;
+  };
+  const wallOK = (x, z) => landOK(x, z) && !inOtherTown(x, z) && owner(x, z) === spot.sid;
+  const roofC = rng.pick(cul.roof);
+  // a moat: stone walls on dry, level ground, with a drawbridge where each road crosses
+  if (!village && wallLvl >= 2 && !st.coastal && dev.prosper > 0.3) {
+    const pts = ringPts(0.17, 56), water = season === 3 ? 0x9ab0b8 : 0x3e5e62, bank = 0x5a6a3a;
+    const ys = pts.map(([x, z]) => gy(x, z));
+    if (Math.max(...ys) - Math.min(...ys) < 0.35) {
+      for (let i = 0; i < pts.length; i++) {
+        const [ax, az] = pts[i], [bx, bz] = pts[(i + 1) % pts.length];
+        if (!wallOK(ax, az) || !wallOK(bx, bz)) continue;
+        const dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz), nx = -dz / L, nz = dx / L, w = 0.045;
+        const P = (x, z, o) => [x + nx * o, gy(x + nx * o, z + nz * o) + 0.004, z + nz * o];
+        if (cross(ax, az, bx, bz)) {
+          // the drawbridge, lowered
+          const mx = (ax + bx) / 2, mz = (az + bz) / 2;
+          m.box(mx, gy(mx, mz) + 0.004, mz, 0.06, 0.008, w * 2.6, WOOD_L, Math.atan2(-dz, dx));
+        }
+        const a1 = P(ax, az, -w), b1 = P(bx, bz, -w), c1 = P(bx, bz, w), d1 = P(ax, az, w);
+        m.tri(...a1, ...b1, ...c1, water).tri(...a1, ...c1, ...d1, water);
+        const a2 = P(ax, az, w), b2 = P(bx, bz, w), c2 = P(bx, bz, w + 0.015), d2 = P(ax, az, w + 0.015);
+        m.tri(...a2, ...b2, ...c2, bank).tri(...a2, ...c2, ...d2, bank);
+      }
+    }
+  }
+  // the outer wall: a capital of a real crown, or any great city with stone walls, has outgrown its
+  // first walls and thrown a second curtain round its faubourgs, with towers and gatehouses
+  let outerR = 0;
+  if (!village && wallLvl >= 2 && (ctx.capital && D > 0.75 || (st.type === "city" && D > 0.85))) {
+    const gap = 0.6 + D * 0.35, N = 64, pts = ringPts(gap, N), H2 = 0.07 + wallLvl * 0.012, stone = mixHex(STONE, rng.pick(cul.wall), 0.2);
+    outerR = Math.min(...ring.r) * TL + gap;
+    let k = 0;
+    for (let i = 0; i < N; i++) {
+      const [ax, az] = pts[i], [bx, bz] = pts[(i + 1) % N];
+      if (!wallOK(ax, az) || !wallOK(bx, bz)) continue;
+      const dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz), ry = Math.atan2(-dz, dx), mx = (ax + bx) / 2, mz = (az + bz) / 2;
+      const y = Math.min(gy(ax, az), gy(bx, bz)) - 0.01;
+      if (cross(ax, az, bx, bz)) {
+        // a gatehouse: two drum towers and the gate between them under a roofed chamber
+        for (const sgn of [-1, 1]) { const tx2 = mx + (dx / L) * sgn * 0.05, tz2 = mz + (dz / L) * sgn * 0.05; m.cyl(tx2, gy(tx2, tz2) - 0.01, tz2, 0.028, H2 + 0.06, stone, 8).cone(tx2, gy(tx2, tz2) + H2 + 0.05, tz2, 0.034, 0.05, roofC, 8); }
+        m.box(mx, y + H2 * 0.55, mz, 0.08, H2 * 0.6, 0.05, stone, ry).gable(mx, y + H2 * 1.15, mz, 0.08, 0.03, 0.055, roofC, ry);
+        take(mx, mz, 0.06);
+        continue;
+      }
+      m.box(mx, y, mz, L + 0.006, H2 + 0.01, 0.022, stone, ry, 0.04).merlons(mx, y + H2 + 0.01, mz, L, ry, 0.012, 0.012, stone);
+      if (k++ % (towersN > 2 ? 3 : 4) === 0) { const ty = gy(ax, az) - 0.01; m.cyl(ax, ty, az, 0.026, H2 + 0.05, stone, 8).merlons(ax, ty + H2 + 0.05, az, 0.05, ry, 0.01, 0.01, stone); }
+      for (let t = 0; t <= 1; t += 0.5) take(ax + dx * t, az + dz * t, 0.04);
+    }
+  }
+
   // ---------------- faubourgs along the roads out of town ----------------
   const subLen = st.type === "village" ? 0.15 + D * 0.4 : 0.3 + D * 1.1 + (ctx.capital ? 0.5 : 0);
   const houseH = st.type === "city" || ctx.capital ? 0.06 : 0.045;
@@ -166,7 +228,6 @@ export function buildCountry(st, ctx) {
     // walk the road from the town outward
     const d0 = Math.hypot(pl[0].x - spot.x, pl[0].z - spot.y), d1 = Math.hypot(pl[pl.length - 1].x - spot.x, pl[pl.length - 1].z - spot.y);
     const pts = d0 <= d1 ? pl : pl.slice().reverse();
-    let acc = 0;
     for (let k = 1; k < pts.length; k++) {
       const a = pts[k - 1], b = pts[k], L = Math.hypot(b.x - a.x, b.z - a.z);
       if (L < 1e-4) continue;
@@ -176,7 +237,6 @@ export function buildCountry(st, ctx) {
         const out = Math.hypot(x - spot.x, z - spot.y) - (village ? coreR : ring.rAt((x - spot.x) / TL, (z - spot.y) / TL) * TL + 0.2);
         if (inPlan(x, z, 0.02)) continue;
         if (out > subLen) break;
-        acc++;
         const near = 1 - out / subLen;
         for (const side of [-1, 1]) {
           if (!rng.chance(0.25 + near * 0.7 - ruin * 0.3)) continue;
@@ -209,6 +269,20 @@ export function buildCountry(st, ctx) {
     }
   }
 
+  // ---------------- the outer city: between a great city's two walls, lanes of houses ----------------
+  if (outerR > 0) {
+    for (let i = 0; i < 260 * (0.5 + q * 0.5); i++) {
+      const a = rng.next() * 6.283, ux = Math.cos(a), uz = Math.sin(a);
+      const r0 = ring.rAt(ux, uz) * TL + 0.24, r = rng.range(r0, outerR + (ring.rAt(ux, uz) * TL - Math.min(...ring.r) * TL) - 0.06);
+      const x = spot.x + ux * r, z = spot.y + uz * r;
+      if (!landOK(x, z) || !free(x, z) || inOtherTown(x, z) || roadDist(x, z) < 0.05) continue;
+      // houses face the town, in short rows along the ring, as streets grew outward from the gates
+      const ry = -a + Math.PI / 2 + rng.range(-0.1, 0.1);
+      if (rng.chance(0.12)) continue; // a yard or a garden
+      house(x, z, rng.range(0.07, 0.1), rng.range(0.05, 0.065), houseH * rng.range(0.85, 1.3), ry, { stone: rng.chance(dev.prosper * 0.5) });
+      take(x, z, 0.055);
+    }
+  }
   // ---------------- the open fields ----------------
   const fieldsWanted = Math.round(((st.type === "village" ? 16 : 12) + D * 90 + dev.farms * 5) * (0.55 + q * 0.45));
   let fields = 0;
@@ -273,7 +347,7 @@ export function buildCountry(st, ctx) {
   };
   // rings of furlongs, outward from the town, laid edge to edge as an open field is; long sides run
   // away from the town, as ploughs turn at the headland, and here and there a block lies across
-  const R0 = village ? coreR + 0.02 : Math.min(...ring.r) * TL + 0.1;
+  const R0 = Math.max(village ? coreR + 0.02 : Math.min(...ring.r) * TL + 0.1, outerR + 0.08);
   const FL = 0.36 + D * 0.08, phase = rng.next() * 6.283;
   for (let rr = R0 + FL / 2 + 0.04; rr < Rout && fields < fieldsWanted; rr += FL + 0.03) {
     const wid0 = rng.range(0.26, 0.34), steps = Math.max(6, Math.floor((2 * Math.PI * rr) / (wid0 + 0.025)));
@@ -282,9 +356,9 @@ export function buildCountry(st, ctx) {
     // headland, and each block sits a little in or out, so no ring shows
     let blockLeft = 0, blockTurn = 0, blockOff = 0, blockCrop = null;
     for (let k = 0; k < steps && fields < fieldsWanted; k++) {
-      if (blockLeft <= 0) { blockLeft = rng.int(2, 5); blockTurn = rng.chance(0.3) ? Math.PI / 2 : 0; blockOff = rng.range(-0.13, 0.13); blockCrop = rng.chance(0.45) ? rng.pick(CROP_KEYS) : null; if (rng.chance(0.35)) { blockLeft--; continue; } }
+      if (blockLeft <= 0) { blockLeft = rng.int(2, 5); blockTurn = rng.chance(0.3) ? Math.PI / 2 : 0; blockOff = rng.range(-0.2, 0.2); blockCrop = rng.chance(0.45) ? rng.pick(CROP_KEYS) : null; if (rng.chance(0.35)) { blockLeft--; continue; } }
       blockLeft--;
-      const a = a0 + (k / steps) * 6.283, r = rr + blockOff + Math.sin(a * 3 + phase) * 0.12;
+      const a = a0 + (k / steps) * 6.283, r = rr + blockOff + Math.sin(a * 2 + phase) * 0.2 + Math.sin(a * 5 + phase * 2.3) * 0.09;
       const cx = spot.x + Math.cos(a) * r, cz = spot.y + Math.sin(a) * r;
       const len = FL * rng.range(0.85, 1.0), wid = (2 * Math.PI * rr) / steps - 0.03;
       const ang = a + rng.range(-0.05, 0.05) + blockTurn * 0;
