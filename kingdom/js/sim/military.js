@@ -390,6 +390,13 @@ function dealt(side, enemy, round, ctx, isA) {
     if (ctx.walls && isA) melee *= ctx.breach ? 0.85 : ctx.ladders ? 0.55 : 0.25;
     if (ctx.river && isA) melee *= 0.8;
     if (ctx.terrain === "hills" && !isA) melee *= 1.15;
+    // the approach each side chose before the battle (see warcommand.js APPROACHES)
+    const app = isA ? ctx.aApp : ctx.bApp, opp = isA ? ctx.bApp : ctx.aApp;
+    if (app === "flank" && U.cls === "cav") melee *= round < 2 ? 1.4 : 1.05;
+    if (app === "flank" && U.cls !== "cav") melee *= 0.95;
+    if (app === "hold") { ranged *= 1.2; melee *= 0.95; }
+    if (app === "skirmish") { ranged *= round < 3 ? 1.4 : 1.1; melee *= 0.85; }
+    if (opp === "hold" && U.cls !== "rng") melee *= 0.88;
     d += n * (melee + ranged) * (1 + units[u].xp * 0.5);
   }
   return d * 0.05 * (1 + side.cmd * 0.025) * clamp(side.mor + 0.25, 0.4, 1.3) * (0.9 + G.rng.next() * 0.2);
@@ -414,7 +421,7 @@ function inflict(side, dmg, c, pursuit = false) {
 export function addXp(units, v) { for (const u in units) units[u].xp = Math.min(1, units[u].xp + v); }
 
 /* A field battle between armies (each list are armies on one side). */
-export function fieldBattle(attackers, defenders, where) {
+export function fieldBattle(attackers, defenders, where, extra = {}) {
   const s = G.s;
   const A = {}, B = {};
   for (const a of attackers) for (const u in a.units) addUnits(A, u, a.units[u].n, a.units[u].xp);
@@ -425,6 +432,7 @@ export function fieldBattle(attackers, defenders, where) {
     terrain: b === 7 || b === 8 ? "hills" : b === 5 || b === 6 ? "forest" : "open", river: !!G.world.river[i],
     aCmd: Math.max(...attackers.map((a) => skill(CH(a.commander), "mar")), 0), bCmd: Math.max(...defenders.map((a) => skill(CH(a.commander), "mar")), 0),
     aMor: avg(attackers.map((a) => a.morale)), bMor: avg(defenders.map((a) => a.morale)),
+    aApp: extra.aApp || null, bApp: extra.bApp || null,
   };
   const r = resolveBattle(A, B, ctx);
   r.terrain = ctx.terrain; r.river = ctx.river;
@@ -479,7 +487,7 @@ export function afterBattle(winnersOrA, losersOrB, r, where, siegeName = null) {
   if (wk != null && lk != null) for (const a of W1) if (armySize(a)) battleHonour(a, placeName);
   if (wk != null && lk != null) {
     const war = warBetween(wk, lk);
-    if (war) addScore(war, wk, clamp(lost(ll) / 60 + 2, 2, 25));
+    if (war) { addScore(war, wk, clamp(lost(ll) / 60 + 2, 2, 25)); war.losses = war.losses || {}; war.losses[lk] = (war.losses[lk] || 0) + lost(ll); war.losses[wk] = (war.losses[wk] || 0) + lost(wl); }
     K(lk).exhaustion = Math.min(100, K(lk).exhaustion + lost(ll) / 200);
     K(wk).exhaustion = Math.min(100, K(wk).exhaustion + lost(wl) / 300);
     income(K(wk), "Plunder", lost(ll) * 0.6);

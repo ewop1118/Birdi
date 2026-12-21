@@ -25,6 +25,7 @@ import { monthlyBynames } from "./bynames.js";
 import { monthlyFeats } from "./feats.js";
 import { monthlyPromotions } from "./boroughs.js";
 import { monthlyGolden } from "./goldenage.js";
+import { monthlyOccupation } from "./warcommand.js";
 import { dailyQuests } from "./quests.js";
 import { dailyEncounters } from "./encounters.js";
 import "./worldevents.js";
@@ -137,6 +138,7 @@ function monthly() {
   monthlySettlements();
   monthlyPromotions();
   monthlyGolden();
+  monthlyOccupation();
   monthlyPrices();
   monthlyPolicies();
   monthlyRoutes();
@@ -176,7 +178,7 @@ function capitulate(loser, winner) {
 }
 
 /* Battle decisions for the player: "auto", "retreat"; the 3D battle reports through finishBattle. */
-export function resolvePendingBattle(choice, result = null) {
+export function resolvePendingBattle(choice, result = null, approach = null) {
   const s = G.s, p = s.pendingBattle;
   if (!p) return null;
   const att = p.attackers.map(AR).filter(Boolean), def = p.defenders.map(AR).filter(Boolean);
@@ -197,6 +199,7 @@ export function resolvePendingBattle(choice, result = null) {
     notify("Your army retreats, leaving a rear guard behind.", "military");
     return { retreat: true };
   }
-  return fieldBattle(att, def, p.where);
+  const mineAtt = att.some((a) => isPlayer(a.kingdom));
+  return fieldBattle(att, def, p.where, approach ? (mineAtt ? { aApp: approach } : { bApp: approach }) : {});
 }
 export { DAYS_PER_MONTH };

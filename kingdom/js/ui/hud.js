@@ -5,10 +5,11 @@ import { G, K, ST, CH, AR, FL, PK, PC, ctrl, hostile, isPlayer, dateStr, season,
 import { RES, RES_INFO, UNITS } from "../data/defs.js";
 import { sfx } from "../core/audio.js";
 import { realmStock, balance } from "../sim/economy.js";
-import { armySize, orderMove, avgMorale, estimate, UNIT_ICON } from "../sim/military.js";
+import { armySize, orderMove, avgMorale, estimate, UNIT_ICON, nearName } from "../sim/military.js";
 import { fleetSize, orderSail, landError, embarkError, capacity, loaded } from "../sim/naval.js";
 import { eventDef, resolveEvent, eventOptions } from "../sim/events.js";
 import { resolvePendingBattle } from "../sim/sim.js";
+import { battleOdds, APPROACHES, parley, parleyChance, bribeCost } from "../sim/warcommand.js";
 import { siegeOf, FATES, decideFate } from "../sim/siege.js";
 import { W, idx, inb } from "../world/worldgen.js";
 import { h, btn, clear, num, signed, toast, modal, showTip } from "./dom.js";
@@ -309,6 +310,7 @@ export class Hud {
       h("div.event-art", { style: { textAlign: "center" } }, "🏰"),
       h("p.event-text", {}, `${st.name} is ours${f.how === "storm" ? ", taken by storm" : f.how === "terms" ? ", its gates opened on terms" : ", its starving garrison surrendered"}. ${f.loot} gold has already been gathered. The captains wait on your word: what becomes of the town?`),
       h("div.col", {}, Object.entries(FATES).map(([k, d]) => h("div.row", { style: { alignItems: "center", gap: "10px", margin: "4px 0" } }, btn(d.name, () => pick(k), { cls: k === "sack" ? "red" : k === "mercy" ? "gold" : "" }), h("div.small", {}, d.desc + (k === "mercy" ? ` (−${Math.round(f.loot * 0.5)} gold)` : ""))))),
+      h("p.small.muted", { style: { marginTop: "8px" } }, st.occ === f.kid ? `Afterwards, from ${st.name}'s panel you can appoint a military governor, repair the walls, levy war taxes, press local men into the garrison, and annex the town with war score (or demand it in the peace) to make it fully part of your realm.` : `${st.name} is now part of your realm: build, recruit and grant it to a noble from its panel.`),
     ), { title: "The Fate of " + st.name, close: false });
   }
   showEvent() {
@@ -338,22 +340,38 @@ export class Hud {
     const att = p.attackers.map(AR).filter(Boolean), def = p.defenders.map(AR).filter(Boolean);
     if (!att.length || !def.length) { s.pendingBattle = null; return; }
     this.modalOpen = true;
-    const mineAtt = att.some((a) => isPlayer(a.kingdom));
-    const me = mineAtt ? att : def, foe = mineAtt ? def : att;
+    const { me, foe, mineAtt, share } = battleOdds(p);
     const size = (l) => l.reduce((n, a) => n + armySize(a), 0);
-    const pw = (l) => l.reduce((n, a) => { let v = 0; for (const u in a.units) { const U = UNITS[u]; v += a.units[u].n * (U.atk + U.def + U.chg * 0.5) * (0.6 + a.units[u].xp * 0.6); } return n + v * avgMorale(a); }, 0);
-    const pm = pw(me), pf = pw(foe), share = pm / (pm + pf);
     const side = (l) => h("div.side", {}, h("img", { src: armsURL(K(l[0].kingdom).arms, 56, 66) }), h("h4", {}, kname(l[0].kingdom)), h("div", {}, l.map((a) => a.name).join(", ")), h("b", {}, num(size(l)) + " men"),
       h("div.small", {}, compText(l)), h("div.small", {}, "Commander: " + (l[0].commander != null ? cname(l[0].commander) : "none")));
+    // the approach: chosen before the armies close, it shifts the fight one way or another
+    const cav = me.reduce((n, a) => n + Object.entries(a.units).reduce((m, [u, x]) => m + (UNITS[u].cls === "cav" ? x.n : 0), 0), 0), rng = me.reduce((n, a) => n + Object.entries(a.units).reduce((m, [u, x]) => m + (UNITS[u].cls === "rng" ? x.n : 0), 0), 0), tot = Math.max(1, size(me));
+    let app = mineAtt ? (cav / tot > 0.2 ? "flank" : rng / tot > 0.3 ? "skirmish" : "frontal") : "hold";
+    const appRow = h("div.approach");
+    const drawApp = () => { clear(appRow); for (const [id, d] of Object.entries(APPROACHES)) appRow.appendChild(btn(`${d.icon} ${d.name}`, () => { app = id; drawApp(); }, { cls: "small" + (app === id ? " on" : ""), tip: d.desc + (id === "flank" ? ` (you have ${num(cav)} riders)` : id === "skirmish" ? ` (you have ${num(rng)} bowmen)` : "") })); };
+    drawApp();
+    const fight = (choice) => { m.close(); const r = resolvePendingBattle("auto", null, choice); this.battleReport(r, mineAtt); };
+    const treat = (kind) => {
+      const r = parley(kind);
+      if (r.ok) { m.close(); this.modalOpen = false; toast(r.text, "good"); this.refresh(); return; }
+      toast(r.text, "warn"); parleyRow.querySelectorAll("button").forEach((b) => { if (G.s.pendingBattle && G.s.pendingBattle.parleyed) b.disabled = true; });
+    };
+    const cost = bribeCost(p);
+    const parleyRow = h("div.row", { style: { justifyContent: "center", gap: "6px" } },
+      btn(`🏳 Demand their surrender (${Math.round(parleyChance(p, "surrender") * 100)}%)`, () => treat("surrender"), { cls: "small", tip: "If they are badly outmatched they may lay down their arms: their army is gone and you take ransoms. One herald only.", disabled: parleyChance(p, "surrender") <= 0 ? "They are not outmatched enough to yield: only a host facing far greater strength will lay down its arms" : false }),
+      btn(`🪙 Pay them to withdraw · ${num(cost)} (${Math.round(parleyChance(p, "bribe") * 100)}%)`, () => treat("bribe"), { cls: "small", tip: "Buy your way out of a battle you would rather not fight. One herald only.", disabled: PK().gold < cost ? `You need ${num(cost)} gold` : false }));
     const m = modal(h("div.battle-prompt", {},
-      h("p", { style: { textAlign: "center" } }, `${mineAtt ? "Your forces have caught the enemy" : "The enemy is upon you"} near ${p.where || "the field"}.`),
+      h("p", { style: { textAlign: "center" } }, `${mineAtt ? "Your forces have caught the enemy" : "The enemy is upon you"} near ${typeof p.where === "string" ? p.where : p.where ? nearName(p.where) : "the field"}.`),
       h("div.vs", {}, side(me), h("div.big", {}, "VS"), side(foe)),
       h("div.odds", { tip: "Estimated strength from numbers, quality, experience and morale" }, h("i", { style: { width: share * 100 + "%", background: K(me[0].kingdom).color } }), h("i", { style: { flex: 1, background: K(foe[0].kingdom).color } })),
       h("p.small", { style: { textAlign: "center" } }, `Odds: ${share > 0.65 ? "strongly in your favour" : share > 0.53 ? "in your favour" : share > 0.47 ? "even" : share > 0.35 ? "against you" : "grim"}.`),
+      h("div.small", { style: { textAlign: "center", marginTop: "6px" } }, h("b", {}, "Battle plan")), appRow,
       h("div.row", { style: { justifyContent: "center" } },
-        btn("⚔ Command the battle", () => { m.close(); this.app.startBattle(); }, { cls: "gold", tip: "Fight it yourself on the 3D battlefield" }),
-        btn("Let the general fight", () => { m.close(); const r = resolvePendingBattle("auto"); this.battleReport(r, mineAtt); }, { tip: "Resolve the battle at once" }),
-        btn("Retreat", () => { m.close(); resolvePendingBattle("retreat"); toast("Your army falls back, losing stragglers.", "warn"); }, { cls: "red", tip: "Lose about a tenth of the army and some morale, but escape" }))),
+        btn("⚔ Command the battle", () => { m.close(); this.app.startBattle(); }, { cls: "gold", tip: "Fight it yourself on the 3D battlefield: formations, cavalry, archers and your commander" }),
+        btn("⚔ Attack", () => fight(app === "hold" ? "frontal" : app), { cls: "red", tip: "Let the general fight it out with the plan chosen above" }),
+        btn("🛡 Defend", () => fight("hold"), { tip: "Stand on the best ground and let them come: archers shoot longer and their attack is blunted" }),
+        btn("Retreat", () => { m.close(); resolvePendingBattle("retreat"); toast("Your army falls back, losing stragglers.", "warn"); }, { tip: "Lose about a tenth of the army and some morale, but escape" })),
+      h("div.small", { style: { textAlign: "center", marginTop: "8px" } }, h("b", {}, "Send a herald")), parleyRow),
       { title: "Battle!", close: false, onclose: () => { this.modalOpen = false; } });
   }
   battleReport(r, mineAtt) {
