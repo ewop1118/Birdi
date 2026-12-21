@@ -110,6 +110,32 @@ function house(m, win, x, z, w, d, h, roofH, wallC, roofC, rng, ry = 0, timber =
     for (const ox of w > 0.4 ? [-w * 0.3, 0, w * 0.3] : [-w * 0.25, w * 0.25]) win.quadV(x + c * ox + s * oz, 0.12 + f * h * 0.5, z - s * ox + c * oz, 0.07, 0.09, 0xffc070, ry + (side < 0 ? Math.PI : 0));
   }
 }
+/* A king's seat: above the keep rises a slender donjon crowned with a gilded spire, a great hall
+   with tall traceried windows runs out behind it, and gold finials top the corner turrets, so a
+   realm's capital can be picked out from far across the map */
+const GILT = 0xd8b040;
+function royalCastle(m, win, x, z, h, lvl, P) {
+  const roof = STYLE && STYLE.cap === "flat" ? 0x8a6a40 : 0x34406e;
+  // the donjon
+  const dh = 0.9 + lvl * 0.15, top = h + 0.28;
+  m.box(x - 0.18, top - 0.2, z + 0.18, 0.46, dh + 0.2, 0.46, mixHex(STONE, 0xe8e0d0, 0.35));
+  m.box(x - 0.18, top + dh * 0.55, z + 0.18, 0.5, 0.04, 0.5, STONE_D);
+  crenels(m, x - 0.18, top + dh, z + 0.18, 0.46, 0.46, 0.07, STONE);
+  if (STYLE && STYLE.cap === "flat") m.box(x - 0.18, top + dh, z + 0.18, 0.3, 0.18, 0.3, roof).sphere(x - 0.18, top + dh + 0.24, z + 0.18, 0.12, GILT, 8);
+  else m.cone(x - 0.18, top + dh, z + 0.18, 0.3, 0.75, roof, 8);
+  m.box(x - 0.18, top + dh + 0.7, z + 0.18, 0.018, 0.22, 0.018, GILT).box(x - 0.18, top + dh + 0.86, z + 0.18, 0.1, 0.018, 0.018, GILT);
+  for (const s2 of [-1, 1]) for (let f = 0; f < 2; f++) win.quadV(x - 0.18 + s2 * 0.11, top + 0.1 + f * dh * 0.42, z + 0.415, 0.05, 0.12, 0xffd070);
+  // the great hall behind
+  const hz = z - 1.05, hc = mixHex(STONE, 0xe8e0d0, 0.3);
+  m.box(x, 0, hz, 1.2, 0.62, 0.62, hc).gable(x, 0.62, hz, 1.24, 0.34, 0.68, roof);
+  for (let i = 0; i < 4; i++) {
+    m.box(x - 0.45 + i * 0.3, 0, hz - 0.33, 0.07, 0.6, 0.06, STONE_D);
+    if (i < 3) win.quadV(x - 0.3 + i * 0.3, 0.16, hz - 0.315, 0.09, 0.3, 0xffd080);
+  }
+  // gilded finials on the corner turrets
+  for (const [ox, oz] of [[0.65, 0.65], [-0.65, 0.65], [0.65, -0.65], [-0.65, -0.65]]) m.sphere(x + ox, h + 0.3 + 0.62, z + oz, 0.04, GILT, 6);
+}
+
 function crenels(m, x, y, z, w, d, size, color) {
   m.merlons(x, y, z + d / 2, w, 0, size * 0.6, size, color);
   m.merlons(x, y, z - d / 2, w, 0, size * 0.6, size, color);
@@ -581,7 +607,7 @@ const B = {
     for (const s2 of [-1, 1]) m.box(x + (extra.wz ? s2 * 0.35 : 0), 0, z + (extra.wx ? s2 * 0.35 : 0), 0.04, 0.55, 0.04, WOOD);
     m.box(x, 0.55, z, extra.wx ? 0.04 : 0.74, 0.04, extra.wz ? 0.04 : 0.74, WOOD);
   },
-  keep(m, win, glow, x, z, lvl, P, rng) {
+  keep(m, win, glow, x, z, lvl, P, rng, s, extra) {
     // 2x2 footprint centred at x,z: a great tower on a battered plinth, string courses and flat
     // buttresses breaking up its faces, arrow slits, a forebuilding whose stair climbs to the door on
     // the first floor, and a lead roof with a watch turret behind the battlements
@@ -610,6 +636,7 @@ const B = {
     m.box(x + 0.2, 0, z + 0.66, 0.2, 0.3, 0.03, DARK);
     for (const s2 of [-1, 1]) for (let f = 0; f < 3; f++) win.quadV(x + s2 * 0.3, 0.3 + f * h * 0.27, z + 0.66, 0.06, 0.1, 0xffc070);
     m.box(x + 0.25, h + 0.42, z - 0.25, 0.02, 0.4, 0.02, WOOD);
+    if (extra && extra.royal) royalCastle(m, win, x, z, h, lvl, P);
   },
   palace(m, win, glow, x, z, lvl, P, rng, s, extra) {
     m.box(x, 0, z, 1.7, 0.9, 1.1, 0xe8e0d0);
@@ -781,6 +808,8 @@ export function buildTown(st, opts = {}) {
     }
     if (st.charter && !opts.lod) charterSigns(m, st.charter, px, pz, new RNG(st.id * 313 + 9), P, st.type === "village");
   }
+  // the seat of a crowned realm builds its keep into a royal castle
+  extra.royal = !!opts.capital && !opts.minor;
   for (const b of st.b) {
     if (isPerimeter(b.t)) continue;
     const d = BUILDINGS[b.t];
@@ -886,7 +915,8 @@ export function buildTown(st, opts = {}) {
   }
   // flags on the keep and gates
   const keepB = st.b.find((b) => b.t === "keep" && !b.prog);
-  if (keepB) extra.flags.push({ x: tx(keepB.x) + 0.75, y: 1.2 + keepB.lvl * 0.35 + 0.8, z: tx(keepB.y) + 0.25, h: 0.32 });
+  if (keepB && extra.royal) { const kh = 1.2 + keepB.lvl * 0.35; extra.flags.push({ x: tx(keepB.x) + 0.5 - 0.18, y: kh + 0.28 + 0.9 + keepB.lvl * 0.15 + 0.9, z: tx(keepB.y) + 0.5 + 0.18, h: 0.4 }); }
+  else if (keepB) extra.flags.push({ x: tx(keepB.x) + 0.75, y: 1.2 + keepB.lvl * 0.35 + 0.8, z: tx(keepB.y) + 0.25, h: 0.32 });
   if (!keepB && st.type !== "village") extra.flags.push({ x: tx(g.cx), y: 0.9, z: tx(g.cy), h: 0.22, pole: true });
   if (st.type === "village") extra.flags.push({ x: tx(g.cx) + 0.3, y: 0.7, z: tx(g.cy), h: 0.18, pole: true });
   const chimneys = CHIMNEYS || [];
