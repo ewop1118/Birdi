@@ -327,13 +327,17 @@ export class World3D {
   _updateCountry(dt) {
     if (!this.country || !this.propMat) return;
     const far = (this.Q.propFar || 55) * 0.9, show = this.cam.dist < far * 1.2, s = G.s, season = seasonIdx(s.day);
+    // close in, only the land round the towns in view is drawn; zoomed out, more of it; and land
+    // left far behind is let go, to be laid out again if the camera comes back
+    const reach = Math.min(far + 8, 12 + this.cam.dist * 1.25);
     let built = 0;
     for (const st of s.settlements) {
       const sp = this.townSpots[st.id]; if (!sp) continue;
-      const near = show && Math.hypot(sp.x - this.cam.x, sp.y - this.cam.z) < far + 8;
+      const d = Math.hypot(sp.x - this.cam.x, sp.y - this.cam.z), near = show && d < reach;
       let c = this.country.get(st.id);
       if (near && !c && built < 1) { c = this._buildCountry(st, season); built++; }
       if (c && c.mesh) c.mesh.visible = near;
+      if (c && d > far + 40) this._dropCountry(st.id);
     }
     // now and then, see whether a town's land has changed (grown, prospered, been burnt)
     this._countryT += dt;

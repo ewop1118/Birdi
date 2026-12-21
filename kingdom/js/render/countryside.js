@@ -297,7 +297,8 @@ export function buildCountry(st, ctx) {
       if (ruin > 0.3 && rng.chance(ruin * 0.6)) col = rng.chance(0.5) ? 0x3d342a : 0x6f7848; // burnt, or gone to weeds
       col = shade(col, rng.range(0.9, 1.08));
       const v0 = -wid / 2 + (wid / n) * s, v1 = v0 + wid / n;
-      for (const [va, vb, c] of [[v0, (v0 + v1) / 2, col], [(v0 + v1) / 2, v1, shade(col, 0.9)]]) {
+      // (on a modest machine each strip is one shade, not ridge and furrow)
+      for (const [va, vb, c] of q > 0.6 ? [[v0, (v0 + v1) / 2, col], [(v0 + v1) / 2, v1, shade(col, 0.9)]] : [[v0, v1, col]]) {
         for (let q = 0; q < segN; q++) {
           const u0 = -len / 2 + (len / segN) * q, u1 = u0 + len / segN;
           const a = P(u0, va), b = P(u1, va), c2 = P(u1, vb), d = P(u0, vb);
