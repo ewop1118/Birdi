@@ -2,7 +2,7 @@
    The right-hand inspector for whatever is selected on the map: a settlement (overview, buildings,
    recruitment, shipyard, market, siege), an army (troops, supply, orders, siege works) or a fleet. */
 import { describeTown, rumours } from "./describe.js";
-import { G, K, ST, CH, AR, FL, PK, ctrl, isPlayer, hostile, kname, cname, atWar } from "../sim/state.js";
+import { G, K, ST, CH, AR, FL, PK, ctrl, isPlayer, hostile, kname, cname, atWar, warBetween } from "../sim/state.js";
 import { BUILDINGS, BUILD_ORDER, UNITS, UNIT_ORDER, SHIPS, SHIP_ORDER, SIEGE_ENGINES, RES, RES_INFO } from "../data/defs.js";
 import { canBuild, startBuild, buildCost, buildDays, canUpgrade, upgrade, garrisonSize, sellGoods, buyGoods, maxManpower } from "../sim/economy.js";
 import { autoSpot, housing, storage, wallLevel, garrisonCap, unlocks, has } from "../sim/city.js";
@@ -21,6 +21,9 @@ import { poi } from "../sim/poi.js";
 import { CV } from "../sim/caravans.js";
 import { settlementActivities } from "../sim/activities.js";
 import { knownSettlement } from "../sim/explore.js";
+import { realmBrief, quickWar, quickWarError, freeArmies, daysTo, besiege, besiegeError, attackArmy, attackArmyError, reinforce, OCC_ACTS, occError, occAct, setOccGovernor, annexError, annex } from "../sim/warcommand.js";
+import { openPanel } from "./panels.js";
+import { settlementValue } from "../sim/diplomacy.js";
 
 let box = null, cur = null, hud = null, tab = "overview";
 
@@ -30,6 +33,8 @@ export function inspect(obj, theHud) {
   cur = obj;
   render();
 }
+/** open a tab of whatever is inspected now (e.g. a town's Recruit tab from the War Command) */
+export function inspectTab(t) { tab = t; if (cur && box) render(); }
 export function closeInspector() { if (box) box.remove(); box = null; cur = null; }
 export function refreshInspector() { if (cur && box && document.body.contains(box)) render(); }
 
@@ -70,6 +75,9 @@ function settlement(st) {
   body.appendChild(tabs(list, tab, (t) => { tab = t; render(); }));
   if (tab === "overview" || !list.some((l) => l[0] === tab)) {
     const todo = foe ? [] : settlementActivities(st);
+    if (!mine && !K(ctrl(st)).pirate) body.appendChild(warBlock(st, sg));
+    if (st.occ === G.s.player.kid) body.appendChild(occupationBlock(st));
+    if (sg && (isPlayer(sg.kingdom) || mine)) body.appendChild(h("div.row", { style: { marginBottom: "6px" } }, btn(isPlayer(sg.kingdom) ? "⚔ Command the siege" : "🛡 Defend the town", () => { tab = "siege"; render(); }, { cls: "red", tip: "Engines, assault, parley and reinforcements" })));
     app(body, 
       todo.length ? h("div.todo-line", { onclick: () => { tab = "todo"; render(); }, tip: "Open the Things to do tab" }, h("b", {}, "Things to do: "), todo.map((a) => h("span.tchip" + (a.ok === true ? "" : ".off"), {}, a.icon + " " + a.name))) : "",
       h("div.row", { style: { marginBottom: "6px" } },
@@ -261,7 +269,7 @@ function army(a) {
     a.title ? h("b", {}, `🎖 ${a.title[0].toUpperCase() + a.title.slice(1)} `) : null,
     h("span.small", {}, (a.honours || []).map((n) => "⚔ " + n).join(" · "))) : null,
   seen ? unitsTable(a.units, { est: !mine }) : h("p.small.muted", {}, "Send scouts or a spymaster to learn more."));
-  if (!mine) return;
+  if (!mine) { if (!a.band || hostile(G.s.player.kid, a.kingdom)) body.appendChild(attackBlock(a)); return; }
   const kid = a.kingdom;
   const here = G.s.settlements.find((st) => Math.hypot(st.x + 0.5 - a.x, st.y + 0.5 - a.y) < 1.3);
   const others = G.s.armies.filter((b) => b !== a && b.kingdom === kid && b.fleet == null && Math.hypot(b.x - a.x, b.y - a.y) < 1.5);
@@ -335,8 +343,106 @@ function siegeBox(sg) {
       btn(sg.ration ? "Restore full rations" : "Put the town on rations", () => { setRation(sg, !sg.ration); render(); }, { cls: "small" + (sg.ration ? " on" : ""), tip: "Rations make the food last much longer, but wear down the garrison's morale and the townsfolk's mood." }),
       btn(`Buy them off (${num(price)} gold)`, act(() => buyOff(sg)), { cls: "small gold", disabled: K(ctrl(st)).gold < price, tip: "Pay the besiegers to leave. The price rises when they are winning. Counts toward their war score." })));
   }
+  if (mine || defending) {
+    // more men for the siege lines, or a relief army for a town of ours under siege
+    const pool = freeArmies(G.s.player.kid, st.x, st.y).filter((x) => x.siegeId !== sg.id);
+    const pick = { id: pool[0] ? pool[0].id : null };
+    el.appendChild(h("div.small", { style: { marginTop: "8px" } }, h("b", {}, mine ? "Request reinforcements" : "Send a relief army")));
+    el.appendChild(pool.length ? h("div.row", { style: { flexWrap: "wrap", gap: "6px" } },
+      select(pool.map((x) => [x.id, `${x.name} · ${num(armySize(x))} men · ${daysTo(x, st.x, st.y)}d`]), pick.id, (v) => (pick.id = +v)),
+      btn(mine ? "📯 Send to the siege" : "📯 March to relieve it", act(() => reinforce(sg, AR(pick.id))), { cls: "small gold", tip: mine ? "The army marches to the siege lines and joins them" : "The army marches on the besiegers" }),
+      btn("Recruit more", () => { const cap = ST(PK().capital ?? st.id); hud.select({ type: "settlement", id: cap.id }); tab = "recruit"; render(); }, { cls: "small" }))
+      : h("div.row", {}, h("span.small.muted", {}, "No free army. "), btn("Raise one", () => { const cap = ST(PK().capital ?? st.id); hud.select({ type: "settlement", id: cap.id }); raiseDialog(cap); }, { cls: "small" })));
+  }
   if (S.log.length) el.appendChild(h("div.small.muted", { style: { marginTop: "6px", maxHeight: "110px", overflow: "auto" } }, S.log.slice(-8).reverse().map((l) => h("div", {}, l))));
   return el;
+}
+
+/* ---------------- warfare from the map ---------------- */
+const wt = (label, value, sub) => h("div.wtile", {}, h("span", {}, label), h("b", {}, value), sub ? h("small", {}, sub) : null);
+const WALLS = ["none", "palisade", "stone", "great", "mighty"];
+const pickArmy = {};
+/* An enemy (or foreign) town: who rules it and how strong they are, and the one or two buttons that
+   take you from peace to a siege: declare war, then send an army. */
+function warBlock(st, sg) {
+  const pk = G.s.player.kid, o = ctrl(st), B = realmBrief(o, pk), war = atWar(pk, o);
+  const ratio = B.strength / Math.max(1, B.ours);
+  const seen = st.seen;
+  const el = h("div.warblock" + (war ? ".atwar" : ""));
+  el.append(h("div.row", { style: { flexWrap: "nowrap", alignItems: "center", gap: "8px" } },
+    h("img", { src: armsURL(B.k.arms, 34, 40) }),
+    h("div.grow", {}, h("b", {}, B.k.name), h("div.small", {}, `${B.ruler ? cname(B.ruler.id) : "no ruler"}${B.overlord != null ? " · vassal of " + kname(B.overlord) : ""}`)),
+    h("span.chip" + (B.relation < -20 ? ".bad" : B.relation > 20 ? ".good" : ""), { tip: "Their opinion of you" }, (B.relation > 0 ? "+" : "") + B.relation),
+    war ? h("span.chip.bad", {}, "⚔ AT WAR") : null),
+  h("div.wtiles", {},
+    wt("Territory", `${B.towns.length} settlements`, `${B.cities} cities · ${B.castles} castles · ${num(B.land)} people`),
+    wt("Strength", num(B.strength), `×${ratio.toFixed(1)} yours`),
+    wt("Field armies", `${B.armies}`, `≈${num(B.field)} men`),
+    wt("Treasury", `≈${num(Math.round(B.gold / 100) * 100)}`, `recruits ${num(B.manpower)}`),
+    wt("Fortifications", `${B.walled} walled`, `average ${WALLS[Math.round(B.walls)]}`),
+    wt("Alliances", B.allies.length ? B.allies.map(kname).join(", ") : "none", B.vassals.length ? `${B.vassals.length} vassals` : "")),
+  h("div.small", { style: { margin: "4px 0" } }, h("b", {}, `${st.name}: `), `walls ${WALLS[wallLevel(st)]}${st.wallDmg > 0.05 ? ` (${Math.round(st.wallDmg * 100)}% broken)` : ""} · garrison ${estimate(garrisonSize(st), seen).text} · food ${seen && st.foodNeed ? Math.round(st.stock.food / st.foodNeed) + " days" : "?"}${st.coastal ? " · port: can be supplied by sea" : ""}`));
+  if (!war) {
+    const e = quickWarError(pk, st);
+    el.append(h("div.row", { style: { gap: "6px" } },
+      btn("⚔ Declare War", () => {
+        const e2 = quickWarError(pk, st); if (e2) return toast(e2, "bad");
+        const k = PK(), trucep = k.truces[o] > G.s.day;
+        confirmBox(`Declare war on ${B.k.name} for ${st.name}?${trucep ? " You have a truce: breaking it costs legitimacy and infamy." : ""}${k.naps.includes(o) ? " You will break your pact." : ""}${B.allies.length ? ` Their allies (${B.allies.map(kname).join(", ")}) may join them.` : ""} Once war is declared you can besiege their towns at once.`,
+          act(() => quickWar(pk, st)), { yes: "To war!", title: "Declare War" });
+      }, { cls: "red big", disabled: e || false, tip: `War to conquer ${st.name}. Ratio of strength ×${ratio.toFixed(1)}.` }),
+      btn("Other war aims…", () => openPanel("diplomacy", { dip: o }), { cls: "small", tip: "Subjugation, tribute, and all the treaties" })));
+    return el;
+  }
+  // at war: choose an army, choose how, go
+  const pool = freeArmies(pk, st.x, st.y);
+  const key = "s" + st.id;
+  if (!pool.some((a) => a.id === pickArmy[key])) pickArmy[key] = pool[0] ? pool[0].id : null;
+  const a = AR(pickArmy[key]);
+  const w = warBetween(pk, o);
+  const coming = G.s.armies.filter((x) => x.kingdom === pk && x.task && (x.task.type === "siege" || x.task.type === "besieging") && x.task.sid === st.id);
+  if (coming.length) el.append(h("div.small.good", {}, coming.map((x) => `${x.task.type === "besieging" ? "⚔ Besieging" : "🐴 Marching here"}: ${x.name} (${num(armySize(x))}${x.task.type === "siege" ? `, ${daysTo(x, st.x, st.y)} days` : ""})`).join(" · ")));
+  el.append(pool.length ? h("div.row", { style: { gap: "6px", flexWrap: "wrap" } },
+    select(pool.map((x) => [x.id, `${x.name} · ${num(armySize(x))} men · ${daysTo(x, st.x, st.y)} days away`]), pickArmy[key], (v) => { pickArmy[key] = +v; render(); }),
+    btn(sg && isPlayer(sg.kingdom) ? "⚔ Join the siege" : "⚔ Besiege", act(() => { const e = besiege(a, st); if (!e) toast(`${a.name} marches on ${st.name}.`, "good"); return e; }), { cls: "red", disabled: besiegeError(a, st) || false, tip: "March straight there and dig in. The siege starts the day it arrives." }),
+    btn("🗺 Plan an invasion", () => openPanel("war", { war: "plan", plan: { target: st.id, armies: a ? [a.id] : [], staging: PK().capital, mode: "land", fleet: null, landing: null, name: "" } }), { tip: "Assemble several armies, march overland or land from the sea, then besiege" }),
+    st.coastal ? btn("⛵ By sea", () => openPanel("war", { war: "plan", plan: { target: st.id, armies: a ? [a.id] : [], staging: PK().capital, mode: "sea", fleet: null, landing: null, name: "" } }), { cls: "small", tip: "An amphibious landing on a beach near the town" }) : null)
+    : h("div.row", {}, h("span.small.muted", {}, "No army free to send. "), btn("Raise an army", () => { const cap = ST(PK().capital); if (cap) { hud.select({ type: "settlement", id: cap.id }); raiseDialog(cap); } }, { cls: "small gold" })),
+  w ? h("div.row", { style: { gap: "6px", marginTop: "4px" } }, h("span.small", {}, `War score ${Math.round(w.attackers.includes(pk) ? w.score : -w.score)}`), btn("🕊 Negotiate peace", () => openPanel("diplomacy", { dip: o }), { cls: "small" }), btn("War Command", () => openPanel("war", { war: "command" }), { cls: "small" })) : null);
+  return el;
+}
+/* an enemy host on the map: send one of ours after it */
+function attackBlock(t) {
+  const pk = G.s.player.kid, el = h("div.warblock" + (hostile(pk, t.kingdom) ? ".atwar" : ""));
+  if (!hostile(pk, t.kingdom)) {
+    el.append(h("div.small.muted", {}, `You are not at war with ${kname(t.kingdom)}. `), btn("Declare war in Diplomacy", () => openPanel("diplomacy", { dip: t.kingdom }), { cls: "small" }));
+    return el;
+  }
+  const pool = freeArmies(pk, t.x, t.y), key = "a" + t.id;
+  if (!pool.some((a) => a.id === pickArmy[key])) pickArmy[key] = pool[0] ? pool[0].id : null;
+  const a = AR(pickArmy[key]);
+  el.append(h("b", {}, "⚔ Attack this army"),
+    pool.length ? h("div.row", { style: { gap: "6px", flexWrap: "wrap", marginTop: "4px" } },
+      select(pool.map((x) => [x.id, `${x.name} · ${num(armySize(x))} men · ${daysTo(x, t.x, t.y)}d`]), pickArmy[key], (v) => { pickArmy[key] = +v; render(); }),
+      btn("⚔ Attack", act(() => { const e = attackArmy(a, t); if (!e) toast(`${a.name} rides to bring ${t.name} to battle.`, "good"); return e; }), { cls: "red", disabled: attackArmyError(a, t) || false, tip: "Hunt the enemy down. When the armies meet you choose how to fight, or command the battle yourself." }))
+      : h("div.small.muted", {}, "No army free to send."));
+  return el;
+}
+/* a town we have taken but that the treaty has not yet given us */
+function occupationBlock(st) {
+  const pk = G.s.player.kid, k = PK();
+  const gens = courtiers(pk).filter((c) => c.role !== "child" && c.id !== k.ruler);
+  const ae = annexError(pk, st), w = warBetween(pk, st.owner);
+  return section("🏴 Occupied territory",
+    h("p.small.muted", {}, `${st.name} is held by your soldiers but is still ${kname(st.owner)}'s by right. It pays you half its taxes. Annex it, or have it ceded in the peace, to make it fully yours: then you can build, recruit and grant it to a noble.`),
+    h("div.row", {}, h("span.small", {}, "Military governor:"), select([["", "— none —"], ...gens.map((c) => [c.id, `${c.name} ${c.dynasty || ""} (martial ${c.skills.mar})`])], st.occGov ?? "", (v) => { setOccGovernor(st, v === "" ? null : +v); render(); }, { tip: "Each month he holds it, unrest falls" })),
+    h("div.row", { style: { flexWrap: "wrap", gap: "4px", marginTop: "4px" } }, Object.entries(OCC_ACTS).map(([id, d]) => {
+      const e = occError(pk, st, id), c = d.cost(st);
+      return btn(`${d.icon} ${d.name}${c ? ` · ${c}🪙` : ""}`, act(() => occAct(pk, st, id)), { cls: "small", tip: d.desc, disabled: e ? `${d.desc} (${e})` : false });
+    })),
+    h("div.row", { style: { gap: "6px", marginTop: "6px" } },
+      btn(`👑 Annex it (${settlementValue(st)} war score)`, () => confirmBox(`Make ${st.name} part of your realm now? It spends ${settlementValue(st)} war score, adds infamy, and ${kname(st.owner)} will not forget it.`, act(() => annex(pk, st))), { cls: "gold", disabled: ae || false, tip: "Spend war score to take it outright, without waiting for a treaty" }),
+      w ? btn("Demand it in the peace", () => openPanel("diplomacy", { dip: st.owner, terms: { war: w.id, cede: [st.id], gold: 0, vassal: false, tribute: false } }), { cls: "small" }) : null));
 }
 
 /* ---------------- fleets ---------------- */

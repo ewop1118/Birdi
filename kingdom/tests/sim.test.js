@@ -28,6 +28,9 @@ import { monthlyPromotions, cityError } from "../js/sim/boroughs.js";
 import { proclaim, decreeError } from "../js/sim/decrees.js";
 import { monthlyGolden, inGoldenAge, goldenTests } from "../js/sim/goldenage.js";
 import { grid } from "../js/sim/city.js";
+import { ST as ST0, ctrl as ctrl0, atWar as atWar0, warBetween as warBetween0 } from "../js/sim/state.js";
+import { capture as captureT } from "../js/sim/siege.js";
+import { quickWar, quickWarError, realmBrief, freeArmies, besiege, battleOdds, parleyChance, occAct, occError, annex } from "../js/sim/warcommand.js";
 
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; console.error("FAIL:", m); } else console.log("ok -", m); };
@@ -154,6 +157,43 @@ function run(startType, seed, years) {
   ok(G.s.settlements.every((st) => st.b.every((b) => connected(st, b) === slow(st, b))), `${startType}: road connections agree`);
   ok(G.s.settlements.some((st) => st.charter && st.owner !== G.s.player.kid), `${startType}: AI realms charter towns (${G.s.settlements.filter((st) => st.charter).length})`);
 }
+function warCommandTest(tag) {
+  // the short road to war: declare on a town, send an army, treat before battle, hold and annex what is taken
+  const pk = G.s.player.kid, me = K0(pk);
+  if (!me || !me.alive || me.capital == null) return;
+  const cap = ST0(me.capital);
+  const st = G.s.settlements.filter((x) => ctrl0(x) !== pk && !K0(ctrl0(x)).pirate && !(me.allies || []).includes(ctrl0(x)) && !atWar0(pk, ctrl0(x)) && !(K0(ctrl0(x)).overlord === pk) && me.overlord == null)
+    .sort((a, b) => Math.hypot(a.x - cap.x, a.y - cap.y) - Math.hypot(b.x - cap.x, b.y - cap.y))[0];
+  if (!st) return;
+  const foeK = ctrl0(st);
+  ok(quickWarError(pk, st) == null && quickWar(pk, st) == null && atWar0(pk, foeK), `${tag}: one click declares war for ${st.name}`);
+  ok(realmBrief(foeK, pk).towns.length > 0, `${tag}: the enemy realm can be sized up`);
+  let a = freeArmies(pk, st.x, st.y)[0];
+  if (!a) { me.gold += 2000; const r = G.s.armies.find((x) => x.kingdom === pk); a = r; }
+  if (a) {
+    const e = besiege(a, st);
+    ok(e == null || /route|water|fleet/.test(e), `${tag}: an army can be sent to besiege (${e || a.task.type})`);
+    // a battle with a weak enemy host: they may be made to yield
+    const foe = G.s.armies.find((x) => x.kingdom === foeK);
+    if (foe) {
+      for (const u in foe.units) foe.units[u].n = Math.max(1, Math.floor(foe.units[u].n * 0.02));
+      G.s.pendingBattle = { attackers: [a.id], defenders: [foe.id], where: { x: a.x, y: a.y } };
+      ok(battleOdds(G.s.pendingBattle).share > 0.6 && parleyChance(G.s.pendingBattle, "surrender") > 0, `${tag}: an outmatched host can be asked to yield`);
+      const r = resolvePendingBattle("auto", null, "flank");
+      ok(r && r.winner, `${tag}: a battle plan can be chosen (${r && r.winner})`);
+      G.s.pendingBattle = null;
+    }
+  }
+  // the town falls: it is occupied, can be governed and squeezed, and annexed with war score
+  captureT(st, pk, "storm"); G.s.pendingFate = null;
+  if (st.occ === pk) {
+    const g0 = me.gold;
+    ok(occAct(pk, st, "levy") == null && me.gold > g0 && occError(pk, st, "levy") != null, `${tag}: war taxes can be levied once a season`);
+    const w = warBetween0(pk, st.owner);
+    w.score = w.attackers.includes(pk) ? 100 : -100;
+    ok(annex(pk, st) == null && st.owner === pk && st.occ == null, `${tag}: a held town can be annexed for war score`);
+  } else ok(st.owner === pk, `${tag}: the town is taken outright`);
+}
 function goldenTest() {
   // two years content, at peace and rightful bring a golden age; any failing month resets the count
   const k = G.s.kingdoms.find((x) => x.id === G.s.player.kid);
@@ -227,5 +267,6 @@ function charterTest(startType) {
 run("free", 101, 6);
 run("vassal", 202, 4);
 run("pretender", 303, 3);
+for (const seed of [404, 505]) { newGame({ seed, layout: "continents", startType: "free", ruler: { name: "Test", focus: "warrior" } }); warCommandTest("war" + seed); }
 console.log(fails ? `${fails} failures` : "All simulation tests passed");
 process.exit(fails ? 1 : 0);

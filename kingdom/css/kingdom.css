@@ -436,3 +436,24 @@ blockquote.voice cite::before { content: "— "; }
 .ce.world { color: #23466a; } .card.ethos { background: rgba(240,228,200,.6); border-color: rgba(138,104,48,.55); }
 .ce.season { font-style: italic; color: #3e5a3a; } .toast.season { border-left-color: #6a8a5a; }
 .honours { margin: 4px 0 6px; padding: 5px 8px; border-left: 3px solid var(--gold); background: rgba(240,228,200,.45); border-radius: 3px; }
+
+/* warfare on the map: the enemy realm at a glance and the buttons that start a war or a siege */
+.warblock { border: 1px solid rgba(110,40,20,.45); background: rgba(150,60,30,.08); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+.warblock.atwar { border-color: rgba(160,30,20,.7); background: rgba(170,40,20,.12); }
+.warblock > .row { margin: 4px 0; }
+.wtiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 6px 0; }
+.wtile { background: rgba(255,250,235,.45); border: 1px solid rgba(90,60,30,.25); border-radius: 4px; padding: 3px 6px; line-height: 1.15; min-width: 0; }
+.wtile span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
+.wtile b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wtile small { display: block; font-size: 11px; opacity: .75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmdgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 12px; }
+.cmdtile { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border-radius: 6px; cursor: pointer; text-align: left;
+  border: 1px solid rgba(90,40,20,.5); background: linear-gradient(rgba(255,248,230,.7), rgba(235,215,180,.7)); font-family: inherit; color: inherit; }
+.cmdtile:hover { background: linear-gradient(rgba(255,240,205,.95), rgba(230,200,150,.95)); }
+.cmdtile b { font-family: var(--cap); font-size: 15px; }
+.cmdtile small { font-size: 12px; opacity: .8; }
+.cmdtile.hot { border-color: #8a2a1a; box-shadow: inset 0 0 0 1px rgba(160,40,20,.4); }
+.cmdtile[disabled] { opacity: .5; cursor: default; }
+.approach { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
+.approach .btn.on { outline: 2px solid #e0b448; }
+.lnk { cursor: pointer; color: #6a2a12; text-decoration: underline dotted; font-weight: 600; }
