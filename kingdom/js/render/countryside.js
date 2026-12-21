@@ -438,6 +438,77 @@ export function buildCountry(st, ctx) {
     take(bx, bz, 0.1);
     break;
   }
+  // ---------------- the town's workings out in the wild ----------------
+  // a quarry cut into the nearest hillside, a mine driven into the mountain, a lumber camp at the
+  // forest edge: each where the town actually has the trade, or where the ground offers it to a
+  // place grown big enough to want it
+  const findEdge = (want, tries = 40) => {
+    // a buildable spot with the wanted ground just beyond it, and the bearing towards that ground
+    for (let i = 0; i < tries; i++) {
+      const a = rng.next() * 6.283, r = rng.range(R0 + 0.1, Rout * 1.15);
+      const x = spot.x + Math.cos(a) * r, z = spot.y + Math.sin(a) * r;
+      if (!usable(x, z) || roadDist(x, z) < 0.08) continue;
+      for (let k = 0; k < 8; k++) {
+        const b = k * 0.785, nx = x + Math.cos(b) * 0.32, nz = z + Math.sin(b) * 0.32;
+        if (nx < 0 || nz < 0 || nx >= W || nz >= H) continue;
+        if (want(world.biome[cell(nx, nz)])) return [x, z, b];
+      }
+    }
+    return null;
+  };
+  const rocky = (bi) => bi === B.HILLS || bi === B.MOUNTAIN || bi === B.PEAK;
+  if (!dev.ruin && (dev.quarry > 0 || (D > 0.5 && st.type !== "village"))) {
+    const e = findEdge(rocky);
+    if (e) {
+      const [x, z, b] = e, y = gy(x, z), ca = Math.cos(b), sa = Math.sin(b), ry = -b + Math.PI / 2;
+      const rock = mixHex(STONE, 0xb0a890, 0.3), raw = mixHex(STONE, 0x6a665e, 0.35);
+      // the stepped face, three benches cut back into the hill, the freshest the palest
+      for (let k = 0; k < 3; k++) {
+        const d = 0.05 + k * 0.05;
+        m.box(x + ca * d, y - 0.02, z + sa * d, 0.2 - k * 0.02, 0.03 + k * 0.035, 0.05, k ? raw : rock, ry);
+      }
+      // cut blocks waiting for the carts, rubble, and the shear-legs that lift them
+      for (let k = 0; k < 4; k++) m.box(x - ca * 0.06 + sa * (k * 0.03 - 0.05), y, z - sa * 0.06 - ca * (k * 0.03 - 0.05), 0.022, 0.016, 0.018, rock, ry + k * 0.3);
+      m.cone(x - sa * 0.09, y - 0.005, z + ca * 0.09, 0.035, 0.03, raw, 6);
+      for (const sd of [-1, 1]) m.addGeo(boxGeo(), WOOD, x + ca * 0.02 + sa * sd * 0.025, y + 0.06, z + sa * 0.02 - ca * sd * 0.025, 0.006, 0.13, 0.006, sd * 0.25, ry, 0);
+      m.box(x - ca * 0.03, y + 0.11, z - sa * 0.03, 0.004, 0.004, 0.08, WOOD_D, ry);
+      take(x, z, 0.16);
+    }
+  }
+  if (!dev.ruin && (dev.mine > 0 || (D > 0.75 && st.type === "city"))) {
+    const e = findEdge((bi) => bi === B.MOUNTAIN || bi === B.PEAK || bi === B.HILLS);
+    if (e) {
+      const [x, z, b] = e, y = gy(x, z), ca = Math.cos(b), sa = Math.sin(b), ry = -b + Math.PI / 2;
+      // the adit: a black mouth in the hillside under a timber frame
+      const ax = x + ca * 0.1, az = z + sa * 0.1, ay = gy(ax, az);
+      m.box(ax, ay - 0.01, az, 0.07, 0.07, 0.04, mixHex(STONE, 0x5a5650, 0.4), ry).box(ax - ca * 0.021, ay, az - sa * 0.021, 0.04, 0.045, 0.004, DARK, ry);
+      for (const sd of [-1, 1]) m.box(ax - ca * 0.024 + sa * sd * 0.024, ay, az - sa * 0.024 - ca * sd * 0.024, 0.008, 0.05, 0.008, WOOD);
+      m.box(ax - ca * 0.024, ay + 0.05, az - sa * 0.024, 0.06, 0.008, 0.01, WOOD, ry);
+      // the plank track out to the spoil heap, and a cart on it
+      m.box(x + ca * 0.02, y + 0.002, z + sa * 0.02, 0.025, 0.004, 0.14, WOOD_L, ry);
+      m.box(x - ca * 0.01, y + 0.006, z - sa * 0.01, 0.022, 0.016, 0.03, WOOD_D, ry);
+      m.cone(x - ca * 0.09 + sa * 0.05, y - 0.01, z - sa * 0.09 - ca * 0.05, 0.06, 0.045, 0x4a4640, 7);
+      // the miners' lodge and its smithy fire
+      house(x + sa * 0.1, z - ca * 0.1, 0.07, 0.05, 0.035, ry, { poor: true });
+      take(x, z, 0.16);
+    }
+  }
+  if (!dev.ruin && (dev.lumber > 0 || D > 0.4)) {
+    const e = findEdge((bi) => bi === B.FOREST || bi === B.PINE);
+    if (e) {
+      const [x, z, b] = e, y = gy(x, z), ry = -b + Math.PI / 2, ca = Math.cos(b), sa = Math.sin(b);
+      // stacked trunks, a sawpit with its trestle, stumps where the wood came from
+      for (let k = 0; k < 5; k++) {
+        const row = k < 3 ? 0 : 1, i2 = row ? k - 3 : k;
+        m.cylX(x + sa * (i2 * 0.014 - 0.014 + row * 0.007), y + 0.007 + row * 0.012, z - ca * (i2 * 0.014 - 0.014 + row * 0.007), 0.007, 0.1, WOOD_L, 5, ry + Math.PI / 2);
+      }
+      const px = x - ca * 0.07, pz = z - sa * 0.07;
+      m.box(px, y - 0.002, pz, 0.025, 0.004, 0.08, DARK, ry).box(px, y + 0.02, pz, 0.006, 0.006, 0.09, WOOD_L, ry);
+      for (const sd of [-1, 1]) m.box(px + ca * sd * 0.03, y, pz + sa * sd * 0.03, 0.03, 0.02, 0.006, WOOD, ry);
+      for (let k = 0; k < 4; k++) { const a2 = b + rng.range(-1, 1), r2 = rng.range(0.1, 0.2); m.cyl(x + Math.cos(a2) * r2, y - 0.002, z + Math.sin(a2) * r2, 0.008, 0.01, WOOD_L, 5); }
+      take(x, z, 0.12);
+    }
+  }
   return { geo: m.count ? m.build() : null, foot, fields, sub };
 }
 let _box = null;
