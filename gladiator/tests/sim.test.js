@@ -143,6 +143,13 @@ test("ranks, quarrels, feasts, yard games, towns and hidden places", () => {
 });
 }
 /* Careers are independent, so each runs in its own process; the short checks run in this one. */
+test("learned styles count towards goals, and the day still ends", () => {
+  const G = GL.newGame({ seed: 8 }); GL.G = G; G.flags.met = G.flags.oath = 1; GL.Deeds.arts();
+  for (const n of [1, 5, 10]) { GL.ART_IDS.slice(0, n).forEach((k) => { G.me.arts[k] = 1; }); GL.World.day(); assert.strictEqual(!!G.ach.art5, n >= 5); assert.strictEqual(!!G.ach.art10, n >= 10); }
+  if (GL.QUESTS.styles) assert(GL.QUESTS.styles.done(G));
+  for (const a of Object.values(GL.ACH)) if (typeof a[2] === "function") a[2](G);
+});
+
 const RUNS = [["murmillo", 11], ["retiarius", 22], ["dimachaerus", 33], ["thraex", 44], ["hoplomachus", 55], ["secutor", 66]];
 const DAYS = 480, arg = process.argv.indexOf("--career");
 if (arg > 0) {

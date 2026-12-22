@@ -232,3 +232,7 @@ body.paneled #toasts{top:auto;bottom:calc(var(--nav) + 14px)}
 .duo{display:flex;justify-content:center;gap:18px}.find:not(.mine){opacity:.8}
 .tnow{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:8px 0;border-left:4px solid #c9921e;background:#e8bc4a2e;text-align:left}.tnow small{display:block}
 @media (max-width:520px){.lslot .por{width:44px;height:44px}.lslot{font-size:14px}.ltab td,.ltab th{padding:5px 2px}}
+#tbar.off{display:none}#tact{justify-content:center;gap:10px}#tact .btn{min-width:92px;min-height:52px;touch-action:manipulation;-webkit-user-select:none;user-select:none}#tact .hold{min-width:180px;touch-action:none}#tact .down{filter:brightness(1.25);transform:scale(.97)}#tact .lit{background:linear-gradient(#f3d98f,#c9921e);color:#2a1206;opacity:1}#post{touch-action:manipulation}
+@media (max-height:520px){#panel .drills .yard canvas{max-height:36vh}#tmsg{margin:2px 0}}
+@media (max-height:520px){.drilling #toasts{visibility:hidden}}
+@media (pointer:coarse){#tact kbd{display:none}}
