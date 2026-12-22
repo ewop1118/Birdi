@@ -111,6 +111,36 @@ test("every match type runs and pays", () => {
   const G = GL.newGame({ seed: 9, cls: "thraex" }); G.me.lvl = 9; GL.ATTR_IDS.forEach((k) => { G.me.attr[k] = 26; }); G.phase = "free"; G.rep = 500;
   for (const t in GL.Bouts.TYPES) for (let i = 0; i < 3; i++) { const m = GL.Bouts.make(G.me, { type: t, city: "capua" }); if (t === "pairs") m.ally = "achillia"; GL.Bouts.accept(m, "me", m.ally); const o = GL.Bouts.quick(m, t === "tourney" ? { foes: [GL.F(m.foes[0])] } : {}); assert(o.time > 2, t); const S = GL.Bouts.apply(m, o, { verdict: "spare" }); assert(Number.isFinite(S.money) && S.xp > 0, t); G.me.inj = []; G.me.cond = 100; }
 });
+test("a league season, from the fee to the final table", () => {
+  let G = GL.newGame({ seed: 31, cls: "murmillo" }); const L = GL.League; assert(L.join(), "no school, no league"); G.phase = "free"; G.flags.oath = 1; G.money = 90000; G.rep = 200; GL.School.found("capua", "T"); GL.School.market("capua").people.slice(0, 4).forEach((id) => GL.School.recruit(id)); assert(GL.crew().length >= 3);
+  const m0 = G.money; assert.strictEqual(L.join(), null); assert(G.money < m0); assert(L.join(), "one season at a time"); const met = new Set();
+  for (let r = 0; r < 5; r++) {
+    for (let i = 0; i < 20 && !L.due(); i++) G.day++; assert(L.due()); met.add(L.foe()); [G.me, ...GL.crew()].forEach((f) => { f.cond = 100; f.inj = []; }); const foes = L.their(), pick = L.fit().slice(0, r === 2 ? 2 : 3).map((f) => f.id); assert.strictEqual(foes.length, 3); assert.deepStrictEqual(L.their().map((f) => f.id), foes.map((f) => f.id), "the other side does not change its mind"); L.send(pick);
+    if (r === 1) { GL.slot = 2; assert(GL.Save.write(2)); assert(GL.Save.load(2)); G = GL.G; assert.strictEqual(L.left().length, 3, "a league day survives a save"); }
+    let m; while ((m = L.left()[0])) GL.Bouts.apply(m, GL.Bouts.quick(m), {}); const S = L.settle(); assert(S.w >= 0 && S.w <= 3); if (r === 2) assert(S.w <= 2); assert.strictEqual(!!S.end, r === 4);
+  }
+  assert.strictEqual(met.size, 5, "everybody once"); const T = L.table(); assert.strictEqual(T.length, 6); T.forEach((x) => assert.strictEqual(x.w + x.l, 5)); assert.strictEqual(T.reduce((n, x) => n + x.b, 0), 45); assert(GL.crew().length >= 3, "nobody dies in the league"); assert(!L.due());
+});
+test("a rival's whole story, by every road", () => {
+  const seen = new Set();
+  for (let seed = 1; seed < 60; seed++) {
+    const G = GL.newGame({ seed, cls: "thraex" }), V = GL.Rival; G.flags.oath = 1; G.phase = "free"; G.me.w = 2; G.me.lvl = 6; G.money = 9000; let guard = 0;
+    while (guard++ < 400 && !(G.riv && (G.riv.st === 99 || G.riv.n > 2))) {
+      G.day++; const k = V.day(); if (k) { const c = GL.Events.load(k); assert(c, k); seen.add(c.e.id); assert(!/[{}]/.test(GL.Events.text(c.e.text)), c.e.id); const l = c.e.c.map((x, i) => i).filter((i) => !c.e.c[i].if || c.e.c[i].if(G, c.f)), r = GL.Events.choose(l[(seed + guard) % l.length]); assert(r.text && !/[{}]/.test(r.text), c.e.id); }
+      const m = G.offers.find((x) => x.riv); if (m) { G.me.cond = 100; G.me.inj = []; GL.Bouts.accept(m, "me"); GL.Bouts.apply(m, GL.Bouts.quick(m), { verdict: seed % 5 ? "spare" : "kill" }); }
+    }
+    assert(guard < 400, "stuck at stage " + JSON.stringify(G.riv));
+  }
+  ["rivmeet", "rivlost", "rivwon", "rivcold", "rivwarm", "rivlast", "rivfriend", "rivend", "rivkin"].forEach((k) => assert(seen.has(k), k + " never happens"));
+});
+test("ranks, quarrels, feasts, yard games, towns and hidden places", () => {
+  const G = GL.newGame({ seed: 8, cls: "secutor" }), H = GL.Hall; G.phase = "free"; G.money = 90000; G.flags.oath = 1; const s = GL.School.found("capua", "T"); s.fac.cells = 3; GL.School.market("capua").people.slice(0, 7).forEach((id) => GL.School.recruit(id)); const c = GL.crew(); assert(c.length >= 5);
+  const lift = H.lift(s); assert(H.appoint(c[0]).out); assert(H.lift(s) > lift); assert(H.appoint(c[1]).no, "not twice in a week"); c[0].lvl = c[1].lvl + 4; assert(H.teachers(c[1]).includes(c[0])); H.teach(c[1], c[0]); assert(H.lesson(s, c[1]) > 1.2); c[1].lvl += 9; assert.strictEqual(H.lesson(s, c[1]), 1);
+  for (const how of ["talk", "fight", "punish"]) { GL.bond(c[2], c[3], -200); G.ap = 3; const q = H.feud(s); assert(q); const r = H.mend(q[0], q[1], how); assert(r.t && r.out.length); assert(how === "fight" || (c[2].bonds[c[3].id] || 0) > -100, how); }
+  G.ap = 3; assert(H.feast().out); assert(H.feast().no); G.ap = 3; const g = H.games(c[0].id); assert(g.w && g.rounds[g.rounds.length - 1].length === 1); assert(H.games(c[0].id).no);
+  const T = new Set(); for (let i = 0; i < 900; i++) { G.day++; T.add(GL.Town.now()); } assert.strictEqual(T.size, 6, "every kind of town day comes round");
+  for (const city of GL.CITY_IDS) { G.city = city; let n = 0; while (!(G.secrets || {})[city] && n++ < 40) { G.day += 2; G.ap = 3; G.place = "street"; const r = GL.Deeds.run("explore"); assert(r.t, city); } assert(G.secrets[city], city); } assert(GL.ACH.findall[2](G));
+});
 }
 /* Careers are independent, so each runs in its own process; the short checks run in this one. */
 const RUNS = [["murmillo", 11], ["retiarius", 22], ["dimachaerus", 33], ["thraex", 44], ["hoplomachus", 55], ["secutor", 66]];

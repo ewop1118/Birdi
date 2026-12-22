@@ -139,7 +139,7 @@
     if (out.win && foes.length && !(T.blunt || m.blunt) && m.type !== "survival") {
       const x = foes[0], r = out.foes[0] || { favor: 40 };
       const crowd = B.mercy(r.favor, x, m.tier) > 0.5;
-      let v = m.lethal ? "kill" : o.verdict || (R.chance(B.mercy(r.favor, x, m.tier) + 0.25) ? "spare" : "kill");
+      let v = m.league ? "spare" : m.lethal ? "kill" : o.verdict || (R.chance(B.mercy(r.favor, x, m.tier) + 0.25) ? "spare" : "kill");
       if (x.id === "orcus" || x.id === "ferox" || x.id === "bato") v = o.verdict === "kill" ? "kill" : "spare";
       S.verdict = v; S.foe = x.name;
       if (v === "kill") {
@@ -184,7 +184,7 @@
       f.morale = U.clamp(f.morale + (out.win ? 9 : -10), 0, 100); f.loyalty = U.clamp(f.loyalty + (out.win ? 2 : -1), 0, 100);
       GL.hist(f, (out.win ? "Won" : "Lost") + " " + (foes[0] ? "against " + foes[0].name : "a " + T.name.toLowerCase()) + " in " + GL.CITIES[m.city].name + ".");
       const s = G.schools.find((q) => q.roster.includes(f.id)); if (s) s.rep = Math.max(0, s.rep + (out.win ? m.tier * 1.5 : -1));
-      if (!out.win && !out.byTime && !T.blunt && !m.beasts) {
+      if (!out.win && !out.byTime && !T.blunt && !m.beasts && !m.league) {
         const med = s ? s.fac.clinic * 0.03 + (s.staff.some((q) => q.job === "medicus") ? 0.08 : 0) : 0, p = (m.lethal ? 0.6 : 1 - B.mercy(out.favor, f, m.tier)) * 0.42 - med;
         if (R.chance(Math.max(0.01, p))) { S.died = 1; S.lines.push(f.name + " did not leave the arena alive."); GL.news(f.name + ", of your school, was killed in " + GL.CITIES[m.city].name + ".", "arena"); GL.kill(f, "in the arena at " + GL.CITIES[m.city].name); }
       }
@@ -205,7 +205,7 @@
     if (out.win && m.after) GL.fx(m.after); if (!out.win && m.fail) GL.fx(m.fail);
     if (out.win && G.schools.length) { G.domXp = (G.domXp || 0) + m.tier * (mine ? 1 : 2); while (G.domXp >= 6 + (G.domLv || 0) * 3) { G.domXp -= 6 + (G.domLv || 0) * 3; G.domLv = (G.domLv || 0) + 1; G.domSp++; S.lines.push("You have learned something about running a school: one Dominus point."); } }
     if (m.story) G.flags[(out.win ? "won_" : "lost_") + m.story] = 1;
-    if (mine && !out.win && !out.byTime && !(T.blunt || m.blunt) && GL.DIFF[G.diff].death) { if (!R.chance(m.lethal ? 0.35 : B.mercy(out.favor, f, m.tier))) S.dead = 1; }
+    if (mine && !out.win && !out.byTime && !(T.blunt || m.blunt) && !m.league && GL.DIFF[G.diff].death) { if (!R.chance(m.lethal ? 0.35 : B.mercy(out.favor, f, m.tier))) S.dead = 1; }
     if (last || !out.win) finish(m);
     GL.emit("bout", S);
     return S;
