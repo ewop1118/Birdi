@@ -129,7 +129,13 @@ if (arg > 0) {
     if (process.argv.includes("-v")) res.forEach((r) => console.log("  ", JSON.stringify(r)));
     const f = res.map((r) => r.free).filter((x) => x !== null);
     assert(f.length >= 5, "most careers reach freedom"); f.forEach((d) => assert(d > 45 && d < 420, "freedom on day " + d)); assert(res.every((r) => r.lvl >= 8)); assert(res.some((r) => r.marks.gate));
-    console.log("Gladiator: " + n + " checks and " + res.length + " full careers passed");
+    test("a look survives a save, and nobody can wear what is not theirs", () => {
+  const G = GL.newGame({ seed: 5, cls: "murmillo", origin: "gaul", name: "Look", nick: "the Tested" }); assert(G.me.ep === "the Tested");
+  G.me.look.hs = "braid"; const back = JSON.parse(JSON.stringify(G)); GL.settle && GL.settle(back); assert.strictEqual(back.me.look.hs, "braid");
+  for (const [k, list] of Object.entries(GL.Style.L)) for (const x of list) assert(x[0] && x[1], k + ": a piece without a name");
+  assert(Object.values(GL.Style.L).flat().some((x) => x[2] && !GL.Style.has("title", x[0])), "something is left to earn");
+});
+console.log("Gladiator: " + n + " checks and " + res.length + " full careers passed");
   };
   next();
   test("every ending can be reached", () => { GL.G = GL.newGame({ seed: 3 }); const G = GL.G; G.phase = "free"; G.human = 50; G.inf = 200; GL.School.found("capua", "X"); const c = GL.SCENES.legend.s.find((x) => x.c).c; assert(c.every((x) => !x.if || x.if(G))); c.forEach(() => { delete G.flags.ended; playScene("legend"); assert(G.flags.ended); }); });

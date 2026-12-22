@@ -3,7 +3,7 @@
   "use strict";
   const R = GL.R, U = GL.U, A = GL.ATTR_IDS;
   GL.F = (id) => (id === "me" ? GL.G.me : GL.G.fighters[id]);
-  GL.fname = (f) => f.name + (f.ep ? " " + f.ep : "");
+  GL.fname = (f) => { const t = !f.ep && f.wear && GL.Style ? GL.Style.title(f) : ""; return f.name + (f.ep ? " " + f.ep : t ? ", " + t.replace(/^The /, "the ") : ""); };
   GL.hist = (f, t) => { f.hist.unshift({ d: GL.G ? GL.G.day : 0, t }); if (f.hist.length > 14) f.hist.pop(); };
   const LEAN = { murmillo: [4, 1, 4, 2, 1], thraex: [2, 4, 2, 3, 1], retiarius: [2, 4, 2, 3, 1], secutor: [3, 3, 4, 2, 0.5], hoplomachus: [2, 2, 3, 4, 1], dimachaerus: [2, 4, 2, 3, 2] };
 

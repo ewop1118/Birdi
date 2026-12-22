@@ -26,8 +26,8 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/data/`: gear, skills, cities, people, story scenes and events
 - `js/combat/`: fighter numbers, AI, the fight engine, and `view.js`, which draws it
 - `js/sim/`: the game state, matchmaking and pay, schools, the daily tick, things you can do in a day, and `life.js`: next steps, visitors, chatter
-- `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets)
-- `js/ui/`: windows, story, the six sections, and `realm.js`: the world you walk around in
+- `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets, `dress.js` the fighters and what they wear, `folk.js` the townspeople and animals, `air.js` roofs, walls, light and everything that moves in the wind)
+- `js/ui/`: windows, story, the six sections, and `realm.js`: the world you walk around in, and `style.js`: the character creator
 
 The engine and simulation never touch the page, so they also run in Node. The game state, `GL.G`, is plain JSON. Three saves are kept in localStorage under `gladiator-saves-v1`, and Settings can export and import them.
 
