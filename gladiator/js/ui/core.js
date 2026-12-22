@@ -29,7 +29,7 @@
   };
 
   /* ---- the painted scene with the people standing in it ---- */
-  const V = (ui.view = { id: "title", folk: [], spar: null, t: 0, hero: null }); let sc, sx, k = 1, ox = 0, oy = 0, last = 0, prev = null, fade = 0;
+  const V = (ui.view = { id: "title", folk: [], spar: null, t: 0, hero: null, zm: 1, fx: 640 }); let sc, sx, k = 1, ox = 0, oy = 0, last = 0, prev = null, fade = 0;
   /* ---- the size of the game. Always the box the page really has: window.innerWidth and innerHeight are late after a turn on iOS,
      and shrink while the page is zoomed or the keyboard is up. Everything that draws listens for "box". ---- */
   let bw = 0, bh = 0; const measure = () => { const b = document.body, w = b.clientWidth, h = b.clientHeight; if (!w || !h || (w === bw && h === bh)) return; bw = w; bh = h; GL.emit("box", [w, h]); };
@@ -47,8 +47,8 @@
   const root = document.documentElement; ui.touch = () => root.classList.contains("touch");
   const mode = (on) => { if (ui.touch() !== on) root.classList.toggle("touch", on); };
   /* a tall window shows only a slice of the scene: aim it at whoever matters */
-  const aim = () => { if (sc.width >= sc.height) return 640; const f = V.folk[0], h = V.hero; return h && h.x < 600 ? (V.folk.length ? 520 : h.x + 90) : h ? h.x : f ? f.x : 640; };
-  const slide = () => { const L = V.live, w = L ? L.w : 1280; ox = U.clamp(sc.width / 2 - (L ? L.cam : aim()) * k, sc.width - w * k, 0); };
+  const aim = () => { if (sc.width >= sc.height) return 640; if (V.aim) return V.aim; const f = V.folk[0], h = V.hero; return h && h.x < 600 ? (V.folk.length ? 520 : h.x + 90) : h ? h.x : f ? f.x : 640; };
+  let am = 640; const slide = () => { if (!V.live) am = Math.abs(aim() - am) > 2 && V.aim ? am + (aim() - am) * 0.12 : aim(); const L = V.live, w = L ? L.w : 1280; ox = U.clamp(sc.width / 2 - (L ? L.cam : am) * k, sc.width - w * k, 0); };
   /* the scene sits on top of the section bar, so nobody's feet are hidden behind it */
   const lift = () => (ui.mode === "game" ? ($("#nav").offsetHeight || 0) : 0);
   const wide = () => !!V.live && V.live.w > 1400;
@@ -59,21 +59,25 @@
   function place() { document.querySelectorAll("#folk [data-x]").forEach((e) => { const [x, y] = ui.px(+e.dataset.x, +e.dataset.y); e.style.left = x - ox * (ui.box()[0] / sc.width) + "px"; e.style.top = y + "px"; }); drag(); }
   let was = null; function drag() { const w = $("#folk .w"); if (!w) return; const x = ox * (ui.box()[0] / sc.width); if (x !== was || !w.style.transform) { was = x; w.style.transform = `translate3d(${x}px,0,0)`; } }
   ui.place = place;
-  ui.setScene = (id, folk = [], o = {}) => { if (V.id !== id) { prev = document.createElement("canvas"); prev.width = sc.width / 2; prev.height = sc.height / 2; prev.getContext("2d").drawImage(sc, 0, 0, prev.width, prev.height); fade = 1; } V.id = id; V.folk = folk; V.hero = o.hero || null; V.spar = o.spar || null; V.zoom = o.zoom || 0; V.live = o.live || null; V.dirty = 1; if (V.wide !== wide()) fit(); else ui.fit(); slide(); };
-  function person(c, L, x, y, s, t, face) { c.save(); c.translate(x, y); c.fillStyle = "rgba(20,8,2,.34)"; c.beginPath(); c.ellipse(4, 2, 40 * s, 9 * s, 0, 0, 7); c.fill(); c.scale(s * (face || 1), s); GL.Portrait.stand(c, L, t); c.restore(); }
-  function fig(c, f, x, y, s, t, face, st) { const sp = (f._sp && f._k === key(f) ? f._sp : null) || cacheSpec(f), po = GL.Rig.pose({ st: "idle", stance: sp.stance, sty: sp.sty, idle: sp.idle, twin: sp.twin, pole: sp.pole, time: t, seed: 3, t: 0, ...st }); c.save(); c.translate(x, y); c.fillStyle = "rgba(20,8,2,.34)"; c.beginPath(); c.ellipse(4, 3, 44 * s, 9 * s, 0, 0, 7); c.fill(); c.scale(s * face, s); GL.Rig.draw(c, sp, po, { time: t, guard: st && st.guard, other: st && st.other }); c.restore(); }
+  ui.setScene = (id, folk = [], o = {}) => { if (V.id !== id) { prev = document.createElement("canvas"); prev.width = sc.width / 2; prev.height = sc.height / 2; prev.getContext("2d").drawImage(sc, 0, 0, prev.width, prev.height); fade = 1; } V.id = id; V.folk = folk; V.hero = o.hero || null; V.spar = o.spar || null; V.zoom = o.zoom || 0; V.live = o.live || null; V.talk = 0; V.close = o.close || 1; V.look = o.look || 0; V.aim = o.aim || 0; V.dirty = 1; if (V.wide !== wide()) fit(); else ui.fit(); slide(); };
+  function person(c, L, x, y, s, t, face, o) { c.save(); c.translate(x, y); c.fillStyle = "rgba(20,8,2,.34)"; c.beginPath(); c.ellipse(4, 2, 40 * s, 9 * s, 0, 0, 7); c.fill(); c.scale(s * (face || 1), s); GL.Portrait.stand(c, L, t, o); c.restore(); }
+  function fig(c, f, x, y, s, t, face, st) { const sp = (f._sp && f._k === key(f) ? f._sp : null) || cacheSpec(f), po = GL.Rig.pose({ st: "idle", stance: sp.stance, sty: sp.sty, idle: sp.idle, twin: sp.twin, pole: sp.pole, time: t, seed: 3, t: 0, ...st }); c.save(); c.translate(x, y); c.fillStyle = "rgba(20,8,2,.34)"; c.beginPath(); c.ellipse(4, 3, 44 * s, 9 * s, 0, 0, 7); c.fill(); c.scale(s * face, s); GL.Rig.draw(c, sp, po, { time: t, guard: st && st.guard, other: st && st.other, bare: st && st.bare }); c.restore(); }
   const specs = new Map(), key = (f) => f.id + f.cls + f.house + JSON.stringify(f.gear) + (f.look ? JSON.stringify(f.look) : "") + (f.wear ? JSON.stringify(f.wear) : "") + (GL.G ? GL.Style.honours(f) + GL.Style.colours(f).join() : "") + f.lvl; function cacheSpec(f) { const q = key(f); if (!specs.has(q)) { if (specs.size > 60) specs.clear(); specs.set(q, GL.Rig.spec(f, 0)); } return specs.get(q); }
   ui.fig = fig; ui.person = person; ui.specOf = (f) => cacheSpec(f);
   const SW = [{ n: "slash", w: 0.24, a: 0.12, r: 0.36 }, { n: "thrust", w: 0.22, a: 0.1, r: 0.34 }];
   function sparring(c, S, t) { const cyc = 1.5, n = Math.floor(t / cyc), q = t % cyc, a = n % 2, m = SW[n % 3 === 0 ? 1 : 0]; S.forEach((f, i) => { const att = i === a; let st = {}; if (att && q < 0.75) { const sp = cacheSpec(f), pole = sp.pole; st = { st: "attack", mv: pole ? "poke" : m.n, w: m.w, a: m.a, r: m.r, t: q }; } else if (!att && q > 0.1 && q < 0.7) st = { guard: 1, guardK: 1 }; try { fig(c, f, 640 + (i ? 62 : -62) + S.dx, 520, 1.16, t + i * 3, i ? -1 : 1, st); } catch { S.length = 0; } }); }
   function frame(now) {
     requestAnimationFrame(frame); if (document.hidden) return; const fight = GL.Fight && GL.Fight.active(); if (fight) return;
-    figs.forEach((f) => f(now / 1000)); const calm = ui.panel && !ui.talking, L = !ui.talking && V.live; if (!V.dirty && now - last < (calm ? 400 : L && L.moving ? 12 : 30)) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; V.dirty = 0; if (!calm) V.t += dt; const t = V.t; if (L && !calm) { L.tick(dt, t); slide(); drag(); }
+    figs.forEach((f) => f(now / 1000)); const calm = ui.panel && !ui.talking, L = !ui.talking && V.live; if (!V.dirty && now - last < (calm ? 400 : L && L.moving ? 12 : 30)) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; V.dirty = 0; if (!calm) V.t += dt; const t = V.t; if (L && !calm) { L.tick(dt, t); slide(); drag(); } else if (V.aim) slide();
     if (V.up) { sx.setTransform(1, 0, 0, 1, 0, 0); sx.fillStyle = "#1b0f08"; sx.fillRect(0, sc.height - V.up, sc.width, V.up); }
-    const drift = V.zoom ? 1.03 + 0.03 * Math.sin(t * 0.05) : 1; sx.setTransform(k * drift, 0, 0, k * drift, ox - 640 * k * (drift - 1), oy - 500 * k * (drift - 1)); GL.Scenes.draw(sx, V.id, t);
+    const drift = V.zoom ? 1.03 + 0.03 * Math.sin(t * 0.05) : 1; V.zm += ((V.close || 1) - V.zm) * Math.min(1, dt * 1.8); V.fx += ((V.look || 640) - V.fx) * Math.min(1, dt * 2.2); const zm = drift * V.zm; sx.setTransform(k * zm, 0, 0, k * zm, ox - V.fx * k * (zm - 1), oy - 470 * k * (zm - 1)); GL.Scenes.draw(sx, V.id, t);
     if (V.live) V.live.draw(sx, t);
     if (V.spar) sparring(sx, V.spar, t);
-    V.folk.forEach((p, i) => person(sx, p.look, p.x, p.y, p.s || 1.75, t + i * 2.1, p.face)); if (V.hero) fig(sx, V.hero.f, V.hero.x, V.hero.y, V.hero.s || 1.75, t, V.hero.face || 1, V.hero.st);
+    /* people in a story step in from the side, and the one who speaks stands a little forward, in the light */
+    const cast = [...V.folk.map((p) => [p, p.f ? 1 : 0]), ...(V.hero ? [[V.hero, 1]] : [])].sort((a, b) => (a[0].on ? 1 : 0) - (b[0].on ? 1 : 0)); cast.forEach(([p, h], i) => {
+      const was = p.t0 === undefined ? (p.t0 = t) : p.t0, q = p.enter ? Math.min(1, (t - was) / 0.7) : 1, e = 1 - (1 - q) * (1 - q), go = q < 1, x = p.x + (1 - e) * p.enter * 300, fx = p.lit === undefined ? 1 : (p.lit += ((p.on ? 1 : 0.0) - p.lit) * Math.min(1, dt * 5)), s = (p.s || 1.75) * (p.lit === undefined ? 1 : 0.95 + 0.06 * fx), tk = p.on && V.talk ? 1 : 0;
+      if (h) fig(sx, p.f, x, p.y, s, t, p.face || 1, { ...(p.st || {}), talk: tk, ...(go ? { moving: 1, walk: e * 300 } : {}) }); else person(sx, p.look, x, p.y, s, t + i * 2.1, p.face, { talk: tk, act: p.act, moving: go, walk: e * 170 }); });
+    if (GL.Scenes.front) GL.Scenes.front(sx, V.id, t);
     sx.setTransform(1, 0, 0, 1, 0, 0); if (fade > 0 && prev) { sx.globalAlpha = Math.max(0, fade); sx.drawImage(prev, 0, 0, sc.width, sc.height); sx.globalAlpha = 1; fade -= dt * 2.6; V.dirty = 1; if (fade <= 0) prev = null; }
   }
   /* small animated canvases inside windows */

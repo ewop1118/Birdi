@@ -74,6 +74,12 @@
       p.ffx = 5 + Math.cos(w) * sw; p.ffy = -Math.max(0, -Math.sin(w)) * 13; p.fbx = -5 - Math.cos(w) * sw; p.fby = -Math.max(0, Math.sin(w)) * 13;
       p.hy += Math.abs(Math.sin(w)) * -3 + 1; p.lean += s.back ? -0.06 : 0.07; p.hwx += Math.cos(w) * 2.5;
     }
+    /* nothing in the hands: arms hang, swing with the step, talk, or stretch */
+    if (s.bare) {
+      const w = s.walk * 0.052, q = s.moving ? Math.cos(w) * 15 : 0, k = Math.sin(T * 0.45) * 2.5; p = mix(p, { hx: s.moving ? 0 : k, lean: s.moving ? 0.06 : 0.01, hy: s.moving ? p.hy : -83 + br * 0.3, hwx: -9 - q + (s.moving ? 0 : k), hwy: -76 + br * 0.5, hsx: 9 + q + (s.moving ? 0 : k), hsy: -75 + br * 0.5, hd: Math.sin(T * 0.6) * 0.06, ...(s.moving ? {} : { ffx: 9, fbx: -9, ffy: 0, fby: 0 }) }, 1);
+      if (s.talk) p = mix(p, { hsx: 27 + Math.sin(T * 3.1) * 8, hsy: -104 - Math.abs(Math.sin(T * 2.3)) * 20, hwx: Math.sin(T * 1.1) > 0 ? 18 + Math.sin(T * 2.7) * 6 : -9, hwy: Math.sin(T * 1.1) > 0 ? -98 : -76, hd: Math.sin(T * 4) * 0.07 }, 1);
+      if (s.does === "stretch") p = mix(p, { hwx: 2 + Math.sin(T) * 9, hwy: -182, hsx: 8 + Math.sin(T) * 9, hsy: -181, lean: Math.sin(T) * 0.16, hd: -0.2 }, 1); if (s.does === "squat") { const d = (1 - Math.cos(T * 3)) / 2; p = mix(p, { hy: -83 + d * 30, lean: 0.1 + d * 0.28, hwx: 26, hwy: -118 + d * 26, hsx: 30, hsy: -116 + d * 26, ffx: 16, fbx: -14 }, 1); } if (s.does === "cross") p = mix(p, { hwx: 19, hwy: -106, hsx: 4, hsy: -103 }, 1); if (s.does === "hips") p = mix(p, { hwx: -4, hwy: -86, hsx: 14, hsy: -85, lean: -0.05 }, 1);
+    }
     if (s.guard) { p = mix(p, { hsx: s.twin ? 26 : 35, hsy: -116, as: s.twin ? -1.1 : 0, hy: p.hy + 6, lean: 0.17, hwx: s.twin ? 20 : p.hwx - 6, hwy: s.twin ? -112 : p.hwy, aw: s.twin ? -0.5 : s.pole ? -0.5 : p.aw, hd: 0.12 }, s.guardK ?? 1); }
     const act = s.st === "attack" && ACT[s.mv];
     if (act) {
