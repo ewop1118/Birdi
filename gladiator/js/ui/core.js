@@ -28,11 +28,17 @@
 
   /* ---- the painted scene with the people standing in it ---- */
   const V = (ui.view = { id: "title", folk: [], spar: null, t: 0, hero: null }); let sc, sx, k = 1, ox = 0, oy = 0, last = 0, prev = null, fade = 0;
-  const fit = () => { const d = Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight, pw = Math.min(w * d, GL.set.q ? 1600 : 960); sc.width = pw; sc.height = (pw * h) / w; k = Math.max(sc.width / 1280, sc.height / 720); ox = (sc.width - 1280 * k) / 2; oy = sc.height - 720 * k; V.dirty = 1; place(); };
+  /* touch or keyboard: follows whatever was used last */
+  const root = document.documentElement; ui.touch = () => root.classList.contains("touch");
+  const mode = (on) => { if (ui.touch() !== on) root.classList.toggle("touch", on); };
+  /* a tall window shows only a slice of the scene: aim it at whoever matters */
+  const aim = () => { if (sc.width >= sc.height) return 640; const f = V.folk[0], h = V.hero; return h && h.x < 600 ? (V.folk.length ? 520 : h.x + 90) : h ? h.x : f ? f.x : 640; };
+  const slide = () => { ox = U.clamp(sc.width / 2 - aim() * k, sc.width - 1280 * k, 0); };
+  const fit = () => { const d = Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight, pw = Math.min(w * d, GL.set.q ? 1600 : 960); sc.width = pw; sc.height = (pw * h) / w; k = Math.max(sc.width / 1280, sc.height / 720); slide(); oy = sc.height - 720 * k; V.dirty = 1; place(); };
   ui.px = (x, y) => { const s = innerWidth / sc.width; return [(x * k + ox) * s, (y * k + oy) * s, k * s]; };
   function place() { document.querySelectorAll("#folk [data-x]").forEach((e) => { const [x, y] = ui.px(+e.dataset.x, +e.dataset.y); e.style.left = U.clamp(x, 70, innerWidth - 70) + "px"; e.style.top = y + "px"; }); }
   ui.place = place;
-  ui.setScene = (id, folk = [], o = {}) => { if (V.id !== id) { prev = document.createElement("canvas"); prev.width = sc.width / 2; prev.height = sc.height / 2; prev.getContext("2d").drawImage(sc, 0, 0, prev.width, prev.height); fade = 1; } V.id = id; V.folk = folk; V.hero = o.hero || null; V.spar = o.spar || null; V.zoom = o.zoom || 0; V.dirty = 1; };
+  ui.setScene = (id, folk = [], o = {}) => { if (V.id !== id) { prev = document.createElement("canvas"); prev.width = sc.width / 2; prev.height = sc.height / 2; prev.getContext("2d").drawImage(sc, 0, 0, prev.width, prev.height); fade = 1; } V.id = id; V.folk = folk; V.hero = o.hero || null; V.spar = o.spar || null; V.zoom = o.zoom || 0; V.dirty = 1; slide(); };
   function person(c, L, x, y, s, t, face) { c.save(); c.translate(x, y); c.fillStyle = "rgba(20,8,2,.34)"; c.beginPath(); c.ellipse(4, 2, 40 * s, 9 * s, 0, 0, 7); c.fill(); c.scale(s * (face || 1), s); GL.Portrait.stand(c, L, t); c.restore(); }
   function fig(c, f, x, y, s, t, face, st) { const sp = (f._sp && f._k === key(f) ? f._sp : null) || cacheSpec(f), po = GL.Rig.pose({ st: "idle", stance: sp.stance, twin: sp.twin, pole: sp.pole, time: t, seed: 3, t: 0, ...st }); c.save(); c.translate(x, y); c.fillStyle = "rgba(20,8,2,.34)"; c.beginPath(); c.ellipse(4, 3, 44 * s, 9 * s, 0, 0, 7); c.fill(); c.scale(s * face, s); GL.Rig.draw(c, sp, po, { time: t, guard: st && st.guard }); c.restore(); }
   const specs = new Map(), key = (f) => f.id + f.cls + f.house + JSON.stringify(f.gear) + (f.look ? JSON.stringify(f.look) : ""); function cacheSpec(f) { const q = key(f); if (!specs.has(q)) { if (specs.size > 60) specs.clear(); specs.set(q, GL.Rig.spec(f, 0)); } return specs.get(q); }
@@ -72,5 +78,5 @@
     if (ev.key === "Escape") { if (m) { if (m.o.close !== false) m.done(""); } else if (ui.panel) GL.act.close(); return; } if (m || ui.talking || ui.mode !== "game" || ui.busy || ev.ctrlKey || ev.metaKey || ev.altKey) return;
     const i = "1234567890".indexOf(ev.key); if (i >= 0) { const s = ui.SECTIONS[i]; if (s) GL.act.open(s[0]); } else if (ev.key === "e" || ev.key === "E") GL.act.endday();
   });
-  ui.boot = () => { sc = $("#scene"); sx = sc.getContext("2d", { alpha: false }); ui.textures(); fit(); addEventListener("resize", fit); requestAnimationFrame(frame); };
+  ui.boot = () => { sc = $("#scene"); sx = sc.getContext("2d", { alpha: false }); ui.textures(); fit(); addEventListener("resize", fit); addEventListener("orientationchange", () => setTimeout(() => dispatchEvent(new Event("resize")), 350)); mode(matchMedia("(pointer:coarse)").matches); addEventListener("pointerdown", (e) => mode(e.pointerType === "touch"), true); addEventListener("keydown", (e) => { if (!/INPUT|TEXTAREA/.test(e.target.tagName)) mode(false); }, true); requestAnimationFrame(frame); };
 })(globalThis.GL);
