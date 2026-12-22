@@ -90,7 +90,7 @@
   X.mount = (e) => { host = e.querySelector(".sty"); person(D); stage(host); shown(); };
   /* the draft: a stand-in with the same body and gear */
   X.open = (f, o = {}) => { const g = copy({ ...f, look: f.look, wear: f.wear || {} }); delete g._sp; delete g._k; D = { f: g, look: g.look, wear: g.wear, name: f.name, nick: f.ep || "", make: o.make }; D.src = f; D.was = JSON.stringify([D.look, D.wear, D.name, D.nick]); D.back = JSON.parse(D.was); if (o.cat) { cat = o.cat; grp = ""; } pend = null; act1 = 0; view = cat === "face" || cat === "hair" ? "face" : "body"; return D; };
-  X.herald = (f, name = f.name, nick = f.ep) => { const t = Y.title(f), i = Y.intro(f), Q = Y.colours(f); return `“${f.id === "new" ? "Lot forty-one" : Q[3] && Q[3] !== "Independent" ? "For " + Q[3] : "Fighting for nobody but themselves"}: ${name || "nobody yet"}${nick ? " " + nick : ""}${t ? ", " + t.replace(/^The /, "the ") : ""}!${i ? " " + i : ""}”`; };
+  X.herald = (f, name = f.name, nick = f.ep) => { const t = Y.title(f), i = Y.intro(f), Q = Y.colours(f); return `“${f.id === "new" ? "Lot forty-one" : Q[3] && Q[3] !== "Independent" ? "For " + (/^School/.test(Q[3]) ? "the " : "") + Q[3] : "Fighting for nobody but themselves"}: ${name || "nobody yet"}${nick ? " " + nick : ""}${t ? ", " + t.replace(/^The /, "the ") : ""}!${i ? " " + i : ""}”`; };
 
   /* pieces that are only being tried on go back before saving */
   const strip = () => { let n = 0; const back = (o, k, l, old) => { if (o[k] !== old && o[k] !== undefined && o[k] !== "" && !Y.has(l, o[k])) { n++; if (old !== undefined && Y.has(l, old)) o[k] = old; else delete o[k]; } }, [L0, W0] = D.back, L = D.look, W = D.wear;

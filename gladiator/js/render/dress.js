@@ -220,6 +220,7 @@
   const FT = { laurel: "laurel", eagle: "eagle", wolf: "wolf", lion: "lion", sun: "sun", skull: "skull" }, CUTS = { chest: "M-3 -46 L13 -34", ribs: "M2 -24 L11 -14 M5 -27 L12 -20", claws: "M0 -45 L10 -30 M4 -47 L14 -32 M8 -48 L16 -36", old: "M-6 -40 L-2 -36 M9 -20 L12 -23 M2 -14 L6 -12 M12 -46 L15 -43 M-7 -24 L-3 -27" };
 
   /* ---- everything together. o.other shows the shield side ---- */
+  Rig.part = (k, S, what) => { c = k; c.lineCap = "round"; if (what === "off") shield(S, 0, 0, 0); else head(S, 0, 0, 0, 0); };
   Rig.draw = (k, S, p, o = {}) => {
     if (o.bare) S = S._bare || (S._bare = { ...S, off: null, helm: ["band", "laurel", "hood"].includes(S.helm) ? S.helm : "none", shut: false, mask: S.mask === "wrap" || S.mask === "veil" ? S.mask : "none" });
     c = k; const sk = S.skin, Z = S.tall, flip = o.other, t = o.time || 0; c.save(); c.lineCap = "round"; c.scale(Z, Z);
