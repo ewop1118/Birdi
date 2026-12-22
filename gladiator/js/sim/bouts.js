@@ -78,6 +78,7 @@
   B.make = (f, o = {}) => {
     const G = GL.G, city = o.city || G.city, C = GL.CITIES[city], tier = o.tier || C.tier, t = o.type || "duel", T = B.TYPES[t], D = GL.DIFF[G.diff].foe;
     const day = o.day ?? G.day + R.i(2, 8), m = { id: GL.newId("m"), type: t, city, tier, day, for: f.id === "me" ? "me" : "school", lvl: f.lvl, lethal: 0, note: "" };
+    if (t === "rain") m.cond = "slick"; else if (t !== "exhibition" && t !== "night" && f.lvl > 1 && R.chance(0.42)) { const l = Object.keys(GL.CONDS).filter((k) => GL.CONDS[k].in.includes(city)); if (l.length) m.cond = R.pick(l); }
     const k = (o.k || R.pick([0.82, 0.92, 1, 1.12])) * D * (tier >= 4 ? 1.05 : 1) * (f.id === "me" ? Math.min(1, 0.86 + f.lvl * 0.02) : 1);
     if (t === "duel" || t === "rivalry" || t === "exhibition" || t === "night" || t === "myth" || t === "rain") m.foes = [(o.foe || B.findFoe(f, { k, city, house: o.house })).id];
     if (t === "champion") { m.foes = [G.titles[city]]; m.lethal = R.chance(0.25) ? 1 : 0; }
@@ -103,8 +104,8 @@
     if (m.ally && GL.F(m.ally)) list.push({ f: GL.F(m.ally), team: 0 });
     const foes = o.foes || (m.foes || []).map((x) => GL.F(x) || B.stranger(f, GL.power(f) * 0.95));
     if (m.beasts) m.beasts.forEach((b, i) => list.push({ beast: GL.beast(b, f.lvl), team: 1, x: E.W / 2 + 250 + i * 90, z: 40 + i * 65 }));
-    else if (m.type !== "survival") foes.forEach((x) => list.push({ f: x, team: 1, edge: (G.diff === "iron" ? 0.08 : G.diff === "story" ? -0.12 : 0) - (f.id === "me" && f.lvl < 3 ? 0.14 : 0) }));
-    const cfg = { fighters: list, blunt: !!T.blunt || m.blunt, seed: (G.seed + G.day * 977 + m.day * 31 + (o.round || 0) * 7) >>> 0, theme: T.theme || m.theme, dark: T.theme === "night", limit: T.blunt ? 90 : 240 };
+    else if (m.type !== "survival") foes.forEach((x) => list.push({ f: x, team: 1, knows: G.hab && f.id === "me" && (G.nem[x.id] >= 1 || x.famous) ? G.hab : null, edge: (G.diff === "iron" ? 0.08 : G.diff === "story" ? -0.12 : 0) - (f.id === "me" && f.lvl < 3 ? 0.14 : 0) }));
+    const cfg = { fighters: list, blunt: !!T.blunt || m.blunt, seed: (G.seed + G.day * 977 + m.day * 31 + (o.round || 0) * 7) >>> 0, theme: T.theme || m.theme, dark: T.theme === "night", cond: m.cond || "", wish: ctrl === "human" && !(T.blunt || m.blunt) && f.lvl > 1, limit: T.blunt ? 90 : 240 };
     if (T.blunt || m.blunt) cfg.touch = m.touch || 10;
     if (m.type === "survival") {
       const mk = (k) => ({ f: B.stranger(f, GL.power(f) * k * d.foe), team: 1 });
@@ -117,7 +118,7 @@
   /* read the finished engine */
   B.outcome = (g) => {
     const c = g.list[0], foes = g.list.filter((x) => x.team === 1);
-    return { win: g.winner === 0, hp: c.hp / c.st.maxHp, favor: Math.round(c.favor), time: g.t, stats: c.stats, wounds: Object.keys(c.wounds), byTime: g.byTime, wave: g.wave,
+    return { win: g.winner === 0, hp: c.hp / c.st.maxHp, favor: Math.round(c.favor), time: g.t, stats: c.stats, wounds: Object.keys(c.wounds), byTime: g.byTime, wave: g.wave, wishes: g.wishes, hab: c.hab,
       foes: foes.filter((x) => x.src).map((x) => ({ id: x.src.id, down: x.state === "down", favor: x.favor, hp: x.hp / x.st.maxHp, wounds: Object.keys(x.wounds) })), allies: g.list.slice(1).filter((x) => x.team === 0).map((x) => ({ id: x.src.id, down: x.state === "down", hp: x.hp / x.st.maxHp })) };
   };
   B.quick = (m, o) => B.outcome(E.auto(B.config(m, "ai", o)));
@@ -158,6 +159,8 @@
     if (m.type === "tourney") S.money = out.win ? (last ? full : Math.round(full * 0.08)) : Math.round(full * 0.06 * (o.round || 1));
     else if (m.type === "survival" && !out.win) S.money = Math.round(full * 0.6 * (out.wave - 1) / m.waves);
     else S.money = Math.round(out.win ? full * style : full * 0.2);
+    /* the editor pays for a crowd that got what it shouted for */
+    if (out.wishes && !(T.blunt || m.blunt)) { const w = Math.round(full * 0.07 * out.wishes / 5) * 5; S.wish = w; S.money += w; S.lines.push("The stands shouted for something " + (out.wishes === 1 ? "once" : out.wishes + " times") + ", and you gave it to them. The editor adds " + U.hs(w) + "."); }
     if (S.comp) S.money -= S.comp;
     /* experience, fame, reputation */
     S.xp = Math.round((out.win ? 46 + avgL * 11 : 24 + avgL * 5) * (T.blunt || m.blunt ? 0.5 : 1) * (m.type === "tourney" ? 0.7 : foes.length > 1 || m.type === "survival" ? 1.3 : 1) * (0.8 + out.favor / 250));
@@ -186,6 +189,7 @@
         if (R.chance(Math.max(0.01, p))) { S.died = 1; S.lines.push(f.name + " did not leave the arena alive."); GL.news(f.name + ", of your school, was killed in " + GL.CITIES[m.city].name + ".", "arena"); GL.kill(f, "in the arena at " + GL.CITIES[m.city].name); }
       }
     } else {
+      G.hab = out.hab || G.hab; const st = G.st, add = (k, v) => { st[k] = (st[k] || 0) + (v || 0); }; add("guards", out.stats.block); add("dodges", out.stats.dodge); add("feints", out.stats.feints); add("wishes", out.wishes); if (m.beasts && out.win) add("hunts", 1);
       G.st.parries += out.stats.parry; G.st.best = Math.max(G.st.best, Math.round(out.stats.big));
       if (out.win) { G.st.wins++; G.st.streak++; G.me.morale = U.clamp(G.me.morale + 5, 0, 100); } else { G.st.streak = 0; G.me.morale = U.clamp(G.me.morale - 7, 0, 100); }
       GL.hist(f, (out.win ? "Defeated " : "Lost to ") + (foes[0] ? foes[0].name : m.beasts ? "the beasts" : "the arena") + " in " + GL.CITIES[m.city].name + ".");

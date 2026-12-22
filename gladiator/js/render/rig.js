@@ -37,6 +37,8 @@
     thrust: [k({ hwx: -24, hwy: -106, aw: -0.06, lean: -0.05, hx: -8 }), k({ hwx: 54, hwy: -116, aw: 0.02, lean: 0.34, hx: 8, ffx: 36, hsx: 12 })],
     poke: [k({ hwx: -30, hwy: -104, aw: -0.04, lean: -0.02, hx: -8 }), k({ hwx: 46, hwy: -112, aw: 0.01, lean: 0.3, hx: 8, ffx: 34 })],
     lunge: [k({ hwx: -36, hwy: -98, aw: -0.03, lean: -0.16, hx: -14, hy: -72 }), k({ hwx: 58, hwy: -100, aw: 0.03, lean: 0.55, hx: 14, hy: -66, ffx: 54, fbx: -38, hsx: -10, hsy: -110 })],
+    rush: [k({ hwx: -22, hwy: -100, aw: -0.05, lean: 0.34, hx: 4, hy: -72, hsx: 30, hsy: -108, run: 1 }), k({ hwx: 56, hwy: -112, aw: 0.02, lean: 0.5, hx: 14, hy: -70, ffx: 48, fbx: -40, hsx: 10, hsy: -104 })],
+    slip: [k({ hy: -60, hwx: -20, hwy: -84, aw: 0.45, lean: 0.3, ffx: 26 }), k({ hy: -64, hwx: 48, hwy: -100, aw: -0.35, lean: 0.44, hx: 8, ffx: 42, fbx: -36 })],
     slash: [k({ hwx: -16, hwy: -154, aw: -2.5, lean: -0.1, hx: -6 }), k({ hwx: 42, hwy: -94, aw: 0.7, lean: 0.3, hx: 6, ffx: 30, hsx: 14 })],
     back: [k({ hwx: 26, hwy: -82, aw: 2.2, lean: 0.24, hx: 0 }), k({ hwx: 34, hwy: -140, aw: -0.7, lean: 0.12, hx: 6, ffx: 28 })],
     over: [k({ hwx: -14, hwy: -176, aw: -2.9, lean: -0.2, hx: -8, hsx: 34, hsy: -116 }), k({ hwx: 48, hwy: -82, aw: 0.95, lean: 0.5, hx: 10, hy: -72, ffx: 40, hsx: 8, hsy: -92 })],
@@ -84,12 +86,14 @@
     const act = s.st === "attack" && ACT[s.mv];
     if (act) {
       const [W, S] = act;
-      if (s.t < s.w) p = mix(p, W, U.ease(clamp(s.t / s.w, 0, 1)));
+      if (s.t < s.w) { p = mix(p, W, U.ease(clamp(s.t / s.w, 0, 1))); if (W.run) { const w = T * 24; p.ffx = Math.cos(w) * 24 + 8; p.ffy = -Math.max(0, -Math.sin(w)) * 15; p.fbx = -Math.cos(w) * 24 - 8; p.fby = -Math.max(0, Math.sin(w)) * 15; } }
       else if (s.t < s.w + s.a) { const q = clamp((s.t - s.w) / s.a, 0, 1); p = mix(mix(p, W, 1), S, U.outQ(clamp(q * 1.5, 0, 1))); if (S.spin) p.spin = q; if (S.run) { const w = T * 22; p.ffx = Math.cos(w) * 26 + 8; p.ffy = -Math.max(0, -Math.sin(w)) * 16; p.fbx = -Math.cos(w) * 26 - 8; p.fby = -Math.max(0, Math.sin(w)) * 16; } }
       else p = mix(mix(p, S, 1), p, U.ease(clamp((s.t - s.w - s.a) / s.r, 0, 1)));
     }
     if (s.st === "stagger") { const q = Math.sin(clamp(s.t / (s.dur || 0.6), 0, 1) * PI); p = mix(p, { lean: -0.38, hx: -14, hwx: -30, hwy: -122, aw: -1.2, hsx: 6, hsy: -132, as: -0.5, ffx: 26, fbx: -32, hd: -0.35, hy: p.hy + 5 }, clamp(q * 1.6, 0, 1)); }
     if (s.flinch > 0) { p.lean -= 0.16 * (s.flinch / 0.16); p.hd -= 0.15; p.hx -= 3; }
+    /* knocked flat, then up again over one knee */
+    if (s.st === "floor") { const u = clamp(s.t / (s.dur || 1.1), 0, 1), dn = U.outQ(clamp(u / 0.2, 0, 1)), up = U.ease(clamp((u - 0.52) / 0.48, 0, 1)); p = mix(p, { hy: -46 - up * 22, lean: 0.1 + up * 0.25, ffx: 26, fbx: -30, hwx: -10 + up * 24, hwy: -70, aw: 0.3, hsx: 24, hsy: -96, as: 0.6, hd: 0.3 - up * 0.3 }, dn * (1 - Math.max(0, (u - 0.86) / 0.14))); p.fall = dn * (1 - up) * 0.98; p.kneel = up > 0.15 && up < 0.8; }
     if (s.st === "dodge") { const q = Math.sin(clamp(s.t / 0.36, 0, 1) * PI); p = mix(p, { hy: -56, lean: s.back ? -0.25 : 0.5, ffx: 32, fbx: -34, hwx: -16, hwy: -80, hsx: 24, hsy: -88 }, q); }
     if (s.st === "netted") { const w = Math.sin(T * 17) * 4; p = mix(p, { hy: -58, lean: 0.42, hwx: 20 + w, hwy: -78, aw: 0.6, hsx: 24 - w, hsy: -92, hd: 0.3 }, 1); }
     if (s.st === "taunt") { const q = Math.sin(clamp(s.t / 0.95, 0, 1) * PI), w = Math.sin(T * 16) * 5; p = mix(p, { lean: -0.16, hwx: 14 + w, hwy: -184, aw: -1.4, hsx: 34, hsy: -112, hd: -0.2 }, clamp(q * 2, 0, 1)); }

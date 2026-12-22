@@ -74,6 +74,12 @@
     GL.hist(M, "Took up the arms of the " + C.name.toLowerCase() + "."); return null;
   };
 
+  /* ---- fighting styles, taught by one master in each city ---- */
+  D.arts = () => { const M = G_().me; M.arts = M.arts || { capuan: 1 }; return M.arts; };
+  D.artNo = (k) => { const G = G_(), A2 = GL.ARTS[k]; if (D.arts()[k]) return ""; if (G.travel || G.city !== A2.city) return "Taught only in " + GL.CITIES[A2.city].name + "."; if (A2.need && !A2.need[1](G)) return A2.need[0] + " first."; if (G.phase === "slave") return "A master does not teach another man's property."; if (G.money < A2.cost) return "You need " + U.hs(A2.cost) + "."; if (G.ap < 3) return "It takes a whole day. Come back in the morning."; return ""; };
+  D.learnArt = (k) => { const G = G_(), no = D.artNo(k); if (no) return no; const A2 = GL.ARTS[k]; if (D.arts()[k]) return "You know it already."; if (A2.cost) GL.pay(-A2.cost, "Lessons: " + A2.name, "living"); G.ap = 0; G.me.arts[k] = G.day + 1; G.me.art = k; GL.addXp(G.me, 60 + G.me.lvl * 8); GL.hist(G.me, "Learned " + A2.name + " from " + A2.who + " in " + GL.CITIES[A2.city].name + "."); GL.news(G.me.name + " has been training with " + A2.who + ".", "arena"); GL.Ach.check(); return null; };
+  D.useArt = (k) => { if (!D.arts()[k]) return "You have not learned it yet."; G_().me.art = k; return null; };
+
   /* ---- equipment ---- */
   D.equip = (f, id) => { const G = G_(), it = G.inv.find((x) => x.id === id); if (!it) return "Not in your stores."; if (!GL.canUse(f.cls, it)) return "A " + GL.CLASSES[f.cls].name.toLowerCase() + " cannot use that."; const sl = GL.BASES[it.base].slot, old = f.gear[sl]; G.inv = G.inv.filter((x) => x !== it); if (f.id !== "me") { it.mine = 1; if (old && !old.mine) f.kit = { ...(f.kit || {}), [sl]: old }; else if (old) G.inv.push(old); } else if (old) G.inv.push(old); f.gear[sl] = it; return null; };
   D.unequip = (f, sl) => { const G = G_(), it = f.gear[sl]; if (!it) return "Nothing there."; if (f.id !== "me" && !it.mine) return "That is the fighter's own kit."; if (sl === "weapon" && f.id === "me") return "You would rather not walk out empty-handed."; G.inv.push(it); f.gear[sl] = (f.kit && f.kit[sl]) || null; if (f.kit) delete f.kit[sl]; return null; };

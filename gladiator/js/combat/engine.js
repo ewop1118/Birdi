@@ -36,6 +36,14 @@
   };
   GL.MOVES = M;
 
+  /* moves that depend on the moment: running in, straight out of a dodge, at the end of a chain, a handful of sand */
+  const MOMENT = {
+    dash: (st, gap) => ({ n: st.mv === "pole" ? "lunge" : "rush", w: 0.2, a: 0.16, r: 0.42, d: 1.25, rc: 1.06, s: 1.7, p: 20, l: clamp(gap - st.reach + 50, 40, 190), k: "thrust", dash: 1, breaks: st.tech.step ? 1 : 0, armor: st.block > 0.7 ? 1 : 0 }),
+    slip: (st) => ({ n: st.mv === "pole" ? "poke" : "slip", w: 0.13, a: 0.11, r: 0.28, d: 1.1, rc: 1.06, s: 1, p: 14, l: 34, k: "slash", slip: 1 }),
+    fin: (h) => ({ ...h, w: h.w * 0.86, d: h.d * 0.95, p: h.p * 2, s: h.s * 1.1, fin: 1, kd: 1 }),
+    sand: () => ({ n: "throw", w: 0.17, a: 0.08, r: 0.3, d: 0, rcAbs: 0, s: 0, p: 0, l: 0, k: "sand" }),
+  };
+
   const E = (GL.Engine = { W: 1500, D: 210, M, SPECIAL });
 
   const DMG = 0.56; // global pace of a bout
@@ -44,7 +52,7 @@
   E.create = (cfg) => {
     const g = {
       cfg, t: 0, rnd: U.make(cfg.seed || 1), list: [], shots: [], ev: [], over: false, winner: null, stop: 0, slow: 0, W: cfg.W || E.W, D: E.D,
-      excite: 0.25, waves: (cfg.waves || []).slice(), wave: 1, limit: cfg.limit || 240, started: false, intro: cfg.intro || 0,
+      excite: 0.25, cond: cfg.cond || "", sun: (cfg.seed || 1) % 2 ? 1 : -1, gustT: 5, gust: 0, wish: null, wishT: 9, wishes: 0, waves: (cfg.waves || []).slice(), wave: 1, limit: cfg.limit || 240, started: false, intro: cfg.intro || 0,
     };
     cfg.fighters.forEach((s) => E.add(g, s));
     return g;
@@ -59,7 +67,7 @@
       y: 0, vx: 0, vz: 0, kx: 0, face: -side, hp: st.maxHp * (s.hpFrac ?? 1), stam: st.maxSt, capSt: st.maxSt, poise: st.poiseMax,
       state: "idle", t: 0, mv: null, seq: null, seqI: 0, combo: 0, comboT: 0, hits: null, guard: 0, guardT: 9, dodgeT: 9, dodgeDir: 0,
       furor: s.furor || 0, favor: 35, bleedT: 0, bleedD: 0, netCd: 0, rip: 0, wounds: {}, lastMoves: [], walk: 0, moving: 0, idleT: 0, buf: null, bufT: 0,
-      stats: { hits: 0, thrown: 0, parry: 0, block: 0, dealt: 0, taken: 0, crit: 0, dodge: 0, specials: 0, big: 0 }, ai: GL.AI.make(s, g), gift: 0, downT: 0, wt: beast ? 1.5 : 1,
+      stats: { hits: 0, thrown: 0, parry: 0, block: 0, dealt: 0, taken: 0, crit: 0, dodge: 0, specials: 0, big: 0 }, ai: GL.AI.make(s, g), gift: 0, downT: 0, hab: {}, run: 0, slipT: 0, sly: 0, held: 0, sandCd: 0, wt: beast ? 1.5 : 1,
     };
     g.list.push(c);
     return c;
@@ -74,7 +82,7 @@
   GL.beast = (id, lvl) => ({ ...BEASTS[id], lvl });
   const beastStats = (b) => {
     const k = 1 + b.lvl * 0.045;
-    return { cls: "beast", lvl: b.lvl, mods: {}, prot: { head: 0.1, arm: 0, torso: 0.08, legs: 0 }, weight: 8, load: 0, maxHp: b.hp * k, maxSt: 130, regen: 20, dmg: b.dmg * k, aspd: b.spd, speed: b.move, reach: b.reach, min: 0, hook: 0.3,
+    return { cls: "beast", lvl: b.lvl, mods: {}, tech: {}, prot: { head: 0.1, arm: 0, torso: 0.08, legs: 0 }, weight: 8, load: 0, maxHp: b.hp * k, maxSt: 130, regen: 20, dmg: b.dmg * k, aspd: b.spd, speed: b.move, reach: b.reach, min: 0, hook: 0.3,
       pierce: 0.15, crit: 0.08, critDmg: 1.5, bleed: 0.15, stCost: 9, poise: 1.2, poiseMax: b.poise, block: 0, stab: 2, parry: 0, favor: 1, furor: 0, mv: "beast", twin: false, net: null, netRes: 0, dodgeCost: 14, iframes: 0.2, spCost: 999, spDmg: 1, attr: { cha: 10, tec: 15 + b.lvl } };
   };
 
@@ -86,9 +94,16 @@
   const furor = (c, v) => { c.furor = clamp(c.furor + v * c.st.furor, 0, 100); };
   const canAct = (c) => c.state === "idle" || (c.state === "attack" && c.t > c.mv.w + c.mv.a + c.mv.r * 0.45 && !(c.seq && c.seqI < c.seq.length - 1));
 
+  /* what a fighter does most; a good opponent notices */
+  const habit = (c, k) => { for (const q in c.hab) c.hab[q] *= 0.92; c.hab[k] = (c.hab[k] || 0) + 1; };
+  const granted = (g, c, k) => { if (g.wish && g.wish.k === k && c.ctrl === "human") { g.wish = null; g.wishT = 15 + g.rnd() * 8; g.wishes++; favor(g, c, 11); furor(c, 14); g.excite = 1; ev(g, "granted", { c, n2: g.wishes }); } };
+  function floor(g, c, a) {
+    if (!alive(c) || c.beast) return; c.state = "floor"; c.t = 0; c.dur = 1.15; c.guard = 0; c.mv = null; c.seq = null; c.y = 0; c.poise = c.st.poiseMax;
+    ev(g, "floor", { c, by: a }); if (a) { favor(g, a, 6); if (a.st.tech.imperial) furor(a, 25); }
+  }
   function begin(g, c, mv, sp) {
     c.state = "attack"; c.mv = { ...mv }; c.t = 0; c.hits = new Set(); c.guard = 0; c.mvId = (c.mvId || 0) + 1; c.sp = !!sp;
-    const k = 1 / c.st.aspd / (c.wounds.arm ? 0.88 : 1) / (c.stam < 8 ? 0.72 : 1);
+    const k = 1 / c.st.aspd / (c.wounds.arm ? 0.88 : 1) / (c.stam < 8 ? 0.72 : 1) / (c.st.tech.rage && c.hp < c.st.maxHp * 0.5 ? 1.1 : 1);
     c.mv.w *= k; c.mv.r *= k; c.mv.a = Math.max(0.08, c.mv.a * (sp ? 1 : k));
     c.stats.thrown++;
     ev(g, "swing", { c, mv: c.mv });
@@ -96,7 +111,7 @@
   function spend(c, v) { c.stam = Math.max(0, c.stam - v); c.capSt = Math.max(c.st.maxSt * 0.5, c.capSt - v * 0.028); c.idleT = 0; }
   function stagger(g, c, t, why) {
     if (!alive(c)) return;
-    if (c.state === "netted" && t < 1) return;
+    if (c.state === "floor" || (c.state === "netted" && t < 1)) return;
     c.state = "stagger"; c.t = 0; c.dur = t; c.guard = 0; c.mv = null; c.seq = null; c.poise = c.st.poiseMax; c.why = why;
   }
 
@@ -106,6 +121,14 @@
     if (want.press) { c.buf = want.press; c.bufT = 0.2; }
     if (c.bufT > 0) { c.bufT -= dt; if (c.bufT <= 0) c.buf = null; }
     if (c.state === "netted") { if (want.press) { c.netT -= c.ctrl === "human" ? 0.14 : 0; c.buf = null; } return; }
+    /* a feint: begin the heavy blow, then change your mind. Whoever has already answered it is left open */
+    const tap = want.cancel || (want.block && !c.held); c.held = want.block ? 1 : 0;
+    if (tap && c.state === "attack" && c.mv.hv && !c.sp && c.t < c.mv.w * 0.82) {
+      c.state = "idle"; c.mv = null; c.combo = 0; c.comboT = 0; if (!s.tech.snake) spend(c, 5); c.sly = 0.9; let fooled = null;
+      for (const o of E.foes(g, c)) if (o.ai && o.ctrl !== "human" && !o.beast && Math.abs(o.x - c.x) < s.reach + 70 && (o.ai.resp || o.ai.hold > 0) && g.rnd() > o.ai.p.skill * 0.5) { o.ai.resp = null; o.ai.hold = 0; stagger(g, o, o.st.block > 0.7 ? 0.3 : 0.42, "fooled"); fooled = o; }
+      c.stats.feints = (c.stats.feints || 0) + (fooled ? 1 : 0); ev(g, "feint", { c, fooled }); if (fooled) { favor(g, c, 5); granted(g, c, "feint"); }
+      return;
+    }
     if (canAct(c)) {
       const b = c.buf;
       if (b) {
@@ -115,12 +138,13 @@
       if (c.state === "attack") return;
       const wasG = c.guard;
       c.guard = want.block && c.stam > 1 && !c.beast ? 1 : 0;
+      if (c.guard && !wasG) { habit(c, "guard"); }
       if (c.guard && !wasG) { c.guardT = c.guardCd > 0 ? 9 : 0; c.guardCd = 0.35; }
       let sp = s.speed * (c.guard ? 0.45 : 1) * (c.wounds.legs ? 0.78 : 1) * (c.stam < 10 ? 0.75 : 1);
       const mx = want.mx || 0, mz = want.mz || 0, l = Math.hypot(mx, mz) || 1;
-      if (mx * c.face < 0) sp *= 0.76;
+      if (mx * c.face < 0) sp *= 0.76; if (g.cond === "soft") sp *= 0.92;
       c.vx = (mx / Math.max(1, l)) * sp; c.vz = (mz / Math.max(1, l)) * sp * 0.72;
-      c.moving = Math.hypot(c.vx, c.vz) > 8 ? 1 : 0;
+      c.moving = Math.hypot(c.vx, c.vz) > 8 ? 1 : 0; c.run = mx * c.face > 0.3 && !c.guard ? c.run + dt : 0;
       const t = c.tgt;
       if (t && !want.noFace) c.face = t.x >= c.x ? 1 : -1;
     }
@@ -128,12 +152,15 @@
   function tryAct(g, c, b, want) {
     const s = c.st, set = s.twin ? M.twin : M[s.mv];
     const face = () => { const t = c.tgt; if (t) c.face = t.x >= c.x ? 1 : -1; };
-    if (b === "light" || b === "heavy") {
-      const isH = b === "heavy", i = c.comboT > 0 && !isH ? c.combo % set.light.length : 0, mv = isH ? set.heavy : set.light[i];
+    if (b === "light" || b === "heavy" || b === "dash") {
+      const t = c.tgt, gap = t ? Math.abs(t.x - c.x) : 0, isH = b === "heavy", i = c.comboT > 0 && !isH ? c.combo % set.light.length : 0, fin = isH && c.comboT > 0 && c.combo >= 2 && !c.beast;
+      const near = !c.beast && c.state === "idle" && !isH, slip = near && c.slipT > 0, dash = near && !slip && (b === "dash" || (c.run > 0.22 && gap > s.reach + 24 && gap < s.reach + 170));
+      const mv = fin ? MOMENT.fin(set.heavy) : isH ? set.heavy : slip ? MOMENT.slip(s) : dash ? MOMENT.dash(s, gap) : set.light[i], last = !isH && !slip && !dash && i === set.light.length - 1;
       if (c.stam < 3) { ev(g, "tired", { c }); return true; }
-      face(); spend(c, s.stCost * mv.s);
-      begin(g, c, mv); c.combo = isH ? 0 : i + 1; c.comboT = 0.75; c.kindMove = isH ? "heavy" : "light" + i;
-      if (isH && s.mods.heavyArmor) c.mv.armor = 1;
+      face(); if (!(last && s.tech.tide)) spend(c, s.stCost * mv.s);
+      begin(g, c, mv); c.combo = isH ? 0 : slip || dash ? 1 : i + 1; c.comboT = 0.75; c.slipT = 0; c.kindMove = fin ? "fin" : isH ? "heavy" : slip ? "slip" : dash ? "dash" : "light" + i; habit(c, isH ? "heavy" : "light");
+      if (last && s.tech.tide) c.mv.push = 95;
+      if (isH && (s.mods.heavyArmor || s.tech.step)) c.mv.armor = 1; if (c.wall >= 3) { c.mv.armor = 1; c.mv.d *= 1.2; c.wall = 0; }
       return true;
     }
     if (b === "bash") {
@@ -146,16 +173,16 @@
       }
       if (c.stam < 5) return true;
       const mv = c.beast ? BASH.beast : BASH[GL.CLASSES[s.cls].bash];
-      spend(c, 9 * mv.s); begin(g, c, mv); c.mv.p *= 1 + (s.mods.bash || 0); c.kindMove = "bash";
+      spend(c, 9 * mv.s); habit(c, "bash"); begin(g, c, mv); c.mv.p *= 1 + (s.mods.bash || 0); c.kindMove = "bash";
       return true;
     }
     if (b === "dodge") {
       if (c.stam < 6) { ev(g, "tired", { c }); return true; }
-      spend(c, s.dodgeCost);
+      spend(c, s.dodgeCost * (g.cond === "soft" ? 1.25 : 1)); habit(c, "dodge");
       c.state = "dodge"; c.t = 0; c.guard = 0; c.mv = null;
       const mx = want.mx || 0, mz = want.mz || 0;
       const dx = mx || mz ? mx : -c.face, l = Math.hypot(dx, mz) || 1;
-      c.dvx = (dx / l) * 430; c.dvz = (mz / l) * 290; c.dodgeDir = Math.sign(dx * c.face) || (mz ? 0.01 : -1); c.dodged = 0;
+      const sl = g.cond === "slick" ? 1.35 : 1; c.dvx = (dx / l) * 430 * sl; c.dvz = (mz / l) * 290 * sl; c.dodgeDir = Math.sign(dx * c.face) || (mz ? 0.01 : -1); c.dodged = 0;
       ev(g, "dodge", { c });
       return true;
     }
@@ -164,9 +191,10 @@
       c.furor -= s.spCost; face();
       c.seq = SPECIAL[GL.CLASSES[s.cls].special.id]; c.seqI = 0; c.stats.specials++;
       begin(g, c, c.seq[0], true); c.kindMove = "special";
-      ev(g, "special", { c }); favor(g, c, 6);
+      ev(g, "special", { c }); favor(g, c, 6); granted(g, c, "special");
       return true;
     }
+    if (b === "taunt" && s.tech.sand && c.sandCd <= 0 && c.tgt && Math.abs(c.tgt.x - c.x) < 170) { face(); c.sandCd = 11; begin(g, c, MOMENT.sand()); c.kindMove = "sand"; return true; }
     if (b === "taunt") {
       c.state = "taunt"; c.t = 0; c.guard = 0; ev(g, "taunt", { c });
       return true;
@@ -187,14 +215,22 @@
   }
 
   function resolve(g, a, d, mv) {
+    if (d.state === "floor") return;
     if (d.state === "dodge" && d.t < d.st.iframes) {
-      if (!d.dodged) { d.dodged = 1; d.stats.dodge++; favor(g, d, 3); furor(d, 7); ev(g, "evade", { c: d }); d.rip = Math.max(d.rip, 0.7); }
+      if (!d.dodged) { d.dodged = 1; d.stats.dodge++; favor(g, d, 3); granted(g, d, "dodge"); furor(d, 7); ev(g, "evade", { c: d }); d.rip = Math.max(d.rip, 0.7); }
       return;
     }
     const s = a.st, front = d.face * (a.x - d.x) >= -4, dist = Math.abs(a.x - d.x);
+    /* steel meets steel: two blows of the same weight cancel out */
+    const edge = (m) => m.k !== "bash" && m.k !== "net" && m.k !== "sand" && !m.armor;
+    if (d.state === "attack" && d.mv && !a.beast && !d.beast && front && edge(mv) && edge(d.mv) && !!mv.hv === !!d.mv.hv && d.t > d.mv.w - 0.07 && d.t < d.mv.w + d.mv.a) {
+      const wt = (x) => x.st.attr.tec * x.st.poise * (x.st.block > 0.7 ? 1.5 : x.st.mv === "pole" ? 0.6 : 1), q = wt(a) > wt(d); [[a, q], [d, !q]].forEach(([x, won]) => { x.stam = Math.max(0, x.stam - 7); favor(g, x, 2.5); stagger(g, x, won ? 0.16 : 0.44, "clash"); });
+      a.kx -= a.face * 190; d.kx -= d.face * 190; g.stop = 0.1; ev(g, "clash", { a, d, x: (a.x + d.x) / 2, z: d.z }); return;
+    }
     let dmg = s.dmg * mv.d * DMG * (0.92 + g.rnd() * 0.16);
     if (!mv.hv && !a.sp) dmg *= 1 + (s.mods.light || 0); if (mv.hv) dmg *= 1 + (s.mods.heavy || 0); if (a.sp) dmg *= s.spDmg;
     if (s.mods.lowHp && a.hp < s.maxHp * 0.35) dmg *= 1 + s.mods.lowHp;
+    if (s.tech.rage && a.hp < s.maxHp * 0.5) dmg *= 1.15; if (a.sly > 0 && mv.k !== "bash") { dmg *= s.tech.snake ? 1.5 : 1.15; a.sly = 0; }
     if (a.wounds.arm) dmg *= 0.88;
     if (a.stam < 6) dmg *= 0.8;
     if (s.min && dist < s.min && mv.k === "thrust") dmg *= 0.72;
@@ -203,20 +239,20 @@
 
     if (d.guard && front && !mv.unblock) {
       /* parry: the shield came up just as the blow landed */
-      if (d.guardT < d.st.parry && mv.k !== "bash") {
+      if (d.guardT < d.st.parry * (g.cond === "sun" && d.face === g.sun ? 0.7 : 1) && mv.k !== "bash") {
         d.stats.parry++; d.rip = 1.15; d.stam = Math.min(d.capSt, d.stam + 12);
-        favor(g, d, 8); furor(d, 16); d.poise = d.st.poiseMax;
+        favor(g, d, 8); granted(g, d, "parry"); furor(d, 16); d.poise = d.st.poiseMax;
         if (!a.mv?.armor) stagger(g, a, mv.hv ? 0.85 : 0.62, "parry"); else a.stam = Math.max(0, a.stam - 14);
         g.stop = 0.09; ev(g, "parry", info);
         return;
       }
       if (mv.breaks) {
         stagger(g, d, 0.72 + (a.st.mods.bash || 0) * 0.4, "break"); d.stam = Math.max(0, d.stam - 14); d.kx += a.face * (mv.push || 60) * 4;
-        hurt(g, a, d, dmg * 0.5, info); favor(g, a, 5); furor(a, 8); g.stop = 0.07; ev(g, "break", info);
+        hurt(g, a, d, dmg * 0.5, info); favor(g, a, 5); granted(g, a, "brk"); furor(a, 8); g.stop = 0.07; ev(g, "break", info);
         return;
       }
       const thru = (1 - d.st.block) + s.hook * d.st.block * 0.62, drain = (dmg * 0.62 + poise * 0.3) * d.st.stab;
-      d.stam -= drain; d.capSt = Math.max(d.st.maxSt * 0.5, d.capSt - drain * 0.05); d.idleT = 0; d.stats.block++; furor(d, 3); furor(a, 2);
+      d.stam -= drain; d.capSt = Math.max(d.st.maxSt * 0.5, d.capSt - drain * 0.05); d.idleT = 0; d.stats.block++; if (d.st.tech.wall) d.wall = (d.wall || 0) + 1; furor(d, 3); furor(a, 2);
       const chip = dmg * thru * (1 - d.st.prot.arm * 0.4);
       d.kx += a.face * ((mv.hv ? 130 : 50) + (s.mv === "pole" ? 70 : 0)); a.kx -= a.face * 24;
       if (d.stam <= 0) { d.stam = 0; stagger(g, d, 1.15, "exhaust"); hurt(g, a, d, chip, { ...info, block: 1 }); favor(g, a, 6); ev(g, "break", info); g.stop = 0.08; } else {
@@ -229,11 +265,12 @@
     /* clean hit */
     const r = g.rnd(), low = mv.n === "kick", z = low ? "legs" : mv.k === "slash" ? (r < 0.26 ? "head" : r < 0.52 ? "arm" : r < 0.84 ? "torso" : "legs") : r < 0.16 ? "head" : r < 0.36 ? "arm" : r < 0.8 ? "torso" : "legs";
     const open = d.state === "stagger" || d.state === "netted" || d.state === "taunt" || !front;
-    let crit = g.rnd() < s.crit + (open ? 0.14 : 0);
-    if (a.rip > 0 && mv.k !== "bash") { dmg *= 1.35 + (s.mods.riposte || 0); a.rip = 0; info.rip = 1; }
+    let crit = g.rnd() < s.crit + (open ? 0.14 : 0) + (mv.slip ? 0.15 : 0) || (mv.slip && s.tech.hare); let kd = mv.kd;
+    if (a.rip > 0 && mv.k !== "bash") { dmg *= 1.35 + (s.mods.riposte || 0); a.rip = 0; info.rip = 1; if (s.tech.mirror) { kd = 1; poise += 99; } }
     if (open) dmg *= 1.15;
     if (z === "head") dmg *= 1.25;
     if (crit) dmg *= s.critDmg;
+    if (d.state === "attack" && d.mv && d.mv.dash && d.mv.armor && front) dmg *= 0.55;
     const pr = mv.pierceAll ? 0 : d.st.prot[z] * (1 - s.pierce);
     dmg *= 1 - pr;
     if (d.state === "attack" && d.mv && d.t < d.mv.w && !d.mv.armor && mv.p >= 9) { poise += 14; info.counter = 1; }
@@ -242,7 +279,8 @@
     hurt(g, a, d, dmg, info);
     varied(g, a, crit ? 6 : mv.hv ? 5 : 2.4); furor(a, 6 + (mv.hv ? 5 : 0)); furor(d, dmg * 0.22);
     d.kx += a.face * (mv.push || (mv.hv ? 60 : 24) + (s.mv === "pole" ? 38 : 0)) * 3.2 / d.wt;
-    ev(g, "hit", info);
+    ev(g, "hit", info); if (mv.hv) granted(g, a, "heavy"); if (mv.dash) granted(g, a, "dash");
+    if (mv.fin && s.tech.imperial) a.stam = Math.min(a.capSt, a.stam + 30);
     g.stop = Math.max(g.stop, crit || mv.hv ? 0.085 : 0.045);
     if (!alive(d)) return;
     /* wounds and bleeding */
@@ -252,7 +290,8 @@
     if (d.state === "netted") return;
     if (!(d.mv && d.mv.armor && d.state === "attack")) {
       d.poise -= poise;
-      if (d.poise <= 0) { stagger(g, d, mv.hv ? 0.75 : 0.55, "poise"); ev(g, "stagger", { c: d }); }
+      if (d.poise <= 0 && kd && !d.beast) { floor(g, d, a); if (mv.fin) granted(g, a, "fin"); }
+      else if (d.poise <= 0) { stagger(g, d, mv.hv ? 0.75 : 0.55, "poise"); ev(g, "stagger", { c: d }); }
       else if (info.counter) stagger(g, d, 0.34, "counter");
       else if (d.state === "idle") { d.flinch = 0.16; }
     }
@@ -264,19 +303,28 @@
     favor(g, a, v * (rep >= 3 ? 0.3 : rep === 2 ? 0.7 : 1.15));
   }
 
+  /* wind, sun and the voices from the stands */
+  function weather(g, dt) {
+    if (g.cond === "wind") { g.gustT -= dt; if (g.gustT <= 0) { if (g.gust) { g.gust = 0; g.gustT = 5 + g.rnd() * 4; } else { g.gust = g.rnd() < 0.5 ? 1 : -1; g.gustT = 1.3; ev(g, "gust", { dir: g.gust }); } } }
+    if (!g.cfg.wish) return; const h = g.list[0]; if (!alive(h)) return;
+    if (g.wish) { g.wish.t -= dt; if (g.wish.t <= 0) { g.wish = null; g.wishT = 11 + g.rnd() * 8; ev(g, "ungranted", {}); } return; }
+    g.wishT -= dt; if (g.wishT > 0) return;
+    const f = h.tgt, ok = Object.keys(GL.WISHES).filter((k) => k !== g.lastWish && (k === "special" ? h.furor > 40 : k === "brk" ? !h.st.net && f && !f.beast && f.st.block > 0.4 : k === "fin" || k === "feint" || k === "parry" ? f && !f.beast : k === "taunt" ? !h.st.tech.sand : true));
+    const k = ok[Math.floor(g.rnd() * ok.length)]; g.lastWish = k; g.wish = { k, t: 13, max: 13 }; ev(g, "wish", { k });
+  }
   E.step = (g, dt, input) => {
     if (g.stop > 0) { g.stop -= dt; return; }
     g.t += dt;
     if (g.intro > 0) { g.intro -= dt; if (g.intro <= 0) ev(g, "begin", {}); return; }
-    g.excite = Math.max(0.12, g.excite - dt * 0.035);
+    g.excite = Math.max(0.12, g.excite - dt * 0.035); weather(g, dt);
     for (const c of g.list) {
       c.t += dt; c.tgtT = (c.tgtT || 0) - dt;
       if (!alive(c)) { c.downT += dt; continue; }
       if (!c.tgt || !alive(c.tgt) || c.tgtT <= 0) { c.tgt = pickTarget(g, c); c.tgtT = 0.6; }
       const s = c.st;
-      c.guardT += dt; c.guardCd = Math.max(0, (c.guardCd || 0) - dt); c.rip = Math.max(0, c.rip - dt); c.netCd = Math.max(0, c.netCd - dt); c.comboT = Math.max(0, c.comboT - dt); c.flinch = Math.max(0, (c.flinch || 0) - dt); c.idleT += dt;
+      c.guardT += dt; c.guardCd = Math.max(0, (c.guardCd || 0) - dt); c.rip = Math.max(0, c.rip - dt); c.netCd = Math.max(0, c.netCd - dt); c.comboT = Math.max(0, c.comboT - dt); c.flinch = Math.max(0, (c.flinch || 0) - dt); c.idleT += dt; c.slipT = Math.max(0, c.slipT - dt); c.sly = Math.max(0, c.sly - dt); c.sandCd = Math.max(0, c.sandCd - dt);
       c.poise = Math.min(s.poiseMax, c.poise + dt * s.poiseMax * 0.16);
-      const rg = s.regen * (c.guard ? 0.3 : c.state === "attack" ? 0.25 : c.idleT > 0.7 ? 1.25 : 0.8) * (c.wounds.head ? 0.85 : 1);
+      const rg = s.regen * (c.guard ? 0.3 : c.state === "attack" ? 0.25 : c.idleT > 0.7 ? 1.25 : 0.8) * (c.wounds.head ? 0.85 : 1) * (g.cond === "heat" ? 0.84 : 1);
       c.stam = Math.min(c.capSt, c.stam + rg * dt);
       if (c.bleedT > 0) { c.bleedT -= dt; hurt(g, null, c, c.bleedD * dt, {}); if (!alive(c)) { c.by = pickTarget(g, c); continue; } }
       if (c.bleedT <= 0) c.bleedD = 0;
@@ -290,7 +338,7 @@
           if (lung && m.l) { const t = c.tgt, gap = t ? Math.abs(t.x - c.x) : 999; if (gap > 42 || m.push) c.vx = c.face * (m.l / (m.w * 0.45 + m.a)); if (t && Math.abs(t.z - c.z) > 6) c.vz = Math.sign(t.z - c.z) * (c.sp ? 90 : 46); }
           if (m.hop) c.y = Math.sin(clamp(c.t / (m.w + m.a), 0, 1) * Math.PI) * 46;
           if (c.t >= m.w && c.t < m.w + m.a) {
-            if (m.k === "net") { if (!m.done) { m.done = 1; const t = c.tgt; g.shots.push({ x: c.x + c.face * 40, z: c.z, face: c.face, t: 0, a: c, vz: t ? clamp((t.z - c.z) / 0.42, -160, 160) : 0 }); ev(g, "throw", { c }); } } else {
+            if (m.k === "sand") { if (!m.done) { m.done = 1; const o = c.tgt; ev(g, "sand", { c }); if (o && alive(o) && !o.beast && o.state !== "dodge" && o.state !== "floor" && Math.abs(o.x - c.x) < 185 && Math.abs(o.z - c.z) < 60) { stagger(g, o, 0.95, "blind"); ev(g, "blind", { c: o }); favor(g, c, -2); } } } else if (m.k === "net") { if (!m.done) { m.done = 1; const t = c.tgt; g.shots.push({ x: c.x + c.face * 40, z: c.z, face: c.face, t: 0, a: c, vz: t ? clamp((t.z - c.z) / 0.42, -160, 160) : 0 }); ev(g, "throw", { c }); } } else {
               const rc = m.rcAbs || s.reach * m.rc;
               for (const o of g.list) {
                 if (o.team === c.team || !alive(o) || c.hits.has(o)) continue;
@@ -301,21 +349,26 @@
           }
           if (c.state === "attack" && c.t >= m.w + m.a + m.r) {
             c.y = 0;
-            if (!c.hits.size && m.k !== "net") { ev(g, "miss", { c }); if (c.ctrl === "human") favor(g, c, -0.8); }
+            if (!c.hits.size && m.hv && g.cond === "slick" && !m.slid) { m.slid = 1; m.r += 0.3; break; }
+            if (!c.hits.size && m.k !== "net" && m.k !== "sand") { ev(g, "miss", { c }); if (c.ctrl === "human") favor(g, c, -0.8); }
             if (c.seq && c.seqI < c.seq.length - 1) { c.seqI++; const t = c.tgt; if (t && c.seq[c.seqI].n !== "spin") c.face = t.x >= c.x ? 1 : -1; begin(g, c, c.seq[c.seqI], true); } else { c.state = "idle"; c.mv = null; c.seq = null; c.sp = false; }
           }
           break;
         }
-        case "dodge": { const k = clamp(1 - c.t / 0.34, 0, 1); c.vx = c.dvx * k * 1.35; c.vz = c.dvz * k * 1.35; if (c.t > 0.36) c.state = "idle"; break; }
+        case "dodge": { const k = clamp(1 - c.t / 0.34, 0, 1); c.vx = c.dvx * k * 1.35; c.vz = c.dvz * k * 1.35; if (c.t > 0.36) { c.state = "idle"; c.slipT = 0.3; } break; }
+        case "floor": if (c.t > c.dur) { c.state = "idle"; c.flinch = 0; ev(g, "rise", { c }); } break;
         case "stagger": if (c.t > c.dur) c.state = "idle"; break;
         case "taunt":
-          if (c.t > 0.95) { c.state = "idle"; favor(g, c, 7 * (1 + (s.mods.taunt || 0))); furor(c, 12 * (1 + (s.mods.taunt || 0))); E.foes(g, c).forEach((o) => { if (o.ai) o.ai.rage = 3 + (s.mods.taunt || 0) * 3; }); ev(g, "taunted", { c }); }
+          if (c.t > 0.95) { c.state = "idle"; granted(g, c, "taunt"); favor(g, c, (E.foes(g, c).some((o) => o.state === "floor") ? 12 : 7) * (1 + (s.mods.taunt || 0))); furor(c, 12 * (1 + (s.mods.taunt || 0))); E.foes(g, c).forEach((o) => { if (o.ai) o.ai.rage = 3 + (s.mods.taunt || 0) * 3; }); ev(g, "taunted", { c }); }
           break;
         case "netted": c.netT -= dt; if (c.netT <= 0) { c.state = "idle"; ev(g, "free", { c }); } break;
       }
       if (c.state !== "attack") c.y = 0;
       /* roses and wine from the front rows */
       if (c.favor > 88 && !c.gift && !c.beast) { c.gift = 1; c.stam = c.capSt = Math.max(c.capSt, s.maxSt * 0.9); c.hp = Math.min(s.maxHp, c.hp + s.maxHp * 0.06); ev(g, "gift", { c }); g.excite = 1; }
+      if (g.gust && c.state !== "floor") c.kx += g.gust * 260 * dt;
+      /* badly hurt, a hard fighter finds one last breath */
+      if (c.ctrl === "ai" && !c.wind && !c.beast && c.hp < s.maxHp * 0.3 && s.lvl >= 6) { c.wind = 1; if ((c.src && c.src.famous) || g.rnd() < 0.45) { c.stam = c.capSt = Math.max(c.capSt, s.maxSt * 0.85); GL.AI.plan(g, c, "last"); ev(g, "wind", { c }); } }
       c.kx *= Math.pow(0.002, dt);
       c.x += (c.vx + c.kx) * dt; c.z += c.vz * dt;
       c.walk += (c.vx * c.face + Math.abs(c.vz)) * dt;
@@ -324,14 +377,14 @@
     /* bodies do not overlap */
     for (let i = 0; i < g.list.length; i++) for (let j = i + 1; j < g.list.length; j++) {
       const a = g.list[i], b = g.list[j];
-      if (!alive(a) || !alive(b) || (a.state === "dodge" && a.team !== b.team) || (b.state === "dodge" && a.team !== b.team)) continue;
+      if (!alive(a) || !alive(b) || (a.state === "dodge" && a.team !== b.team) || (b.state === "dodge" && a.team !== b.team) || a.state === "floor" || b.state === "floor") continue;
       const dx = b.x - a.x, dz = b.z - a.z;
       if (Math.abs(dx) < 42 && Math.abs(dz) < 24) { const p = (42 - Math.abs(dx)) / 2 * (dx >= 0 ? 1 : -1); a.x -= p * 0.5; b.x += p * 0.5; if (a.team === b.team) { a.z -= Math.sign(dz || 1) * 2; b.z += Math.sign(dz || 1) * 2; } }
     }
     for (const n of g.shots) {
-      n.t += dt; n.x += n.face * 560 * dt; n.z += n.vz * dt;
+      n.t += dt; n.x += (n.face * 560 + g.gust * 150) * dt; n.z += n.vz * dt;
       if (n.done || n.t > 0.55) { n.dead = 1; continue; }
-      for (const o of g.list) if (o.team !== n.a.team && alive(o) && Math.abs(o.x - n.x) < 34 && Math.abs(o.z - n.z) < 36) {
+      for (const o of g.list) if (o.team !== n.a.team && alive(o) && o.state !== "floor" && Math.abs(o.x - n.x) < 34 && Math.abs(o.z - n.z) < 36) {
         if (o.state === "dodge" && o.t < o.st.iframes + 0.08) { ev(g, "evade", { c: o }); favor(g, o, 5); n.done = 1; n.dead = 1; break; }
         const held = o.guard && g.rnd() < 0.3, T = n.a.st.net.t * (1 - o.st.netRes) * (held ? 0.4 : 1) * (o.beast ? 1.3 : 1);
         o.state = "netted"; o.t = 0; o.netT = T; o.netMax = T; o.guard = 0; o.mv = null; o.seq = null; o.y = 0;

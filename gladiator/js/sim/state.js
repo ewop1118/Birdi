@@ -69,7 +69,7 @@
   /* later versions add their upgrades here, one step per version */
   function migrate(g) { g.v = GL.VERSION; g.cos = g.cos || {}; GL.Style.settle(g.me); return g; }
   const SK = "gladiator-settings-v1";
-  GL.set = { sfx: 0.7, music: 0.4, blood: 1, shake: 1, q: 1, hints: 1 };
+  GL.set = { sfx: 0.7, music: 0.4, amb: 0.6, blood: 1, shake: 1, q: 1, hints: 1 };
   try { Object.assign(GL.set, JSON.parse(store().getItem(SK) || "{}")); } catch { /* defaults */ }
   GL.saveSet = () => { try { store().setItem(SK, JSON.stringify(GL.set)); } catch { /* storage blocked */ } };
 
