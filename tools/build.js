@@ -8,7 +8,7 @@
    Usage: npm run build   then   npm run preview   to play the built copy. */
 const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
 const root = path.join(__dirname, ".."), dist = path.join(root, "dist");
-const SHIP = ["index.html", "404.html", "site.webmanifest", "assets", "styles", "js", "data", "lucky-city", "kingdom"];
+const SHIP = ["index.html", "404.html", "site.webmanifest", "assets", "styles", "js", "data", "lucky-city", "kingdom", "gladiator"];
 
 // 1. Questions must be valid.
 execSync(`node "${path.join(__dirname, "validate-questions.js")}"`, { stdio: ["ignore", "ignore", "inherit"] });
