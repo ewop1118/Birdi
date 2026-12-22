@@ -14,10 +14,10 @@ Plain HTML, CSS and JavaScript. There is no build step and there are no dependen
 | Space | Dodge |
 | U / I / T | Class move / special (full furor) / taunt |
 | Esc | Pause a fight, or close a window |
-| 1 to 0 | Open a section |
+| 1 to 6 | Open a section |
 | E | End the day |
 
-On a touch screen, a stick and buttons appear.
+On a touch screen, tap the ground to walk, tap a person or a building to use it, and drag to look around. In a fight a stick and buttons appear, and a swipe across the sand dodges.
 
 ## How the code is laid out
 
@@ -25,9 +25,9 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 
 - `js/data/`: gear, skills, cities, people, story scenes and events
 - `js/combat/`: fighter numbers, AI, the fight engine, and `view.js`, which draws it
-- `js/sim/`: the game state, matchmaking and pay, schools, the daily tick, and things you can do in a day
-- `js/render/`: the figures, scenery and portraits, all drawn in code
-- `js/ui/`: windows, story, the main screen and the twelve sections
+- `js/sim/`: the game state, matchmaking and pay, schools, the daily tick, things you can do in a day, and `life.js`: next steps, visitors, chatter
+- `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets)
+- `js/ui/`: windows, story, the six sections, and `realm.js`: the world you walk around in
 
 The engine and simulation never touch the page, so they also run in Node. The game state, `GL.G`, is plain JSON. Three saves are kept in localStorage under `gladiator-saves-v1`, and Settings can export and import them.
 
