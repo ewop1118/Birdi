@@ -97,7 +97,7 @@
     me.morale = U.clamp(me.morale + (60 - me.morale) * 0.05, 0, 100);
     G.buffs = G.buffs.filter((b) => b.until > G.day);
     if (G.phase === "slave") ["ferox", "bato", "achillia"].forEach((id) => { const f = G.fighters[id]; if (f && f.house === "corvinus") f.cond = 100; });
-    G.schools.forEach(GL.School.day); GL.Deeds.day(stops);
+    G.schools.forEach(GL.School.day); GL.Deeds.day(stops); GL.Life.day();
     if (G.travel && G.travel.arrive <= G.day) { G.city = G.travel.to; G.place = G.schools.some((s) => s.city === G.city) || G.city === "capua" ? "ludus" : "street"; const own = G.schools.findIndex((s) => s.city === G.city); if (own >= 0) G.cur = own; stops.push(["arrive", G.travel.to]); G.travel = null; }
     if (G.day % 8 === 0) { W.houses(); GL.School.week(); for (const k in G.fac) G.fac[k] *= 0.985; if (G.schools.length) { G.schools.forEach((s) => GL.School.market(s.city)); GL.addInf(0.6 + G.arenas.length); } me.age += 8 / 365; stops.push(["week"]); }
     if (G.day % 4 === 0) W.refreshOffers(); else G.offers = G.offers.filter((m) => m.day > G.day);

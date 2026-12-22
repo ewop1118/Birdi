@@ -33,22 +33,30 @@
   const mode = (on) => { if (ui.touch() !== on) root.classList.toggle("touch", on); };
   /* a tall window shows only a slice of the scene: aim it at whoever matters */
   const aim = () => { if (sc.width >= sc.height) return 640; const f = V.folk[0], h = V.hero; return h && h.x < 600 ? (V.folk.length ? 520 : h.x + 90) : h ? h.x : f ? f.x : 640; };
-  const slide = () => { ox = U.clamp(sc.width / 2 - aim() * k, sc.width - 1280 * k, 0); };
-  const fit = () => { const d = Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight, pw = Math.min(w * d, GL.set.q ? 1600 : 960); sc.width = pw; sc.height = (pw * h) / w; k = Math.max(sc.width / 1280, sc.height / 720); slide(); oy = sc.height - 720 * k; V.dirty = 1; place(); };
+  const slide = () => { const L = V.live, w = L ? L.w : 1280; ox = U.clamp(sc.width / 2 - (L ? L.cam : aim()) * k, sc.width - w * k, 0); };
+  /* the scene sits on top of the section bar, so nobody's feet are hidden behind it */
+  const lift = () => (ui.mode === "game" ? ($("#nav").offsetHeight || 0) : 0);
+  const wide = () => !!V.live && V.live.w > 1400;
+  const fit = () => { V.wide = wide(); const d = Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight, pw = Math.min(w * d, GL.set.q ? 1600 : 960); sc.width = pw; sc.height = (pw * h) / w; const up = (lift() * pw) / w; k = Math.max(sc.width / (V.wide ? 1640 : 1280), (sc.height - up) / 720); V.up = up; oy = sc.height - up - 720 * k; const ss = Math.round(U.clamp(k, 1, GL.set.q ? 1.7 : 1) * 5) / 5; if (Math.abs(ss - GL.Scenes.ss) > 0.15) { GL.Scenes.ss = ss; GL.Scenes.clear(); } if (V.live) V.live.aim(); slide(); V.dirty = 1; place(); };
+  ui.fit = () => { if (sc && Math.abs((lift() * sc.width) / innerWidth - (V.up || 0)) > 2) fit(); };
+  ui.world = (px, py) => { const s = innerWidth / sc.width; return [(px / s - ox) / k, (py / s - oy) / k]; }; ui.span = () => sc.width / k;
   ui.px = (x, y) => { const s = innerWidth / sc.width; return [(x * k + ox) * s, (y * k + oy) * s, k * s]; };
-  function place() { document.querySelectorAll("#folk [data-x]").forEach((e) => { const [x, y] = ui.px(+e.dataset.x, +e.dataset.y); e.style.left = U.clamp(x, 70, innerWidth - 70) + "px"; e.style.top = y + "px"; }); }
+  function place() { document.querySelectorAll("#folk [data-x]").forEach((e) => { const [x, y] = ui.px(+e.dataset.x, +e.dataset.y); e.style.left = x - ox * (innerWidth / sc.width) + "px"; e.style.top = y + "px"; }); drag(); }
+  let was = null; function drag() { const w = $("#folk .w"); if (!w) return; const x = ox * (innerWidth / sc.width); if (x !== was || !w.style.transform) { was = x; w.style.transform = `translate3d(${x}px,0,0)`; } }
   ui.place = place;
-  ui.setScene = (id, folk = [], o = {}) => { if (V.id !== id) { prev = document.createElement("canvas"); prev.width = sc.width / 2; prev.height = sc.height / 2; prev.getContext("2d").drawImage(sc, 0, 0, prev.width, prev.height); fade = 1; } V.id = id; V.folk = folk; V.hero = o.hero || null; V.spar = o.spar || null; V.zoom = o.zoom || 0; V.dirty = 1; slide(); };
+  ui.setScene = (id, folk = [], o = {}) => { if (V.id !== id) { prev = document.createElement("canvas"); prev.width = sc.width / 2; prev.height = sc.height / 2; prev.getContext("2d").drawImage(sc, 0, 0, prev.width, prev.height); fade = 1; } V.id = id; V.folk = folk; V.hero = o.hero || null; V.spar = o.spar || null; V.zoom = o.zoom || 0; V.live = o.live || null; V.dirty = 1; if (V.wide !== wide()) fit(); else ui.fit(); slide(); };
   function person(c, L, x, y, s, t, face) { c.save(); c.translate(x, y); c.fillStyle = "rgba(20,8,2,.34)"; c.beginPath(); c.ellipse(4, 2, 40 * s, 9 * s, 0, 0, 7); c.fill(); c.scale(s * (face || 1), s); GL.Portrait.stand(c, L, t); c.restore(); }
   function fig(c, f, x, y, s, t, face, st) { const sp = (f._sp && f._k === key(f) ? f._sp : null) || cacheSpec(f), po = GL.Rig.pose({ st: "idle", stance: sp.stance, twin: sp.twin, pole: sp.pole, time: t, seed: 3, t: 0, ...st }); c.save(); c.translate(x, y); c.fillStyle = "rgba(20,8,2,.34)"; c.beginPath(); c.ellipse(4, 3, 44 * s, 9 * s, 0, 0, 7); c.fill(); c.scale(s * face, s); GL.Rig.draw(c, sp, po, { time: t, guard: st && st.guard }); c.restore(); }
   const specs = new Map(), key = (f) => f.id + f.cls + f.house + JSON.stringify(f.gear) + (f.look ? JSON.stringify(f.look) : ""); function cacheSpec(f) { const q = key(f); if (!specs.has(q)) { if (specs.size > 60) specs.clear(); specs.set(q, GL.Rig.spec(f, 0)); } return specs.get(q); }
-  ui.fig = fig;
+  ui.fig = fig; ui.person = person; ui.specOf = (f) => cacheSpec(f);
   const SW = [{ n: "slash", w: 0.24, a: 0.12, r: 0.36 }, { n: "thrust", w: 0.22, a: 0.1, r: 0.34 }];
   function sparring(c, S, t) { const cyc = 1.5, n = Math.floor(t / cyc), q = t % cyc, a = n % 2, m = SW[n % 3 === 0 ? 1 : 0]; S.forEach((f, i) => { const att = i === a; let st = {}; if (att && q < 0.75) { const sp = cacheSpec(f), pole = sp.pole; st = { st: "attack", mv: pole ? "poke" : m.n, w: m.w, a: m.a, r: m.r, t: q }; } else if (!att && q > 0.1 && q < 0.7) st = { guard: 1, guardK: 1 }; try { fig(c, f, 640 + (i ? 62 : -62) + S.dx, 520, 1.16, t + i * 3, i ? -1 : 1, st); } catch { S.length = 0; } }); }
   function frame(now) {
     requestAnimationFrame(frame); if (document.hidden) return; const fight = GL.Fight && GL.Fight.active(); if (fight) return;
-    figs.forEach((f) => f(now / 1000)); const calm = ui.panel && !ui.talking; if (!V.dirty && now - last < (calm ? 400 : 32)) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; V.dirty = 0; if (!calm) V.t += dt; const t = V.t;
+    figs.forEach((f) => f(now / 1000)); const calm = ui.panel && !ui.talking, L = !ui.talking && V.live; if (!V.dirty && now - last < (calm ? 400 : L && L.moving ? 12 : 30)) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; V.dirty = 0; if (!calm) V.t += dt; const t = V.t; if (L && !calm) { L.tick(dt, t); slide(); drag(); }
+    if (V.up) { sx.setTransform(1, 0, 0, 1, 0, 0); sx.fillStyle = "#1b0f08"; sx.fillRect(0, sc.height - V.up, sc.width, V.up); }
     const drift = V.zoom ? 1.03 + 0.03 * Math.sin(t * 0.05) : 1; sx.setTransform(k * drift, 0, 0, k * drift, ox - 640 * k * (drift - 1), oy - 500 * k * (drift - 1)); GL.Scenes.draw(sx, V.id, t);
+    if (V.live) V.live.draw(sx, t);
     if (V.spar) sparring(sx, V.spar, t);
     V.folk.forEach((p, i) => person(sx, p.look, p.x, p.y, p.s || 1.75, t + i * 2.1, p.face)); if (V.hero) fig(sx, V.hero.f, V.hero.x, V.hero.y, V.hero.s || 1.75, t, V.hero.face || 1, V.hero.st);
     sx.setTransform(1, 0, 0, 1, 0, 0); if (fade > 0 && prev) { sx.globalAlpha = Math.max(0, fade); sx.drawImage(prev, 0, 0, sc.width, sc.height); sx.globalAlpha = 1; fade -= dt * 2.6; V.dirty = 1; if (fade <= 0) prev = null; }
@@ -59,7 +67,7 @@
 
   /* ---- windows ---- */
   const stack = [];
-  ui.modal = (html, o = {}) => new Promise((res) => { const e = document.createElement("div"); e.className = "modal " + (o.cls || ""); e.innerHTML = `<div class="win ${o.mat || "papyrus"}" role="dialog" aria-modal="true">${o.close === false ? "" : `<button class="xx" data-m="" aria-label="Close">${GL.icon("x")}</button>`}<div class="winb">${html}</div></div>`; $("#modals").append(e); const done = (v) => { const i = stack.indexOf(m); if (i < 0) return; stack.splice(i, 1); e.classList.add("out"); setTimeout(() => e.remove(), 170); res(v); }; const m = { e, done, o }; stack.push(m); e.addEventListener("click", (ev) => { const b = ev.target.closest("[data-m]"); if (b && !b.disabled) { GL.Audio.play("click"); done(b.dataset.m); } else if (ev.target === e && o.close !== false) done(""); }); if (o.on) o.on(e, done); setTimeout(() => { const b = e.querySelector("[data-m]:not(.xx)"); if (b) b.focus({ preventScroll: true }); }, 30); GL.Audio.play("open"); });
+  ui.modal = (html, o = {}) => new Promise((res) => { const e = document.createElement("div"); e.className = "modal " + (o.cls || ""); e.innerHTML = `<div class="win ${o.mat || "papyrus"}" role="dialog" aria-modal="true">${o.close === false ? "" : `<button class="xx" data-m="" aria-label="Close">${GL.icon("x")}</button>`}${o.sheet ? "<i class='grab'></i>" : ""}<div class="winb">${html}</div></div>`; $("#modals").append(e); const done = (v) => { const i = stack.indexOf(m); if (i < 0) return; stack.splice(i, 1); e.classList.add("out"); setTimeout(() => e.remove(), 170); res(v); }; const m = { e, done, o }; stack.push(m); e.addEventListener("click", (ev) => { const b = ev.target.closest("[data-m]"); if (b && !b.disabled) { GL.Audio.play("click"); done(b.dataset.m); } else if (ev.target === e && o.close !== false) done(""); }); if (o.on) o.on(e, done); setTimeout(() => { const b = e.querySelector("[data-m]:not(.xx)"); if (b) b.focus({ preventScroll: true }); }, 30); GL.Audio.play("open"); });
   ui.topModal = () => stack[stack.length - 1]; ui.closeAll = () => { while (stack.length) stack[stack.length - 1].done(""); };
   ui.say = (title, text, out = [], o = {}) => ui.modal(`${o.img || ""}<h2>${U.esc(title)}</h2><p class="big">${U.esc(text)}</p>${ui.outs(out)}<div class="row end"><button class="btn gold" data-m="ok">${o.ok || "Continue"}</button></div>`, o);
   ui.outs = (o) => (o && o.length ? `<ul class="outs">${o.map((x) => `<li class="${/^−|Injury|disapproves|hardness/.test(x) ? "neg" : ""}">${U.esc(x)}</li>`).join("")}</ul>` : "");
@@ -76,7 +84,7 @@
   document.addEventListener("keydown", (ev) => {
     if (GL.Fight.active() || /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return; const m = ui.topModal();
     if (ev.key === "Escape") { if (m) { if (m.o.close !== false) m.done(""); } else if (ui.panel) GL.act.close(); return; } if (m || ui.talking || ui.mode !== "game" || ui.busy || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-    const i = "1234567890".indexOf(ev.key); if (i >= 0) { const s = ui.SECTIONS[i]; if (s) GL.act.open(s[0]); } else if (ev.key === "e" || ev.key === "E") GL.act.endday();
+    const i = "1234567890".indexOf(ev.key); if (i >= 0) { const s = ui.SECTIONS[i]; if (s) GL.act.sect(s[0]); } else if (ev.key === "e" || ev.key === "E") GL.act.endday();
   });
   ui.boot = () => { sc = $("#scene"); sx = sc.getContext("2d", { alpha: false }); ui.textures(); fit(); addEventListener("resize", fit); addEventListener("orientationchange", () => setTimeout(() => dispatchEvent(new Event("resize")), 350)); mode(matchMedia("(pointer:coarse)").matches); addEventListener("pointerdown", (e) => mode(e.pointerType === "touch"), true); addEventListener("keydown", (e) => { if (!/INPUT|TEXTAREA/.test(e.target.tagName)) mode(false); }, true); requestAnimationFrame(frame); };
 })(globalThis.GL);
