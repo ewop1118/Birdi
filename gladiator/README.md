@@ -36,3 +36,5 @@ The engine and simulation never touch the page, so they also run in Node. The ga
 `node gladiator/tests/sim.test.js` runs the unit checks, then plays six careers of 480 days each. Add `-v` for the numbers.
 
 Fonts: Cinzel, Alegreya and Alegreya Sans, under the SIL Open Font License (`fonts/LICENSE-OFL.txt`).
+
+On an iPhone or iPad, Safari's Share menu, then "Add to Home Screen", opens the game full screen. Home Screen saves are separate from Safari's, so move a career across with export and import.

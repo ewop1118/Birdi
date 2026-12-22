@@ -3,7 +3,7 @@
   "use strict";
   const A = (GL.Audio = {}); let ac, master, mus, sfx, noise, crowdG, crowdF, mood = "", next = 0, bar = 0;
   A.start = () => {
-    if (ac) { if (ac.state === "suspended") ac.resume(); return; }
+    if (ac) { if (ac.state !== "running") ac.resume(); return; }
     const C = globalThis.AudioContext || globalThis.webkitAudioContext; if (!C) return;
     try { ac = new C(); } catch { return; }
     master = ac.createDynamicsCompressor(); master.connect(ac.destination); sfx = ac.createGain(); mus = ac.createGain(); sfx.connect(master); mus.connect(master);
