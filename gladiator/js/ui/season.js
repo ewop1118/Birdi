@@ -66,3 +66,22 @@
     if (k === "bread") for (let i = 0; i < 9; i++) { const x = 1210 + i * 44; if (x < l - 60 || x > l + w + 60) continue; GL.ui.person(c, { skin: i % 5, hair: "#3a2a1c", age: 20 + i * 6, robe: i % 3 ? "tunic" : "stola", col: ["#6f6250", "#7a5a3a", "#5a6a5a", "#8a7458"][i % 4], face: i * 7 + 1, f: i % 3 ? 0 : 1 }, x, 548 + (i % 2) * 5, 0.88, t + i, i < 4 ? 1 : -1, { act: i % 2 ? "basket" : "" }); }
   };
 })(globalThis.GL);
+/* What a great school earns: a fountain, a gilded statue of its founder, and the cups on a stand by the gate. */
+(function (GL) {
+  "use strict";
+  const X = GL.SeasonUI, P = GL.P, S = Math.sin, sh = GL.Rig.sh; let st = null, sk = "";
+  X.wealth = (s) => Object.values(s.fac).reduce((a, b) => a + b, 0);
+  const statue = () => {
+    const M = GL.G.me, k = JSON.stringify([M.look, M.wear, M.cls, Object.values(M.gear).map((g) => g && g.base)]); if (st && sk === k) return st; sk = k; st = P.canvas(440, 560); const c = st.getContext("2d");
+    c.save(); GL.ui.fig(c, M, 220, 520, 2.1, 1, 1, { st: "win", t: 2 }); c.restore(); c.globalCompositeOperation = "source-atop"; c.fillStyle = "#c08a22"; c.globalCompositeOperation = "color"; c.fillRect(0, 0, 440, 560);
+    /* keep only the figure: colour mode paints everywhere, so cut it out with a clean copy */
+    const m = P.canvas(440, 560); GL.ui.fig(m.getContext("2d"), M, 220, 520, 2.1, 1, 1, { st: "win", t: 2 }); c.globalCompositeOperation = "destination-in"; c.drawImage(m, 0, 0); c.globalCompositeOperation = "source-over"; return st;
+  };
+  const stone = (c, x, y, w, h, col) => { c.fillStyle = P.lin(c, x - w / 2, 0, x + w / 2, 0, [sh(col, 0.14), sh(col, -0.24)]); c.fillRect(x - w / 2, y - h, w, h); c.fillStyle = sh(col, 0.26); c.fillRect(x - w / 2 - 5, y - h - 5, w + 10, 7); c.fillStyle = sh(col, -0.3); c.fillRect(x - w / 2 - 5, y - 7, w + 10, 7); };
+  X.riches = (c, s, t, seen) => {
+    const n = X.wealth(s), cups = GL.G.cups || [];
+    if (n >= 12 && seen(2060)) { const x = 2060, y = 556; c.fillStyle = "rgba(20,8,2,.28)"; c.beginPath(); c.ellipse(x, y + 4, 88, 12, 0, 0, 7); c.fill(); c.fillStyle = P.lin(c, x - 78, 0, x + 78, 0, ["#efe3c8", "#a8987a"]); c.beginPath(); c.moveTo(x - 78, y - 30); c.lineTo(x + 78, y - 30); c.lineTo(x + 68, y); c.quadraticCurveTo(x, y + 14, x - 68, y); c.fill(); c.fillStyle = "#4f9cac"; c.beginPath(); c.ellipse(x, y - 31, 72, 10, 0, 0, 7); c.fill(); stone(c, x, y - 28, 18, 58, "#dccfb2"); c.fillStyle = "#e9dec4"; c.beginPath(); c.ellipse(x, y - 90, 32, 8, 0, 0, 7); c.fill(); c.strokeStyle = "rgba(220,244,250,.85)"; c.lineWidth = 3; for (const d of [-1, 1]) for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(x + d * 6, y - 104); c.quadraticCurveTo(x + d * (22 + i * 11), y - 122 + S(t * 6 + i) * 2, x + d * (30 + i * 13), y - 34); c.stroke(); } for (let i = 0; i < 3; i++) { const q = (t * 0.8 + i / 3) % 1; c.strokeStyle = `rgba(235,250,255,${0.7 * (1 - q)})`; c.lineWidth = 1.6; c.beginPath(); c.ellipse(x, y - 31, 20 + q * 48, 3 + q * 6, 0, 0, 7); c.stroke(); } }
+    if (n >= 24 && seen(1800)) { const x = 1800, y = 552; c.fillStyle = "rgba(20,8,2,.3)"; c.beginPath(); c.ellipse(x + 6, y + 3, 62, 10, 0, 0, 7); c.fill(); stone(c, x, y, 84, 78, "#e2d6bc"); c.fillStyle = "#6a4a1c"; c.font = "600 13px Cinzel, serif"; c.textAlign = "center"; c.fillText(GL.G.me.name.toUpperCase().slice(0, 9), x, y - 34); c.drawImage(statue(), x - 105, y - 78 - 249, 210, 267); }
+    if (cups.length && seen(330)) { const x = 330, y = 556, k = Math.min(5, cups.length), w = 30 + k * 34; c.fillStyle = "rgba(20,8,2,.28)"; c.beginPath(); c.ellipse(x, y + 3, w * 0.62, 8, 0, 0, 7); c.fill(); stone(c, x, y, w, 52, "#c9a870"); cups.slice(-5).forEach((q, i) => { const a = x + (i - (k - 1) / 2) * 34, b = y - 57, col = ["#b87333", "#c4ccd4", "#e8b93a"][q.div]; c.strokeStyle = sh(col, -0.2); c.lineWidth = 3; for (const d of [-1, 1]) { c.beginPath(); c.arc(a + d * 11, b - 27, 6, 0, 7); c.stroke(); } c.fillStyle = P.lin(c, a - 12, 0, a + 12, 0, [sh(col, 0.4), sh(col, -0.25)]); c.beginPath(); c.moveTo(a - 12, b - 38); c.lineTo(a + 12, b - 38); c.quadraticCurveTo(a + 11, b - 16, a + 3, b - 13); c.lineTo(a + 3, b - 5); c.lineTo(a + 9, b); c.lineTo(a - 9, b); c.lineTo(a - 3, b - 5); c.lineTo(a - 3, b - 13); c.quadraticCurveTo(a - 11, b - 16, a - 12, b - 38); c.fill(); }); }
+  };
+})(globalThis.GL);
