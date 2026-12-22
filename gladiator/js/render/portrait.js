@@ -42,9 +42,9 @@
     c.strokeStyle = "rgba(60,30,15,.16)"; c.lineWidth = 0.8; for (let i = 0; i < 9; i++) { let x = v(0, 200), y = v(0, 200); c.beginPath(); c.moveTo(x, y); for (let j = 0; j < 5; j++) { x += v(-18, 18); y += v(-14, 18); c.lineTo(x, y); } c.stroke(); } const g = c.createRadialGradient(108, 92, 60, 100, 100, 142); g.addColorStop(0, "rgba(255,220,160,.07)"); g.addColorStop(1, "rgba(20,6,2,.6)"); c.fillStyle = g; c.fillRect(0, 0, 200, 200); c.restore();
   };
   const lookOf = (id) => {
-    const G = GL.G; if (id === "me") return { ...G.me.look, f: G.me.f, age: G.me.age };
+    const G = GL.G; if (id === "me") return GL.Style.face(G.me);
     if (GL.NPCS[id]) { const n = GL.NPCS[id]; return { face: n.name.length * 7 + n.role.length, name: n.name, ...n.look }; }
-    const f = G && G.fighters[id]; if (f) return id === "orcus" && !(G.seen.unmask) ? { ...f.look, helm: 1 } : { ...f.look, f: f.f, age: f.age, blind: id === "orcus", scar: f.look.scar };
+    const f = G && G.fighters[id]; if (f) return id === "orcus" && !(G.seen.unmask) ? { ...f.look, helm: 1 } : { ...GL.Style.face(f), blind: id === "orcus" };
     const F = GL.FAMOUS.find((x) => x.id === id); return F ? { skin: GL.ORIGINS[F.or].skin[0], hair: GL.ORIGINS[F.or].hair[0], f: F.f, age: F.age, beard: 2, face: F.name.length * 13, scar: 1, helm: id === "orcus" && !(G && G.seen.unmask) } : { skin: 2, face: 3 };
   };
   Po.look = lookOf;

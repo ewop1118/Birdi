@@ -7,11 +7,11 @@
   const own = () => GL.G.schools.length > 0;
   F.GROUP = {
     home: () => [["school", "School"], ["finance", "Money"]], arena: () => [["arena", "Matches"], ["rankings", "Rankings"]],
-    fighters: () => [["character", "You"], ["training", "Train"], ["roster", own() ? "Team" : "Others"], ...(own() ? [["recruit", "Recruit"]] : [])],
+    fighters: () => [["character", "You"], ["training", "Train"], ["style", "Style"], ["roster", own() ? "Team" : "Others"], ...(own() ? [["recruit", "Recruit"]] : [])],
     gear: () => [["equipment", "Equipment"]], city: () => [["map", "Map"], ...(GL.free() ? [["politics", "Patrons"]] : [])], story: () => [["story", "Story"]],
   };
   F.sectOf = (k) => Object.keys(F.GROUP).find((g) => F.GROUP[g]().some(([x]) => x === k)) || (k === "recruit" ? "fighters" : "city");
-  const HINT = { character: "The plus buttons make you stronger. You earn points by winning fights.", training: "Pick a drill, then tap Strike when the white line crosses the gold.", arena: "Look at the odds first. Even is a fair fight. Brutal is not.", equipment: "Tap a slot to see what fits it. A green number means it makes you stronger.", roster: "These are the people you live with. Tap one to see what you can do together.", recruit: "Look for strong bars and a price you can afford. You can change their gear later.", school: "Every improvement helps all your fighters, every day.", finance: "Keep enough for the next market day. The rest is yours to spend.", map: "Tap a city to see what is there and how far it is.", politics: "Influence buys favors. Dinners and games earn it.", story: "Your goals live here. You can ignore them and explore; they will wait.", rankings: "Win against people above you to climb." };
+  const HINT = { style: "Try on anything you like. What you own is kept when you save; the rest can be bought or won.", character: "The plus buttons make you stronger. You earn points by winning fights.", training: "Pick a drill, then tap Strike when the white line crosses the gold.", arena: "Look at the odds first. Even is a fair fight. Brutal is not.", equipment: "Tap a slot to see what fits it. A green number means it makes you stronger.", roster: "These are the people you live with. Tap one to see what you can do together.", recruit: "Look for strong bars and a price you can afford. You can change their gear later.", school: "Every improvement helps all your fighters, every day.", finance: "Keep enough for the next market day. The rest is yours to spend.", map: "Tap a city to see what is there and how far it is.", politics: "Influence buys favors. Dinners and games earn it.", story: "Your goals live here. You can ignore them and explore; they will wait.", rankings: "Win against people above you to climb." };
   /* ---- always visible: who you are, what you own, what to do next ---- */
   F.hud = () => {
     const G = GL.G; if (!G || ui.mode !== "game") return; const M = G.me, d = U.date(G.day), pts = M.ap + M.sp, low = M.cond < 35;
@@ -47,7 +47,7 @@
   act.tipok = (k) => { const G = GL.G; (G.tips = G.tips || {})[k] = 1; F.panel(); };
   act.tab = (t) => { ui.tab[ui.panel] = t; F.panel(true); }; act.close = () => { if (ui.panel) { ui.panel = null; $("#panel").className = ""; F.home(); } };
   F.clear = () => { GL.Realm.leave(); $("#here").innerHTML = ""; document.body.classList.remove("paneled"); };
-  F.refresh = () => { if (ui.mode !== "game") return; if (ui.panel) F.panel(); else F.home(); };
+  F.refresh = () => { if (ui.mode !== "game") return; if (!ui.busy) GL.Style.check(); if (ui.panel) F.panel(); else F.home(); };
 
   /* ---- the day turns ---- */
   F.story = async () => { let n = 0, b; const was = ui.panel; while (n++ < 5 && (b = GL.Story.ready())) { ui.panel = null; $("#panel").className = ""; F.clear(); await GL.Talk.play(b.id); if (GL.G && GL.G.over) return; } await GL.Talk.quests(); if (n > 1) { ui.panel = was && n < 2 ? was : null; F.home(); } };
@@ -72,7 +72,7 @@
   F.due = async () => { let guard = 0, m; while (guard++ < 14 && (m = GL.G.booked.filter((x) => x.day <= GL.G.day).sort((a, b) => (b.who === "me" ? 1 : 0) - (a.who === "me" ? 1 : 0))[0])) { if (!GL.F(m.who)) { B.finish(m); continue; } await F.match(m); if (GL.G.over) return; F.refresh(); } };
 
   /* ---- before the gate ---- */
-  const looks = (f) => (GL.G.fighters[f.id] || f.id === "me" ? undefined : { ...f.look, f: f.f, age: f.age });
+  const looks = (f) => (GL.G.fighters[f.id] || f.id === "me" ? undefined : GL.Style.face(f));
   F.por = (f, c = "") => GL.Portrait.img(f.id, c, looks(f));
   F.tape = (a, b) => { const A = GL.combatStats(a), Z = GL.combatStats(b), r = [["Health", A.maxHp, Z.maxHp], ["Stamina", A.maxSt, Z.maxSt], ["Damage", A.dmg, Z.dmg], ["Attack speed", A.aspd * 10, Z.aspd * 10], ["Reach", A.reach, Z.reach], ["Guard", A.block * 100, Z.block * 100], ["Armour", (A.prot.head + A.prot.arm + A.prot.legs) * 33, (Z.prot.head + Z.prot.arm + Z.prot.legs) * 33], ["Speed", A.speed, Z.speed]]; return `<table class="tape">${r.map(([n, x, y]) => `<tr><td class="${x > y * 1.04 ? "hi" : ""}">${Math.round(x)}</td><th>${n}</th><td class="${y > x * 1.04 ? "hi" : ""}">${Math.round(y)}</td></tr>`).join("")}</table>`; };
   const mini = (f, s = "") => `<div class="duelist ${s}">${F.por(f, "big")}<b>${U.esc(GL.fname(f))}</b><small>${GL.CLASSES[f.cls].name}, level ${f.lvl}</small><small>${f.w} won, ${f.l} lost</small>${f.house ? `<small class="hs"><i style="background:${GL.houseDef(f.house).col}"></i>${U.esc(GL.houseDef(f.house).name === "Independent" ? (GL.G.schools.find((q) => q.id === f.house) || { name: "Independent" }).name : GL.houseDef(f.house).name)}</small>` : ""}</div>`;

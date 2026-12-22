@@ -85,7 +85,7 @@
     },
     on: (e) => ui.figure(e.querySelector("#fig"), GL.F(sel), { span: 225 }),
   };
-  act.slot = (k) => { slot = k; ref(); const e = ui.$(".slotv"); if (e && innerWidth < 821) e.scrollIntoView({ block: "nearest", behavior: "smooth" }); }; act.shopf = (k) => { shopF = typeof k === "string" ? k : ""; ref(); };
+  act.slot = (k) => { slot = k; ref(); const e = ui.$(".slotv"); if (e && GL.ui.box()[0] < 821) e.scrollIntoView({ block: "nearest", behavior: "smooth" }); }; act.shopf = (k) => { shopF = typeof k === "string" ? k : ""; ref(); };
   act.who = (id) => { sel = id; ref(); }; act.on = (id) => { if (X.err(D.equip(GL.F(sel), id))) { GL.Audio.play("clang"); ref(); const e = ui.$(".eq .niche"); if (e) e.classList.add("flash"); } }; act.off = (s) => { if (X.err(D.unequip(GL.F(sel), s))) ref(); };
   act.sell = async (id) => { const it = G_().inv.find((x) => x.id === id); if (it && it.q >= 3 && !(await ui.ask("Sell it?", "Pieces like the " + U.esc(GL.itemName(it)) + " do not turn up twice.", "Sell", "Keep it", "red"))) return; if (X.err(D.sell(id))) { GL.Audio.play("coin"); ref(); } };
   act.buy = (id) => { if (X.err(D.buy(id))) { GL.Audio.play("coin"); ref(); } };

@@ -5,6 +5,8 @@
   ui.$ = $;
   /* ---- icons: single-stroke, drawn for this game ---- */
   const I = {
+    eye: "M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7zM12 9a3 3 0 100 6 3 3 0 000-6z", comb: "M4 5h16v5H4zM5 10v9M8 10v9M11 10v9M14 10v9M17 10v9M19.500 10v9", tunic: "M8 3L3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 01-8 0zM7 16h10", scars: "M5 19L17 4M9 9l5 4M6.500 13l5 4M12 5.500l5 4M17 14c2 2 2 4 0 6",
+    turn: "M4 12a8 5 0 0 1 14-3.4M20 12a8 5 0 0 1-14 3.4M18 4v5h-5M6 20v-5h5",
     sword: "M12 2l2.4 3v10h-4.8V5zM7 15h10M12 15v6M10.4 21.5h3.2", shield: "M12 2.5c3 1.6 5.400 2 8 2 .2 8-2 13.500-8 17-6-3.500-8.200-9-8-17 2.600 0 5-.4 8-2zM12 7v9M8.500 11h7", sica: "M6 21l3-3M8 15l3 3M9.500 16.500C10 11 13 7 19 3c0 6-2 11-7.500 14.500", trident: "M12 22V6M6 3v5c0 3 2.500 4 6 4s6-1 6-4V3M12 2v6M4.800 4.500L6 3l1.200 1.500M16.800 4.500L18 3l1.200 1.500",
     spear: "M4 20L17 7M15 4.500L21 3l-1.500 6-4.500-1.500zM6 13a5 5 0 105 5", twin: "M4 3l12 13M20 3L8 16M13.500 18l4-4M6.500 14l4 4M16.500 17l3 3M7.500 17l-3 3", helm: "M4 13c0-6 3-9.500 8-9.500s8 3.500 8 9.500v7h-5v-6h-6v6H4zM12 3.500V1M9 10.500h6", bed: "M3 18v-9M3 14h18v4M7 14v-3h7a4 4 0 014 3", bowl: "M3 11h18c0 5-3.500 8.500-9 8.500S3 16 3 11zM9 7c-1-1.500 1-2 0-4M14 7c-1-1.500 1-2 0-4",
     heal: "M12 21c-6-4-9-8-9-12a4.700 4.700 0 019-2 4.700 4.700 0 019 2c0 4-3 8-9 12zM12 9v6M9 12h6", drop: "M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z", flame: "M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1.500-3-.5-6 1-10zM8 21.500h8", column: "M5 3h14v3H5zM7 6v12M17 6v12M12 6v12M4 21h16M5.500 18h13", scroll: "M6 4h11v13a3 3 0 003 3H8a3 3 0 01-3-3V6a2 2 0 10-3 0v2h3M9 9h5M9 13h5",
@@ -28,6 +30,19 @@
 
   /* ---- the painted scene with the people standing in it ---- */
   const V = (ui.view = { id: "title", folk: [], spar: null, t: 0, hero: null }); let sc, sx, k = 1, ox = 0, oy = 0, last = 0, prev = null, fade = 0;
+  /* ---- the size of the game. Always the box the page really has: window.innerWidth and innerHeight are late after a turn on iOS,
+     and shrink while the page is zoomed or the keyboard is up. Everything that draws listens for "box". ---- */
+  let bw = 0, bh = 0; const measure = () => { const b = document.body, w = b.clientWidth, h = b.clientHeight; if (!w || !h || (w === bw && h === bh)) return; bw = w; bh = h; GL.emit("box", [w, h]); };
+  ui.box = () => { if (!bw) { bw = document.body.clientWidth || innerWidth; bh = document.body.clientHeight || innerHeight; } return [bw, bh]; };
+  /* a zoomed page would trap the player: the arena takes every touch, so nothing could zoom back out again */
+  const META = "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover";
+  ui.settle = () => { const v = globalThis.visualViewport; if (scrollX || scrollY) scrollTo(0, 0); document.body.scrollTop = 0; if (v && (v.scale > 1.01 || v.scale < 0.99)) { const m = document.querySelector("meta[name=viewport]"); m.content = "width=device-width, initial-scale=1.0001, viewport-fit=cover"; requestAnimationFrame(() => { m.content = META; }); } measure(); };
+  const steady = () => {
+    const stop = (e) => { if (e.cancelable) e.preventDefault(); }; ["gesturestart", "gesturechange", "gestureend", "dblclick"].forEach((n) => document.addEventListener(n, stop, { passive: false }));
+    document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) stop(e); }, { passive: false }); addEventListener("wheel", (e) => { if (e.ctrlKey) stop(e); }, { passive: false });
+    if (globalThis.ResizeObserver) new ResizeObserver(measure).observe(document.body); const later = () => [0, 120, 360, 800].forEach((t) => setTimeout(ui.settle, t)); ["resize", "orientationchange", "pageshow"].forEach((n) => addEventListener(n, later)); if (globalThis.visualViewport) visualViewport.addEventListener("resize", () => { if (!/INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")) ui.settle(); });
+    document.addEventListener("focusout", () => setTimeout(ui.settle, 60));
+  };
   /* touch or keyboard: follows whatever was used last */
   const root = document.documentElement; ui.touch = () => root.classList.contains("touch");
   const mode = (on) => { if (ui.touch() !== on) root.classList.toggle("touch", on); };
@@ -37,17 +52,17 @@
   /* the scene sits on top of the section bar, so nobody's feet are hidden behind it */
   const lift = () => (ui.mode === "game" ? ($("#nav").offsetHeight || 0) : 0);
   const wide = () => !!V.live && V.live.w > 1400;
-  const fit = () => { V.wide = wide(); const d = Math.min(devicePixelRatio || 1, 1.5), w = innerWidth, h = innerHeight, pw = Math.min(w * d, GL.set.q ? 1600 : 960); sc.width = pw; sc.height = (pw * h) / w; const up = (lift() * pw) / w; k = Math.max(sc.width / (V.wide ? 1640 : 1280), (sc.height - up) / 720); V.up = up; oy = sc.height - up - 720 * k; const ss = Math.round(U.clamp(k, 1, GL.set.q ? 1.7 : 1) * 5) / 5; if (Math.abs(ss - GL.Scenes.ss) > 0.15) { GL.Scenes.ss = ss; GL.Scenes.clear(); } if (V.live) V.live.aim(); slide(); V.dirty = 1; place(); };
-  ui.fit = () => { if (sc && Math.abs((lift() * sc.width) / innerWidth - (V.up || 0)) > 2) fit(); };
-  ui.world = (px, py) => { const s = innerWidth / sc.width; return [(px / s - ox) / k, (py / s - oy) / k]; }; ui.span = () => sc.width / k;
-  ui.px = (x, y) => { const s = innerWidth / sc.width; return [(x * k + ox) * s, (y * k + oy) * s, k * s]; };
-  function place() { document.querySelectorAll("#folk [data-x]").forEach((e) => { const [x, y] = ui.px(+e.dataset.x, +e.dataset.y); e.style.left = x - ox * (innerWidth / sc.width) + "px"; e.style.top = y + "px"; }); drag(); }
-  let was = null; function drag() { const w = $("#folk .w"); if (!w) return; const x = ox * (innerWidth / sc.width); if (x !== was || !w.style.transform) { was = x; w.style.transform = `translate3d(${x}px,0,0)`; } }
+  const fit = () => { V.wide = wide(); const d = Math.min(devicePixelRatio || 1, 1.5), [w, h] = ui.box(), pw = Math.min(w * d, GL.set.q ? 1600 : 960); sc.width = pw; sc.height = (pw * h) / w; const up = (lift() * pw) / w; k = Math.max(sc.width / (V.wide ? 1640 : 1280), (sc.height - up) / 720); V.up = up; oy = sc.height - up - 720 * k; const ss = Math.round(U.clamp(k, 1, GL.set.q ? 1.7 : 1) * 5) / 5; if (Math.abs(ss - GL.Scenes.ss) > 0.15) { GL.Scenes.ss = ss; GL.Scenes.clear(); } if (V.live) V.live.aim(); slide(); V.dirty = 1; place(); };
+  ui.fit = () => { if (sc && Math.abs((lift() * sc.width) / ui.box()[0] - (V.up || 0)) > 2) fit(); };
+  ui.world = (px, py) => { const s = ui.box()[0] / sc.width; return [(px / s - ox) / k, (py / s - oy) / k]; }; ui.span = () => sc.width / k;
+  ui.px = (x, y) => { const s = ui.box()[0] / sc.width; return [(x * k + ox) * s, (y * k + oy) * s, k * s]; };
+  function place() { document.querySelectorAll("#folk [data-x]").forEach((e) => { const [x, y] = ui.px(+e.dataset.x, +e.dataset.y); e.style.left = x - ox * (ui.box()[0] / sc.width) + "px"; e.style.top = y + "px"; }); drag(); }
+  let was = null; function drag() { const w = $("#folk .w"); if (!w) return; const x = ox * (ui.box()[0] / sc.width); if (x !== was || !w.style.transform) { was = x; w.style.transform = `translate3d(${x}px,0,0)`; } }
   ui.place = place;
   ui.setScene = (id, folk = [], o = {}) => { if (V.id !== id) { prev = document.createElement("canvas"); prev.width = sc.width / 2; prev.height = sc.height / 2; prev.getContext("2d").drawImage(sc, 0, 0, prev.width, prev.height); fade = 1; } V.id = id; V.folk = folk; V.hero = o.hero || null; V.spar = o.spar || null; V.zoom = o.zoom || 0; V.live = o.live || null; V.dirty = 1; if (V.wide !== wide()) fit(); else ui.fit(); slide(); };
   function person(c, L, x, y, s, t, face) { c.save(); c.translate(x, y); c.fillStyle = "rgba(20,8,2,.34)"; c.beginPath(); c.ellipse(4, 2, 40 * s, 9 * s, 0, 0, 7); c.fill(); c.scale(s * (face || 1), s); GL.Portrait.stand(c, L, t); c.restore(); }
-  function fig(c, f, x, y, s, t, face, st) { const sp = (f._sp && f._k === key(f) ? f._sp : null) || cacheSpec(f), po = GL.Rig.pose({ st: "idle", stance: sp.stance, twin: sp.twin, pole: sp.pole, time: t, seed: 3, t: 0, ...st }); c.save(); c.translate(x, y); c.fillStyle = "rgba(20,8,2,.34)"; c.beginPath(); c.ellipse(4, 3, 44 * s, 9 * s, 0, 0, 7); c.fill(); c.scale(s * face, s); GL.Rig.draw(c, sp, po, { time: t, guard: st && st.guard }); c.restore(); }
-  const specs = new Map(), key = (f) => f.id + f.cls + f.house + JSON.stringify(f.gear) + (f.look ? JSON.stringify(f.look) : ""); function cacheSpec(f) { const q = key(f); if (!specs.has(q)) { if (specs.size > 60) specs.clear(); specs.set(q, GL.Rig.spec(f, 0)); } return specs.get(q); }
+  function fig(c, f, x, y, s, t, face, st) { const sp = (f._sp && f._k === key(f) ? f._sp : null) || cacheSpec(f), po = GL.Rig.pose({ st: "idle", stance: sp.stance, sty: sp.sty, idle: sp.idle, twin: sp.twin, pole: sp.pole, time: t, seed: 3, t: 0, ...st }); c.save(); c.translate(x, y); c.fillStyle = "rgba(20,8,2,.34)"; c.beginPath(); c.ellipse(4, 3, 44 * s, 9 * s, 0, 0, 7); c.fill(); c.scale(s * face, s); GL.Rig.draw(c, sp, po, { time: t, guard: st && st.guard, other: st && st.other }); c.restore(); }
+  const specs = new Map(), key = (f) => f.id + f.cls + f.house + JSON.stringify(f.gear) + (f.look ? JSON.stringify(f.look) : "") + (f.wear ? JSON.stringify(f.wear) : "") + (GL.G ? GL.Style.honours(f) + GL.Style.colours(f).join() : "") + f.lvl; function cacheSpec(f) { const q = key(f); if (!specs.has(q)) { if (specs.size > 60) specs.clear(); specs.set(q, GL.Rig.spec(f, 0)); } return specs.get(q); }
   ui.fig = fig; ui.person = person; ui.specOf = (f) => cacheSpec(f);
   const SW = [{ n: "slash", w: 0.24, a: 0.12, r: 0.36 }, { n: "thrust", w: 0.22, a: 0.1, r: 0.34 }];
   function sparring(c, S, t) { const cyc = 1.5, n = Math.floor(t / cyc), q = t % cyc, a = n % 2, m = SW[n % 3 === 0 ? 1 : 0]; S.forEach((f, i) => { const att = i === a; let st = {}; if (att && q < 0.75) { const sp = cacheSpec(f), pole = sp.pole; st = { st: "attack", mv: pole ? "poke" : m.n, w: m.w, a: m.a, r: m.r, t: q }; } else if (!att && q > 0.1 && q < 0.7) st = { guard: 1, guardK: 1 }; try { fig(c, f, 640 + (i ? 62 : -62) + S.dx, 520, 1.16, t + i * 3, i ? -1 : 1, st); } catch { S.length = 0; } }); }
@@ -80,11 +95,15 @@
   ui.btn = (label, a, o = {}) => `<button class="btn ${o.cls || ""}" data-a="${a}" ${o.no ? `aria-disabled="true" data-no="${U.esc(o.no)}" title="${U.esc(o.no)}"` : o.t ? `title="${U.esc(o.t)}"` : ""}>${o.ic ? GL.icon(o.ic) : ""}<span>${label}</span>${o.sub ? `<small>${o.sub}</small>` : ""}</button>`;
 
   /* ---- input ---- */
-  document.addEventListener("click", (ev) => { GL.Audio.start(); const b = ev.target.closest("[data-a]"); if (!b) return; if (b.dataset.no) return ui.no(b.dataset.no); const [n, ...a] = b.dataset.a.split(":"); if (GL.act[n]) { GL.Audio.play("click"); GL.act[n](...a, b); } });
+  /* One place runs every button. A second tap that lands before the screen has caught up is ignored, except where tapping fast is the point,
+     and an action that fails gives the controls back instead of leaving the game waiting. */
+  const FAST = new Set(["attr", "look", "nope", "sty", "cr"]); let tap = { a: "", t: 0 };
+  ui.run = async (n, a, b) => { try { await GL.act[n](...a, b); } catch (e) { console.error(e); if (!GL.Fight.active()) { ui.busy = 0; ui.talking = 0; ui.drilling = 0; document.body.classList.remove("busy", "talking", "fighting"); $("#curtain").classList.remove("on"); if (ui.mode === "game" && GL.G) { GL.toast("That did not work. Nothing was lost; try again.", "bad"); GL.Flow.refresh(); } } } };
+  document.addEventListener("click", (ev) => { GL.Audio.start(); const b = ev.target.closest("[data-a]"); if (!b || b.disabled) return; const now = performance.now(), key = b.dataset.a, n = key.split(":")[0]; if (!FAST.has(n) && now - tap.t < (tap.a === key ? 380 : 90)) return; tap = { a: key, t: now }; if (b.dataset.no) return ui.no(b.dataset.no); if (GL.act[n]) { GL.Audio.play("click"); ui.run(n, key.split(":").slice(1), b); } else console.error("No action for " + key); });
   document.addEventListener("keydown", (ev) => {
     if (GL.Fight.active() || /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return; const m = ui.topModal();
     if (ev.key === "Escape") { if (m) { if (m.o.close !== false) m.done(""); } else if (ui.panel) GL.act.close(); return; } if (m || ui.talking || ui.mode !== "game" || ui.busy || ev.ctrlKey || ev.metaKey || ev.altKey) return;
     const i = "1234567890".indexOf(ev.key); if (i >= 0) { const s = ui.SECTIONS[i]; if (s) GL.act.sect(s[0]); } else if (ev.key === "e" || ev.key === "E") GL.act.endday();
   });
-  ui.boot = () => { sc = $("#scene"); sx = sc.getContext("2d", { alpha: false }); ui.textures(); fit(); addEventListener("resize", fit); addEventListener("orientationchange", () => setTimeout(() => dispatchEvent(new Event("resize")), 350)); mode(matchMedia("(pointer:coarse)").matches); addEventListener("pointerdown", (e) => mode(e.pointerType === "touch"), true); addEventListener("keydown", (e) => { if (!/INPUT|TEXTAREA/.test(e.target.tagName)) mode(false); }, true); requestAnimationFrame(frame); };
+  ui.boot = () => { sc = $("#scene"); sx = sc.getContext("2d", { alpha: false }); ui.textures(); fit(); GL.on("box", fit); steady(); mode(matchMedia("(pointer:coarse)").matches); addEventListener("pointerdown", (e) => mode(e.pointerType === "touch"), true); addEventListener("keydown", (e) => { if (!/INPUT|TEXTAREA/.test(e.target.tagName)) mode(false); }, true); requestAnimationFrame(frame); };
 })(globalThis.GL);

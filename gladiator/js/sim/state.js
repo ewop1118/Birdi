@@ -31,7 +31,7 @@
     }
     G.titles.pompeii = "murranus"; G.titles.capua = "ferox"; G.titles.rome = "orcus";
     G.me = GL.makeFighter({ id: "me", name: o.name || "Verus", origin: o.origin || "dacia", cls: o.cls || "murmillo", f: o.f ? 1 : 0, age: 22, traits: [], ep: "", gift: 0.1 });
-    Object.assign(G.me, { elo: 1000, house: "corvinus", look: o.look || G.me.look, ap: 2, sp: 1, w: 0, l: 0 });
+    Object.assign(G.me, { elo: 1000, house: "corvinus", look: o.look || G.me.look, ap: 2, sp: 1, w: 0, l: 0, ep: o.nick || "", wear: o.wear || {} }); GL.Style.settle(G.me); G.cos = {};
     const c = GL.CLASSES[G.me.cls];
     G.me.gear = { weapon: GL.makeItem(c.weapons[0], 0), off: GL.makeItem(c.off[0], 0), head: GL.makeItem(c.heads[0], 0), arm: null, legs: GL.makeItem("fascia", 0), charm: null };
     if (!c.legs.includes("fascia")) G.me.gear.legs = null;
@@ -67,7 +67,7 @@
     import: (t) => { const g = JSON.parse(t); if (!g || !g.me || !g.fighters || !g.houses) throw new Error("Not a Gladiator save"); GL.G = migrate(g); GL.rng.set(g.rs || 1); },
   };
   /* later versions add their upgrades here, one step per version */
-  function migrate(g) { g.v = GL.VERSION; return g; }
+  function migrate(g) { g.v = GL.VERSION; g.cos = g.cos || {}; GL.Style.settle(g.me); return g; }
   const SK = "gladiator-settings-v1";
   GL.set = { sfx: 0.7, music: 0.4, blood: 1, shake: 1, q: 1, hints: 1 };
   try { Object.assign(GL.set, JSON.parse(store().getItem(SK) || "{}")); } catch { /* defaults */ }
