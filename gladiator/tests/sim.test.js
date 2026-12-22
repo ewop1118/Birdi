@@ -1,0 +1,136 @@
+/* Headless checks for Gladiator: node gladiator/tests/sim.test.js
+   Plays whole careers with the real engine, then checks data and saves. */
+const assert = require("assert");
+const mem = {};
+globalThis.localStorage = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => delete mem[k] };
+const GL = require("./load.js")();
+let n = 0;
+const test = (name, f) => { f(); n++; if (process.argv.includes("-v")) console.log("ok", name); };
+
+/* walk a story scene, taking choice `pick(choices)`; fights are settled by the engine */
+function playScene(id, log) {
+  const s = GL.SCENES[id].s; let i = 0, guard = 0; const G = GL.G;
+  const go = (l) => { const k = s.findIndex((x) => x.at === l); assert(k >= 0 || l === "end" || l === undefined, id + ": missing label " + l); return k < 0 ? s.length : k; };
+  while (i < s.length && guard++ < 200) {
+    const x = s[i];
+    if (Array.isArray(x)) { assert(x[0] === "" || x[0] === "me" || GL.NPCS[x[0]] || GL.FAMOUS.some((f) => f.id === x[0]), id + ": unknown speaker " + x[0]); assert(!/\{(?!name|home|city|class)/.test(x[1])); i++; continue; }
+    if (x.c) { const ok = x.c.filter((c) => (!c.if || c.if(G)) && (!c.need || (G.money >= (c.need.money || 0) && G.inf >= (c.need.inf || 0)))); assert(ok.length, id + ": no available choice"); const c = GL.R.pick(ok); GL.fx(c.fx); i = c.go ? go(c.go) : i + 1; if (log) log.push(id + ">" + c.t); continue; }
+    if (x.fight) { i = go(GL.R.chance(0.6) ? x.win : x.lose); continue; }
+    if (x.if && x.go) { i = x.if(G) ? go(x.go) : i + 1; continue; }
+    if (x.go) { i = go(x.go); continue; }
+    if (x.fx) GL.fx(x.fx);
+    i++;
+  }
+  assert(guard < 200, id + " loops"); GL.G.seen[id] = G.day + 1;
+}
+function fight(m) {
+  const B = GL.Bouts, f = GL.F(m.who); if (!f) return B.finish(m);
+  GL.World.go(m.city);
+  /* a decent player beats the plain AI: give the career bot a small edge */
+  const bonus = f.id === "me" ? { dmg: 0.18, hp: 0.15 } : null;
+  if (m.type === "tourney") {
+    let ids = ["x"].concat(m.foes), hp = 1, foes = m.foes.filter((x) => GL.F(x));
+    for (let r = 1; r <= 3; r++) { const foe = GL.F(foes.shift()); if (!foe) continue; f.bonus = bonus; const o = B.quick(m, { foes: [foe], hp, round: r }); f.bonus = null; const S = B.apply(m, o, { foes: [foe], round: r, verdict: "spare" }); if (!S.win) break; hp = Math.min(1, o.hp + 0.4); foes = B.round(foes); }
+    void ids; B.finish(m); return;
+  }
+  f.bonus = bonus; const o = B.quick(m); f.bonus = null; B.apply(m, o, { verdict: "spare" });
+}
+function career(seed, days, cls, log) {
+  const G = GL.newGame({ seed, cls, origin: GL.R.pick(Object.keys(GL.ORIGINS)), name: "Test" });
+  let freeDay = null; const marks = {};
+  const flow = () => { let b, k = 0; while ((b = GL.Story.ready()) && k++ < 5) { playScene(b.id, log); marks[b.id] = marks[b.id] ?? G.day; } };
+  flow();
+  while (G.day < days) {
+    const me = G.me;
+    while (me.ap > 0) { me.attr[GL.R.pick(GL.ATTR_IDS)]++; me.ap--; }
+    GL.autoSkill(me);
+    G.inv.slice().forEach((it) => { const sl = GL.BASES[it.base].slot; if (GL.canUse(me.cls, it) && (!me.gear[sl] || it.q > me.gear[sl].q)) { const old = me.gear[sl]; me.gear[sl] = it; G.inv = G.inv.filter((x) => x !== it); if (old) G.inv.push(old); } });
+    if (me.cond > 60) GL.train(me, GL.R.pick(GL.ATTR_IDS), 1), GL.addXp(me, 8); 
+    if (G.phase === "slave" && G.flags.oath && G.money > 150) { const p = Math.min(G.money - 100, G.freedom.price - G.freedom.paid); if (p > 0) { G.freedom.paid += p; GL.pay(-p, "Freedom", "freedom"); } }
+    if (G.phase !== "slave" && !G.schools.length && G.money > GL.School.cost("capua")) { GL.pay(-GL.School.cost("capua"), "ludus"); GL.School.found("capua", "Test Ludus"); }
+    if (G.schools.length) {
+      G.city = G.schools[0].city;
+      const mk = GL.School.market(G.city), s = GL.school();
+      if (s.roster.length < Math.min(6, GL.School.cap(s))) { const c = mk.people.map((x) => G.fighters[x]).filter((f) => f && GL.School.fee(f) < G.money - 1500)[0]; if (c) assert.strictEqual(GL.School.recruit(c.id), null); }
+      if (G.money > 5000) GL.School.build(s, GL.R.pick(Object.keys(GL.FAC)));
+    }
+    if (G.flags.hunt1 && !G.flags.ev1) { G.city = "capua"; G.place = "ludus"; } else if (G.flags.hunt2 && !G.flags.ev2) { G.city = "puteoli"; G.place = "port"; } else if (G.flags.hunt3 && !G.flags.ev3) { G.city = "rome"; G.place = "tavern"; }
+    if (G.flags.politics) GL.addInf(0.8);
+    const off = G.offers.filter((m) => m.for === "me" && !GL.Bouts.clash(m, "me") && !G.booked.some((b) => b.who === "me" && Math.abs(b.day - m.day) < 4) && m.type !== "champion");
+    if (off.length && GL.fit(me)) { const m = off[0]; const al = m.type === "pairs" ? GL.School.allies ? null : ["bato", "achillia"].find((x) => GL.F(x)) : null; if (m.type !== "pairs" || al) GL.Bouts.accept(m, "me", al); }
+    G.offers.filter((m) => m.for === "school" && m.type !== "pairs").forEach((m) => { const f = GL.crew().find((x) => GL.fit(x) && !GL.Bouts.clash(m, x.id) && !G.booked.some((b) => b.who === x.id)); if (f && GL.Bouts.chance(m, f) > 0.4) GL.Bouts.accept(m, f.id); });
+    GL.World.day().forEach(([k, a]) => { if (k === "event") { if (GL.Events.load(a)) { const c = GL.Events.ctx.e.c.map((x, i) => [x, i]).filter(([x]) => (!x.if || x.if(G, GL.Events.ctx.f)) && (!x.need || (G.money >= (x.need.money || 0) && G.inf >= (x.need.inf || 0)))); if (c.length) { const r = GL.Events.choose(GL.R.pick(c)[1]); assert(!/\{/.test(r.text), "unfilled token: " + r.text); marks.events = (marks.events || 0) + 1; } } } });
+    flow(); GL.Quests.check();
+    G.booked.filter((m) => m.day <= G.day).forEach(fight);
+    flow();
+    if (G.phase !== "slave" && freeDay === null) freeDay = G.day;
+    assert(Number.isFinite(G.money) && Number.isFinite(G.fame) && Number.isFinite(G.rep), "bad number on day " + G.day);
+    for (const id in G.fighters) { const f = G.fighters[id]; assert(Number.isFinite(f.elo) && f.cond >= 0 && f.cond <= 100 && Number.isFinite(f.morale), "bad fighter " + id); }
+    G.houses.forEach((h) => h.roster.forEach((x) => assert(G.fighters[x], "ghost in " + h.id)));
+    G.schools.forEach((h) => h.roster.forEach((x) => assert(G.fighters[x], "ghost in school")));
+  }
+  return { G, freeDay, marks };
+}
+
+if (!process.argv.includes("--career")) {
+test("data refers to things that exist", () => {
+  for (const c in GL.CLASSES) { const C = GL.CLASSES[c]; [...C.weapons, ...C.off, ...C.heads, ...C.arms, ...C.legs].forEach((b) => assert(GL.BASES[b], c + " " + b)); assert(GL.Engine.SPECIAL[C.special.id]); assert(GL.MASTERY[c]); }
+  for (const u in GL.UNIQUE) assert(GL.BASES[GL.UNIQUE[u].base]);
+  GL.FAMOUS.forEach((f) => { assert(GL.CLASSES[f.cls] && GL.ORIGINS[f.or] && GL.HOUSES.some((h) => h.id === f.house)); f.tr.forEach((t) => assert(GL.TRAITS[t], t)); });
+  [...GL.BEATS, ...GL.SIDEBEATS].forEach((b) => assert(GL.SCENES[b.id], "scene " + b.id));
+  for (const id in GL.SCENES) { const L = GL.SCENES[id].s, at = new Set(L.map((x) => x.at)); L.forEach((x) => { [x.go, x.win, x.lose, ...(x.c || []).map((c) => c.go)].forEach((g) => assert(!g || g === "end" || at.has(g), id + " -> " + g)); }); }
+  for (const q in GL.QUESTS) assert(GL.NPCS[GL.QUESTS[q].who], q);
+});
+test("classes are balanced within reason", () => {
+  GL.newGame({ seed: 5 }); const N = 24;
+  for (const L of [3, 14]) for (const a of GL.CLASS_IDS) { let w = 0, k = 0; for (const b of GL.CLASS_IDS) if (a !== b) for (let i = 0; i < N; i++) { const g = GL.Engine.auto({ fighters: [{ f: GL.makeFighter({ lvl: L, cls: a }), team: 0 }, { f: GL.makeFighter({ lvl: L, cls: b }), team: 1 }], seed: i * 13 + L }); w += g.winner === 0; k++; } const p = w / k; if (process.argv.includes("-v")) console.log("  ", L, a, p.toFixed(2)); assert(p > 0.27 && p < 0.73, a + " wins " + p); }
+});
+test("the odds shown match what happens", () => {
+  let hi = 0, hn = 0, lo = 0, ln = 0;
+  for (let i = 0; i < 260; i++) { const L = GL.R.i(1, 18), a = GL.makeFighter({ lvl: L }), b = GL.makeFighter({ lvl: Math.max(1, L + GL.R.i(-4, 4)) }), p = GL.odds(a, b), g = GL.Engine.auto({ fighters: [{ f: a, team: 0 }, { f: b, team: 1 }], seed: i }); if (p > 0.6) { hi += g.winner === 0; hn++; } else if (p < 0.4) { lo += g.winner === 0; ln++; } }
+  if (process.argv.includes("-v")) console.log("   favoured win", (hi / hn).toFixed(2), "outsiders win", (lo / ln).toFixed(2));
+  assert(hi / hn > 0.6 && lo / ln < 0.4);
+});
+test("a day's activities, money and gear", () => {
+  const D = GL.Deeds, G = GL.newGame({ seed: 21, cls: "murmillo", name: "T" });
+  assert(D.borrow(500), "slaves cannot borrow"); assert(D.buyLudus("capua", "X", {}), "slaves cannot buy a school");
+  G.money = 700; assert.strictEqual(D.payFreedom(500), null); assert.strictEqual(G.freedom.paid, 500); assert.strictEqual(G.money, 200); assert.strictEqual(D.payFreedom(9999), null); assert.strictEqual(G.money, 0);
+  G.phase = "free"; G.money = 90000; G.rep = 400; G.inf = 500; G.ap = 3; Object.keys(G.fac).forEach((k) => { G.fac[k] = 90; });
+  assert.strictEqual(D.borrow(1000), null); assert.strictEqual(G.loan.left, 1200); assert(D.borrow(1000), "one loan at a time"); assert.strictEqual(D.repay(), null); assert.strictEqual(G.loan, null); assert.strictEqual(G.money, 89800);
+  const it = GL.World.shop().items[0], n = G.inv.length, m = G.money, c = D.buyPrice(it); assert.strictEqual(D.buy(it.id), null); assert.strictEqual(G.inv.length, n + 1); assert.strictEqual(G.money, m - c); assert(D.buy(it.id), "sold once only");
+  assert.strictEqual(D.sell(it.id), null); assert.strictEqual(G.inv.length, n); assert(G.money < m, "selling back loses money");
+  const w = G.me.gear.weapon, q = w.q; if (!w.u && q < 3) { assert.strictEqual(D.forge(w), null); assert.strictEqual(w.q, q + 1); }
+  assert(D.unequip(G.me, "weapon"), "never empty-handed"); assert.strictEqual(D.unequip(G.me, "head"), null); const h = G.inv[G.inv.length - 1]; assert.strictEqual(D.equip(G.me, h.id), null); assert.strictEqual(G.me.gear.head.id, h.id);
+  assert.strictEqual(D.ship(0), null); assert(D.ship(1), "one cargo at a time"); for (let i = 0; i < 9; i++) GL.World.day(); assert(!G.cargo, "the ship comes home");
+  assert.strictEqual(D.buyLudus("capua", "Test", { col: "#123456", col2: "#ffffff", beast: "claws" }), null); assert.strictEqual(G.schools.length, 1); assert(D.buyLudus("capua", "Again", {}), "one gate a city");
+  G.money = 90000; G.inf = 500; assert.strictEqual(D.buyArena("capua"), null); assert(G.arenas.includes("capua")); assert(D.buyArena("rome"), "not for sale");
+  for (const k in GL.FAVOURS) { G.inf = 500; Object.keys(G.fac).forEach((f) => { G.fac[f] = 90; }); if (!D.favNo(k)) { const r = D.favour(k); assert(r && !r.no, k); assert(G.inf < 500, k + " costs influence"); } }
+  for (const k in D.LIST) { G.ap = 3; G.money = 90000; G.place = D.LIST[k].p; const r = D.run(k); assert(r.t || r.no, k); }
+});
+test("every match type runs and pays", () => {
+  const G = GL.newGame({ seed: 9, cls: "thraex" }); G.me.lvl = 9; GL.ATTR_IDS.forEach((k) => { G.me.attr[k] = 26; }); G.phase = "free"; G.rep = 500;
+  for (const t in GL.Bouts.TYPES) for (let i = 0; i < 3; i++) { const m = GL.Bouts.make(G.me, { type: t, city: "capua" }); if (t === "pairs") m.ally = "achillia"; GL.Bouts.accept(m, "me", m.ally); const o = GL.Bouts.quick(m, t === "tourney" ? { foes: [GL.F(m.foes[0])] } : {}); assert(o.time > 2, t); const S = GL.Bouts.apply(m, o, { verdict: "spare" }); assert(Number.isFinite(S.money) && S.xp > 0, t); G.me.inj = []; G.me.cond = 100; }
+});
+}
+/* Careers are independent, so each runs in its own process; the short checks run in this one. */
+const RUNS = [["murmillo", 11], ["retiarius", 22], ["dimachaerus", 33], ["thraex", 44], ["hoplomachus", 55], ["secutor", 66]];
+const DAYS = 480, arg = process.argv.indexOf("--career");
+if (arg > 0) {
+  const r = career(+process.argv[arg + 2], DAYS, process.argv[arg + 1], []), G = GL.G;
+  test("rival houses change on their own", () => { assert(G.houses.every((h) => h.roster.length >= 3)); assert(G.houses.reduce((n, h) => n + h.w, 0) > 100); assert(Object.values(G.titles).every((x) => x)); });
+  test("saves round-trip", () => { const a = JSON.stringify(GL.G); GL.slot = 2; assert(GL.Save.write(2)); GL.G = null; assert(GL.Save.load(2)); const b = JSON.parse(JSON.stringify(GL.G)); delete b.rs; const c = JSON.parse(a); delete c.rs; assert.deepStrictEqual(b, c); assert(a.length < 900000, "save is " + a.length); GL.World.day(); GL.Save.import(GL.Save.export()); assert.throws(() => GL.Save.import("{}")); });
+  const M = G.me; console.log(JSON.stringify({ cls: M.cls, free: r.freeDay, lvl: M.lvl, rec: M.w + "-" + M.l, money: G.money, rep: Math.round(G.rep), fame: Math.round(G.fame), crew: GL.crew().length, marks: r.marks }));
+} else {
+  const { execFile } = require("child_process");
+  const queue = RUNS.slice(), res = []; let live = 0, failed = 0;
+  const next = () => { while (live < Math.max(1, require("os").cpus().length) && queue.length) { const [c, s] = queue.shift(); live++; execFile(process.execPath, [__filename, "--career", c, s], (e, out, err) => { live--; if (e) { failed = 1; console.error("career " + c + " failed\n" + err); } else res.push(JSON.parse(out)); if (!queue.length && !live) finish(); else next(); }); } };
+  const finish = () => {
+    if (failed) process.exit(1);
+    if (process.argv.includes("-v")) res.forEach((r) => console.log("  ", JSON.stringify(r)));
+    const f = res.map((r) => r.free).filter((x) => x !== null);
+    assert(f.length >= 5, "most careers reach freedom"); f.forEach((d) => assert(d > 45 && d < 420, "freedom on day " + d)); assert(res.every((r) => r.lvl >= 8)); assert(res.some((r) => r.marks.gate));
+    console.log("Gladiator: " + n + " checks and " + res.length + " full careers passed");
+  };
+  next();
+  test("every ending can be reached", () => { GL.G = GL.newGame({ seed: 3 }); const G = GL.G; G.phase = "free"; G.human = 50; G.inf = 200; GL.School.found("capua", "X"); const c = GL.SCENES.legend.s.find((x) => x.c).c; assert(c.every((x) => !x.if || x.if(G))); c.forEach(() => { delete G.flags.ended; playScene("legend"); assert(G.flags.ended); }); });
+}

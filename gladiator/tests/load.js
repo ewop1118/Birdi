@@ -1,0 +1,6 @@
+/* Loads the game's non-visual scripts into Node, in the order index.html uses. */
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const root = path.join(__dirname, "..");
+const ORDER = ["core/util", "data/gear", "data/skills", "data/world", "data/people", "combat/stats", "combat/ai", "combat/engine", "sim/fighters", "sim/state", "sim/bouts", "sim/school", "sim/world", "sim/deeds", "data/story", "data/events"];
+module.exports = () => { ORDER.forEach((f) => vm.runInThisContext(fs.readFileSync(path.join(root, "js", f + ".js"), "utf8"), { filename: f + ".js" })); return globalThis.GL; };
+module.exports.ORDER = ORDER;

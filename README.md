@@ -39,6 +39,8 @@ If the address changes, update the 4 `og:`/`twitter:` URLs near the top of `inde
 
 `kingdom/` holds **Sovereign**, a 3D medieval kingdom sandbox (three.js, ES modules, no build step): rule a realm, build cities, raise armies, fight battles in person, besiege castles, sail invasion fleets and deal with rival AI kingdoms. It is served at https://ewop1118.github.io/Birdi/kingdom/ and keeps its own saves. See [kingdom/README.md](kingdom/README.md).
 
+`gladiator/` holds **Gladiator: Rise of the Arena**, a Roman career game drawn on canvas: start as a slave in Capua, fight in real time, buy your freedom, then run schools, politics and games across the empire. It is served at https://ewop1118.github.io/Birdi/gladiator/ and keeps its own saves. See [gladiator/README.md](gladiator/README.md).
+
 ## Project structure
 
 ```
