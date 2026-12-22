@@ -524,29 +524,130 @@ export function registerEvents(list) { for (const e of list) { if (!BYID[e.id]) 
 /* An event's options may depend on its context (a function of ctx) or be a fixed list. */
 export const eventOptions = (e, ctx) => (typeof e.options === "function" ? e.options(ctx) : e.options);
 
-/* Called daily: queue at most one event; returns the pending event (or null). */
+/* ---------------- The event director ----------------
+   Events come in three weights. Minor ones are news: a line in the chronicle and, if they touch the
+   realm, a small notice, never a pop-up. Important ones ask for a decision. Major ones are rare and can
+   turn the reign. The director spaces the decisions out with a random gap in game days (and, when a
+   person is watching, a minimum of real time too), sometimes lets two or three come close together,
+   keeps the same event and the same kind of event from coming back too soon, waits while you are in a
+   battle or a city, and lets a decision send a sequel months or years later. */
+export const TIERS = { minor: 0, important: 1, major: 2 };
+const MAJOR = new Set(["plague", "faction_ultimatum", "famine", "comet"]);
+// answers to things that are happening now: they skip the pacing
+const URGENT = new Set(["ally_call", "caravan_attacked"]);
+export const tierOf = (e) => e.tier || (MAJOR.has(e.id) ? "major" : "important");
+const COOLDOWN = { important: 720, major: 1440 };
+/* the look of an event's pop-up, from its category */
+export function styleOf(e) {
+  const c = e.cat || "";
+  if (/Military|War|Intelligence/.test(c)) return "military";
+  if (/Naval/.test(c)) return "naval";
+  if (/Economy|Trade/.test(c)) return "economic";
+  if (/Politics|Succession|Audience|Family|Diplomacy|Realm|Court/.test(c)) return "royal";
+  if (/On the Road/.test(c)) return "road";
+  return "civic";
+}
+/** schedule a sequel: event id fires about `days` from now with ctx (note shows under Unresolved) */
+export function followUp(id, days, ctx = {}, note = null, urgent = false) {
+  const ev = G.s.events;
+  (ev.chains = ev.chains || []).push({ id, day: G.s.day + Math.max(1, Math.round(days)), ctx, note, urgent, from: G.s.day });
+}
+/** real-time pacing: set by the app while a person plays (absent in tests and soaks) */
+function realGap(ms) { return G.realNow == null || G.realNow - (G.lastPopupReal ?? -1e12) >= ms; }
+function gapDays(tier) {
+  const r = G.rng.next();
+  // now and then developments come thick and fast; otherwise a quiet stretch to build and fight in
+  if (tier !== "major" && r < 0.12) return 5 + Math.floor(G.rng.next() * 8);
+  return tier === "major" ? 90 + Math.floor(G.rng.next() * 60) : 40 + Math.floor(G.rng.next() * 70);
+}
+function choose(e, ctx) { return { id: e.id, ctx, tier: tierOf(e), day: G.s.day }; }
+/* Called daily: brings at most one decision forward (the game waits while one is open). */
 export function rollEvents() {
   const s = G.s, ev = s.events;
-  ev.queue = ev.queue || [];
+  ev.queue = ev.queue || []; ev.chains = ev.chains || []; ev.hist = ev.hist || [];
+  if (ev.next == null) ev.next = 25 + Math.floor(G.rng.next() * 25);
+  if (ev.nextMajor == null) ev.nextMajor = 300 + Math.floor(G.rng.next() * 240);
+  rollNews();
   if (ev.pending.length) return;
+  // your own doings (a meeting on the road) come at once
   if (ev.forced) { ev.pending.push(ev.forced); ev.forced = null; return; }
   for (const call of s.allyCalls || []) ev.queue.push({ id: "ally_call", ctx: call });
   s.allyCalls = [];
-  if (ev.queue.length) { ev.pending.push(ev.queue.shift()); return; }
-  if (s.day < 20 || !G.rng.chance(1 / 16)) return;
+  for (const q of ev.queue) if (q.qday == null) q.qday = s.day;
+  // envoys do not wait for ever: an offer left four months unanswered lapses
+  ev.queue = ev.queue.filter((q) => URGENT.has(q.id) || s.day - q.qday < 120);
+  // the same court does not send the same embassy twice while the first still waits
+  const seenQ = new Set();
+  ev.queue = ev.queue.filter((q) => { const key = q.id + ":" + (q.ctx && (q.ctx.kid ?? q.ctx.from ?? "")); if (seenQ.has(key)) return false; seenQ.add(key); return true; });
+  if (G.uiBusy) return;
+  const urgent = ev.queue.findIndex((q) => URGENT.has(q.id));
+  if (urgent >= 0) { ev.pending.push(ev.queue.splice(urgent, 1)[0]); return; }
+  const since = s.day - (ev.lastDay ?? -1e9);
+  // sequels of earlier decisions take precedence over chance
+  const due = ev.chains.findIndex((c) => c.day <= s.day && (c.urgent || (since >= 12 && realGap(12000))));
+  if (due >= 0) {
+    const c = ev.chains.splice(due, 1)[0], e = BYID[c.id];
+    let ok = true;
+    if (e && e.still) { try { ok = !!e.still(c.ctx); } catch { ok = false; } }
+    if (e && ok) { ev.pending.push({ id: c.id, ctx: c.ctx, tier: tierOf(e), day: s.day, chain: true }); ev.lastDay = s.day; ev.next = Math.max(ev.next, s.day + 15); }
+    return;
+  }
+  // envoys from other courts: answered in their turn, a little sooner than chance would bring them
+  if (ev.queue.length && since >= 20 && realGap(15000)) { ev.pending.push(ev.queue.shift()); ev.lastDay = s.day; ev.next = Math.max(ev.next, s.day + 12); return; }
+  if (s.day < ev.next || !realGap(22000) || !G.rng.chance(1 / 6)) return;
+  const recent = ev.hist.slice(-3).map((x) => x.cat);
+  const lastIds = new Set(ev.hist.slice(-8).map((x) => x.id));
   const elig = [];
   for (const e of EVENTS) {
     if (e.forced) continue;
-    if (ev.last[e.id] && s.day - ev.last[e.id] < 300) continue;
+    const tier = tierOf(e);
+    if (tier === "minor") continue;
+    if (tier === "major" && s.day < ev.nextMajor) continue;
+    if (lastIds.has(e.id)) continue;
+    if (ev.last[e.id] != null && s.day - ev.last[e.id] < (e.cooldown || COOLDOWN[tier])) continue;
     let ctx;
     try { ctx = e.when(); } catch { ctx = null; }
-    if (ctx) elig.push({ e, ctx });
+    if (!ctx) continue;
+    let w = e.weight || 2;
+    // the same kind of trouble twice running is less likely; three times, very unlikely
+    const same = recent.filter((c) => c === styleOf(e)).length;
+    w *= same === 0 ? 1 : same === 1 ? 0.35 : 0.1;
+    if (tier === "major") w *= 1.5; // when a great matter is ripe it tends to come
+    elig.push({ e, ctx, w });
+  }
+  if (!elig.length) { ev.next = s.day + 8; return; }
+  let r = G.rng.next() * elig.reduce((a, x) => a + x.w, 0), pickd = elig[0];
+  for (const x of elig) { r -= x.w; if (r <= 0) { pickd = x; break; } }
+  const { e, ctx } = pickd, tier = tierOf(e);
+  ev.last[e.id] = s.day;
+  ev.lastDay = s.day;
+  ev.next = s.day + gapDays(tier);
+  if (tier === "major") ev.nextMajor = s.day + 360 + Math.floor(G.rng.next() * 360);
+  ev.pending.push(choose(e, ctx));
+}
+/* ---------------- Minor events: the news ---------------- */
+const NEWS = [];
+/** news items: {id, cat, when() → ctx|null, text(ctx), mine?(ctx) → touches the player's realm, weight?} */
+export function registerNews(list) { NEWS.push(...list); }
+function rollNews() {
+  const s = G.s, ev = s.events;
+  ev.newsLast = ev.newsLast || {};
+  if (s.day - (ev.newsDay ?? -1e9) < 4 || !G.rng.chance(1 / 5)) return;
+  const elig = [];
+  for (const n of NEWS) {
+    if (ev.newsLast[n.id] != null && s.day - ev.newsLast[n.id] < (n.cooldown || 200)) continue;
+    let ctx; try { ctx = n.when(); } catch { ctx = null; }
+    if (ctx) elig.push({ n, ctx });
   }
   if (!elig.length) return;
-  const { e, ctx } = G.rng.pick(elig);
-  ev.last[e.id] = s.day;
-  ev.pending.push({ id: e.id, ctx });
+  const { n, ctx } = G.rng.pick(elig);
+  ev.newsLast[n.id] = s.day; ev.newsDay = s.day;
+  let text; try { text = n.text(ctx); } catch { return; }
+  let ours; try { ours = n.mine ? !!n.mine(ctx) : false; } catch { ours = false; }
+  chron(text, "news", ours ? [s.player.kid] : (ctx.kids || []), n.cat);
 }
+/** the text of a pending event, as shown (kept with the decision for the news history) */
+export function eventText(p) { const e = BYID[p.id]; try { return e.text(p.ctx); } catch { return ""; } }
 export function resolveEvent(optIndex) {
   const s = G.s;
   const p = s.events.pending.shift();
@@ -554,8 +655,12 @@ export function resolveEvent(optIndex) {
   const e = BYID[p.id];
   const o = eventOptions(e, p.ctx)[optIndex];
   if (!o || (o.ok && !o.ok(p.ctx))) { s.events.pending.unshift(p); return "You can't choose that."; }
+  const text = eventText(p), title = typeof e.title === "function" ? e.title(p.ctx) : e.title;
   const out = o.fx(p.ctx);
-  if (out) chron(`${typeof e.title === "function" ? e.title(p.ctx) : e.title}: ${o.t}. ${out}`, "event", [s.player.kid]);
+  if (out) chron(`${title}: ${o.t}. ${out}`, "event", [s.player.kid], e.cat);
+  const H = (s.events.hist = s.events.hist || []);
+  H.push({ day: s.day, id: e.id, title, cat: styleOf(e), tier: p.tier || tierOf(e), text, choice: o.t, out: out || "" });
+  if (H.length > 150) H.splice(0, H.length - 150);
   emit("realm");
   return out;
 }

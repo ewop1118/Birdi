@@ -7,7 +7,8 @@ import { sfx } from "../core/audio.js";
 import { realmStock, balance } from "../sim/economy.js";
 import { armySize, orderMove, avgMorale, estimate, UNIT_ICON, nearName } from "../sim/military.js";
 import { fleetSize, orderSail, landError, embarkError, capacity, loaded } from "../sim/naval.js";
-import { eventDef, resolveEvent, eventOptions } from "../sim/events.js";
+import { eventDef, resolveEvent, eventOptions, styleOf, tierOf } from "../sim/events.js";
+import { sceneSVG, SCENE_LABEL } from "./eventscene.js";
 import { resolvePendingBattle } from "../sim/sim.js";
 import { battleOdds, APPROACHES, parley, parleyChance, bribeCost } from "../sim/warcommand.js";
 import { siegeOf, FATES, decideFate } from "../sim/siege.js";
@@ -123,7 +124,7 @@ export class Hud {
     if (!this.modalOpen) {
       if (s.pendingBattle) this.battlePrompt();
       else if (s.pendingFate) this.fatePrompt();
-      else if (s.events.pending.length) this.showEvent();
+      else if (s.events.pending.length && !this.eventPeek) this.showEvent();
       else if (s.gameOver && !this._goShown) this.gameOver();
     }
     // the selection may have died
@@ -320,20 +321,35 @@ export class Hud {
     this.modalOpen = true;
     let text;
     try { text = e.text(p.ctx); } catch (err) { console.error(err); G.s.events.pending.shift(); this.modalOpen = false; return; }
-    const m = modal(h("div", {},
-      h("div.event-cat", {}, e.cat),
-      h("div.event-head", {}, h("div.event-art", {}, (typeof e.icon === "function" ? e.icon(p.ctx) : e.icon) || "📜"), whoPortrait(e, p.ctx)),
+    const style = styleOf(e), tier = tierOf(e), k = PK();
+    const title = typeof e.title === "function" ? e.title(p.ctx) : e.title;
+    const safe = (f) => { try { return f ? f(p.ctx) : null; } catch { return null; } };
+    const facts = safe(e.info), looks = safe(e.inspect) || [];
+    // look before deciding: the pop-up steps aside (time stays stopped) and a banner brings it back
+    const look = (l) => {
+      this.eventPeek = true; m.close();
+      const back = h("button.event-return", { type: "button", onclick: () => { back.remove(); this.eventPeek = false; if (this.app.cityView) this.app.cityView.exit(); } }, `↩ Return to the decision: ${title}`);
+      document.body.appendChild(back);
+      if (l.city != null) this.app.enterCity(l.city); else this.focus(l);
+    };
+    const m = modal(h("div.event-body", {},
+      h("div.event-scene", { html: sceneSVG(style, p.id + ":" + p.day, k.color, k.color2) },
+        h("div.event-ribbon.t-" + tier, {}, tier === "major" ? "✦ A Great Matter ✦" : SCENE_LABEL[style]),
+        h("div.event-head", {}, h("div.event-art", {}, (typeof e.icon === "function" ? e.icon(p.ctx) : e.icon) || "📜"), whoPortrait(e, p.ctx))),
+      h("div.event-cat", {}, e.cat + (p.chain ? " · a consequence of an earlier decision" : "")),
       h("div.event-text", {}, text),
+      facts && facts.length ? h("div.event-facts", {}, facts.map(([l, v]) => h("div", {}, h("span", {}, l), h("b", {}, String(v))))) : null,
+      looks.length ? h("div.event-look", {}, looks.map((l) => btn("🔍 " + l.t, () => look(l), { cls: "small", tip: "Look first: the decision waits, and time stays stopped" }))) : null,
       h("div.event-opts", {}, eventOptions(e, p.ctx).map((o, i) => {
         const allowed = !o.ok || o.ok(p.ctx);
-        const b = h("button.opt", { type: "button", disabled: !allowed, onclick: () => {
+        return h("button.opt", { type: "button", disabled: !allowed, style: { animationDelay: 0.08 + i * 0.05 + "s" }, onclick: () => {
           const out = resolveEvent(i);
+          G.lastPopupReal = performance.now();
           m.close();
           if (out) toast(out, "info");
           this.refresh();
         } }, o.t, o.tip ? h("small", {}, o.tip) : null);
-        return b;
-      }))), { title: typeof e.title === "function" ? e.title(p.ctx) : e.title, close: false, onclose: () => { this.modalOpen = false; } });
+      }))), { title, close: false, cls: `event-modal ev-${style} tier-${tier}`, onclose: () => { this.modalOpen = false; } });
   }
   battlePrompt() {
     const s = G.s, p = s.pendingBattle;

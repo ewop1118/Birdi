@@ -39,6 +39,25 @@ export function refreshPanel() { if (current && panel && document.body.contains(
 function markSide() { for (const b of document.querySelectorAll(".sbtn")) b.classList.toggle("on", b.dataset.p === current); }
 
 const TITLES = { realm: "The Realm", court: "The Court", economy: "Treasury & Trade", military: "The Army", navy: "The Navy", diplomacy: "Diplomacy", war: "War Room", chronicle: "The Chronicle", journal: "Journal" };
+/* the news of the realm and the world, the decisions you have taken, and the matters still open */
+const NEWS_CATS = [["all", "All"], ["Politics", "Political"], ["Military", "Military"], ["Economy", "Economic"], ["Naval", "Naval"], ["World", "Foreign"], ["People", "People"]];
+const STYLE_CAT = { royal: "Politics", military: "Military", economic: "Economy", naval: "Naval", road: "People", civic: "People" };
+function newsTab(el) {
+  const ev = G.s.events, cat = sub.newsCat || "all";
+  // matters still open: sequels you know are coming, and envoys waiting to be heard
+  const open = (ev.chains || []).filter((c) => c.note).map((c) => h("div.ce.open", {}, h("span.cd", {}, "⏳"), c.note));
+  for (const q of ev.queue || []) { const k = q.ctx && K(q.ctx.from ?? q.ctx.kid); if (k) open.push(h("div.ce.open", {}, h("span.cd", {}, "📯"), `An envoy from ${k.name} waits to be received (${q.id.replace(/^ai_|_/g, " ").trim()}).`)); }
+  if (open.length) el.appendChild(section("Unresolved matters", h("div.chron", {}, open)));
+  el.appendChild(h("div.row", { style: { gap: "4px", flexWrap: "wrap", margin: "6px 0" } }, NEWS_CATS.map(([id, l]) => btn(l, () => { sub.newsCat = id; render(); }, { cls: "small" + (cat === id ? " on" : "") }))));
+  // decisions taken: click one to read the whole page again
+  const hist = (ev.hist || []).filter((x) => cat === "all" || STYLE_CAT[x.cat] === cat || (cat === "World" && x.cat === "road")).slice().reverse();
+  el.appendChild(section(`Your decisions · ${hist.length}`, hist.length ? h("div.chron", {}, hist.slice(0, 60).map((x) => h("div.ce.dec", { onclick: () => reread(x), tip: "Read it again" }, h("span.cd", {}, shortDate(x.day)), h("b", {}, x.title), x.choice ? ` — you chose: ${x.choice}` : "", x.tier === "major" ? " ✦" : ""))) : h("p.small.muted", {}, "Nothing has been laid before you yet.")));
+  const news = G.s.chronicle.filter((e) => e.kind === "news" && (cat === "all" || e.cat === cat || (cat === "People" && e.cat === "Seasons") || (cat === "Politics" && e.cat === "Diplomacy"))).slice(-80).reverse();
+  el.appendChild(section("News", news.length ? h("div.chron", {}, news.map((e) => h("div.ce." + e.kind, {}, h("span.cd", {}, shortDate(e.day)), e.text))) : h("p.small.muted", {}, "No news yet: merchants, messengers and travellers will bring it.")));
+}
+function reread(x) {
+  modal(h("div", {}, h("div.event-cat", {}, shortDate(x.day)), h("div.event-text", {}, x.text || ""), x.choice ? h("p", {}, h("b", {}, "You chose: "), x.choice) : null, x.out ? h("p.small", {}, x.out) : null), { title: x.title });
+}
 const WIDE = new Set(["diplomacy", "war", "economy", "court", "journal"]);
 function render() {
   const scroll = panel ? panel.querySelector(".pbody")?.scrollTop : 0;
@@ -630,8 +649,9 @@ function planner(el, k) {
 
 /* ---------------- chronicle ---------------- */
 function chronicle(el) {
-  const f = sub.chron || "mine";
-  el.appendChild(tabs([["mine", "Our Realm"], ["great", "Great Moments"], ["world", "The World"], ["battles", "Battles"]], f, (v) => { sub.chron = v; render(); }));
+  const f = sub.chron || "news";
+  el.appendChild(tabs([["news", "📰 News & Decisions"], ["mine", "Our Realm"], ["great", "Great Moments"], ["world", "The World"], ["battles", "Battles"]], f, (v) => { sub.chron = v; render(); }));
+  if (f === "news") return newsTab(el);
   const pk = G.s.player.kid;
   let list = G.s.chronicle;
   if (f === "mine") list = list.filter((e) => e.kids.includes(pk));

@@ -21,6 +21,7 @@ import { Q as profile, Governor, noiseTexture } from "./quality.js";
 import { buildRoads, buildRiverMesh, buildBridges, buildLakes } from "./landscape.js";
 import { roadNetwork, riverNetwork } from "./network.js";
 import { buildProps } from "./props.js";
+import { buildCountry, devSig, development, countryRadii } from "./countryside.js";
 import { armsCanvas } from "../ui/heraldry.js";
 import { armySize } from "../sim/military.js";
 import { fleetSize } from "../sim/naval.js";
@@ -236,6 +237,17 @@ export class World3D {
       };
       const m = new THREE.Mesh(br.geo, mat); m.castShadow = !!this.Q.shadow; m.receiveShadow = !!this.Q.shadow; this.scene.add(m); }
     this._buildProps();
+    // the roads round each town, kept for its countryside (the rest of the network is dropped)
+    this._countryRoads = this.townSpots.map((sp) => {
+      const R = sp.r + 4.5, out = [];
+      for (const ch of this.roadNet.chains) {
+        let run = [];
+        for (const p of ch) { if (Math.hypot(p.x - sp.x, p.z - sp.y) < R) run.push({ x: p.x, z: p.z }); else { if (run.length > 1) out.push(run); run = []; } }
+        if (run.length > 1) out.push(run);
+      }
+      return out;
+    });
+    this.country = new Map(); this._countryT = 0; this._countryI = 0;
     // the networks were only needed to build the meshes
     this.roadNet = null; this.riverChains = null;
   }
@@ -255,6 +267,7 @@ export class World3D {
         .replace("#include <color_fragment>", "#include <color_fragment>\n{ float lf = clamp((diffuseColor.g - max(diffuseColor.r, diffuseColor.b)) * 9.0, 0.0, 1.0); float lum = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)); float hv = fract(sin(dot(floor(vPW * 3.0), vec2(12.9898, 78.233))) * 43758.5); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(lum * (1.6 + hv * 0.6), lum * (1.15 - hv * 0.35), lum * 0.35), lf * uSeason.x * 0.85); }\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.94, 0.97), uSnow * smoothstep(0.35, 0.8, vUpN) * 0.8);")
         .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\nif (vColor.r > 0.99 && vColor.g > 0.6 && vColor.g < 0.76 && vColor.b < 0.2) totalEmissiveRadiance += vec3(1.0, 0.75, 0.35) * (0.15 + uNight * 1.6);");
     };
+    this.propMat = mat;
     this.props = P.chunks.map((c) => {
       const m = new THREE.Mesh(c.geo, mat);
       m.receiveShadow = !!Q.shadow;
@@ -309,6 +322,44 @@ export class World3D {
     sc.season = seasonIdx(s.day);
     sc.war = inWar(s.player.kid) ? 1 : 0;
   }
+  /* The country round each town (fields, farms, faubourgs, hamlets, mills): built when the camera
+     first comes near, one town a frame, and redrawn when the town has changed enough to show. */
+  _updateCountry(dt) {
+    if (!this.country || !this.propMat) return;
+    const far = (this.Q.propFar || 55) * 0.9, show = this.cam.dist < far * 1.2, s = G.s, season = seasonIdx(s.day);
+    // close in, only the land round the towns in view is drawn; zoomed out, more of it; and land
+    // left far behind is let go, to be laid out again if the camera comes back
+    const reach = Math.min(far + 8, 12 + this.cam.dist * 1.25);
+    let built = 0;
+    for (const st of s.settlements) {
+      const sp = this.townSpots[st.id]; if (!sp) continue;
+      const d = Math.hypot(sp.x - this.cam.x, sp.y - this.cam.z), near = show && d < reach;
+      let c = this.country.get(st.id);
+      if (near && !c && built < 1) { c = this._buildCountry(st, season); built++; }
+      if (c && c.mesh) c.mesh.visible = near;
+      if (c && d > far + 40) this._dropCountry(st.id);
+    }
+    // now and then, see whether a town's land has changed (grown, prospered, been burnt)
+    this._countryT += dt;
+    if (this._countryT > 0.5) {
+      this._countryT = 0;
+      const ids = [...this.country.keys()];
+      for (let k = 0; k < 4 && ids.length; k++) {
+        const sid = ids[this._countryI++ % ids.length], c = this.country.get(sid), st = s.settlements[sid];
+        if (c && c.sig !== devSig(st, this._isCapital(st), season)) { this._dropCountry(sid); this._buildCountry(st, season); }
+      }
+    }
+  }
+  _isCapital(st) { const k = K(ctrl(st)); return !!k && k.capital === st.id; }
+  _buildCountry(st, season) {
+    const capital = this._isCapital(st);
+    const r = buildCountry(st, { T: this.T, spot: this.townSpots[st.id], spots: this.townSpots, roads: this._countryRoads[st.id] || [], capital, season, world: G.world, density: this.Q.props ?? 0.75 });
+    const c = { sig: devSig(st, capital, season), mesh: null };
+    if (r.geo) { c.mesh = new THREE.Mesh(r.geo, this.propMat); c.mesh.receiveShadow = !!this.Q.shadow; c.mesh.castShadow = !!this.Q.shadow && this.Q.shadowCountry !== false; this.scene.add(c.mesh); }
+    this.country.set(st.id, c);
+    return c;
+  }
+  _dropCountry(sid) { const c = this.country.get(sid); if (c && c.mesh) { this.scene.remove(c.mesh); c.mesh.geometry.dispose(); } this.country.delete(sid); }
   _updateProps(dt) {
     if (!this.props) return;
     const far = this.Q.propFar || 55, show = this.cam.dist < far * 1.1;
@@ -332,7 +383,7 @@ export class World3D {
   }
   clearWorld() {
     if (this.life) { this.life.dispose(); this.life = null; }
-    this._bfKey = null; this._bfMesh = null;
+    this._bfKey = null; this._bfMesh = null; this.country = null;
     for (const o of [...this.scene.children]) if (o !== this.hemi && o !== this.sun && o !== this.sun.target && o !== this.fill) { this.scene.remove(o); disposeDeep(o); }
     for (const m of Object.values(this.objects)) if (m instanceof Map) m.clear();
     this.objects.effects = [];
@@ -349,6 +400,11 @@ export class World3D {
     const chunks = new Map();
     const rng = new RNG(world.seed + 77);
     const near = (x, y) => this.townSpots.some((t) => Math.abs(t.x - x) < t.r + 0.5 && Math.hypot(t.x - x, t.y - y) < t.r + 0.5);
+    // open country round each town is farmland: the lone trees of the meadows stand back from it
+    const radii = this.townSpots.map((t) => { const st = G.s.settlements[t.sid]; return countryRadii(t, development(st, this._isCapital(st)).D); });
+    const tilled = (x, y) => this.townSpots.some((t, i) => Math.abs(t.x - x) < radii[i].out && Math.hypot(t.x - x, t.y - y) < radii[i].out * 0.9);
+    // and the woods nearest the town were cleared for fields long ago
+    const cleared = (x, y) => this.townSpots.some((t, i) => Math.abs(t.x - x) < radii[i].clear && Math.hypot(t.x - x, t.y - y) < radii[i].clear - 0.15);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = idx(x, y), b = world.biome[i];
       if (world.h[i] <= 0.02 || world.road[i] || world.river[i]) continue;
@@ -356,7 +412,7 @@ export class World3D {
       if (b === BI.FOREST) { n = 6; kind = rng.chance(0.2) ? "birch" : "oak"; }
       else if (b === BI.PINE) { n = 6; kind = "pine"; }
       else if (b === BI.HILLS) { n = rng.chance(0.4) ? 2 : 0; kind = rng.chance(0.5) ? "pine" : "oak"; }
-      else if (b === BI.GRASS || b === BI.FARM) { n = rng.chance(0.18) ? 1 : 0; kind = rng.chance(0.5) ? "oak" : "bush"; }
+      else if (b === BI.GRASS || b === BI.FARM) { n = rng.chance(0.18) && !tilled(x + 0.5, y + 0.5) ? 1 : 0; kind = rng.chance(0.5) ? "oak" : "bush"; }
       else if (b === BI.MOUNTAIN) { n = rng.chance(0.3) ? 1 : 0; kind = "pine"; }
       else if (b === BI.MARSH) { n = rng.chance(0.5) ? 2 : 0; kind = "birch"; }
       else if (b === BI.ARID) { n = rng.chance(0.15) ? 1 : 0; kind = world.coast[i] ? "palm" : "bush"; }
@@ -378,7 +434,7 @@ export class World3D {
       for (let k = 0; k < n; k++) {
         const two = k % 2, sp = 0.18 + rng.next() * 0.2;
         const fx = x + Math.min(0.999, Math.max(0, (two ? c2x : c1x) + rng.gauss() * sp)), fz = y + Math.min(0.999, Math.max(0, (two ? c2z : c1z) + rng.gauss() * sp));
-        if (near(fx, fz)) continue;
+        if (near(fx, fz) || (n >= 2 && cleared(fx, fz))) continue;
         const kk = kind === "oak" && b === BI.FOREST && rng.chance(0.25) ? "pine" : kind;
         const key = Math.floor(fx / CH) + Math.floor(fz / CH) * NX;
         let c = chunks.get(key);
@@ -986,6 +1042,7 @@ export class World3D {
     this._updateFestive(dt);
     if (this.life) this.life.update(dt);
     this._updateProps(dt);
+    this._updateCountry(dt);
     if (this._frameN % 15 === 0) this._audioScene();
     if (this._frameN % 6 === 1 || this._lodDirty) { this._lodDirty = false; this._updateLod(); }
     // armies glide towards their simulated positions

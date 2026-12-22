@@ -36,6 +36,19 @@ export class Mesher {
   /* gable roof: ridge along local x */
   gable(x, y, z, w, h, d, color, ry = 0) { return this.addGeo(base("gable", prism), color, x, y, z, w, h, d, 0, ry, 0); }
   hip(x, y, z, w, h, d, color, ry = 0) { return this.addGeo(base("hip", () => new THREE.ConeGeometry(0.7071, 1, 4).rotateY(Math.PI / 4).translate(0, 0.5, 0)), color, x, y, z, w, h, d, 0, ry, 0); }
+  /** one flat-shaded triangle in world space (for ground draped over terrain: fields, yards) */
+  tri(ax, ay, az, bx, by, bz, cx, cy, cz, color) {
+    _c.set(color);
+    const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; [bx, by, bz, cx, cy, cz] = [cx, cy, cz, bx, by, bz]; }
+    const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+    this.pos.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+    for (let k = 0; k < 3; k++) { this.nor.push(nx, ny, nz); this.col.push(_c.r, _c.g, _c.b); }
+    return this;
+  }
+  /** a cylinder lying on its side along the local x axis (a mill wheel, a barrel on its flank) */
+  cylX(x, y, z, r, len, color, seg = 8, ry = 0) { seg = this._seg(seg, 4); return this.addGeo(base("cylx" + seg, () => new THREE.CylinderGeometry(1, 1, 1, seg).rotateZ(Math.PI / 2)), color, x, y, z, len, r, r, 0, ry, 0); }
   plane(x, y, z, w, d, color, ry = 0) { return this.addGeo(base("plane", () => new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), color, x, y, z, w, 1, d, 0, ry, 0); }
   quadV(x, y, z, w, h, color, ry = 0) { return this.addGeo(base("quadv", () => new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0)), color, x, y, z, w, h, 1, 0, ry, 0); }
   hull(x, y, z, len, beam, depth, color, ry = 0) { return this.addGeo(base("hull", hullGeo), color, x, y, z, len, depth, beam, 0, ry, 0); }

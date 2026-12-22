@@ -147,6 +147,8 @@ function frameWork(dt) {
   if (app.mode === "battle") { audio.scene.town = null; audio.scene.war = 1; audio.scene.height = 30; }
   updateAudio(dt / 1000);
   if (app.mode === "map" && G.s && !G.s.gameOver) {
+    // the event director paces decisions in real time too, and holds them while a dialog is open
+    G.realNow = performance.now(); G.uiBusy = !!(app.hud && app.hud.modalOpen);
     if (app.speed > 0 && !app.blocked()) {
       app.acc += dt;
       let n = 0;
