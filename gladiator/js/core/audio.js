@@ -101,6 +101,8 @@
       if (bar % 64 === 0) motif = Array.from({ length: 8 }, () => (Math.random() < 0.7 ? step(2.4) : 0));
       const mf = motif[(bar >> (fight ? 0 : 1)) % 8], on = fight || bar % 2 === 0;
       if (SONG[k]) song(k, root, M, next, sl); else if (fight) {
+        /* the water organ of your own arena: slow chords, a little out of breath */
+        if (A.organ && b % 8 === 0) { const o = [0, 3, 4, 2][Math.floor(bar / 8) % 4]; for (const [j, q] of [[0, 1], [2, 0.7], [4, 0.6]]) { const f = root * 2 * Math.pow(2, M[(o + j) % 10] / 12); tone(f, sl * 7.4, 0.036 * q, "square", { out: horns(), at: next, a: 0.07 }); tone(f * 2.004, sl * 7, 0.03 * q, "sine", { out: mus, at: next, a: 0.09 }); } }
         if (b % 8 === 0 || b % 8 === 3 || b % 8 === 6) tone(74, 0.24, 0.5 + heat * 0.2, "sine", { to: 42, out: mus, at: next }); if (b === 14 || (heat > 0.5 && b % 4 === 2)) tone(110, 0.14, 0.36, "sine", { to: 60, out: mus, at: next }); if (heat > 0.35 && b % 2) hiss(5200, 1.5, 0.03, 0.05 + heat * 0.05, { out: mus, at: next });
         if (mf && Math.floor(bar / 32) % 2) pluck(mf, 0.11, next); else if (Math.random() < 0.26) pluck(step(2), 0.11, next); if (heat > 0.6 && b === 0) { tone(root, 1.6, 0.07, "sawtooth", { out: mus, at: next, a: 0.3 }); tone(root * 1.059, 1.6, 0.04, "sawtooth", { out: mus, at: next, a: 0.5 }); }
       } else if (on) {

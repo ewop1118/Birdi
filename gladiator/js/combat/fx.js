@@ -18,7 +18,7 @@
     c.fillStyle = "#3d0805"; paint(1.7); c.fillStyle = "#94190f"; paint(0); c.globalCompositeOperation = "source-atop"; c.fillStyle = "rgba(226,84,58,.5)"; for (const [a, l] of F) { c.beginPath(); c.ellipse(Math.cos(a) * l * 0.6, Math.sin(a) * l * 0.6 - 2.4, l * 0.24, 1.2, a, 0, 7); c.fill(); } return q;
   };
   FX.reset = (layers, view, o) => {
-    L = layers; V = view; list = []; healT = 0; stains = 0; rain = o.theme === "rain" ? 1 : 0; night = o.theme === "night" ? 1 : 0; blood = !!GL.set.blood && !o.blunt; const C = rain ? ["#b6ab98", "#8d8069", "#5c5141"] : night ? ["#b99b78", "#8a6d50", "#4c3826"] : ["#f2dcb0", "#d3b07a", "#a27d4b"];
+    L = layers; V = view; list = []; healT = 0; stains = 0; rain = o.theme === "rain" ? 1 : 0; night = o.theme === "night" ? 1 : 0; blood = !!GL.set.blood && !o.blunt; const C = o.theme === "sea" ? ["#dcecea", "#a9cfd2", "#5f9aa4"] : rain ? ["#b6ab98", "#8d8069", "#5c5141"] : night ? ["#b99b78", "#8a6d50", "#4c3826"] : ["#f2dcb0", "#d3b07a", "#a27d4b"];
     puffs = [3, 8, 21].map((s) => cloud(...C, s)); FX.soft = FX.soft || { light: soft("rgba(255,214,140,"), red: soft("rgba(120,18,10,"), pale: soft("rgba(255,250,232,") };
     FX.gouts = FX.gouts || [4, 9, 17, 26].map(gout); FX.stains = FX.stains || [3, 11, 19, 27].map((n) => stain(n)).concat([3, 11, 19, 27].map((n) => stain(n, 1))); wetAt.clear(); haze = 0;
     if (!FX.veil) { const q = (FX.veil = P.canvas(8, 128)), v = q.getContext("2d"), g = v.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, "rgba(232,204,152,0)"); g.addColorStop(0.55, "rgba(232,204,152,.9)"); g.addColorStop(1, "rgba(214,178,120,.2)"); v.fillStyle = g; v.fillRect(0, 0, 8, 128); }

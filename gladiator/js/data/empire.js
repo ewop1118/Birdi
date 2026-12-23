@@ -61,7 +61,8 @@
   GL.FORMATS = {
     blunt: { name: "Wooden swords", d: "Families come. Nobody is carried out.", cost: 45, pull: -0.04, rep: 0.6 }, pairs: { name: "Classic pairs", d: "What the poster promises, and nothing else.", cost: 100, pull: 0.04, rep: 1 },
     hunt: { name: "Beast hunts", d: "Dear to feed, and dearer to replace.", cost: 210, pull: 0.12, rep: 1.2 }, troops: { name: "Battle in troops", d: "Three against three, and a great deal of dust.", cost: 270, pull: 0.17, rep: 1.4 },
-    champ: { name: "Night of champions", d: "Known names, by torchlight.", cost: 460, pull: 0.29, rep: 2.2, stage: 5 },
+    myth: { name: "An old story", d: "Hercules, with a real club. The ending has been improved.", cost: 330, pull: 0.21, rep: 1.7, stage: 4 },
+    champ: { name: "Night of champions", d: "Known names, by torchlight.", cost: 460, pull: 0.29, rep: 2.2, stage: 5 }, sea: { name: "Sea battle", d: "Fill it with water. Add ships. Do not ask what it costs.", cost: 900, pull: 0.46, rep: 3.6, stage: 6 },
   };
   GL.TICKETS = [["Free", 0, 0.16], ["Cheap", 0.065, 0.02], ["Fair", 0.115, -0.07], ["Dear", 0.18, -0.2]];
   GL.CRIERS = [["Nobody", 0, 0], ["A loud cousin", 15, 0.04], ["A trained herald", 45, 0.09], ["Florus, the voice of Campania", 110, 0.16]];
@@ -72,6 +73,18 @@
     school: { n: "A school for children", a: "a school for children", d: "The kind with tablets. Not the kind with swords.", cost: 20000, ic: "scroll", fx: { rep: 15, inf: 10, human: 10 }, say: "The first word they learn to write is your name. They spell it four different ways." },
     shrine: { n: "A temple", a: "a temple", d: "For the gods who were watching, and for the ones who looked away.", cost: 38000, ic: "column", fx: { fame: 40, rep: 25, inf: 16 }, say: "The priests argue for a week about which god it belongs to. The pigeons do not wait." },
     colossus: { n: "A golden giant", a: "a golden giant", d: "You, but taller.", cost: 90000, ic: "sun", fx: { fame: 160, rep: 50, inf: 25 }, say: "Ships can see it. You walk past quickly, and look at your feet, and then you go back and look." },
+  };
+  /* the people who work in an arena, by the week */
+  GL.FOLK = {
+    medic: { n: "A gate surgeon", d: "Your own fighters are hurt much less often on market days.", cost: 22, ic: "heal" }, band: { n: "Horn and water organ", d: "Every bout has a tune. The name of the arena grows faster.", cost: 32, ic: "star" },
+    usher: { n: "Ushers with sticks", d: "Nobody climbs the wall any more. 8% more at the gate.", cost: 18, ic: "gate" }, poet: { n: "A writer of shows", d: "People tire of the same show only half as fast.", cost: 26, ic: "scroll" },
+  };
+  /* what the town asks for, and who does the asking */
+  GL.ASKS = [["The bakers' guild", "has saved for a year"], ["The harbor master", "has a birthday, and will not say which"], ["The priests of Mars", "had a dream about it, all of them, on the same night"], ["The town council", "voted on it, and nobody was hurt"], ["A rich widow", "would like to see it once before she dies, and again after that"], ["The fullers", "have washed everybody's clothes for the occasion"]];
+  /* where the other owners have rings of their own */
+  GL.RINGS = {
+    neronian: { c: "capua", n: "The Old Ring in Capua" }, suranus: { c: "pompeii", n: "Sura's Ring in Pompeii" }, neptuni: { c: "puteoli", n: "The Harbor Ring in Puteoli" }, syracus: { c: "syracuse", n: "The Quarry in Syracuse" }, gallicus: { c: "nemausus", n: "The Timber Ring in Nemausus" },
+    barca: { c: "carthage", n: "The Lion Yard in Carthage" }, artemis: { c: "ephesus", n: "The Garden Ring in Ephesus" }, pharos: { c: "alexandria", n: "The Lighthouse Ring in Alexandria" }, thamesis: { c: "londinium", n: "The Wet Ring in Londinium" },
   };
   GL.CUPS = [{ name: "Town cup", prize: 600, pull: 1.5, rep: 3 }, { name: "Provincial cup", prize: 2000, pull: 2, rep: 6 }, { name: "The great purse", prize: 6500, pull: 2.8, rep: 12, stage: 6 }];
   /* ---- how each owner bids: nerve (how far past the sensible price), pace (how quickly), and what they say ---- */
@@ -85,6 +98,11 @@
   Object.assign(GL.TRAITS, {
     joker: { name: "Joker", d: "The yard is louder with this one in it, and better.", ai: { show: 0.25 }, mods: { furor: 0.05 }, mood: 4, bond: 1.6 }, ambitious: { name: "Ambitious", d: "Has a plan, and you are a step in it.", ai: { aggro: 0.1 }, mods: { favor: 0.04 }, tr: 1.12, loyal: 0.75 },
     superstitious: { name: "Superstitious", d: "Reads the birds. Argues with them.", ai: { guard: 0.05 }, mods: { crit: 0.02, woundRes: 0.05 }, mood: -1 }, patient: { name: "Patient", d: "Would wait for a glacier.", ai: { patience: 0.35, parry: 0.12, aggro: -0.1 }, mods: { parryWin: 0.12 } },
+  });
+  Object.assign(GL.TRAITS, {
+    generous: { name: "Generous", d: "Owns nothing for longer than a day.", ai: { show: 0.1 }, mods: { favor: 0.04 }, mood: 2, bond: 1.5 }, jealous: { name: "Jealous", d: "Knows exactly what everybody else was paid.", ai: { aggro: 0.15 }, mods: { dmg: 0.03 }, bond: 0.6, loyal: 0.85 },
+    stubborn: { name: "Stubborn", d: "Has been told to fall down before, and by bigger men.", ai: { guard: 0.1, patience: 0.1 }, mods: { poiseRes: 0.1 }, tr: 0.92, loyal: 1.2 }, dreamer: { name: "Dreamer", d: "Looks at clouds. Sees the opening before you do.", ai: { patience: 0.15, trick: 0.1 }, mods: { crit: 0.03 }, mood: 1 },
+    restless: { name: "Restless", d: "Has never finished a night's sleep or a sentence.", ai: { aggro: 0.15, dodge: 0.15, patience: -0.2 }, mods: { stRegen: 0.06 }, tr: 1.05 }, tidy: { name: "Tidy", d: "Folds the loincloth. Folds yours.", ai: { guard: 0.1, parry: 0.06 }, mods: { woundRes: 0.08 }, tr: 1.06 },
   });
   GL.TRAIT_IDS = Object.keys(GL.TRAITS);
   const seed = (id) => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
