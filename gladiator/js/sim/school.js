@@ -76,7 +76,7 @@
       f.loyalty = U.clamp(f.loyalty + (f.morale - 46) * 0.006 * (f.morale > 46 ? lk : 1 / lk), 0, 100);
     });
     if (s.roster.length > 1 && R.chance(0.22 + s.roster.length * 0.015)) S.scene(s);
-    const sm = S.has(s, "smith"); if (sm && R.chance(0.02 + sm.skill * 0.015 + s.fac.armoury * 0.006)) { const it = GL.rollItem(4 + sm.skill * 4 + s.fac.armoury, { luck: 0.05 }); G.inv.push(it); GL.news(sm.name + ", your armourer, finished a piece: " + GL.QUAL[it.q].name + " " + GL.itemName(it) + ".", "school"); }
+    const sm = S.has(s, "smith"); if (sm && R.chance(0.02 + sm.skill * 0.015 + s.fac.armoury * 0.006)) { const it = GL.rollItem(4 + sm.skill * 4 + s.fac.armoury, { luck: 0.05 }); G.inv.push(it); GL.news(sm.name + ", your armorer, finished a piece: " + GL.QUAL[it.q].name + " " + GL.itemName(it) + ".", "school"); }
   };
   /* small moments between fighters: these build the friendships and feuds */
   const GOOD = [["{a} taught {b} a footwork trick at dusk.", 9], ["{a} and {b} split a jug of bad wine and a worse song.", 10], ["{b} woke shouting. {a} sat up with him until dawn.", 14], ["{a} carved a small charm for {b}.", 11], ["{a} took {b}'s turn at the water cart.", 8], ["{a} and {b} beat the whole yard at dice, together.", 9]];
@@ -122,7 +122,7 @@
   };
   S.build = (s, k) => { const G = GL.G, l = s.fac[k]; if (l >= GL.FAC_MAX) return "Already as good as it can be."; const c = S.facCost(k, l); if (G.money < c) return "You need " + U.hs(c) + "."; GL.pay(-c, GL.FAC[k].name + " improved, " + s.name, "build"); s.fac[k]++; return null; };
   S.facCost = (k, l) => Math.round(GL.facCost(k, l) * (1 + GL.dom("buy")) / 10) * 10;
-  /* fighters carry the armoury's edge into the arena */
+  /* fighters carry the armory's edge into the arena */
   S.prep = (f) => { const s = GL.G.schools.find((q) => q.roster.includes(f.id)); const src = s || (f.id === "me" ? GL.school() : null); f.bonus = src ? { dmg: src.fac.armoury * 0.02 } : null; };
 
   /* ---- games you put on yourself (munera) ---- */

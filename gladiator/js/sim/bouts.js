@@ -61,13 +61,13 @@
     const G = GL.G, r = [], d = GL.power(x) / GL.power(f);
     if (G.nem[x.id]) r.push("Unfinished business between you");
     if (PAIR[f.cls].includes(x.cls)) r.push("A classic pairing of styles");
-    if (kg(x) === kg(f)) r.push("Well matched in weight"); else r.push(kg(x) > kg(f) ? "They bring the heavier armour" : "You bring the heavier armour");
+    if (kg(x) === kg(f)) r.push("Well matched in weight"); else r.push(kg(x) > kg(f) ? "They bring the heavier armor" : "You bring the heavier armor");
     if (Math.abs(x.w - f.w) < 4) r.push("Similar number of victories"); else r.push(x.w > f.w ? "More experienced" : "Less experienced");
     if (d > 1.08) r.push("Better equipped or stronger"); else if (d < 0.92) r.push("The weaker fighter on paper");
     for (const c in G.titles) if (G.titles[c] === x.id) r.unshift("Holds the title " + GL.CITIES[c].title);
     return r.slice(0, 4);
   };
-  B.diff = (p) => (p > 0.68 ? ["Favourable", "good"] : p > 0.52 ? ["Even", ""] : p > 0.36 ? ["Hard", "warn"] : ["Brutal", "bad"]);
+  B.diff = (p) => (p > 0.68 ? ["Favorable", "good"] : p > 0.52 ? ["Even", ""] : p > 0.36 ? ["Hard", "warn"] : ["Brutal", "bad"]);
   B.chance = (m, f) => {
     if (m.type === "hunt" || m.type === "survival") return U.clamp(0.66 - ((m.need || 1) - 1), 0.2, 0.8);
     const foes = (m.foes || []).map(GL.F).filter(Boolean); if (!foes.length) return 0.5;
@@ -170,7 +170,7 @@
     /* and for a win that was more than a win */
     if (out.win && out.stats && !(T.blunt || m.blunt)) { S.feats = GL.FEATS.filter((x) => x.t(out, m)); const n = S.feats.length; S.grade = GL.GRADES[Math.min(4, n)]; S.bonus = Math.round(full * 0.06 * Math.min(5, n) * (m.type === "tourney" ? 0.3 : 1) / 5) * 5; S.money += S.bonus; S.fame += n; if (mine && n) { G.st.feats = (G.st.feats || 0) + n; (G.st.feat = G.st.feat || {}); S.feats.forEach((x) => { G.st.feat[x.id] = (G.st.feat[x.id] || 0) + 1; }); } }
     /* whoever beats the famous has seen how it is done, from the closest seat there is */
-    if (mine && out.win && foes[0] && GL.SIGNS[foes[0].id] && !(T.blunt || m.blunt) && !(G.sigs || []).includes(foes[0].id)) { (G.sigs = G.sigs || []).push(foes[0].id); S.sign = foes[0].id; S.lines.push("You have learned " + GL.SIGNS[foes[0].id].name + " from " + foes[0].name + ". You can use it as your special from now on: Fighters, Train, Skills."); }
+    if (mine && out.win && foes[0] && GL.SIGNS[foes[0].id] && !(T.blunt || m.blunt) && !(G.sigs || []).includes(foes[0].id)) { (G.sigs = G.sigs || []).push(foes[0].id); S.sign = foes[0].id; S.lines.push("You have learned " + GL.SIGNS[foes[0].id].name + " from " + foes[0].name + ". You can use it as your special from now on: Fighters, You, Skills."); }
     if (S.comp) S.money -= S.comp;
     /* experience, fame, reputation */
     S.xp = Math.round((out.win ? 46 + avgL * 11 : 24 + avgL * 5) * (T.blunt || m.blunt ? 0.5 : 1) * (m.type === "tourney" ? 0.7 : foes.length > 1 || m.type === "survival" ? 1.3 : 1) * (0.8 + out.favor / 250));

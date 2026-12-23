@@ -36,7 +36,7 @@
     let p = cast.find((q) => q.id === id); if (!p) { const N = GL.NPCS[id], f = id === "me" ? G && G.me : !N && G && GL.F(id); if (!N && !f) return stage(null); const mine = id === "me"; if (!mine) cast = cast.filter((q) => q.id === "me" || q.near).map((q) => (q.id === "me" ? q : { ...q, near: 0, x: 1095, y: 632, s: q.s * 0.93 })); p = { id, near: mine ? 0 : 1, x: mine ? 385 : 875, y: mine ? 664 : 658, s: 2.08, face: mine ? 1 : -1, enter: mine ? -1 : 1, lit: 0, ...(N ? { look: N.look, act: HANDS[id] } : { f, st: { bare: !/arena|colosseum|gate|yard/.test(V.id) } }) }; cast.push(p); if (!mine && G && !cast.some((q) => q.id === "me")) cast.push({ id: "me", x: 385, y: 664, s: 2.02, face: 1, enter: -1, lit: 0, f: G.me, st: { bare: 1 } }); }
     const fl = GL.Feel.tone(text); cast.forEach((q) => { q.on = q === p ? 1 : 0; q.feel = q === p ? fl : REACT[fl] || ""; }); V.folk = cast.map((q) => q); V.hero = null; V.close = 1.09; V.look = p.x; V.aim = p.x; V.dirty = 1;
   };
-  /* the herald calls the fighters out, each under their own colours */
+  /* the herald calls the fighters out, each under their own colors */
   T.enter = async (list, bg) => {
     const skip = { v: 0 }, folk = []; ui.talking = 1; document.body.classList.add("talking");
     for (const [n, e] of list.entries()) { const f = e.f, left = e.team0, x = left ? 400 : 880; folk.forEach((p) => { p.on = 0; }); folk.push({ f, x, y: 662, s: 1.95 * (list.length > 2 ? 0.9 : 1), face: left ? 1 : -1, enter: left ? -1 : 1, lit: 0, on: 1, st: { st: "taunt", t: 0 } }); const all = list.slice(0, n + 1), p = folk[folk.length - 1];

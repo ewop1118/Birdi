@@ -22,7 +22,13 @@
     albus: { name: "The Ditch", d: "Sand in the eyes, then iron. He calls it digging.", tip: "Stay out of arm's reach when his hand goes down.", cd: 15, rg: 90, seq: [{ n: "throw", w: 0.24, a: 0.08, r: 0.06, d: 0, rcAbs: 0, p: 0, l: 0, k: "sand" }, m("thrust", 0.22, 0.12, 0.44, 1.7, { l: 90 })] },
   };
   /* the signature a fighter was born with, or the one they have taken from somebody and wear as their special */
-  GL.signOf = (f) => (f && GL.SIGNS[f.id]) || null;
+  /* the one rival who grows up beside you goes home after every meeting and works on something meant for you alone */
+  GL.RIVAL_SIGNS = [
+    { name: "What You Taught Me", d: "Your own first cut, given back to you twice, and then the shoulder.", tip: "You know the first two. Block them, and dodge the shoulder.", cd: 13, rg: 50, seq: [m("slash", 0.32, 0.12, 0.05, 0.9), m("back", 0.15, 0.12, 0.05, 0.9), m("bash", 0.24, 0.12, 0.5, 1.1, { rcAbs: 82, breaks: 1, push: 90 })] },
+    { name: "Every Night Since", d: "One leap, practiced in the dark against a post with your name on it.", tip: "The leap goes where you stood. Dodge late, then punish it.", cd: 13, rg: 170, seq: [m("leap", 0.42, 0.26, 0.55, 2.2, { l: 200, hop: 1, kd: 1 })] },
+    { name: "The Empty Hand", d: "A blow that is not there, and one that is.", tip: "Do not answer the first movement. Wait for the second.", cd: 12, rg: 50, seq: [m("over", 0.4, 0.06, 0.04, 0.3), m("thrust", 0.2, 0.11, 0.5, 1.8, { l: 90 })] },
+  ];
+  GL.signOf = (f) => (f && (GL.SIGNS[f.id] || (f.rival && GL.G && GL.G.riv && GL.G.riv.id === f.id && GL.G.riv.w + GL.G.riv.l > 0 ? GL.RIVAL_SIGNS[(GL.G.seed + GL.G.riv.n) % 3] : null))) || null;
   GL.specialOf = (f, cls) => (f && f.sig && GL.SIGNS[f.sig] ? { ...GL.SIGNS[f.sig], desc: GL.SIGNS[f.sig].d, id: f.sig, own: 1 } : GL.CLASSES[cls || f.cls].special);
 
   /* worth paying extra for. t(out, match) reads the finished bout */

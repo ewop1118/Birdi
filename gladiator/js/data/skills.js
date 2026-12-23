@@ -7,7 +7,7 @@
     ferrum: { name: "Ferrum", sub: "The art of the blade", nodes: [
       N("f1", "Iron Wrist", 3, { dmg: 0.04 }, 0, "Every blow lands harder."),
       N("f2", "Quick Hand", 3, { aspd: 0.03 }, 0, "Attacks come faster."),
-      N("f3", "Butcher's Eye", 3, { crit: 0.04 }, 2, "You see where the armour ends."),
+      N("f3", "Butcher's Eye", 3, { crit: 0.04 }, 2, "You see where the armor ends."),
       N("f4", "Heavy Arm", 2, { heavy: 0.1, poise: 0.08 }, 3, "Heavy blows break men's balance."),
       N("f5", "Gap Finder", 2, { pierce: 0.08 }, 5, "Points slide between plates."),
       N("f6", "Red Work", 2, { bleed: 0.09 }, 6, "Cuts keep bleeding."),
@@ -60,7 +60,7 @@
       N("d9", "Open Table", 3, { morale: 2 }, 0, "Morale settles at a higher level."),
       N("d10", "Clientela", 2, { inf: 0.15 }, 1, "You gain influence faster."),
       N("d11", "Sworn Brothers", 2, { loyal: 0.2 }, 3, "Loyalty grows faster and fades more slowly."),
-      N("d12", "Voice in the Curia", 1, { inf: 0.25, favor: 1 }, 5, "Political favours cost a quarter less."),
+      N("d12", "Voice in the Curia", 1, { inf: 0.25, favor: 1 }, 5, "Political favors cost a quarter less."),
     ] },
   };
 
@@ -84,7 +84,7 @@
   GL.TRAIT_IDS = Object.keys(GL.TRAITS);
   GL.ATTRS = {
     str: ["Strength", "Damage and stagger power"], agi: ["Agility", "Movement, attack speed and dodging"], end: ["Endurance", "Health and stamina"],
-    tec: ["Technique", "Critical hits, parries and guard"], cha: ["Showmanship", "Crowd favour and furor"],
+    tec: ["Technique", "Critical hits, parries and guard"], cha: ["Showmanship", "Crowd favor and furor"],
   };
   GL.ATTR_IDS = Object.keys(GL.ATTRS);
   GL.WOUNDS = {

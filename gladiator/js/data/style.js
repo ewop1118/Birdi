@@ -48,7 +48,7 @@
       fore: [["none", "None"], ["rings", "Rings"], ["greek", "Greek key", hs(130)], ["snake", "Serpent", hs(220)], ["trident", "Trident", hs(180)], ["flame", "Flames", win]],
       leg: [["none", "None"], ["rings", "Thracian rings"], ["waves", "Waves", hs(120)], ["scale", "Scales", find]],
     },
-    /* clothes and armour */
+    /* clothes and armor */
     helm: [["auto", "As equipped"], ["none", "Bare head"], ["murm", "Murmillo crest"], ["thra", "Griffin helm"], ["hopl", "Plumed helm"], ["secu", "Pursuer's helm"], ["open", "Open helm"], ["band", "Headband"], ["hood", "Hood", hs(90)], ["phryg", "Phrygian helm", hs(260)], ["pugna", "Challenger's helm", hs(420)], ["crup", "Iron bucket", wins(6)], ["attic", "Attic helm", hs(350)], ["legion", "Centurion's helm", hs(600)], ["corinth", "Corinthian helm", wins(15)], ["wing", "Winged helm", win], ["laurel", "Laurel wreath", { t: "Win a tournament", f: (G) => G.st.tourneys >= 1 }],
       ["wolf", "Wolf's head", set("wolf")], ["lion", "Lion's head", set("lion")], ["bull", "Horned helm", set("bull")], ["sun", "Crown of the sun", set("sol")], ["shade", "Faceless helm", set("shade")], ["trite", "Sea lord's helm", set("nept")]],
     mask: [["none", "None"], ["wrap", "Cloth wrap"], ["mesh", "Iron mesh", hs(200)], ["silver", "Parade mask", hs(900)], ["gorgon", "Gorgon mask", find], ["veil", "Black veil", rep(200)]],

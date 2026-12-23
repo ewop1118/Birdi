@@ -1,4 +1,4 @@
-/* Gladiator · data/gear.js: fighting classes, weapons, armour, item generation.
+/* Gladiator · data/gear.js: fighting classes, weapons, armor, item generation.
    "mods" keys are shared by skills, traits and gear; combat/stats.js folds them together. */
 (function (GL) {
   "use strict";
@@ -24,7 +24,7 @@
     retiarius: {
       name: "Retiarius", wt: "Light", icon: "trident",
       desc: "The fisherman. Bare-headed, with trident, net and dagger. Kills from a distance and lives by never being caught.",
-      plus: "Longest reach. Throws a net that leaves enemies helpless.", minus: "Almost no armour, and weak when crowded.",
+      plus: "Longest reach. Throws a net that leaves enemies helpless.", minus: "Almost no armor, and weak when crowded.",
       attr: { str: 0, agi: 6, end: 2, tec: 2, cha: 1 }, weapons: ["trident", "trident_war"], off: ["net", "net_lead"], heads: ["h_band"], arms: ["galerus"], legs: ["fascia"],
       passive: { speed: 0.12, dodgeCost: -0.2, stRegen: 0.04, hp: 0.02 }, range: 0.93, bash: "net", good: ["murmillo", "thraex"], bad: ["secutor"],
       special: { id: "fury", name: "Neptune's Fury", desc: "Three driving trident thrusts, each reaching further than the last." },
@@ -40,10 +40,10 @@
     hoplomachus: {
       name: "Hoplomachus", wt: "Medium", icon: "spear",
       desc: "The hoplite. A thrusting spear, a small round bronze shield and plumes. Measured, patient and precise.",
-      plus: "Holds enemies at spear's length. Thrusts pierce armour.", minus: "Weak when an enemy gets inside the point.",
+      plus: "Holds enemies at spear's length. Thrusts pierce armor.", minus: "Weak when an enemy gets inside the point.",
       attr: { str: 2, agi: 2, end: 2, tec: 5, cha: 1 }, weapons: ["hasta", "hasta_long"], off: ["clipeus"], heads: ["h_hopl"], arms: ["manica", "manica_seg"], legs: ["ocrea_high", "ocrea"],
       passive: { pierce: 0.15, drainRes: 0.15, hp: 0.05 }, range: 0.92, bash: "shield", good: ["murmillo", "dimachaerus"], bad: ["thraex"],
-      special: { id: "lance", name: "Phalanx Lance", desc: "One long, perfect lunge that punches through guard and armour alike." },
+      special: { id: "lance", name: "Phalanx Lance", desc: "One long, perfect lunge that punches through guard and armor alike." },
     },
     dimachaerus: {
       name: "Dimachaerus", wt: "Light", icon: "twin",
@@ -73,7 +73,7 @@
     sica_long: { slot: "weapon", name: "Sica Supina", dmg: 11.8, spd: 1.03, reach: 86, st: 10, wt: 3.5, mv: "sica", hook: 0.5, mods: { bleed: 0.14 }, price: 300, lvl: 5, desc: "Sharply bent, almost a sickle. Shields mean very little to it." },
     trident: { slot: "weapon", name: "Fuscina", dmg: 13.6, spd: 0.92, reach: 136, st: 11, wt: 4, mv: "pole", min: 58, mods: { poise: 0.1 }, price: 180, desc: "Three points and a long ash shaft. Keep the enemy at the end of it." },
     trident_war: { slot: "weapon", name: "War Trident", dmg: 15.6, spd: 0.84, reach: 144, st: 13, wt: 5.5, mv: "pole", min: 64, mods: { poise: 0.2 }, price: 380, lvl: 7, desc: "Heavier tines on a longer shaft. It knocks men off balance." },
-    hasta: { slot: "weapon", name: "Hasta", dmg: 13.2, spd: 0.99, reach: 128, st: 10, wt: 3.5, mv: "pole", min: 54, pierce: 0.2, price: 180, desc: "A leaf-bladed thrusting spear that finds the gaps in armour." },
+    hasta: { slot: "weapon", name: "Hasta", dmg: 13.2, spd: 0.99, reach: 128, st: 10, wt: 3.5, mv: "pole", min: 54, pierce: 0.2, price: 180, desc: "A leaf-bladed thrusting spear that finds the gaps in armor." },
     hasta_long: { slot: "weapon", name: "Hoplite Dory", dmg: 15, spd: 0.9, reach: 140, st: 11.5, wt: 4.5, mv: "pole", min: 60, pierce: 0.25, price: 360, lvl: 6, desc: "The spear of Marathon. Unmatched reach behind a shield." },
     pugio: { slot: "weapon", name: "Pugio", dmg: 8, spd: 1.42, reach: 62, st: 6, wt: 1.5, mv: "dagger", pierce: 0.25, mods: { crit: 0.08 }, price: 120, desc: "A soldier's dagger. No reach at all, but it strikes before a sword can turn." },
     clava: { slot: "weapon", name: "Clava", dmg: 14.4, spd: 0.97, reach: 93, st: 9.6, wt: 4.4, mv: "maul", crush: 0.3, pierce: 0.25, mods: { poise: 0.12 }, price: 170, desc: "An oak club, bound and studded with iron. It does not care what you are wearing." },
@@ -125,7 +125,7 @@
   GL.UNIQUE = {
     u_oathkeeper: { base: "gladius_long", name: "Oathkeeper", mods: { crit: 0.08, dmg: 0.08 }, lore: "Carried by the first gladiator of Capua to walk out of the gate with the rudis in his hand." },
     u_adder: { base: "sica_long", name: "The Adder", mods: { bleed: 0.2, aspd: 0.06 }, lore: "Forged in the Haemus mountains. The blade has never been straightened, and neither was its maker." },
-    u_tidebreaker: { base: "trident_war", name: "Tidebreaker", mods: { poise: 0.2, reach: 0.06 }, lore: "Pulled from the harbour at Puteoli in a fisherman's net. He swore it was already bloody." },
+    u_tidebreaker: { base: "trident_war", name: "Tidebreaker", mods: { poise: 0.2, reach: 0.06 }, lore: "Pulled from the harbor at Puteoli in a fisherman's net. He swore it was already bloody." },
     u_taranis: { base: "clava_iron", name: "Taranis", mods: { poise: 0.2, dmg: 0.06 }, lore: "The smith who made the head was struck by lightning a week later. He lived, and asked for more money." },
     u_leonidas: { base: "hasta_long", name: "Spear of the Ephor", mods: { pierce: 0.15, heavy: 0.1 }, lore: "A Spartan family sold it to pay a debt, and wept." },
     u_whisper: { base: "pugio", name: "Whisper", mods: { crit: 0.15, critDmg: 0.2 }, lore: "One of twenty-three, if you believe the dealer." },
@@ -182,9 +182,9 @@
     return g;
   };
   GL.MODNAMES = {
-    dmg: "damage", light: "quick attack damage", heavy: "heavy attack damage", crit: "critical chance", critDmg: "critical damage", bleed: "chance to cause bleeding", poise: "stagger power", pierce: "armour ignored",
-    aspd: "attack speed", reach: "reach", hp: "health", block: "damage blocked", drainRes: "less stamina lost blocking", parryWin: "parry window", armor: "armour", armorHead: "head protection", woundRes: "wound resistance",
-    poiseRes: "steadiness", stMax: "stamina", stRegen: "stamina recovery", stCost: "stamina cost", speed: "movement speed", dodgeCost: "dodge cost", iframes: "dodge safety", favor: "crowd favour", furor: "furor gained",
+    dmg: "damage", light: "quick attack damage", heavy: "heavy attack damage", crit: "critical chance", critDmg: "critical damage", bleed: "chance to cause bleeding", poise: "stagger power", pierce: "armor ignored",
+    aspd: "attack speed", reach: "reach", hp: "health", block: "damage blocked", drainRes: "less stamina lost blocking", parryWin: "parry window", armor: "armor", armorHead: "head protection", woundRes: "wound resistance",
+    poiseRes: "steadiness", stMax: "stamina", stRegen: "stamina recovery", stCost: "stamina cost", speed: "movement speed", dodgeCost: "dodge cost", iframes: "dodge safety", favor: "crowd favor", furor: "furor gained",
     taunt: "taunt effect", purse: "prize money", spCost: "special cost", spDmg: "special damage", bash: "guard-break power", netT: "net duration", netRes: "net resistance", riposte: "riposte damage", lowHp: "damage when badly hurt", xp: "experience", heal: "recovery from injury",
   };
   GL.modText = (m) => Object.keys(m).filter((k) => GL.MODNAMES[k]).map((k) => (m[k] > 0 ? "+" : "−") + Math.round(Math.abs(m[k]) * 100) + "% " + GL.MODNAMES[k]).join(", ");

@@ -119,7 +119,7 @@
   C.feel = (v, t) => { want = v; tense = t; };
   /* a blow is louder than any crowd */
   C.dip = (v) => { if (!ac || !size) return; const t = ac.currentTime, g = duck.gain; if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else g.cancelScheduledValues(t); g.setTargetAtTime(1 - 0.42 * v, t, 0.012); g.setTargetAtTime(1, t + 0.1 + v * 0.1, 0.16); };
-  /* e: what happened, p 0..1: how good it was. "good" is anything the stands enjoy, "bad" hurts their favourite */
+  /* e: what happened, p 0..1: how good it was. "good" is anything the stands enjoy, "bad" hurts their favorite */
   C.react = (e, p = 0.5) => {
     if (!size) return; const v = (0.42 + p * 0.55) * (0.6 + size * 0.4); over = Math.min(1, over + p * p * 0.24 * (1 - over));
     /* a small thing right after a big one gets a shout, not another wave: cheering is only loud if there was quiet before it */

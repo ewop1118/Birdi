@@ -4,7 +4,7 @@
 (function (GL) {
   "use strict";
   const P = GL.P, Rig = GL.Rig, sh = Rig.sh, A = (GL.Arena = {}), LW = 2040, SEC = 290, TW = 256, TH = 66, S = Math.sin;
-  /* st stone, cl awning cloth, wall kind and colours, sand [far, near], sky [top, middle, horizon], out: the skyline */
+  /* st stone, cl awning cloth, wall kind and colors, sand [far, near], sky [top, middle, horizon], out: the skyline */
   const CITY = {
     capua: { st: "#8a5d36", timber: 1, rows: 5, cl: ["#8a281e", "#ecdebe"], wall: "plank", sand: ["#e2c18a", "#b5844a"], sky: ["#3f77ae", "#a3cbd0", "#f7e3b4"], out: "hills" },
     pompeii: { st: "#a08a72", rows: 6, cl: ["#9c3a1c", "#e8cf9a"], wall: "fresco", wc: "#8d2a1a", sand: ["#d9b88a", "#a27a4e"], sky: ["#3c6fa6", "#a8c4c6", "#f8dcae"], out: "vesuvius" },

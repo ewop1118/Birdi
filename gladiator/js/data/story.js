@@ -108,7 +108,7 @@
     ] },
     tour: { bg: "villa", s: [
       ["corvus", "Pack. We are going to Pompeii. Numerius Sura is giving games, and he has invited me, which means that he wants to be seen being richer than me."],
-      ["", "The night before the games there is a banquet. The fighters eat on couches in the middle of the room, and the guests walk around looking at them. It is an old custom. It is meant as an honour."],
+      ["", "The night before the games there is a banquet. The fighters eat on couches in the middle of the room, and the guests walk around looking at them. It is an old custom. It is meant as an honor."],
       ["sura", "Corvus's new bird. Smaller than I heard. Murranus! Come and see what you will be killing next year."],
       ["murranus", "I have seen it. I have stepped in it."],
       ["", "A silver-haired man in a broad purple stripe is watching you. Not your arms. Your face, as if he had mislaid something and was trying to remember where."],
@@ -255,7 +255,7 @@
     ] },
     cotta: { bg: "curia", s: [
       ["", "Rome does not begin. It thickens, for a whole morning, until you notice that you have been inside it for some time."],
-      ["", "The invitation is on cream vellum. The house on the Caelian has a floor that shows the Rape of the Sabines in eleven colours of stone."],
+      ["", "The invitation is on cream vellum. The house on the Caelian has a floor that shows the Rape of the Sabines in eleven colors of stone."],
       ["cotta", "I have followed you with such pleasure. You see, I believe that I had some small part in your beginnings."],
       ["", "He pours the wine himself. He is not apologising. He is showing you that he does not have to."],
       ["cotta", "You have friends who tell stories. Widows get lonely. Let me tell you a better one. The amphitheatre opens in the spring, and I sit on the board that allots the contracts. My fighters, your fighters, one stable. You would be the richest lanista who ever lived. All that I ask is that a certain tablet has an accident."],
@@ -293,7 +293,7 @@
       { c: [
         { t: "Go aboard alone, quietly, for the book.", fx: { flag: "ev2", xp: 80 }, go: "a" },
         { t: "Go aboard, take the book and open the hold.", go: "b", fx: { flag: ["ev2", "freedHalcyon"], human: 20, rel: { zosime: 20, cotta: -20 }, fac: { plebs: 8, senate: -5 }, injure: ["arm", 1] } },
-        { t: "Pay the harbour master to search her. (1,500 HS)", need: { money: 1500 }, fx: { money: -1500, why: "The harbour master", flag: ["ev2", "freedHalcyon"], inf: 6, human: 8 }, go: "c" },
+        { t: "Pay the harbor master to search her. (1,500 HS)", need: { money: 1500 }, fx: { money: -1500, why: "The harbor master", flag: ["ev2", "freedHalcyon"], inf: 6, human: 8 }, go: "c" },
       ] },
       { at: "a" }, ["", "The book is where she said. So are the voices under the deck. You stand there with your hand on the hatch, and then you go back over the side, because you came for the book. You will hear them for years."], { go: "z" },
       { at: "b" }, ["", "Two sailors, a dark ladder and a bar across a hatch. Then forty-one people in the torchlight, and not one of them moves, because they think it is a trick. You say it in your own language first. An old woman begins to cry."], ["zosime", "Get them into my warehouse. All of them. I have always wanted to be robbed of forty-one people."], { go: "z" },
@@ -360,7 +360,7 @@
       ["", "Whatever you choose, the arena will still be there in the morning. It always is. But people will want to know what the story was about."],
       { c: [
         { t: "Open the gate. Every fighter you own is free, and the school belongs to those who stay.", if: (G) => G.human >= 25 || G.st.freed >= 4, fx: { flag: "endGate" }, go: "gate" },
-        { t: "Build an empire. A school in every city, and your crest on every arena.", if: (G) => G.schools.length >= 1, fx: { flag: "endEmpire", money: 8000, why: "Imperial favour" }, go: "emp" },
+        { t: "Build an empire. A school in every city, and your crest on every arena.", if: (G) => G.schools.length >= 1, fx: { flag: "endEmpire", money: 8000, why: "Imperial favor" }, go: "emp" },
         { t: "Take the seat they are offering you among the powerful of Rome.", if: (G) => G.inf >= 50 || G.flags.knight || G.flags.cottaAlly, fx: { flag: "endPower", inf: 60 }, go: "pow" },
         { t: "Go back to {home}, and stand where the houses were.", fx: { flag: "endHome", human: 10 }, go: "home" },
         { t: "“I am a fighter. Somebody hand me a sword.”", fx: { flag: "endSand", fame: 100 }, go: "sand" },
@@ -404,7 +404,7 @@
       ["achil", "You had the better of the light."], ["amazon", "I had the better of you."],
       ["", "They fight at noon, with nobody paying. It lasts most of an hour. In the end they are both sitting on the sand, leaning back to back, because neither can stand up."],
       ["achil", "Draw?"], ["amazon", "Draw. Same time next year?"],
-      ["", "Achillia is quiet all the way to the harbour. Then she laughs, once, like someone finding a coin in an old coat."],
+      ["", "Achillia is quiet all the way to the harbor. Then she laughs, once, like someone finding a coin in an old coat."],
       { fx: (G) => { const a = G.fighters.achillia; if (a) { a.lvl = Math.max(a.lvl, 12); a.cap = 24; a.traits = ["loyal", "diligent"]; } GL.Quests.finish("amazon"); } },
     ] },
   };

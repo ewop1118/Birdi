@@ -77,7 +77,7 @@
     if (!ac || ac.state !== "running" || (GL.set.amb ?? 0.6) <= 0 || !bed || document.hidden) return; const P = PLACE[where], [, , v, sw] = P.bed, t = ac.currentTime; if (v) bed.g.gain.setTargetAtTime(v * (1 + Math.sin(t * 0.5) * sw), t, 0.5);
     if (t < soon) return; for (const k in P.bits) if (Math.random() < P.bits[k] * 0.26) { try { BIT[k](); } catch { /* audio is optional */ } if (k !== "fire") break; }
   }
-  /* ---- music: a lyre and frame drum in an old mode. Each mood has its own root, step and colour; heat tightens a fight ---- */
+  /* ---- music: a lyre and frame drum in an old mode. Each mood has its own root, step and color; heat tightens a fight ---- */
   const MODES = { calm: [0, 2, 3, 5, 7, 9, 10, 12, 14, 15], story: [0, 1, 4, 5, 7, 8, 10, 12, 13, 16], fight: [0, 1, 4, 5, 7, 8, 10, 12, 13, 16], sad: [0, 2, 3, 5, 7, 8, 11, 12, 14, 15], title: [0, 2, 3, 7, 8, 10, 12, 14, 15, 19], triumph: [0, 2, 4, 7, 9, 12, 14, 16, 19, 21], defeat: [0, 2, 3, 5, 7, 8, 10, 12, 14, 15], home: [0, 2, 4, 7, 9, 12, 14, 16, 19, 21] };
   const TUNE = { calm: [146.8, 0.36], story: [130.8, 0.42], fight: [110, 0.21], sad: [110, 0.52], title: [98, 0.3], triumph: [146.8, 0.22], defeat: [98, 0.5], home: [164.8, 0.34] }; let deg = 4, motif = [], heat = 0;
   A.heat = (v) => { heat = v; };

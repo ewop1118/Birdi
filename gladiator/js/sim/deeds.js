@@ -1,4 +1,4 @@
-/* Gladiator · sim/deeds.js: what you can do with your day. Places, people, favours, loans, cargo, the forge. No DOM. */
+/* Gladiator · sim/deeds.js: what you can do with your day. Places, people, favors, loans, cargo, the forge. No DOM. */
 (function (GL) {
   "use strict";
   const R = GL.R, U = GL.U, D = (GL.Deeds = {}), S = GL.School;
@@ -98,7 +98,7 @@
       walls: () => GL.fx({ fame: 15, buff: { k: "purse", v: 0.15, days: 16 } }), tax: () => { G.buffs.push({ k: "tax", v: 0.25, until: G.day + 32 }); return ["Upkeep down a quarter for 32 days"]; }, grain: () => { G.buffs.push({ k: "grain", v: 1, until: G.day + 65 }); return ["260 HS every market week for 64 days"]; },
       levy: () => { const s = GL.school(), m = S.market(s.city); for (let i = 0; i < 2; i++) { const f = GL.makeFighter({ lvl: Math.max(4, Math.min(18, G.me.lvl - R.i(1, 4))), status: "free", origin: "italy", cls: R.pick(["murmillo", "secutor", "hoplomachus"]), traits: ["loyal", R.pick(["stoic", "diligent"])], gift: 0.1 }); f.forHire = 1; f.house = null; G.fighters[f.id] = f; m.people.unshift(f.id); } return ["Two veterans are waiting at the recruiting table in " + GL.CITIES[s.city].name]; },
       steel: () => { const it = GL.rollItem(20, { slot: "weapon", cls: G.me.cls }); it.q = 3; G.inv.push(it); return ["Received " + GL.itemName(it)]; },
-      smear: () => { const h = G.houses.slice().sort((a, b) => b.rep - a.rep)[0]; h.rep *= 0.8; h.money *= 0.8; h.att = U.clamp(h.att - 6, -100, 100); GL.news("Ugly rumours are going round about " + GL.houseDef(h.id).name + ".", "town"); return [GL.houseDef(h.id).name + " loses a fifth of its standing"]; },
+      smear: () => { const h = G.houses.slice().sort((a, b) => b.rep - a.rep)[0]; h.rep *= 0.8; h.money *= 0.8; h.att = U.clamp(h.att - 6, -100, 100); GL.news("Ugly rumors are going round about " + GL.houseDef(h.id).name + ".", "town"); return [GL.houseDef(h.id).name + " loses a fifth of its standing"]; },
       pardon: () => { const h = G.houses.slice().sort((a, b) => a.att - b.att)[0]; h.att = 10; return [GL.houseDef(h.id).name + " will let it lie"]; },
       box: () => { const o = GL.fx({ fame: 40, fac: { palace: 12 } }), m = GL.Bouts.make(G.me, { type: "myth", city: "rome", day: G.day + 8 }); m.name = "Before the Emperor"; m.purse = Math.round(m.purse * 1.6); G.offers.unshift(m); return o.concat(["A great match in Rome is waiting among your offers"]); },
       knight: () => { G.flags.knight = 1; G.me.ep = G.me.ep || "Eques"; GL.news(G.me.name + " has been given the gold ring of a knight.", "title"); return ["All influence gains rise by a quarter"]; },

@@ -1,11 +1,11 @@
-/* Gladiator · data/world.js: cities, places, facilities, staff, political favours. */
+/* Gladiator · data/world.js: cities, places, facilities, staff, political favors. */
 (function (GL) {
   "use strict";
   /* tier: size of its games (1-5). rep: reputation needed to be invited. ludus: price of a school. */
   GL.CITIES = {
     capua: { name: "Capua", lon: 14.2, lat: 41.1, tier: 1, rep: 0, ludus: 9000, arena: "wood", every: 6, likes: "murmillo", title: "Champion of Campania", desc: "The old heart of the gladiator trade. Every lanista in Italy buys, sells or learned his business here.", lx: 1, ly: -1 },
     pompeii: { name: "Pompeii", lon: 14.5, lat: 40.75, tier: 2, rep: 60, ludus: 14000, arena: "stone", every: 9, likes: "thraex", title: "Lion of Pompeii", desc: "Rich, loud and painted to the rooftops. Its stone amphitheatre is older than Rome's.", lx: 1, ly: 1 },
-    puteoli: { name: "Puteoli", lon: 14.1, lat: 40.8, tier: 2, rep: 90, ludus: 15000, arena: "stone", every: 10, likes: "retiarius", title: "Harbour Crown", desc: "Rome's great harbour. Grain, spice, marble and people all come off the same ships.", lx: -1, ly: 1 },
+    puteoli: { name: "Puteoli", lon: 14.1, lat: 40.8, tier: 2, rep: 90, ludus: 15000, arena: "stone", every: 10, likes: "retiarius", title: "Harbor Crown", desc: "Rome's great harbor. Grain, spice, marble and people all come off the same ships.", lx: -1, ly: 1 },
     rome: { name: "Rome", lon: 12.5, lat: 41.9, tier: 5, rep: 320, ludus: 45000, arena: "flavian", every: 7, likes: "secutor", title: "Champion of Rome", desc: "The city. A million people, and every one of them has an opinion about your footwork.", lx: -1, ly: 0 },
     syracuse: { name: "Syracuse", lon: 15.3, lat: 37.1, tier: 2, rep: 150, ludus: 16000, arena: "stone", every: 12, likes: "hoplomachus", title: "Laurel of Syracuse", desc: "Still Greek at heart. They applaud skill here, and hiss at butchery.", lx: 1, ly: 1 },
     nemausus: { name: "Nemausus", lon: 4.4, lat: 43.8, tier: 3, rep: 220, ludus: 20000, arena: "stone", every: 12, likes: "murmillo", title: "Gallic Torque", desc: "A veterans' colony in Gaul, with an arena to match its pride.", lx: -1, ly: 0 },
@@ -31,7 +31,7 @@
     tavern: { name: "Tavern", bg: "tavern", cities: "*", need: "leave", desc: "Bad wine and good gossip." },
     slaves: { name: "Slave Market", bg: "slaves", cities: ["capua", "puteoli", "rome", "carthage", "ephesus", "alexandria", "londinium"], need: "free", desc: "You know this platform." },
     villa: { name: "Noble Estate", bg: "villa", cities: ["capua", "pompeii", "rome", "syracuse", "nemausus", "ephesus", "alexandria"], need: "rep", rep: 110, desc: "Cool marble, and conversation that means something else." },
-    port: { name: "Harbour", bg: "port", cities: ["puteoli", "carthage", "ephesus", "alexandria", "syracuse", "londinium"], need: "free", desc: "Masts, gulls and cargo from everywhere." },
+    port: { name: "Harbor", bg: "port", cities: ["puteoli", "carthage", "ephesus", "alexandria", "syracuse", "londinium"], need: "free", desc: "Masts, gulls and cargo from everywhere." },
     curia: { name: "Political District", bg: "curia", cities: ["rome"], need: "rep", rep: 300, desc: "Where the empire pretends to decide things." },
     temple: { name: "Temple of Nemesis", bg: "temple", cities: ["capua", "pompeii", "rome", "ephesus"], need: "leave", desc: "Every fighter comes here sooner or later." },
   };
@@ -43,7 +43,7 @@
     clinic: { name: "Valetudinarium", icon: "heal", base: 1300, desc: "Clean linen, vinegar, honey and a good table.", fx: (n) => "+" + n * 20 + "% healing, wounds less often fatal" },
     kitchen: { name: "Kitchen", icon: "bowl", base: 800, desc: "Barley, beans and ash-water. Meat on market days.", fx: (n) => "+" + n * 2 + " morale, +" + n * 3 + " condition recovered daily" },
     baths: { name: "Bath House", icon: "drop", base: 1800, desc: "Hot room, cold plunge, an oil flask for everyone.", fx: (n) => "+" + n * 3 + " morale, +" + n * 4 + " condition recovered daily" },
-    armoury: { name: "Armoury", icon: "helm", base: 1500, desc: "Racks, whetstones and a man who knows how to use them.", fx: (n) => "Fighters hit " + n * 2 + "% harder. Forge discount " + n * 5 + "%" },
+    armoury: { name: "Armory", icon: "helm", base: 1500, desc: "Racks, whetstones and a man who knows how to use them.", fx: (n) => "Fighters hit " + n * 2 + "% harder. Forge discount " + n * 5 + "%" },
     shrine: { name: "Shrine of Nemesis", icon: "flame", base: 900, desc: "A niche, a lamp and a list of names.", fx: (n) => "Loyalty grows " + n * 15 + "% faster, grief passes sooner" },
     hall: { name: "Tablinum and Gate", icon: "column", base: 1600, desc: "The face your school shows the street. Sponsors judge by it.", fx: (n) => "+" + n * 12 + "% sponsor money, +" + n + " school reputation per market week" },
   };
@@ -54,7 +54,7 @@
     doctor: { name: "Doctor (trainer)", icon: "sword", wage: 45, desc: "Trains fighters of his own class half as fast again, and everyone else a little faster." },
     medicus: { name: "Medicus", icon: "heal", wage: 50, desc: "Wounds close faster and fewer fighters are lost." },
     cook: { name: "Cook", icon: "bowl", wage: 20, desc: "Lifts morale and condition." },
-    smith: { name: "Armourer", icon: "helm", wage: 40, desc: "Now and then forges a piece for your stores." },
+    smith: { name: "Armorer", icon: "helm", wage: 40, desc: "Now and then forges a piece for your stores." },
     agent: { name: "Agent", icon: "scroll", wage: 40, desc: "Finds better matches and pushes purses up." },
     guard: { name: "Captain of the Watch", icon: "shield", wage: 30, desc: "Prevents brawls, thefts and sabotage." },
   };
@@ -65,13 +65,13 @@
 
   GL.FACTIONS = { plebs: ["The People", "Bigger crowds and warmer ones"], senate: ["The Senate", "Licences, courts and contracts"], palace: ["The Palace", "Imperial games and imperial attention"], legion: ["The Legions", "Recruits, steel and protection"] };
 
-  /* Political favours bought with influence */
+  /* Political favors bought with influence */
   GL.FAVOURS = {
     walls: { name: "Painted notices", cost: 12, cd: 16, who: "plebs", d: "Your name on every wall in the city. +15 fame, and purses rise 15% for 16 days." },
     tax: { name: "A friendly assessor", cost: 25, cd: 48, who: "senate", need: 20, d: "School upkeep falls by a quarter for 32 days." },
     grain: { name: "Grain contract", cost: 45, cd: 64, who: "senate", need: 35, d: "A share of the grain supply: 260 HS every market week for 64 days." },
     levy: { name: "Discharged soldiers", cost: 30, cd: 40, who: "legion", need: 25, d: "Two hardened volunteers present themselves at your recruiting table." },
-    steel: { name: "From the legion's armoury", cost: 35, cd: 48, who: "legion", need: 40, d: "A master-quality weapon finds its way into your stores." },
+    steel: { name: "From the legion's armory", cost: 35, cd: 48, who: "legion", need: 40, d: "A master-quality weapon finds its way into your stores." },
     smear: { name: "Whisper campaign", cost: 30, cd: 32, who: "plebs", need: 20, d: "The strongest rival school loses standing and sponsors." },
     pardon: { name: "Quiet pardon", cost: 40, cd: 60, who: "senate", need: 30, d: "One rival house that hates you agrees to forget why." },
     box: { name: "A seat near the Emperor", cost: 70, cd: 80, who: "palace", need: 45, d: "+40 fame, +12 Palace standing and a guaranteed great match in Rome." },

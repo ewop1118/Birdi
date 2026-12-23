@@ -6,7 +6,7 @@
   let D = null, cat = "face", grp = "", view = "body", side = 1, act1 = 0, warn = "", chat = null, pend = null, mark = "";
   const copy = (o) => JSON.parse(JSON.stringify(o)), COL = "color", ids = (k) => Y.L[k].map((x) => x[0]);
 
-  /* ---- what can be changed. kind: list = pick one entry, sw = colours, form = own html ---- */
+  /* ---- what can be changed. kind: list = pick one entry, sw = colors, form = own html ---- */
   const look = (k, l) => ({ l, get: (d) => d.look[k], set: (d, v) => { d.look[k] = v; } });
   const tat = (k) => ({ l: "t_" + k, tat: k, get: (d) => (d.look.tt || {})[k] || "none", set: (d, v) => { d.look.tt = { ...(d.look.tt || {}), [k]: v }; } });
   const DEF = { helm: "auto", mask: "none", plume: "auto", chest: "strap", shoulder: "auto", arm: "auto", legs: "auto", feet: "sandal", belt: "wide", cloth: "sub", cape: "none", shield: "emblem" };
