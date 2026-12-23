@@ -135,6 +135,7 @@
   function draw(c, t) {
     const me = live.me, lim = ui.span() / 2 + 120, all = [...live.people, ...live.crowd, me].filter((a) => Math.abs(a.x - live.cam) < lim).sort((a, b) => a.y - b.y), cyc = 1.5, n = Math.floor(t / cyc), q = t % cyc;
     if (me.tx !== null && !pend) { c.strokeStyle = "rgba(255,224,150,.8)"; c.lineWidth = 3; c.beginPath(); c.ellipse(me.tx, me.ty, 22 + Math.sin(t * 9) * 3, 7, 0, 0, 7); c.stroke(); }
+    if (G_().place === "street") { const at = GL.Places.slots(G_().city).at; GL.Empire.gifts(G_().city).forEach((k, i) => { const j = [1, 3, 4, 2, 5][i], x = at[j] ? at[j][1] + 195 : 0; if (x && Math.abs(x - live.cam) < lim + 60) GL.Venue.gift(c, k, x, 530, "", t); }); }
     if (G_().place === "ludus" && ownS()) GL.SeasonUI.riches(c, ownS(), t, (x) => Math.abs(x - live.cam) < lim + 60);
     const gl = things.find((x) => x.glint); if (gl) { const k = 0.5 + 0.5 * Math.sin(t * 4); GL.P.glow(c, gl.x, gl.y - 6, 30 + k * 16, "rgba(255,220,120,.7)"); c.fillStyle = "#ffe9a8"; c.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 3 : 9 + k * 6, a = (i * Math.PI) / 4; c[i ? "lineTo" : "moveTo"](gl.x + Math.cos(a) * r, gl.y - 6 + Math.sin(a) * r); } c.fill(); }
     all.forEach((a, i) => {

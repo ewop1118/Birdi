@@ -116,7 +116,7 @@
   act.court = async (k) => { const r = D.court(k); if (r.no) return ui.no(r.no); await ui.say(D.GIFTS[k][0], "Your name is read aloud, slightly mispronounced, and people clap.", r.out, { cls: "small" }); ref(); };
 
   /* ---- Finances ---- */
-  const CATS = { arena: "Purses", upkeep: "Upkeep", recruit: "Recruiting", contracts: "Contracts", training: "Courses", venue: "Arena costs", bets: "Bets", gear: "Arms and armor", build: "Building", deals: "Dealings", sponsor: "Sponsors", "arena-own": "Arena takings", trade: "Cargo", travel: "Travel", living: "Living", loan: "Loans", freedom: "Freedom", other: "Other" };
+  const CATS = { arena: "Purses", upkeep: "Upkeep", recruit: "Recruiting", contracts: "Contracts", training: "Courses", venue: "Arena costs", gifts: "Gifts", bets: "Bets", gear: "Arms and armor", build: "Building", deals: "Dealings", sponsor: "Sponsors", "arena-own": "Arena takings", trade: "Cargo", travel: "Travel", living: "Living", loan: "Loans", freedom: "Freedom", other: "Other" };
   S.finance = {
     mat: "wax", title: () => "Finances", html: () => {
       const G = G_(), since = G.day - 24, L = G.ledger.filter((x) => x.d > since), PU = GL.Life.purse(), sum = {}; L.forEach((x) => { sum[x.cat] = (sum[x.cat] || 0) + x.n; }); const mx2 = Math.max(1, ...Object.values(sum).map(Math.abs)), bill = G.schools.reduce((n, s) => { const b = Sc.bill(s); return n + b.food + b.wages + b.staff + b.house; }, 0), inc = (G.spons ? G.spons.pay : 0) + (GL.buff("grain") ? 260 : 0) + G.arenas.reduce((n, c) => n + GL.Empire.plan(c).net, 0);
