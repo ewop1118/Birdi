@@ -5,7 +5,11 @@ const mem = {};
 globalThis.localStorage = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => delete mem[k] };
 const GL = require("./load.js")();
 let n = 0;
-const test = (name, f) => { f(); n++; if (process.argv.includes("-v")) console.log("ok", name); };
+/* the first process only hands out work: three parts of the checks and six careers, each in a process of its own */
+const lead = !["--career", "--part", "--only"].some((k) => process.argv.includes(k)); let skip = lead || process.argv.includes("--career"), seen = 0;
+/* --part 1/3 runs every third check, so that the parts can run side by side; --only word runs the checks whose name has it */
+const opt = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; }, part = (opt("--part") || "").split("/").map(Number), only = opt("--only");
+const test = (name, f) => { if (skip || (only && !name.includes(only)) || (part[1] && seen++ % part[1] !== part[0] - 1)) return; f(); n++; if (process.argv.includes("-v")) console.log("ok", name); };
 
 /* walk a story scene, taking choice `pick(choices)`; fights are settled by the engine */
 function playScene(id, log) {
@@ -150,17 +154,38 @@ test("learned styles count towards goals, and the day still ends", () => {
   for (const a of Object.values(GL.ACH)) if (typeof a[2] === "function") a[2](G);
 });
 
+test("relics: the trail, the keeper, every road to them and every power", () => {
+  const Q = GL.Relics, E = GL.Engine; assert.strictEqual(Q.IDS.length, 10);
+  for (const [i, city] of Object.keys(Q.TRAIL).entries()) for (let way = 0; way < 4; way++) {
+    const G = GL.newGame({ seed: 40 + i, cls: GL.CLASS_IDS[(i + way) % 6] }); GL.G = G; G.phase = "free"; G.flags.met = G.flags.oath = 1; G.city = city; G.place = "street"; G.money = 9000; G.me.attr.cha = G.me.attr.tec = G.me.attr.agi = G.me.attr.end = 100;
+    const u = Q.of(city); let r, n = 0; while (!(r = (G.ap = 3, Q.follow())).event && n++ < 60) assert(!r.no && r.t, city + ": " + r.no); assert(r.event, city);
+    const c = GL.Events.load(r.event); assert(c && c.f && c.f.gear[GL.UNIQUE[u].slot].u === u); assert(!/[{}]/.test(GL.Events.text(c.e.text)));
+    const out = GL.Events.choose(way); assert(out.text && !/undefined|[{}]/.test(out.text));
+    if (way === 0) { const m = G.booked.concat(G.offers).find((x) => x.relic === u); assert(m, "the duel is arranged"); G.day = m.day; GL.Bouts.apply(m, GL.Bouts.quick(m)); assert(Q.has(u) || G.hunts[city].wait > G.day); assert(!G.booked.includes(m)); }
+    if (way === 1) { assert(Q.has(u)); const it = G.inv.find((x) => x.u === u), b = GL.BASES[it.base]; for (const cls of GL.CLASS_IDS) { const f = GL.makeFighter({ lvl: 9, cls }); f.gear[b.slot] = Q.fitted(f, it); assert(GL.combatStats(f).mods); assert(E.auto({ fighters: [{ f, team: 0 }, { f: GL.makeFighter({ lvl: 9 }), team: 1 }], seed: i * 9 + 1 }).winner !== undefined); } assert.strictEqual(Q.stage(city), 4); assert(!Q.follow().event); }
+    JSON.stringify(G);
+  }
+  /* each power happens in a real bout */
+  const seen = {}, G = GL.newGame({ seed: 4 }); GL.G = G; for (const u of Q.IDS) for (let k = 0; k < 14 && !(seen[u] > 1); k++) { const f = GL.makeFighter({ lvl: 12, cls: "murmillo" }), x = GL.makeFighter({ lvl: 14, cls: k % 2 ? "secutor" : "murmillo" }); f.gear[GL.UNIQUE[u].slot] = Q.make(u, f.cls); const g = E.auto({ fighters: [{ f, team: 0 }, { f: x, team: 1 }], seed: 100 + k }); const me = g.list[0]; if (me.lasted) seen.u_name = 2; if (me.opened) seen.u_ember = 2; if (me.clock > 5) seen.u_hand = 2; }
+  assert(seen.u_name && seen.u_ember && seen.u_hand, JSON.stringify(seen));
+  const f = GL.makeFighter({ lvl: 9, cls: "murmillo" }), hp = GL.combatStats(f).maxHp; f.gear.charm = Q.make("u_name", f.cls); f.gear.head = Q.make("u_stone", f.cls); assert.strictEqual(Q.pairs(f).length, 1); assert(GL.combatStats(f).maxHp > hp);
+});
+
+function endings() { GL.G = GL.newGame({ seed: 3 }); const G = GL.G; G.phase = "free"; G.human = 50; G.inf = 200; GL.School.found("capua", "X"); const c = GL.SCENES.legend.s.find((x) => x.c).c; assert(c.every((x) => !x.if || x.if(G))); c.forEach(() => { delete G.flags.ended; playScene("legend"); assert(G.flags.ended); }); }
 const RUNS = [["murmillo", 11], ["retiarius", 22], ["dimachaerus", 33], ["thraex", 44], ["hoplomachus", 55], ["secutor", 66]];
 const DAYS = 480, arg = process.argv.indexOf("--career");
 if (arg > 0) {
+  skip = false;
   const r = career(+process.argv[arg + 2], DAYS, process.argv[arg + 1], []), G = GL.G;
   test("rival houses change on their own", () => { assert(G.houses.every((h) => h.roster.length >= 3)); assert(G.houses.reduce((n, h) => n + h.w, 0) > 100); assert(Object.values(G.titles).every((x) => x)); });
   test("saves round-trip", () => { const a = JSON.stringify(GL.G); GL.slot = 2; assert(GL.Save.write(2)); GL.G = null; assert(GL.Save.load(2)); const b = JSON.parse(JSON.stringify(GL.G)); delete b.rs; const c = JSON.parse(a); delete c.rs; assert.deepStrictEqual(b, c); assert(a.length < 900000, "save is " + a.length); GL.World.day(); GL.Save.import(GL.Save.export()); assert.throws(() => GL.Save.import("{}")); });
   const M = G.me; console.log(JSON.stringify({ cls: M.cls, free: r.freeDay, lvl: M.lvl, rec: M.w + "-" + M.l, money: G.money, rep: Math.round(G.rep), fame: Math.round(G.fame), crew: GL.crew().length, marks: r.marks }));
+} else if (!lead) {
+  test("every ending can be reached", endings); console.log("CHECKS " + n);
 } else {
-  const { execFile } = require("child_process");
-  const queue = RUNS.slice(), res = []; let live = 0, failed = 0;
-  const next = () => { while (live < Math.max(1, require("os").cpus().length) && queue.length) { const [c, s] = queue.shift(); live++; execFile(process.execPath, [__filename, "--career", c, s], (e, out, err) => { live--; if (e) { failed = 1; console.error("career " + c + " failed\n" + err); } else res.push(JSON.parse(out)); if (!queue.length && !live) finish(); else next(); }); } };
+  skip = false; const { execFile } = require("child_process");
+  const queue = [...[1, 2, 3].map((i) => ["--part", i + "/3"]), ...RUNS], res = []; let live = 0, failed = 0;
+  const next = () => { while (live < Math.max(1, require("os").cpus().length) && queue.length) { const [c, s] = queue.shift(); live++; const unit = c === "--part", args = unit ? [c, s] : ["--career", c, s]; if (process.argv.includes("-v")) args.push("-v"); execFile(process.execPath, [__filename, ...args], (e, out, err) => { live--; if (e) { failed = 1; console.error("career " + c + " failed\n" + err); } else if (unit) { n += +/CHECKS (\d+)/.exec(out)[1]; if (process.argv.includes("-v")) console.log(out.trim()); } else res.push(JSON.parse(out.trim().split("\n").pop())); if (!queue.length && !live) finish(); else next(); }); } };
   const finish = () => {
     if (failed) process.exit(1);
     if (process.argv.includes("-v")) res.forEach((r) => console.log("  ", JSON.stringify(r)));
@@ -175,5 +200,4 @@ if (arg > 0) {
 console.log("Gladiator: " + n + " checks and " + res.length + " full careers passed");
   };
   next();
-  test("every ending can be reached", () => { GL.G = GL.newGame({ seed: 3 }); const G = GL.G; G.phase = "free"; G.human = 50; G.inf = 200; GL.School.found("capua", "X"); const c = GL.SCENES.legend.s.find((x) => x.c).c; assert(c.every((x) => !x.if || x.if(G))); c.forEach(() => { delete G.flags.ended; playScene("legend"); assert(G.flags.ended); }); });
 }

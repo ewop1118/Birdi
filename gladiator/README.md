@@ -27,14 +27,15 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/combat/`: fighter numbers, AI, the fight engine, fighting styles (`arts.js`), `arena.js`, which paints the ten arenas, and `view.js`, which draws the fight
 - `js/sim/`: the game state, matchmaking and pay, schools, the daily tick, things you can do in a day, and `life.js`: next steps, visitors, chatter
 - `js/sim/season.js`: the school league, yard ranks and quarrels, town days, hidden places and the lifelong rival
-- `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets, `dress.js` the fighters and what they wear, `folk.js` the townspeople and animals, `air.js` roofs, walls, light and everything that moves in the wind)
+- `js/sim/relics.js`: ten relics, their trails, keepers, powers and pairs
+- `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets, `dress.js` the fighters and what they wear, `folk.js` the townspeople and animals, `feel.js` the expressions, `air.js` roofs, walls, light and everything that moves in the wind)
 - `js/ui/`: windows, story, the six sections, and `realm.js`: the world you walk around in, `style.js`: the character creator, `season.js`: the league and yard screens, and `drills.js`: the five training games
 
 The engine and simulation never touch the page, so they also run in Node. The game state, `GL.G`, is plain JSON. Three saves are kept in localStorage under `gladiator-saves-v1`, and Settings can export and import them.
 
 ## Tests
 
-`node gladiator/tests/sim.test.js` runs the unit checks, then plays six careers of 480 days each. Add `-v` for the numbers.
+`node gladiator/tests/sim.test.js` runs the unit checks, then plays six careers of 480 days each. Add `-v` for the numbers, or `--only relics` to run just the checks with that word in their name.
 
 Fonts: Cinzel, Alegreya and Alegreya Sans, under the SIL Open Font License (`fonts/LICENSE-OFL.txt`).
 

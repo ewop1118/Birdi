@@ -23,6 +23,7 @@
       case "block": A("clang"); shake(e.heavy ? 5 : 2); burst(e.x, gy(e.z) - 104, e.z, 6, "#ffe0a0", 200, 0.22, 2.4, 300); break;
       case "parry": A("parry"); shake(6); burst(e.x, gy(e.z) - 108, e.z, 18, "#fff3c4", 340, 0.4, 3, 260); add({ k: "ring", x: e.x, y: gy(e.z) - 108, z: e.z, life: 0.3, sz: 74, col: "255,230,150" }); call(e.d, "Parry", "#ffe27a", 1); slow = Math.max(slow, 0.22); if (e.d === human) A("gasp"); break;
       case "break": A("crash"); shake(8); burst(e.x, gy(e.z) - 100, e.z, 12, "#d8b070", 260, 0.4, 4); call(e.d, "Guard broken", "#ff9d86", 1); break;
+      case "relic": call(e.c, e.t, "#8fe3ff", e.big); if (e.big) { A("cheer"); shake(8); slow = Math.max(slow, 0.5); flash = Math.max(flash, 0.35); } break;
       case "evade": call(e.c, "Dodge", "#bfe3d6"); break; case "dodge": A("dodge"); dust(e.c.x, e.c.z, 5); break;
       case "throw": A("net"); break; case "netted": A("net"); call(e.c, "Netted", "#e8d8a8", 1); break; case "free": dust(e.c.x, e.c.z, 5); break;
       case "special": A("horn"); call(e.c, GL.CLASSES[e.c.st.cls].special.name, "#ffcf5a", 1); slow = Math.max(slow, 0.18); break;

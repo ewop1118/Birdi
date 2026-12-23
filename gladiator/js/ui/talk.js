@@ -6,8 +6,9 @@
   const box = () => $("#talk");
   /* one line of speech; resolves when the reader moves on */
   function line(id, text, skip) {
+    const feel = id ? GL.Feel.tone(text) : "";
     return new Promise((res) => {
-      const w = id ? who(id) : null, e = box(); e.className = "on" + (id ? "" : " nar"); e.innerHTML = `${w && !w.np ? `<div class="tp">${GL.Portrait.img(id, "big")}</div>` : ""}<div class="tb">${w ? `<div class="tn">${U.esc(w.n)}${w.r ? `<small>${U.esc(w.r)}</small>` : ""}</div>` : ""}<p aria-live="polite"></p><div class="tf"><button class="lnk" data-t="ff">Skip ahead</button><button class="btn sm" data-t="n">Continue</button></div></div>`;
+      const w = id ? who(id) : null, e = box(); e.className = "on" + (id ? "" : " nar"); e.innerHTML = `${w && !w.np ? `<div class="tp">${GL.Portrait.felt(id, feel, "big")}</div>` : ""}<div class="tb">${w ? `<div class="tn">${U.esc(w.n)}${w.r ? `<small>${U.esc(w.r)}</small>` : ""}</div>` : ""}<p aria-live="polite"></p><div class="tf"><button class="lnk" data-t="ff">Skip ahead</button><button class="btn sm" data-t="n">Continue</button></div></div>`;
       const p = e.querySelector("p"); let i = 0, iv; ui.view.talk = id ? 1 : 0; const done = () => { ui.view.talk = 0; clearInterval(iv); p.textContent = text; i = text.length; };
       if (skip.v) { done(); } else iv = setInterval(() => { i += 2; p.textContent = text.slice(0, i); if (i >= text.length) done(); }, 18);
       let over = 0; const end = (ff) => { if (over) return; over = 1; removeEventListener("keydown", kd, true); e.onclick = null; clearInterval(iv); if (ff) skip.v = 1; res(); }, next = () => (i < text.length ? done() : end());
@@ -28,10 +29,12 @@
   /* who stands where: you on the left, the others on the right, the newest nearest. The camera leans towards whoever speaks. */
   let cast = [];
   const HANDS = { maro: "vine", corvus: "tablet", philaenis: "scroll", lucia: "cup", tubal: "", cotta: "scroll", martial: "cup", zosime: "tablet", laetus: "tablet", varro: "cross", priestess: "", sura: "cross", aurelia: "" };
-  const stage = (id) => {
+  /* the others listen, and it shows */
+  const REACT = { angry: "worry", shout: "worry", laugh: "glad", glad: "glad", sad: "sad", pain: "worry", shock: "worry" };
+  const stage = (id, text = "") => {
     const V = ui.view, G = GL.G; if (!id) { cast.forEach((p) => { p.on = 0; }); V.close = 1; V.look = 640; V.talk = 0; V.dirty = 1; return; }
     let p = cast.find((q) => q.id === id); if (!p) { const N = GL.NPCS[id], f = id === "me" ? G && G.me : !N && G && GL.F(id); if (!N && !f) return stage(null); const mine = id === "me"; if (!mine) cast = cast.filter((q) => q.id === "me" || q.near).map((q) => (q.id === "me" ? q : { ...q, near: 0, x: 1095, y: 632, s: q.s * 0.93 })); p = { id, near: mine ? 0 : 1, x: mine ? 385 : 875, y: mine ? 664 : 658, s: 2.08, face: mine ? 1 : -1, enter: mine ? -1 : 1, lit: 0, ...(N ? { look: N.look, act: HANDS[id] } : { f, st: { bare: !/arena|colosseum|gate|yard/.test(V.id) } }) }; cast.push(p); if (!mine && G && !cast.some((q) => q.id === "me")) cast.push({ id: "me", x: 385, y: 664, s: 2.02, face: 1, enter: -1, lit: 0, f: G.me, st: { bare: 1 } }); }
-    cast.forEach((q) => { q.on = q === p ? 1 : 0; }); V.folk = cast.map((q) => q); V.hero = null; V.close = 1.09; V.look = p.x; V.aim = p.x; V.dirty = 1;
+    const fl = GL.Feel.tone(text); cast.forEach((q) => { q.on = q === p ? 1 : 0; q.feel = q === p ? fl : REACT[fl] || ""; }); V.folk = cast.map((q) => q); V.hero = null; V.close = 1.09; V.look = p.x; V.aim = p.x; V.dirty = 1;
   };
   /* the herald calls the fighters out, each under their own colours */
   T.enter = async (list, bg) => {
@@ -47,7 +50,7 @@
     const go = (l) => { const k = s.findIndex((x) => x.at === l); return k < 0 ? s.length : k; };
     while (i < s.length) {
       const x = s[i];
-      if (Array.isArray(x)) { stage(x[0]); await line(x[0], T.fill(x[1]), skip); i++; continue; }
+      if (Array.isArray(x)) { stage(x[0], T.fill(x[1])); await line(x[0], T.fill(x[1]), skip); i++; continue; }
       if (x.bg) { cast = []; ui.setScene(x.bg, [], { zoom: 1 }); await wait(skip.v ? 60 : 500); i++; continue; }
       if (x.c) { skip.v = 0; const k = await choose(x.c), c = x.c[k]; const o = GL.fx(c.fx); outToast(o); i = c.go ? go(c.go) : i + 1; continue; }
       if (x.fight) { skip.v = 0; hide(); const w = await GL.Flow.lesson(x.fight); i = go(w ? x.win : x.lose); ui.talking = 1; document.body.classList.add("talking"); continue; }
@@ -70,9 +73,9 @@
     const N = GL.NPCS[id], D = GL.Deeds; let say = D.greet(id); T.with = id; T.hush = performance.now() + 2600; ui.talking = 1; document.body.classList.add("talking");
     for (;;) {
       T.hush = performance.now() + 900 + String(say).length * 42;
-      const G = GL.G, rel = Math.round(GL.npcRel(id)), q = GL.Quests.offer(id), open = Object.keys(G.quests).find((k) => !G.quests[k].done && GL.QUESTS[k].who === id && GL.QUESTS[k].pay && !G.quests[k].paid), extra = GL.Politics && GL.Politics.talk ? GL.Politics.talk(id) : [];
+      T.feel = GL.Feel.tone(T.fill(say)) || GL.Feel.npc(id); const G = GL.G, rel = Math.round(GL.npcRel(id)), q = GL.Quests.offer(id), open = Object.keys(G.quests).find((k) => !G.quests[k].done && GL.QUESTS[k].who === id && GL.QUESTS[k].pay && !G.quests[k].paid), extra = GL.Politics && GL.Politics.talk ? GL.Politics.talk(id) : [];
       const opt = [...N.ask.map((a, i) => ({ k: "a" + i, t: "Ask about " + a[0], s: G.talk[id + i] ? "" : "new" })), ...(q ? [{ k: "q", t: "“Something is on your mind.”", s: "quest" }] : []), ...(open ? [{ k: "p", t: "Hand over " + U.hs(GL.QUESTS[open].pay) + " for “" + GL.QUESTS[open].name + "”", s: "quest", no: G.money < GL.QUESTS[open].pay }] : []), { k: "t", t: "Spend an hour together", s: "1 hour", no: D.cool("time" + id, 1) || G.ap < 1 }, { k: "g", t: "Bring a present", s: U.hs(D.giftCost(id)), no: D.cool("gift" + id, 4) || G.money < D.giftCost(id) }, ...extra, { k: "x", t: "Take your leave" }];
-      const v = await new Promise((res) => { const e = box(); e.className = "on npc"; e.innerHTML = `<div class="tp">${GL.Portrait.img(id, "big")}</div><div class="tb"><div class="tn">${U.esc(N.name)}<small>${U.esc(N.role)}</small><span class="rel" title="How they feel about you: ${rel}">${GL.icon(rel >= 0 ? "heal" : "flame")}${rel > 0 ? "+" : ""}${rel}</span></div><p>${U.esc(T.fill(say))}</p><div class="chs two">${opt.map((o, i) => `<button data-k="${o.k}" ${o.no ? "disabled" : ""}><b>${i + 1}</b><span>${U.esc(o.t)}</span>${o.s ? `<small>${o.s}</small>` : ""}</button>`).join("")}</div></div>`; const end = (k) => { removeEventListener("keydown", kd, true); e.onclick = null; GL.Audio.play("click"); res(k); }; const kd = (ev) => { if (ev.key === "Escape") { ev.stopPropagation(); return end("x"); } const b = e.querySelectorAll(".chs button")[+ev.key - 1]; if (b && !b.disabled) { ev.stopPropagation(); end(b.dataset.k); } }; addEventListener("keydown", kd, true); e.onclick = (ev) => { const b = ev.target.closest("[data-k]"); if (b && !b.disabled) end(b.dataset.k); }; });
+      const v = await new Promise((res) => { const e = box(); e.className = "on npc"; e.innerHTML = `<div class="tp">${GL.Portrait.felt(id, GL.Feel.tone(T.fill(say)), "big")}</div><div class="tb"><div class="tn">${U.esc(N.name)}<small>${U.esc(N.role)}</small><span class="rel" title="How they feel about you: ${rel}">${GL.icon(rel >= 0 ? "heal" : "flame")}${rel > 0 ? "+" : ""}${rel}</span></div><p>${U.esc(T.fill(say))}</p><div class="chs two">${opt.map((o, i) => `<button data-k="${o.k}" ${o.no ? "disabled" : ""}><b>${i + 1}</b><span>${U.esc(o.t)}</span>${o.s ? `<small>${o.s}</small>` : ""}</button>`).join("")}</div></div>`; const end = (k) => { removeEventListener("keydown", kd, true); e.onclick = null; GL.Audio.play("click"); res(k); }; const kd = (ev) => { if (ev.key === "Escape") { ev.stopPropagation(); return end("x"); } const b = e.querySelectorAll(".chs button")[+ev.key - 1]; if (b && !b.disabled) { ev.stopPropagation(); end(b.dataset.k); } }; addEventListener("keydown", kd, true); e.onclick = (ev) => { const b = ev.target.closest("[data-k]"); if (b && !b.disabled) end(b.dataset.k); }; });
       if (v === "x") break; if (v[0] === "a" && v.length < 3) { say = D.ask(id, +v[1]); continue; }
       if (v === "t") { const r = D.time(id); say = r.t || r; GL.Flow && GL.Flow.hud(); continue; } if (v === "g") { const r = D.gift(id); say = r.t || r; GL.Flow.hud(); continue; }
       if (v === "p") { GL.Quests.pay(open); say = "“I will not forget this.”"; GL.Flow.hud(); continue; }
