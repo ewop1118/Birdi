@@ -98,7 +98,7 @@
   const habit = (c, k) => { for (const q in c.hab) c.hab[q] *= 0.92; c.hab[k] = (c.hab[k] || 0) + 1; };
   const granted = (g, c, k) => { if (g.wish && g.wish.k === k && c.ctrl === "human") { g.wish = null; g.wishT = 15 + g.rnd() * 8; g.wishes++; favor(g, c, 11); furor(c, 14); g.excite = 1; ev(g, "granted", { c, n2: g.wishes }); } };
   function floor(g, c, a) {
-    if (!alive(c) || c.beast) return; c.state = "floor"; c.t = 0; c.dur = 1.15; c.guard = 0; c.mv = null; c.seq = null; c.y = 0; c.poise = c.st.poiseMax;
+    if (!alive(c) || c.beast) return; if (c.st.mods.rooted) { ev(g, "relic", { c, t: "Rooted" }); return stagger(g, c, 0.55, "poise"); } c.state = "floor"; c.t = 0; c.dur = 1.15; c.guard = 0; c.mv = null; c.seq = null; c.y = 0; c.poise = c.st.poiseMax;
     ev(g, "floor", { c, by: a }); if (a) { favor(g, a, 6); if (a.st.tech.imperial) furor(a, 25); }
   }
   function begin(g, c, mv, sp) {
@@ -206,6 +206,8 @@
     d.hp -= dmg; d.stats.taken += dmg; if (a) a.stats.dealt += dmg;
     d.idleT = 0;
     if (g.cfg.touch) { if (a && !info.block) { a.touches = (a.touches || 0) + (info.heavy || info.crit ? 2 : 1); } if (d.hp < 1) d.hp = 1; }
+    if (a && a.st.mods.drink && dmg > 0 && alive(a)) a.hp = Math.min(a.st.maxHp, a.hp + dmg * 0.1);
+    if (d.hp <= 0 && d.st.mods.last && !d.lasted) { d.lasted = 1; d.hp = d.st.maxHp * 0.18; d.stam = Math.max(d.stam, d.capSt * 0.6); d.bleedT = 0; ev(g, "relic", { c: d, t: "Not yet", big: 1 }); favor(g, d, 12); g.slow = Math.max(g.slow, 0.5); if (a) a.kx -= a.face * 220; return; }
     if (d.hp <= 0) {
       d.hp = 0; d.state = "down"; d.t = 0; d.guard = 0; d.mv = null; d.seq = null; d.vx = d.vz = 0; d.by = a; d.netT = 0;
       ev(g, "down", { c: d, by: a, big: info.heavy || info.crit });
@@ -217,7 +219,7 @@
   function resolve(g, a, d, mv) {
     if (d.state === "floor") return;
     if (d.state === "dodge" && d.t < d.st.iframes) {
-      if (!d.dodged) { d.dodged = 1; d.stats.dodge++; favor(g, d, 3); granted(g, d, "dodge"); furor(d, 7); ev(g, "evade", { c: d }); d.rip = Math.max(d.rip, 0.7); }
+      if (!d.dodged) { d.dodged = 1; d.stats.dodge++; favor(g, d, 3); granted(g, d, "dodge"); furor(d, 7); ev(g, "evade", { c: d }); d.rip = Math.max(d.rip, 0.7); if (d.st.mods.stride) d.stam = Math.min(d.capSt, d.stam + 14); }
       return;
     }
     const s = a.st, front = d.face * (a.x - d.x) >= -4, dist = Math.abs(a.x - d.x);
@@ -242,7 +244,7 @@
       if (d.guardT < d.st.parry * (g.cond === "sun" && d.face === g.sun ? 0.7 : 1) && mv.k !== "bash") {
         d.stats.parry++; d.rip = 1.15; d.stam = Math.min(d.capSt, d.stam + 12);
         favor(g, d, 8); granted(g, d, "parry"); furor(d, 16); d.poise = d.st.poiseMax;
-        if (!a.mv?.armor) stagger(g, a, mv.hv ? 0.85 : 0.62, "parry"); else a.stam = Math.max(0, a.stam - 14);
+        if (!a.mv?.armor) { stagger(g, a, (mv.hv ? 0.85 : 0.62) + (d.st.mods.dazzle ? 0.4 : 0), "parry"); if (d.st.mods.dazzle) ev(g, "relic", { c: a, t: "Dazzled" }); } else a.stam = Math.max(0, a.stam - 14);
         g.stop = 0.09; ev(g, "parry", info);
         return;
       }
@@ -259,7 +261,7 @@
         if (chip > 0.5) hurt(g, a, d, chip, { ...info, block: 1 });
         ev(g, "block", { ...info, dmg: chip });
       }
-      varied(g, a, 0.5);
+      varied(g, a, 0.5); if (d.st.mods.thorns && !a.beast && alive(a) && alive(d)) hurt(g, d, a, Math.max(0, Math.min(dmg * 0.22, a.st.maxHp * 0.05, a.hp - 1)), { ...info, a: d, d: a, block: 1 });
       return;
     }
     /* clean hit */
@@ -267,6 +269,8 @@
     const open = d.state === "stagger" || d.state === "netted" || d.state === "taunt" || !front;
     let crit = g.rnd() < s.crit + (open ? 0.14 : 0) + (mv.slip ? 0.15 : 0) || (mv.slip && s.tech.hare); let kd = mv.kd;
     if (a.rip > 0 && mv.k !== "bash") { dmg *= 1.35 + (s.mods.riposte || 0); a.rip = 0; info.rip = 1; if (s.tech.mirror) { kd = 1; poise += 99; } }
+    if (s.mods.clock && mv.k !== "bash" && (a.clock = (a.clock || 0) + 1) % 5 === 0) { crit = true; ev(g, "relic", { c: a, t: "Five" }); }
+    if (s.mods.opener && !a.opened && mv.k !== "bash") { a.opened = 1; dmg *= 1.6; ev(g, "relic", { c: a, t: "Ember" }); } if (s.mods.verdict && d.hp < d.st.maxHp * 0.3) dmg *= 1.35;
     if (open) dmg *= 1.15;
     if (z === "head") dmg *= 1.25;
     if (crit) dmg *= s.critDmg;
@@ -327,7 +331,7 @@
       const rg = s.regen * (c.guard ? 0.3 : c.state === "attack" ? 0.25 : c.idleT > 0.7 ? 1.25 : 0.8) * (c.wounds.head ? 0.85 : 1) * (g.cond === "heat" ? 0.84 : 1);
       c.stam = Math.min(c.capSt, c.stam + rg * dt);
       if (c.bleedT > 0) { c.bleedT -= dt; hurt(g, null, c, c.bleedD * dt, {}); if (!alive(c)) { c.by = pickTarget(g, c); continue; } }
-      if (c.bleedT <= 0) c.bleedD = 0;
+      if (c.bleedT <= 0) c.bleedD = 0; if (c.st.mods.spring && c.favor > 60 && alive(c)) c.hp = Math.min(c.st.maxHp, c.hp + c.st.maxHp * 0.006 * dt);
       const human = c.ctrl === "human", want = human ? input || {} : GL.AI.think(g, c, dt);
       c.vx = c.vz = 0; c.moving = 0;
       act(g, c, want, dt);

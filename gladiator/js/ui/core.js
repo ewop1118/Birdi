@@ -77,7 +77,7 @@
     if (V.deco) V.deco(sx, t);
     const cast = [...V.folk.map((p) => [p, p.f ? 1 : 0]), ...(V.hero ? [[V.hero, 1]] : [])].sort((a, b) => (a[0].on ? 1 : 0) - (b[0].on ? 1 : 0)); cast.forEach(([p, h], i) => {
       const was = p.t0 === undefined ? (p.t0 = t) : p.t0, q = p.enter ? Math.min(1, (t - was) / 0.7) : 1, e = 1 - (1 - q) * (1 - q), go = q < 1, x = p.x + (1 - e) * p.enter * 300, fx = p.lit === undefined ? 1 : (p.lit += ((p.on ? 1 : 0.0) - p.lit) * Math.min(1, dt * 5)), s = (p.s || 1.75) * (p.lit === undefined ? 1 : 0.95 + 0.06 * fx), tk = p.on && V.talk ? 1 : 0;
-      if (h) fig(sx, p.f, x, p.y, s, t, p.face || 1, { ...(p.st || {}), talk: tk, ...(go ? { moving: 1, walk: e * 300 } : {}) }); else person(sx, p.look, x, p.y, s, t + i * 2.1, p.face, { talk: tk, act: p.act, moving: go, walk: e * 170 }); });
+      if (h) fig(sx, p.f, x, p.y, s, t, p.face || 1, { ...(p.st || {}), talk: tk, feel: p.feel, ...(go ? { moving: 1, walk: e * 300 } : {}) }); else person(sx, p.look, x, p.y, s, t + i * 2.1, p.face, { talk: tk, act: p.act, feel: p.feel, moving: go, walk: e * 170 }); });
     if (GL.Scenes.front) GL.Scenes.front(sx, V.id, t);
     sx.setTransform(1, 0, 0, 1, 0, 0); if (fade > 0 && prev) { sx.globalAlpha = Math.max(0, fade); sx.drawImage(prev, 0, 0, sc.width, sc.height); sx.globalAlpha = 1; fade -= dt * 2.6; V.dirty = 1; if (fade <= 0) prev = null; }
   }

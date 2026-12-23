@@ -47,7 +47,7 @@
     const G = GL.G, T = GL.CITIES[city].tier, lv = Math.max(1, Math.min(26, G.me.lvl + T - 1)), items = [];
     for (let i = 0; i < 6; i++) items.push(GL.rollItem(lv, { cls: G.me.cls, slot: ["weapon", "off", "head", "arm", "legs", "charm"][i] }));
     for (let i = 0; i < 3 + T; i++) items.push(GL.rollItem(lv, {}));
-    if (G.rep > 120 && R.chance(0.16)) { const own = new Set([...G.inv, ...Object.values(G.me.gear)].filter(Boolean).map((x) => x.u)), u = Object.keys(GL.UNIQUE).filter((k) => !["u_orcus", "u_rudis"].includes(k) && !own.has(k)); if (u.length) items.push(GL.makeUnique(R.pick(u))); }
+    if (G.rep > 120 && R.chance(0.16)) { const own = new Set([...G.inv, ...Object.values(G.me.gear)].filter(Boolean).map((x) => x.u)), u = Object.keys(GL.UNIQUE).filter((k) => !["u_orcus", "u_rudis"].includes(k) && !GL.UNIQUE[k].hunt && !own.has(k)); if (u.length) items.push(GL.makeUnique(R.pick(u))); }
     return (G.shop[city] = { d: G.day, items });
   };
   W.shop = () => { const s = GL.G.shop[GL.G.city]; return s && GL.G.day - s.d < 8 ? s : W.refreshShop(); };
