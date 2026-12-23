@@ -31,6 +31,7 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/sim/market.js`, `js/sim/empire.js`, `js/sim/affairs.js`: life as an owner. Prices, auctions and transfers; stages, contracts, courses, arenas, bets and rivals; and the events that go with them. Their screens are `js/ui/market.js` and `js/ui/business.js`, their data is `js/data/empire.js`
 - `js/sim/shows.js`, `js/ui/shows.js`: rival rings, arena staff, best of three, market days from your own box, retirement and the honors of the year. `js/data/days.js`: the small events of the early years
 - `js/sim/chains.js`, `js/ui/chains.js`, `js/data/chains.js`: the slave months. Four posts to win in the yard, the wagers of Corvus, the last bout before freedom, and more events. Also Last One Standing, and whole troop battles seen from your box
+- `js/sim/ash.js`, `js/render/ash.js`, `js/ui/ash.js`: the run out of Pompeii. `js/sim/heirs.js`, `js/ui/heirs.js`: handing the sword to a successor. `js/data/after.js`: the events that follow from both, and from the races
 - `js/sim/race.js`, `js/render/race.js`, `js/ui/race.js`: the chariot races. The rules and the computer drivers, the horses and the circus, and the screen with the reins
 - `js/sim/roads.js`, `js/ui/roads.js`, `js/data/roads.js`: the Cup of Three, the second half of the rival's story, and the events between freedom and the first school
 - `js/sim/relics.js`: ten relics, their trails, keepers, powers and pairs
