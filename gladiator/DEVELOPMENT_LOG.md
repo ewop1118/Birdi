@@ -2,6 +2,28 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Round of small things
+
+### Done
+
+- People: each of the 24 traits has its own way of standing, talking, daring, being hit, winning and losing. They greet you, mutter, talk to each other, come to you with a small day of their own, and bring it up weeks later (`G.recall`).
+- Places: 41 corners to look into, with three things to find in each. A wall to read and write on, a yard dog to befriend and name, hens, a donkey, a stork, a washing line, a shelf of keepsakes.
+- Evenings by the fire: ask about somebody's past, tell a tall or a true story, add a verse to the song of your own career, arm wrestle, or say nothing.
+- Fights: a stare-down where the right words give a small edge, bubbles, heckles, cloth banners, and a last word on the result screen. On tall screens the bubbles stand below the fighters.
+- Training yard: a mate shows each drill first, trainers comment, and fighters in the background can be praised, corrected or dared.
+- The successor has a story of six scenes, with one bout and four ends.
+- Races: rain with puddles, torchlight and heat. Rival drivers who talk and remember, and two horses to name and look after.
+- Pompeii: a second way out, by the harbor and in a boat.
+- Fixed: a driver of your own with the best horses paid slightly more than they should. The bookmaker now refuses that bet.
+
+### Not tested
+
+- Real Safari, iPhone, iPad and Chromebook. All checks ran in Chromium, at the sizes of those screens.
+
+### Next
+
+- A story for a rival driver. Weather in the arena that matters as much as it does on the track. More seasons in the yard.
+
 ## Round of the training yard
 
 ### Done

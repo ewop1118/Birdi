@@ -244,7 +244,7 @@
   Rig.draw = (k, S, p, o = {}) => {
     if (o.bare) S = S._bare || (S._bare = { ...S, off: null, helm: ["band", "laurel", "hood"].includes(S.helm) ? S.helm : "none", shut: false, mask: S.mask === "wrap" || S.mask === "veil" ? S.mask : "none" });
     S.feel = o.feel || p.feel || ""; S.blink = ((o.time || 0) * 0.8 + S.tall * 7 + S.bt * 11) % 3.7 < 0.1; c = k; const sk = S.skin, Z = S.tall, flip = o.other, t = o.time || 0; c.save(); c.lineCap = "round"; c.scale(Z, Z);
-    if (p.fall) { c.translate(-8 * p.fall, -9 * p.fall); c.rotate(-1.42 * p.fall); } if (p.spin !== undefined) { const q = Math.cos(p.spin * PI * 2); c.scale(Math.abs(q) < 0.25 ? 0.25 * Math.sign(q || 1) : q, 1); }
+    if (p.low) { c.beginPath(); c.rect(-260, -420, 520, 421.5); c.clip(); } if (p.fall) { c.translate(-8 * p.fall, -9 * p.fall); c.rotate(-1.42 * p.fall); } if (p.spin !== undefined) { const q = Math.cos(p.spin * PI * 2); c.scale(Math.abs(q) < 0.25 ? 0.25 * Math.sign(q || 1) : q, 1); }
     const up = S.legUp, hx = p.hx, hy = p.hy - up, hw = p.hwy - up, hsy = p.hsy - up, sl = Math.sin(p.lean), cl = Math.cos(p.lean), T = (x, y) => [hx + x * cl - y * sl, hy + x * sl + y * cl], [bsx, bsy] = T(8 * S.wide, -46), [fsx, fsy] = T(-9 * S.wide, -45), sw = Math.sin(t * 5) * 1.5 - p.lean * 14, Bl = S.bl, Ba = S.ba, sg = 41 + up / 2;
     const frame = (x1, y1, x2, y2, q, fn) => { c.save(); c.translate(lerp(x1, x2, q), lerp(y1, y2, q)); c.rotate(Math.atan2(y2 - y1, x2 - x1)); fn(Math.hypot(x2 - x1, y2 - y1)); c.restore(); };
     const leg = (x, y, far) => {

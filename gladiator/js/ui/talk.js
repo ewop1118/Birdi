@@ -22,6 +22,7 @@
       const pick = (i) => { removeEventListener("keydown", kd, true); e.onclick = null; GL.Audio.play("click"); res(i); }; const kd = (ev) => { const b = e.querySelectorAll(".chs button")[+ev.key - 1]; if (b && !b.disabled) { ev.stopPropagation(); pick(+b.dataset.i); } }; addEventListener("keydown", kd, true); e.onclick = (ev) => { const b = ev.target.closest("[data-i]"); if (b && !b.disabled) pick(+b.dataset.i); };
     });
   }
+  T.line = (id, t, skip) => line(id, t, skip || { v: 0 }); T.choose = choose;
   T.home = "dacia";
   T.fill = (t) => (GL.G ? GL.Story.text(t) : t.replace(/\{home\}/g, GL.HOMES[T.home]).replace(/\{name\}/g, "You"));
   const outToast = (o) => { if (o.length) GL.toast(o.join(", "), "good"); };

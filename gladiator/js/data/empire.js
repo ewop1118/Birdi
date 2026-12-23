@@ -107,6 +107,7 @@
   GL.TRAIT_IDS = Object.keys(GL.TRAITS);
   const seed = (id) => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
   /* the past belongs to the person, so it is worked out from who they are and never has to be saved */
+  GL.pastOf = (f) => { const r = U.make(seed(f.id + f.name)); return [Math.floor(r() * GL.PASTS.length), Math.floor(r() * GL.QUIRKS.length)]; };
   GL.past = (f) => { if (f.bio) return f.bio; const r = U.make(seed(f.id + f.name)); return GL.PASTS[Math.floor(r() * GL.PASTS.length)] + ". " + GL.QUIRKS[Math.floor(r() * GL.QUIRKS.length)].replace(/^./, (c) => c.toUpperCase()) + "."; };
   GL.idSeed = seed;
 })(globalThis.GL);
