@@ -2,6 +2,32 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Round of the rival rings and the small days
+
+### Done
+
+- Nine rival owners have rings of their own and take a share of your crowd when they are near and better known. Answer with criers, a stolen act, a peace, three bouts against three, or buy the ring. They act on their own too.
+- Best of three between schools, a seat in your own box on market days with the last word on every bout, guilds that pay for a certain kind of show, four kinds of arena staff, two new shows (an old story, a sea battle).
+- Your own arena is drawn in your colors, with the improvements that you have bought. A sea battle is fought on a deck between ships. A hired water organ can be heard.
+- Honors at the end of every year, and a look back at your own. The wooden sword for your own fighters: they stay as trainers or go home, and their names stay on a wall.
+- 25 small events for the years as a slave and the first months of freedom, some in several parts. Before this only about six could happen to a slave, and three to somebody newly free. Ten more for arena owners, and six new personalities.
+- Fixed: a famous fighter who did not sell at auction was erased even when a school owned them. A fighter sold the same day could still be sent to a challenge. A test now stops two events from sharing one name.
+
+### Known problems
+
+- Battle in Troops is still about 21 frames a second without a graphics chip. Almost all of that is painting, not game code. Nothing has been measured on a real Chromebook, iPad or in Safari, and sound has not been judged by ear.
+- With the new events the test players buy their freedom between day 54 and 93. Before, it was between day 75 and 187. It may now be a little quick.
+
+### Next, in this order
+
+1. Watch a whole battle in troops on market day, three against three.
+2. Look at the pace of the slave months again with real players.
+3. Play a troop battle on a real iPad and a Chromebook.
+
+### How it was checked
+
+35 checks and six careers, random tapping on four screen shapes, every new screen on phone and desktop sizes, an old save, and the speed of a duel against the version before.
+
 ## Round of the rich
 
 ### Done
