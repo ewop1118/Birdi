@@ -28,7 +28,7 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/sim/`: the game state, matchmaking and pay, schools, the daily tick, things you can do in a day, and `life.js`: next steps, visitors, chatter
 - `js/sim/season.js`: the school league, yard ranks and quarrels, town days, hidden places and the lifelong rival
 - `js/sim/relics.js`: ten relics, their trails, keepers, powers and pairs
-- `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets, `dress.js` the fighters and what they wear, `wear.js` the dirt, dents and cuts they pick up, `folk.js` the townspeople and animals, `feel.js` the expressions, `air.js` roofs, walls, light and everything that moves in the wind)
+- `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets, `dress.js` the fighters and what they wear, `wear.js` the dirt, dents and cuts they pick up, `scars.js` the healed wounds, mixed from the skin they sit on, `folk.js` the townspeople and animals, `feel.js` the expressions, `air.js` roofs, walls, light and everything that moves in the wind)
 - `js/ui/`: windows, story, the six sections, and `realm.js`: the world you walk around in, `style.js`: the character creator, `season.js`: the league and yard screens, and `drills.js`: the five training games
 
 The engine and simulation never touch the page, so they also run in Node. The game state, `GL.G`, is plain JSON. Three saves are kept in localStorage under `gladiator-saves-v1`, and Settings can export and import them.
@@ -40,3 +40,7 @@ The engine and simulation never touch the page, so they also run in Node. The ga
 Fonts: Cinzel, Alegreya and Alegreya Sans, under the SIL Open Font License (`fonts/LICENSE-OFL.txt`).
 
 On an iPhone or iPad, Safari's Share menu, then "Add to Home Screen", opens the game full screen. Home Screen saves are separate from Safari's, so move a career across with export and import.
+
+## Sound
+
+There are no audio files. `js/core/audio.js` makes the blows, the music and the city beds, and holds the master chain. `js/core/crowd.js` builds the crowd: voices, claps, whistles and chants are sung into short buffers once, in a worker, and then mixed live by how the fight is going. The crowd has its own volume in the settings.

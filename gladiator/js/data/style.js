@@ -37,7 +37,9 @@
     tone: [["soft", "Soft"], ["fit", "Fit"], ["cut", "Defined"], ["carved", "Carved", lvl(8)]],
     stance: [["class", "Your class"], ["low", "Low and coiled"], ["tall", "Upright"], ["wide", "Wide"], ["lean", "Hunting", wins(6)], ["proud", "Champion", title]],
     idle: [["breathe", "Breathe"], ["bounce", "Light feet"], ["sway", "Sway"], ["roll", "Roll the shoulders"], ["twirl", "Turn the blade", wins(4)], ["tap", "Beat the shield", wins(12)], ["glare", "Stare them down", fame(300)]],
-    scar: [["eye", "Across the eye"], ["cheek", "Cheek"], ["brow", "Brow", { scar: 1 }], ["lip", "Split lip", { scar: 1 }], ["nose", "Nose", { scar: 1 }], ["chest", "Chest", { scar: 1 }], ["ribs", "Ribs", { scar: 1 }], ["shoulder", "Shoulder", { scar: 1 }], ["arm", "Sword arm", { scar: 1 }], ["thigh", "Thigh", { scar: 1 }], ["claws", "Claw marks", hunts(2)], ["old", "A hundred nicks", wins(30)]],
+    /* how a scar healed, how big, how long ago. Free to choose for any scar you have */
+    scarK: [["auto", "As it healed"], ["cut", "Clean cut"], ["ragged", "Ragged"], ["stitch", "Stitched"], ["stab", "Stab wound"], ["burn", "Burn"]], scarZ: [["s", "Small"], ["m", "Medium"], ["l", "Long"]], scarA: [["", "By itself"], ["new", "Recent"], ["healed", "Healed"], ["old", "Faded"]],
+    scar: [["eye", "Across the eye"], ["cheek", "Cheek"], ["brow", "Brow", { scar: 1 }], ["lip", "Split lip", { scar: 1 }], ["nose", "Nose", { scar: 1 }], ["chest", "Chest", { scar: 1 }], ["ribs", "Ribs", { scar: 1 }], ["shoulder", "Shoulder", { scar: 1 }], ["arm", "Sword arm", { scar: 1 }], ["thigh", "Thigh", { scar: 1 }], ["jaw", "Jaw"], ["temple", "Temple", { scar: 1 }], ["collar", "Collarbone", { scar: 1 }], ["belly", "Belly", { scar: 1 }], ["fore", "Forearm"], ["calf", "Calf"], ["claws", "Claw marks", hunts(2)], ["old", "A hundred nicks", wins(30)]],
     tat: {
       face: [["none", "None"], ["war", "War paint"], ["woad", "Woad spirals", hs(200)], ["tear", "Tears", { t: "Lose a bout", f: (G) => G.st.fights > G.st.wins }]],
       neck: [["none", "None"], ["star", "Star"], ["meander", "Greek key", hs(120)]],

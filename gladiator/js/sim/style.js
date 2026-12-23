@@ -41,8 +41,8 @@
   Y.honours = (f) => { const G = GL.G; if (!G || (f.wear && f.wear.hon === 0)) return 0; return f.id === "me" ? Math.min(6, G.st.tourneys + Object.values(G.titles).filter((x) => x === "me").length) : Math.min(4, Object.values(G.titles).filter((x) => x === f.id).length * 2); };
 
   /* ---- the marks of a career ---- */
-  const PART = { head: ["cheek", "brow", "lip", "nose", "eye"], torso: ["chest", "ribs"], arm: ["arm", "shoulder"], legs: ["thigh"] };
-  Y.scar = (f, part) => { const L0 = f.look || (f.look = {}), has = L0.sc || (L0.sc = L0.scar ? ["eye"] : []), l = (PART[part] || PART.torso).filter((x) => !has.includes(x) && !(f.id === "me" && GL.G.cos && GL.G.cos["scar:" + x] !== undefined)); if (!l.length) return null; const id = l[Math.floor(dice() * l.length)]; L0.sc = [...has, id]; if (f.id === "me") Y.give("scar", id, 1); return Y.name("scar", id).toLowerCase(); };
+  const PART = { head: ["cheek", "brow", "lip", "nose", "eye", "temple", "jaw"], torso: ["chest", "ribs", "collar", "belly"], arm: ["arm", "shoulder", "fore"], legs: ["thigh", "calf"] };
+  Y.scar = (f, part) => { const L0 = f.look || (f.look = {}), has = L0.sc || (L0.sc = L0.scar ? ["eye"] : []), l = (PART[part] || PART.torso).filter((x) => !has.includes(x) && !(f.id === "me" && GL.G.cos && GL.G.cos["scar:" + x] !== undefined)); if (!l.length) return null; const id = l[Math.floor(dice() * l.length)]; L0.sc = [...has, id]; (L0.scx = L0.scx || {})[id] = { d: GL.G.day }; if (f.id === "me") Y.give("scar", id, 1); return Y.name("scar", id).toLowerCase(); };
   GL.on("bout", (B) => {
     const G = GL.G, f = B.f, real = !(B.m.blunt || GL.Bouts.TYPES[B.m.type].blunt); if (!f || B.died) return;
     if (real) { /* a deep wound stays visible for good */
@@ -67,7 +67,7 @@
   /* something to wear can turn up in the dust, about one time in five */
   Y.found = (r) => { if (r() > 0.2) return null; const l = locked("find"); if (!l.length) return null; const [k, id] = l[Math.floor(r() * l.length)]; return Y.give(k, id, 1); };
   Y.random = (f) => {
-    const p = (a) => a[Math.floor(dice() * a.length)], q = (k) => p(L[k].filter((x) => Y.has(k, x[0])))[0], keep = f.look, look = { ...Y.fresh(f.origin || "dacia", f.f), skin: p(GL.SKIN_ORDER), hair: p(S.hairCol), hs: q("hair"), bs: f.f ? "none" : q("beard"), br: q("brow"), tone: q("tone"), stance: q("stance"), idle: q("idle"), cloth: keep.cloth, sc: keep.sc || [], tc: p(S.ink), tt: {} };
+    const p = (a) => a[Math.floor(dice() * a.length)], q = (k) => p(L[k].filter((x) => Y.has(k, x[0])))[0], keep = f.look, look = { ...Y.fresh(f.origin || "dacia", f.f), skin: p(GL.SKIN_ORDER), hair: p(S.hairCol), hs: q("hair"), bs: f.f ? "none" : q("beard"), br: q("brow"), tone: q("tone"), stance: q("stance"), idle: q("idle"), cloth: keep.cloth, sc: keep.sc || [], scx: keep.scx, scv: keep.scv, tc: p(S.ink), tt: {} };
     for (const k in S.tat) if (dice() < 0.25) look.tt[k] = q("t_" + k); const old = f.wear || {}, W = { aff: old.aff, title: old.title, intro: old.intro, say: old.say, ban: old.ban, hon: old.hon }, c = p(S.dye), c2 = p(S.dye.filter((x) => x !== c)), m = q("mat"), fn = q("fin"); W.main = c; W.trim = c2;
     ["helm", "mask", "plume", "chest", "shoulder", "arm", "legs", "feet", "belt", "cloth", "cape", "shield"].forEach((k) => { if (k === "mask" ? dice() < 0.8 : dice() < 0.25) return; W[k] = { s: q(k), m, f: fn }; }); W.weapon = { m: dice() < 0.5 ? m : undefined, g: q("grip"), k: q("detail") }; if (W.weapon.m && /leather|weathered/.test(W.weapon.m)) delete W.weapon.m; for (const k in S.blade) W.weapon[k] = q("b_" + k); return { look, wear: W };
   };

@@ -197,6 +197,14 @@ if (arg > 0) {
   for (const [k, list] of Object.entries(GL.Style.L)) for (const x of list) assert(x[0] && x[1], k + ": a piece without a name");
   assert(Object.values(GL.Style.L).flat().some((x) => x[2] && !GL.Style.has("title", x[0])), "something is left to earn");
 });
+require("vm").runInThisContext(require("fs").readFileSync(require("path").join(__dirname, "../js/render/scars.js"), "utf8"));
+test("scars keep clear of each other, on any body", () => {
+  const S = GL.Scars, sizes = ["s", "m", "l"], kinds = [["cut"], ["ragged"], ["stitch"], ["stab"], ["burn"]];
+  for (const id of GL.Style.L.scar.map((x) => x[0])) assert(Object.values(S.IDS).flat().includes(id), id + " has a place on the body");
+  for (const part of Object.keys(S.IDS)) for (const fem of [false, true]) for (const z of sizes) for (const [k] of kinds) { const sc = S.IDS[part].filter((x) => x !== "old"), scx = {}; sc.forEach((x) => (scx[x] = { k, z })); const L = S.layout(part, { sc, scx, face: 3 }, fem); assert.strictEqual(L.length, sc.length); for (const q of L) assert(q.p.every(Number.isFinite) && q.p[3] > 1); if (k === "cut" && z === "m") assert(L.every((q) => q.sc > 0), part + ": scars run into each other: " + L.filter((q) => q.sc <= 0).map((q) => q.id)); }
+  const G = GL.newGame({ seed: 6, cls: "murmillo", origin: "gaul", name: "Scar", nick: "" }); G.me.look.sc = ["chest"]; delete G.me.look.scx; const back = JSON.parse(JSON.stringify(G)); GL.settle && GL.settle(back); assert.deepStrictEqual(back.me.look.sc, ["chest"]);
+  assert(S.age({ d: G.day }) > S.age({ d: G.day - 40 }) && S.age({ d: G.day - 40 }) > S.age({ d: G.day - 200 }), "a scar fades");
+});
 console.log("Gladiator: " + n + " checks and " + res.length + " full careers passed");
   };
   next();
