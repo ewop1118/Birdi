@@ -29,6 +29,7 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/sim/`: the game state, matchmaking and pay, schools, the daily tick, things you can do in a day, and `life.js`: next steps, visitors, chatter
 - `js/sim/season.js`: the school league, yard ranks and quarrels, town days, hidden places and the lifelong rival
 - `js/sim/market.js`, `js/sim/empire.js`, `js/sim/affairs.js`: life as an owner. Prices, auctions and transfers; stages, contracts, courses, arenas, bets and rivals; and the events that go with them. Their screens are `js/ui/market.js` and `js/ui/business.js`, their data is `js/data/empire.js`
+- `js/sim/shows.js`, `js/ui/shows.js`: rival rings, arena staff, best of three, market days from your own box, retirement and the honors of the year. `js/data/days.js`: the small events of the early years
 - `js/sim/relics.js`: ten relics, their trails, keepers, powers and pairs
 - `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets, `dress.js` the fighters and what they wear, `wear.js` the dirt, dents and cuts they pick up, `scars.js` the healed wounds, mixed from the skin they sit on, `folk.js` the townspeople and animals, `feel.js` the expressions, `air.js` roofs, walls, light and everything that moves in the wind)
 - `js/ui/`: windows, story, the six sections, and `realm.js`: the world you walk around in, `style.js`: the character creator, `season.js`: the league and yard screens, and `drills.js`: the five training games
