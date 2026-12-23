@@ -247,3 +247,4 @@ body.paneled #toasts{top:auto;bottom:calc(var(--nav) + 14px)}
 /* the last blow: everything but the fight steps back */
 #fhud .ftop,#fhud .fsk,#fhud .stick,#fhud .fbtn,#fhud #fPlan{transition:opacity .35s}#fhud.cine .ftop,#fhud.cine .fsk,#fhud.cine .stick,#fhud.cine .fbtn,#fhud.cine #fPlan,#fhud.cine #fWish{opacity:0;pointer-events:none}#fhud.cine .fsk button,#fhud.cine .fbtn button{pointer-events:none}#fhud.cine .verdict{top:auto;bottom:calc(14px + var(--sb));transform:translateX(-50%)}
 @media (max-height:500px) and (orientation:landscape){#fhud.cine .verdict{left:auto;right:calc(12px + var(--sr));bottom:auto;top:50%;transform:translateY(-50%);width:min(400px,50vw)}}
+.sty .scv{display:flex;flex-direction:row;align-items:center;gap:10px;margin:4px 0 2px}.sty .scv input{flex:1;width:auto;min-width:0;height:44px;padding:0;border:0;background:none;box-shadow:none;accent-color:#c0902f}.scv span{font-size:.92em;opacity:.8}.scn{opacity:.85}

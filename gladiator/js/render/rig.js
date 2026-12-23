@@ -19,8 +19,9 @@
   function limb(c, x1, y1, x2, y2, r1, r2, col, dark) {
     const a = Math.atan2(y2 - y1, x2 - x1), nx = -Math.sin(a), ny = Math.cos(a), s = nx > 0 ? -1 : 1;
     c.fillStyle = sh(col, dark ? -0.3 : 0); seg(c, x1, y1, x2, y2, r1, r2); c.fill(); c.strokeStyle = "rgba(38,18,8,.75)"; c.lineWidth = 1.1; c.stroke();
+    /* round, not folded: a half tone first, then the shade */ const m = dark ? 0.36 : 0.3; c.fillStyle = sh(col, dark ? -0.38 : -0.12); seg(c, x1 + nx * r1 * m * s, y1 + ny * r1 * m * s, x2 + nx * r2 * m * s, y2 + ny * r2 * m * s, r1 * 0.68, r2 * 0.68); c.fill();
     c.fillStyle = sh(col, dark ? -0.45 : -0.24); seg(c, x1 + nx * r1 * 0.42 * s, y1 + ny * r1 * 0.42 * s, x2 + nx * r2 * 0.42 * s, y2 + ny * r2 * 0.42 * s, r1 * 0.52, r2 * 0.52); c.fill();
-    if (!dark) { c.strokeStyle = sh(col, 0.3); c.lineWidth = 1.3; c.beginPath(); c.moveTo(lerp(x1, x2, 0.12) - nx * r1 * 0.6 * s, lerp(y1, y2, 0.12) - ny * r1 * 0.6 * s); c.lineTo(lerp(x1, x2, 0.8) - nx * r2 * 0.6 * s, lerp(y1, y2, 0.8) - ny * r2 * 0.6 * s); c.stroke(); }
+    if (!dark) { c.globalAlpha *= 0.62; c.strokeStyle = sh(col, 0.3); c.lineWidth = 1.9; c.beginPath(); c.moveTo(lerp(x1, x2, 0.12) - nx * r1 * 0.6 * s, lerp(y1, y2, 0.12) - ny * r1 * 0.6 * s); c.lineTo(lerp(x1, x2, 0.8) - nx * r2 * 0.6 * s, lerp(y1, y2, 0.8) - ny * r2 * 0.6 * s); c.stroke(); c.globalAlpha /= 0.62; }
   }
   const ik = (x, y, tx, ty, l1, l2, bend) => { let dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy) || 0.01; const m = l1 + l2 - 0.5; if (d > m) { tx = x + (dx / d) * m; ty = y + (dy / d) * m; dx = tx - x; dy = ty - y; d = m; } const a = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)), b = Math.atan2(dy, dx) + a * bend; return [x + Math.cos(b) * l1, y + Math.sin(b) * l1, tx, ty]; };
   const poly = (c, p) => { c.beginPath(); for (let i = 0; i < p.length; i += 2) i ? c.lineTo(p[i], p[i + 1]) : c.moveTo(p[0], p[1]); c.closePath(); };
