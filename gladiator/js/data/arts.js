@@ -36,7 +36,7 @@
   };
   /* how an opponent means to win, and what it does to the numbers of the combat brain */
   GL.PLANS = {
-    rush: { name: "Attacks without pause", d: { aggro: 0.35, patience: -0.3, guard: -0.12 }, for: ["secutor", "dimachaerus"], tr: ["hothead", "brutal"] },
+    rush: { name: "Attacks without pause", d: { aggro: 0.35, patience: -0.3, guard: -0.12 }, for: ["secutor", "dimachaerus", "crupellarius"], tr: ["hothead", "brutal"] },
     wall: { name: "Hides behind the shield", d: { aggro: -0.15, guard: 0.35, patience: 0.2, dodge: -0.1 }, for: ["murmillo", "hoplomachus"], tr: ["stoic", "loyal"] },
     counter: { name: "Waits for your mistake", d: { aggro: -0.3, patience: 0.35, parry: 0.16, guard: 0.1 }, for: ["hoplomachus", "thraex"], tr: ["cunning", "stoic"] },
     skirmish: { name: "Darts in and out", d: { aggro: 0.05, dodge: 0.28, guard: -0.15 }, for: ["retiarius", "thraex"], tr: ["nervous", "kind"] },

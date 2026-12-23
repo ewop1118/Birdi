@@ -34,6 +34,7 @@
   };
   const M = (a, b, c) => [N("m1", a[0], 2, a[1], 0, a[2]), N("m2", b[0], 2, b[1], 2, b[2]), N("m3", c[0], 1, c[1], 4, c[2])];
   GL.MASTERY = {
+    crupellarius: M(["Iron Skin", { armor: 0.03, woundRes: 0.1 }, "The plates sit where the blows land."], ["Shield Breaker", { bash: 0.15, poise: 0.1 }, "Nobody blocks you twice."], ["Walking Tower", { poiseRes: 0.3, stRegen: 0.08 }, "You have learned to breathe in there."]),
     murmillo: M(["Scutum Drill", { drainRes: 0.1, block: 0.02 }, "The wall gets thicker."], ["Gate Crasher", { bash: 0.2, poise: 0.08 }, "Shield bashes throw men open."], ["Immovable", { poiseRes: 0.35, armor: 0.06 }, "Almost nothing moves you."]),
     thraex: M(["Hooked Edge", { bleed: 0.1 }, "Your cuts tear."], ["Mountain Goat", { speed: 0.04, dodgeCost: -0.1 }, "Never where they left you."], ["Fangs", { crit: 0.1, critDmg: 0.2 }, "Two bites are enough."]),
     retiarius: M(["Long Arm", { reach: 0.04 }, "A hand's breadth more reach."], ["Master of Knots", { netT: 0.2 }, "Nets hold for longer."], ["Drowning Sea", { spDmg: 0.25, dmg: 0.06 }, "Nobody surfaces twice."]),

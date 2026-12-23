@@ -13,13 +13,16 @@
     champion: { name: "Championship", pay: 2.6, fame: 3, d: "For the title of the city." },
     odds: { name: "Against the Odds", pay: 1.9, fame: 1.9, d: "One against several." },
     hunt: { name: "Beast Hunt", pay: 1.25, fame: 1.2, d: "The morning show. They have not been fed." },
+    blood: { name: "First Blood", pay: 0.8, fame: 0.85, safe: 1, d: "The editor is saving his fighters. Whoever is first beaten down to half their strength has lost, and walks home." },
+    bridge: { name: "Bridge Fight", pay: 1.25, fame: 1.5, safe: 1, d: "Two fighters on a wooden bridge over a flooded trench. Knock them into the water, or beat them down. Bashes, kicks and heavy blows push hardest." },
+    melee: { name: "Battle in Troops", pay: 1.6, fame: 1.5, d: "Three against three, all at once. The editor chooses who stands with you, and you will not know their names until afterwards." },
     night: { name: "Torchlight Games", pay: 1.3, fame: 1.4, theme: "night", d: "Fought after dark by torchlight. Parries are harder to judge." },
     myth: { name: "Myth on the Sand", pay: 1.45, fame: 1.7, theme: "myth", d: "The editor has dressed the bout as a legend. Style pays double here." },
     rain: { name: "Storm Games", pay: 1.2, fame: 1.2, theme: "rain", d: "Nobody dared postpone. Heavy sand, hard going." },
   };
   B.TPAY = [0, 380, 780, 1250, 1800, 2700];
   const MYTHS = ["Achilles and Hector", "Theseus in the Labyrinth", "Hercules at the Crossroads", "The Fall of Troy", "Perseus and the Sea King"];
-  const PAIR = { murmillo: ["thraex", "hoplomachus"], thraex: ["murmillo", "hoplomachus"], retiarius: ["secutor", "murmillo"], secutor: ["retiarius"], hoplomachus: ["murmillo", "thraex", "dimachaerus"], dimachaerus: ["hoplomachus", "dimachaerus", "thraex"] };
+  const PAIR = { murmillo: ["thraex", "hoplomachus"], thraex: ["murmillo", "hoplomachus"], retiarius: ["secutor", "murmillo"], secutor: ["retiarius"], hoplomachus: ["murmillo", "thraex", "dimachaerus", "crupellarius"], crupellarius: ["hoplomachus", "retiarius", "thraex"], dimachaerus: ["hoplomachus", "dimachaerus", "thraex"] };
   const WT = { Heavy: 3, Medium: 2, Light: 1 };
   const kg = (f) => WT[GL.CLASSES[f.cls].wt];
 
@@ -80,10 +83,11 @@
     const day = o.day ?? G.day + R.i(2, 8), m = { id: GL.newId("m"), type: t, city, tier, day, for: f.id === "me" ? "me" : "school", lvl: f.lvl, lethal: 0, note: "" };
     if (t === "rain") m.cond = "slick"; else if (t !== "exhibition" && t !== "night" && f.lvl > 1 && R.chance(0.42)) { const l = Object.keys(GL.CONDS).filter((k) => GL.CONDS[k].in.includes(city)); if (l.length) m.cond = R.pick(l); }
     const k = (o.k || R.pick([0.82, 0.92, 1, 1.12])) * D * (tier >= 4 ? 1.05 : 1) * (f.id === "me" ? Math.min(1, 0.86 + f.lvl * 0.02) : 1);
-    if (t === "duel" || t === "rivalry" || t === "exhibition" || t === "night" || t === "myth" || t === "rain") m.foes = [(o.foe || B.findFoe(f, { k, city, house: o.house })).id];
+    if (t === "duel" || t === "rivalry" || t === "exhibition" || t === "night" || t === "myth" || t === "rain" || t === "blood" || t === "bridge") m.foes = [(o.foe || B.findFoe(f, { k, city, house: o.house })).id];
     if (t === "champion") { m.foes = [G.titles[city]]; m.lethal = R.chance(0.25) ? 1 : 0; }
     if (t === "pairs") { const a = B.findFoe(f, { k, city }), b = B.findFoe(f, { k: k * 0.95, not: [a.id], house: a.house || undefined }); m.foes = [a.id, b.id]; m.ally = null; }
     if (t === "odds") { const n = f.lvl > 8 && R.chance(0.35) ? 3 : 2; m.foes = []; for (let i = 0; i < n; i++) m.foes.push(B.stranger(f, GL.power(f) * D * (n === 3 ? 0.48 : 0.62)).id); }
+    if (t === "melee") { m.foes = []; const K = R.shuffle ? R.shuffle(GL.CLASS_IDS.slice()) : GL.CLASS_IDS.slice().sort(() => R.next() - 0.5); for (let i = 0; i < 3; i++) m.foes.push(B.stranger(f, GL.power(f) * D * (i ? 0.84 : 0.96) * (o.k || 1), { cls: K[i] }).id); }
     if (t === "tourney") { m.foes = []; for (let i = 0; i < 7; i++) m.foes.push(B.findFoe(f, { k: D * R.f(0.74, 1.06), not: m.foes }).id); }
     if (t === "hunt") m.beasts = R.pick(f.lvl < 4 ? [["wolf"], ["wolf", "wolf"], ["boar"]] : f.lvl < 9 ? [["wolf", "wolf", "wolf"], ["lion"], ["boar", "wolf"]] : f.lvl < 16 ? [["lion", "wolf", "wolf"], ["bear"], ["boar", "boar"]] : [["bear", "wolf"], ["lion", "lion"], ["lion", "boar", "wolf"]]);
     if (t === "survival") m.waves = Math.min(6, 3 + Math.floor(f.lvl / 6));
@@ -106,6 +110,8 @@
     if (m.beasts) m.beasts.forEach((b, i) => list.push({ beast: GL.beast(b, f.lvl), team: 1, x: E.W / 2 + 250 + i * 90, z: 40 + i * 65 }));
     else if (m.type !== "survival") foes.forEach((x) => list.push({ f: x, team: 1, knows: G.hab && f.id === "me" && (G.nem[x.id] >= 1 || x.famous) ? G.hab : null, edge: (G.diff === "iron" ? 0.08 : G.diff === "story" ? -0.12 : 0) - (f.id === "me" && f.lvl < 3 ? 0.14 : 0) }));
     const cfg = { fighters: list, blunt: !!T.blunt || m.blunt, seed: (G.seed + G.day * 977 + m.day * 31 + (o.round || 0) * 7) >>> 0, theme: T.theme || m.theme, dark: T.theme === "night", cond: m.cond || "", wish: ctrl === "human" && !(T.blunt || m.blunt) && f.lvl > 1, limit: T.blunt ? 90 : 240 };
+    if (m.type === "melee") for (let i = 0; i < 2; i++) list.splice(1, 0, { f: B.stranger(f, GL.power(f) * 0.86), team: 0 });
+    if (m.type === "blood") cfg.first = 0.5; if (m.type === "bridge") { cfg.ring = 300; cfg.cond = ""; }
     if (T.blunt || m.blunt) cfg.touch = m.touch || 10;
     if (m.type === "survival") {
       const mk = (k) => ({ f: B.stranger(f, GL.power(f) * k * d.foe), team: 1 });
@@ -118,7 +124,7 @@
   /* read the finished engine */
   B.outcome = (g) => {
     const c = g.list[0], foes = g.list.filter((x) => x.team === 1);
-    return { win: g.winner === 0, hp: c.hp / c.st.maxHp, favor: Math.round(c.favor), time: g.t, stats: c.stats, wounds: Object.keys(c.wounds), byTime: g.byTime, wave: g.wave, wishes: g.wishes, hab: c.hab,
+    return { win: g.winner === 0, hp: c.hp / c.st.maxHp, favor: Math.round(c.favor), time: g.t, stats: c.stats, wounds: Object.keys(c.wounds), byTime: g.byTime, wave: g.wave, wishes: g.wishes, hab: c.hab, low: c.low, used: Object.keys(c.used).length, wet: c.out ? 1 : 0,
       foes: foes.filter((x) => x.src).map((x) => ({ id: x.src.id, down: x.state === "down", favor: x.favor, hp: x.hp / x.st.maxHp, wounds: Object.keys(x.wounds) })), allies: g.list.slice(1).filter((x) => x.team === 0).map((x) => ({ id: x.src.id, down: x.state === "down", hp: x.hp / x.st.maxHp })) };
   };
   B.quick = (m, o) => B.outcome(E.auto(B.config(m, "ai", o)));
@@ -133,13 +139,13 @@
     G.st.fights += mine ? 1 : 0;
     /* records and ranking */
     if (T.blunt || m.blunt) S.lines.push(out.win ? "The judges count your touches and raise your arm." : "The judges give it to the other side.");
-    else foes.forEach((x) => { const r = out.foes.find((y) => y.id === x.id) || {}; elo(f, x, out.win, foes.length); if (out.win) { f.w += x === foes[0] ? 1 : 0; x.l++; } else { x.w++; if (x === foes[0]) f.l++; } x.met = G.day; x.cond = 40; if (r.down) (r.wounds.length ? r.wounds : ["torso"]).slice(0, 1).forEach((z) => GL.injure(x, z, R.chance(0.3) ? 2 : 1)); });
+    else foes.forEach((x) => { const r = out.foes.find((y) => y.id === x.id) || {}; elo(f, x, out.win, foes.length); if (out.win) { f.w += x === foes[0] ? 1 : 0; x.l++; } else { x.w++; if (x === foes[0]) f.l++; } x.met = G.day; x.cond = 40; if (r.down && !T.safe) (r.wounds.length ? r.wounds : ["torso"]).slice(0, 1).forEach((z) => GL.injure(x, z, R.chance(0.3) ? 2 : 1)); });
     if (!foes.length) { if (out.win) f.w++; else f.l++; }
     /* the beaten man's fate */
     if (out.win && foes.length && !(T.blunt || m.blunt) && m.type !== "survival") {
       const x = foes[0], r = out.foes[0] || { favor: 40 };
       const crowd = B.mercy(r.favor, x, m.tier) > 0.5;
-      let v = m.league ? "spare" : m.lethal ? "kill" : o.verdict || (R.chance(B.mercy(r.favor, x, m.tier) + 0.25) ? "spare" : "kill");
+      let v = m.league || T.safe ? "spare" : m.lethal ? "kill" : o.verdict || (R.chance(B.mercy(r.favor, x, m.tier) + 0.25) ? "spare" : "kill");
       if (x.id === "orcus" || x.id === "ferox" || x.id === "bato") v = o.verdict === "kill" ? "kill" : "spare";
       S.verdict = v; S.foe = x.name;
       if (v === "kill") {
@@ -161,6 +167,10 @@
     else S.money = Math.round(out.win ? full * style : full * 0.2);
     /* the editor pays for a crowd that got what it shouted for */
     if (out.wishes && !(T.blunt || m.blunt)) { const w = Math.round(full * 0.07 * out.wishes / 5) * 5; S.wish = w; S.money += w; S.lines.push("The stands shouted for something " + (out.wishes === 1 ? "once" : out.wishes + " times") + ", and you gave it to them. The editor adds " + U.hs(w) + "."); }
+    /* and for a win that was more than a win */
+    if (out.win && out.stats && !(T.blunt || m.blunt)) { S.feats = GL.FEATS.filter((x) => x.t(out, m)); const n = S.feats.length; S.grade = GL.GRADES[Math.min(4, n)]; S.bonus = Math.round(full * 0.06 * Math.min(5, n) * (m.type === "tourney" ? 0.3 : 1) / 5) * 5; S.money += S.bonus; S.fame += n; if (mine && n) { G.st.feats = (G.st.feats || 0) + n; (G.st.feat = G.st.feat || {}); S.feats.forEach((x) => { G.st.feat[x.id] = (G.st.feat[x.id] || 0) + 1; }); } }
+    /* whoever beats the famous has seen how it is done, from the closest seat there is */
+    if (mine && out.win && foes[0] && GL.SIGNS[foes[0].id] && !(T.blunt || m.blunt) && !(G.sigs || []).includes(foes[0].id)) { (G.sigs = G.sigs || []).push(foes[0].id); S.sign = foes[0].id; S.lines.push("You have learned " + GL.SIGNS[foes[0].id].name + " from " + foes[0].name + ". You can use it as your special from now on: Fighters, Train, Skills."); }
     if (S.comp) S.money -= S.comp;
     /* experience, fame, reputation */
     S.xp = Math.round((out.win ? 46 + avgL * 11 : 24 + avgL * 5) * (T.blunt || m.blunt ? 0.5 : 1) * (m.type === "tourney" ? 0.7 : foes.length > 1 || m.type === "survival" ? 1.3 : 1) * (0.8 + out.favor / 250));
@@ -175,8 +185,8 @@
     /* wear and wounds */
     f.cond = U.clamp(f.cond - (T.blunt || m.blunt ? 18 : 30) - (1 - out.hp) * 26, 5, 100);
     if (!(T.blunt || m.blunt)) {
-      out.wounds.forEach((z) => { const i = GL.injure(f, z, out.hp < 0.12 && R.chance(0.4) ? 2 : 1); if (i) S.lines.push((mine ? "You carry a wound: " : f.name + " carries a wound: ") + i.name.toLowerCase() + "."); });
-      if (!out.win && !out.byTime) { const i = GL.injure(f, R.pick(["torso", "arm", "legs", "head"]), R.chance(0.35) ? 3 : 2); if (i) S.lines.push("Serious injury: " + i.name.toLowerCase() + ", " + U.plural(Math.ceil(i.days), "day") + " to heal."); }
+      if (!T.safe) out.wounds.forEach((z) => { const i = GL.injure(f, z, out.hp < 0.12 && R.chance(0.4) ? 2 : 1); if (i) S.lines.push((mine ? "You carry a wound: " : f.name + " carries a wound: ") + i.name.toLowerCase() + "."); });
+      if (!out.win && !out.byTime && !T.safe) { const i = GL.injure(f, R.pick(["torso", "arm", "legs", "head"]), R.chance(0.35) ? 3 : 2); if (i) S.lines.push("Serious injury: " + i.name.toLowerCase() + ", " + U.plural(Math.ceil(i.days), "day") + " to heal."); }
     }
     /* your fighter's own fate and feelings */
     if (!mine) {
@@ -184,7 +194,7 @@
       f.morale = U.clamp(f.morale + (out.win ? 9 : -10), 0, 100); f.loyalty = U.clamp(f.loyalty + (out.win ? 2 : -1), 0, 100);
       GL.hist(f, (out.win ? "Won" : "Lost") + " " + (foes[0] ? "against " + foes[0].name : "a " + T.name.toLowerCase()) + " in " + GL.CITIES[m.city].name + ".");
       const s = G.schools.find((q) => q.roster.includes(f.id)); if (s) s.rep = Math.max(0, s.rep + (out.win ? m.tier * 1.5 : -1));
-      if (!out.win && !out.byTime && !T.blunt && !m.beasts && !m.league) {
+      if (!out.win && !out.byTime && !T.blunt && !T.safe && !m.beasts && !m.league) {
         const med = s ? s.fac.clinic * 0.03 + (s.staff.some((q) => q.job === "medicus") ? 0.08 : 0) : 0, p = (m.lethal ? 0.6 : 1 - B.mercy(out.favor, f, m.tier)) * 0.42 - med;
         if (R.chance(Math.max(0.01, p))) { S.died = 1; S.lines.push(f.name + " did not leave the arena alive."); GL.news(f.name + ", of your school, was killed in " + GL.CITIES[m.city].name + ".", "arena"); GL.kill(f, "in the arena at " + GL.CITIES[m.city].name); }
       }
@@ -194,7 +204,7 @@
       if (out.win) { G.st.wins++; G.st.streak++; G.me.morale = U.clamp(G.me.morale + 5, 0, 100); } else { G.st.streak = 0; G.me.morale = U.clamp(G.me.morale - 7, 0, 100); }
       GL.hist(f, (out.win ? "Defeated " : "Lost to ") + (foes[0] ? foes[0].name : m.beasts ? "the beasts" : "the arena") + " in " + GL.CITIES[m.city].name + ".");
     }
-    (out.allies || []).forEach((a) => { const x = GL.F(a.id); if (!x) return; x.cond = U.clamp(x.cond - 35, 5, 100); GL.addXp(x, S.xp * 0.8); if (out.win) x.w++; else x.l++; if (a.down) GL.injure(x, "torso", 1); if (mine ? !!x : true) { GL.bond(f, x, out.win ? 12 : 3); if (out.win) x.morale = U.clamp(x.morale + 6, 0, 100); } });
+    (out.allies || []).forEach((a) => { const x = GL.F(a.id); if (!x) return; x.cond = U.clamp(x.cond - 35, 5, 100); GL.addXp(x, S.xp * 0.8); if (out.win) x.w++; else x.l++; if (a.down) GL.injure(x, "torso", 1); if (x.temp) return; if (mine ? !!x : true) { GL.bond(f, x, out.win ? 12 : 3); if (out.win) x.morale = U.clamp(x.morale + 6, 0, 100); } });
     /* titles */
     if (m.type === "champion" && !(T.blunt)) {
       if (out.win) { const def = G.titles[m.city] === f.id; G.titles[m.city] = f.id; S.lines.push(def ? "You keep the title of " + GL.CITIES[m.city].title + "." : "A new " + GL.CITIES[m.city].title + "!"); GL.news(f.name + " is " + GL.CITIES[m.city].title + ".", "title"); }
@@ -205,7 +215,7 @@
     if (out.win && m.after) GL.fx(m.after); if (!out.win && m.fail) GL.fx(m.fail);
     if (out.win && G.schools.length) { G.domXp = (G.domXp || 0) + m.tier * (mine ? 1 : 2); while (G.domXp >= 6 + (G.domLv || 0) * 3) { G.domXp -= 6 + (G.domLv || 0) * 3; G.domLv = (G.domLv || 0) + 1; G.domSp++; S.lines.push("You have learned something about running a school: one Dominus point."); } }
     if (m.story) G.flags[(out.win ? "won_" : "lost_") + m.story] = 1;
-    if (mine && !out.win && !out.byTime && !(T.blunt || m.blunt) && !m.league && GL.DIFF[G.diff].death) { if (!R.chance(m.lethal ? 0.35 : B.mercy(out.favor, f, m.tier))) S.dead = 1; }
+    if (mine && !out.win && !out.byTime && !(T.blunt || m.blunt || T.safe) && !m.league && GL.DIFF[G.diff].death) { if (!R.chance(m.lethal ? 0.35 : B.mercy(out.favor, f, m.tier))) S.dead = 1; }
     if (last || !out.win) finish(m);
     GL.emit("bout", S);
     return S;

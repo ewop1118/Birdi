@@ -54,6 +54,14 @@
       special: { id: "whirl", name: "Whirlwind", desc: "Spin through five cuts that strike everyone within reach." },
     },
   };
+  GL.CLASSES.crupellarius = {
+    name: "Crupellarius", wt: "Heavy", icon: "hammer",
+    desc: "The iron man. A Gaul locked in plate from crown to ankle, with an iron-bound club. Slow as a cart, and about as easy to argue with.",
+    plus: "Armor everywhere. The club breaks guards and ignores half of any armor.", minus: "The slowest feet in the arena, and no real shield.",
+    attr: { str: 7, agi: -5, end: 6, tec: 0, cha: 0 }, weapons: ["clava", "clava_iron"], off: ["bracchium"], heads: ["h_crup"], arms: ["manica_seg", "manica"], legs: ["ocrea_high", "ocrea"],
+    passive: { armor: 0.12, hp: 0.06, poiseRes: 0.25, drainRes: 0.15, stRegen: 0.12 }, range: 0.86, bash: "shield", good: ["dimachaerus", "retiarius"], bad: ["hoplomachus", "thraex"],
+    special: { id: "quake", name: "Hammer of Taranis", desc: "The club comes down on the ground, and everyone standing near it lies down." },
+  };
   GL.CLASS_IDS = Object.keys(GL.CLASSES);
 
   /* slot: weapon | off | head | arm | legs | charm. prot = share of a hit to that body part that is stopped. */
@@ -68,6 +76,10 @@
     hasta: { slot: "weapon", name: "Hasta", dmg: 13.2, spd: 0.99, reach: 128, st: 10, wt: 3.5, mv: "pole", min: 54, pierce: 0.2, price: 180, desc: "A leaf-bladed thrusting spear that finds the gaps in armour." },
     hasta_long: { slot: "weapon", name: "Hoplite Dory", dmg: 15, spd: 0.9, reach: 140, st: 11.5, wt: 4.5, mv: "pole", min: 60, pierce: 0.25, price: 360, lvl: 6, desc: "The spear of Marathon. Unmatched reach behind a shield." },
     pugio: { slot: "weapon", name: "Pugio", dmg: 8, spd: 1.42, reach: 62, st: 6, wt: 1.5, mv: "dagger", pierce: 0.25, mods: { crit: 0.08 }, price: 120, desc: "A soldier's dagger. No reach at all, but it strikes before a sword can turn." },
+    clava: { slot: "weapon", name: "Clava", dmg: 14.4, spd: 0.97, reach: 93, st: 9.6, wt: 4.4, mv: "maul", crush: 0.3, pierce: 0.25, mods: { poise: 0.12 }, price: 170, desc: "An oak club, bound and studded with iron. It does not care what you are wearing." },
+    clava_iron: { slot: "weapon", name: "Iron-Headed Clava", dmg: 16.6, spd: 0.92, reach: 98, st: 11, wt: 5.4, mv: "maul", crush: 0.4, pierce: 0.32, mods: { poise: 0.2 }, price: 400, lvl: 6, desc: "Six flanges of black iron on an ash haft. Shields crack. So does everything else." },
+    bracchium: { slot: "off", name: "Iron Bracchium", block: 0.6, stab: 0.9, wt: 4, shape: "gaunt", mods: { bash: 0.1 }, price: 150, desc: "A plated sleeve and fist for the left arm. You catch the blade and keep it." },
+    h_crup: { slot: "head", name: "Crupellarian Helm", prot: 0.6, wt: 5, shape: "crup", price: 200, desc: "A riveted iron bucket with a slit and breathing holes. The world is very small in there." },
     scutum: { slot: "off", name: "Scutum", block: 0.86, stab: 0.62, wt: 8, shape: "scutum", price: 150, desc: "A curved wall of plywood and hide. Covers the body from chin to shin." },
     parmula: { slot: "off", name: "Parmula", block: 0.66, stab: 0.95, wt: 3, shape: "parmula", mods: { parryWin: 0.2 }, price: 120, desc: "A small square shield, quick enough to knock a blade aside." },
     clipeus: { slot: "off", name: "Clipeus", block: 0.7, stab: 0.85, wt: 4, shape: "clipeus", mods: { bash: 0.15 }, price: 140, desc: "A small, thick bronze bowl. Its rim breaks teeth." },
@@ -114,6 +126,7 @@
     u_oathkeeper: { base: "gladius_long", name: "Oathkeeper", mods: { crit: 0.08, dmg: 0.08 }, lore: "Carried by the first gladiator of Capua to walk out of the gate with the rudis in his hand." },
     u_adder: { base: "sica_long", name: "The Adder", mods: { bleed: 0.2, aspd: 0.06 }, lore: "Forged in the Haemus mountains. The blade has never been straightened, and neither was its maker." },
     u_tidebreaker: { base: "trident_war", name: "Tidebreaker", mods: { poise: 0.2, reach: 0.06 }, lore: "Pulled from the harbour at Puteoli in a fisherman's net. He swore it was already bloody." },
+    u_taranis: { base: "clava_iron", name: "Taranis", mods: { poise: 0.2, dmg: 0.06 }, lore: "The smith who made the head was struck by lightning a week later. He lived, and asked for more money." },
     u_leonidas: { base: "hasta_long", name: "Spear of the Ephor", mods: { pierce: 0.15, heavy: 0.1 }, lore: "A Spartan family sold it to pay a debt, and wept." },
     u_whisper: { base: "pugio", name: "Whisper", mods: { crit: 0.15, critDmg: 0.2 }, lore: "One of twenty-three, if you believe the dealer." },
     u_twinhorn: { base: "off_sica", name: "The Left Horn", mods: { dmg: 0.1, bleed: 0.12 }, lore: "The right horn was lost with its owner." },

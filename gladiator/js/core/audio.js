@@ -18,10 +18,13 @@
   /* a phone call or a locked screen stops the sound; the next touch brings it back. Safari only allows it inside a touch */
   ["touchend", "pointerup", "keydown"].forEach((n) => addEventListener(n, () => { if (!ac || ac.state !== "running") A.start(); }, { passive: true, capture: true }));
   /* how many sounds are in the air. Past the limit the newest is dropped: nobody would have heard it */
+  /* where on the sand it happens: a handful of fixed places from left to right, made once */
+  let to = null, pans = null; const side = (p) => { if (!ac.createStereoPanner || Math.abs(p) < 0.12) return null; pans = pans || [-0.75, -0.45, -0.2, 0.2, 0.45, 0.75].map((v) => { const n = ac.createStereoPanner(); n.pan.value = v; n.connect(sfx); n.at = v; return n; }); return pans.reduce((a, b) => (Math.abs(b.at - p) < Math.abs(a.at - p) ? b : a)); };
+  A.bus = () => sfx; A.side = (p) => (ac ? side(p) : null);
   let busy = 0; const room = (o, n) => { if (o.out && o.out !== sfx) return 1; if (busy >= 56) return 0; busy++; n.onended = () => { busy--; }; return 1; };
   const env = (g, t, a, d, v) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); };
-  const tone = (f, d, v, type = "sine", o = {}) => { const t = (o.at || ac.currentTime) + (o.dl || 0), s = ac.createOscillator(); if (!room(o, s)) return; const g = ac.createGain(); s.type = type; s.frequency.setValueAtTime(f, t); if (o.to) s.frequency.exponentialRampToValueAtTime(o.to, t + d); env(g, t, o.a || 0.004, d, v); s.connect(g); g.connect(o.out || sfx); s.start(t); s.stop(t + d + 0.1); };
-  const hiss = (f, q, d, v, o = {}) => { const t = (o.at || ac.currentTime) + (o.dl || 0), s = ac.createBufferSource(); if (!room(o, s)) return; const b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; b.type = o.type || "bandpass"; b.frequency.setValueAtTime(f, t); if (o.to) b.frequency.exponentialRampToValueAtTime(o.to, t + d); b.Q.value = q; env(g, t, o.a || 0.003, d, v); s.connect(b); b.connect(g); g.connect(o.out || sfx); s.start(t, Math.random()); s.stop(t + d + 0.1); };
+  const tone = (f, d, v, type = "sine", o = {}) => { const t = (o.at || ac.currentTime) + (o.dl || 0), s = ac.createOscillator(); if (!room(o, s)) return; const g = ac.createGain(); s.type = type; s.frequency.setValueAtTime(f, t); if (o.to) s.frequency.exponentialRampToValueAtTime(o.to, t + d); env(g, t, o.a || 0.004, d, v); s.connect(g); g.connect(o.out || to || sfx); s.start(t); s.stop(t + d + 0.1); };
+  const hiss = (f, q, d, v, o = {}) => { const t = (o.at || ac.currentTime) + (o.dl || 0), s = ac.createBufferSource(); if (!room(o, s)) return; const b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; b.type = o.type || "bandpass"; b.frequency.setValueAtTime(f, t); if (o.to) b.frequency.exponentialRampToValueAtTime(o.to, t + d); b.Q.value = q; env(g, t, o.a || 0.003, d, v); s.connect(b); b.connect(g); g.connect(o.out || to || sfx); s.start(t, Math.random()); s.stop(t + d + 0.1); };
   const r = (a, b) => a + Math.random() * (b - a);
   const FX = {
     swing: () => hiss(900, 1.4, 0.14, 0.16, { to: 2600, a: 0.05 }), heavy: () => hiss(500, 1.2, 0.26, 0.26, { to: 1700, a: 0.09 }),
@@ -33,12 +36,18 @@
     /* what is in the hand */
     stab: () => { hiss(2600, 1.2, 0.07, 0.3, { to: 1100 }); tone(140, 0.12, 0.42, "sine", { to: 62 }); }, spear: () => { hiss(1500, 1, 0.1, 0.32, { to: 500 }); tone(110, 0.18, 0.5, "sine", { to: 48 }); tone(410, 0.07, 0.12, "triangle", { to: 260 }); }, hookcut: () => { hiss(3100, 0.9, 0.17, 0.28, { to: 800, a: 0.02 }); tone(125, 0.12, 0.34, "sine", { to: 58 }); },
     whoosh: () => hiss(420, 1, 0.24, 0.2, { to: 1300, a: 0.08 }), jingle: () => { const k = r(0.92, 1.1); [3100, 4300].forEach((f, i) => tone(f * k, 0.07, 0.018, "triangle", { dl: i * 0.02 })); hiss(230, 0.7, 0.05, 0.075, { type: "lowpass" }); }, sandstep: () => hiss(r(700, 1000), 0.5, 0.07, 0.035, { a: 0.015 }),
+    /* an oak club on somebody: no edge in it, only weight */
+    maul: () => { tone(96, 0.24, 0.62, "sine", { to: 38 }); hiss(420, 0.7, 0.13, 0.42, { type: "lowpass" }); tone(230, 0.07, 0.2, "triangle", { to: 120 }); hiss(1900, 1.4, 0.04, 0.12, { dl: 0.012 }); },
+    swell: () => { tone(98, 0.9, 0.2, "sawtooth", { to: 147, a: 0.35 }); tone(196, 0.8, 0.09, "sawtooth", { to: 294, a: 0.4 }); hiss(300, 0.8, 0.8, 0.16, { to: 1200, a: 0.4 }); tone(62, 0.3, 0.5, "sine", { dl: 0.1, to: 40 }); },
+    plunge: () => { hiss(700, 0.5, 0.9, 0.5, { to: 260, a: 0.02 }); hiss(2400, 0.6, 0.5, 0.2, { dl: 0.06, to: 900, a: 0.05 }); tone(120, 0.35, 0.4, "sine", { to: 44 }); for (let i = 0; i < 6; i++) tone(r(320, 760), 0.09, 0.07, "sine", { dl: 0.35 + i * 0.09, to: r(700, 1200) }); },
+    plank: () => { tone(r(120, 165), 0.08, 0.13, "triangle", { to: 80 }); hiss(520, 1.2, 0.05, 0.08); }, stonestep: () => { hiss(r(1500, 2100), 1.4, 0.03, 0.05); tone(r(170, 220), 0.04, 0.05, "triangle", { to: 110 }); }, seat: () => { [294, 370, 440, 587].forEach((f, i) => tone(f, 0.9, 0.1, "triangle", { dl: i * 0.07 })); },
     gust: () => hiss(380, 0.9, 1.5, 0.34, { a: 0.5, to: 640 }),
     scroll: () => hiss(2400, 0.7, 0.2, 0.09, { to: 1400, a: 0.05 }), seal: () => { tone(210, 0.12, 0.28, "sine", { to: 120 }); hiss(800, 0.8, 0.06, 0.14); }, hammer: () => { tone(1240, 0.3, 0.12, "triangle"); tone(1980, 0.22, 0.06, "triangle"); hiss(2600, 1, 0.04, 0.16); }, splash: () => hiss(900, 0.6, 0.5, 0.2, { to: 420, a: 0.04 }), laugh: () => { for (let i = 0; i < 4; i++) tone(210 - i * 14, 0.09, 0.08, "sawtooth", { dl: i * 0.13, a: 0.02 }); },
   };
   /* the same sound twice within a blink only makes it louder and harsher. A hard blow pushes the crowd back for a moment */
-  const LOUD = { clang: 0.5, parry: 0.7, thud: 0.5, cut: 0.5, crit: 1, crash: 0.8, stab: 0.5, spear: 0.6, hookcut: 0.5, down: 1, horn: 0.8, wood: 0.4 }, when = {};
-  A.play = (n) => { if (!ac || GL.set.sfx <= 0 || !FX[n]) return; const t = ac.currentTime; if (t - (when[n] ?? -1) < 0.045) return; when[n] = t; if (LOUD[n]) A.stands.dip(LOUD[n]); try { FX[n](); } catch { /* audio is optional */ } };
+  const LOUD = { clang: 0.5, parry: 0.7, thud: 0.5, cut: 0.5, crit: 1, crash: 0.8, stab: 0.5, spear: 0.6, hookcut: 0.5, maul: 0.8, plunge: 0.8, down: 1, horn: 0.8, wood: 0.4 }, when = {};
+  const MID = /^(horn|win|lose|level|coin|click|drum|bad|swell)$/;
+  A.play = (n, p = 0) => { if (!ac || GL.set.sfx <= 0 || !FX[n]) return; const t = ac.currentTime; if (t - (when[n] ?? -1) < 0.045) return; when[n] = t; if (LOUD[n]) A.stands.dip(LOUD[n]); to = p && !MID.test(n) ? side(p) : null; try { FX[n](); } catch { /* audio is optional */ } to = null; };
   A.mood = (m) => { if (m !== mood) bar = 0; mood = m; };
   /* ---- where you are: a bed of filtered noise that never stops, and small sounds that come and go ---- */
   let where = "", bed = null, folk = null, soon = 0; A.stands.onbed = () => A.place(where);
@@ -69,10 +78,21 @@
     if (t < soon) return; for (const k in P.bits) if (Math.random() < P.bits[k] * 0.26) { try { BIT[k](); } catch { /* audio is optional */ } if (k !== "fire") break; }
   }
   /* ---- music: a lyre and frame drum in an old mode. Each mood has its own root, step and colour; heat tightens a fight ---- */
-  const MODES = { calm: [0, 2, 3, 5, 7, 9, 10, 12, 14, 15], story: [0, 1, 4, 5, 7, 8, 10, 12, 13, 16], fight: [0, 1, 4, 5, 7, 8, 10, 12, 13, 16], sad: [0, 2, 3, 5, 7, 8, 11, 12, 14, 15], home: [0, 2, 4, 7, 9, 12, 14, 16, 19, 21] };
-  const TUNE = { calm: [146.8, 0.36], story: [130.8, 0.42], fight: [110, 0.21], sad: [110, 0.52], home: [164.8, 0.34] }; let deg = 4, motif = [], heat = 0;
+  const MODES = { calm: [0, 2, 3, 5, 7, 9, 10, 12, 14, 15], story: [0, 1, 4, 5, 7, 8, 10, 12, 13, 16], fight: [0, 1, 4, 5, 7, 8, 10, 12, 13, 16], sad: [0, 2, 3, 5, 7, 8, 11, 12, 14, 15], title: [0, 2, 3, 7, 8, 10, 12, 14, 15, 19], triumph: [0, 2, 4, 7, 9, 12, 14, 16, 19, 21], defeat: [0, 2, 3, 5, 7, 8, 10, 12, 14, 15], home: [0, 2, 4, 7, 9, 12, 14, 16, 19, 21] };
+  const TUNE = { calm: [146.8, 0.36], story: [130.8, 0.42], fight: [110, 0.21], sad: [110, 0.52], title: [98, 0.3], triumph: [146.8, 0.22], defeat: [98, 0.5], home: [164.8, 0.34] }; let deg = 4, motif = [], heat = 0;
   A.heat = (v) => { heat = v; };
   const pluck = (f, v, at) => { tone(f, 1.5, v, "triangle", { out: mus, at }); tone(f * 2.003, 0.7, v * 0.35, "sine", { out: mus, at }); }, flute = (f, v, at, d) => { tone(f, d, v, "sine", { out: mus, at, a: 0.09 }); tone(f * 2, d * 0.8, v * 0.16, "triangle", { out: mus, at, a: 0.12 }); hiss(f * 2, 6, d * 0.5, v * 0.1, { out: mus, at, a: 0.05 }); };
+  /* three men with bronze horns, not quite together */
+  const brass = (f, d, v, at) => { for (const [h, q, dt] of [[1, 1, 0], [1.004, 0.6, 0.012], [2, 0.5, 0.006], [3, 0.22, 0.01]]) tone(f * h, d, v * q, "sawtooth", { out: horns(), at: at + dt, a: 0.06 }); };
+  let lp = null; const horns = () => { if (!lp) { lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1500; lp.Q.value = 0.6; lp.connect(mus); } return lp; }, boom = (v, at) => { tone(70, 0.5, v, "sine", { to: 38, out: mus, at }); hiss(160, 0.6, 0.16, v * 0.4, { type: "lowpass", out: mus, at }); };
+  /* tunes with a shape: steps of the mode, one for every beat, 0 for a rest */
+  const SONG = { title: [1, 0, 0, 4, 0, 0, 5, 0, 4, 0, 0, 3, 0, 2, 0, 0, 1, 0, 0, 4, 0, 0, 7, 0, 6, 0, 5, 0, 4, 0, 0, 0], triumph: [1, 0, 1, 3, 4, 0, 4, 0, 6, 0, 5, 4, 6, 0, 0, 0, 7, 0, 6, 5, 4, 0, 6, 0, 5, 0, 4, 3, 1, 0, 0, 0], defeat: [5, 0, 0, 0, 4, 0, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 3, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0] };
+  function song(k, root, M, at, sl) {
+    const n = bar % 32, turn = Math.floor(bar / 32), d = SONG[k][n], f = d ? root * Math.pow(2, M[d - 1] / 12) : 0; let len = 1; while (len < 7 && !SONG[k][(n + len) % 32]) len++;
+    if (k === "title") { if (f && turn % 4 > 0) (turn % 4 === 2 ? (x, l, v) => flute(x * 2, v * 0.7, at, l) : (x, l, v) => brass(x, l, v * 0.5, at))(f, len * sl * 0.95, 0.085); if (n % 8 === 0) boom(0.42, at); if (n % 8 === 5 || (turn % 2 && n % 8 === 6)) boom(0.2, at); if (n % 4 === 0) pluck(root * Math.pow(2, M[[0, 3, 5, 3][(n >> 2) % 4]] / 12) * 2, 0.07, at); }
+    if (k === "triumph") { if (f) { brass(f, len * sl * 0.9, 0.055, at); if (turn % 2) brass(f * 1.5, len * sl * 0.9, 0.026, at); } if (n % 4 === 0) boom(0.4, at); if (n % 4 === 2 || n % 16 === 15) boom(0.2, at); if (n % 2) hiss(5600, 1.4, 0.03, 0.05, { out: mus, at }); if (n % 4 === 2) pluck(root * 2 * Math.pow(2, M[(n >> 2) % 5] / 12), 0.07, at); }
+    if (k === "defeat") { if (f) flute(f * 2, 0.07, at, len * sl); if (n % 16 === 0) boom(0.34, at); if (n % 16 === 1) boom(0.18, at); if (n % 8 === 4 && turn % 2) pluck(root * Math.pow(2, M[(n >> 2) % 5] / 12), 0.09, at); }
+  }
   function tick() {
     if (!ac || ac.state !== "running" || GL.set.music <= 0) return; if (next < ac.currentTime) next = ac.currentTime + 0.1;
     while (next < ac.currentTime + 0.5) {
@@ -80,7 +100,7 @@
       /* a phrase of eight notes that is repeated, then bent, so there is something to remember */
       if (bar % 64 === 0) motif = Array.from({ length: 8 }, () => (Math.random() < 0.7 ? step(2.4) : 0));
       const mf = motif[(bar >> (fight ? 0 : 1)) % 8], on = fight || bar % 2 === 0;
-      if (fight) {
+      if (SONG[k]) song(k, root, M, next, sl); else if (fight) {
         if (b % 8 === 0 || b % 8 === 3 || b % 8 === 6) tone(74, 0.24, 0.5 + heat * 0.2, "sine", { to: 42, out: mus, at: next }); if (b === 14 || (heat > 0.5 && b % 4 === 2)) tone(110, 0.14, 0.36, "sine", { to: 60, out: mus, at: next }); if (heat > 0.35 && b % 2) hiss(5200, 1.5, 0.03, 0.05 + heat * 0.05, { out: mus, at: next });
         if (mf && Math.floor(bar / 32) % 2) pluck(mf, 0.11, next); else if (Math.random() < 0.26) pluck(step(2), 0.11, next); if (heat > 0.6 && b === 0) { tone(root, 1.6, 0.07, "sawtooth", { out: mus, at: next, a: 0.3 }); tone(root * 1.059, 1.6, 0.04, "sawtooth", { out: mus, at: next, a: 0.5 }); }
       } else if (on) {

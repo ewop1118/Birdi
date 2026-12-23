@@ -5,7 +5,7 @@
   GL.F = (id) => (id === "me" ? GL.G.me : GL.G.fighters[id]);
   GL.fname = (f) => { const t = !f.ep && f.wear && GL.Style ? GL.Style.title(f) : ""; return f.name + (f.ep ? " " + f.ep : t ? ", " + t.replace(/^The /, "the ") : ""); };
   GL.hist = (f, t) => { f.hist.unshift({ d: GL.G ? GL.G.day : 0, t }); if (f.hist.length > 14) f.hist.pop(); };
-  const LEAN = { murmillo: [4, 1, 4, 2, 1], thraex: [2, 4, 2, 3, 1], retiarius: [2, 4, 2, 3, 1], secutor: [3, 3, 4, 2, 0.5], hoplomachus: [2, 2, 3, 4, 1], dimachaerus: [2, 4, 2, 3, 2] };
+  const LEAN = { murmillo: [4, 1, 4, 2, 1], thraex: [2, 4, 2, 3, 1], retiarius: [2, 4, 2, 3, 1], secutor: [3, 3, 4, 2, 0.5], hoplomachus: [2, 2, 3, 4, 1], dimachaerus: [2, 4, 2, 3, 2], crupellarius: [5, 1, 4, 2, 1] };
 
   GL.look = (origin) => { const o = GL.ORIGINS[origin]; return { skin: R.i(o.skin[0], o.skin[1]), hair: R.pick(o.hair), beard: R.chance(0.5) ? R.i(1, 3) : 0, cut: R.i(0, 3), face: R.i(0, 9999), scar: R.chance(0.3) ? 1 : 0, cloth: R.pick(["#7b2a22", "#2f4a5a", "#6a5a2a", "#4a5a34", "#5b3058", "#8a5a24"]) }; };
   GL.makeFighter = (o = {}) => {

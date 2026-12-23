@@ -50,7 +50,7 @@
       dmg: w.dmg * (1 + a.str * 0.0115) * (1 + get("dmg")) * (1 - armI * 0.08) * mor,
       aspd: w.spd * (0.94 + a.agi * 0.0028) * (1 + get("aspd")) * (1 - load * 0.01) * (1 - armI * 0.05),
       speed: (150 + a.agi * 0.95 - load * 3.2) * (1 + get("speed")) * (1 - legI * 0.1),
-      reach: w.reach * (1 + get("reach")),
+      crush: w.crush || 0, reach: w.reach * (1 + get("reach")),
       min: w.min || 0, hook: w.hook || 0,
       pierce: U.clamp((w.pierce || 0) + get("pierce"), 0, 0.8),
       crit: 0.04 + a.tec * 0.0022 + get("crit"), critDmg: 1.55 + get("critDmg"),
@@ -68,7 +68,7 @@
   };
 
   /* One number for matchmaking and odds. EDGE and the slope below are fitted to 4,400 simulated bouts */
-  const EDGE = { murmillo: 0.945, thraex: 1.08, retiarius: 1.02, secutor: 0.98, hoplomachus: 0.98, dimachaerus: 0.99 };
+  const EDGE = { murmillo: 0.945, thraex: 1.08, retiarius: 1.02, secutor: 0.98, hoplomachus: 0.98, dimachaerus: 0.99, crupellarius: 0.81 };
   GL.power = (f) => {
     const s = GL.combatStats(f);
     const off = s.dmg * s.aspd * (1 + s.crit * (s.critDmg - 1)) * (0.9 + s.reach / 1100);
