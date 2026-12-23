@@ -69,7 +69,7 @@
       x: s.x ?? g.W / 2 + side * (s.late ? 640 : 170 + mates * 60), z: s.z ?? clamp(g.D / 2 + (mates ? (mates % 2 ? 62 : -62) : 0), 20, g.D - 20),
       y: 0, vx: 0, vz: 0, kx: 0, face: -side, hp: st.maxHp * (s.hpFrac ?? 1), stam: st.maxSt, capSt: st.maxSt, poise: st.poiseMax,
       state: "idle", t: 0, mv: null, seq: null, seqI: 0, combo: 0, comboT: 0, hits: null, guard: 0, guardT: 9, dodgeT: 9, dodgeDir: 0,
-      furor: s.furor || 0, favor: 35, bleedT: 0, bleedD: 0, netCd: 0, rip: 0, wounds: {}, lastMoves: [], walk: 0, moving: 0, idleT: 0, buf: null, bufT: 0,
+      furor: s.furor || 0, favor: 35 + (s.team === 0 ? g.cfg.warm || 0 : 0), bleedT: 0, bleedD: 0, netCd: 0, rip: 0, wounds: {}, lastMoves: [], walk: 0, moving: 0, idleT: 0, buf: null, bufT: 0,
       stats: { hits: 0, thrown: 0, parry: 0, block: 0, dealt: 0, taken: 0, crit: 0, dodge: 0, specials: 0, big: 0 }, ai: GL.AI.make(s, g), gift: 0, downT: 0, hab: {}, run: 0, slipT: 0, sly: 0, held: 0, sandCd: 0, wt: beast ? 1.5 : 1, low: 1, used: {}, stunN: 0, stunT: -9, safe: 0, lieT: -9, sig: beast ? null : GL.signOf(s.f), sigCd: 7 + g.rnd() * 5,
     };
     g.list.push(c);
