@@ -155,7 +155,7 @@
       const crowd = B.mercy(r.favor, x, m.tier) > 0.5;
       let v = m.league || T.safe ? "spare" : m.lethal ? "kill" : o.verdict || (R.chance(B.mercy(r.favor, x, m.tier) + 0.25) ? "spare" : "kill");
       if (x.id === "orcus" || x.id === "ferox" || x.id === "bato") v = o.verdict === "kill" ? "kill" : "spare";
-      S.verdict = v; S.foe = x.name;
+      S.verdict = v; S.foe = x.name; S.who = x;
       if (v === "kill") {
         f.k++; if (mine) { G.st.kills++; G.human = U.clamp(G.human - (m.lethal ? 1 : crowd ? 5 : 2), -100, 100); }
         const h = x.house && GL.house(x.house); if (h) h.att = U.clamp(h.att - 14, -100, 100);
