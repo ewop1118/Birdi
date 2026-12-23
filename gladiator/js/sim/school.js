@@ -49,7 +49,7 @@
   };
   S.train = (s, f) => {
     const y = s.fac.yard * 0.12, docs = s.staff.filter((x) => x.job === "doctor"), own = docs.find((d) => d.cls === f.cls);
-    let q = 0.42 * (1 + y + GL.dom("train") * (GL.dom("champ") && f.lvl < 10 ? 0.7 : 1)) * (1 + docs.length * 0.1 + (own ? 0.2 + own.skill * 0.1 : 0)) * (0.7 + f.morale / 200) * (f.cond < 40 ? 0.5 : 1);
+    let q = 0.42 * (1 + y + GL.dom("train") * (GL.dom("champ") && f.lvl < 10 ? 0.7 : 1)) * (1 + docs.length * 0.1 + (own ? 0.2 + own.skill * 0.1 : 0)) * (0.7 + f.morale / 200) * (f.cond < 40 ? 0.5 : 1) * (GL.Hall ? GL.Hall.lesson(s, f) : 1);
     if (f.inj.length) q *= 0.4;
     if (f.lvl >= f.cap) q *= 0.45;
     if (f.reg === "rest") { f.cond = U.clamp(f.cond + 8, 0, 100); return; }
@@ -62,7 +62,7 @@
   S.day = (s) => {
     const G = GL.G, med = S.has(s, "medicus"), cook = S.has(s, "cook");
     const heal = 1 + s.fac.clinic * 0.2 + (med ? 0.2 + med.skill * 0.12 : 0) + GL.dom("mend"), rec = 9 + s.fac.kitchen * 3 + s.fac.baths * 4 + (cook ? 2 + cook.skill : 0);
-    const moodBase = 48 + s.fac.cells * 2 + s.fac.kitchen * 2 + s.fac.baths * 3 + (cook ? 2 + cook.skill * 2 : 0) + GL.dom("morale") + G.human * 0.1;
+    const moodBase = 48 + s.fac.cells * 2 + s.fac.kitchen * 2 + s.fac.baths * 3 + (cook ? 2 + cook.skill * 2 : 0) + GL.dom("morale") + G.human * 0.1 + (GL.Hall ? GL.Hall.lift(s) : 0);
     s.roster.forEach((id) => {
       const f = G.fighters[id]; if (!f) return;
       GL.healDay(f, heal).forEach((i) => GL.hist(f, "Recovered from " + i.name.toLowerCase() + "."));

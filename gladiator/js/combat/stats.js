@@ -19,6 +19,7 @@
     const ms = (f.mastery && f.mastery[f.cls]) || {};
     GL.MASTERY[f.cls].forEach((n) => { if (ms[n.id]) add(m, n.mods, ms[n.id]); });
     for (const s in f.gear) if (f.gear[s]) add(m, GL.itemMods(f.gear[s]));
+    add(m, GL.ARTS[GL.artOf(f)].mods);
     if (f.bonus) add(m, f.bonus);
     return m;
   };
@@ -42,7 +43,7 @@
     const load = Math.max(0, weight - 6 - a.str * 0.16);
     const cond = 0.82 + 0.18 * ((f.cond ?? 100) / 100), mor = 0.95 + 0.1 * ((f.morale ?? 60) / 100);
     const s = {
-      cls: f.cls, lvl: f.lvl, mods: m, prot, weight, load,
+      cls: f.cls, lvl: f.lvl, mods: m, tech: GL.ARTS[GL.artOf(f)].tech, art: GL.artOf(f), prot, weight, load,
       maxHp: (86 + a.end * 1.8 + f.lvl * 4.2) * (1 + get("hp")) * (1 - torI * 0.09),
       maxSt: (92 + a.end * 0.55) * (1 + get("stMax")) * cond,
       regen: (15 + a.end * 0.08) * (1 + get("stRegen")) * (1 - load * 0.018) * cond,
@@ -66,19 +67,20 @@
     return s;
   };
 
-  /* One number for matchmaking and odds */
+  /* One number for matchmaking and odds. EDGE and the slope below are fitted to 4,400 simulated bouts */
+  const EDGE = { murmillo: 0.945, thraex: 1.08, retiarius: 1.02, secutor: 0.98, hoplomachus: 0.98, dimachaerus: 0.99 };
   GL.power = (f) => {
     const s = GL.combatStats(f);
     const off = s.dmg * s.aspd * (1 + s.crit * (s.critDmg - 1)) * (0.9 + s.reach / 1100);
     const def = s.maxHp * (1 + (s.prot.head * 0.2 + s.prot.arm * 0.25 + s.prot.legs * 0.2) + s.block * (s.mods.blockw || 0.35)) * (0.7 + s.regen / 60);
-    return Math.round(Math.sqrt(off * def) * (0.88 + s.attr.tec * 0.0022 + s.attr.agi * 0.0018));
+    return Math.round(Math.sqrt(off * def) * (EDGE[f.cls] || 1) * (0.88 + s.attr.tec * 0.0022 + s.attr.agi * 0.0018));
   };
   /* chance that a beats b, from power and style */
   GL.odds = (a, b) => {
     const A = GL.CLASSES[a.cls];
-    let d = Math.log(GL.power(a) / GL.power(b)) * 5.2;
-    if (A.good.includes(b.cls)) d += 0.18;
-    if (A.bad.includes(b.cls)) d -= 0.18;
+    let d = Math.log(GL.power(a) / GL.power(b)) * 7.2;
+    if (A.good.includes(b.cls)) d += 0.12;
+    if (A.bad.includes(b.cls)) d -= 0.12;
     return 1 / (1 + Math.exp(-d));
   };
 })(globalThis.GL);

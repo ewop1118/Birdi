@@ -77,9 +77,13 @@
       GL.addXp(w, 50); GL.injure(l, R.pick(["arm", "legs", "torso", "head"]), R.i(1, 2));
       if (!big || w.elo + l.elo > big[0]) big = [w.elo + l.elo, GL.fname(w) + " beat " + GL.fname(l) + " in " + GL.CITIES[city].name + "."];
       for (const c in G.titles) if (G.titles[c] === l.id && w.id !== "orcus" && R.chance(0.5)) { G.titles[c] = w.id; GL.news(GL.fname(w) + " has taken the title of " + GL.CITIES[c].title + " from " + l.name + ".", "title"); }
-      if (!l.famous && l.lvl < 14 && R.chance(l.lvl < 5 ? 0.09 : 0.04)) { GL.kill(l, "against " + w.name); }
+      if (!l.famous && !l.rival && l.lvl < 14 && R.chance(l.lvl < 5 ? 0.09 : 0.04)) { GL.kill(l, "against " + w.name); }
     }
     if (big) GL.news(big[1], "arena");
+    W.crown();
+  };
+  /* no title stays empty: when a champion dies or retires, one of the best takes the place */
+  W.crown = () => { const G = GL.G;
     for (const c in G.titles) if (!G.titles[c] || !GL.F(G.titles[c])) { const b = Object.values(G.fighters).filter((f) => f.house && f.id !== "orcus" && !GL.isMine(f.id)).sort((p, q) => q.elo - p.elo)[R.i(2, 14)]; G.titles[c] = b ? b.id : null; }
   };
   W.rank = () => { const G = GL.G; return [G.me, ...Object.values(G.fighters).filter((f) => (f.house && !f.forHire))].sort((a, b) => b.elo - a.elo); };
@@ -97,7 +101,7 @@
     me.morale = U.clamp(me.morale + (60 - me.morale) * 0.05, 0, 100);
     G.buffs = G.buffs.filter((b) => b.until > G.day);
     if (G.phase === "slave") ["ferox", "bato", "achillia"].forEach((id) => { const f = G.fighters[id]; if (f && f.house === "corvinus") f.cond = 100; });
-    G.schools.forEach(GL.School.day); GL.Deeds.day(stops); GL.Life.day();
+    G.schools.forEach(GL.School.day); GL.Deeds.day(stops); GL.Life.day(); W.crown();
     if (G.travel && G.travel.arrive <= G.day) { G.city = G.travel.to; G.place = G.schools.some((s) => s.city === G.city) || G.city === "capua" ? "ludus" : "street"; const own = G.schools.findIndex((s) => s.city === G.city); if (own >= 0) G.cur = own; stops.push(["arrive", G.travel.to]); G.travel = null; }
     if (G.day % 8 === 0) { W.houses(); GL.School.week(); for (const k in G.fac) G.fac[k] *= 0.985; if (G.schools.length) { G.schools.forEach((s) => GL.School.market(s.city)); GL.addInf(0.6 + G.arenas.length); } me.age += 8 / 365; stops.push(["week"]); }
     if (G.day % 4 === 0) W.refreshOffers(); else G.offers = G.offers.filter((m) => m.day > G.day);
@@ -105,7 +109,10 @@
     W.history(stops);
     if (G.munus && G.munus.day <= G.day) stops.push(["munus"]);
     if (G.booked.some((m) => m.day <= G.day)) stops.push(["match"]);
+    if (GL.League && GL.League.due()) stops.push(["match"]);
+    const rk = GL.Rival && !GL.Story.ready() && !stops.some((s) => s[0] === "match") ? GL.Rival.day() : null;
     if (GL.Story.ready()) stops.push(["story"]);
+    else if (rk) stops.push(["event", rk]);
     else if (G.day >= G.nextEv && !stops.some((s) => s[0] === "match")) { const e = GL.Events.pick(); if (e) { stops.push(["event", e]); G.nextEv = G.day + R.i(5, 9); } else G.nextEv = G.day + 2; }
     GL.Ach.check();
     if (GL.slot) GL.Save.write();
