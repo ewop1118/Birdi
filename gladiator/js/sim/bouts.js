@@ -77,8 +77,9 @@
     if (m.type === "hunt" || m.type === "survival") return m.type === "hunt" ? 0.78 : 0.56;
     const foes = (m.foes || []).map(GL.F).filter(Boolean); if (!foes.length) return 0.5;
     if (m.type === "tourney") return foes.reduce((p, x) => p * Math.pow(GL.odds(f, x), 3 / foes.length), 1);
-    let p = foes.reduce((s, x) => s + GL.odds(f, x), 0) / foes.length;
-    if (m.type === "odds") p *= 0.74; if (m.type === "last") p *= 0.75; if (m.type === "duo") p *= 0.88;
+    const with_ = m.ally && GL.F(m.ally); let p = foes.reduce((s, x) => s + (with_ ? (GL.odds(f, x) + GL.odds(with_, x)) / 2 : GL.odds(f, x)), 0) / foes.length;
+    /* two against two: a small edge counts twice, because the first to win helps the other */ if (m.type === "pairs" || m.type === "duo") { const q = U.clamp(p, 0.02, 0.98); return U.clamp(1 / (1 + Math.exp(-(Math.log(q / (1 - q)) * 2.2 + (m.type === "duo" ? -0.6 : 0)))), 0.02, 0.97); }
+    if (m.type === "odds") p *= 0.74; if (m.type === "last") p *= 0.75;
     return p;
   };
 

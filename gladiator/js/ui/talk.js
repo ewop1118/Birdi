@@ -54,6 +54,7 @@
       if (x.bg) { cast = []; ui.setScene(x.bg, [], { zoom: 1 }); await wait(skip.v ? 60 : 500); i++; continue; }
       if (x.c) { skip.v = 0; const k = await choose(x.c), c = x.c[k]; const o = GL.fx(c.fx); outToast(o); i = c.go ? go(c.go) : i + 1; continue; }
       if (x.fight) { skip.v = 0; hide(); const w = await GL.Flow.lesson(x.fight); i = go(w ? x.win : x.lose); ui.talking = 1; document.body.classList.add("talking"); continue; }
+      if (x.run) { skip.v = 0; hide(); await GL.AshUI.play(); ui.talking = 1; document.body.classList.add("talking"); ui.setScene(S.bg, [], { zoom: 1 }); i++; continue; }
       if (x.if && x.go) { i = x.if(GL.G) ? go(x.go) : i + 1; continue; }
       if (x.go) { i = go(x.go); continue; }
       if (x.fx) outToast(GL.fx(x.fx).filter((q) => typeof q === "string")); if (x.ending) ending = 1; i++;

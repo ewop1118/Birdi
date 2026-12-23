@@ -404,14 +404,16 @@
     ] },
     ash: { bg: "ash", s: [
       ["", "The twenty-fourth of October. A little after midday a pillar stands up out of the mountain, and it does not stop. In Capua, it is dark by the ninth hour. People light lamps, and then stop talking."],
+      { c: [{ t: "Take the fastest horse, and ride toward it.", fx: {}, go: "ride" }, { t: "Stay, and light another lamp.", fx: (G) => GL.Ash.settle([]), go: "third" }] },
+      { at: "ride" }, ["", "Everybody else on the road is coming the other way. At the gate of Pompeii the horse will not go any farther, and you do not blame it. You take a wet cloth, and a shield."], { run: "ash" }, { at: "third" },
       ["", "On the third day there is a grey sun, and grey people on the road. Where Pompeii was there is a smooth place."],
       { if: (G) => G.flags.evacuated, go: "ev" }, { if: (G) => G.flags.stayed, go: "st" }, { go: "x" },
       { at: "ev" }, ["maro", "I counted them twice on the road. All of them. ...You were right, and I hope that you are never right like that again."], { go: "x" },
-      { at: "st" }, ["maro", "I went back in as far as I could. I am sorry. I got some of them."], { go: "x" },
+      { at: "st" }, ["maro", "I counted who came out. Then I counted who did not. I am sorry. I should have carried you all out of there on my back, that night."], { go: "x" },
       { at: "x" },
       { c: [
         { t: "Send bread and blankets down the road. (400 HS)", need: { money: 400 }, fx: { money: -400, why: "Relief for Pompeii", human: 10, fac: { plebs: 14 }, fame: 15 } },
-        { t: "Go yourself, and dig.", fx: { human: 12, cond: -40, rep: 12, fac: { plebs: 8, legion: 6 }, xp: 60 } },
+        { t: "Go back, and dig.", fx: { human: 12, cond: -40, rep: 12, fac: { plebs: 8, legion: 6 }, xp: 60 } },
         { t: "There is nothing that anyone can do.", fx: {} },
       ] },
       ["", "For months afterwards, when it rains, the water in the gutters runs grey."],

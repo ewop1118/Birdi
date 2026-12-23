@@ -2,6 +2,26 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Round of the last street and the next name
+
+### Done
+
+- The eruption can be played. When the mountain opens, you may ride toward it and run the last open street of Pompeii: three lanes, falling stones, smoke, fountains, and the dark coming up behind. Run past people and they follow you; hold the shield over them. Your own fighters who were in the city can be brought out alive. It can also be told without playing. A computer runner with average hands gets out a bit more than half the time, with three or four people.
+- The next name. Once your own story is told, you may hand your sword to one of your free, loyal fighters and go on as them. The schools, the money and the arenas stay, the old one becomes a trainer without wages, and leaves one of four gifts for good. It can be done again after 40 days.
+- Races: a season of six races with a table and a prize, a bookmaker with prices from 20 trial races, races that you only watch, and your own fighters as drivers, who learn with every race. You can shout one order to them, for eight seconds, and then not again for a while.
+- The odds shown for fights in pairs and for duos now count the partner. Shown against won: 78 and 73 of 100, 88 and 82, 88 and 90.
+- 11 new events (what became of the people from Pompeii, the old one at the fence, the stable) and 7 achievements.
+
+### Known problems
+
+- Nothing has been measured on a real Chromebook, iPad, iPhone or in Safari, and sound has not been judged by ear.
+- A bet on your own driver pays a little more than it costs if you have the best horses. The stake is limited.
+
+### Next ideas
+
+- A successor with a story of their own, not only the old one's shadow.
+- Weather and night races. A second way out of Pompeii, by the harbor.
+
 ## Round of the four colors and the bench
 
 ### Done

@@ -316,3 +316,11 @@ input[type=range]{width:100%;height:44px;accent-color:#a1331f;margin:0}.modal la
 /* the Cup of Three */
 .t3{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;margin:8px 0 12px}.t3 button{display:grid;justify-items:center;gap:3px;padding:9px 6px;border-radius:5px;background:#8a643022;box-shadow:0 0 0 1px #8a643066;color:inherit}.t3 button.on{background:#d9a44144;box-shadow:0 0 0 2.5px #a8702c}.t3 small{font-size:13px}.t3 b{overflow-wrap:anywhere;text-align:center}.side3 .tf{flex-wrap:wrap}.side3 .tf b{flex:1;min-width:0;text-align:left}.side3 .meter{flex:0 0 100%;margin-top:1px}
 @media (max-width:600px){.t3{grid-template-columns:repeat(3,1fr)}}
+/* the way out of Pompeii, the season table, and the next name */
+.rcb .gt{position:relative}.rcb .gt u{background:linear-gradient(#f6e7c4,#c9a468)}.rcb .gt s{position:absolute;left:0;top:0;height:100%;background:#6a1a10}.rcs.ash{top:17%}.rcs.ash b{display:inline-block;max-width:88%;font-size:27px}.rcs.ash b.cd{font-size:70px}
+.rst{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0}.rst span{display:flex;align-items:center;gap:7px;padding:7px 8px;background:#8a643022;border-radius:4px;box-shadow:0 0 0 1px #8a643055}.rst .me{background:#d9a44144;box-shadow:0 0 0 2px #a8702c}.rst .rcd{margin:0}.rst b{margin-left:auto}.bet4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}.bet4 button,.gft button{display:grid;gap:3px;justify-items:start;text-align:left;padding:10px 12px;border-radius:5px;background:#8a643022;box-shadow:0 0 0 1px #8a643066;color:inherit}.bet4 button.on,.gft button.on{background:#d9a44144;box-shadow:0 0 0 2.5px #a8702c}.bet4 small,.gft small{font-size:14px}.bet4 em{font:800 20px var(--ui);font-style:normal}.gft{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0}.gft .ic{font-size:24px;color:#8a4a2a}
+@media (max-width:600px){.rst{grid-template-columns:repeat(2,1fr)}.bet4,.gft{grid-template-columns:1fr 1fr}.rcs.ash b{font-size:21px}}
+@media (max-height:480px){.rcs.ash{top:30%}}
+.rcl[hidden],.rcc[hidden]{display:none}
+@media (max-width:600px){.rcs:not(.ash) b:not(.cd){font-size:26px}}
+@media (max-height:480px){.bet4{grid-template-columns:repeat(4,1fr);margin:6px 0}.bet4 button{padding:6px 9px}}
