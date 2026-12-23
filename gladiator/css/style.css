@@ -371,3 +371,7 @@ body.fighting #noted,body.talking #noted{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}#dgn{width:100%}
 .armb{position:relative;height:38px;margin:14px 0;border-radius:19px;background:linear-gradient(90deg,#7b2a18,#a8602a 34%,#e8c24a 43%,#ffe48a 50%,#e8c24a 57%,#a8602a 66%,#7b2a18);box-shadow:inset 0 2px 6px #0008}.armb b{position:absolute;top:-6px;bottom:-6px;width:8px;margin-left:-4px;background:#fff;border-radius:4px;box-shadow:0 0 0 2px #2a1608}.arms{display:flex;justify-content:center;gap:12px;min-height:34px;margin-bottom:12px}.arms span{width:74px;text-align:center;font:700 16px/32px var(--ui);border-radius:4px;background:#0002;color:#fff}.arms .g{background:#4f7a2c}.arms .m{background:#a8722a}.arms .b{background:#8a2a18}
 .aft{display:flex;gap:12px;align-items:center;margin:4px 0 12px;padding:9px 14px;background:#0000000f;border-left:4px solid #a8722a;border-radius:0 5px 5px 0}.aft p{margin:0;font:italic 19px/1.32 var(--body,serif)}.aft small{display:block;font:700 14px var(--ui);margin-top:3px}.aft .por{flex:none}.aftn{font-style:italic}
+
+/* the two horses, and whoever leans across at the gate */
+.hrs{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0;padding:10px 12px;background:#8a643022;border-radius:4px;box-shadow:0 0 0 1px #8a643055}.hrs>div:first-child{flex:1 1 260px}.hrs b,.hrs small{display:block}.hrs .row{margin:0;flex-wrap:wrap}.gate{display:flex;gap:4px;align-items:baseline}.gate .rcd{flex:none}
+#hna,#hnb{display:block;width:100%;margin:8px 0}
