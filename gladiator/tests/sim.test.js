@@ -17,7 +17,7 @@ function playScene(id, log) {
   const go = (l) => { const k = s.findIndex((x) => x.at === l); assert(k >= 0 || l === "end" || l === undefined, id + ": missing label " + l); return k < 0 ? s.length : k; };
   while (i < s.length && guard++ < 200) {
     const x = s[i];
-    if (Array.isArray(x)) { assert(x[0] === "" || x[0] === "me" || GL.NPCS[x[0]] || GL.FAMOUS.some((f) => f.id === x[0]), id + ": unknown speaker " + x[0]); assert(!/\{(?!name|home|city|class)/.test(x[1])); i++; continue; }
+    if (Array.isArray(x)) { assert(x[0] === "" || x[0] === "me" || GL.NPCS[x[0]] || GL.FAMOUS.some((f) => f.id === x[0]), id + ": unknown speaker " + x[0]); assert(!/\{(?!name|home|city|class|price)/.test(x[1])); i++; continue; }
     if (x.c) { const ok = x.c.filter((c) => (!c.if || c.if(G)) && (!c.need || (G.money >= (c.need.money || 0) && G.inf >= (c.need.inf || 0)))); assert(ok.length, id + ": no available choice"); const c = GL.R.pick(ok); GL.fx(c.fx); i = c.go ? go(c.go) : i + 1; if (log) log.push(id + ">" + c.t); continue; }
     if (x.fight) { i = go(GL.R.chance(0.6) ? x.win : x.lose); continue; }
     if (x.if && x.go) { i = x.if(G) ? go(x.go) : i + 1; continue; }
@@ -83,6 +83,7 @@ function career(seed, days, cls, log) {
     G.offers.filter((m) => m.for === "school" && m.type !== "pairs").forEach((m) => { const f = GL.crew().find((x) => GL.fit(x) && !GL.Bouts.clash(m, x.id) && !G.booked.some((b) => b.who === x.id)); if (f && GL.Bouts.chance(m, f) > 0.4) GL.Bouts.accept(m, f.id); });
     if (G.schools.length) empire(G, marks);
     GL.World.day().forEach(([k, a]) => { if (k === "cup") { const r = GL.Empire.cupRun(); assert(r.w && r.crowd > 0, "a cup without a winner"); marks.cups = (marks.cups || 0) + 1; } if (k === "stage") marks["stage" + a] = G.day; if (k === "event") { if (GL.Events.load(a)) { const c = GL.Events.ctx.e.c.map((x, i) => [x, i]).filter(([x]) => (!x.if || x.if(G, GL.Events.ctx.f)) && (!x.need || (G.money >= (x.need.money || 0) && G.inf >= (x.need.inf || 0)))); if (c.length) { const r = GL.Events.choose(GL.R.pick(c)[1]); assert(!/\{/.test(r.text), "unfilled token: " + r.text); marks.events = (marks.events || 0) + 1; } } } });
+    if (G.phase === "slave") { const C = GL.Chains; if (!C.no()) { const f = C.keeper(C.post() + 1); C.end(f, GL.R.chance(GL.odds(me, f))); marks.post = G.post || 0; } if (C.offer()) C.pick(GL.R.i(0, 2)); marks.wagers = G.st.wagers || 0; }
     flow(); GL.Quests.check();
     G.booked.filter((m) => m.day <= G.day).forEach(fight);
     flow();
@@ -101,6 +102,33 @@ const pair = (o = {}, a = {}, b = {}) => GL.Engine.create({ fighters: [{ f: GL.m
 test("knockdowns: tapping gets you up sooner, a dodge rolls clear, nobody is felled twice in a row", () => {
   setup(3); const up = (tap) => { const g = pair(), h = g.list[0]; h.state = "floor"; h.t = 0; h.dur = 1.15; h.lieT = 0; let n = 0; while (h.state === "floor" && n++ < 200) GL.Engine.step(g, 1 / 60, tap && n % 8 === 0 ? { mx: 0, mz: 0, press: tap } : { mx: 0, mz: 0 }); return [n / 60, h.state, h.safe]; };
   const slow = up(), fast = up("light"), roll = up("dodge"); assert(slow[0] > 1.1 && slow[0] < 1.2, "slow " + slow); assert(fast[0] < 0.75, "fast " + fast); assert(fast[2] > 0, "no protection on rising"); assert.strictEqual(roll[1], "dodge"); assert(roll[0] < 0.5);
+});
+test("four alone: everybody is against everybody, and only one is left", () => {
+  let won = 0; for (let i = 0; i < 16; i++) { const G = setup(300 + i, GL.CLASS_IDS[i % GL.CLASS_IDS.length]), m = GL.Bouts.make(G.me, { type: "last", city: "capua" }); assert.strictEqual(new Set(m.foes).size, 3); m.who = "me"; G.booked.push(m); const cfg = GL.Bouts.config(m, "ai"); assert.strictEqual(new Set(cfg.fighters.map((f) => f.team)).size, 4); const g = GL.Engine.auto(cfg); assert(g.over); if (g.winner === 0 && !g.byTime) assert.strictEqual(g.list.filter(GL.Engine.alive).length, 1); assert(g.list.slice(1).some((x) => x.stats.taken > 0)); won += g.winner === 0; GL.Bouts.apply(m, GL.Bouts.outcome(g), { verdict: "spare" }); assert(!G.booked.includes(m)); }
+  assert(won > 2 && won < 15, "won " + won + " of 16");
+});
+test("one against several can be won, and lost", () => {
+  for (const type of ["odds", "survival"]) { let won = 0; for (let i = 0; i < 16; i++) { const G = setup(500 + i, GL.CLASS_IDS[i % GL.CLASS_IDS.length]); while (G.me.ap > 0) { G.me.attr[GL.R.pick(GL.ATTR_IDS)]++; G.me.ap--; } const m = GL.Bouts.make(G.me, { type, city: "capua" }); m.who = "me"; won += GL.Engine.auto(GL.Bouts.config(m, "ai")).winner === 0; } assert(won > 2, type + ": won " + won + " of 16"); }
+});
+test("the months at the wall: every event can happen, and be answered in every way", () => {
+  const ids = ["tunnel", "tunnel2", "tunnel3", "shadow", "shadow2", "inspect", "chain", "rainday", "price2", "nightguard", "supper2", "sand2", "auctionday", "bareyard", "lower"], back = { tunnel2: "tunnel", tunnel3: "tunnel2", shadow2: "shadow" };
+  for (const id of ids) for (let c = 0; c < 3; c++) for (let n = 0; n < 4; n++) { const G = GL.newGame({ seed: 40 + c * 5 + n, cls: "murmillo", origin: "dacia", name: "T" }); G.flags.oath = 1; G.day = 140; G.post = 2; G.fame = 90; G.money = 500; G.freedom.paid = 4000; if (back[id]) G.flags[back[id]] = 60; if (id === "supper2") GL.Story.book({ story: "x", type: "duel", city: "capua", days: 2, purse: 100 }); const e = GL.Events.LIST.find((q) => q.id === id); assert(e.if(G), id + " can happen"); if (!e.c[c]) continue; assert(GL.Events.load([id, "", "", "", ""].join("|"))); const r = GL.Events.choose(c); assert(r.text && !/[{}]|undefined|NaN/.test(r.text + r.out.join()), id + ": " + r.text + r.out.join()); assert(G.freedom.paid <= G.freedom.price && G.freedom.paid >= 0 && Number.isFinite(G.money)); }
+});
+test("everybody has something to say, whatever they are like", () => {
+  const G = setup(17); GL.School.found("capua", "L"); const f = GL.makeFighter({ lvl: 3 }); G.fighters[f.id] = f; G.schools[0].roster.push(f.id); const said = new Set(); for (const k in GL.TRAITS) { f.traits = [k]; G.cd = {}; G.ap = 3; const r = GL.Deeds.talk(f); assert(r.t, k); said.add(r.t); } assert.strictEqual(said.size, Object.keys(GL.TRAITS).length, "two personalities share a line");
+});
+test("the road out: posts, wagers, one last bout, and then the gate", () => {
+  const G = GL.newGame({ seed: 12, cls: "thraex", origin: "dacia", name: "T" }), C = GL.Chains; ["arrive", "oath"].forEach((k) => { G.seen[k] = 1; }); G.flags.oath = 1; assert(C.no(), "a post for nothing");
+  GL.addXp(G.me, 4000); G.st.wins = 40; G.seen.post = 1; for (let i = 1; i < 5; i++) { G.cd = {}; G.ap = 3; G.me.cond = 100; assert.strictEqual(C.no(), ""); C.end(C.keeper(i), true); assert.strictEqual(C.post(), i); } assert(C.no()); assert(GL.modsOf(G.me).heal >= 0.2);
+  G.wag = { l: ["clean", "swift", "wall"], pay: 200, until: G.day + 5 }; assert.strictEqual(C.pick(0), null); const m = GL.Bouts.make(G.me, { type: "duel", city: "capua" }); m.who = "me"; const S = { f: G.me, m, win: true, feats: [GL.FEATS.find((x) => x.id === "clean")], lines: [], out: { favor: 60, stats: {}, wounds: [], foes: [] } }; GL.emit("bout", S); assert.strictEqual(G.freedom.paid, 200); assert.strictEqual(G.wag, null);
+  G.freedom.paid = G.freedom.price; assert(!C.gate(), "the gate opened too early"); assert.strictEqual(GL.Story.ready().id, "lastbout"); playScene("lastbout", []); const f = G.booked.find((x) => x.story === "farewell"); assert(f && !C.gate()); assert.strictEqual(GL.Story.ready(), null, "another scene pushes in front of the last bout"); GL.Story.book({ story: "tour", type: "duel", city: "pompeii", days: 4, purse: 100 }); assert(G.booked.includes(f) && !C.gate(), "the last bout was pushed off the calendar"); assert.strictEqual(GL.Bouts.share(f), 1);
+  G.day = f.day; fight(f); assert(C.gate()); assert.strictEqual(GL.Story.ready().id, "freedom"); playScene("freedom", []); assert(GL.free()); assert.strictEqual(C.post(), 0);
+});
+test("an old save with a full box, or the old price, still gets out", () => {
+  const G = GL.newGame({ seed: 14, cls: "secutor", origin: "gaul", name: "T" }); ["arrive", "oath"].forEach((k) => { G.seen[k] = 1; }); G.flags.oath = 1; G.freedom = { price: 6000, paid: 6000 }; delete G.post; assert.strictEqual(GL.Story.ready().id, "lastbout"); playScene("lastbout", []); GL.Bouts.forfeit(G.booked.find((x) => x.story === "farewell")); assert.strictEqual(GL.Story.ready().id, "freedom");
+});
+test("six in the sand on market day: two sides of three, nobody twice", () => {
+  const G = setup(31); G.schools.length || GL.School.found("capua", "L"); G.arenas = ["capua"]; for (const fmt of ["troops", "sea"]) { GL.Empire.ven("capua").fmt = fmt; const x = ["capua", [], 3000]; assert(GL.Shows.isTroop(x)); const t = GL.Shows.troops(x); assert.strictEqual(new Set([...t.a, ...t.b]).size, 6); assert.strictEqual(GL.Shows.troops(x), t); const r = GL.Shows.troopEnd(t); ["crowd", "spare"].forEach((k) => assert(GL.Shows.troopWord(t, r, k).t)); } GL.Empire.ven("capua").fmt = "pairs"; assert(!GL.Shows.isTroop(["capua", [], 3000]));
 });
 test("signature moves: every one is legal, belongs to somebody, and lands in a real bout", () => {
   const ids = GL.FAMOUS.map((f) => f.id); for (const k in GL.SIGNS) { const s = GL.SIGNS[k]; assert(ids.includes(k), k); assert(s.name && s.d && s.tip && s.cd > 5 && s.seq.length); s.seq.forEach((m) => { assert(m.w >= 0.1 && m.a > 0 && m.r > 0, k); if (m.d) assert(m.rcAbs || m.rc, k); }); } ids.forEach((k) => assert(GL.SIGNS[k], "no signature for " + k));

@@ -13,7 +13,7 @@
     const local = near(G.city).filter((c) => cities.includes(c));
     const kinds = (f, tier) => {
       const k = [["duel", 5], ["exhibition", 1.2]]; if (f.lvl >= 2) k.push(["blood", 1.1]); if (f.lvl >= 3) k.push(["bridge", 0.9]); if (f.lvl >= 5) k.push(["melee", 0.7]);
-      if (f.lvl >= 2) k.push(["hunt", 1.1]); if (f.lvl >= 3) k.push(["odds", 1], ["survival", 1], ["rain", 0.5], ["pairs", f.id === "me" ? 1.4 : 0]); if (f.lvl >= 4) k.push(["night", 0.9], ["myth", 0.9]); if (f.lvl >= 5) k.push(["tourney", 0.35 + tier * 0.08]);
+      if (f.lvl >= 2) k.push(["hunt", 1.1]); if (f.lvl >= 3) k.push(["odds", 1], ["survival", 1], ["rain", 0.5], ["pairs", f.id === "me" ? 1.4 : 0]); if (f.lvl >= 4) k.push(["night", 0.9], ["myth", 0.9], ["last", 0.8]); if (f.lvl >= 5) k.push(["tourney", 0.35 + tier * 0.08]);
       return k;
     };
     let guard = 0;

@@ -2,6 +2,31 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Round of the four posts and the last bout
+
+### Done
+
+- Freedom takes longer, and there is more to do on the way. The price is 12,000 instead of 6,000 for new games (old saves keep theirs). After day 130 Corvus lowers it for somebody who is struggling. In test careers a strong player is now free between day 64 and 108 (before: 40 to 86), and a decent one between day 69 and 199 (before: 53 to 169).
+- Four posts in the yard, each won in a bout with wooden swords, each with a lasting reward. Weekly wagers for Corvus that put money into your box. When the box is full there is one last bout in Capua, for the whole purse, and the next scene is the gate.
+- 15 new events for the slave months, two of them in several parts (a tunnel; a girl with a ladle).
+- Last One Standing: four fighters, everybody against everybody. Leopards and bulls in beast hunts.
+- Troop battles and sea battles on your own market day can be watched whole, three against three.
+- Fixed: hired opponents were far stronger than intended. In Against the Odds and Survival a computer player of level 12 or more never won (0 of 40), while the game called the bout fair. It now wins about half, and the odds shown are closer to the truth. The Against the Odds card was also laid out wrongly. Talking to a fighter with one of the six newest personalities crashed.
+
+### Known problems
+
+- A battle in troops is still about 21 frames a second without a graphics chip. Nothing has been measured on a real Chromebook, iPad or in Safari, and sound has not been judged by ear.
+
+### Next, in this order
+
+1. Ask the player whether the slave months now feel right.
+2. Make troop battles lighter to draw.
+3. Play a troop battle on a real iPad and a Chromebook.
+
+### How it was checked
+
+42 checks and six careers, 24 more careers for the pace of freedom, random tapping on phone, tablet and desktop shapes, every new screen on phone and desktop sizes, and an old save.
+
 ## Round of the rival rings and the small days
 
 ### Done

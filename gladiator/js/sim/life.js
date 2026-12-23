@@ -24,7 +24,7 @@
       return { t: tired ? "Rest before your fight" : "Your fight is coming", why: w, go: "endday", b: "End day" };
     }
     if (GL.free() && !own) { const c = GL.School.cost("capua"); if (G.money >= c) return { t: "Buy your own school", why: "You can afford one in Capua.", go: "open:school:more", b: "Look" }; }
-    if (G.phase === "slave" && G.flags.oath && G.money >= G.freedom.price - G.freedom.paid) return { t: "Buy your freedom", why: "You have enough.", go: "box:all", b: "Pay" };
+    if (G.phase === "slave" && G.flags.oath && G.freedom.paid < G.freedom.price && G.money >= G.freedom.price - G.freedom.paid) return { t: "Buy your freedom", why: "You have enough.", go: "box:all", b: "Pay" };
     if (own) {
       const s = GL.school(), beds = GL.School.cap(s) - s.roster.length; if (GL.crew().length < 3 && beds > 0) return { t: "Recruit a fighter", why: U.plural(beds, "bed") + " empty in your school.", go: "open:recruit", b: "Recruit" };
       const idle = GL.crew().find((f) => GL.fit(f) && !G.booked.some((m) => m.who === f.id || m.ally === f.id)); if (idle && G.offers.some((m) => m.for === "school" && !GL.Bouts.TYPES[m.type].team)) return { t: "Find " + idle.name + " a fight", why: "Rested, and standing about.", go: "open:arena:school", b: "Choose" };

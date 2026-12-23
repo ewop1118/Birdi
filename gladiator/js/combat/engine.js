@@ -80,6 +80,8 @@
     boar: { id: "boar", name: "Boar", hp: 90, dmg: 12, spd: 0.9, move: 205, reach: 66, poise: 48 },
     lion: { id: "lion", name: "Lion", hp: 135, dmg: 15, spd: 1, move: 240, reach: 82, poise: 46 },
     bear: { id: "bear", name: "Bear", hp: 220, dmg: 19, spd: 0.8, move: 165, reach: 88, poise: 90 },
+    leopard: { id: "leopard", name: "Leopard", hp: 84, dmg: 12, spd: 1.3, move: 265, reach: 74, poise: 24 },
+    bull: { id: "bull", name: "Bull", hp: 185, dmg: 18, spd: 0.7, move: 215, reach: 84, poise: 96 },
   };
   GL.BEASTS = BEASTS;
   GL.beast = (id, lvl) => ({ ...BEASTS[id], lvl });
@@ -410,7 +412,7 @@
     let best = null, bs = 1e9;
     for (const o of g.list) {
       if (o.team === c.team || !alive(o)) continue;
-      const crowd = g.list.filter((q) => q !== c && q.team === c.team && q.tgt === o && alive(q)).length;
+      const crowd = g.list.filter((q) => q !== c && (g.cfg.ffa || q.team === c.team) && q.tgt === o && alive(q)).length;
       const s = Math.abs(o.x - c.x) + Math.abs(o.z - c.z) * 1.6 + (c.ctrl === "human" ? 0 : crowd * 90) - (o === c.tgt ? 60 : 0) - (o.state === "netted" ? 80 : 0);
       if (s < bs) { bs = s; best = o; }
     }
@@ -418,7 +420,7 @@
   }
   function settle(g) {
     if (g.over) return;
-    const teams = [0, 1].map((t) => g.list.filter((c) => c.team === t && alive(c)));
+    const teams = [0, 1].map((t) => g.list.filter((c) => (c.team ? 1 : 0) === t && alive(c))); /* in a fight of four every other team is against you, and against one another */
     if (!teams[1].length && g.waves.length && teams[0].length) {
       const w = g.waves.shift(); g.wave++;
       w.forEach((s) => E.add(g, { ...s, team: 1, late: 1 })); ev(g, "wave", { n2: g.wave });

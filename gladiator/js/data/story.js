@@ -6,7 +6,7 @@
   const done = (G, s) => G.flags["won_" + s] || G.flags["lost_" + s];
   const alive = (id) => !!GL.G.fighters[id];
   GL.HOMES = { dacia: "a village above the Orăștie pass", thrace: "a horse-farm in the Haemus hills", britannia: "a round-house village by the Severn", germania: "a clearing past the Rhine", numidia: "a well-town at the edge of the desert", greece: "a white town on the Thessalian coast", syria: "a caravan stop west of Palmyra", gaul: "a smithy in the Arverni hills", italy: "a farm outside Beneventum", egypt: "a river landing below Memphis" };
-  GL.CHAPTERS = [null, ["Chains", "You belong to someone else."], ["Sand and Blood", "Win, and be worth keeping alive."], ["The Price of a Life", "Six thousand sesterces. Somebody wrote that number down."], ["A House of One's Own", "You know what a gate looks like from the inside."], ["The Senate and the Sand", "The man who sold you is giving a dinner."], ["The Hundred Days", "Rome has built the largest arena in the world, and there is a space in it your size."], ["Legend", "What will they carve under your name?"]];
+  GL.CHAPTERS = [null, ["Chains", "You belong to someone else."], ["Sand and Blood", "Win, and be worth keeping alive."], ["The Price of a Life", "There is a number, and somebody wrote it down."], ["A House of One's Own", "You know what a gate looks like from the inside."], ["The Senate and the Sand", "The man who sold you is giving a dinner."], ["The Hundred Days", "Rome has built the largest arena in the world, and there is a space in it your size."], ["Legend", "What will they carve under your name?"]];
 
   GL.BEATS = [
     { id: "arrive", ch: 1, when: () => true, goal: "Arrive at the Ludus Corvinus" },
@@ -16,7 +16,7 @@
     { id: "ledger", ch: 2, when: (G) => done(G, "tour") && G.day > (G.flags.tourDay || 0) + 9, skip: () => GL.free(), goal: "Fight Sura's man in Pompeii, then return to Capua", go: "arena" },
     { id: "post", ch: 2, when: (G) => G.me.lvl >= 6 && G.st.wins >= 9 && alive("ferox"), skip: () => GL.free(), goal: "Reach level 6 and nine victories, then challenge Ferox for the first post", go: "arena", n: (G) => [Math.min(G.st.wins, 9), 9] },
     { id: "batofall", ch: 2, when: (G) => G.st.wins >= 11 && G.seen.post && alive("bato") && alive("orcus"), skip: () => GL.free(), goal: "Win eleven bouts", go: "arena", n: (G) => [G.st.wins, 11] },
-    { id: "freedom", ch: 3, when: (G) => G.phase === "slave" && G.flags.oath && G.freedom.paid >= G.freedom.price, goal: "Put aside 6,000 sesterces to buy your freedom", go: "character", n: (G) => [G.freedom.paid, G.freedom.price] },
+    { id: "freedom", ch: 3, when: () => GL.Chains.gate(), get goal() { return GL.Chains.full() ? "Fight your last bout in Capua, and walk out of the gate" : "Put aside " + GL.U.num(GL.G.freedom.price) + " sesterces to buy your freedom"; }, go: "character", n: (G) => [G.freedom.paid, G.freedom.price] },
     { id: "gate", ch: 4, when: (G) => G.schools.length > 0, goal: "Buy a ludus of your own", go: "school" },
     { id: "bread", ch: 4, when: () => GL.crew().length >= 3, goal: "Recruit three fighters", go: "recruit", n: () => [GL.crew().length, 3] },
     { id: "patron", ch: 4, when: (G) => G.st.teamWins >= 3, goal: "Win three bouts with your own fighters", go: "arena", n: (G) => [G.st.teamWins, 3] },
@@ -29,6 +29,7 @@
   ];
   /* dated scenes that stand beside the main line */
   GL.SIDEBEATS = [
+    { id: "lastbout", when: (G) => GL.Chains.full() && G.flags.oath },
     { id: "tremor", when: (G) => G.day >= 218 && G.day < 237 && G.flags.oath },
     { id: "ash", when: has("eruption") },
     { id: "halcyon", when: (G) => G.flags.hunt2 && G.city === "puteoli" && G.place === "port" },
@@ -151,7 +152,7 @@
       ["maro", "The rule is older than any of us. The best of the familia takes the first post. Wooden swords, ten touches."],
       ["ferox", "I was brought here at eleven. This is the only thing that has ever been mine. Come and take it, if you can."],
       { fight: { foe: "ferox", touch: 10, blunt: 1, name: "For the first post" }, win: "w", lose: "l" },
-      { at: "w" }, ["", "He looks at the wooden sword in the sand as though it had spoken."],
+      { at: "w" }, { fx: () => { GL.Chains.take(4); } }, ["", "He looks at the wooden sword in the sand as though it had spoken."],
       { c: [
         { t: "Offer him your hand. “We share the shade.”", fx: { flag: "feroxFriend", human: 4, rep: 14, rel: { maro: 8 }, do: () => bond("ferox", 55) }, go: "f" },
         { t: "Take the post without a word.", fx: { rep: 20, fame: 10, do: () => bond("ferox", -15) }, go: "s" },
@@ -186,9 +187,26 @@
       { at: "z" }, ["", "On the road home you find that you are thinking about a shaking hand. A man who has won thirty-eight times should not shake."],
       { fx: { flag: "sawOrcus" } },
     ] },
+    lastbout: { bg: "yard", s: [
+      ["", "The last coin goes in, and there is no sound, because there is no longer any room for it to fall."],
+      ["corvus", "So. It is full. ...I have already told the town, I am afraid. I told them last week. I can count too."],
+      ["maro", "Nobody walks out of this gate from the back row. It has always been done the same way. One more bout. The last one is yours."],
+      ["corvus", "The whole purse. Not half of it, not a share. In four days, here in Capua, and I will be in the front row with a cushion. Win or lose, on the next morning Maro opens the gate."],
+      { c: [
+        { t: "“Win, then.”", fx: { fame: 8, morale: 6 } },
+        { t: "“Who is it?”", fx: { rel: { maro: 4 }, buff: { k: "purse", v: 0.1, days: 5 } } },
+        { t: "Say nothing. Look at the gate.", fx: { morale: 12 } },
+      ] },
+      { fx: () => { GL.Chains.last(); } },
+      ["maro", "Four days. Sleep, eat, and keep your left hand up. I would like to be bored."],
+    ] },
     freedom: { bg: "yarddawn", s: [
       ["", "You put the box on his table. It takes both hands. He counts it twice, because that is who he is, and then sits looking at it, because that turns out to be who he is as well."],
-      ["corvus", "Six thousand. In all my years, four people have put a full box on this table."],
+      ["corvus", "{price}. In all my years, four people have put a full box on this table."],
+      { if: (G) => G.flags.won_farewell, go: "fw" }, { if: (G) => G.flags.lost_farewell, go: "fl" }, { go: "f0" },
+      { at: "fw" }, ["", "Your ears are still ringing. They were shouting your name in the street an hour after the last bout, and nobody had asked them to."], { go: "f0" },
+      { at: "fl" }, ["", "You lost your last bout. Nobody has mentioned it. They have all, separately, brought you something to eat."],
+      { at: "f0" },
       ["", "He could refuse. You both know it. There is no paper that would stop him."],
       ["corvus", "Maro! Get them up. All of them."],
       ["", "First light on the raked sand. The familia stands in two lines, and between them the gate, which you have only ever seen closed from this side."],
@@ -419,16 +437,16 @@
     /* freedom can come at any time, whatever else is unfinished */
     const fr = GL.BEATS.find((b) => b.id === "freedom"); if (!G.seen.freedom && G.seen.oath && fr.when(G)) return fr;
     const b = S.next();
-    if (b && b.id === "freedom") return null;
+    if ((b && b.id === "freedom") || GL.Chains.waiting()) return null; /* nothing else is arranged in the days before the last bout */
     if (b && b.when(G)) return b;
     return null;
   };
   /* objectives for the ribbon: the story beat plus freedom while a slave */
-  S.goals = () => { const G = GL.G, out = [], b = S.next(); if (b) out.push(b); if (G.phase === "slave" && G.seen.oath && (!b || b.id !== "freedom")) out.push(GL.BEATS.find((x) => x.id === "freedom")); if (!b) out.push({ goal: G.schools.length < 3 ? "Legacy: own three schools" : Object.values(G.titles).filter((x) => x === "me" || GL.isMine(x)).length < 6 ? "Legacy: hold six city titles between you and your fighters" : "Legacy: own arenas in five cities", go: "rankings" }); return out; };
-  S.text = (t) => { const G = GL.G; return t.replace(/\{name\}/g, G.me.name).replace(/\{home\}/g, GL.HOMES[G.me.origin]).replace(/\{city\}/g, GL.CITIES[(G.schools[0] || G).city].name).replace(/\{class\}/g, GL.CLASSES[G.me.cls].name); };
+  S.goals = () => { const G = GL.G, out = [], b = S.next(); if (GL.Chains.full()) return [GL.BEATS.find((x) => x.id === "freedom")]; if (b) out.push(b); if (G.phase === "slave" && G.seen.oath && (!b || b.id !== "freedom")) out.push(GL.BEATS.find((x) => x.id === "freedom")); if (!b) out.push({ goal: G.schools.length < 3 ? "Legacy: own three schools" : Object.values(G.titles).filter((x) => x === "me" || GL.isMine(x)).length < 6 ? "Legacy: hold six city titles between you and your fighters" : "Legacy: own arenas in five cities", go: "rankings" }); return out; };
+  S.text = (t) => { const G = GL.G; return t.replace(/\{name\}/g, G.me.name).replace(/\{home\}/g, GL.HOMES[G.me.origin]).replace(/\{city\}/g, GL.CITIES[(G.schools[0] || G).city].name).replace(/\{price\}/g, () => ({ 6000: "Six thousand", 12000: "Twelve thousand", 9500: "Nine and a half thousand" })[G.freedom.price] || GL.U.num(G.freedom.price)).replace(/\{class\}/g, GL.CLASSES[G.me.cls].name); };
   S.book = (o) => {
     const G = GL.G, B = GL.Bouts, foe = o.foe ? G.fighters[o.foe] : B.findFoe(G.me, { k: (o.k || 1) * GL.DIFF[G.diff].foe, house: o.house });
-    G.booked = G.booked.filter((m) => m.story !== o.story && !(m.who === "me" && Math.abs(m.day - (G.day + o.days)) < 2));
+    G.booked = G.booked.filter((m) => m.story !== o.story && !(m.who === "me" && m.story !== "farewell" && Math.abs(m.day - (G.day + o.days)) < 2));
     const f = o.story === "first" ? B.stranger(G.me, GL.power(G.me) * 0.72, { lvl: 1 }) : foe;
     G.booked.push({ id: GL.newId("m"), type: o.type, city: o.city, tier: GL.CITIES[o.city].tier, day: G.day + o.days, for: "me", who: "me", lvl: G.me.lvl, lethal: 0, foes: o.foes || [f.id], purse: o.purse, name: o.name, story: o.story });
     G.booked.sort((a, b) => a.day - b.day);
