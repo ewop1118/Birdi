@@ -6,7 +6,7 @@
   const U = GL.U, PI = Math.PI, S = (GL.Scars = {}), lerp = U.lerp, clamp = U.clamp, hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), css = (a, o) => `rgba(${a.map((v) => Math.round(v)).join()},${o.toFixed(3)})`;
 
-  /* where a scar may sit: [x, y, angle, length, width]. The first place that keeps clear of its neighbours wins; f: for women, below or above the wrap */
+  /* where a scar may sit: [x, y, angle, length, width]. The first place that keeps clear of its neighbors wins; f: for women, below or above the wrap */
   const SPOT = {
     head: { eye: [[6.7, -2.6, 1.36, 12.4, 1.5]], cheek: [[4, 3, 0.62, 7.4, 1.3], [2.4, 2.8, 0.62, 6, 1.2]], brow: [[4.6, -7.6, 1.05, 5.4, 1.2], [2.6, -8, 1.05, 4.6, 1.1]], temple: [[-0.4, -5.4, 1.3, 6.4, 1.2]], jaw: [[1.4, 7.4, 0.3, 7, 1.2]], lip: [[8.4, 5.8, 1.7, 5, 1.1], [8.6, 6.8, 1.7, 3.8, 1]], nose: [[9.4, -0.2, 0.3, 4.2, 1], [10.2, 0.4, 0.3, 2.8, 0.9]], old: [[1.6, 0.4, 2.2, 2.8, 0.8]] },
     face: { eye: [[127, 99, 1.6, 56, 5]], cheek: [[73, 119, 0.72, 32, 5]], brow: [[76, 74, 1.12, 28, 4.6]], temple: [[141, 76, 1.42, 22, 4.4]], jaw: [[121, 138, -0.62, 28, 4.6]], lip: [[109, 134, 1.4, 21, 3.8]], nose: [[100, 109, 0.2, 23, 3.6]], old: [[92, 58, 0.6, 9, 3], [70, 100, -0.7, 7, 2.6]] },

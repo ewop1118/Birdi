@@ -77,6 +77,25 @@ function career(seed, days, cls, log) {
 }
 
 if (!process.argv.includes("--career")) {
+const setup = (seed, cls = "murmillo") => { const G = GL.newGame({ seed, cls, origin: "dacia", name: "T" }); G.flags.oath = 1; G.phase = "free"; GL.addXp(G.me, 5000); GL.autoSkill(G.me); return G; };
+const pair = (o = {}, a = {}, b = {}) => GL.Engine.create({ fighters: [{ f: GL.makeFighter({ lvl: 8, ...a }), team: 0, ctrl: "human" }, { f: GL.makeFighter({ lvl: 8, ...b }), team: 1, ctrl: "x" }], seed: 5, intro: 0, ...o });
+test("knockdowns: tapping gets you up sooner, a dodge rolls clear, nobody is felled twice in a row", () => {
+  setup(3); const up = (tap) => { const g = pair(), h = g.list[0]; h.state = "floor"; h.t = 0; h.dur = 1.15; h.lieT = 0; let n = 0; while (h.state === "floor" && n++ < 200) GL.Engine.step(g, 1 / 60, tap && n % 8 === 0 ? { mx: 0, mz: 0, press: tap } : { mx: 0, mz: 0 }); return [n / 60, h.state, h.safe]; };
+  const slow = up(), fast = up("light"), roll = up("dodge"); assert(slow[0] > 1.1 && slow[0] < 1.2, "slow " + slow); assert(fast[0] < 0.75, "fast " + fast); assert(fast[2] > 0, "no protection on rising"); assert.strictEqual(roll[1], "dodge"); assert(roll[0] < 0.5);
+});
+test("signature moves: every one is legal, belongs to somebody, and lands in a real bout", () => {
+  const ids = GL.FAMOUS.map((f) => f.id); for (const k in GL.SIGNS) { const s = GL.SIGNS[k]; assert(ids.includes(k), k); assert(s.name && s.d && s.tip && s.cd > 5 && s.seq.length); s.seq.forEach((m) => { assert(m.w >= 0.1 && m.a > 0 && m.r > 0, k); if (m.d) assert(m.rcAbs || m.rc, k); }); } ids.forEach((k) => assert(GL.SIGNS[k], "no signature for " + k));
+  const G = setup(9); let seen = 0; for (const k of ["ferox", "murranus", "priscus", "verus", "albus", "orcus"]) { const f = GL.F(k); if (!f) continue; const g = GL.Engine.create({ fighters: [{ f: GL.makeFighter({ lvl: f.lvl }), team: 0 }, { f, team: 1 }], seed: 11, intro: 0 }); let n = 0, u = 0; while (!g.over && n++ < 18000) { GL.Engine.step(g, 1 / 60); g.ev.forEach((e) => { if (e.n === "sign") u++; }); g.ev.length = 0; } if (u) seen++; } assert(seen >= 3, "signatures used by " + seen);
+  const rv = GL.Rival.born(); assert(!GL.signOf(rv), "a rival has no move before the first meeting"); G.riv.l = 1; assert(GL.signOf(rv).seq.length); GL.RIVAL_SIGNS.forEach((x) => x.seq.forEach((q) => assert(q.w > 0.1 && q.a > 0 && (q.rc || q.rcAbs), x.name)));
+  G.me.sig = "verus"; assert.strictEqual(GL.specialOf(G.me).name, "The Answer"); G.me.sig = "nobody"; assert.strictEqual(GL.specialOf(G.me).name, GL.CLASSES.murmillo.special.name);
+});
+test("bridge, first blood and troops: they end, they pay, and the first two never cost a life", () => {
+  const G = setup(21); let wet = 0, tot = 0; for (const type of ["bridge", "blood", "melee"]) for (let i = 0; i < 12; i++) { G.me.cond = 100; G.me.inj = []; const m = GL.Bouts.make(G.me, { type, city: "capua" }); m.who = "me"; const g = GL.Engine.auto({ ...GL.Bouts.config(m, "ai") }); assert(g.over, type + " never ended"); if (type === "bridge") { tot++; if (g.list.some((c) => c.out)) wet++; g.list.forEach((c) => assert(c.out || (c.x > g.ring[0] - 5 && c.x < g.ring[1] + 5))); } if (type === "melee") assert.strictEqual(g.list.length, 6); const foe = m.foes[0], inj = G.me.inj.length, S = GL.Bouts.apply(m, GL.Bouts.outcome(g), { verdict: "spare" }); assert(Number.isFinite(S.money) && Number.isFinite(S.fame)); if (type !== "melee") { assert.strictEqual(G.me.inj.length, inj, type + " wounded somebody"); assert(!S.dead && !S.died); } void foe; GL.Bouts.finish(m); } assert(wet > 0 && wet < tot * 0.95, "ring-outs " + wet + " of " + tot);
+});
+test("bonuses: skill is paid for, never for practice, and beating the famous teaches their move", () => {
+  const G = setup(33), m = GL.Bouts.make(G.me, { type: "duel", city: "capua" }); m.who = "me"; m.foes = ["priscus"]; const o = (x) => ({ win: true, hp: 0.95, low: 0.95, favor: 60, time: 40, stats: { hits: 9, thrown: 12, parry: 5, block: 2, dodge: 0, crit: 0, dealt: 100, taken: 3, big: 20, specials: 0 }, wounds: [], used: 2, wishes: 0, foes: [], allies: [], hab: {}, ...x }); const S = GL.Bouts.apply(m, o(), { verdict: "spare" }); assert.deepStrictEqual(S.feats.map((f) => f.id), ["clean", "wall"]); assert(S.bonus > 0); assert.deepStrictEqual(G.sigs, ["priscus"]); assert.strictEqual(G.st.feat.wall, 1);
+  const L = GL.Bouts.apply(m, o({ win: false }), {}); assert(!L.feats); G.phase = "slave"; G.money = 9000; G.freedom.paid = 0; G.freedom.price = 6000; const fame = G.fame; GL.Deeds.payFreedom(3100); assert(G.flags.road0 && G.flags.road1 && !G.flags.road2 && G.fame === fame + 4); GL.Deeds.payFreedom(100); assert.strictEqual(G.fame, fame + 4);
+});
 test("data refers to things that exist", () => {
   for (const c in GL.CLASSES) { const C = GL.CLASSES[c]; [...C.weapons, ...C.off, ...C.heads, ...C.arms, ...C.legs].forEach((b) => assert(GL.BASES[b], c + " " + b)); assert(GL.Engine.SPECIAL[C.special.id]); assert(GL.MASTERY[c]); }
   for (const u in GL.UNIQUE) assert(GL.BASES[GL.UNIQUE[u].base]);

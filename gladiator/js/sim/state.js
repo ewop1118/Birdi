@@ -73,7 +73,7 @@
   try { Object.assign(GL.set, JSON.parse(store().getItem(SK) || "{}")); } catch { /* defaults */ }
   GL.saveSet = () => { try { store().setItem(SK, JSON.stringify(GL.set)); } catch { /* storage blocked */ } };
 
-  /* ---- effects used by story, events and favours ---- */
+  /* ---- effects used by story, events and favors ---- */
   GL.npcRel = (id) => GL.G.rel[id] || 0;
   GL.addRel = (id, v) => { GL.G.rel[id] = U.clamp((GL.G.rel[id] || 0) + v, -100, 100); };
   GL.addInf = (v) => { const G = GL.G; if (v > 0) v *= 1 + GL.dom("inf") + (G.flags.knight ? 0.25 : 0); G.inf = Math.max(0, +(G.inf + v).toFixed(1)); };

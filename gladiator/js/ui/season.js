@@ -38,7 +38,7 @@
   const choose = (t, p, l, extra = () => "") => ui.modal(`<h2>${t}</h2><p>${p}</p><div class="lpick">${l.map((f) => `<button data-m="${f.id}">${F.por(f, "sm")}<span><b>${U.esc(f.name)}</b><small>${GL.CLASSES[f.cls].name}, level ${f.lvl}</small></span>${extra(f)}</button>`).join("")}</div>`, {});
   X.yard = () => (own() ? [{ t: "Yard games", d: "A small tournament with wooden swords. Everybody learns something", ic: "laurel", cost: "1 hour", no: H.gamesNo(), run: X.games }] : []);
   X.games = async () => {
-    const l = GL.crew().filter(GL.fit), v = await choose("Who will win?", "The whole yard fights, first to five touches. Name your favourite out loud. If you are right, they will never forget it.", l); if (!v) return; const r = H.games(v); if (r.no) return ui.no(r.no); GL.Audio.play("horn"); const nm = (id) => { const f = GL.F(id); return F.por(f, "sm") + `<span>${U.esc(f.name)}</span>`; }, N = r.rounds[0].length;
+    const l = GL.crew().filter(GL.fit), v = await choose("Who will win?", "The whole yard fights, first to five touches. Name your favorite out loud. If you are right, they will never forget it.", l); if (!v) return; const r = H.games(v); if (r.no) return ui.no(r.no); GL.Audio.play("horn"); const nm = (id) => { const f = GL.F(id); return F.por(f, "sm") + `<span>${U.esc(f.name)}</span>`; }, N = r.rounds[0].length;
     await ui.modal(`<h2>${U.esc(r.w.name)} wins</h2><div class="bracket">${r.rounds.map((q, i) => `<div class="rd r${i}">${Array.from({ length: N >> i }, (_, j) => `<div class="sl ${q[j] === v ? "me" : ""} ${r.rounds[i + 1] && !r.rounds[i + 1].includes(q[j]) ? "out" : ""}">${nm(q[j])}</div>`).join("")}</div>`).join("")}</div>${ui.outs(r.out)}<div class="row end"><button class="btn gold" data-m="ok">Good</button></div>`, { cls: "wide" }); F.refresh();
   };
   X.kitchen = () => (own() && GL.crew().length ? [{ t: "Give a feast", d: "Lifts everybody, and starts friendships", ic: "laurel", cost: U.hs(H.feastCost()), no: GL.Deeds.cool("feast", 10) ? "Again " + U.inDays(GL.Deeds.cool("feast", 10)) + "." : G_().money < H.feastCost() ? "You need " + U.hs(H.feastCost()) + "." : G_().ap < 1 ? "Your day is used up." : "", run: () => told("The long table", H.feast()) }] : []);
@@ -74,7 +74,7 @@
   const statue = () => {
     const M = GL.G.me, k = JSON.stringify([M.look, M.wear, M.cls, Object.values(M.gear).map((g) => g && g.base)]); if (st && sk === k) return st; sk = k; st = P.canvas(440, 560); const c = st.getContext("2d");
     c.save(); GL.ui.fig(c, M, 220, 520, 2.1, 1, 1, { st: "win", t: 2 }); c.restore(); c.globalCompositeOperation = "source-atop"; c.fillStyle = "#c08a22"; c.globalCompositeOperation = "color"; c.fillRect(0, 0, 440, 560);
-    /* keep only the figure: colour mode paints everywhere, so cut it out with a clean copy */
+    /* keep only the figure: color mode paints everywhere, so cut it out with a clean copy */
     const m = P.canvas(440, 560); GL.ui.fig(m.getContext("2d"), M, 220, 520, 2.1, 1, 1, { st: "win", t: 2 }); c.globalCompositeOperation = "destination-in"; c.drawImage(m, 0, 0); c.globalCompositeOperation = "source-over"; return st;
   };
   const stone = (c, x, y, w, h, col) => { c.fillStyle = P.lin(c, x - w / 2, 0, x + w / 2, 0, [sh(col, 0.14), sh(col, -0.24)]); c.fillRect(x - w / 2, y - h, w, h); c.fillStyle = sh(col, 0.26); c.fillRect(x - w / 2 - 5, y - h - 5, w + 10, 7); c.fillStyle = sh(col, -0.3); c.fillRect(x - w / 2 - 5, y - 7, w + 10, 7); };

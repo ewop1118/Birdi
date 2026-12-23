@@ -32,7 +32,7 @@
   };
   /* for a painted face */
   Y.face = (f) => { const { L: k, W } = Y.of(f), t = GL.G && Y.colours(f); return { ...k, hurt: f.scuff && GL.G && f.scuff.d === GL.G.day && f.scuff.b ? (f.scuff.v > 0.7 ? 2 : 1) : 0, f: f.f, age: f.age, cu: 1, w: { main: W.main, trim: W.trim, plume: W.plume, helm: W.helm, chest: W.chest, cape: W.cape, cloth: W.cloth, shoulder: W.shoulder, mask: W.mask }, sch: t ? t[0] : null }; };
-  /* school colours, or those of the house you say you fight for */
+  /* school colors, or those of the house you say you fight for */
   Y.colours = (f) => { const id = (f.wear && f.wear.aff) || f.house, G = GL.G, h = id && ((G && G.schools.find((s) => s.id === id)) || (id === "none" ? null : GL.houseDef(id))); return h && h.col ? [h.col, h.col2 || "#d8b25c", h.beast || "swords", h.name] : [(f.look && f.look.cloth) || "#5b3a2a", "#d8b25c", "swords", id === "none" ? "Independent" : ""]; };
   Y.emblem = (f) => (f.wear && f.wear.ban && f.wear.ban.e) || Y.colours(f)[2];
   Y.title = (f) => { const t = f.wear && f.wear.title; return t && t !== "none" ? Y.name("title", t) : ""; };

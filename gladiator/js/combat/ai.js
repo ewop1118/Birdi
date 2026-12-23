@@ -13,6 +13,7 @@
     if (cls === "retiarius") { b.dodge += 0.25; b.guard -= 0.25; b.patience += 0.1; }
     if (cls === "secutor") { b.aggro += 0.2; b.patience -= 0.12; }
     if (cls === "hoplomachus") { b.guard += 0.1; b.patience += 0.12; }
+    if (cls === "crupellarius") { b.aggro += 0.12; b.guard += 0.08; b.dodge -= 0.15; b.patience += 0.1; }
     if (cls === "dimachaerus") { b.aggro += 0.22; b.parry += 0.14; b.guard -= 0.12; b.dodge += 0.1; }
     ((f && f.traits) || []).forEach((t) => { const a = GL.TRAITS[t].ai; for (const k in a) b[k] += a[k]; });
     if (s.ai) for (const k in s.ai) b[k] = (b[k] || 0) + s.ai[k];
@@ -81,6 +82,9 @@
     if (c.state === "attack" && c.mv && c.mv.hv && a.feint) { if (c.t > c.mv.w * 0.55) { a.feint = 0; w.cancel = 1; a.cd = 0; a.chain = 1; } return w; } a.feint = 0;
     if (t.state === "floor") { const d = reach + 46; w.mx = ad < d - 10 ? -dir : 0; if (c.state === "idle" && t.t < 0.25 && ad > 60 && rnd() < dt * (1 + p.show * 5)) { w.press = "taunt"; w.mx = 0; } return w; }
 
+    /* what they are famous for: not at once, and more often once the bout has turned against them */
+    if (c.sig && c.sigCd <= 0 && c.state === "idle" && ad < reach + c.sig.rg && Math.abs(dz) < 28 && c.stam > 26 && t.state !== "netted" && rnd() < dt * (c.hp < S.maxHp * 0.5 ? 2.6 : 1.1)) { w.block = 0; a.hold = 0; w.press = "sig"; return w; }
+
     /* 3. Strike */
     if (c.state === "idle" || (c.state === "attack" && c.comboT > 0)) {
       if (open && ad < reach + 26 && Math.abs(dz) < 30) {
@@ -125,6 +129,8 @@
       if (S.block > 0.5 && ad < t.st.reach + 40) w.block = 1;
       if ((c.x < 110 && dir > 0) || (c.x > g.W - 110 && dir < 0)) { w.mx = 0; w.mz = c.z > g.D / 2 ? -1 : 1; if (ad < 90 && c.stam > 26 && rnd() < dt * 2) { w.press = "dodge"; w.mx = dir; } }
     }
+    /* the edge of the bridge */
+    if (g.ring) { const l = c.x - g.ring[0], h = g.ring[1] - c.x, near = Math.min(l, h), out = l < h ? -1 : 1; if (near < 70 && w.mx * out > 0) { w.mx = 0; w.mz = a.strafe; } if (near < 55 && dir === -out && ad < 110 && c.stam > 24 && c.state === "idle" && rnd() < dt * (0.6 + p.skill * 2)) { w.press = "dodge"; w.mx = -out; w.mz = 0.4 * a.strafe; w.block = 0; } if (h + l > 0 && Math.min(t.x - g.ring[0], g.ring[1] - t.x) < 70 && ad < 78 && !S.net && a.cd <= 0.2 && rnd() < dt * (1 + p.skill * 2.5)) { w.press = "bash"; w.block = 0; } }
     /* walk up behind the shield */
     if (S.block > 0.6 && diff > 0 && ad < t.st.reach + 50 && a.cd > 0.2 && rnd() < p.guard) w.block = 1;
     return w;

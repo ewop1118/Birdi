@@ -30,7 +30,7 @@
   const P = (hx, hy, lean, ff, fb, hw, aw, hs, as, hd = 0) => ({ hx, hy, lean, ffx: ff[0], ffy: ff[1], fbx: fb[0], fby: fb[1], hwx: hw[0], hwy: hw[1], aw, hsx: hs[0], hsy: hs[1], as, hd });
   const BASE = {
     sword: P(-2, -79, 0.1, [20, 0], [-20, 0], [4, -92], -0.5, [31, -100], 0), sica: P(-2, -77, 0.14, [21, 0], [-21, 0], [2, -98], -0.75, [32, -104], 0), pole: P(-4, -78, 0.1, [22, 0], [-22, 0], [2, -100], -0.06, [30, -98], 0),
-    dagger: P(-2, -76, 0.16, [20, 0], [-20, 0], [14, -96], -0.2, [30, -100], 0), twin: P(-2, -77, 0.13, [21, 0], [-21, 0], [6, -96], -0.7, [32, -104], -0.35), long: P(-2, -79, 0.08, [20, 0], [-20, 0], [0, -94], -0.8, [31, -100], 0),
+    dagger: P(-2, -76, 0.16, [20, 0], [-20, 0], [14, -96], -0.2, [30, -100], 0), twin: P(-2, -77, 0.13, [21, 0], [-21, 0], [6, -96], -0.7, [32, -104], -0.35), maul: P(-3, -77, 0.12, [23, 0], [-22, 0], [0, -100], -2.05, [27, -96], 0), long: P(-2, -79, 0.08, [20, 0], [-20, 0], [0, -94], -0.8, [31, -100], 0),
   };
   const k = (o) => o;
   /* windup / strike pairs; missing keys keep the stance */
@@ -62,6 +62,9 @@
     if (k === "roll") { const q = beat(T, 5, 1.3); if (q >= 0) { const w = Math.sin(q * PI * 2); p.lean -= Math.abs(w) * 0.07; p.hwy -= w * 9; p.hsy += w * 8; p.hd += w * 0.16; } }
     if (k === "twirl") { const q = beat(T, 4.6, 0.85); if (q >= 0) { p.aw += U.ease(q) * PI * 2 * (s.pole ? 0 : 1) + (s.pole ? Math.sin(q * PI) * -1.2 : 0); p.hwx += Math.sin(q * PI) * 12; p.hwy -= Math.sin(q * PI) * 8; } }
     if (k === "tap") { const q = beat(T, 4.2, 1.5); if (q >= 0) { const w = Math.max(0, Math.sin(q * PI * 6 - 0.6)); p.hsx += 5 - w * 3; p.hwx += 10 + w * 12; p.hwy -= 12; p.aw -= 0.5 - w * 0.35; } }
+    if (k === "neck") { const q = beat(T, 4.4, 1.2); if (q >= 0) p.hd += Math.sin(q * PI * 2) * 0.34; }
+    if (k === "dig") { const q = beat(T, 6, 2.2); if (q >= 0) { const w = Math.sin(q * PI); p.hy += w * 24; p.lean += w * 0.62; p.hsx += w * 6; p.hsy += w * 74; p.hd += w * 0.2; } }
+    if (k === "beatc") { const q = beat(T, 4.8, 1); if (q >= 0) { const w = Math.abs(Math.sin(q * PI * 2)); p.hwx += 10 - w * 4; p.hwy -= 14; p.aw -= 0.9; p.lean -= w * 0.06; p.hd -= 0.1; } }
     if (k === "glare") { p.lean -= 0.06; p.hd += 0.1 + Math.sin(T * 0.8) * 0.05; p.hy -= 2; }
   }
   /* thrown off balance: a different shape for every reason */
@@ -144,7 +147,7 @@
   };
 
   Rig.kit = { limb, ik, poly, METAL, STEEL };
-  Rig.tip = (id) => (GL.BASES[id].mv === "pole" ? 122 : { gladius: 46, gladius_long: 53, spatha: 66, pugio: 27, sica: 46, sica_long: 54 }[id]);
+  Rig.tip = (id) => (GL.BASES[id].mv === "pole" ? 122 : { gladius: 46, gladius_long: 53, spatha: 66, pugio: 27, sica: 46, sica_long: 54, clava: 60, clava_iron: 66 }[id]);
   /* the signs of the schools; dress.js adds more, and draws the fighter */
   Rig.emblem = (c, id, x, y, r, col) => {
     c.save(); c.translate(x, y); c.scale(r / 10, r / 10); c.fillStyle = c.strokeStyle = col; c.lineWidth = 2; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath();
