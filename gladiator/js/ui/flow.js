@@ -46,7 +46,7 @@
     e.className = "on " + s.mat + (fresh ? " in" : ""); document.body.classList.add("paneled"); e.innerHTML = `<header><h1>${ui.SECTIONS.find((x) => x[0] === g)[1]}</h1>${T.length > 1 ? `<div class="tabs">${T.map(([o, a, n]) => `<button class="${o ? "on" : ""}" data-a="${a}">${n}</button>`).join("")}</div>` : ""}<button class="xx" data-a="close" aria-label="Close">${GL.icon("x")}</button></header><div class="body">${hint}${!one && sub.length > 1 ? `<div class="subs">${sub.map(([t, n]) => `<button class="${cur === t ? "on" : ""}" data-a="tab:${t}">${n}</button>`).join("")}</div>` : ""}${h}</div>`; e.querySelector(".body").scrollTop = y; if (s.on) s.on(e); F.hud(); if (fresh) GL.Audio.play("open");
   };
   act.tipok = (k) => { const G = GL.G; (G.tips = G.tips || {})[k] = 1; F.panel(); };
-  act.tab = (t) => { ui.tab[ui.panel] = t; F.panel(true); }; act.close = () => { if (ui.panel) { ui.panel = null; $("#panel").className = ""; F.home(); } };
+  act.tab = (t) => { ui.tab[ui.panel] = t; F.panel(true); }; act.close = () => { if (ui.panel) { ui.panel = null; $("#panel").className = ""; $("#panel").innerHTML = ""; F.home(); } };
   F.clear = () => { GL.Realm.leave(); $("#here").innerHTML = ""; document.body.classList.remove("paneled"); };
   F.refresh = () => { if (ui.mode !== "game") return; if (!ui.busy && !$("#modals").children.length) GL.Style.check(); if (ui.panel) F.panel(); else F.home(); };
 

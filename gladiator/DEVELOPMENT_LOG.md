@@ -2,6 +2,21 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Round of the training yard
+
+### Done
+
+- Training happens in a real place now: one long painted courtyard with covered walks, racks, posts, straw men, a track and the owner's box, in the light of the hour. Fighters of your school spar, run and hit posts behind you, and the trainer follows, talks and reacts.
+- All five drills are played in it with your own fighter, in your own gear with a wooden sword. The post shakes and splinters, the straw man spins, the sandbag swings, logs come along the track, petals fall. Rules, timing, scores and costs are untouched (`D.train` and the grades in `drills.js`).
+- Cards with small moving pictures of your own fighter. A result plaque that fills the bars, counts the experience and offers the drill once more.
+- Bronze, leather and papyrus for all four tabs. Sparring shows a live bout, and every class is shown on your own fighter.
+- 14 new sounds, and a new ambience while you are in the yard.
+- Fixed: ducking, bowing and being hit never showed. A drill went on unseen when the panel was closed. On laptops the stage was cut off at the bottom.
+
+### Known problems
+
+- With the processor slowed to a quarter, and without a graphics card, the yard starts at 8 to 16 pictures a second. It lowers its own detail within a few seconds, and reaches about 20 to 30.
+
 ## Round of the last street and the next name
 
 ### Done
