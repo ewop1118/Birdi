@@ -2,6 +2,27 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Round of the four colors and the bench
+
+### Done
+
+- Chariot races, from the square, in every city on fixed race days, once you are free. Three laps, four cars, four stables. Change lane, whip, rein in for the turns, ram. Horses and cars to buy. With hired horses a computer driver wins about one race in four in Capua and hardly ever in Rome; with the best of everything, about two in three in Rome.
+- The Cup of Three: three of your own people against three schools, all on the sand at once, wounds carried from round to round. Lead them, watch, or hear the result.
+- The rival comes back. About a month after the first story ends, and once you own a school, they buy one of the old houses. Eight scenes, a fight between the two schools, a last bout at dawn and an ending. Their name can no longer be the same as that of one of your fighters.
+- 19 new events: a rented room in three parts, an agent in two, single days on the road, the first nights as an owner, and race days.
+- Big battles draw faster on slow machines: about 35 frames a second in the first seconds and 47 after that, without a graphics chip (before: 31).
+- Checked: every event with every answer, for a slave, a free fighter and an owner; every kind of fight, the odds shown against the results of 40 to 60 fights at three levels. No other crashes found, and no unfair fights. Where the odds are off, they mostly understate the player's chances (pair fights the most).
+
+### Known problems
+
+- Nothing has been measured on a real Chromebook, iPad or in Safari, and sound has not been judged by ear.
+- The odds shown for pair fights are too gloomy: 60 percent shown, 73 to 90 percent won with a partner of your own level.
+
+### Next, in this order
+
+1. Ask the player how the races feel on a phone.
+2. Count the partner when the odds of a pair fight are shown.
+
 ## Round of the four posts and the last bout
 
 ### Done

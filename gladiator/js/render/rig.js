@@ -147,7 +147,7 @@
   };
 
   Rig.kit = { limb, ik, poly, METAL, STEEL };
-  Rig.tip = (id) => (GL.BASES[id].mv === "pole" ? 122 : { gladius: 46, gladius_long: 53, spatha: 66, pugio: 27, sica: 46, sica_long: 54, clava: 60, clava_iron: 66 }[id]);
+  Rig.tip = (id) => (!id ? 0 : GL.BASES[id].mv === "pole" ? 122 : { gladius: 46, gladius_long: 53, spatha: 66, pugio: 27, sica: 46, sica_long: 54, clava: 60, clava_iron: 66 }[id]);
   /* the signs of the schools; dress.js adds more, and draws the fighter */
   Rig.emblem = (c, id, x, y, r, col) => {
     c.save(); c.translate(x, y); c.scale(r / 10, r / 10); c.fillStyle = c.strokeStyle = col; c.lineWidth = 2; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath();

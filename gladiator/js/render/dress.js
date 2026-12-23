@@ -49,6 +49,7 @@
   /* ---- weapons ---- */
   const GRIP = { wood: ["#4a2d16", "#8a5a2e"], leather: ["#3b2413", "#6e4524"], bone: ["#a89a7c", "#efe6d0"], cord: ["#4e100b", "#a5301f"], ebony: ["#0d0a09", "#3a322e"], gilt: ["#7a5510", "#f0c860"] };
   function weapon(k, id, q, x, y, a, wood, scale = 1, W) {
+    if (!id) return;
     c = k; const S = wood ? ["#5b3a1c", "#96683a", "#c79a63"] : W ? W.S : STEEL[q], M = wood ? S : W ? W.H : METAL[Math.max(1, q)], g = GRIP[W && !wood ? W.g : "wood"], ds = W && !wood ? W.k : "classic", dt = W && !wood ? W.d : "none", mv = GL.BASES[id].mv;
     c.save(); c.translate(x, y); c.rotate(a); c.scale(scale, scale); c.lineJoin = "round"; const LN = "rgba(25,15,10,.8)";
     if (W && W.glow && !wood) { const pl = mv === "pole", n = pl ? 26 : Rig.tip(id) * 0.62, x0 = pl ? 112 : 12 + n * 0.7, u = 0.24 + Math.sin(performance.now() / 420) * 0.07; c.fillStyle = W.glow; for (const [k2, al] of [[1.25, 0.5], [1, 0.8]]) { c.globalAlpha = u * al; c.beginPath(); c.ellipse(x0, 0, n * k2, 15 * k2, 0, 0, 7); c.fill(); } c.globalAlpha = 1; }

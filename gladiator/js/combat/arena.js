@@ -193,10 +193,12 @@
     const f = 1 + S(T * 11) * 0.09 + S(T * 7.3) * 0.07, r = (night ? 130 : 46) * k * f; c.drawImage(halo, x - r, y - 14 - r, r * 2, r * 2);
     for (const [col, q] of [["#e2561c", 1], ["#ff9d2e", 0.7], ["#ffe48a", 0.38]]) { const h = 30 * k * q * f, w = 9 * k * q, d = S(T * 9 + q * 4) * 4 * k; c.fillStyle = col; c.beginPath(); c.moveTo(x - w, y); c.quadraticCurveTo(x - w * 1.1, y - h * 0.5, x + d, y - h); c.quadraticCurveTo(x + w * 1.2, y - h * 0.45, x + w, y); c.quadraticCurveTo(x, y + 4, x - w, y); c.fill(); }
   }
+  /* for a machine that cannot keep up: the big pictures once more, no larger than they are shown */
+  A.shrink = (L, k) => { if (L.shrunk && L.shrunk <= k) return; L.shrunk = k; const f = (n, w, h) => { const i = L[n]; if (!i || i.width <= w * k + 2) return; const q = P.canvas(w * k, h * k); q.getContext("2d").drawImage(i, 0, 0, q.width, q.height); L[n] = q; }; f("sky", 1560, 760); f("stands", LW, L.sh); f("wall", LW, 124); L.bowl = null; };
   /* everything behind the fighters. bx(l, f): left edge of a layer of width l moving at f times the camera */
   A.draw = (c, L, o) => {
     const { bx, hw, T, ex, up, FY } = o; if (up > FY - 100) { c.fillStyle = L.skyTop; c.fillRect(-hw, FY - up - 20, hw * 2, up - FY + 1200); }
-    const sw = Math.max(1560, hw * 2 + 260), shh = 760 * (sw / 1560), sx = bx(sw, 0.12); c.fillStyle = L.skyTop; if (L.skyY - 1 > FY - up) c.fillRect(-hw, FY - up - 20, hw * 2, L.skyY - FY + up + 30); c.drawImage(L.sky, sx, L.skyY - (shh - 760) * 0.5, sw, shh);
+    const sw = Math.max(1560, hw * 2 + 260), shh = 760 * (sw / 1560), sx = bx(sw, 0.12); c.fillStyle = L.skyTop; if (L.skyY - 1 > FY - up) c.fillRect(-hw, FY - up - 20, hw * 2, L.skyY - FY + up + 30); /* only as far down as it can be seen: the stands stand in front of the rest */ { const y0 = L.skyY - (shh - 760) * 0.5, q = L.yard ? 1 : Math.min(1, (L.top + 70 - y0) / shh); c.drawImage(L.sky, 0, 0, L.sky.width, L.sky.height * q, sx, y0, sw, shh * q); }
     if (L.birds) { c.strokeStyle = "rgba(40,30,30,.55)"; c.lineWidth = 1.6; c.beginPath(); for (let i = 0; i < 7; i++) { const x = ((i * 47 + T * 22) % 1700) - 850 + S(i * 9) * 40, y = L.top - 150 + S(i * 5 + T * 0.3) * 34, f = S(T * 7 + i * 2) * 4; c.moveTo(x - 7, y - f); c.quadraticCurveTo(x - 3, y - 3, x, y); c.quadraticCurveTo(x + 3, y - 3, x + 7, y - f); } c.stroke(); }
     const X = bx(LW, 0.55); if (!L.yard) for (const [x, y, col] of L.flags) flag(c, X + x, y, col, T);
     if (L.yard) c.drawImage(L.stands, X, L.sy, LW, L.sh);

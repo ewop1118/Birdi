@@ -117,7 +117,7 @@
   const V = (GL.Rival = {}), heat = (n, o = {}) => (G) => { G.riv.h += n; return [...GL.fx(o), n > 0 ? "It is getting personal" : n < 0 ? "Something like respect" : ""].filter(Boolean); };
   const FIGHT = { 1: 1, 4: 1, 6: 1 }, WAIT = { 0: 9, 2: 2, 3: 14, 5: 12, 7: 3, 8: 5 };
   V.f = () => { const r = G_().riv; return r && G_().fighters[r.id]; };
-  V.born = (o = {}) => { const G = G_(), h = R.pick(G.houses.filter((x) => x.id !== "corvinus")), f = GL.makeFighter({ lvl: G.me.lvl + 1, house: h.id, gift: 0.2, traits: [R.pick(["proud", "cunning"])], ...o }); f.rival = 1; G.fighters[f.id] = f; h.roster.push(f.id); G.riv = { id: f.id, h: 0, st: 0, t: G.day, w: 0, l: 0, n: (G.riv ? G.riv.n : 0) + 1 }; return f; };
+  V.born = (o = {}) => { const G = G_(), h = R.pick(G.houses.filter((x) => x.id !== "corvinus")), taken = new Set([G.me.name, ...Object.values(G.fighters).map((x) => x.name)]); let f, n = 0; /* nobody else in the empire may have this name */ do f = GL.makeFighter({ lvl: G.me.lvl + 1, house: h.id, gift: 0.2, traits: [R.pick(["proud", "cunning"])], ...o, origin: n > 6 ? undefined : o.origin }); while (taken.has(f.name) && n++ < 30); f.rival = 1; G.fighters[f.id] = f; h.roster.push(f.id); G.riv = { id: f.id, h: 0, st: 0, t: G.day, w: 0, l: 0, n: (G.riv ? G.riv.n : 0) + 1 }; return f; };
   const grow = (f) => { const G = G_(); let n = 0; while (f.lvl < G.me.lvl + (G.riv.st > 5 ? 1 : 0) && n++ < 60) GL.addXp(f, GL.xpNeed(f.lvl)); f.cap = Math.max(f.cap, f.lvl + 2); f.inj = []; f.cond = 100; f.gear = { ...GL.gearFor(f.cls, f.lvl) }; };
   const go = (st) => { const r = G_().riv; r.st = st; r.t = G_().day; };
   /* once a day: returns an event to play, or null */
