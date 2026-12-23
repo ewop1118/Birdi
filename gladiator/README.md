@@ -24,11 +24,11 @@ On a touch screen, tap the ground to walk, tap a person or a building to use it,
 All scripts share one global, `GL`. `index.html` loads them in this order.
 
 - `js/data/`: gear, skills, cities, people, story scenes and events
-- `js/combat/`: fighter numbers, AI, the fight engine, fighting styles (`arts.js`), `arena.js`, which paints the ten arenas, and `view.js`, which draws the fight
+- `js/combat/`: fighter numbers, AI, the fight engine, fighting styles (`arts.js`), `arena.js`, which paints the ten arenas, `view.js`, which draws the fight, and `fx.js`, which draws blood, dust, sparks and marks on the sand (the number on screen is capped)
 - `js/sim/`: the game state, matchmaking and pay, schools, the daily tick, things you can do in a day, and `life.js`: next steps, visitors, chatter
 - `js/sim/season.js`: the school league, yard ranks and quarrels, town days, hidden places and the lifelong rival
 - `js/sim/relics.js`: ten relics, their trails, keepers, powers and pairs
-- `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets, `dress.js` the fighters and what they wear, `folk.js` the townspeople and animals, `feel.js` the expressions, `air.js` roofs, walls, light and everything that moves in the wind)
+- `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets, `dress.js` the fighters and what they wear, `wear.js` the dirt, dents and cuts they pick up, `folk.js` the townspeople and animals, `feel.js` the expressions, `air.js` roofs, walls, light and everything that moves in the wind)
 - `js/ui/`: windows, story, the six sections, and `realm.js`: the world you walk around in, `style.js`: the character creator, `season.js`: the league and yard screens, and `drills.js`: the five training games
 
 The engine and simulation never touch the page, so they also run in Node. The game state, `GL.G`, is plain JSON. Three saves are kept in localStorage under `gladiator-saves-v1`, and Settings can export and import them.

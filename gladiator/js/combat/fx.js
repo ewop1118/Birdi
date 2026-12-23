@@ -1,0 +1,120 @@
+/* Gladiator · combat/fx.js: everything that flies, falls and stays on the sand. Nothing here changes a fight.
+   Particles live at (x, z) on the sand and h above it, in one capped list; what lands is painted into the ground, which slowly heals. */
+(function (GL) {
+  "use strict";
+  const U = GL.U, P = GL.P, FX = (GL.FX = {}), R = Math.random, lerp = U.lerp, TAU = Math.PI * 2, rr = (a, b) => a + R() * (b - a);
+  let L, V, list = [], clean = null, healT = 0, rain = 0, night = 0, blood = 1, puffs = null, stains = 0;
+  const cap = () => (!GL.set.q || GL.Fight.low ? 60 : 150), lod = () => (!GL.set.q || GL.Fight.low ? 0.5 : 1);
+  FX.count = () => list.length; FX.cap = cap; FX.list = () => list;
+
+  /* ---- painted once ---- */
+  const soft = (col) => { const q = P.canvas(64, 64), c = q.getContext("2d"), g = c.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, col + "1)"); g.addColorStop(0.35, col + ".5)"); g.addColorStop(1, col + "0)"); c.fillStyle = g; c.fillRect(0, 0, 64, 64); return q; };
+  /* a rolled cloud with a lit top and a dark belly, like the rest of the painting */
+  const cloud = (top, mid, low, seed) => { const q = P.canvas(96, 72), c = q.getContext("2d"), r = U.make(seed), b = []; for (let i = 0; i < 9; i++) b.push([48 + (r() - 0.5) * 52, 42 + (r() - 0.5) * 22, 9 + r() * 11]); for (const [col, dy, k] of [[low, 3, 1], [mid, 0, 0.96], [top, -4, 0.66]]) { c.fillStyle = col; c.beginPath(); for (const [x, y, s] of b) { c.moveTo(x + s, y); c.arc(x, y + dy, s * k, 0, 7); } c.fill(); } c.globalCompositeOperation = "destination-in"; const g = c.createRadialGradient(48, 40, 12, 48, 40, 46); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(0.6, "rgba(0,0,0,.75)"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(0, 0, 96, 72); return q; };
+  /* one splash, inked like everything else: a thick root that breaks into fingers and beads. It flies towards +x */
+  const gout = (seed) => {
+    const q = P.canvas(168, 120), c = q.getContext("2d"), r = U.make(seed), F = []; c.scale(1.2, 1.2); c.translate(14, 50); for (let i = 0; i < 9; i++) { const a = (i - 4) * 0.19 + (r() - 0.5) * 0.2, l = (74 - Math.abs(i - 4) * 8) * (i % 2 ? 0.3 + r() * 0.25 : 0.55 + r() * 0.45); F.push([a, l, 1.2 + r() * 2.2]); }
+    const paint = (g) => { c.beginPath(); c.moveTo(0, -4 - g); for (const [a, l, w] of F) { const X = Math.cos(a) * l, Y = Math.sin(a) * l, nx = -Math.sin(a), ny = Math.cos(a), k = l * 0.42; c.quadraticCurveTo(Math.cos(a) * k + nx * -w, Math.sin(a) * k + ny * -w, X - nx * w * 0.5, Y - ny * w * 0.5 - g * 0.4); c.arc(X, Y, w * 0.72 + g, a - 1.5, a + 1.5); c.quadraticCurveTo(Math.cos(a) * k * 0.8 + nx * w * 0.6, Math.sin(a) * k * 0.8 + ny * w * 0.6, Math.cos(a + 0.12) * 17, Math.sin(a + 0.12) * 17); } c.quadraticCurveTo(6, 9, 0, 5 + g); c.closePath(); c.fill(); for (const [a, l, w] of F) for (const [d0, k, off] of [[7, 0.95, 0.03], [17, 0.6, -0.07]]) { const d = l + d0 + w * 2; c.beginPath(); c.ellipse(Math.cos(a + off) * d, Math.sin(a + off) * d, w * k * 1.25 + g * 0.7, w * k * 0.8 + g * 0.7, a, 0, 7); c.fill(); } };
+    c.fillStyle = "#3d0805"; paint(1.7); c.fillStyle = "#94190f"; paint(0); c.globalCompositeOperation = "source-atop"; c.fillStyle = "rgba(226,84,58,.5)"; for (const [a, l] of F) { c.beginPath(); c.ellipse(Math.cos(a) * l * 0.6, Math.sin(a) * l * 0.6 - 2.4, l * 0.24, 1.2, a, 0, 7); c.fill(); } return q;
+  };
+  FX.reset = (layers, view, o) => {
+    L = layers; V = view; list = []; healT = 0; stains = 0; rain = o.theme === "rain" ? 1 : 0; night = o.theme === "night" ? 1 : 0; blood = !!GL.set.blood && !o.blunt; const C = rain ? ["#b6ab98", "#8d8069", "#5c5141"] : night ? ["#b99b78", "#8a6d50", "#4c3826"] : ["#f2dcb0", "#d3b07a", "#a27d4b"];
+    puffs = [3, 8, 21].map((s) => cloud(...C, s)); FX.soft = FX.soft || { light: soft("rgba(255,214,140,"), red: soft("rgba(120,18,10,"), pale: soft("rgba(255,250,232,") };
+    FX.gouts = FX.gouts || [4, 9, 17, 26].map(gout);
+    clean = P.canvas(L.ground.width / 2, L.ground.height / 2); clean.getContext("2d").drawImage(L.ground, 0, 0, clean.width, clean.height);
+  };
+  FX.end = () => { list = []; clean = null; L = null; puffs = null; };
+
+  const add = (o) => { if (list.length < cap()) { o.t = 0; list.push(o); } };
+  /* ---- the sand remembers, for a while ---- */
+  const gnd = (x, z) => [V.wx(x, z) + 200, V.gy(z) - V.GY0 + 34];
+  const splat = (x, z, r) => { if (!blood) return; const q = L.gx, [sx, sy] = gnd(x, z); q.fillStyle = `rgba(${rain ? "122,44,30" : "104,17,9"},${rr(0.32, 0.6).toFixed(2)})`; q.beginPath(); q.ellipse(sx, sy, r, r * 0.36, 0, 0, TAU); q.fill(); if (r > 3) { q.beginPath(); q.ellipse(sx + rr(-1, 1) * r * 1.5, sy + rr(-0.5, 0.5) * r, r * 0.4, r * 0.16, 0, 0, TAU); q.fill(); } stains++; };
+  FX.pool = (x, z, r) => { if (!blood) return; const q = L.gx, [sx, sy] = gnd(x, z); q.fillStyle = "rgba(88,13,7,.5)"; q.beginPath(); for (let i = 0; i <= 14; i++) { const a = (i / 14) * TAU, k = r * (0.72 + ((i * 7) % 5) * 0.09); q.lineTo(sx + Math.cos(a) * k, sy + Math.sin(a) * k * 0.34); } q.fill(); q.fillStyle = "rgba(140,28,16,.4)"; q.beginPath(); q.ellipse(sx - r * 0.1, sy - r * 0.05, r * 0.5, r * 0.15, 0, 0, TAU); q.fill(); for (let i = 0; i < 5; i++) splat(x + rr(-1, 1) * r * 1.6, z + rr(-8, 8), rr(1.5, 4)); };
+  /* a heel dragged through the sand */
+  FX.scuff = (x, z, d, len) => { const q = L.gx, [sx, sy] = gnd(x, z); q.lineCap = "round"; q.lineWidth = 4.5; q.strokeStyle = "rgba(70,38,12,.2)"; q.beginPath(); q.moveTo(sx, sy); q.quadraticCurveTo(sx + (d * len) / 2, sy + rr(-2, 2), sx + d * len, sy + rr(-1, 1)); q.stroke(); q.lineWidth = 1.4; q.strokeStyle = "rgba(255,238,204,.24)"; q.beginPath(); q.moveTo(sx, sy - 3); q.lineTo(sx + d * len, sy - 3); q.stroke(); };
+  FX.step_ = (x, z) => { const q = L.gx, [sx, sy] = gnd(x, z); q.fillStyle = "rgba(76,42,14,.17)"; q.beginPath(); q.ellipse(sx, sy, 6.5, 2.4, 0, 0, TAU); q.fill(); };
+
+  /* ---- things that fly ---- */
+  FX.dust = (x, z, n, o = {}) => { n = Math.max(1, Math.round(n * lod())); for (let i = 0; i < n; i++) add({ k: "puff", x: x + rr(-1, 1) * (o.w || 16), z, h: o.h || 4, vx: (o.d || 0) * rr(40, 130) + rr(-1, 1) * (o.s || 34), vh: rr(8, 34) * (o.up || 1), life: rr(0.45, 0.95), sz: rr(16, 30) * (o.k || 1), i: (R() * 3) | 0, fl: R() < 0.5 ? -1 : 1 }); if (rain) for (let i = 0; i < n; i++) add({ k: "drop", c: "#a9bcc4", x, z, h: 3, vx: rr(-90, 90), vh: rr(60, 170), life: 0.5, sz: 1.5, g: 620 }); };
+  const drops = (x, z, h, n, dir, spread, sp) => { for (let i = 0; i < n; i++) { const a = dir + rr(-1, 1) * spread, v = sp * rr(0.35, 1.15); add({ k: "drop", b: 1, c: R() < 0.7 ? "#8f1c11" : "#b32a18", x, z: z + rr(-3, 3), vz: rr(-46, 40), h, vx: Math.cos(a) * v, vh: -Math.sin(a) * v, life: 1.2, sz: R() < 0.25 ? rr(3, 4.6) : rr(1.4, 2.8), g: 760 }); } };
+  FX.sparks = (x, z, h, n, dir, spread, sp, hot) => { n = Math.round(n * lod()); for (let i = 0; i < n; i++) { const a = dir + rr(-1, 1) * spread, v = sp * rr(0.35, 1.1); add({ k: "spark", x, z, h, vx: Math.cos(a) * v, vh: -Math.sin(a) * v, life: rr(0.16, 0.42), sz: rr(1, 2.2), g: 720, hot: hot || R() < 0.4 }); } };
+  FX.chips = (x, z, h, n, d, col) => { n = Math.round(n * lod()); for (let i = 0; i < n; i++) add({ k: "chip", c: col[(R() * col.length) | 0], x, z, h, vx: d * rr(30, 190) + rr(-40, 40), vh: rr(40, 210), life: rr(0.6, 1.1), sz: rr(2.4, 5), g: 780, a: rr(0, 6), va: rr(-16, 16) }); };
+  FX.light = (x, z, h, r, life = 0.16) => add({ k: "light", x, z, h, vx: 0, vh: 0, life, sz: r });
+  FX.ghost = (o) => add({ k: "ghost", life: 0.26, vx: 0, vh: 0, h: 0, ...o });
+  FX.petals = (x, z, n, w = 240) => { n = Math.round(n * lod()); for (let i = 0; i < n; i++) add({ k: "petal", x: x + rr(-w, w), z: rr(20, z + 60), h: rr(240, 420), vx: rr(-26, 26), vh: -rr(70, 130), life: 4, sz: rr(3.5, 7), c: ["#c3301f", "#a82317", "#f0d6c0", "#e0a83a"][(R() * 4) | 0], a: rr(0, 6) }); };
+
+  /* where a blow of each kind travels, as seen from the one who strikes: angle (down is positive), length of the mark */
+  const SW = { slash: [0.85, 1], back: [-0.7, 1], over: [1.25, 1.2], hook: [0.6, 1], off: [0.7, 0.9], cross: [0.8, 1.2], spin: [0.05, 1.2], leap: [1.1, 1.2], slip: [-0.5, 1] };
+  const TALL = { head: 152, torso: 112, arm: 118, legs: 46 };
+  FX.height = (z) => TALL[z] || 108;
+  /* a clean hit. e: the engine's event; pow 0..1; h: height; f: which way the blow went */
+  FX.hit = (e, pow, x, h, f) => {
+    const mv = e.mv, sw = SW[mv.n], blunt = mv.k === "bash", dir = f > 0 ? 0 : Math.PI, ang = sw ? sw[0] : 0, z = e.d.z + 2, tilt = f > 0 ? ang : Math.PI - ang;
+    add({ k: blunt ? "thump" : "slash", x, z, h, vx: 0, vh: 0, life: blunt ? 0.2 : 0.15 + pow * 0.05, sz: (sw ? 44 * sw[1] : 34) * (0.75 + pow * 0.7), a: tilt, gold: e.rip || e.counter, thin: !sw });
+    if (blunt) FX.dust(x, z, 4, { h, d: f * 0.4, k: 0.7, up: 0.5 });
+    if (blood && !blunt) {
+      /* a thrust sprays back along the blade, a cut throws an arc after it; a heavy or well timed blow throws more */
+      const n = Math.round((4 + pow * 18) * lod() * (e.rip || e.counter || e.crit ? 1.35 : 1)); if (sw) drops(x, z, h, n, dir + (f > 0 ? 1 : -1) * (ang * 0.5 - 0.55), 0.42 + pow * 0.2, 170 + pow * 260); else { drops(x, z, h, Math.ceil(n * 0.65), dir - f * 0.3, 0.26, 200 + pow * 280); drops(x, z, h, Math.floor(n * 0.35), dir + Math.PI, 0.5, 110); }
+      if (pow > 0.2) add({ k: "gout", x: x + f * 4, z, h, vx: f * 40, vh: 0, life: 0.17 + pow * 0.09, sz: 36 + pow * 40, i: (R() * 4) | 0, a: sw ? (f > 0 ? 1 : -1) * (ang * 0.5 - 0.4) + (f > 0 ? 0 : Math.PI) : f > 0 ? -0.12 : Math.PI + 0.12, fl: R() < 0.5 ? 1 : -1 });
+      add({ k: "mist", x: x + f * 8, z, h, vx: f * (30 + pow * 60), vh: 12, life: 0.2 + pow * 0.16, sz: 14 + pow * 24 });
+    } else if (!blunt) FX.dust(x, z, 1 + pow * 3, { h, d: f * 0.5, k: 0.55, up: 0.4 });
+    if (e.metal) { FX.sparks(x, z, h, 6 + pow * 8, dir + Math.PI, 1, 300 + pow * 160); FX.light(x, z, h, 46 + pow * 30, 0.12); }
+    if (pow > 0.62) FX.dust(e.d.x, z, 3 + pow * 3, { d: f, w: 20 });
+  };
+  /* shield up: wood and bronze take it. A dull arc on the shield's side */
+  FX.block = (e, x, h, f, big) => { const wood = /scutum|parmula/.test(e.d.spec && e.d.spec.off); add({ k: "ward", x, z: e.d.z + 2, h, vx: 0, vh: 0, life: 0.2, sz: big ? 46 : 36, a: f > 0 ? Math.PI : 0 }); FX.sparks(x, e.d.z, h, big ? 9 : 5, f > 0 ? Math.PI : 0, 0.9, big ? 300 : 210); if (wood) FX.chips(x, e.d.z, h, big ? 6 : 2, -f, ["#b98a52", "#8a6236", "#d9b27a"]); if (big) FX.dust(e.d.x, e.d.z, 4, { d: f }); };
+  FX.parry = (x, z, h, f) => { add({ k: "star", x, z: z + 3, h, vx: 0, vh: 0, life: 0.26, sz: 78, a: rr(0, 0.6) }); add({ k: "ring", x, z: z + 3, h, vx: 0, vh: 0, life: 0.3, sz: 72 }); FX.sparks(x, z, h, 20, f > 0 ? Math.PI + 0.9 : -0.9, 0.8, 480, 1); FX.light(x, z, h, 150, 0.24); };
+  FX.clash = (x, z, h) => { add({ k: "star", x, z: z + 3, h, vx: 0, vh: 0, life: 0.2, sz: 60, a: 0.4 }); FX.sparks(x, z, h, 26, -Math.PI / 2, 1.5, 440, 1); FX.light(x, z, h, 170, 0.22); FX.dust(x, z, 3); };
+  FX.shatter = (x, z, h, f, wood) => { FX.chips(x, z, h, 14, f, wood ? ["#b98a52", "#8a6236", "#d9b27a", "#5e4022"] : ["#d9c08a", "#8d7a52", "#f2e6bb"]); FX.sparks(x, z, h, 8, f > 0 ? 0 : Math.PI, 1, 300); add({ k: "thump", x, z: z + 2, h, vx: 0, vh: 0, life: 0.24, sz: 62, a: 0 }); FX.dust(x, z, 5, { d: f }); };
+  FX.quake = (x, z, k = 1) => { add({ k: "wave", x, z: z - 1, h: 0, vx: 0, vh: 0, life: 0.42, sz: 110 * k }); FX.dust(x, z, 5 * k, { d: 1, w: 24, k: 1.15 }); FX.dust(x, z, 5 * k, { d: -1, w: 24, k: 1.15 }); };
+  FX.sand = (x, z, f) => { for (let i = 0; i < 14; i++) add({ k: "drop", c: i % 2 ? "#d8b878" : "#b8905a", x, z, h: 120, vx: f * rr(160, 390), vh: rr(-40, 70), life: 0.6, sz: rr(1.6, 3.2), g: 420 }); FX.dust(x + f * 30, z, 3, { h: 118, d: f * 1.6, k: 0.8, up: 0.2 }); };
+  FX.bleed = (x, z, h) => { if (blood) add({ k: "drop", b: 1, c: "#8f1c11", x, z, h, vx: rr(-10, 10), vh: 0, life: 1, sz: rr(1.6, 2.6), g: 620 }); };
+
+  FX.step = (dt) => {
+    let n = 0; for (const p of list) {
+      p.t += dt; if (p.t >= p.life) continue; if (p.vx || p.vh) { p.x += p.vx * dt; p.h += p.vh * dt; if (p.vz) p.z += p.vz * dt; } if (p.g) p.vh -= p.g * dt; if (p.va) p.a += p.va * dt;
+      if (p.k === "puff" || p.k === "mist") { const q = Math.pow(0.05, dt); p.vx *= q; p.vh *= q; }
+      if (p.h <= 0 && (p.g || p.k === "petal")) { if (p.b) { splat(p.x, p.z, p.sz * rr(1, 1.9)); continue; } if (p.k === "drop") continue; p.h = 0; if (p.k === "petal") { p.vx = p.vh = 0; } else if (p.vh < -90) { p.vh *= -0.32; p.vx *= 0.5; } else { p.vh = p.vx = p.va = p.g = 0; } }
+      list[n++] = p;
+    } list.length = n;
+    /* fresh sand blows over old marks */
+    if ((healT += dt) > 2.5) { healT = 0; L.gx.save(); L.gx.globalAlpha = stains > 90 ? 0.14 : 0.055; L.gx.drawImage(clean, 0, 0, 1900, 300); L.gx.restore(); stains = Math.floor(stains * 0.7); }
+  };
+
+  /* back: before the fighters (waves, dust behind them). front: after them */
+  FX.draw = (c, front) => {
+    let hot = 0; const back = (p) => p.k === "wave" || (p.k === "puff" && p.i === 0 && p.h < 60) || p.k === "ghost";
+    for (const p of list) {
+      if (back(p) === !!front) continue; const q = 1 - p.t / p.life, x = V.wx(p.x, p.z), y = V.gy(p.z) - p.h, s = p.sz;
+      switch (p.k) {
+        case "puff": { const w = s * (1.7 + (1 - q) * 1.5), h = w * 0.72; c.globalAlpha = Math.min(1, q * 1.5) * 0.6; c.drawImage(puffs[p.i], x - w / 2, y - h * 0.8, w, h); break; }
+        case "mist": { const w = s * (1 + (1 - q) * 1.4) * 2; c.globalAlpha = q * 0.7; c.drawImage(FX.soft.red, x - w / 2, y - w / 2, w, w); break; }
+case "gout": { const g = 1 - q, k = (0.45 + U.outQ(Math.min(1, g * 2.2)) * 0.65) * s / 100; c.save(); c.translate(x, y); c.rotate(p.a); c.globalAlpha = Math.min(1, q * 2.6); c.scale(k * (1 + g * 0.35), k * p.fl * (1 - g * 0.25)); c.drawImage(FX.gouts[p.i], -17, -60); c.restore(); break; }
+        case "drop": { const v = Math.hypot(p.vx, p.vh) || 1, l = 1 + Math.min(1.1, v * 0.0022); c.globalAlpha = 1; if (p.b) { c.fillStyle = "#3d0805"; c.beginPath(); c.ellipse(x, y, s * l + 0.9, s / Math.sqrt(l) + 0.9, Math.atan2(-p.vh, p.vx), 0, TAU); c.fill(); } c.fillStyle = p.c; c.beginPath(); c.ellipse(x, y, s * l, s / Math.sqrt(l), Math.atan2(-p.vh, p.vx), 0, TAU); c.fill(); break; }
+        case "spark": hot = 1; break;
+        case "chip": c.globalAlpha = Math.min(1, q * 3); c.save(); c.translate(x, y); c.rotate(p.a); c.fillStyle = p.c; c.strokeStyle = "rgba(40,18,6,.7)"; c.lineWidth = 0.8; c.beginPath(); c.moveTo(-s * 1.4, -s * 0.3); c.lineTo(s * 1.3, -s * 0.5); c.lineTo(s, s * 0.4); c.lineTo(-s, s * 0.5); c.closePath(); c.fill(); c.stroke(); c.restore(); break;
+        case "petal": c.globalAlpha = Math.min(1, q * 4); c.fillStyle = p.c; c.beginPath(); c.ellipse(x + (p.h ? Math.sin(p.t * 4 + p.a) * 10 : 0), y, s, s * (p.h ? 0.35 + Math.abs(Math.sin(p.t * 5 + p.a)) * 0.4 : 0.4), p.a + p.t * (p.h ? 2 : 0), 0, TAU); c.fill(); break;
+        /* the mark of a blade: a tapered stroke that opens and closes */
+        case "slash": { const g = 1 - q, l = s * (0.55 + Math.min(1, g * 3) * 0.4), w = (p.thin ? 6 : 10) * Math.sin(Math.min(1, q * 1.3) * Math.PI * 0.5), b = p.thin ? 0 : -l * 0.34; c.save(); c.translate(x, y); c.rotate(p.a); c.globalAlpha = 1; for (const [k, col] of [[1.7, p.gold ? "rgba(255,170,40,.8)" : "rgba(96,22,10,.5)"], [0.8, "#fff6dc"]]) { c.fillStyle = col; c.beginPath(); c.moveTo(-l, 0); c.quadraticCurveTo(0, b - w * k, l, 0); c.quadraticCurveTo(0, b + w * k, -l, 0); c.fill(); } c.restore(); break; }
+        case "thump": { c.save(); c.translate(x, y); c.globalAlpha = q; c.strokeStyle = "#fff0cc"; c.lineCap = "round"; c.lineWidth = 4.5 * q + 0.5; c.beginPath(); for (let i = 0; i < 9; i++) { const a = i * 0.698 + 0.2, r0 = s * (0.42 + (1 - q) * 0.5), r1 = r0 + s * 0.34 * q * (i % 2 ? 1 : 0.6); c.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); c.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); } c.stroke(); c.restore(); break; }
+        case "ward": c.globalAlpha = q * 0.95; c.lineCap = "round"; for (const [w, col] of [[9, "rgba(214,130,46,.5)"], [3.4, "#ffe2a4"]]) { c.strokeStyle = col; c.lineWidth = w * (0.4 + q * 0.6); c.beginPath(); c.ellipse(x - Math.cos(p.a) * s * 0.55, y, s * 0.62, s * 1.1, 0, p.a - 0.95, p.a + 0.95); c.stroke(); } break;
+        case "star": c.save(); c.translate(x, y); c.rotate(p.a); c.globalAlpha = Math.min(1, q * 2.2); for (const [k, col] of [[1, "rgba(255,186,70,.75)"], [0.62, "#fffdf0"]]) { c.fillStyle = col; c.beginPath(); for (let i = 0; i < 14; i++) { const a = (i * TAU) / 14 + (i % 4 === 0 ? 0.12 : 0), r = i % 2 ? s * 0.13 : s * k * [1.15, 0.46, 0.78, 0.5, 1, 0.4, 0.7][i / 2] * (0.55 + (1 - q) * 0.55); c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.fill(); } c.restore(); break;
+        case "ring": c.globalAlpha = q; c.globalAlpha = q * 0.55; c.strokeStyle = "#ffe9a8"; c.lineWidth = 3 * q + 0.4; c.beginPath(); c.arc(x, y, s * (1.7 - q * 1.2), 0, TAU); c.stroke(); break;
+        case "wave": c.globalAlpha = q * 0.6; c.strokeStyle = rain ? "#c8d4d8" : "#f4deb2"; c.lineWidth = 8 * q + 1; c.beginPath(); c.ellipse(x, y, s * (1.1 - q * 0.8), s * (1.1 - q * 0.8) * 0.2, 0, 0, TAU); c.stroke(); break;
+        case "ghost": c.save(); c.globalAlpha = q * 0.32; c.translate(x, y); c.scale(p.s * p.f, p.s); c.strokeStyle = "#dff3ea"; FX.figure(c, p.p); c.restore(); break;
+      }
+    }
+    c.globalAlpha = 1; if (!front) return;
+    if (hot) { c.lineCap = "round"; for (const h of [0, 1]) { c.strokeStyle = h ? "#fff6cc" : "#ffab3a"; c.lineWidth = h ? 1.7 : 2.3; c.beginPath(); for (const p of list) if (p.k === "spark" && !!p.hot === !!h) { const x = V.wx(p.x, p.z), y = V.gy(p.z) - p.h, q = 0.016 + 0.02 * (1 - p.t / p.life); c.moveTo(x, y); c.lineTo(x - p.vx * q, y + p.vh * q); } c.stroke(); } }
+    /* steel lights up whoever is standing near it */
+    let g = 0; for (const p of list) if (p.k === "light") { if (!g) { c.save(); c.globalCompositeOperation = "lighter"; g = 1; } const q = 1 - p.t / p.life, r = p.sz * (0.8 + q * 0.5) * (night ? 1.5 : 1); c.globalAlpha = q * (night ? 0.75 : 0.5); c.drawImage(FX.soft.light, V.wx(p.x, p.z) - r, V.gy(p.z) - p.h - r, r * 2, r * 2); } if (g) c.restore();
+  };
+  /* one body as a single thick line, for shadows and for the trace of a dodge */
+  FX.figure = (c, p) => { const sn = Math.sin(p.lean), cs = Math.cos(p.lean), nx = p.hx + sn * 54, ny = p.hy - cs * 54; c.lineCap = c.lineJoin = "round"; c.lineWidth = 13; c.beginPath(); c.moveTo(p.ffx, p.ffy - 4); c.lineTo(lerp(p.ffx, p.hx, 0.5) + 8, p.hy * 0.5); c.lineTo(p.hx, p.hy); c.lineTo(lerp(p.fbx, p.hx, 0.5) + 4, p.hy * 0.5); c.lineTo(p.fbx, p.fby - 4); c.moveTo(p.hx - 4, p.hy); c.lineTo(nx - 4, ny); c.moveTo(p.hx + 5, p.hy); c.lineTo(nx + 4, ny); c.lineTo(nx + sn * 16, ny - 15); c.moveTo(nx, ny + 8); c.lineTo(p.hwx, p.hwy); c.moveTo(nx, ny + 8); c.lineTo(p.hsx, p.hsy); c.stroke(); };
+  /* the sun throws the shape of the fighter across the sand; torches throw two */
+  FX.shadow = (c, x, y, s, f, p, S, air) => {
+    c.fillStyle = `rgba(30,12,4,${night ? 0.3 : 0.34})`; const down = p.fall ? 0.5 + p.fall * 0.5 : 0; c.beginPath(); c.ellipse(x + (p.fall ? -f * 30 * p.fall : 3), y + 3, (40 + down * 26 - air * 0.2) * s, 8.5 * s, 0, 0, TAU); c.fill(); if (rain || p.fall > 0.2 || !GL.set.q || GL.Fight.low) return;
+    const tl = S.weapon ? GL.Rig.tip(S.weapon) : 0; for (const k of night ? [0.62, -0.62] : [-0.52]) { c.save(); c.translate(x, y + 2 + air * 0.1); c.scale(s, s); c.transform(1, 0, k, -0.24, 0, 0); c.scale(f, 1); c.strokeStyle = `rgba(38,16,8,${night ? 0.15 : 0.23})`; FX.figure(c, p); if (tl) { c.lineWidth = 5; c.beginPath(); c.moveTo(p.hwx, p.hwy); c.lineTo(p.hwx + Math.cos(p.aw) * tl, p.hwy + Math.sin(p.aw) * tl); if (S.off === "scutum") { c.moveTo(p.hsx + 6, p.hsy - 40); c.lineTo(p.hsx + 6, p.hsy + 50); } c.stroke(); } c.restore(); }
+  };
+
+})(globalThis.GL);

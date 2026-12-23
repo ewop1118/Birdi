@@ -63,6 +63,36 @@
     if (k === "tap") { const q = beat(T, 4.2, 1.5); if (q >= 0) { const w = Math.max(0, Math.sin(q * PI * 6 - 0.6)); p.hsx += 5 - w * 3; p.hwx += 10 + w * 12; p.hwy -= 12; p.aw -= 0.5 - w * 0.35; } }
     if (k === "glare") { p.lean -= 0.06; p.hd += 0.1 + Math.sin(T * 0.8) * 0.05; p.hy -= 2; }
   }
+  /* thrown off balance: a different shape for every reason */
+  const REEL = {
+    poise: { lean: -0.38, hx: -14, hwx: -30, hwy: -122, aw: -1.2, hsx: 6, hsy: -132, as: -0.5, ffx: 26, fbx: -32, hd: -0.35, step: 1 },
+    head: { lean: -0.3, hx: -12, hwx: -26, hwy: -96, aw: -0.2, hsx: 12, hsy: -138, as: -0.3, ffx: 24, fbx: -30, hd: -0.62, step: 1 },
+    torso: { lean: 0.42, hx: -16, hy: -72, hwx: 10, hwy: -78, aw: 0.7, hsx: 12, hsy: -92, as: 0.2, ffx: 20, fbx: -34, hd: 0.5, step: 1 },
+    arm: { lean: -0.12, hx: -10, hwx: -26, hwy: -70, aw: 1.2, hsx: -6, hsy: -108, as: 0.2, ffx: 22, fbx: -28, hd: 0.3, step: 1 },
+    legs: { lean: 0.3, hx: -8, hy: -60, hwx: 22, hwy: -66, aw: 0.9, hsx: 30, hsy: -78, as: 0.4, ffx: 30, fbx: -22, hd: 0.15 },
+    parry: { lean: -0.44, hx: -14, hwx: -36, hwy: -160, aw: -2.5, hsx: 24, hsy: -92, as: 0.4, ffx: 32, fbx: -30, hd: -0.3, step: 1 },
+    break: { lean: -0.3, hx: -12, hwx: -14, hwy: -92, aw: 0.4, hsx: -24, hsy: -128, as: -1.7, ffx: 30, fbx: -34, hd: -0.25, step: 1 },
+    exhaust: { lean: 0.55, hx: -4, hy: -68, hwx: 24, hwy: -58, aw: 1.25, hsx: 16, hsy: -64, as: 0.7, ffx: 24, fbx: -26, hd: 0.5 },
+    counter: { lean: 0.2, hx: -12, hwx: -30, hwy: -112, aw: -1.9, hsx: 0, hsy: -100, as: -0.3, ffx: 16, fbx: -34, hd: 0.55 },
+    clash: { lean: -0.26, hx: -11, hwx: -8, hwy: -146, aw: -1.7, hsx: 26, hsy: -122, as: -0.2, ffx: 28, fbx: -34, hd: -0.1, step: 1 },
+    blind: { lean: -0.12, hx: -8, hwx: 22, hwy: -112, aw: -0.3, hsx: 13, hsy: -146, as: -0.9, ffx: 24, fbx: -28, hd: 0.34, step: 1 },
+    fooled: { lean: 0.36, hx: 6, hwx: -18, hwy: -96, aw: -0.2, hsx: 46, hsy: -120, as: 0.1, ffx: 34, fbx: -26, hd: 0.1 },
+  };
+  /* the shock of one blow: all of it at once, then a damped swing back. z: where; k: how; pow 0..1; back: struck from behind */
+  function react(p, r, m) {
+    const e = Math.exp(-r.t * 8) * Math.cos(r.t * 15) * (0.45 + r.pow * 0.85) * m, b = r.back ? -1 : 1; if (Math.abs(e) < 0.01) return;
+    if (r.k === "block") { p.hsx -= 14 * e; p.hsy += 4 * e; p.as -= 0.22 * e; p.lean -= 0.16 * e; p.hx -= 7 * e; p.hy += 6 * Math.abs(e); p.hd += 0.16 * e; return; }
+    if (r.k === "parry") { p.hsx += 17 * e; p.hsy -= 16 * e; p.as -= 0.6 * e; p.lean += 0.14 * e; p.hx += 5 * e; return; }
+    if (r.k === "jar") { p.hwx -= 12 * e; p.hwy -= 6 * e; p.aw -= 0.55 * e; p.lean -= 0.1 * e; return; }
+    if (r.k === "over") { p.hy += 11 * Math.abs(e); p.hd += 0.42 * e; p.lean += 0.12 * e; p.hsy += 12 * e; }
+    else if (r.z === "head") { p.hd -= 0.85 * e * b; p.lean -= 0.24 * e * b; p.hx -= 8 * e * b; p.hsx -= 6 * e; }
+    else if (r.z === "legs") { p.hy += 14 * Math.abs(e); p.lean += 0.2 * e * b; p.ffx -= 10 * e; p.fbx -= 5 * e; p.hd += 0.14 * e; }
+    else if (r.z === "arm") { p.hwx -= 20 * e; p.hwy += 17 * e; p.aw += 0.85 * e; p.lean -= 0.12 * e * b; p.hd += 0.2 * e; }
+    else if (r.k === "thrust") { p.lean += 0.34 * e * b; p.hx -= 13 * e * b; p.hy += 4 * Math.abs(e); p.hd += 0.3 * e * b; p.hwx -= 5 * e; }
+    else { p.lean -= 0.3 * e * b; p.hd -= 0.26 * e * b; p.hx -= 7 * e * b; p.hwx -= 13 * e; p.hsx += 9 * e; p.hsy += 8 * e; }
+  }
+  /* no pose starts from nowhere: blend out of the last one */
+  Rig.blend = (a, b, t) => { const o = mix(a, b, t); for (const q of ["kneel", "finger", "spin", "feel"]) o[q] = b[q]; o.fall = lerp(a.fall || 0, b.fall || 0, t) || undefined; return o; };
   /* s: {st: state, mv, t, w,a,r, walk, moving, guard, time, seed, flinch, back} */
   Rig.pose = (s) => {
     let p = { ...(BASE[s.stance] || BASE.sword) }; const T = s.time + (s.seed || 0), br = Math.sin(T * 2.6) * 1.3 * (s.tired ? 2 : 1);
@@ -90,22 +120,25 @@
     const act = s.st === "attack" && ACT[s.mv];
     if (act) {
       const [W, S] = act;
-      if (s.t < s.w) { p = mix(p, W, U.ease(clamp(s.t / s.w, 0, 1))); if (W.run) { const w = T * 24; p.ffx = Math.cos(w) * 24 + 8; p.ffy = -Math.max(0, -Math.sin(w)) * 15; p.fbx = -Math.cos(w) * 24 - 8; p.fby = -Math.max(0, Math.sin(w)) * 15; } }
+      if (s.t < s.w) { const u = clamp(s.t / s.w, 0, 1); p = mix(p, W, u < 0.62 ? U.ease(u / 0.62) * 0.94 : 0.94 + (u - 0.62) * 0.3); if (W.run) { const w = T * 24; p.ffx = Math.cos(w) * 24 + 8; p.ffy = -Math.max(0, -Math.sin(w)) * 15; p.fbx = -Math.cos(w) * 24 - 8; p.fby = -Math.max(0, Math.sin(w)) * 15; } }
       else if (s.t < s.w + s.a) { const q = clamp((s.t - s.w) / s.a, 0, 1); p = mix(mix(p, W, 1), S, U.outQ(clamp(q * 1.5, 0, 1))); if (S.spin) p.spin = q; if (S.run) { const w = T * 22; p.ffx = Math.cos(w) * 26 + 8; p.ffy = -Math.max(0, -Math.sin(w)) * 16; p.fbx = -Math.cos(w) * 26 - 8; p.fby = -Math.max(0, Math.sin(w)) * 16; } }
-      else p = mix(mix(p, S, 1), p, U.ease(clamp((s.t - s.w - s.a) / s.r, 0, 1)));
+      else { /* the weight carries on past the target before it is pulled back */ const u = clamp((s.t - s.w - s.a) / s.r, 0, 1), o = Math.sin(clamp(u / 0.42, 0, 1) * PI), sw = S.aw !== undefined && W.aw !== undefined && Math.abs(S.aw - W.aw) > 1 ? Math.sign(S.aw - W.aw) : 0; p = mix(mix(p, S, 1), p, U.ease(clamp((u - 0.14) / 0.86, 0, 1))); p.lean += o * 0.07; p.aw += o * sw * 0.42; p.hwy += o * sw * 9; p.hwx += o * (sw ? -3 : 5); }
     }
-    if (s.st === "stagger") { const q = Math.sin(clamp(s.t / (s.dur || 0.6), 0, 1) * PI); p = mix(p, { lean: -0.38, hx: -14, hwx: -30, hwy: -122, aw: -1.2, hsx: 6, hsy: -132, as: -0.5, ffx: 26, fbx: -32, hd: -0.35, hy: p.hy + 5 }, clamp(q * 1.6, 0, 1)); }
-    if (s.flinch > 0) { p.lean -= 0.16 * (s.flinch / 0.16); p.hd -= 0.15; p.hx -= 3; }
+    if (s.st === "stagger") {
+      const u = clamp(s.t / (s.dur || 0.6), 0, 1), q = Math.min(1, s.t / 0.07) * (1 - U.ease(clamp((u - 0.58) / 0.42, 0, 1))), H = REEL[s.why] || REEL[s.react && s.react.z] || REEL.poise, st = Math.sin(T * 15) * 7 * (1 - u); p = mix(p, H, q); if (H.step) { p.ffx += st * q; p.fbx -= st * q; }
+      if (s.why === "blind") { p.hwx += Math.sin(T * 9) * 10 * q; p.hwy += Math.cos(T * 7) * 8 * q; } if (s.why === "head" || s.why === "fooled") { p.hd += Math.sin(T * 7) * 0.14 * q; p.lean += Math.sin(T * 5) * 0.06 * q; }
+    }
+    if (s.react) react(p, s.react, s.st === "attack" ? 0.4 : s.st === "stagger" ? 0.6 : 1);
     /* knocked flat, then up again over one knee */
-    if (s.st === "floor") { const u = clamp(s.t / (s.dur || 1.1), 0, 1), dn = U.outQ(clamp(u / 0.2, 0, 1)), up = U.ease(clamp((u - 0.52) / 0.48, 0, 1)); p = mix(p, { hy: -46 - up * 22, lean: 0.1 + up * 0.25, ffx: 26, fbx: -30, hwx: -10 + up * 24, hwy: -70, aw: 0.3, hsx: 24, hsy: -96, as: 0.6, hd: 0.3 - up * 0.3 }, dn * (1 - Math.max(0, (u - 0.86) / 0.14))); p.fall = dn * (1 - up) * 0.98; p.kneel = up > 0.15 && up < 0.8; }
-    if (s.st === "dodge") { const q = Math.sin(clamp(s.t / 0.36, 0, 1) * PI); p = mix(p, { hy: -56, lean: s.back ? -0.25 : 0.5, ffx: 32, fbx: -34, hwx: -16, hwy: -80, hsx: 24, hsy: -88 }, q); }
+    if (s.st === "floor") { const u = clamp(s.t / (s.dur || 1.1), 0, 1), dn = U.outQ(clamp(u / 0.2, 0, 1)), up = U.ease(clamp((u - 0.52) / 0.48, 0, 1)); p = mix(p, { hy: -60 - up * 8, lean: 0.1 + up * 0.25, ffx: 26, fbx: -4 - up * 26, hwx: -10 + up * 24, hwy: -70, aw: 0.3, hsx: 24, hsy: -96, as: 0.6, hd: 0.3 - up * 0.3 }, dn * (1 - Math.max(0, (u - 0.86) / 0.14))); p.fall = dn * Math.max(0, 1 - up * 1.7) * 0.98; p.kneel = up > 0.15 && up < 0.8; }
+    if (s.st === "dodge") { const u = clamp(s.t / 0.36, 0, 1), q = Math.min(1, u / 0.22) * (1 - U.ease(clamp((u - 0.55) / 0.45, 0, 1))); p = mix(p, s.back ? { hy: -62, hx: -16, lean: -0.42, ffx: 36, ffy: -5, fbx: -36, hwx: -26, hwy: -98, aw: -0.9, hsx: 26, hsy: -118, hd: 0.3 } : { hy: -50, hx: 4, lean: 0.62, ffx: 34, fbx: -40, hwx: -20, hwy: -72, aw: 0.1, hsx: 26, hsy: -84, hd: -0.35 }, q); }
     if (s.st === "netted") { const w = Math.sin(T * 17) * 4; p = mix(p, { hy: -58, lean: 0.42, hwx: 20 + w, hwy: -78, aw: 0.6, hsx: 24 - w, hsy: -92, hd: 0.3 }, 1); }
     if (s.st === "taunt") { const q = Math.sin(clamp(s.t / 0.95, 0, 1) * PI), w = Math.sin(T * 16) * 5; p = mix(p, { lean: -0.16, hwx: 14 + w, hwy: -184, aw: -1.4, hsx: 34, hsy: -112, hd: -0.2 }, clamp(q * 2, 0, 1)); }
     if (s.st === "win") { const w = Math.abs(Math.sin(T * 4)) * 10; p = mix(p, { lean: -0.1, hwx: 8, hwy: -178 - w, aw: -1.5, hsx: 30, hsy: -96, ffx: 14, fbx: -14, hd: -0.25 }, clamp(s.t * 3, 0, 1)); }
     if (s.st === "salute") { p = mix(p, { hwx: 22, hwy: -142, aw: -1.5, lean: 0, ffx: 8, fbx: -8, hy: -82 }, 1); }
-    if (s.st === "down") { const q = U.outQ(clamp(s.t / 0.5, 0, 1)); p = mix(p, { hx: -4, hy: -42, lean: 0.36, ffx: 22, ffy: 0, fbx: -36, fby: -2, hwx: 22, hwy: -14, aw: 0.05, hsx: 20, hsy: -118 - Math.sin(T * 3) * 2, as: 1.2, hd: 0.4, kneel: 1 }, q); p.kneel = q > 0.5; p.finger = q > 0.8; }
-    p.feel = s.feel || { stagger: "pain", floor: "pain", netted: "worry", taunt: "shout", win: "laugh", down: "sad", dead: "pain", dodge: "worry" }[s.st] || (s.st === "attack" ? (s.t > s.w ? "shout" : "angry") : s.flinch > 0 ? "pain" : s.guard ? "angry" : s.tired ? "worry" : { laugh: "laugh", wave: "glad", box: "angry", stretch: "glad" }[s.does] || "");
-    if (s.st === "dead") { const fl = p.feel; p = mix(p, { hy: -42, lean: 0.3, fbx: -36, ffx: 22 }, 1); p.fall = U.outQ(clamp(s.t / 0.6, 0, 1)); p.feel = fl; }
+    if (s.st === "down") { /* rocked back, knees go, then the finger goes up */ const u = clamp(s.t / 0.2, 0, 1), q = U.ease(clamp((s.t - 0.14) / 0.42, 0, 1)); p = mix(p, { lean: -0.46, hx: -16, hy: -74, hwx: -28, hwy: -104, aw: 0.5, hsx: -4, hsy: -130, as: -0.9, ffx: 28, fbx: -30, hd: -0.55 }, U.outQ(u) * (1 - q)); p = mix(p, { hx: -4, hy: -42, lean: 0.36, ffx: 22, ffy: 0, fbx: -36, fby: -2, hwx: 22, hwy: -14, aw: 0.05, hsx: 20, hsy: -118 - Math.sin(T * 3) * 2, as: 1.2, hd: 0.4, kneel: 1 }, q); p.kneel = q > 0.5; p.finger = q > 0.95; }
+    p.feel = s.feel || { stagger: "pain", floor: "pain", netted: "worry", taunt: "shout", win: "laugh", down: "sad", dead: "pain", dodge: "worry" }[s.st] || (s.st === "attack" ? (s.t > s.w ? "shout" : "angry") : s.flinch > 0 || (s.react && s.react.t < 0.35 && !/block|parry|jar/.test(s.react.k)) ? "pain" : s.guard ? "angry" : s.tired ? "worry" : { laugh: "laugh", wave: "glad", box: "angry", stretch: "glad" }[s.does] || "");
+    if (s.st === "dead") { const fl = p.feel; p = mix(p, { hy: -74, lean: -0.06, fbx: 1, fby: 0, ffx: 13, ffy: -9, hwx: 20, hwy: -150, aw: -0.8, hsx: 15, hsy: -88, as: 0.4, hd: -0.3 }, U.ease(clamp(s.t / 0.5, 0, 1))); p.fall = U.outQ(clamp(s.t / 0.6, 0, 1)); p.feel = fl; }
     return p;
   };
 
