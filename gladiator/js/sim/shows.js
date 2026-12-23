@@ -106,6 +106,23 @@
     o.morale = cl(o.morale + 5); return { t: "You nod to the loser first. It takes the crowd a moment to understand, and then they stand up.", out: ["They will remember your mercy", ...(GL.fx({ human: 1 }), [])] };
   };
 
+  /* a day of troops, or of ships: three against three, all at once. Your own people first, then men of one school, then whoever is left */
+  Sh.isTroop = (x) => ["troops", "sea"].includes(E.ven(x[0]).fmt) && Sh.troops(x) !== null;
+  Sh.troops = (x) => {
+    const G = G_(), [c, men, crowd] = x; if (x.t) return x.t; const busy = (f) => G.booked.some((m) => (m.foes || []).includes(f.id)) || E.bets().card.some((b) => b.a === f.id || b.b === f.id), ok = (f) => f && GL.fit(f) && f.id !== "orcus" && !f.rival && !busy(f);
+    const a = men.map(GL.F).filter((f) => f && GL.fit(f)).slice(0, 3), own = a.length, by = G.houses.map((h) => h.roster.map(GL.F).filter(ok)), rest = by.flat(), near = (l, z) => l.filter((f) => !a.includes(f) && !z.includes(f)); while (a.length < 3) { const f = R.pick(near(rest, [])); if (!f) return null; a.push(f); }
+    const aim = a.reduce((n, f) => n + f.elo, 0) / 3, dist = (l) => Math.abs(l.reduce((n, f) => n + f.elo, 0) / 3 - aim), full = by.map((l) => near(l, []).sort((p, q) => Math.abs(p.elo - aim) - Math.abs(q.elo - aim)).slice(0, 3)).filter((l) => l.length === 3 && !a.some((f) => f.house === l[0].house)).sort((p, q) => dist(p) - dist(q)), b = full[0] || near(rest, []).sort((p, q) => Math.abs(p.elo - aim) - Math.abs(q.elo - aim)).slice(0, 3);
+    if (b.length < 3) return null; return (x.t = { c, crowd, fmt: E.ven(c).fmt, own, a: a.map((f) => f.id), b: b.map((f) => f.id), n: Object.fromEntries([...a, ...b].map((f) => [f.id, f.name])) });
+  };
+  Sh.troopEnd = (t, first) => {
+    const a = t.a.map(GL.F), b = t.b.map(GL.F), p = a.reduce((n, f, i) => n + GL.odds(f, b[i]), 0) / 3, won = first === undefined ? R.chance(p) : first, v = E.ven(t.c), out = [], n = t.fmt === "sea" ? 4 : 2; a.forEach((f, i) => Sh.score(f, b[i], won, t.c)); v.rep = cl(v.rep + n); out.push("+" + n + " for your arena");
+    if (t.own && won) { const l = a.filter((f) => GL.isMine(f.id)); l.forEach((f) => { GL.addPop(f, 5); f.morale = cl(f.morale + 6); l.forEach((o) => { if (o.id < f.id) GL.bond(f, o, 8); }); }); G_().st.teamWins++; out.push(l.map((f) => f.name).join(", ") + (l.length > 1 ? " are" : " is") + " the talk of the town"); } return { won, out };
+  };
+  Sh.troopWord = (t, r, k) => {
+    const v = E.ven(t.c), o = (r.won ? t.b : t.a).map(GL.F), good = k === "spare" || R.chance(0.6), n = k === "spare" ? 1 : good ? 3 : -1; v.rep = cl(v.rep + n); if (k === "spare") o.forEach((f) => { f.morale = cl(f.morale + 6); });
+    return { t: k === "spare" ? "You stand up for the three who lost. They get up one after another, and the last one has to be helped, by whoever knocked them down." : good ? "You cup a hand to your ear. The answer nearly takes the awning off." : "You ask the crowd. It has already gone to look for its sandals.", out: [(n > 0 ? "+" : "−") + Math.abs(n) + " for your arena", ...(k === "spare" ? GL.fx({ human: 2 }) : [])] };
+  };
+
   /* ================= the last night of December ================= */
   const best3 = (l) => { const x = l.map(GL.F).filter(Boolean).sort((a, b) => b.elo - a.elo).slice(0, 3); return x.length < 3 ? 0 : x.reduce((n, f) => n + f.elo, 0) / 3; };
   Sh.count = () => { const G = G_(); return { day: G.day, fame: Math.round(G.fame), rep: Math.round(G.rep), w: G.me.w, l: G.me.l, team: G.st.teamWins || 0, all: GL.free() ? E.wealth().all : Math.round(G.money) }; };

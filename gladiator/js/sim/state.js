@@ -13,7 +13,7 @@
     GL.rng.set(seed);
     const G = (GL.G = {
       v: GL.VERSION, seed, nid: 1, day: 0, ap: 3, phase: "slave", diff: o.diff || "normal", city: "capua", place: "ludus",
-      me: null, money: 0, fame: 0, rep: 0, inf: 0, human: 0, freedom: { price: 6000, paid: 0 },
+      me: null, money: 0, fame: 0, rep: 0, inf: 0, human: 0, freedom: { price: 12000, paid: 0 },
       fighters: {}, houses: [], schools: [], cur: 0, dom: {}, domSp: 0, inv: [], shop: {}, market: {}, offers: [], booked: [], titles: {}, rel: {}, fac: { plebs: 0, senate: 0, palace: 0, legion: 0 },
       flags: {}, chapter: 1, seen: {}, quests: {}, ach: {}, news: [], ledger: [], dead: [], evSeen: {}, nextEv: 6, buffs: [], spons: null, arenas: [], favs: {}, talk: {}, munus: null, st: { fights: 0, wins: 0, kills: 0, spared: 0, earned: 0, parries: 0, best: 0, streak: 0, tourneys: 0, teamWins: 0, freed: 0, munera: 0, trained: 0 }, nem: {},
     });

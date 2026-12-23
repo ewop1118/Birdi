@@ -17,6 +17,7 @@
     blood: { name: "First Blood", pay: 0.8, fame: 0.85, safe: 1, d: "The editor is saving his fighters. Whoever is first beaten down to half their strength has lost, and walks home." },
     bridge: { name: "Bridge Fight", pay: 1.25, fame: 1.5, safe: 1, d: "Two fighters on a wooden bridge over a flooded trench. Knock them into the water, or beat them down. Bashes, kicks and heavy blows push hardest." },
     melee: { name: "Battle in Troops", pay: 1.6, fame: 1.5, d: "Three against three, all at once. The editor chooses who stands with you, and you will not know their names until afterwards." },
+    last: { name: "Last One Standing", pay: 1.7, fame: 1.7, d: "Four walk in, each against all the others. You may stand back and let them tire. The crowd will notice, but it will also remember who was still there at the end." },
     night: { name: "Torchlight Games", pay: 1.3, fame: 1.4, theme: "night", d: "Fought after dark by torchlight. Parries are harder to judge." },
     myth: { name: "Myth on the Sand", pay: 1.45, fame: 1.7, theme: "myth", d: "The editor has dressed the bout as a legend. Style pays double here." },
     rain: { name: "Storm Games", pay: 1.2, fame: 1.2, theme: "rain", d: "Nobody dared postpone. Heavy sand, hard going." },
@@ -49,11 +50,14 @@
     return best;
   };
   /* A local volunteer or condemned man, made to measure */
+  /* men hired by the dozen: less health and a weaker arm than their level would suggest. k: 1 is a proper fighter */
+  B.soft = (k) => ({ hp: -(1 - Math.min(1, k)), dmg: -(1 - Math.min(1, k)) * 0.8 });
   B.stranger = (f, target, extra = {}) => {
-    const G = GL.G; let best = null, bd = 9;
-    for (let i = 0; i < 9; i++) {
-      const lvl = Math.max(1, f.lvl + R.i(-3, 2)), x = GL.makeFighter({ lvl, cls: R.chance(0.65) ? R.pick(PAIR[f.cls]) : undefined, status: "free", ...extra });
+    const G = GL.G; let best = null, bd = 9, off = 0;
+    for (let i = 0; i < 12; i++) {
+      const lvl = Math.max(1, Math.ceil(f.lvl * 0.3), f.lvl + off + R.i(-3, 2)), x = GL.makeFighter({ lvl, cls: R.chance(0.65) ? R.pick(PAIR[f.cls]) : undefined, status: "free", ...extra });
       const d = Math.abs(Math.log(GL.power(x) / target)); if (d < bd) { bd = d; best = x; }
+      if (d > 0.1) off += GL.power(x) > target ? -2 : 1; /* too strong or too weak: look further down, or up */
     }
     best.house = null; best.temp = 1; G.fighters[best.id] = best;
     return best;
@@ -70,11 +74,11 @@
   };
   B.diff = (p) => (p > 0.68 ? ["Favorable", "good"] : p > 0.52 ? ["Even", ""] : p > 0.36 ? ["Hard", "warn"] : ["Brutal", "bad"]);
   B.chance = (m, f) => {
-    if (m.type === "hunt" || m.type === "survival") return U.clamp(0.66 - ((m.need || 1) - 1), 0.2, 0.8);
+    if (m.type === "hunt" || m.type === "survival") return m.type === "hunt" ? 0.78 : 0.56;
     const foes = (m.foes || []).map(GL.F).filter(Boolean); if (!foes.length) return 0.5;
     if (m.type === "tourney") return foes.reduce((p, x) => p * Math.pow(GL.odds(f, x), 3 / foes.length), 1);
     let p = foes.reduce((s, x) => s + GL.odds(f, x), 0) / foes.length;
-    if (m.type === "odds") p *= 0.8; if (m.type === "duo") p *= 0.88;
+    if (m.type === "odds") p *= 0.74; if (m.type === "last") p *= 0.75; if (m.type === "duo") p *= 0.88;
     return p;
   };
 
@@ -88,10 +92,10 @@
     if (t === "champion") { m.foes = [G.titles[city]]; m.lethal = R.chance(0.25) ? 1 : 0; }
     if (t === "pairs") { const a = B.findFoe(f, { k, city }), b = B.findFoe(f, { k: k * 0.95, not: [a.id], house: a.house || undefined }); m.foes = [a.id, b.id]; m.ally = null; }
     if (t === "duo") { const u = GL.DUOS.find((x) => x.id === o.duo) || GL.DUOS[0]; m.foes = u.who.slice(); m.duo = u.id; m.name = u.name; m.ally = null; }
-    if (t === "odds") { const n = f.lvl > 8 && R.chance(0.35) ? 3 : 2; m.foes = []; for (let i = 0; i < n; i++) m.foes.push(B.stranger(f, GL.power(f) * D * (n === 3 ? 0.48 : 0.62)).id); }
+    if (t === "odds") { const n = f.lvl > 8 && R.chance(0.35) ? 3 : 2; m.foes = []; for (let i = 0; i < n; i++) m.foes.push(B.stranger(f, GL.power(f) * D * (n === 3 ? 0.48 : 0.62)).id); m.foes.forEach((id) => { GL.F(id).bonus = B.soft(n === 3 ? 0.55 : 0.7); }); }
     if (t === "melee") { m.foes = []; const K = R.shuffle ? R.shuffle(GL.CLASS_IDS.slice()) : GL.CLASS_IDS.slice().sort(() => R.next() - 0.5); for (let i = 0; i < 3; i++) m.foes.push(B.stranger(f, GL.power(f) * D * (i ? 0.84 : 0.96) * (o.k || 1), { cls: K[i] }).id); }
     if (t === "tourney") { m.foes = []; for (let i = 0; i < 7; i++) m.foes.push(B.findFoe(f, { k: D * R.f(0.74, 1.06), not: m.foes }).id); }
-    if (t === "hunt") m.beasts = R.pick(f.lvl < 4 ? [["wolf"], ["wolf", "wolf"], ["boar"]] : f.lvl < 9 ? [["wolf", "wolf", "wolf"], ["lion"], ["boar", "wolf"]] : f.lvl < 16 ? [["lion", "wolf", "wolf"], ["bear"], ["boar", "boar"]] : [["bear", "wolf"], ["lion", "lion"], ["lion", "boar", "wolf"]]);
+    if (t === "hunt") m.beasts = R.pick(f.lvl < 4 ? [["wolf"], ["wolf", "wolf"], ["boar"]] : f.lvl < 9 ? [["wolf", "wolf", "wolf"], ["lion"], ["boar", "wolf"], ["leopard"], ["leopard", "wolf"]] : f.lvl < 16 ? [["lion", "wolf", "wolf"], ["bear"], ["boar", "boar"], ["bull"], ["leopard", "leopard"]] : [["bear", "wolf"], ["lion", "lion"], ["lion", "boar", "wolf"], ["bull", "leopard"], ["bull", "wolf", "wolf"]]);
     if (t === "survival") m.waves = Math.min(6, 3 + Math.floor(f.lvl / 6));
     if (T.theme === "myth") m.sub = R.pick(MYTHS);
     m.purse = Math.round((B.TPAY[tier] * T.pay * R.f(0.86, 1.16) * (0.75 + Math.min(0.9, f.lvl * 0.035)) * (0.75 + k * 0.28)) / 10) * 10;
@@ -117,7 +121,7 @@
     if (m.type === "blood") cfg.first = 0.5; if (m.type === "bridge") { cfg.ring = 300; cfg.cond = ""; }
     if (T.blunt || m.blunt) cfg.touch = m.touch || 10;
     if (m.type === "survival") {
-      const mk = (k) => ({ f: B.stranger(f, GL.power(f) * k * d.foe), team: 1 });
+      const mk = (k) => { const x = B.stranger(f, GL.power(f) * k * d.foe); x.bonus = B.soft(k * 0.95); return { f: x, team: 1 }; };
       list.push(mk(0.5)); cfg.waves = [];
       for (let i = 1; i < m.waves; i++) cfg.waves.push(i % 3 === 2 ? [mk(0.38), mk(0.38)] : i === m.waves - 1 ? [mk(0.74)] : [mk(0.5 + i * 0.04)]);
     }
@@ -126,7 +130,7 @@
   const E = GL.Engine;
   /* read the finished engine */
   B.outcome = (g) => {
-    const c = g.list[0], foes = g.list.filter((x) => x.team === 1);
+    const c = g.list[0], foes = g.list.filter((x) => x.team > 0);
     return { win: g.winner === 0, hp: c.hp / c.st.maxHp, favor: Math.round(c.favor), time: g.t, stats: c.stats, wounds: Object.keys(c.wounds), byTime: g.byTime, wave: g.wave, wishes: g.wishes, hab: c.hab, low: c.low, used: Object.keys(c.used).length, wet: c.out ? 1 : 0,
       foes: foes.filter((x) => x.src).map((x) => ({ id: x.src.id, down: x.state === "down", favor: x.favor, hp: x.hp / x.st.maxHp, wounds: Object.keys(x.wounds) })), allies: g.list.slice(1).filter((x) => x.team === 0).map((x) => ({ id: x.src.id, down: x.state === "down", hp: x.hp / x.st.maxHp })) };
   };
@@ -142,7 +146,7 @@
     G.st.fights += mine ? 1 : 0;
     /* records and ranking */
     if (T.blunt || m.blunt) S.lines.push(out.win ? "The judges count your touches and raise your arm." : "The judges give it to the other side.");
-    else foes.forEach((x) => { const r = out.foes.find((y) => y.id === x.id) || {}; elo(f, x, out.win, foes.length); if (out.win) { f.w += x === foes[0] ? 1 : 0; x.l++; } else { x.w++; if (x === foes[0]) f.l++; } x.met = G.day; x.cond = 40; if (r.down && !T.safe) (r.wounds.length ? r.wounds : ["torso"]).slice(0, 1).forEach((z) => GL.injure(x, z, R.chance(0.3) ? 2 : 1)); });
+    else foes.forEach((x) => { const r = out.foes.find((y) => y.id === x.id) || {}; elo(f, x, out.win, foes.length); if (out.win) { f.w += x === foes[0] ? 1 : 0; x.l++; } else { if (m.type !== "last" || !r.down) x.w++; if (x === foes[0]) f.l++; } x.met = G.day; x.cond = 40; if (r.down && !T.safe) (r.wounds.length ? r.wounds : ["torso"]).slice(0, 1).forEach((z) => GL.injure(x, z, R.chance(0.3) ? 2 : 1)); });
     if (!foes.length) { if (out.win) f.w++; else f.l++; }
     /* the beaten man's fate */
     if (out.win && foes.length && !(T.blunt || m.blunt) && m.type !== "survival") {
@@ -203,7 +207,7 @@
         if (R.chance(Math.max(0.01, p))) { S.died = 1; S.lines.push(f.name + " did not leave the arena alive."); GL.news(f.name + ", of your school, was killed in " + GL.CITIES[m.city].name + ".", "arena"); GL.kill(f, "in the arena at " + GL.CITIES[m.city].name); }
       }
     } else {
-      G.hab = out.hab || G.hab; const st = G.st, add = (k, v) => { st[k] = (st[k] || 0) + (v || 0); }; add("guards", out.stats.block); add("dodges", out.stats.dodge); add("feints", out.stats.feints); add("wishes", out.wishes); if (m.beasts && out.win) add("hunts", 1);
+      G.hab = out.hab || G.hab; const st = G.st, add = (k, v) => { st[k] = (st[k] || 0) + (v || 0); }; add("guards", out.stats.block); add("dodges", out.stats.dodge); add("feints", out.stats.feints); add("wishes", out.wishes); if (m.beasts && out.win) add("hunts", 1); if (m.type === "last" && out.win) add("lasts", 1);
       G.st.parries += out.stats.parry; G.st.best = Math.max(G.st.best, Math.round(out.stats.big));
       if (out.win) { G.st.wins++; G.st.streak++; G.me.morale = U.clamp(G.me.morale + 5, 0, 100); } else { G.st.streak = 0; G.me.morale = U.clamp(G.me.morale - 7, 0, 100); }
       GL.hist(f, (out.win ? "Defeated " : "Lost to ") + (foes[0] ? foes[0].name : m.beasts ? "the beasts" : "the arena") + " in " + GL.CITIES[m.city].name + ".");
