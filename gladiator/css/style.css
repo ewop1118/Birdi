@@ -375,3 +375,4 @@ body.fighting #noted,body.talking #noted{display:none}
 /* the two horses, and whoever leans across at the gate */
 .hrs{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0;padding:10px 12px;background:#8a643022;border-radius:4px;box-shadow:0 0 0 1px #8a643055}.hrs>div:first-child{flex:1 1 260px}.hrs b,.hrs small{display:block}.hrs .row{margin:0;flex-wrap:wrap}.gate{display:flex;gap:4px;align-items:baseline}.gate .rcd{flex:none}
 #hna,#hnb{display:block;width:100%;margin:8px 0}
+#talk .lnk{color:#e0b27c}

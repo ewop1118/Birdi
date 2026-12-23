@@ -27,14 +27,14 @@
     ] },
     y2: { bg: "yarddawn", s: [
       { fx: (G) => { come(G); fit(G); } },
-      ["", "He is standing at the gate in the morning, with his helmet under his arm. He is eighteen. He stands the way that {old} stands, a little to the left, for the bad knee. There is nothing wrong with his knee."],
+      ["", "He is standing at the gate in the morning, in full armor, an hour before breakfast. He is eighteen. He stands the way that {old} stands, a little to the left, for the bad knee. There is nothing wrong with his knee."],
       [Y, "I have come to see {om}. I mean the... I have come to see {old}."],
       ["old", "You have grown."],
       [Y, "I looked through the wall. There was a gap, by the kitchen. Every day, after you sent me home. I have got all of it. I have got the shoulder. Look."],
       ["", "He draws, and turns, and it is so exactly right that the whole yard goes quiet. It is like hearing somebody dead cough in the next room."],
       [Y, "And then they told me that you had given it to somebody. To a stranger. So I thought that I would come and see what I had done wrong."],
       { c: [
-        { t: "“Nothing. Nobody told you, that is all. Come in.”", fx: (G) => { warm(2)(G); return GL.fx({ human: 4 }); } }, { t: "“You do him very well. Who does you?”", fx: (G) => { warm(1)(G); return GL.fx({ rep: 3 }); }, go: "w" }, { t: "“Show me, then. Wooden swords.”", go: "f" },
+        { t: "“Nothing. Nobody told you, that is all. Come in.”", fx: (G) => { warm(2)(G); return GL.fx({ human: 4 }); } }, { t: "“You do it very well. Who does YOU?”", fx: (G) => { warm(1)(G); return GL.fx({ rep: 3 }); }, go: "w" }, { t: "“Show me, then. Wooden swords.”", go: "f" },
       ] }, { go: "f" },
       { at: "w" }, ["", "He opens his mouth, and closes it. You can see the question go in. It will be some time before it comes out on the other side."],
       { at: "f" }, ["", "Somebody throws you two wooden swords. {old} goes to the fence, and finds the smooth place, and for the first time since you have known this yard does not seem to know which side to look at."],
