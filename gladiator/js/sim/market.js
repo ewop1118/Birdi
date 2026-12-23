@@ -80,7 +80,7 @@
   };
   M.hammer = (L) => {
     const G = G_(), f = L.f, l = L.l; L.done = 1; l.res = { who: L.who, n: L.price };
-    if (!L.who) { if (!l.from && !f.star) delete G.fighters[f.id]; else if (f.star) { delete G.fighters[f.id]; delete G.stars[f.name]; } l.nm = [f.name, f.cls, f.lvl]; return l.res; } l.nm = [f.name, f.cls, f.lvl];
+    if (!L.who) { /* unsold: whoever still belongs to a school goes home, and only strangers leave the game */ if (!l.from && !GL.isMine(f.id) && !G.houses.some((h) => h.roster.includes(f.id))) { delete G.fighters[f.id]; if (f.star) delete G.stars[f.name]; } l.nm = [f.name, f.cls, f.lvl]; return l.res; } l.nm = [f.name, f.cls, f.lvl];
     if (L.who === "me") { M.join(f, L.price, "auction"); return l.res; }
     const h = GL.house(L.who), o = l.from && GL.house(l.from); if (o) { o.roster = o.roster.filter((x) => x !== f.id); o.money += L.price; M.drop(f.id); } h.money -= L.price; h.roster.push(f.id); delete f.forHire; M.log(f, l.from || null, h.id, L.price, "auction"); f.house = h.id; h.rep += 2; GL.hist(f, "Bought at auction by " + GL.houseDef(h.id).name + "."); M.push(f.cls, 0.02); return l.res;
   };

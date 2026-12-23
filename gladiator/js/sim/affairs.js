@@ -53,6 +53,8 @@
     if ((G.bidsIn || []).length) { const b = G.bidsIn[0], f = GL.F(b.f); if (f) return { t: "An offer for " + f.name, why: U.hs(b.n) + " from " + GL.houseDef(b.h).name + ".", go: "open:recruit:trans", b: "Answer" }; }
     const c = GL.crew().find((f) => f.con && f.status !== "slave" && f.con.until - G.day <= 10); if (c) return { t: c.name + "'s contract ends", why: "In " + U.plural(Math.max(0, c.con.until - G.day), "day") + ". Then they may leave.", go: "f:" + c.id, b: "Renew" };
     if (G.auc && G.schools.length && M.today() && M.here() && G.auc.lots.some((l) => !l.res)) return { t: "The auction is today", why: U.plural(G.auc.lots.filter((l) => !l.res).length, "fighter") + " on the list.", go: "open:recruit:auction", b: "Go in" };
+    const S = GL.Shows, q = S && S.want(); if (q && GL.Empire.ven(q.c).fmt !== q.fmt && n.go === "endday") return { t: GL.ASKS[q.who][0] + " will pay for a show", why: GL.FORMATS[q.fmt].name + " at " + GL.CITIES[q.c].name + ", for " + U.hs(q.pay) + ".", go: "open:venue:run", b: "Look" };
+    const pr = S && n.go === "endday" && G.arenas.map((x) => S.press(x)).sort((a, b) => b.k - a.k)[0]; if (pr && pr.k > 0.06 && G.day % 5 === 0) return { t: "A rival ring takes your crowd", why: GL.RINGS[pr.h].n + " fills " + Math.round(pr.k * 100) + " of every 100 of your seats.", go: "open:venue:foes", b: "Answer" };
     const s = GL.school(), idle = s && G.money > 900 && GL.crew().find((f) => !f.cur && GL.fit(f) && f.reg !== "rest" && Object.keys(GL.COURSES).some((k) => !E.courseNo(f, k))); if (idle && n.go === "endday") return { t: "Start a course for " + idle.name, why: "A few days each, and they keep it for life.", go: "f:" + idle.id, b: "Choose" };
     return n;
   };
