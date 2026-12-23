@@ -47,7 +47,7 @@
     GL.G.fighters[f.id] = f; h.roster.push(f.id); return f;
   };
   GL.news = (t, k = "town") => { const G = GL.G; G.news.unshift({ d: G.day, t, k }); if (G.news.length > 60) G.news.pop(); };
-  GL.pay = (n, why, cat = "other") => { const G = GL.G; G.money += Math.round(n); if (n > 0) G.st.earned += Math.round(n); G.ledger.unshift({ d: G.day, n: Math.round(n), why, cat }); if (G.ledger.length > 160) G.ledger.pop(); };
+  GL.pay = (n, why, cat = "other") => { const G = GL.G; G.money += Math.round(n); if (GL.Empire) GL.Empire.book(Math.round(n), cat); if (n > 0) G.st.earned += Math.round(n); G.ledger.unshift({ d: G.day, n: Math.round(n), why, cat }); if (G.ledger.length > 160) G.ledger.pop(); };
   GL.toast = (t, k) => GL.emit("toast", { t, k });
 
   /* ---- saves ---- */

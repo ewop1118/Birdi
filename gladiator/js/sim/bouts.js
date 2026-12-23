@@ -6,6 +6,7 @@
   B.TYPES = {
     duel: { name: "Single Combat", pay: 1, fame: 1, d: "One against one, to submission." },
     pairs: { name: "Pair Fight", pay: 1.35, fame: 1.2, team: 2, d: "Two against two. Choose who stands beside you." },
+    duo: { name: "Famous Pair", pay: 2.6, fame: 2.6, team: 2, d: "Two names that everybody knows, on the same side. When one of them does what made them famous, the other is already moving." },
     tourney: { name: "Tournament", pay: 3.2, fame: 2.4, d: "Eight enter. Three bouts in one afternoon, and wounds carry over." },
     survival: { name: "Survival", pay: 1.7, fame: 1.6, d: "They keep coming. Leave on your feet, or not at all." },
     exhibition: { name: "Exhibition", pay: 0.55, fame: 0.7, blunt: 1, d: "Blunted weapons. First to ten touches, and heavy blows count twice." },
@@ -73,7 +74,7 @@
     const foes = (m.foes || []).map(GL.F).filter(Boolean); if (!foes.length) return 0.5;
     if (m.type === "tourney") return foes.reduce((p, x) => p * Math.pow(GL.odds(f, x), 3 / foes.length), 1);
     let p = foes.reduce((s, x) => s + GL.odds(f, x), 0) / foes.length;
-    if (m.type === "odds") p *= 0.8;
+    if (m.type === "odds") p *= 0.8; if (m.type === "duo") p *= 0.88;
     return p;
   };
 
@@ -86,6 +87,7 @@
     if (t === "duel" || t === "rivalry" || t === "exhibition" || t === "night" || t === "myth" || t === "rain" || t === "blood" || t === "bridge") m.foes = [(o.foe || B.findFoe(f, { k, city, house: o.house })).id];
     if (t === "champion") { m.foes = [G.titles[city]]; m.lethal = R.chance(0.25) ? 1 : 0; }
     if (t === "pairs") { const a = B.findFoe(f, { k, city }), b = B.findFoe(f, { k: k * 0.95, not: [a.id], house: a.house || undefined }); m.foes = [a.id, b.id]; m.ally = null; }
+    if (t === "duo") { const u = GL.DUOS.find((x) => x.id === o.duo) || GL.DUOS[0]; m.foes = u.who.slice(); m.duo = u.id; m.name = u.name; m.ally = null; }
     if (t === "odds") { const n = f.lvl > 8 && R.chance(0.35) ? 3 : 2; m.foes = []; for (let i = 0; i < n; i++) m.foes.push(B.stranger(f, GL.power(f) * D * (n === 3 ? 0.48 : 0.62)).id); }
     if (t === "melee") { m.foes = []; const K = R.shuffle ? R.shuffle(GL.CLASS_IDS.slice()) : GL.CLASS_IDS.slice().sort(() => R.next() - 0.5); for (let i = 0; i < 3; i++) m.foes.push(B.stranger(f, GL.power(f) * D * (i ? 0.84 : 0.96) * (o.k || 1), { cls: K[i] }).id); }
     if (t === "tourney") { m.foes = []; for (let i = 0; i < 7; i++) m.foes.push(B.findFoe(f, { k: D * R.f(0.74, 1.06), not: m.foes }).id); }
@@ -99,7 +101,7 @@
   B.title = (m) => (m.name ? m.name : m.type === "champion" ? GL.CITIES[m.city].title : m.sub ? m.sub : B.TYPES[m.type].name);
   /* what reaches your own purse */
   B.share = (m) => { const G = GL.G; if (G.phase === "slave") return 0.5 * (1 + (G.flags.share ? 0.2 : 0)); return m.for === "school" ? 0.6 * (1 + GL.dom("gate")) : 1; };
-  B.purse = (m, f) => Math.round(m.purse * B.share(m) * (1 + (GL.modsOf(f).purse || 0) + Math.min(0.4, GL.G.fame / 3000) + GL.buff("purse")));
+  B.purse = (m, f) => Math.round(m.purse * B.share(m) * (1 + (GL.modsOf(f).purse || 0) + Math.min(0.4, GL.G.fame / 3000) + GL.buff("purse") + (m.for === "school" && GL.pop ? GL.pop(f) / 400 : 0)));
 
   /* The engine setup for a match; extra for tournament rounds */
   B.config = (m, ctrl = "human", o = {}) => {
@@ -110,6 +112,7 @@
     if (m.beasts) m.beasts.forEach((b, i) => list.push({ beast: GL.beast(b, f.lvl), team: 1, x: E.W / 2 + 250 + i * 90, z: 40 + i * 65 }));
     else if (m.type !== "survival") foes.forEach((x) => list.push({ f: x, team: 1, knows: G.hab && f.id === "me" && (G.nem[x.id] >= 1 || x.famous) ? G.hab : null, edge: (G.diff === "iron" ? 0.08 : G.diff === "story" ? -0.12 : 0) - (f.id === "me" && f.lvl < 3 ? 0.14 : 0) }));
     const cfg = { fighters: list, blunt: !!T.blunt || m.blunt, seed: (G.seed + G.day * 977 + m.day * 31 + (o.round || 0) * 7) >>> 0, theme: T.theme || m.theme, dark: T.theme === "night", cond: m.cond || "", wish: ctrl === "human" && !(T.blunt || m.blunt) && f.lvl > 1, limit: T.blunt ? 90 : 240 };
+    if (m.type === "duo") cfg.duo = 1;
     if (m.type === "melee") for (let i = 0; i < 2; i++) list.splice(1, 0, { f: B.stranger(f, GL.power(f) * 0.86), team: 0 });
     if (m.type === "blood") cfg.first = 0.5; if (m.type === "bridge") { cfg.ring = 300; cfg.cond = ""; }
     if (T.blunt || m.blunt) cfg.touch = m.touch || 10;
@@ -170,7 +173,8 @@
     /* and for a win that was more than a win */
     if (out.win && out.stats && !(T.blunt || m.blunt)) { S.feats = GL.FEATS.filter((x) => x.t(out, m)); const n = S.feats.length; S.grade = GL.GRADES[Math.min(4, n)]; S.bonus = Math.round(full * 0.06 * Math.min(5, n) * (m.type === "tourney" ? 0.3 : 1) / 5) * 5; S.money += S.bonus; S.fame += n; if (mine && n) { G.st.feats = (G.st.feats || 0) + n; (G.st.feat = G.st.feat || {}); S.feats.forEach((x) => { G.st.feat[x.id] = (G.st.feat[x.id] || 0) + 1; }); } }
     /* whoever beats the famous has seen how it is done, from the closest seat there is */
-    if (mine && out.win && foes[0] && GL.SIGNS[foes[0].id] && !(T.blunt || m.blunt) && !(G.sigs || []).includes(foes[0].id)) { (G.sigs = G.sigs || []).push(foes[0].id); S.sign = foes[0].id; S.lines.push("You have learned " + GL.SIGNS[foes[0].id].name + " from " + foes[0].name + ". You can use it as your special from now on: Fighters, You, Skills."); }
+    if (mine && out.win && !(T.blunt || m.blunt)) (m.type === "duo" ? foes : foes.slice(0, 1)).forEach((x) => { if (!GL.SIGNS[x.id] || (G.sigs || []).includes(x.id)) return; (G.sigs = G.sigs || []).push(x.id); S.sign = x.id; S.lines.push("You have learned " + GL.SIGNS[x.id].name + " from " + x.name + ". You can use it as your special from now on: Fighters, You, Skills."); });
+    if (mine && out.win && m.duo && !(G.duos || []).includes(m.duo)) { (G.duos = G.duos || []).push(m.duo); const n = GL.DUOS.length - G.duos.length; S.lines.push(n ? "Famous pairs beaten: " + G.duos.length + " of " + GL.DUOS.length + "." : "There is no famous pair left in the empire that you have not beaten."); GL.hist(f, "Beat " + GL.DUOS.find((x) => x.id === m.duo).name + "."); }
     if (S.comp) S.money -= S.comp;
     /* experience, fame, reputation */
     S.xp = Math.round((out.win ? 46 + avgL * 11 : 24 + avgL * 5) * (T.blunt || m.blunt ? 0.5 : 1) * (m.type === "tourney" ? 0.7 : foes.length > 1 || m.type === "survival" ? 1.3 : 1) * (0.8 + out.favor / 250));

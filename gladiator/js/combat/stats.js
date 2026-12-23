@@ -20,6 +20,7 @@
     GL.MASTERY[f.cls].forEach((n) => { if (ms[n.id]) add(m, n.mods, ms[n.id]); });
     for (const s in f.gear) if (f.gear[s]) add(m, GL.itemMods(f.gear[s]));
     add(m, GL.ARTS[GL.artOf(f)].mods);
+    for (const k in f.crs || {}) if (GL.COURSES[k]) add(m, GL.COURSES[k].mods, f.crs[k]);
     if (f.bonus) add(m, f.bonus);
     return m;
   };
@@ -68,7 +69,7 @@
   };
 
   /* One number for matchmaking and odds. EDGE and the slope below are fitted to 4,400 simulated bouts */
-  const EDGE = { murmillo: 0.945, thraex: 1.08, retiarius: 1.02, secutor: 0.98, hoplomachus: 0.98, dimachaerus: 0.99, crupellarius: 0.81 };
+  const EDGE = { murmillo: 0.945, thraex: 1.08, retiarius: 1.02, secutor: 0.98, hoplomachus: 0.98, dimachaerus: 0.99, crupellarius: 0.84 };
   GL.power = (f) => {
     const s = GL.combatStats(f);
     const off = s.dmg * s.aspd * (1 + s.crit * (s.critDmg - 1)) * (0.9 + s.reach / 1100);

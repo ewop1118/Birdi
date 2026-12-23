@@ -28,6 +28,15 @@
     { name: "Every Night Since", d: "One leap, practiced in the dark against a post with your name on it.", tip: "The leap goes where you stood. Dodge late, then punish it.", cd: 13, rg: 170, seq: [m("leap", 0.42, 0.26, 0.55, 2.2, { l: 200, hop: 1, kd: 1 })] },
     { name: "The Empty Hand", d: "A blow that is not there, and one that is.", tip: "Do not answer the first movement. Wait for the second.", cd: 12, rg: 50, seq: [m("over", 0.4, 0.06, 0.04, 0.3), m("thrust", 0.2, 0.11, 0.5, 1.8, { l: 90 })] },
   ];
+  /* six famous pairs, who have fought beside each other long enough to finish each other's blows. Beat them in this order */
+  GL.DUOS = [
+    { id: "ditch", who: ["murranus", "albus"], name: "The Hammer and the Ditch", d: "One digs the hole and the other knocks you into it. Watch the hand with the sand." },
+    { id: "sigh", who: ["celadus", "triton"], name: "The Sigh and the Drowned", d: "The whole top row has come for Celadus. While they look at him, nobody looks at the net." },
+    { id: "oak", who: ["leonid", "vercass"], name: "The Oak and the Last Spartan", d: "They have beaten each other four times, and drunk to it every time. Tonight they are thirsty." },
+    { id: "mask", who: ["amazon", "nefer"], name: "The Queen and the Mask", d: "Neither will say who asked the other. They have not exchanged one word, and they do not need to." },
+    { id: "hunter", who: ["carpophorus", "hermes"], name: "The Hunter and the Master", d: "One has killed every beast there is. The other has beaten every man. They have been arguing about which is harder." },
+    { id: "match", who: ["priscus", "verus"], name: "The Most Even Match in Rome", d: "Nobody could ever choose between them, so nobody has thought of putting them on the same side. Until today." },
+  ];
   GL.signOf = (f) => (f && (GL.SIGNS[f.id] || (f.rival && GL.G && GL.G.riv && GL.G.riv.id === f.id && GL.G.riv.w + GL.G.riv.l > 0 ? GL.RIVAL_SIGNS[(GL.G.seed + GL.G.riv.n) % 3] : null))) || null;
   GL.specialOf = (f, cls) => (f && f.sig && GL.SIGNS[f.sig] ? { ...GL.SIGNS[f.sig], desc: GL.SIGNS[f.sig].d, id: f.sig, own: 1 } : GL.CLASSES[cls || f.cls].special);
 
