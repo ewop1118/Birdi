@@ -63,7 +63,7 @@
   };
   /* every time it is sung, the song may grow by the next verse that has come true */
   H.sing = (folk) => {
-    const G = G_(), S = (G.song = G.song || []), nx = GL.SONG.find((v) => !S.includes(v.k) && ok(v)); if (nx) S.push(nx.k); folk.forEach((f) => { warm(f, 4); f.morale = cl(f.morale + 7, 0, 100); }); G.st.sung = (G.st.sung || 0) + 1; GL.Ach.check(); const v = nx || GL.SONG.find((q) => q.k === pick(S));
+    const G = G_(), S = (G.song = G.song || []), nx = GL.SONG.find((v) => !S.includes(v.k) && ok(v)); if (nx) S.push(nx.k); folk.forEach((f) => { warm(f, 4); f.morale = cl(f.morale + 7, 0, 100); }); G.st.sung = (G.st.sung || 0) + 1; GL.Ach.check(); const k = pick(S), v = nx || GL.SONG.find((q) => q.k === k) || GL.SONG[0];
     return { v: v.v.map((l) => H.fill(l)), fresh: !!nx, n: S.length, out: [nx ? "The song has a new verse" : "Everybody knows the words by now", "Everybody is in better spirits", ...GL.fx({ morale: 5 })] };
   };
   H.songbook = () => (G_().song || []).map((k) => GL.SONG.find((v) => v.k === k)).filter(Boolean).map((v) => v.v.map((l) => H.fill(l)));
