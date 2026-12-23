@@ -33,6 +33,7 @@
     build: [["lean", "Lean"], ["athletic", "Athletic"], ["powerful", "Powerful"], ["stocky", "Stocky"], ["heavy", "Heavy"]],
     prop: [["even", "Balanced"], ["broad", "Broad shoulders"], ["legs", "Long legs"], ["arms", "Big arms"], ["narrow", "Slim waist"]],
     height: [["s2", "Short"], ["s1", "Below average"], ["m", "Average"], ["t1", "Tall"], ["t2", "Giant"]],
+    grit: [["none", "Clean"], ["dusty", "Dusty"], ["battle", "Battle-worn"], ["bloody", "Fresh from the sand", wins(3)]],
     tone: [["soft", "Soft"], ["fit", "Fit"], ["cut", "Defined"], ["carved", "Carved", lvl(8)]],
     stance: [["class", "Your class"], ["low", "Low and coiled"], ["tall", "Upright"], ["wide", "Wide"], ["lean", "Hunting", wins(6)], ["proud", "Champion", title]],
     idle: [["breathe", "Breathe"], ["bounce", "Light feet"], ["sway", "Sway"], ["roll", "Roll the shoulders"], ["twirl", "Turn the blade", wins(4)], ["tap", "Beat the shield", wins(12)], ["glare", "Stare them down", fame(300)]],
