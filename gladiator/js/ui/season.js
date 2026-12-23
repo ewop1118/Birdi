@@ -71,6 +71,7 @@
   "use strict";
   const X = GL.SeasonUI, P = GL.P, S = Math.sin, sh = GL.Rig.sh; let st = null, sk = "";
   X.wealth = (s) => Object.values(s.fac).reduce((a, b) => a + b, 0);
+  X.statue = () => statue();
   const statue = () => {
     const M = GL.G.me, k = JSON.stringify([M.look, M.wear, M.cls, Object.values(M.gear).map((g) => g && g.base)]); if (st && sk === k) return st; sk = k; st = P.canvas(440, 560); const c = st.getContext("2d");
     c.save(); GL.ui.fig(c, M, 220, 520, 2.1, 1, 1, { st: "win", t: 2 }); c.restore(); c.globalCompositeOperation = "source-atop"; c.fillStyle = "#c08a22"; c.globalCompositeOperation = "color"; c.fillRect(0, 0, 440, 560);

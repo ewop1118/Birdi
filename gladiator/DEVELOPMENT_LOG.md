@@ -2,6 +2,30 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Round of the rich
+
+### Done
+
+- Tournaments in your own arena can be watched: every bout of your own fighters, with orders from the box, and the final whoever is in it. Or hear how it ends.
+- Gifts to cities (School, Climb, Gifts): a fountain, a grain store, a school, a temple and a golden giant. Each stands in the street for good, brings people to your arena there and a little influence every week. Three make you Patron of the city.
+- Rivals offer to buy your best arena, and the treasury would like to borrow from you.
+- The test careers now buy more schools, arenas and gifts. Three of six reach stage seven between day 408 and 470 and one reaches stage eight, so the last stages can be reached at a sensible pace.
+- Fixed: a bet could be tried on a bout whose fighter had just left the game.
+
+### Known problems
+
+- Battle in Troops is still about 21 frames a second without a graphics chip. Nothing has been measured on a real Chromebook, iPad or in Safari, and sound has not been judged by ear.
+
+### Next, in this order
+
+1. Make single bouts of an ordinary market day in your arena watchable, as tournaments are now.
+2. Give rival owners arenas of their own, and let them compete with yours for the same crowd.
+3. Play a troop battle on a real iPad and a Chromebook.
+
+### How it was checked
+
+28 checks and six careers, random tapping on three screen shapes, a watched tournament on phone and desktop sizes, and an old save.
+
 ## Round of the empire
 
 ### Done

@@ -64,9 +64,10 @@
   E.set = (c, k, x) => { const v = E.ven(c); if (k === "fmt" && (GL.FORMATS[x].stage || 0) > (G_().stage || 0)) return "For a " + GL.STAGES[GL.FORMATS[x].stage].n.toLowerCase() + "."; v[k] = k === "fmt" ? x : +x; return null; };
   E.bill = (c) => (E.ven(c).own ? GL.crew().filter((f) => GL.fit(f) && f.cond > 55 && !G_().booked.some((m) => m.who === f.id || m.ally === f.id) && !f.cur).slice(0, 4) : []);
   /* what one market week should bring: used for the forecast and for the night itself */
+  E.gifts = (c) => ((G_().gifts || {})[c] || []);
   E.plan = (c, extra = 0) => {
     const G = G_(), v = E.ven(c), T = GL.CITIES[c].tier, F = GL.FORMATS[v.fmt], tk = GL.TICKETS[v.tix], cr = GL.CRIERS[v.cry], seats = Math.round(GL.SEATS[T] * (1 + v.seat * 0.25)), men = E.bill(c), tired = (v.tired || {})[v.fmt] || 0;
-    const pull = U.clamp(0.2 + v.rep / 260 + v.sand * 0.05 + v.shade * 0.05 + v.look * 0.02 + F.pull + tk[2] + cr[2] + Math.min(0.08, G.fame / 8000) + men.reduce((n, f) => n + GL.pop(f) / 900, 0) - tired * 0.05 + ((G.stage || 0) >= 7 ? 0.12 : 0) + extra, 0.05, 1), crowd = Math.round(seats * pull / 50) * 50;
+    const pull = U.clamp(0.2 + v.rep / 260 + v.sand * 0.05 + v.shade * 0.05 + v.look * 0.02 + F.pull + tk[2] + cr[2] + Math.min(0.08, G.fame / 8000) + men.reduce((n, f) => n + GL.pop(f) / 900, 0) - tired * 0.05 + ((G.stage || 0) >= 7 ? 0.12 : 0) + extra + E.gifts(c).length * 0.03, 0.05, 1), crowd = Math.round(seats * pull / 50) * 50;
     const gate = Math.round(crowd * tk[1]), box = Math.round(v.boxes * 38 * T * (0.5 + pull)), wine = Math.round(crowd * 0.028), cost = Math.round(F.cost * (0.55 + T * 0.45) * (1 - v.sand * 0.06) * (1 - men.length * 0.09)), up = Math.round((22 + ["seat", "sand", "shade", "boxes", "look"].reduce((n, k) => n + v[k], 0) * 9) * (0.6 + T * 0.4)) + cr[1];
     return { seats, pull, crowd, gate, box, wine, cost, up, men, tired, net: gate + box + wine - cost - up, rep: F.rep };
   };
@@ -81,14 +82,29 @@
   E.cupNo = (c, i) => { const G = G_(), K = GL.CUPS[i]; return G.cup ? "One tournament at a time." : K.stage && (G.stage || 0) < K.stage ? "For the " + GL.STAGES[K.stage].n.toLowerCase() + "." : D.cool("cup", 16) ? "The town needs a rest. Again " + U.inDays(D.cool("cup", 16)) + "." : G.money < K.prize + E.cupCost(c) ? "You need " + U.hs(K.prize + E.cupCost(c)) + "." : ""; };
   E.cupCost = (c) => 180 * GL.CITIES[c].tier;
   E.cup = (c, i, who = []) => { const no = E.cupNo(c, i), G = G_(), K = GL.CUPS[i]; if (no) return no; GL.pay(-K.prize - E.cupCost(c), K.name + " at " + GL.CITIES[c].name + ": prize and posters", "venue"); (G.cd = G.cd || {}).cup = G.day; G.cup = { c, i, day: G.day + 8, who: who.filter((x) => GL.F(x) && GL.isMine(x) && x !== "me").slice(0, 4) }; GL.news(K.name + " announced at " + GL.CITIES[c].name + ", with " + U.hs(K.prize) + " for the winner.", "title"); return null; };
-  E.cupRun = () => {
-    const G = G_(), q = G.cup, K = GL.CUPS[q.i], T = GL.CITIES[q.c].tier, v = E.ven(q.c), out = []; G.cup = null; const mine = q.who.map(GL.F).filter((f) => f && GL.isMine(f.id) && GL.fit(f)), want = [1150, 1300, 1600][q.i];
-    const pool = G.houses.flatMap((h) => h.roster).map(GL.F).filter((f) => f && f.id !== "orcus" && !f.rival && GL.fit(f)).sort((a, b) => Math.abs(a.elo - want) - Math.abs(b.elo - want)).slice(0, 18); const men = R.shuffle([...mine, ...R.shuffle(pool).slice(0, 8 - mine.length)]).slice(0, 8), rounds = [men.map((f) => f.id)], names = Object.fromEntries(men.map((f) => [f.id, [f.name, f.cls, f.house, GL.isMine(f.id) ? 1 : 0]]));
-    let l = men; while (l.length > 1) { const nx = []; for (let i = 0; i < l.length; i += 2) { const a = l[i], b = l[i + 1], w = R.chance(GL.odds(a, b)) ? a : b, o = w === a ? b : a; B.elo(a, b, w === a, 1); w.w++; o.l++; E.rec(w, o, 1, q.c); E.rec(o, w, 0, q.c); GL.addXp(w, 40 + o.lvl * 4); GL.addXp(o, 20); if (R.chance(0.2)) GL.injure(o, R.pick(["arm", "legs", "torso"]), 1); nx.push(w); } l = nx; rounds.push(l.map((f) => f.id)); }
+  /* drawn, fought and paid out in three steps, so that any bout of it can also be watched */
+  E.cupDraw = () => {
+    const G = G_(), q = G.cup, K = GL.CUPS[q.i], mine = q.who.map(GL.F).filter((f) => f && GL.isMine(f.id) && GL.fit(f)), want = [1150, 1300, 1600][q.i];
+    const pool = G.houses.flatMap((h) => h.roster).map(GL.F).filter((f) => f && f.id !== "orcus" && !f.rival && GL.fit(f)).sort((a, b) => Math.abs(a.elo - want) - Math.abs(b.elo - want)).slice(0, 18); const men = R.shuffle([...mine, ...R.shuffle(pool).slice(0, 8 - mine.length)]).slice(0, 8);
+    return { q, K, mine, rounds: [men.map((f) => f.id)], names: Object.fromEntries(men.map((f) => [f.id, [f.name, f.cls, f.house, GL.isMine(f.id) ? 1 : 0]])), next: [] };
+  };
+  /* bout i of the round now open; first: did the first of the two win? Left out, chance decides */
+  E.cupBout = (t, i, first) => {
+    const l = t.rounds[t.rounds.length - 1], a = GL.F(l[i * 2]), b = GL.F(l[i * 2 + 1]), w = (first === undefined ? R.chance(GL.odds(a, b)) : first) ? a : b, o = w === a ? b : a; B.elo(a, b, w === a, 1); w.w++; o.l++; E.rec(w, o, 1, t.q.c); E.rec(o, w, 0, t.q.c); GL.addXp(w, 40 + o.lvl * 4); GL.addXp(o, 20); if (R.chance(0.2)) GL.injure(o, R.pick(["arm", "legs", "torso"]), 1);
+    t.next[i] = w.id; if (t.next.filter(Boolean).length === l.length / 2) { t.rounds.push(t.next); t.next = []; } return w;
+  };
+  E.cupRun = () => { const t = E.cupDraw(); while (t.rounds[t.rounds.length - 1].length > 1) E.cupBout(t, t.next.length); return E.cupEnd(t); };
+  E.cupEnd = (t) => {
+    const G = G_(), { q, K, mine, rounds, names } = t, T = GL.CITIES[q.c].tier, v = E.ven(q.c), out = [], l = rounds[3].map(GL.F); G.cup = null;
     const w = l[0], won = GL.isMine(w.id), p = E.plan(q.c, 0.1), crowd = Math.round(Math.min(p.seats, p.crowd * K.pull) / 50) * 50, take = Math.round(crowd * Math.max(0.03, GL.TICKETS[v.tix][1]) * (1 + K.pull * 0.35)); GL.pay(take, "Gate: " + K.name + ", " + GL.CITIES[q.c].name, "arena-own"); if (won) { GL.pay(K.prize, w.name + " won your own " + K.name.toLowerCase(), "arena"); w.earn = (w.earn || 0) + K.prize; G.st.teamWins++; G.flags.ownCup = 1; const s = G.schools.find((x) => x.roster.includes(w.id)); if (s) s.rep += K.rep * 1.5; } else if (GL.house(w.house)) { const h = GL.house(w.house); h.money += K.prize; h.rep += K.rep; h.att = U.clamp(h.att + 4, -100, 100); }
     mine.forEach((f) => { f.cond = cl(f.cond - 35); f.lastFight = G.day; }); GL.addPop(w, 8 + q.i * 5); v.rep = cl(v.rep + K.rep); GL.hist(w, "Won the " + K.name.toLowerCase() + " at " + GL.CITIES[q.c].name + "."); GL.news(GL.fname(w) + " won the " + K.name.toLowerCase() + " at " + GL.CITIES[q.c].name + ".", "title"); G.st.cups = (G.st.cups || 0) + 1; G.st.munera++;
     out.push(...GL.fx({ fame: K.rep * 2 + T, rep: K.rep + T, inf: 2 + q.i * 3 })); return { q, K, rounds, names, w, won, crowd, take, out };
   };
+
+  /* ================= gifts to a city: what the very rich do with their money ================= */
+  E.giftCost = (c, k) => Math.round((GL.GIFTS[k].cost * (0.7 + GL.CITIES[c].tier * 0.3)) / 100) * 100;
+  E.giftNo = (c, k) => { const G = G_(), n = E.giftCost(c, k); return !GL.free() ? "Slaves do not give presents to cities." : E.gifts(c).includes(k) ? "It stands already." : G.flags["lost_" + c] ? "There is nobody left to thank you." : G.city !== c && !G.schools.some((s) => s.city === c) && !G.arenas.includes(c) ? "Go there first, or own something there." : G.money < n ? "You need " + U.hs(n) + "." : ""; };
+  E.gift = (c, k) => { const no = E.giftNo(c, k), G = G_(), K = GL.GIFTS[k]; if (no) return { no }; GL.pay(-E.giftCost(c, k), K.n + ", " + GL.CITIES[c].name, "gifts"); const l = ((G.gifts = G.gifts || {})[c] = E.gifts(c).slice()); l.push(k); const out = GL.fx(K.fx); if (l.length === 3) { out.push("You are named Patron of " + GL.CITIES[c].name); GL.hist(G.me, "Named Patron of " + GL.CITIES[c].name + "."); } GL.news(G.me.name + " has given " + GL.CITIES[c].name + " " + K.a + ".", "title"); GL.Ach.check(); return { t: K.say, out }; };
 
   /* ================= the bookmakers ================= */
   const CUT = 0.93; E.bets = () => { const G = G_(); return (G.bet = G.bet || { card: [], won: 0, lost: 0, n: 0, hit: 0, log: [] }); };
@@ -102,7 +118,7 @@
     K.card.sort((x, y) => x.day - y.day);
   };
   E.odd = (b, side) => E.priceOf(side === "a" ? b.p : 1 - b.p);
-  E.wager = (id, side, n) => { const G = G_(), b = E.bets().card.find((x) => x.id === id); n = Math.round(n); if (!GL.free()) return "The bookmakers do not take a slave's money."; if (!b) return "That bout is over."; if (b.my) return "You have already bet on this bout."; if (n < 1) return "Bet something."; if (n > E.maxBet()) return "They will not take more than " + U.hs(E.maxBet()) + " from you."; if (G.money < n) return "You do not have " + U.hs(n) + "."; GL.pay(-n, "Bet on " + GL.F(b[side]).name, "bets"); b.my = { side, n, o: E.odd(b, side) }; /* a big stake moves the price */ b.p = U.clamp(b.p + (side === "a" ? 1 : -1) * Math.min(0.06, n / 40000), 0.05, 0.95); return null; };
+  E.wager = (id, side, n) => { const G = G_(), b = E.bets().card.find((x) => x.id === id); n = Math.round(n); if (!GL.free()) return "The bookmakers do not take a slave's money."; if (!b || !GL.F(b.a) || !GL.F(b.b)) return "That bout is off."; if (b.my) return "You have already bet on this bout."; if (n < 1) return "Bet something."; if (n > E.maxBet()) return "They will not take more than " + U.hs(E.maxBet()) + " from you."; if (G.money < n) return "You do not have " + U.hs(n) + "."; GL.pay(-n, "Bet on " + GL.F(b[side]).name, "bets"); b.my = { side, n, o: E.odd(b, side) }; /* a big stake moves the price */ b.p = U.clamp(b.p + (side === "a" ? 1 : -1) * Math.min(0.06, n / 40000), 0.05, 0.95); return null; };
   E.settle = (b, aw) => {
     const G = G_(), K = E.bets(), a = GL.F(b.a), z = GL.F(b.b); K.card = K.card.filter((x) => x !== b); if (!a || !z || !a.house || !z.house || G.flags["lost_" + b.city]) { if (b.my) GL.pay(b.my.n, "Bet returned: the bout is off", "bets"); return b.my ? { off: 1, b } : null; }
     const w = aw === undefined ? R.chance(GL.odds(a, z)) : aw, x = w ? a : z, o = w ? z : a, hw = GL.house(x.house), hl = GL.house(o.house), odd = E.odd(b, w ? "a" : "b"); B.elo(a, z, w, 1); x.w++; o.l++; E.rec(x, o, 1, b.city); E.rec(o, x, 0, b.city); GL.addXp(x, 45); GL.addXp(o, 20); if (R.chance(0.7)) GL.injure(o, R.pick(["arm", "legs", "torso", "head"]), R.i(1, 2)); if (hw) { hw.rep += 2; hw.w++; hw.money += 700; } if (hl) { hl.l++; hl.money += 200; } M.push(x.cls, 0.012); M.push(o.cls, -0.01);
@@ -135,5 +151,5 @@
   E.day = (stops) => {
     const G = G_(); if (GL.free()) E.betDay(stops); M.day(stops); if (G.schools.length) E.people(stops); if (G.cup && G.cup.day <= G.day) { if (G.arenas.includes(G.cup.c)) stops.push(["cup"]); else { GL.pay(GL.CUPS[G.cup.i].prize, "Prize money returned", "venue"); G.cup = null; } } (E.done || []).splice(0).forEach(([id, k, r]) => stops.push(["note", (GL.F(id) || { name: "Somebody" }).name + " is now " + GL.COURSE.ranks[r].toLowerCase() + " in " + GL.COURSES[k].name.toLowerCase() + "."])); E.climb(stops);
   };
-  E.week = () => { const b = E.books(), l = b.wk[b.wk.length - 1]; M.drift(); E.rivals(); if (l) l.v = E.wealth().all; };
+  E.week = () => { const b = E.books(), l = b.wk[b.wk.length - 1], n = Object.values(G_().gifts || {}).flat().length; if (n) GL.addInf(n * 0.5); M.drift(); E.rivals(); if (l) l.v = E.wealth().all; };
 })(globalThis.GL);

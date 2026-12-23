@@ -65,6 +65,14 @@
   };
   GL.TICKETS = [["Free", 0, 0.16], ["Cheap", 0.065, 0.02], ["Fair", 0.115, -0.07], ["Dear", 0.18, -0.2]];
   GL.CRIERS = [["Nobody", 0, 0], ["A loud cousin", 15, 0.04], ["A trained herald", 45, 0.09], ["Florus, the voice of Campania", 110, 0.16]];
+  /* what you can give a city. Each stands in its streets for good, brings a few more people to your arena there, and a little influence every week */
+  GL.GIFTS = {
+    fount: { n: "A fountain", a: "a fountain", d: "Clean water at the end of a dusty street.", cost: 5000, ic: "drop", fx: { fame: 15, inf: 6, fac: { plebs: 6 } }, say: "Forty children test it at once. It works." },
+    grain: { n: "A grain store", a: "a grain store", d: "So that a late ship does not mean an empty bowl.", cost: 11000, ic: "bowl", fx: { fame: 20, inf: 8, human: 8, fac: { plebs: 14 } }, say: "An old woman puts her hand on the door, and keeps it there for a while." },
+    school: { n: "A school for children", a: "a school for children", d: "The kind with tablets. Not the kind with swords.", cost: 20000, ic: "scroll", fx: { rep: 15, inf: 10, human: 10 }, say: "The first word they learn to write is your name. They spell it four different ways." },
+    shrine: { n: "A temple", a: "a temple", d: "For the gods who were watching, and for the ones who looked away.", cost: 38000, ic: "column", fx: { fame: 40, rep: 25, inf: 16 }, say: "The priests argue for a week about which god it belongs to. The pigeons do not wait." },
+    colossus: { n: "A golden giant", a: "a golden giant", d: "You, but taller.", cost: 90000, ic: "sun", fx: { fame: 160, rep: 50, inf: 25 }, say: "Ships can see it. You walk past quickly, and look at your feet, and then you go back and look." },
+  };
   GL.CUPS = [{ name: "Town cup", prize: 600, pull: 1.5, rep: 3 }, { name: "Provincial cup", prize: 2000, pull: 2, rep: 6 }, { name: "The great purse", prize: 6500, pull: 2.8, rep: 12, stage: 6 }];
   /* ---- how each owner bids: nerve (how far past the sensible price), pace (how quickly), and what they say ---- */
   GL.BIDDERS = {
