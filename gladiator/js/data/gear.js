@@ -59,7 +59,7 @@
     desc: "The iron man. A Gaul locked in plate from crown to ankle, with an iron-bound club. Slow as a cart, and about as easy to argue with.",
     plus: "Armor everywhere. The club breaks guards and ignores half of any armor.", minus: "The slowest feet in the arena, and no real shield.",
     attr: { str: 7, agi: -5, end: 6, tec: 0, cha: 0 }, weapons: ["clava", "clava_iron"], off: ["bracchium"], heads: ["h_crup"], arms: ["manica_seg", "manica"], legs: ["ocrea_high", "ocrea"],
-    passive: { armor: 0.12, hp: 0.06, poiseRes: 0.25, drainRes: 0.15, stRegen: 0.12 }, range: 0.86, bash: "shield", good: ["dimachaerus", "retiarius"], bad: ["hoplomachus", "thraex"],
+    passive: { armor: 0.15, hp: 0.1, poiseRes: 0.25, drainRes: 0.15, stRegen: 0.12 }, range: 0.86, bash: "shield", good: ["dimachaerus", "retiarius"], bad: ["hoplomachus", "thraex"],
     special: { id: "quake", name: "Hammer of Taranis", desc: "The club comes down on the ground, and everyone standing near it lies down." },
   };
   GL.CLASS_IDS = Object.keys(GL.CLASSES);

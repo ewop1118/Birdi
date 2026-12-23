@@ -27,7 +27,7 @@
     if (G.phase === "slave" && G.flags.oath && G.money >= G.freedom.price - G.freedom.paid) return { t: "Buy your freedom", why: "You have enough.", go: "box:all", b: "Pay" };
     if (own) {
       const s = GL.school(), beds = GL.School.cap(s) - s.roster.length; if (GL.crew().length < 3 && beds > 0) return { t: "Recruit a fighter", why: U.plural(beds, "bed") + " empty in your school.", go: "open:recruit", b: "Recruit" };
-      const idle = GL.crew().find((f) => GL.fit(f) && !G.booked.some((m) => m.who === f.id || m.ally === f.id)); if (idle && G.offers.some((m) => m.for === "school" && m.type !== "pairs")) return { t: "Find " + idle.name + " a fight", why: "Rested, and standing about.", go: "open:arena:school", b: "Choose" };
+      const idle = GL.crew().find((f) => GL.fit(f) && !G.booked.some((m) => m.who === f.id || m.ally === f.id)); if (idle && G.offers.some((m) => m.for === "school" && !GL.Bouts.TYPES[m.type].team)) return { t: "Find " + idle.name + " a fight", why: "Rested, and standing about.", go: "open:arena:school", b: "Choose" };
     }
     if (!G.flags.oath) return G.ap ? { t: "Train with Maro", why: "Your first fight is close.", go: "open:training:drill", b: "Train" } : { t: "End the day", why: "Sleep, and be ready.", go: "endday", b: "End day" };
     if (tired) return { t: "Rest", why: "You are worn out. Sleep brings your health back.", go: G.ap && G.place === "ludus" ? "find:cells" : "endday", b: "Rest" };

@@ -3,7 +3,7 @@
 (function (GL) {
   "use strict";
   const U = GL.U, P = GL.P, FX = (GL.FX = {}), R = Math.random, lerp = U.lerp, TAU = Math.PI * 2, rr = (a, b) => a + R() * (b - a);
-  let L, V, list = [], clean = null, healT = 0, rain = 0, night = 0, blood = 1, puffs = null, stains = 0;
+  let L, V, list = [], clean = null, healT = 0, rain = 0, night = 0, blood = 1, puffs = null, stains = 0, haze = 0;
   const cap = () => (!GL.set.q || GL.Fight.low ? 60 : 150), lod = () => (!GL.set.q || GL.Fight.low ? 0.5 : 1);
   FX.count = () => list.length; FX.cap = cap; FX.list = () => list;
 
@@ -20,7 +20,8 @@
   FX.reset = (layers, view, o) => {
     L = layers; V = view; list = []; healT = 0; stains = 0; rain = o.theme === "rain" ? 1 : 0; night = o.theme === "night" ? 1 : 0; blood = !!GL.set.blood && !o.blunt; const C = rain ? ["#b6ab98", "#8d8069", "#5c5141"] : night ? ["#b99b78", "#8a6d50", "#4c3826"] : ["#f2dcb0", "#d3b07a", "#a27d4b"];
     puffs = [3, 8, 21].map((s) => cloud(...C, s)); FX.soft = FX.soft || { light: soft("rgba(255,214,140,"), red: soft("rgba(120,18,10,"), pale: soft("rgba(255,250,232,") };
-    FX.gouts = FX.gouts || [4, 9, 17, 26].map(gout);
+    FX.gouts = FX.gouts || [4, 9, 17, 26].map(gout); FX.stains = FX.stains || [3, 11, 19, 27].map((n) => stain(n)).concat([3, 11, 19, 27].map((n) => stain(n, 1))); wetAt.clear(); haze = 0;
+    if (!FX.veil) { const q = (FX.veil = P.canvas(8, 128)), v = q.getContext("2d"), g = v.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, "rgba(232,204,152,0)"); g.addColorStop(0.55, "rgba(232,204,152,.9)"); g.addColorStop(1, "rgba(214,178,120,.2)"); v.fillStyle = g; v.fillRect(0, 0, 8, 128); }
     clean = P.canvas(L.ground.width / 2, L.ground.height / 2); clean.getContext("2d").drawImage(L.ground, 0, 0, clean.width, clean.height);
   };
   FX.end = () => { list = []; clean = null; L = null; puffs = null; };
@@ -28,14 +29,29 @@
   const add = (o) => { if (list.length < cap()) { o.t = 0; list.push(o); } };
   /* ---- the sand remembers, for a while ---- */
   const gnd = (x, z) => [V.wx(x, z) + 200, V.gy(z) - V.GY0 + 34];
-  const splat = (x, z, r) => { if (!blood) return; const q = L.gx, [sx, sy] = gnd(x, z); q.fillStyle = `rgba(${rain ? "122,44,30" : "104,17,9"},${rr(0.32, 0.6).toFixed(2)})`; q.beginPath(); q.ellipse(sx, sy, r, r * 0.36, 0, 0, TAU); q.fill(); if (r > 3) { q.beginPath(); q.ellipse(sx + rr(-1, 1) * r * 1.5, sy + rr(-0.5, 0.5) * r, r * 0.4, r * 0.16, 0, 0, TAU); q.fill(); } stains++; };
-  FX.pool = (x, z, r) => { if (!blood) return; const q = L.gx, [sx, sy] = gnd(x, z); q.fillStyle = "rgba(88,13,7,.5)"; q.beginPath(); for (let i = 0; i <= 14; i++) { const a = (i / 14) * TAU, k = r * (0.72 + ((i * 7) % 5) * 0.09); q.lineTo(sx + Math.cos(a) * k, sy + Math.sin(a) * k * 0.34); } q.fill(); q.fillStyle = "rgba(140,28,16,.4)"; q.beginPath(); q.ellipse(sx - r * 0.1, sy - r * 0.05, r * 0.5, r * 0.15, 0, 0, TAU); q.fill(); for (let i = 0; i < 5; i++) splat(x + rr(-1, 1) * r * 1.6, z + rr(-8, 8), rr(1.5, 4)); };
+  /* a stain as sand takes it: a soaked middle, a darker lip where it stopped, and grains that stayed dry */
+  const stain = (seed, dry) => {
+    const q = P.canvas(96, 48), c = q.getContext("2d"), r = U.make(seed), ring = (k, col) => { c.fillStyle = col; c.beginPath(); const n = 16, pt = []; for (let i = 0; i < n; i++) { const a = (i / n) * TAU, w = k * (0.66 + rad[i] * 0.42); pt.push([48 + Math.cos(a) * 34 * w, 24 + Math.sin(a) * 15 * w]); } for (let i = 0; i <= n; i++) { const a = pt[i % n], b = pt[(i + 1) % n], x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2; if (i) c.quadraticCurveTo(a[0], a[1], x, y); else c.moveTo(x, y); } c.fill(); }, rad = Array.from({ length: 16 }, () => r());
+    if (dry) { ring(1.02, "rgba(74,34,16,.42)"); ring(0.8, "rgba(96,46,22,.3)"); } else { ring(1.04, "rgba(70,10,5,.72)"); ring(0.9, "rgba(116,20,11,.8)"); c.globalCompositeOperation = "source-atop"; ring(0.5, "rgba(142,30,16,.65)"); c.fillStyle = "rgba(255,190,160,.34)"; c.beginPath(); c.ellipse(40, 19, 11, 1.8, -0.12, 0, TAU); c.fill(); }
+    for (let i = 0; i < 5; i++) { const a = r() * TAU, d = 1.05 + r() * 0.3; c.globalCompositeOperation = "source-over"; c.fillStyle = dry ? "rgba(80,38,18,.36)" : "rgba(98,15,8,.72)"; c.beginPath(); c.ellipse(48 + Math.cos(a) * 34 * d, 24 + Math.sin(a) * 15 * d, 1 + r() * 2.4, 0.6 + r() * 1.1, 0, 0, TAU); c.fill(); }
+    c.globalCompositeOperation = "destination-out"; for (let i = 0; i < 46; i++) { c.fillStyle = `rgba(0,0,0,${0.2 + r() * 0.5})`; c.fillRect(r() * 96, r() * 48, 1 + r() * 2.4, 0.8 + r()); } return q;
+  };
+  /* where the sand is wet right now, in coarse squares, so that sandals can carry it away */
+  const wetAt = new Map(), cell = (sx, sy) => ((sx / 26) | 0) * 64 + ((sy / 13) | 0);
+  const splat = (x, z, r, vx = 0) => {
+    if (!blood) return; const q = L.gx, [sx, sy] = gnd(x, z), i = (R() * 4) | 0, k = 1 + Math.min(1.4, Math.abs(vx) / 170), w = r * 3 * k, h = r * 1.35, fl = vx < 0 ? -1 : 1;
+    q.save(); q.translate(sx, sy); q.scale(fl, 1); q.globalAlpha = rain ? 0.5 : rr(0.72, 1); q.drawImage(FX.stains[i], -w / 2, -h / 2, w, h); q.restore();
+    /* it does not go away: what the fresh sand leaves behind is the dried stain */
+    if (r > 1.7) { const d = clean.getContext("2d"); d.save(); d.scale(0.5, 0.5); d.translate(sx, sy); d.globalAlpha = rain ? 0.4 : 0.9; d.drawImage(FX.stains[4 + i], (-w / 2) * 1.12, (-h / 2) * 1.12, w * 1.12, h * 1.12); d.restore(); }
+    if (r > 2.6) wetAt.set(cell(sx, sy), 14); stains++;
+  };
+  FX.pool = (x, z, r) => { if (!blood) return; for (let i = 0; i < 4; i++) splat(x + (i ? rr(-0.5, 0.5) * r : 0), z + (i ? rr(-3, 3) : 0), r * (i ? rr(0.4, 0.6) : 0.95)); for (let i = 0; i < 7; i++) splat(x + rr(-1, 1) * r * 1.7, z + rr(-9, 9), rr(1.5, 4)); const [sx, sy] = gnd(x, z); for (let i = -1; i < 2; i++) wetAt.set(cell(sx + i * 24, sy), 24); };
   /* a heel dragged through the sand */
   FX.scuff = (x, z, d, len) => { const q = L.gx, [sx, sy] = gnd(x, z); q.lineCap = "round"; q.lineWidth = 4.5; q.strokeStyle = "rgba(70,38,12,.2)"; q.beginPath(); q.moveTo(sx, sy); q.quadraticCurveTo(sx + (d * len) / 2, sy + rr(-2, 2), sx + d * len, sy + rr(-1, 1)); q.stroke(); q.lineWidth = 1.4; q.strokeStyle = "rgba(255,238,204,.24)"; q.beginPath(); q.moveTo(sx, sy - 3); q.lineTo(sx + d * len, sy - 3); q.stroke(); };
-  FX.step_ = (x, z) => { const q = L.gx, [sx, sy] = gnd(x, z); q.fillStyle = "rgba(76,42,14,.17)"; q.beginPath(); q.ellipse(sx, sy, 6.5, 2.4, 0, 0, TAU); q.fill(); };
+  FX.step_ = (x, z, f) => { const q = L.gx, [sx, sy] = gnd(x, z); if (f && blood) { if (wetAt.has(cell(sx, sy))) f.sole = 5; if (f.sole > 0) { f.sole--; q.save(); q.translate(sx, sy); q.scale(f.face || 1, 1); q.globalAlpha = 0.16 + f.sole * 0.11; q.fillStyle = "#6e150b"; q.beginPath(); q.ellipse(2.4, 0, 4.6, 2.1, 0, 0, TAU); q.ellipse(-5, 0.2, 2.4, 1.6, 0, 0, TAU); q.fill(); q.restore(); return; } } q.fillStyle = "rgba(76,42,14,.17)"; q.beginPath(); q.ellipse(sx, sy, 6.5, 2.4, 0, 0, TAU); q.fill(); };
 
   /* ---- things that fly ---- */
-  FX.dust = (x, z, n, o = {}) => { n = Math.max(1, Math.round(n * lod())); for (let i = 0; i < n; i++) add({ k: "puff", x: x + rr(-1, 1) * (o.w || 16), z, h: o.h || 4, vx: (o.d || 0) * rr(40, 130) + rr(-1, 1) * (o.s || 34), vh: rr(8, 34) * (o.up || 1), life: rr(0.45, 0.95), sz: rr(16, 30) * (o.k || 1), i: (R() * 3) | 0, fl: R() < 0.5 ? -1 : 1 }); if (rain) for (let i = 0; i < n; i++) add({ k: "drop", c: "#a9bcc4", x, z, h: 3, vx: rr(-90, 90), vh: rr(60, 170), life: 0.5, sz: 1.5, g: 620 }); };
+  FX.dust = (x, z, n, o = {}) => { haze = Math.min(1, haze + n * 0.006); n = Math.max(1, Math.round(n * lod())); for (let i = 0; i < n; i++) add({ k: "puff", x: x + rr(-1, 1) * (o.w || 16), z, h: o.h || 4, vx: (o.d || 0) * rr(40, 130) + rr(-1, 1) * (o.s || 34), vh: rr(8, 34) * (o.up || 1), life: rr(0.45, 0.95), sz: rr(16, 30) * (o.k || 1), i: (R() * 3) | 0, fl: R() < 0.5 ? -1 : 1 }); if (rain) for (let i = 0; i < n; i++) add({ k: "drop", c: "#a9bcc4", x, z, h: 3, vx: rr(-90, 90), vh: rr(60, 170), life: 0.5, sz: 1.5, g: 620 }); };
   const drops = (x, z, h, n, dir, spread, sp) => { for (let i = 0; i < n; i++) { const a = dir + rr(-1, 1) * spread, v = sp * rr(0.35, 1.15); add({ k: "drop", b: 1, c: R() < 0.7 ? "#8f1c11" : "#b32a18", x, z: z + rr(-3, 3), vz: rr(-46, 40), h, vx: Math.cos(a) * v, vh: -Math.sin(a) * v, life: 1.2, sz: R() < 0.25 ? rr(3, 4.6) : rr(1.4, 2.8), g: 760 }); } };
   FX.sparks = (x, z, h, n, dir, spread, sp, hot) => { n = Math.round(n * lod()); for (let i = 0; i < n; i++) { const a = dir + rr(-1, 1) * spread, v = sp * rr(0.35, 1.1); add({ k: "spark", x, z, h, vx: Math.cos(a) * v, vh: -Math.sin(a) * v, life: rr(0.16, 0.42), sz: rr(1, 2.2), g: 720, hot: hot || R() < 0.4 }); } };
   FX.chips = (x, z, h, n, d, col) => { n = Math.round(n * lod()); for (let i = 0; i < n; i++) add({ k: "chip", c: col[(R() * col.length) | 0], x, z, h, vx: d * rr(30, 190) + rr(-40, 40), vh: rr(40, 210), life: rr(0.6, 1.1), sz: rr(2.4, 5), g: 780, a: rr(0, 6), va: rr(-16, 16) }); };
@@ -59,7 +75,10 @@
       add({ k: "mist", x: x + f * 8, z, h, vx: f * (30 + pow * 60), vh: 12, life: 0.2 + pow * 0.16, sz: 14 + pow * 24 });
     } else if (!blunt) FX.dust(x, z, 1 + pow * 3, { h, d: f * 0.5, k: 0.55, up: 0.4 });
     if (e.metal) { FX.sparks(x, z, h, 6 + pow * 8, dir + Math.PI, 1, 300 + pow * 160); FX.light(x, z, h, 46 + pow * 30, 0.12); }
-    if (pow > 0.62) FX.dust(e.d.x, z, 3 + pow * 3, { d: f, w: 20 });
+    if (pow > 0.4) FX.light(x, z, h, 34 + pow * 52, 0.1);
+    if (pow > 0.5) { FX.dust(e.d.x, z, 3 + pow * 4, { d: f, w: 20 }); FX.scuff(e.d.x - f * 6, e.d.z, f, 14 + pow * 34); }
+    /* a full swing keeps going, and the point throws up sand */
+    if (sw && sw[0] > 0.8 && pow > 0.3) FX.dust(x + f * 26, z, 3, { h: 2, d: f * 0.7, k: 0.7, up: 1.5 });
   };
   /* shield up: wood and bronze take it. A dull arc on the shield's side */
   FX.block = (e, x, h, f, big) => { const wood = /scutum|parmula/.test(e.d.spec && e.d.spec.off); add({ k: "ward", x, z: e.d.z + 2, h, vx: 0, vh: 0, life: 0.2, sz: big ? 46 : 36, a: f > 0 ? Math.PI : 0 }); FX.sparks(x, e.d.z, h, big ? 9 : 5, f > 0 ? Math.PI : 0, 0.9, big ? 300 : 210); if (wood) FX.chips(x, e.d.z, h, big ? 6 : 2, -f, ["#b98a52", "#8a6236", "#d9b27a"]); if (big) FX.dust(e.d.x, e.d.z, 4, { d: f }); };
@@ -76,11 +95,11 @@
     let n = 0; for (const p of list) {
       p.t += dt; if (p.t >= p.life) continue; if (p.vx || p.vh) { p.x += p.vx * dt; p.h += p.vh * dt; if (p.vz) p.z += p.vz * dt; } if (p.g) p.vh -= p.g * dt; if (p.va) p.a += p.va * dt;
       if (p.k === "puff" || p.k === "mist") { const q = Math.pow(0.05, dt); p.vx *= q; p.vh *= q; }
-      if (p.h <= 0 && (p.g || p.k === "petal")) { if (p.b) { splat(p.x, p.z, p.sz * rr(1, 1.9)); continue; } if (p.k === "drop") continue; p.h = 0; if (p.k === "petal") { p.vx = p.vh = 0; } else if (p.vh < -90) { p.vh *= -0.32; p.vx *= 0.5; } else { p.vh = p.vx = p.va = p.g = 0; } }
+      if (p.h <= 0 && (p.g || p.k === "petal")) { if (p.b) { splat(p.x, p.z, p.sz * rr(1, 1.9), p.vx); continue; } if (p.k === "drop") continue; p.h = 0; if (p.k === "petal") { p.vx = p.vh = 0; } else if (p.vh < -90) { p.vh *= -0.32; p.vx *= 0.5; } else { p.vh = p.vx = p.va = p.g = 0; } }
       list[n++] = p;
     } list.length = n;
     /* fresh sand blows over old marks */
-    if ((healT += dt) > 2.5) { healT = 0; L.gx.save(); L.gx.globalAlpha = stains > 90 ? 0.14 : 0.055; L.gx.drawImage(clean, 0, 0, 1900, 300); L.gx.restore(); stains = Math.floor(stains * 0.7); }
+    haze *= Math.pow(0.93, dt); if ((healT += dt) > 2.5) { healT = 0; for (const [k, v] of wetAt) if (v < 3) wetAt.delete(k); else wetAt.set(k, v - 2.5); L.gx.save(); L.gx.globalAlpha = stains > 90 ? 0.14 : 0.055; L.gx.drawImage(clean, 0, 0, 1900, 300); L.gx.restore(); stains = Math.floor(stains * 0.7); }
   };
 
   /* back: before the fighters (waves, dust behind them). front: after them */
@@ -107,6 +126,8 @@ case "gout": { const g = 1 - q, k = (0.45 + U.outQ(Math.min(1, g * 2.2)) * 0.65)
       }
     }
     c.globalAlpha = 1; if (!front) return;
+    /* a hard fight hangs in the air for a while */
+    if (haze > 0.06 && !rain && !GL.Fight.low) { c.globalAlpha = haze * (night ? 0.16 : 0.3); c.drawImage(FX.veil, -400, V.GY0 - 60, 3200, 210); c.globalAlpha = 1; }
     if (hot) { c.lineCap = "round"; for (const h of [0, 1]) { c.strokeStyle = h ? "#fff6cc" : "#ffab3a"; c.lineWidth = h ? 1.7 : 2.3; c.beginPath(); for (const p of list) if (p.k === "spark" && !!p.hot === !!h) { const x = V.wx(p.x, p.z), y = V.gy(p.z) - p.h, q = 0.016 + 0.02 * (1 - p.t / p.life); c.moveTo(x, y); c.lineTo(x - p.vx * q, y + p.vh * q); } c.stroke(); } }
     /* steel lights up whoever is standing near it */
     let g = 0; for (const p of list) if (p.k === "light") { if (!g) { c.save(); c.globalCompositeOperation = "lighter"; g = 1; } const q = 1 - p.t / p.life, r = p.sz * (0.8 + q * 0.5) * (night ? 1.5 : 1); c.globalAlpha = q * (night ? 0.75 : 0.5); c.drawImage(FX.soft.light, V.wx(p.x, p.z) - r, V.gy(p.z) - p.h - r, r * 2, r * 2); } if (g) c.restore();

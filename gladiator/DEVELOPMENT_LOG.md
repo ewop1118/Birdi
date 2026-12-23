@@ -2,6 +2,49 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Round of the empire
+
+### Done
+
+Blood and combat
+- Stains on the sand are painted textures that soak in, dry from red to brown and stay for the whole bout. Sandals carry them away as footprints.
+- Blood on people multiplies with the skin, cloth or metal below it, runs, dries, and soaks down through a tunic. Bruises come up one after the other as health falls. On slow devices a cheaper version is drawn.
+- Solid hits throw a short warm light and heel dust. A long fight leaves dust hanging in the air.
+- Six famous pairs to fight two against two, whose moves answer each other.
+
+After freedom
+- Eight stages, from the cells to the name over the gate (School, Climb). Each one opens something.
+- Fighters have a past, quirks, a wish, popularity, a bout record and, if they are free, a written contract that runs out.
+- Seven courses with three grades each. They take days, and depend on the trainer, the yard, morale and injuries.
+- A market: haggling, a live auction hall against owners with their own money and manners, written limits, transfers both ways, price trends and a list of finished deals.
+- Your own arenas: five kinds of improvement that all show in the picture, ticket prices, announcers, five kinds of show, your own fighters on the bill, a forecast, and tournaments of eight.
+- Bookmakers, with game money only: prices that follow fame and old results, bouts you can go and watch, and a record of what you won and lost.
+- Rival schools buy, train, court your people and take challenges for a stake.
+- The money page: everything you own, twelve market weeks in a chart, totals by kind, and every payment with a filter.
+- 18 new events and 11 achievements. The school yard fills with staff, visitors, guards and flags as you climb, and people on a course practice at the posts.
+
+Fixed
+- The crupellarius, the bridge and the six-person battle from the last list (see below for what is left).
+
+### Known problems
+
+- Battle in Troops still runs at about 21 frames a second in a test browser without a graphics chip, the same as before this round. Not measured on a real Chromebook or iPad.
+- The test careers never reached stages seven and eight in 480 days, because the test player buys one school and one arena. The pace of the last two stages has only been worked out on paper.
+- An arena finished in every way earns several thousand a week, so money stops being a worry late in the game.
+- Tournaments in your arena are settled at once and shown as a bracket. You cannot watch the single bouts yet.
+- Sound levels are measured, not judged by ear. Nothing has been run in real Safari.
+
+### Next, in this order
+
+1. Play stages five to eight by hand and adjust what they ask for (`GL.STAGES` in `js/data/empire.js`, `E.steps` in `js/sim/empire.js`).
+2. Give a rich owner something to spend on: a third yard, a rival who tries to buy your arena.
+3. Watch the final of your own tournament.
+4. Play a troop battle on a real iPad and a Chromebook.
+
+### How it was checked
+
+`node gladiator/tests/sim.test.js` (27 checks, six careers that now use every new system), random tapping as slave and free on four screen shapes, touch bouts on four shapes, saves from an older version, the wardrobe, and frame rate against the live version.
+
 ## Round of the signature moves
 
 ### Done

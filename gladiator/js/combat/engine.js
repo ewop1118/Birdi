@@ -55,7 +55,7 @@
   E.create = (cfg) => {
     const g = {
       cfg, t: 0, rnd: U.make(cfg.seed || 1), list: [], shots: [], ev: [], over: false, winner: null, stop: 0, slow: 0, W: cfg.W || E.W, D: E.D,
-      excite: 0.25, cond: cfg.cond || "", sun: (cfg.seed || 1) % 2 ? 1 : -1, gustT: 5, gust: 0, wish: null, wishT: 9, wishes: 0, ring: cfg.ring ? [(cfg.W || E.W) / 2 - cfg.ring, (cfg.W || E.W) / 2 + cfg.ring] : null, waves: (cfg.waves || []).slice(), wave: 1, limit: cfg.limit || 240, started: false, intro: cfg.intro || 0,
+      excite: 0.25, cond: cfg.cond || "", sun: (cfg.seed || 1) % 2 ? 1 : -1, gustT: 5, gust: 0, wish: null, wishT: 9, wishes: 0, ring: cfg.ring ? [(cfg.W || E.W) / 2 - cfg.ring, (cfg.W || E.W) / 2 + cfg.ring] : null, waves: (cfg.waves || []).slice(), wave: 1, limit: cfg.limit || 240, duo: cfg.duo || 0, started: false, intro: cfg.intro || 0,
     };
     cfg.fighters.forEach((s) => E.add(g, s));
     return g;
@@ -158,7 +158,7 @@
   }
   function tryAct(g, c, b, want) {
     const s = c.st, set = s.twin ? M.twin : M[s.mv];
-    if (b === "sig") { if (!c.sig || c.sigCd > 0 || c.stam < 14) return true; const t = c.tgt; if (t) c.face = t.x >= c.x ? 1 : -1; c.sigCd = c.sig.cd * (0.85 + g.rnd() * 0.4); spend(c, 12); c.seq = c.sig.seq; c.seqI = 0; begin(g, c, c.seq[0], true); c.mv.w *= 1.15; c.kindMove = "special"; ev(g, "sign", { c, s: c.sig }); return true; }
+    if (b === "sig") { if (!c.sig || c.sigCd > 0 || c.stam < 14) return true; const t = c.tgt; if (t) c.face = t.x >= c.x ? 1 : -1; c.sigCd = c.sig.cd * (0.85 + g.rnd() * 0.4); spend(c, 12); c.seq = c.sig.seq; c.seqI = 0; begin(g, c, c.seq[0], true); c.mv.w *= 1.15; c.kindMove = "special"; ev(g, "sign", { c, s: c.sig }); if (g.duo) g.list.forEach((x) => { if (x !== c && x.team === c.team && x.sig && alive(x) && !x.cued) { x.sigCd = Math.min(x.sigCd, 1); x.cued = 1; ev(g, "cue", { c: x }); } }); c.cued = 0; return true; }
     const face = () => { const t = c.tgt; if (t) c.face = t.x >= c.x ? 1 : -1; };
     if (b === "light" || b === "heavy" || b === "dash") {
       const t = c.tgt, gap = t ? Math.abs(t.x - c.x) : 0, isH = b === "heavy", i = c.comboT > 0 && !isH ? c.combo % set.light.length : 0, fin = isH && c.comboT > 0 && c.combo >= 2 && !c.beast;
@@ -382,7 +382,7 @@
       /* badly hurt, a hard fighter finds one last breath */
       if (c.ctrl === "ai" && !c.wind && !c.beast && c.hp < s.maxHp * 0.3 && s.lvl >= 6) { c.wind = 1; if ((c.src && c.src.famous) || g.rnd() < 0.45) { c.stam = c.capSt = Math.max(c.capSt, s.maxSt * 0.85); GL.AI.plan(g, c, "last"); ev(g, "wind", { c }); } }
       c.kx *= Math.pow(0.002, dt);
-      if (g.ring) { /* on the bridge your own feet stop at the edge. Somebody else's shield does not care */ const [l, h] = g.ring, nx = c.x + c.vx * dt; c.x = (c.vx < 0 ? Math.max(Math.min(c.x, l + 16), nx) : Math.min(Math.max(c.x, h - 16), nx)) + c.kx * 1.35 * dt; c.z = clamp(c.z + c.vz * dt, 58, 152); if ((c.x < l - 4 || c.x > h + 4) && !c.teeter && c.hp > c.st.maxHp * 0.3 && alive(c)) { /* once, with strength left, you catch yourself on the last plank */ c.teeter = 1; c.x = c.x < l ? l + 4 : h - 4; c.kx = 0; c.vx = 0; c.mv = c.seq = null; c.state = "stagger"; c.t = 0; c.dur = 0.55; c.why = "edge"; c.safe = 0.9; ev(g, "teeter", { c }); } if (c.x < l - 4 || c.x > h + 4) { c.state = "down"; c.t = 0; c.out = c.x < l ? -1 : 1; c.guard = 0; c.mv = c.seq = null; c.vx = c.vz = c.kx = 0; c.by = c.tgt; ev(g, "ringout", { c, by: c.tgt }); if (c.tgt) favor(g, c.tgt, 16); g.slow = Math.max(g.slow, 0.6); continue; } } else { c.x += (c.vx + c.kx) * dt; c.z += c.vz * dt; }
+      if (g.ring) { /* on the bridge your own feet stop at the edge. Somebody else's shield does not care */ const [l, h] = g.ring, nx = c.x + c.vx * dt; c.x = (c.vx < 0 ? Math.max(Math.min(c.x, l + 16), nx) : Math.min(Math.max(c.x, h - 16), nx)) + c.kx * 1.12 * dt; c.z = clamp(c.z + c.vz * dt, 58, 152); if ((c.x < l - 4 || c.x > h + 4) && !c.teeter && c.hp > c.st.maxHp * 0.3 && alive(c)) { /* once, with strength left, you catch yourself on the last plank */ c.teeter = 1; c.x = c.x < l ? l + 4 : h - 4; c.kx = 0; c.vx = 0; c.mv = c.seq = null; c.state = "stagger"; c.t = 0; c.dur = 0.55; c.why = "edge"; c.safe = 0.9; ev(g, "teeter", { c }); } if (c.x < l - 4 || c.x > h + 4) { c.state = "down"; c.t = 0; c.out = c.x < l ? -1 : 1; c.guard = 0; c.mv = c.seq = null; c.vx = c.vz = c.kx = 0; c.by = c.tgt; ev(g, "ringout", { c, by: c.tgt }); if (c.tgt) favor(g, c.tgt, 16); g.slow = Math.max(g.slow, 0.6); continue; } } else { c.x += (c.vx + c.kx) * dt; c.z += c.vz * dt; }
       c.walk += (c.vx * c.face + Math.abs(c.vz)) * dt;
       c.x = clamp(c.x, 50, g.W - 50); c.z = clamp(c.z, 10, g.D - 10);
     }

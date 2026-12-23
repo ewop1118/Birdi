@@ -130,7 +130,7 @@
       if ((c.x < 110 && dir > 0) || (c.x > g.W - 110 && dir < 0)) { w.mx = 0; w.mz = c.z > g.D / 2 ? -1 : 1; if (ad < 90 && c.stam > 26 && rnd() < dt * 2) { w.press = "dodge"; w.mx = dir; } }
     }
     /* the edge of the bridge */
-    if (g.ring) { const l = c.x - g.ring[0], h = g.ring[1] - c.x, near = Math.min(l, h), out = l < h ? -1 : 1; if (near < 70 && w.mx * out > 0) { w.mx = 0; w.mz = a.strafe; } if (near < 55 && dir === -out && ad < 110 && c.stam > 24 && c.state === "idle" && rnd() < dt * (0.6 + p.skill * 2)) { w.press = "dodge"; w.mx = -out; w.mz = 0.4 * a.strafe; w.block = 0; } if (h + l > 0 && Math.min(t.x - g.ring[0], g.ring[1] - t.x) < 70 && ad < 78 && !S.net && a.cd <= 0.2 && rnd() < dt * (1 + p.skill * 2.5)) { w.press = "bash"; w.block = 0; } }
+    if (g.ring) { const l = c.x - g.ring[0], h = g.ring[1] - c.x, near = Math.min(l, h), out = l < h ? -1 : 1; if (near < 70 && w.mx * out > 0) { w.mx = 0; w.mz = a.strafe; } if (near < 55 && dir === -out && ad < 110 && c.stam > 24 && c.state === "idle" && rnd() < dt * (0.6 + p.skill * 2)) { w.press = "dodge"; w.mx = -out; w.mz = 0.4 * a.strafe; w.block = 0; } if (h + l > 0 && Math.min(t.x - g.ring[0], g.ring[1] - t.x) < 70 && ad < 78 && !S.net && a.cd <= 0.2 && rnd() < dt * (0.5 + p.skill * 1.3)) { w.press = "bash"; w.block = 0; } }
     /* walk up behind the shield */
     if (S.block > 0.6 && diff > 0 && ad < t.st.reach + 50 && a.cd > 0.2 && rnd() < p.guard) w.block = 1;
     return w;

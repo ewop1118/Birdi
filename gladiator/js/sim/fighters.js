@@ -88,7 +88,7 @@
   GL.isMine = (id) => id === "me" || GL.G.schools.some((s) => s.roster.includes(id));
   GL.bond = (a, b, v) => { [[a, b], [b, a]].forEach(([x, y]) => { x.bonds[y.id] = U.clamp((x.bonds[y.id] || 0) + v, -100, 100); if (!x.bonds[y.id]) delete x.bonds[y.id]; }); };
   GL.price = (f) => Math.round((260 + Math.pow(f.lvl, 1.55) * 95 + A.reduce((n, k) => n + (f.pot[k] - 1) * 260, 0)) * (f.age > 33 ? 0.6 : 1) * (1 + Math.max(0, f.elo - 1100) / 1400) / 10) * 10;
-  GL.wage = (f) => (f.status === "slave" ? 0 : Math.round(12 + f.lvl * 5));
+  GL.wage = (f) => (f.status === "slave" ? 0 : f.con ? f.con.w : Math.round(12 + f.lvl * 5));
   GL.kill = (f, how) => {
     const G = GL.G; if (f.dead || f.id === "me") return; f.dead = G.day;
     G.dead.unshift({ name: GL.fname(f), cls: f.cls, w: f.w, l: f.l, d: G.day, how, house: f.house, mine: GL.isMine(f.id) }); if (G.dead.length > 60) G.dead.pop();

@@ -28,23 +28,24 @@
     const staff = []; for (let i = 0; i < 5; i++) staff.push(S.staffer(R.pick(Object.keys(GL.STAFF))));
     return (G.market[city] = { d: G.day, people: ids, staff });
   };
-  S.fee = (f) => Math.round((f.status === "slave" ? GL.price(f) : GL.price(f) * 0.45) * (1 + GL.dom("buy")) / 10) * 10;
-  S.recruit = (id, how) => {
-    const G = GL.G, s = GL.school(), f = G.fighters[id], c = S.fee(f);
+  S.fee = (f) => Math.round((GL.Market ? GL.Market.ix(f.cls) : 1) * (f.status === "slave" ? GL.price(f) : GL.price(f) * 0.45) * (1 + GL.dom("buy")) / 10) * 10;
+  S.recruit = (id, how, price) => {
+    const G = GL.G, s = GL.school(), f = G.fighters[id], c = price ?? (f ? S.fee(f) : 0);
     if (!s || !f) return "You have no school."; if (s.roster.length >= S.cap(s)) return "Your quarters are full."; if (G.money < c) return "You cannot afford it.";
     GL.pay(-c, (f.status === "slave" ? "Bought the contract of " : "Signing fee: ") + f.name, "recruit");
     const m = G.market[G.city]; if (m) m.people = m.people.filter((x) => x !== id);
     f.house = s.id; f.joined = G.day; s.roster.push(id); delete f.forHire; delete f.temp;
     if (how === "free") { f.status = "free"; f.loyalty = 68; f.morale = 78; G.human = Math.min(100, G.human + 5); G.st.freed++; GL.hist(f, "Bought off the platform in " + GL.CITIES[G.city].name + " and freed the same hour. Chose to stay."); }
     else { f.loyalty = f.status === "slave" ? 22 : 42; f.morale = f.status === "slave" ? 38 : 60; GL.hist(f, f.status === "slave" ? "Sold at " + GL.CITIES[G.city].name + " to " + s.name + "." : "Swore the oath at " + s.name + "."); }
+    f.won = 0; f.earn = 0; if (GL.Empire) { GL.Empire.sign(f); GL.Market.log(f, null, s.id, c, how === "free" ? "freed" : f.status === "slave" ? "bought" : "signed"); }
     return null;
   };
   S.manumit = (f) => { const G = GL.G; if (f.status !== "slave") return; f.status = "free"; f.loyalty = U.clamp(f.loyalty + 38, 0, 100); f.morale = U.clamp(f.morale + 25, 0, 100); G.human = Math.min(100, G.human + 5); G.st.freed++; GL.hist(f, "Given freedom by you."); GL.crew().forEach((x) => { if (x !== f) { x.loyalty = U.clamp(x.loyalty + 4, 0, 100); } }); GL.news(f.name + " has been freed by " + G.me.name + ".", "school"); };
-  S.release = (f, sell) => {
+  S.release = (f, sell, to, price) => {
     const G = GL.G, s = G.schools.find((q) => q.roster.includes(f.id)); s.roster = s.roster.filter((x) => x !== f.id);
     G.booked = G.booked.filter((m) => m.who !== f.id && m.ally !== f.id);
     Object.keys(f.gear).forEach((k) => { if (f.gear[k] && f.gear[k].mine) { G.inv.push(f.gear[k]); f.gear[k] = null; } });
-    if (sell) { const h = R.pick(G.houses), v = Math.round(GL.price(f) * 0.6 / 10) * 10; GL.pay(v, "Contract of " + f.name + " sold to " + GL.houseDef(h.id).name, "recruit"); f.house = h.id; h.roster.push(f.id); f.gear = { ...GL.gearFor(f.cls, f.lvl) }; G.human = Math.max(-100, G.human - 4); GL.crew().forEach((x) => { x.loyalty = U.clamp(x.loyalty - 5, 0, 100); }); G.nem[f.id] = 2; GL.hist(f, "Sold to " + GL.houseDef(h.id).name + "."); return v; }
+    if (sell) { const h = to ? GL.house(to) : R.pick(G.houses), v = price ?? Math.round(GL.price(f) * 0.6 / 10) * 10; ["reg", "was", "cur", "con", "want", "mentor", "sale"].forEach((k) => delete f[k]); GL.pay(v, "Contract of " + f.name + " sold to " + GL.houseDef(h.id).name, "recruit"); f.house = h.id; h.roster.push(f.id); f.gear = { ...GL.gearFor(f.cls, f.lvl) }; G.human = Math.max(-100, G.human - 4); GL.crew().forEach((x) => { x.loyalty = U.clamp(x.loyalty - 5, 0, 100); }); G.nem[f.id] = 2; GL.hist(f, "Sold to " + GL.houseDef(h.id).name + "."); return v; }
     G.human = Math.min(100, G.human + 1); delete G.fighters[f.id]; return 0;
   };
   S.train = (s, f) => {
@@ -62,12 +63,14 @@
   S.day = (s) => {
     const G = GL.G, med = S.has(s, "medicus"), cook = S.has(s, "cook");
     const heal = 1 + s.fac.clinic * 0.2 + (med ? 0.2 + med.skill * 0.12 : 0) + GL.dom("mend"), rec = 9 + s.fac.kitchen * 3 + s.fac.baths * 4 + (cook ? 2 + cook.skill : 0);
-    const moodBase = 48 + s.fac.cells * 2 + s.fac.kitchen * 2 + s.fac.baths * 3 + (cook ? 2 + cook.skill * 2 : 0) + GL.dom("morale") + G.human * 0.1 + (GL.Hall ? GL.Hall.lift(s) : 0);
+    const moodBase = 48 + s.fac.cells * 2 + s.fac.kitchen * 2 + s.fac.baths * 3 + (cook ? 2 + cook.skill * 2 : 0) + GL.dom("morale") + G.human * 0.1 + (GL.Hall ? GL.Hall.lift(s) : 0), man = S.has(s, "manager");
     s.roster.forEach((id) => {
       const f = G.fighters[id]; if (!f) return;
       GL.healDay(f, heal).forEach((i) => GL.hist(f, "Recovered from " + i.name.toLowerCase() + "."));
       f.cond = U.clamp(f.cond + rec, 0, 100);
-      S.train(s, f);
+      /* the steward sends the worn out to bed, and gets them up again */
+      if (man && f.cond < 38 && f.reg !== "rest") { f.was = f.reg; f.reg = "rest"; } else if (man && f.was && f.cond > 82) { f.reg = f.was; delete f.was; }
+      S.train(s, f); if (GL.Empire) GL.Empire.study(s, f);
       let tgt = moodBase + f.traits.reduce((n, t) => n + (GL.TRAITS[t].mood || 0), 0) + (f.status === "slave" ? -10 : f.status === "free" ? 8 : 0) + (f.reg === "rest" ? 4 : 0) - f.inj.length * 5;
       const bs = Object.keys(f.bonds).filter((x) => s.roster.includes(x)).map((x) => f.bonds[x]); tgt += U.clamp(bs.reduce((a, b) => a + b, 0) * 0.08, -12, 12);
       if (G.day - (f.lastFight || f.joined) > 30) tgt -= 6;
@@ -94,7 +97,7 @@
     if (n < -60 && !S.has(s, "guard") && R.chance(0.25)) { GL.injure(b, "head", 1); GL.news(a.name + " and " + b.name + " came to blows. " + b.name + " is hurt.", "school"); }
   };
   S.bill = (s) => {
-    const G = GL.G, up = 1 + GL.dom("upkeep") - GL.buff("tax"), fs = s.roster.map((x) => G.fighters[x]);
+    const G = GL.G, up = 1 + GL.dom("upkeep") - GL.buff("tax") - (S.has(s, "manager") ? 0.03 + S.has(s, "manager").skill * 0.03 : 0), fs = s.roster.map((x) => G.fighters[x]);
     return { food: Math.round(fs.length * 11 * up), wages: Math.round(fs.reduce((n, f) => n + GL.wage(f), 0) * up), staff: Math.round(s.staff.reduce((n, x) => n + x.wage, 0) * up), house: Math.round((30 + Object.values(s.fac).reduce((a, b) => a + b, 0) * 7) * up) };
   };
   S.week = () => {
@@ -107,7 +110,7 @@
     });
     if (G.spons) { const v = Math.round(G.spons.pay * (1 + GL.dom("spons") + G.schools.reduce((n, s) => Math.max(n, s.fac.hall), 0) * 0.12)); GL.pay(v, "Sponsor: " + G.spons.name, "sponsor"); if (--G.spons.weeks <= 0) { GL.news("Your agreement with " + G.spons.name + " has ended."); G.spons = null; } }
     if (GL.buff("grain")) GL.pay(260, "Grain contract", "deals");
-    G.arenas.forEach((c) => { const v = Math.round(GL.CITIES[c].tier * 150 * R.f(0.7, 1.3)); GL.pay(v, "Arena rent, " + GL.CITIES[c].name, "arena-own"); });
+    G.arenas.forEach((c) => GL.Empire.night(c));
     if (G.money < 0) {
       G.debt = (G.debt || 0) + 1; GL.crew().forEach((f) => { f.morale = U.clamp(f.morale - 10, 0, 100); f.loyalty = U.clamp(f.loyalty - 6, 0, 100); });
       GL.toast("You cannot meet your bills. Morale is falling.", "bad");
@@ -132,7 +135,7 @@
     notice: { name: "Publicity", opt: [["Word of mouth", 0], ["Painted walls", 1], ["Heralds in every town", 2]] }, entry: { name: "Entry", opt: [["Free to all", 0], ["Fair price", 1], ["Dear", 2]] },
   };
   S.munCost = (c, m) => { const T = GL.CITIES[c].tier, own = GL.G.arenas.includes(c); return Math.round((own ? 0 : 500 * T) + m.pairs * (150 + m.stars * 260) * (0.7 + T * 0.3) + [0, 700, 1900][m.beasts] + [0, 450, 1500][m.show] * (0.7 + T * 0.2) + [0, 200, 650][m.notice]); };
-  S.munPlan = (c, m) => { const G = GL.G, T = GL.CITIES[c].tier, q = m.pairs * 0.5 + m.stars * 2.2 + m.beasts * 1.7 + m.show * 1.6 + (m.main ? 1.5 + (GL.F(m.main)?.elo || 1000) / 900 : 0); const pull = U.clamp(0.24 + q * 0.055 + m.notice * 0.11 + Math.min(0.2, G.fame / 3000) - m.entry * 0.1, 0.1, 1); const seats = [0, 5000, 12000, 18000, 24000, 50000][T]; return { q, crowd: Math.round(seats * pull / 100) * 100, seats, take: Math.round(seats * pull * [0, 0.26, 0.42][m.entry]) }; };
+  S.munPlan = (c, m) => { const G = GL.G, T = GL.CITIES[c].tier, ven = GL.Empire && G.arenas.includes(c) ? GL.Empire.ven(c) : null, q = m.pairs * 0.5 + m.stars * 2.2 + m.beasts * 1.7 + m.show * 1.6 + (m.main ? 1.5 + (GL.F(m.main)?.elo || 1000) / 900 : 0); const pull = U.clamp(0.24 + q * 0.055 + m.notice * 0.11 + Math.min(0.2, G.fame / 3000) - m.entry * 0.1 + (ven ? ven.rep / 900 : 0) + ((G.stage || 0) >= 7 ? 0.12 : 0), 0.1, 1); const seats = Math.round(GL.SEATS[T] * (1 + (ven ? ven.seat * 0.25 : 0))); return { q, crowd: Math.round(seats * pull / 100) * 100, seats, take: Math.round(seats * pull * [0, 0.26, 0.42][m.entry]) }; };
   S.munRun = () => {
     const G = GL.G, m = G.munus, p = S.munPlan(m.city, m), luck = R.f(0.85, 1.15), T = GL.CITIES[m.city].tier; G.munus = null; G.st.munera++;
     const take = Math.round(p.take * luck * (1 + GL.dom("gate"))); if (take) GL.pay(take, "Gate at your games, " + GL.CITIES[m.city].name, "arena-own");
@@ -144,5 +147,5 @@
     return S2;
   };
   const B = (f, m, foes) => { const G = GL.G, x = { id: GL.newId("m"), type: "duel", city: m.city, tier: GL.CITIES[m.city].tier, day: G.day, for: f.id === "me" ? "me" : "school", lvl: f.lvl, lethal: 0, foes, who: f.id, purse: 0, name: "Main bout of your games" }; x.purse = Math.round(GL.Bouts.TPAY[x.tier] * 0.4); return x; };
-  S.arenaCost = (c) => GL.CITIES[c].tier * GL.CITIES[c].tier * 4500 + 9000;
+  S.arenaCost = (c) => { const d = GL.G.arDeal, k = d && d.c === c && d.until >= GL.G.day ? 0.7 : 1; return Math.round((GL.CITIES[c].tier * GL.CITIES[c].tier * 4500 + 9000) * k / 100) * 100; };
 })(globalThis.GL);

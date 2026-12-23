@@ -30,7 +30,10 @@
       if (GL.isMine(h.id)) return;
       if (GL.fit(h) && GL.power(h) / GL.power(me) < 1.3 && G.rep >= GL.CITIES[c].rep + 40 && R.chance(0.3)) G.offers.push(B.make(me, { type: "champion", city: c }));
     });
-    if (G.titles[G.city] === "me" && R.chance(0.25) && !G.offers.some((m) => m.type === "champion" && m.city === G.city)) { const f = B.findFoe(me, { k: 1.08, city: G.city }), m = B.make(me, { type: "rivalry", city: G.city, foe: f }); m.type = "champion"; m.foes = [f.id]; m.name = "Title defence: " + GL.CITIES[G.city].title; G.offers.push(m); }
+    /* the next famous pair, once you are good enough to be worth their evening */
+    const duo = me.lvl >= 6 && !G.offers.concat(G.booked).some((m) => m.type === "duo") && GL.DUOS.find((x) => !(G.duos || []).includes(x.id) && x.who.every((i) => { const q = G.fighters[i]; return q && !q.dead && GL.fit(q) && !GL.isMine(i); }));
+    if (duo && R.chance(0.22)) { const pw = duo.who.reduce((n, i) => n + GL.power(G.fighters[i]), 0) / 2 / GL.power(me); if (pw < 1.3) { const city = R.pick(cities.filter((c) => GL.CITIES[c].tier >= Math.min(3, Math.max(...cities.map((x) => GL.CITIES[x].tier))))); G.offers.unshift(B.make(me, { type: "duo", duo: duo.id, city, day: slave ? undefined : G.day + R.i(4, 7) + GL.travelDays(G.city, city) })); GL.toast(duo.name + " are looking for opponents. See Arena.", "quest"); } }
+    if (G.titles[G.city] === "me" && R.chance(0.25) && !G.offers.some((m) => m.type === "champion" && m.city === G.city)) { const f = B.findFoe(me, { k: 1.08, city: G.city }), m = B.make(me, { type: "rivalry", city: G.city, foe: f }); m.type = "champion"; m.foes = [f.id]; m.name = "Title defense: " + GL.CITIES[G.city].title; G.offers.push(m); }
     /* offers for your school */
     const crew = GL.crew().filter(GL.fit);
     if (crew.length) {
@@ -59,22 +62,22 @@
       const D = GL.houseDef(h.id), fs = h.roster.map((x) => G.fighters[x]).filter(Boolean);
       fs.forEach((f) => {
         for (let i = 0; i < 8; i++) GL.healDay(f, 1.1); f.cond = 100; f.age += 8 / 365;
-        if (f.lvl < f.cap) GL.addXp(f, 14 + D.str * 1.6);
+        if (f.lvl < f.cap) GL.addXp(f, (14 + D.str * 1.6) * (1 + (h.yard || 0) * 0.08));
         if (f.age > 38 && f.id !== "orcus" && R.chance(0.04)) { GL.news(f.name + " of " + D.name + " has retired" + (f.w > 15 ? " with the wooden sword." : "."), "arena"); h.roster = h.roster.filter((x) => x !== f.id); for (const c in G.titles) if (G.titles[c] === f.id) G.titles[c] = null; G.offers = G.offers.filter((m) => !(m.foes || []).includes(f.id)); G.booked.forEach((m) => { if (m.foes) m.foes = m.foes.map((x) => (x === f.id ? null : x)); }); delete G.fighters[f.id]; }
       });
       const size = 6 + Math.round(D.str / 5);
-      if (h.roster.length < size && h.money > 600) { const f = GL.houseRecruit(h, R.i(1, Math.max(2, Math.round(D.str * 0.7)))); h.money -= GL.price(f); if (f.lvl > 8) GL.news(D.name + " has signed " + GL.fname(f) + ", a " + GL.CLASSES[f.cls].name.toLowerCase() + ".", "arena"); }
+      if (h.roster.length < size && h.money > 600) { const f = GL.houseRecruit(h, R.i(1, Math.max(2, Math.round(D.str * 0.7)))); h.money -= GL.price(f); GL.Market.log(f, null, h.id, GL.price(f), "signed"); if (f.lvl > 8) GL.news(D.name + " has signed " + GL.fname(f) + ", a " + GL.CLASSES[f.cls].name.toLowerCase() + ".", "arena"); }
       h.money += 200 + h.rep * 6; h.rep = Math.max(5, h.rep * 0.985);
-      if (h.money > 60000 && R.chance(0.1)) { h.money -= 25000; h.rep += 12; GL.news(D.lan + " has rebuilt the training yard of " + D.name + ".", "town"); }
+      if (h.money > 14000 + (h.yard || 0) * 9000 && (h.yard || 0) < 5 && R.chance(0.12)) { h.yard = (h.yard || 0) + 1; h.money -= 5000 + h.yard * 3000; h.rep += 8; GL.news(D.lan + " has rebuilt the training yard of " + D.name + ".", "town"); }
     });
     /* bouts between houses */
-    const busy = new Set([...G.booked, ...G.offers].flatMap((m) => m.foes || [])), pool = R.shuffle(G.houses.flatMap((h) => h.roster).filter((x) => GL.F(x) && GL.fit(GL.F(x)) && !busy.has(x))); let big = null;
+    const busy = new Set([...[...G.booked, ...G.offers].flatMap((m) => m.foes || []), ...(G.bet ? G.bet.card : []).flatMap((b) => [b.a, b.b]), ...(G.auc ? G.auc.lots : []).map((l) => l.id)]), pool = R.shuffle(G.houses.flatMap((h) => h.roster).filter((x) => GL.F(x) && GL.fit(GL.F(x)) && !busy.has(x))); let big = null;
     for (let n = 0; n < 9 && pool.length > 3; n++) {
       const a = GL.F(pool.pop()), i = pool.map((x, j) => [Math.abs(GL.F(x).elo - a.elo) + (GL.F(x).house === a.house ? 900 : 0), j]).sort((p, q) => p[0] - q[0])[0][1], b = GL.F(pool.splice(i, 1)[0]);
       if (a.house === b.house) continue;
       const aw = a.id === "orcus" || (b.id !== "orcus" && R.chance(GL.odds(a, b))), w = aw ? a : b, l = aw ? b : a, hw = GL.house(w.house), hl = GL.house(l.house), city = R.pick(GL.CITY_IDS.filter((c) => !G.flags["lost_" + c]));
       GL.Bouts.elo(a, b, aw, 1); w.w++; l.l++; hw.rep += 3; hw.w++; hl.l++; hw.money += 900; hl.money += 250;
-      GL.addXp(w, 50); GL.injure(l, R.pick(["arm", "legs", "torso", "head"]), R.i(1, 2));
+      GL.addXp(w, 50); GL.Empire.rec(w, l, 1, city); GL.Empire.rec(l, w, 0, city); GL.injure(l, R.pick(["arm", "legs", "torso", "head"]), R.i(1, 2));
       if (!big || w.elo + l.elo > big[0]) big = [w.elo + l.elo, GL.fname(w) + " beat " + GL.fname(l) + " in " + GL.CITIES[city].name + "."];
       for (const c in G.titles) if (G.titles[c] === l.id && w.id !== "orcus" && R.chance(0.5)) { G.titles[c] = w.id; GL.news(GL.fname(w) + " has taken the title of " + GL.CITIES[c].title + " from " + l.name + ".", "title"); }
       if (!l.famous && !l.rival && l.lvl < 14 && R.chance(l.lvl < 5 ? 0.09 : 0.04)) { GL.kill(l, "against " + w.name); }
@@ -101,9 +104,9 @@
     me.morale = U.clamp(me.morale + (60 - me.morale) * 0.05, 0, 100);
     G.buffs = G.buffs.filter((b) => b.until > G.day);
     if (G.phase === "slave") ["ferox", "bato", "achillia"].forEach((id) => { const f = G.fighters[id]; if (f && f.house === "corvinus") f.cond = 100; });
-    G.schools.forEach(GL.School.day); GL.Deeds.day(stops); GL.Life.day(); W.crown();
+    G.schools.forEach(GL.School.day); GL.Deeds.day(stops); GL.Life.day(); W.crown(); GL.Empire.day(stops);
     if (G.travel && G.travel.arrive <= G.day) { G.city = G.travel.to; G.place = G.schools.some((s) => s.city === G.city) || G.city === "capua" ? "ludus" : "street"; const own = G.schools.findIndex((s) => s.city === G.city); if (own >= 0) G.cur = own; stops.push(["arrive", G.travel.to]); G.travel = null; }
-    if (G.day % 8 === 0) { W.houses(); GL.School.week(); for (const k in G.fac) G.fac[k] *= 0.985; if (G.schools.length) { G.schools.forEach((s) => GL.School.market(s.city)); GL.addInf(0.6 + G.arenas.length); } me.age += 8 / 365; stops.push(["week"]); }
+    if (G.day % 8 === 0) { W.houses(); GL.School.week(); GL.Empire.week(stops); for (const k in G.fac) G.fac[k] *= 0.985; if (G.schools.length) { G.schools.forEach((s) => GL.School.market(s.city)); GL.addInf(0.6 + G.arenas.length); } me.age += 8 / 365; stops.push(["week"]); }
     if (G.day % 4 === 0) W.refreshOffers(); else G.offers = G.offers.filter((m) => m.day > G.day);
     W.FEST.forEach((f) => { const d = U.date(G.day + 14); if (d.m === f.m && d.d === f.d && W.open().includes(f.c)) { const m = GL.Bouts.make(me, { type: "tourney", city: f.c, day: G.day + 14 }); m.name = f.n; m.purse = Math.round(m.purse * 1.3 / 10) * 10; G.offers.push(m); GL.news("Announced: " + f.n + " at " + GL.CITIES[f.c].name + ", a tournament of eight.", "title"); stops.push(["note", f.n + " announced at " + GL.CITIES[f.c].name + ": a tournament of eight."]); } });
     W.history(stops);
