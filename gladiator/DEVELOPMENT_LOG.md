@@ -2,6 +2,12 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Fix: buttons that did not answer
+
+- Seen on an iPad: the mercy buttons after a bout did nothing. With another finger on the glass, such as a thumb resting on the stick, the browser sends no click. `js/ui/core.js` now makes the click itself when a finger lifts from a button and none has come.
+- The mercy buttons ignore the first half second, so a thumb that is still striking does not decide.
+- WebKit, the engine of Safari, can be installed for tests from Ubuntu as `webkit2gtk-driver`. The title, a bout and the mercy buttons work there.
+
 ## Round of the year
 
 ### Done
