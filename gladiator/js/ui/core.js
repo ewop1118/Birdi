@@ -108,6 +108,17 @@
      and an action that fails gives the controls back instead of leaving the game waiting. */
   const FAST = new Set(["attr", "look", "nope", "sty", "cr"]); let tap = { a: "", t: 0 };
   ui.run = async (n, a, b) => { try { await GL.act[n](...a, b); } catch (e) { console.error(e); if (!GL.Fight.active()) { ui.busy = 0; ui.talking = 0; ui.drilling = 0; document.body.classList.remove("busy", "talking", "fighting"); $("#curtain").classList.remove("on"); if (ui.mode === "game" && GL.G) { GL.toast("That did not work. Nothing was lost; try again.", "bad"); GL.Flow.refresh(); } } } };
+  /* a finger that taps a button always presses it. The browser sends no click while another finger is on the glass, such as a thumb still resting on the stick, so if none has come a moment after the finger lifts, one is made here */
+  { const BTN = "button,[data-a],[data-m]", downs = new Map(); let made = null, seen = 0;
+    const under = (e) => { const x = e.target && e.target.closest ? e.target : null; return x && x.closest(BTN); };
+    addEventListener("pointerdown", (e) => { made = null; if (e.pointerType === "mouse") return; const b = under(e); if (b) downs.set(e.pointerId, { b, e, x: e.clientX, y: e.clientY }); }, true);
+    addEventListener("pointercancel", (e) => downs.delete(e.pointerId), true);
+    addEventListener("pointerup", (e) => {
+      const d = downs.get(e.pointerId); downs.delete(e.pointerId); /* some buttons answer the moment they are touched, and have had theirs */ if (!d || d.e.defaultPrevented || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 24) return; const t = performance.now(), x = e.clientX, y = e.clientY;
+      setTimeout(() => { if (seen >= t || !d.b.isConnected || d.b.disabled) return; made = { x, y, t: performance.now() }; d.b.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: globalThis, detail: 1, clientX: x, clientY: y })); }, 110);
+    }, true);
+    /* the real one came after all, and late: once is enough */
+    addEventListener("click", (e) => { if (!e.isTrusted) return; if (made && performance.now() - made.t < 800 && Math.hypot(e.clientX - made.x, e.clientY - made.y) < 24) { made = null; e.stopImmediatePropagation(); e.preventDefault(); return; } seen = performance.now(); }, true); }
   document.addEventListener("click", (ev) => { GL.Audio.start(); const b = ev.target.closest("[data-a]"); if (!b || b.disabled) return; const now = performance.now(), key = b.dataset.a, n = key.split(":")[0]; if (!FAST.has(n) && now - tap.t < (tap.a === key ? 380 : 90)) return; tap = { a: key, t: now }; if (b.dataset.no) return ui.no(b.dataset.no); if (GL.act[n]) { GL.Audio.play("click"); ui.run(n, key.split(":").slice(1), b); } else console.error("No action for " + key); });
   document.addEventListener("keydown", (ev) => {
     if (GL.Fight.active() || /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return; const m = ui.topModal();
