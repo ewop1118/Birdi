@@ -31,6 +31,10 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/data/voices.js`, `js/data/nooks.js`, `js/data/hearth.js`, `js/data/yard.js`: what everybody says. A voice for each of the 24 traits, 41 corners to look into, the wall, the dog, evenings by the fire, the song, the shelf and the trainers
 - `js/sim/life.js`, `js/sim/heart.js`, `js/ui/heart.js`: how all of that is used, remembered and shown. `js/render/habits.js`: how people stand when nobody is looking. `js/combat/chat.js`: words, heckles and banners during a fight. `js/render/trinkets.js`: keepsakes and small props
 - `js/data/people2.js`: a day for each kind of person, and what they say about it weeks later. `js/data/younger.js`: the story of the successor. `js/data/drivers.js`: rival drivers and horses
+- `js/data/pears.js`: the story of the rival driver, and the race at dawn. `js/data/town2.js`: the days of the townspeople
+- `js/data/pairs.js`: friends and enemies among your fighters. `js/data/dogs.js`: tricks, a favorite and trouble
+- `js/data/year.js`: seasons and feasts, drawn by `js/render/yeardress.js`. `js/data/corners.js`: corners and wall writing in the cities, drawn by `js/render/corners.js`
+- `js/render/trinkets.js`: a shape for every keepsake on the shelf
 - `js/sim/market.js`, `js/sim/empire.js`, `js/sim/affairs.js`: life as an owner. Prices, auctions and transfers; stages, contracts, courses, arenas, bets and rivals; and the events that go with them. Their screens are `js/ui/market.js` and `js/ui/business.js`, their data is `js/data/empire.js`
 - `js/sim/shows.js`, `js/ui/shows.js`: rival rings, arena staff, best of three, market days from your own box, retirement and the honors of the year. `js/data/days.js`: the small events of the early years
 - `js/sim/chains.js`, `js/ui/chains.js`, `js/data/chains.js`: the slave months. Four posts to win in the yard, the wagers of Corvus, the last bout before freedom, and more events. Also Last One Standing, and whole troop battles seen from your box
