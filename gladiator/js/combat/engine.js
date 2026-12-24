@@ -218,7 +218,7 @@
     d.hp -= dmg; d.stats.taken += dmg; if (a) a.stats.dealt += dmg; d.low = Math.min(d.low, d.hp / d.st.maxHp);
     d.idleT = 0;
     /* one of a pair is in trouble. The other sees it, and it depends on what is between them */
-    if (g.tie && d.team === 0 && a && !d.tied && d.hp < d.st.maxHp * 0.38 && d.hp > 0) { const p = g.list.slice(0, 2).find((q) => q !== d && q.team === 0 && alive(q)); if (p && g.list.indexOf(d) < 2) { d.tied = 1; if (g.tie > 0) { furor(p, 34); p.stam = Math.min(p.capSt, p.stam + 25); if (p.ctrl !== "human") { p.tgt = a; p.tgtT = 4; if (p.ai) p.ai.rage = 5; } } ev(g, g.tie > 0 ? "stand" : "shrug", { c: p, d }); } }
+    if (g.tie && d.team === 0 && a && !d.tied && d.hp < d.st.maxHp * 0.38 && d.hp > 0) { const p = g.list.slice(0, 2).find((q) => q !== d && q.team === 0 && alive(q)); if (p && g.list.indexOf(d) < 2) { d.tied = 1; if (g.tie > 0) { p.rally = g.t + 8; furor(p, 34); p.stam = Math.min(p.capSt, p.stam + 25); if (p.ctrl !== "human") { p.tgt = a; p.tgtT = 4; if (p.ai) p.ai.rage = 5; } } ev(g, g.tie > 0 ? "stand" : "shrug", { c: p, d }); } }
     if (g.cfg.touch) { if (a && !info.block) { a.touches = (a.touches || 0) + (info.heavy || info.crit ? 2 : 1); } if (d.hp < 1) d.hp = 1; }
     if (a && a.st.mods.drink && dmg > 0 && alive(a)) a.hp = Math.min(a.st.maxHp, a.hp + dmg * 0.1);
     if (d.hp <= 0 && d.st.mods.last && !d.lasted) { d.lasted = 1; d.hp = d.st.maxHp * 0.18; d.stam = Math.max(d.stam, d.capSt * 0.6); d.bleedT = 0; ev(g, "relic", { c: d, t: "Not yet", big: 1 }); favor(g, d, 12); g.slow = Math.max(g.slow, 0.5); if (a) a.kx -= a.face * 220; return; }
@@ -285,7 +285,7 @@
     if (a.rip > 0 && mv.k !== "bash") { dmg *= 1.35 + (s.mods.riposte || 0); a.rip = 0; info.rip = 1; if (s.tech.mirror) { kd = 1; poise += 99; } }
     if (s.mods.clock && mv.k !== "bash" && (a.clock = (a.clock || 0) + 1) % 5 === 0) { crit = true; ev(g, "relic", { c: a, t: "Five" }); }
     if (s.mods.opener && !a.opened && mv.k !== "bash") { a.opened = 1; dmg *= 1.6; ev(g, "relic", { c: a, t: "Ember" }); } if (s.mods.verdict && d.hp < d.st.maxHp * 0.3) dmg *= 1.35;
-    if (g.cond === "mist" && mv.dash) { dmg *= 1 + (d.prep ? 0.16 : 0.33); info.mist = 1; } if (g.cond === "wind" && g.gust && g.gust === a.face) dmg *= 1.12;
+    if (a.rally > g.t) dmg *= 1.22; if (g.cond === "mist" && mv.dash) { dmg *= 1 + (d.prep ? 0.16 : 0.33); info.mist = 1; } if (g.cond === "wind" && g.gust && g.gust === a.face) dmg *= 1.12;
     if (open) dmg *= 1.15;
     if (z === "head") dmg *= 1.25;
     if (crit) dmg *= s.critDmg;

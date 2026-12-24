@@ -116,8 +116,8 @@
   /* The engine setup for a match; extra for tournament rounds */
   B.config = (m, ctrl = "human", o = {}) => {
     const G = GL.G, f = GL.F(m.who || "me"), T = B.TYPES[m.type], d = GL.DIFF[G.diff], list = [];
-    const tie = B.tie(m); B.sky(m); list.push({ f, team: 0, ctrl, hpFrac: o.hp ?? 1, furor: 0, prep: m.prep ? 1 : 0 });
-    if (m.ally && GL.F(m.ally)) list.push({ f: GL.F(m.ally), team: 0, edge: tie * 0.08, prep: m.prep ? 1 : 0 });
+    const tie = B.tie(m); B.sky(m); list.push({ f, team: 0, ctrl, hpFrac: o.hp ?? 1, furor: 0, edge: tie * 0.1, prep: m.prep ? 1 : 0 });
+    if (m.ally && GL.F(m.ally)) list.push({ f: GL.F(m.ally), team: 0, edge: tie * 0.1, prep: m.prep ? 1 : 0 });
     const foes = o.foes || (m.foes || []).map((x) => GL.F(x) || B.stranger(f, GL.power(f) * 0.95));
     if (m.beasts) m.beasts.forEach((b, i) => list.push({ beast: GL.beast(b, f.lvl), team: 1, x: E.W / 2 + 250 + i * 90, z: 40 + i * 65 }));
     else if (m.type !== "survival") foes.forEach((x) => list.push({ f: x, team: 1, knows: G.hab && f.id === "me" && (G.nem[x.id] >= 1 || x.famous) ? G.hab : null, edge: (G.diff === "iron" ? 0.08 : G.diff === "story" ? -0.12 : 0) - (f.id === "me" && f.lvl < 3 ? 0.14 : 0) }));

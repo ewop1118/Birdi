@@ -170,7 +170,7 @@
 
   /* ---- the race that nobody has paid for: you, him, and the one who was not asked ---- */
   Rc.duel = () => {
-    const G = GL.G, my = Rc.st().col || "green", his = my === "blue" ? "white" : "blue", c = Rc.config(G.city), k = G.flags.thteach === 1 ? 1 : 0; c.sky = ""; c.cars = c.cars.filter((x) => x.human || x.col === his || (x.col === "red" && my !== "red")); c.cars.forEach((x, i) => { x.lane = i; if (x.col === his) Object.assign(x, { name: "Thallus", agg: 0.75, skill: 0.74 + k * 0.08, fast: 0.5 + k * 0.5, hold: 0.3 + k * 0.3, wheels: 115, pow: 0.4 }); if (x.name === Rc.STABLES.red.star) x.agg = 1; }); return c;
+    const G = GL.G, my = Rc.st().col || "green", his = my === "blue" ? "white" : "blue", c = Rc.config(G.city), k = G.flags.thteach === 1 ? 1 : 0; c.sky = ""; c.empty = 1; c.cars = c.cars.filter((x) => x.human || x.col === his || (x.col === "red" && my !== "red")); c.cars.forEach((x, i) => { x.lane = i; if (x.col === his) Object.assign(x, { name: "Thallus", look: { skin: 1, hair: "#c9a15a" }, agg: 0.75, skill: 0.74 + k * 0.08, fast: 0.5 + k * 0.5, hold: 0.3 + k * 0.3, wheels: 115, pow: 0.4 }); if (x.name === Rc.STABLES.red.star) x.agg = 1; }); return c;
   };
   /* did you come in before him? */
   Rc.duelWon = (g) => { const o = Rc.order(g), me = g.cars.find((x) => x.human || x.you), t = g.cars.find((x) => x.name === "Thallus"); return !me.out && (!!t.out || o.indexOf(me) < o.indexOf(t)); };
