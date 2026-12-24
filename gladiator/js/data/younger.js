@@ -103,7 +103,7 @@
       ["", "{old} has been there for some time. You wait for it. There is always something. It is generally your feet."],
       ["old", "..."], ["old", "I have got nothing."],
       ["", "{old} looks quite shocked. You both think it over. Then {old} pats the smooth place on the wood, twice, as you would pat a horse, and goes in to breakfast."],
-      { fx: (G) => { GL.Heart && GL.Heart.keep({ n: "A bucket", t: "For somebody small. It hangs by the kitchen, over a gap in the wall that nobody has ever mended.", k: "pot", from: h0(G) ? h0(G).n : "" }); return ["For your shelf: a bucket", ...GL.fx({ rep: 20, fame: 20, morale: 15, human: 4 })]; } }, { go: "z" },
+      { fx: (G) => { GL.Heart && GL.Heart.keep({ n: "A bucket", t: "For somebody small. It hangs by the kitchen, over a gap in the wall that nobody has ever mended.", k: "bucket", from: h0(G) ? h0(G).n : "" }); return ["For your shelf: a bucket", ...GL.fx({ rep: 20, fame: 20, morale: 15, human: 4 })]; } }, { go: "z" },
       { at: "sad" }, ["old", "Your feet are right."],
       ["", "It is what you had wanted to hear, ever since the beginning. {old} says it to the ground, and goes in. The two of you will be all right. It will only take some time."],
       { fx: { rep: 10, xp: 200 } },

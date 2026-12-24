@@ -20,6 +20,7 @@ function playScene(id, log) {
     if (Array.isArray(x)) { assert(x[0] === "" || x[0] === "me" || GL.NPCS[x[0]] || GL.FAMOUS.some((f) => f.id === x[0]) || (x[0] === "younger" && GL.F("younger")), id + ": unknown speaker " + x[0]); assert(!/\{(?!name|home|city|class|price|old|oh|Oh|om)/.test(x[1])); i++; continue; }
     if (x.c) { const ok = x.c.filter((c) => (!c.if || c.if(G)) && (!c.need || (G.money >= (c.need.money || 0) && G.inf >= (c.need.inf || 0)))); assert(ok.length, id + ": no available choice"); const c = GL.R.pick(ok); GL.fx(c.fx); i = c.go ? go(c.go) : i + 1; if (log) log.push(id + ">" + c.t); continue; }
     if (x.run) { GL.Ash.quick(); i++; continue; }
+    if (x.race) { i = go(GL.Race.duelWon(GL.Race.auto(GL.Race.duel(), GL.R.f(0.3, 0.95))) ? x.win : x.lose); continue; }
     if (x.fight) { i = go(GL.R.chance(0.6) ? x.win : x.lose); continue; }
     if (x.if && x.go) { i = x.if(G) ? go(x.go) : i + 1; continue; }
     if (x.go) { i = go(x.go); continue; }

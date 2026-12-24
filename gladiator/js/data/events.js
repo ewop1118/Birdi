@@ -86,7 +86,7 @@
     for (let n = 0; n < 6 && L.length; n++) {
       const e = R.w(L, (x) => x.w * (G.evSeen[x.id] === undefined ? 1.8 : 1)), c = { e };
       if (e.sub) { c.f = e.sub(G); if (!c.f) { L.splice(L.indexOf(e), 1); continue; } }
-      if (e.o) { const b = Object.keys(c.f.bonds).filter((x) => G.fighters[x] && GL.isMine(x)).sort((p, q) => (e.good ? c.f.bonds[q] - c.f.bonds[p] : c.f.bonds[p] - c.f.bonds[q]))[0]; c.o = G.fighters[b]; if (!c.o) { L.splice(L.indexOf(e), 1); continue; } }
+      if (e.o) { const b = Object.keys(c.f.bonds).filter((x) => x !== "me" && G.fighters[x] && GL.isMine(x)).sort((p, q) => (e.good ? c.f.bonds[q] - c.f.bonds[p] : c.f.bonds[p] - c.f.bonds[q]))[0]; c.o = G.fighters[b]; if (!c.o) { L.splice(L.indexOf(e), 1); continue; } }
       if (e.h) c.h = R.w(G.houses, (h) => (h.id === "corvinus" ? 0.2 : 1) + Math.max(0, -h.att) / 20).id;
       if (e.x) c.x = e.x(G);
       return e.id + "|" + (c.f ? c.f.id : "") + "|" + (c.o ? c.o.id : "") + "|" + (c.h || "") + "|" + (c.x || "");

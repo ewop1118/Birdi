@@ -49,13 +49,15 @@
 
   const E = (GL.Engine = { W: 1500, D: 210, M, SPECIAL });
 
+  /* how much the weather troubles somebody today: 0, 1, or half of it for whoever has done something about it */
+  const wx = (g, c, k) => (g.cond === k ? (c.prep ? 0.5 : 1) : 0);
   const DMG = 0.56; // global pace of a bout
   let uid = 0;
   /* cfg: {fighters:[{f, team, ctrl, ai, hpFrac, name}], blunt, waves, seed, dark, W} */
   E.create = (cfg) => {
     const g = {
       cfg, t: 0, rnd: U.make(cfg.seed || 1), list: [], shots: [], ev: [], over: false, winner: null, stop: 0, slow: 0, W: cfg.W || E.W, D: E.D,
-      excite: 0.25, cond: cfg.cond || "", sun: (cfg.seed || 1) % 2 ? 1 : -1, gustT: 5, gust: 0, wish: null, wishT: 9, wishes: 0, ring: cfg.ring ? [(cfg.W || E.W) / 2 - cfg.ring, (cfg.W || E.W) / 2 + cfg.ring] : null, waves: (cfg.waves || []).slice(), wave: 1, limit: cfg.limit || 240, duo: cfg.duo || 0, started: false, intro: cfg.intro || 0,
+      excite: 0.25, cond: cfg.cond || "", tie: cfg.tie || 0, sun: (cfg.seed || 1) % 2 ? 1 : -1, gustT: 5, gust: 0, wish: null, wishT: 9, wishes: 0, ring: cfg.ring ? [(cfg.W || E.W) / 2 - cfg.ring, (cfg.W || E.W) / 2 + cfg.ring] : null, waves: (cfg.waves || []).slice(), wave: 1, limit: cfg.limit || 240, duo: cfg.duo || 0, started: false, intro: cfg.intro || 0,
     };
     cfg.fighters.forEach((s) => E.add(g, s));
     return g;
@@ -65,7 +67,7 @@
     const mates = g.list.filter((c) => c.team === s.team).length, side = s.team === 0 ? -1 : 1;
     if (g.cfg.dark && !beast) st.parry *= 0.8;
     const c = {
-      uid: ++uid, src: s.f, name: s.name || (s.f ? s.f.name : beast.name), beast: beast ? beast.id : null, team: s.team, ctrl: s.ctrl || "ai", st,
+      uid: ++uid, src: s.f, prep: s.prep || 0, name: s.name || (s.f ? s.f.name : beast.name), beast: beast ? beast.id : null, team: s.team, ctrl: s.ctrl || "ai", st,
       x: s.x ?? g.W / 2 + side * (s.late ? 640 : 170 + mates * 60), z: s.z ?? clamp(g.D / 2 + (mates ? (mates % 2 ? 62 : -62) : 0), 20, g.D - 20),
       y: 0, vx: 0, vz: 0, kx: 0, face: -side, hp: st.maxHp * (s.hpFrac ?? 1), stam: st.maxSt, capSt: st.maxSt, poise: st.poiseMax,
       state: "idle", t: 0, mv: null, seq: null, seqI: 0, combo: 0, comboT: 0, hits: null, guard: 0, guardT: 9, dodgeT: 9, dodgeDir: 0,
@@ -104,7 +106,7 @@
   const granted = (g, c, k) => { if (g.wish && g.wish.k === k && c.ctrl === "human") { g.wish = null; g.wishT = 15 + g.rnd() * 8; g.wishes++; favor(g, c, 11); furor(c, 14); g.excite = 1; ev(g, "granted", { c, n2: g.wishes }); } };
   function floor(g, c, a) {
     if (!alive(c) || c.beast) return; if (g.t - c.lieT < 4) return stagger(g, c, 0.6, "poise"); if (c.st.mods.rooted) { ev(g, "relic", { c, t: "Rooted" }); return stagger(g, c, 0.55, "poise"); } c.state = "floor"; c.t = 0; c.lieT = g.t; c.dur = 1.15 - (c.ctrl === "human" ? 0 : c.ai.base.skill * 0.25); c.guard = 0; c.mv = null; c.seq = null; c.y = 0; c.poise = c.st.poiseMax;
-    ev(g, "floor", { c, by: a }); if (a) { favor(g, a, 6); if (a.st.tech.imperial) furor(a, 25); }
+    if (g.cond === "mud") c.dur += 0.36 * wx(g, c, "mud"); ev(g, "floor", { c, by: a }); if (a) { favor(g, a, 6); if (a.st.tech.imperial) furor(a, 25); }
   }
   function begin(g, c, mv, sp) {
     c.state = "attack"; c.mv = { ...mv }; c.t = 0; c.hits = new Set(); c.guard = 0; c.mvId = (c.mvId || 0) + 1; c.sp = !!sp;
@@ -151,7 +153,7 @@
       if (c.guard && !wasG) { c.guardT = c.guardCd > 0 ? 9 : 0; c.guardCd = 0.35; }
       let sp = s.speed * (c.guard ? 0.45 : 1) * (c.wounds.legs ? 0.78 : 1) * (c.stam < 10 ? 0.75 : 1);
       const mx = want.mx || 0, mz = want.mz || 0, l = Math.hypot(mx, mz) || 1;
-      if (mx * c.face < 0) sp *= 0.76; if (g.cond === "soft") sp *= 0.92;
+      if (mx * c.face < 0) sp *= 0.76; sp *= 1 - 0.08 * wx(g, c, "soft") - 0.1 * wx(g, c, "mud");
       c.vx = (mx / Math.max(1, l)) * sp; c.vz = (mz / Math.max(1, l)) * sp * 0.72;
       c.moving = Math.hypot(c.vx, c.vz) > 8 ? 1 : 0; c.run = mx * c.face > 0.3 && !c.guard ? c.run + dt : 0;
       const t = c.tgt;
@@ -188,11 +190,11 @@
     }
     if (b === "dodge") {
       if (c.stam < 6) { ev(g, "tired", { c }); return true; }
-      spend(c, s.dodgeCost * (g.cond === "soft" ? 1.25 : 1)); habit(c, "dodge");
+      spend(c, s.dodgeCost * (1 + 0.25 * wx(g, c, "soft") + 0.12 * wx(g, c, "mud"))); habit(c, "dodge");
       c.state = "dodge"; c.t = 0; c.guard = 0; c.mv = null;
       const mx = want.mx || 0, mz = want.mz || 0;
       const dx = mx || mz ? mx : -c.face, l = Math.hypot(dx, mz) || 1;
-      const sl = g.cond === "slick" ? 1.35 : 1; c.dvx = (dx / l) * 430 * sl; c.dvz = (mz / l) * 290 * sl; c.dodgeDir = Math.sign(dx * c.face) || (mz ? 0.01 : -1); c.dodged = 0;
+      const sl = 1 + 0.35 * wx(g, c, "slick") - 0.12 * wx(g, c, "mud"); c.dvx = (dx / l) * 430 * sl; c.dvz = (mz / l) * 290 * sl; c.dodgeDir = Math.sign(dx * c.face) || (mz ? 0.01 : -1); c.dodged = 0;
       ev(g, "dodge", { c });
       return true;
     }
@@ -215,6 +217,8 @@
   function hurt(g, a, d, dmg, info) {
     d.hp -= dmg; d.stats.taken += dmg; if (a) a.stats.dealt += dmg; d.low = Math.min(d.low, d.hp / d.st.maxHp);
     d.idleT = 0;
+    /* one of a pair is in trouble. The other sees it, and it depends on what is between them */
+    if (g.tie && d.team === 0 && a && !d.tied && d.hp < d.st.maxHp * 0.38 && d.hp > 0) { const p = g.list.slice(0, 2).find((q) => q !== d && q.team === 0 && alive(q)); if (p && g.list.indexOf(d) < 2) { d.tied = 1; if (g.tie > 0) { furor(p, 34); p.stam = Math.min(p.capSt, p.stam + 25); if (p.ctrl !== "human") { p.tgt = a; p.tgtT = 4; if (p.ai) p.ai.rage = 5; } } ev(g, g.tie > 0 ? "stand" : "shrug", { c: p, d }); } }
     if (g.cfg.touch) { if (a && !info.block) { a.touches = (a.touches || 0) + (info.heavy || info.crit ? 2 : 1); } if (d.hp < 1) d.hp = 1; }
     if (a && a.st.mods.drink && dmg > 0 && alive(a)) a.hp = Math.min(a.st.maxHp, a.hp + dmg * 0.1);
     if (d.hp <= 0 && d.st.mods.last && !d.lasted) { d.lasted = 1; d.hp = d.st.maxHp * 0.18; d.stam = Math.max(d.stam, d.capSt * 0.6); d.bleedT = 0; ev(g, "relic", { c: d, t: "Not yet", big: 1 }); favor(g, d, 12); g.slow = Math.max(g.slow, 0.5); if (a) a.kx -= a.face * 220; return; }
@@ -251,7 +255,7 @@
 
     if (d.guard && front && !mv.unblock) {
       /* parry: the shield came up just as the blow landed */
-      if (d.guardT < d.st.parry * (g.cond === "sun" && d.face === g.sun ? 0.7 : 1) && mv.k !== "bash") {
+      if (d.guardT < d.st.parry * (d.face === g.sun ? 1 - 0.3 * wx(g, d, "sun") : 1) && mv.k !== "bash") {
         d.stats.parry++; d.rip = 1.15; d.stam = Math.min(d.capSt, d.stam + 12);
         favor(g, d, 8); granted(g, d, "parry"); furor(d, 16); d.poise = d.st.poiseMax;
         if (!a.mv?.armor) { stagger(g, a, (mv.hv ? 0.85 : 0.62) + (d.st.mods.dazzle ? 0.4 : 0), "parry"); if (d.st.mods.dazzle) ev(g, "relic", { c: a, t: "Dazzled" }); } else a.stam = Math.max(0, a.stam - 14);
@@ -281,6 +285,7 @@
     if (a.rip > 0 && mv.k !== "bash") { dmg *= 1.35 + (s.mods.riposte || 0); a.rip = 0; info.rip = 1; if (s.tech.mirror) { kd = 1; poise += 99; } }
     if (s.mods.clock && mv.k !== "bash" && (a.clock = (a.clock || 0) + 1) % 5 === 0) { crit = true; ev(g, "relic", { c: a, t: "Five" }); }
     if (s.mods.opener && !a.opened && mv.k !== "bash") { a.opened = 1; dmg *= 1.6; ev(g, "relic", { c: a, t: "Ember" }); } if (s.mods.verdict && d.hp < d.st.maxHp * 0.3) dmg *= 1.35;
+    if (g.cond === "mist" && mv.dash) { dmg *= 1 + (d.prep ? 0.16 : 0.33); info.mist = 1; } if (g.cond === "wind" && g.gust && g.gust === a.face) dmg *= 1.12;
     if (open) dmg *= 1.15;
     if (z === "head") dmg *= 1.25;
     if (crit) dmg *= s.critDmg;
@@ -338,7 +343,7 @@
       const s = c.st;
       c.guardT += dt; c.guardCd = Math.max(0, (c.guardCd || 0) - dt); c.rip = Math.max(0, c.rip - dt); c.netCd = Math.max(0, c.netCd - dt); c.comboT = Math.max(0, c.comboT - dt); c.flinch = Math.max(0, (c.flinch || 0) - dt); c.idleT += dt; c.slipT = Math.max(0, c.slipT - dt); c.sly = Math.max(0, c.sly - dt); c.sandCd = Math.max(0, c.sandCd - dt); c.safe = Math.max(0, c.safe - dt); c.sigCd -= dt;
       c.poise = Math.min(s.poiseMax, c.poise + dt * s.poiseMax * 0.16);
-      const rg = s.regen * (c.guard ? 0.3 : c.state === "attack" ? 0.25 : c.idleT > 0.7 ? 1.25 : 0.8) * (c.wounds.head ? 0.85 : 1) * (g.cond === "heat" ? 0.84 : 1);
+      const rg = s.regen * (c.guard ? 0.3 : c.state === "attack" ? 0.25 : c.idleT > 0.7 ? 1.25 : 0.8) * (c.wounds.head ? 0.85 : 1) * (1 - 0.16 * wx(g, c, "heat")) * (g.cond === "cold" ? (g.t < (c.prep ? 9 : 18) ? 0.76 : 1.12) : 1);
       c.stam = Math.min(c.capSt, c.stam + rg * dt);
       if (c.bleedT > 0) { c.bleedT -= dt; hurt(g, null, c, c.bleedD * dt, {}); if (!alive(c)) { c.by = pickTarget(g, c); continue; } }
       if (c.bleedT <= 0) c.bleedD = 0; if (c.st.mods.spring && c.favor > 60 && alive(c)) c.hp = Math.min(c.st.maxHp, c.hp + c.st.maxHp * 0.006 * dt);
@@ -363,7 +368,7 @@
           }
           if (c.state === "attack" && c.t >= m.w + m.a + m.r) {
             c.y = 0;
-            if (!c.hits.size && m.hv && g.cond === "slick" && !m.slid) { m.slid = 1; m.r += 0.3; break; }
+            if (!c.hits.size && m.hv && g.cond === "slick" && !m.slid) { m.slid = 1; m.r += c.prep ? 0.14 : 0.3; break; }
             if (!c.hits.size && m.k !== "net" && m.k !== "sand") { ev(g, "miss", { c }); if (c.ctrl === "human") favor(g, c, -0.8); }
             if (c.seq && c.seqI < c.seq.length - 1) { c.seqI++; const t = c.tgt; if (t && c.seq[c.seqI].n !== "spin") c.face = t.x >= c.x ? 1 : -1; begin(g, c, c.seq[c.seqI], true); } else { c.state = "idle"; c.mv = null; c.seq = null; c.sp = false; }
           }

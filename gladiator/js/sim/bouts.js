@@ -87,7 +87,7 @@
   B.make = (f, o = {}) => {
     const G = GL.G, city = o.city || G.city, C = GL.CITIES[city], tier = o.tier || C.tier, t = o.type || "duel", T = B.TYPES[t], D = GL.DIFF[G.diff].foe;
     const day = o.day ?? G.day + R.i(2, 8), m = { id: GL.newId("m"), type: t, city, tier, day, for: f.id === "me" ? "me" : "school", lvl: f.lvl, lethal: 0, note: "" };
-    if (t === "rain") m.cond = "slick"; else if (t !== "exhibition" && t !== "night" && f.lvl > 1 && R.chance(0.42)) { const l = Object.keys(GL.CONDS).filter((k) => GL.CONDS[k].in.includes(city)); if (l.length) m.cond = R.pick(l); }
+    if (t === "rain") m.cond = "slick"; else if (t !== "exhibition" && t !== "night" && f.lvl > 1 && R.chance(0.42)) { const l = GL.condsAt(city, m.day || G.day); if (l.length) m.cond = R.pick(l); }
     const k = (o.k || R.pick([0.82, 0.92, 1, 1.12])) * D * (tier >= 4 ? 1.05 : 1) * (f.id === "me" ? Math.min(1, 0.86 + f.lvl * 0.02) : 1);
     if (t === "duel" || t === "rivalry" || t === "exhibition" || t === "night" || t === "myth" || t === "rain" || t === "blood" || t === "bridge") m.foes = [(o.foe || B.findFoe(f, { k, city, house: o.house })).id];
     if (t === "champion") { m.foes = [G.titles[city]]; m.lethal = R.chance(0.25) ? 1 : 0; }
@@ -108,15 +108,20 @@
   B.share = (m) => { const G = GL.G; if (G.phase === "slave") return 0.5 * (1 + (G.flags.share ? 0.2 : 0)); return m.for === "school" ? 0.6 * (1 + GL.dom("gate")) : 1; };
   B.purse = (m, f) => Math.round(m.purse * B.share(m) * (1 + (GL.modsOf(f).purse || 0) + Math.min(0.4, GL.G.fame / 3000) + GL.buff("purse") + (m.for === "school" && GL.pop ? GL.pop(f) / 400 : 0)));
 
+  /* on the day the sky has the last word: a storm in the city is mud in the arena, and a heat wave is a heat wave */
+  B.sky = (m) => { if (m.wx || !GL.Town || !m.city || ["bridge", "night", "rain", "exhibition"].includes(m.type)) return m; m.wx = 1; const w = GL.Town.now(m.city); if (w === "storm") m.cond = "mud"; else if (w === "heat") m.cond = "heat"; return m; };
+  B.prepare = (m) => { const P = m.cond && GL.CONDS[m.cond].prep; if (!P || m.prep || GL.G.money < P.cost) return false; if (P.cost) GL.pay(-P.cost, P.n, "other"); m.prep = 1; GL.G.st.preps = (GL.G.st.preps || 0) + 1; return true; };
+  /* two of yours side by side: friends watch each other's backs, and those who cannot stand each other do not */
+  B.tie = (m) => { const f = GL.F(m.who || "me"), a = m.ally && GL.F(m.ally); if (!f || !a) return 0; const v = (f.bonds && f.bonds[a.id]) || (a.bonds && a.bonds[f.id]) || 0; return v >= 35 ? 1 : v <= -30 ? -1 : 0; };
   /* The engine setup for a match; extra for tournament rounds */
   B.config = (m, ctrl = "human", o = {}) => {
     const G = GL.G, f = GL.F(m.who || "me"), T = B.TYPES[m.type], d = GL.DIFF[G.diff], list = [];
-    list.push({ f, team: 0, ctrl, hpFrac: o.hp ?? 1, furor: 0 });
-    if (m.ally && GL.F(m.ally)) list.push({ f: GL.F(m.ally), team: 0 });
+    const tie = B.tie(m); B.sky(m); list.push({ f, team: 0, ctrl, hpFrac: o.hp ?? 1, furor: 0, prep: m.prep ? 1 : 0 });
+    if (m.ally && GL.F(m.ally)) list.push({ f: GL.F(m.ally), team: 0, edge: tie * 0.08, prep: m.prep ? 1 : 0 });
     const foes = o.foes || (m.foes || []).map((x) => GL.F(x) || B.stranger(f, GL.power(f) * 0.95));
     if (m.beasts) m.beasts.forEach((b, i) => list.push({ beast: GL.beast(b, f.lvl), team: 1, x: E.W / 2 + 250 + i * 90, z: 40 + i * 65 }));
     else if (m.type !== "survival") foes.forEach((x) => list.push({ f: x, team: 1, knows: G.hab && f.id === "me" && (G.nem[x.id] >= 1 || x.famous) ? G.hab : null, edge: (G.diff === "iron" ? 0.08 : G.diff === "story" ? -0.12 : 0) - (f.id === "me" && f.lvl < 3 ? 0.14 : 0) }));
-    const cfg = { fighters: list, blunt: !!T.blunt || m.blunt, seed: (G.seed + G.day * 977 + m.day * 31 + (o.round || 0) * 7) >>> 0, theme: T.theme || m.theme, dark: T.theme === "night", cond: m.cond || "", wish: ctrl === "human" && !(T.blunt || m.blunt) && f.lvl > 1, limit: T.blunt ? 90 : 240 };
+    const cfg = { fighters: list, blunt: !!T.blunt || m.blunt, seed: (G.seed + G.day * 977 + m.day * 31 + (o.round || 0) * 7) >>> 0, theme: T.theme || m.theme, dark: T.theme === "night", cond: m.cond || "", tie, wish: ctrl === "human" && !(T.blunt || m.blunt) && f.lvl > 1, limit: T.blunt ? 90 : 240 };
     if (m.type === "duo") cfg.duo = 1;
     if (m.type === "melee") for (let i = 0; i < 2; i++) list.splice(1, 0, { f: B.stranger(f, GL.power(f) * 0.86), team: 0 });
     if (m.type === "blood") cfg.first = 0.5; if (m.type === "bridge") { cfg.ring = 300; cfg.cond = ""; }

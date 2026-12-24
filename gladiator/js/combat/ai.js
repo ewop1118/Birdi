@@ -44,7 +44,8 @@
     if (c.beast) return beast(g, c, dt, w);
     const rnd = g.rnd, dx = t.x - c.x, ad = Math.abs(dx), dz = t.z - c.z, dir = Math.sign(dx) || 1, S = c.st;
     study(g, c, t, dt); a.cd -= dt; a.next -= dt; a.rage = Math.max(0, a.rage - dt); a.hold = Math.max(0, a.hold - dt);
-    const aggro = clamp(p.aggro + (a.rage > 0 ? 0.5 : 0), 0.05, 1.2);
+    /* the clever ones use the weather: the sun behind them, the wind behind them, or the mist */
+    const sky = !g.cond ? 0 : g.cond === "sun" ? (t.face === g.sun ? 0.2 : -0.12) : g.cond === "wind" && g.gust ? (g.gust === dir ? 0.28 : -0.2) : g.cond === "cold" && g.t < 16 ? -0.12 : 0, aggro = clamp(p.aggro + (a.rage > 0 ? 0.5 : 0) + sky * p.skill, 0.05, 1.2);
 
     /* 1. Notice incoming blows and answer after a human-like delay */
     for (const o of g.list) {
@@ -97,7 +98,7 @@
       const chained = c.state === "attack";
       /* out of a dodge, into a recovery, or across open ground */
       if (!chained && inR && c.stam > 16 && ((c.slipT > 0 && rnd() < dt * (ranged ? 2 : 6 + p.skill * 14)) || (t.state === "attack" && t.mv && t.t > t.mv.w + t.mv.a && rnd() < dt * p.skill * 12) || (a.read === "dodge" && t.slipT > 0 && rnd() < dt * p.skill * 14))) { w.block = 0; a.hold = 0; w.press = "light"; a.chain = ranged ? 0 : 1; return w; }
-      if (!chained && a.mode !== "rest" && a.cd <= 0 && !S.net && ad > reach + 26 && ad < reach + 140 && Math.abs(dz) < 24 && c.stam > 40 && rnd() < dt * (a.plan === "rush" || a.plan === "skirmish" || a.plan === "last" ? 1.5 : S.block > 0.7 ? 1 : 0.3) * (0.4 + aggro)) { w.press = "dash"; a.chain = 1; a.cd = 0.9 + p.patience; return w; }
+      if (!chained && a.mode !== "rest" && a.cd <= 0 && !S.net && ad > reach + 26 && ad < reach + 140 && Math.abs(dz) < 24 && c.stam > 40 && rnd() < dt * (a.plan === "rush" || a.plan === "skirmish" || a.plan === "last" ? 1.5 : S.block > 0.7 ? 1 : 0.3) * (g.cond === "mist" ? 1.5 : 1) * (0.4 + aggro)) { w.press = "dash"; a.chain = 1; a.cd = 0.9 + p.patience; return w; }
       if (!chained && S.tech.sand && c.sandCd <= 0 && ad < 160 && c.stam > 20 && rnd() < dt * p.trick * 0.5) { w.press = "taunt"; return w; }
       if (inR && a.mode !== "rest" && (a.cd <= 0 || chained) && a.hold <= 0) {
         if (chained && c.combo >= 2 && c.comboT > 0 && c.stam > 32 && rnd() < dt * (2 + p.skill * 7)) { w.press = "heavy"; return w; }
