@@ -22,13 +22,19 @@
   GL.artOf = (f) => (GL.ARTS[f.art] ? f.art : f.id !== "me" && f.lvl >= 6 && HOUSE[f.house]) || "capuan";
 
   /* the state of the sand on the day. in: cities where it is usual */
+  /* sea: seasons in which it happens (all of them if left out). prep: what you can do about it before you walk out. It halves the trouble */
   GL.CONDS = {
-    soft: { name: "Deep sand", d: "Fresh, deep sand. Everybody is slower, and dodging costs more breath.", in: ["alexandria", "carthage", "puteoli"] },
-    sun: { name: "Low sun", d: "Whoever faces the sun finds parries harder to judge. Dodge past them, and give it back.", in: ["syracuse", "carthage", "capua", "pompeii"] },
-    wind: { name: "Hard wind", d: "Gusts push everybody about. Watch the flags.", in: ["puteoli", "londinium", "ephesus", "nemausus"] },
-    heat: { name: "Great heat", d: "Breath comes back slowly. Do not waste it.", in: ["alexandria", "carthage", "syracuse", "rome", "capua"] },
-    slick: { name: "Wet ground", d: "Dodges slide further. A heavy blow that misses leaves you stumbling.", in: ["londinium", "nemausus"] },
+    soft: { name: "Deep sand", ic: "hand", d: "Fresh, deep sand. Everybody is slower, and dodging costs more breath.", in: ["alexandria", "carthage", "puteoli"], prep: { n: "Tie on flat soles", d: "Two bits of board and a strap. You look like a duck.", cost: 6 } },
+    sun: { name: "Low sun", ic: "sun", d: "Whoever faces the sun finds parries harder to judge. Dodge past them, and give it back.", in: ["syracuse", "carthage", "capua", "pompeii", "rome"], prep: { n: "Ash under the eyes", d: "It takes the edge off the glare. You look as if you had been crying in a chimney.", cost: 2 } },
+    wind: { name: "Hard wind", ic: "arrow", d: "Gusts push everybody about, and a blow struck with the wind behind it lands harder. Watch the flags.", in: ["puteoli", "londinium", "ephesus", "nemausus", "syracuse"], prep: { n: "Lead in the belt", d: "Four fishing weights. The fishmonger wants them back.", cost: 5 } },
+    heat: { name: "Great heat", ic: "flame", d: "Breath comes back slowly. Do not waste it.", in: ["alexandria", "carthage", "syracuse", "rome", "capua", "pompeii"], sea: ["Summer"], prep: { n: "A wet cloth under the helmet", d: "The boy with the bucket pours the rest down your back, and runs.", cost: 2 } },
+    slick: { name: "Wet ground", ic: "drop", d: "Dodges slide further. A heavy blow that misses leaves you stumbling.", in: ["londinium", "nemausus"], prep: { n: "New nails in your sandals", d: "Eleven in each. They click on the stone, and you feel two fingers taller.", cost: 8 } },
+    mud: { name: "Mud", ic: "drop", d: "It rained all night. Feet are heavy, running in is slow, and whoever goes down is slow to get up.", in: ["londinium", "nemausus", "rome", "capua", "puteoli"], sea: ["Autumn", "Winter", "Spring"], prep: { n: "Fight barefoot", d: "Toes hold better than leather. It is also extremely cold.", cost: 0 } },
+    cold: { name: "Bitter cold", ic: "eye", d: "Stiff at first: for a while breath comes back slowly. Once you are warm it comes back faster than on any other day.", in: ["londinium", "nemausus", "rome", "capua"], sea: ["Winter"], prep: { n: "Run ten times round the wall", d: "Maro's cure for winter. By the tenth you are steaming like soup.", cost: 0 } },
+    mist: { name: "Morning mist", ic: "eye", d: "They cannot see you coming, and you cannot see them. A blow at the end of a run does a third more, whoever strikes it.", in: ["londinium", "nemausus", "puteoli", "rome"], sea: ["Autumn", "Winter", "Spring"], prep: { n: "Take off the visor, and listen", d: "You hear them breathe before you see them. A run at you loses half of its surprise.", cost: 0 } },
   };
+  /* what can happen in that city at that time of year */
+  GL.condsAt = (city, day) => { const s = GL.U.date(day).season; return Object.keys(GL.CONDS).filter((k) => GL.CONDS[k].in.includes(city) && (!GL.CONDS[k].sea || GL.CONDS[k].sea.includes(s))); };
   /* what the stands shout for in the middle of a bout */
   GL.WISHES = {
     parry: ["Turn a blade!", "Raise your guard late, and parry"], fin: ["Knock them down!", "Two strikes, then Heavy"], dodge: ["Make them miss!", "Dodge just as they strike"], brk: ["Open that guard!", "Break a raised guard"],

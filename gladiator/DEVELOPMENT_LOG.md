@@ -2,6 +2,27 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Round of the year
+
+### Done
+
+- A rival driver, Thallus, has a story of seven scenes with different ends. It includes a race at dawn on an empty track.
+- The smith, the innkeeper, the doctor and the priest have days of their own, and remember what you did.
+- Friends and enemies: seen in the yard, named in the match preview, and felt in pair fights. In 120 bouts with the same fighters, friends won about 62% and enemies about 40%.
+- The dog learns five tricks in three lessons each, picks a favorite fighter, and gets into six kinds of trouble.
+- Seasons in the yard: leaves, snow, heat, winter cloaks, and decorations for the feasts.
+- Eight kinds of arena weather (`GL.CONDS`) that change how a fight goes, each with one way to prepare.
+- 18 corners in the other cities, with wall writing for each. Every keepsake has its own shape.
+- Training yard: the background is kept as one picture while nobody walks, and one slow second no longer lowers the picture quality. On a single processor core this gave a few more frames per second.
+
+### Not tested
+
+- Real Safari, iPhone, iPad and Chromebook. All checks ran in Chromium, at the sizes of those screens.
+
+### Next
+
+- The training yard still takes a few seconds to reach full speed on a slow machine, while the small pictures on the cards are painted.
+
 ## Round of small things
 
 ### Done

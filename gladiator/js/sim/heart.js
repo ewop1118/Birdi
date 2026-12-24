@@ -9,7 +9,7 @@
   const ok = (x) => !x.if || x.if(G_());
 
   /* ================= corners ================= */
-  H.nooks = (place) => GL.NOOKS.filter((n) => n.p === place && (n.at.length < 3 || GL.Places === undefined || GL.Places.slots(G_().city).at.some((s) => s[0] === n.at[0])));
+  H.nooks = (place) => GL.NOOKS.filter((n) => n.p === place && (!n.city || n.city === G_().city) && (n.at.length < 3 || GL.Places === undefined || GL.Places.slots(G_().city).at.some((s) => s[0] === n.at[0])));
   H.seen = (id) => ((G_().nook || {})[id] || 0);
   /* what you notice this time. The third time you have seen all there is, and that is worth a little */
   H.look = (id) => {
@@ -38,7 +38,9 @@
 
   /* ================= the shelf ================= */
   H.keep = (it) => { const G = G_(); (G.keep = G.keep || []).push({ ...it, d: G.day }); GL.Ach.check(); };
-  H.shelf = () => { const G = G_(); return [...GL.SHELF.filter((x) => { try { return x[1](G); } catch { return false; } }).map(([id, , n, d, k]) => ({ id, n, d, k })), ...(G.keep || []).map((x, i) => ({ id: "k" + i, n: x.n, d: x.t, k: x.k, from: x.from }))]; };
+  /* what somebody gave you long ago gets its own shape as well, though the save still says "wood" */
+  let GK = null; const shape = (x) => { if (!GK) { GK = { "A bucket": "bucket", "A jar of fish sauce": "sauce", "A boat's painted eye": "eye" }; [...Object.values(GL.QUIRK_TALES).map((q) => q.gift), ...Object.values(GL.OWN_TALES).map((q) => q[2])].forEach((g) => { GK[g[0]] = g[2]; }); } return GK[x.n] || x.k; };
+  H.shelf = () => { const G = G_(); return [...GL.SHELF.filter((x) => { try { return x[1](G); } catch { return false; } }).map(([id, , n, d, k]) => ({ id, n, d, k })), ...(G.keep || []).map((x, i) => ({ id: "k" + i, n: x.n, d: x.t, k: shape(x), from: x.from }))]; };
 
   /* ================= an evening by the fire ================= */
   H.group = (f) => { const t = (f.traits || [])[0]; for (const k in GL.TEMPER) if (GL.TEMPER[k].includes(t)) return k; return "cool"; };
