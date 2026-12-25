@@ -1,69 +1,80 @@
-/* Gladiator · render/wear.js: what a fight does to somebody. Dust, sweat, cuts, blood, dents and torn cloth, painted over
-   whatever they are wearing, so it works with every body, garment and piece of armor. A wear record lives on the spec as S.wr. */
+/* Gladiator · render/wear.js: what a fight does to somebody, and where. Dust, sweat, bruises, wounds, blood, dents and torn cloth are written down here,
+   and painted by gore.js into the parts of the body themselves, so they are lit like it and move with it. A wear record lives on the spec as S.wr. */
 (function (GL) {
   "use strict";
-  const U = GL.U, PI = Math.PI, W = (GL.Wear = {}), R = Math.random, MAX = 6;
-  const ZONES = ["head", "torso", "arm", "legs", "shield"], RED = ["#4a0b07", "#8f1c11"], MUD = ["rgba(66,42,20,.55)", "rgba(150,112,66,.6)"];
-  W.fresh = () => ({ dust: 0, sweat: 0, wet: 0, tear: 0, dents: 0, m: { head: [], torso: [], arm: [], legs: [], shield: [] } });
-  /* where on each part a mark may land: [x, y, half width, half height] */
-  const AT = { head: [3, -2, 6, 7], torso: [2, -32, 12, 17], arm: [14, 0, 9, 3], legs: [18, 0, 12, 3], shield: [5, 0, 9, 32] };
-  const blob = (r, rnd, drip) => { const n = 8, p = []; for (let i = 0; i < n; i++) { const a = (i / n) * 2 * PI, q = r * (0.62 + rnd() * 0.62); p.push([Math.cos(a) * q * 1.15, Math.sin(a) * q]); } let d = ""; for (let i = 0; i <= n; i++) { const a = p[i % n], b = p[(i + 1) % n], x = ((a[0] + b[0]) / 2).toFixed(1), y = ((a[1] + b[1]) / 2).toFixed(1); d += i ? `Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${x} ${y}` : `M${x} ${y}`; } d += "Z"; if (drip) for (let i = 0; i < 2; i++) { const x = (i - 0.4) * r * 0.8, l = r * (0.9 + rnd() * 1.5); d += `M${(x - 0.9).toFixed(1)} 0 L${(x + 0.9).toFixed(1)} 0 L${(x + 0.7).toFixed(1)} ${l.toFixed(1)} A0.9 0.9 0 0 1 ${(x - 0.7).toFixed(1)} ${l.toFixed(1)} Z`; } return new Path2D(d); };
-  /* k: blood | cut | dirt | dent. The oldest mark on a part makes room for the newest */
-  W.mark = (w, zone, k, size, rnd = R) => { const l = w.m[zone], a = AT[zone]; if (!l) return; const most = zone === "head" ? 4 : MAX; if (zone === "head") size = Math.min(size, k === "cut" ? 5 : 2.9); if (l.length >= most) l.shift(); const m = { k, b: W.now, dl: k === "blood" && size > 2.6 ? size * (0.9 + rnd() * 1.4) : 0, dx: (rnd() - 0.5) * size * 0.7, x: a[0] + (rnd() - 0.5) * 2 * a[2], y: a[1] + (rnd() - 0.5) * 2 * a[3], r: size, a: (rnd() - 0.5) * 1.6 }; if (k !== "cut" && k !== "dent") m.p = blob(size, rnd); l.push(m); };
-  /* a blow lands. pow 0..1 */
-  W.hit = (w, zone, pow, o) => {
-    if (o.blood && !o.block && (zone === "torso" || zone === "legs")) w.soak = Math.min(1, (w.soak || 0) + 0.06 + pow * 0.16);
-    w.dust = Math.min(1, w.dust + 0.02 + pow * 0.03); w.tear = Math.min(1, w.tear + (zone === "legs" ? 0.14 : 0.05) * (0.4 + pow));
-    if (o.blood && !o.block) { W.mark(w, zone, "blood", 1.8 + pow * 3.6); if (o.edge && pow > 0.25) W.mark(w, zone, "cut", 3 + pow * 5); if (pow > 0.6 && zone !== "torso") W.mark(w, "torso", "blood", 1.4 + pow * 1.6); } else if (!o.block) W.mark(w, zone, "dirt", 2.4 + pow * 3);
-    if (o.metal || o.block) { W.mark(w, o.block ? "shield" : zone, "dent", 3 + pow * 6); w.dents++; }
+  const U = GL.U, R = Math.random, PI = Math.PI, clamp = U.clamp, Go = GL.Gore, W = (GL.Wear = {}), HEAVY = { gash: 1, stab: 1, crush: 1 };
+  /* where on each part a mark may land: middle, half width, half height, how large a blow gets there and how long at most */
+  const AT = { torso: [2, -31, 10, 15, 19, 26], head: [2.4, -2, 5, 6, 9.4, 12], upper: [14, 0, 7, 2.6, 11, 15], fore: [14, 0, 7, 1.8, 9.4, 13], thigh: [20, 0, 9, 3, 12, 17], calf: [17, 0, 9, 1.8, 10, 14], shield: [6, 0, 8, 30, 13, 20] };
+  const MOST = { torso: 8, head: 4, shield: 7 }, SUB = { arm: ["upper", "fore"], arm2: ["upper", "fore"], legs: ["thigh", "calf"], legs2: ["thigh", "calf"] }, HALF = { upper: 7.6, fore: 5.6, thigh: 9.6, calf: 6.4 };
+  let ids = 0;
+  W.fresh = () => ({ id: "f" + ++ids, own: 1, dust: 0, sweat: 0, tear: 0, dents: 0, soak: 0, hands: 0, p: {}, r: {} });
+  /* a fight never writes into a record that somebody else is looking at */
+  W.own = (w) => { if (w.own) return w; const n = W.fresh(), id = n.id; Object.assign(n, w, { id, own: 1, p: {}, r: { ...w.r } }); for (const k in w.p) n.p[k] = w.p[k].map((q) => ({ ...q, dry: 1 })); return n; };
+  const where = (zone, r) => { if (!SUB[zone]) return zone; return zone + ":" + SUB[zone][r() < 0.5 ? 0 : 1]; }, base = (slot) => slot.split(":")[1] || slot;
+  /* k: gash | stab | crush | spray | dirt | dent. s 0..1. The oldest mark on a part makes room, small ones first; what is older dries */
+  W.mark = (w, slot, k, s, o = {}, r = R) => {
+    const n = base(slot), a = AT[n]; if (!a) return null; const l = (w.p[slot] = w.p[slot] || []), most = W.lite ? 3 : MOST[n] || 4; if (l.length >= most) { let i = l.findIndex((q) => !HEAVY[q.k] || q.s < 0.4); if (i < 0) i = 0; l.splice(i, 1); }
+    for (const q of l) if (W.now !== undefined && W.now - q.b > 11) q.dry = 1; let x, y, t = 0; do { x = a[0] + (r() - 0.5) * 2 * a[2]; y = a[1] + (r() - 0.5) * 2 * a[3]; } while (++t < 5 && HEAVY[k] && l.some((q) => HEAVY[q.k] && Math.hypot(q.x - x, q.y - y) < a[4] * 0.55));
+    const q = { k, x: o.x ?? x, y: o.y ?? y, a: o.a ?? (r() - 0.5) * 1.8, s: clamp(s, 0.05, 1), seed: 1 + Math.floor(r() * 9999), b: W.now, dry: o.dry ? 1 : 0 }; l.push(q); w.r[slot] = (w.r[slot] || 0) + 1; return q;
   };
+  /* a blow lands. pow 0..1; o.kind: how the weapon hurts; o.a: the way it went over the body */
+  W.hit = (w, zone, pow, o) => {
+    const legs = zone === "legs", slot = o.block ? "shield" : where(zone === "arm" && R() < 0.3 ? "arm2" : legs && R() < 0.2 ? "legs2" : zone, R);
+    w.dust = Math.min(1, w.dust + 0.02 + pow * 0.03); w.tear = Math.min(1, w.tear + (legs ? 0.16 : 0.05) * (0.4 + pow)); if (o.metal || o.block) { w.dents++; if (o.block || pow < 0.5 || !o.blood) W.mark(w, slot, "dent", 0.25 + pow * 0.7); }
+    if (o.block) return null; if (!o.blood) { W.mark(w, slot, pow > 0.4 && o.kind === "crush" ? "crush" : "dirt", o.kind === "crush" ? 0.24 : 0.2 + pow * 0.6); return null; }
+    /* a glancing blow scratches and spatters; the rest opens something */
+    const s = pow < 0.14 ? 0.16 : 0.2 + pow * 0.8, q = W.mark(w, slot, o.kind || "gash", s, { a: o.a === undefined ? undefined : o.a + (R() - 0.5) * 0.5 }); if (zone === "torso" || legs) { const k = w.soak; w.soak = Math.min(1, w.soak + 0.05 + pow * 0.2); void k; }
+    /* and it runs down: over the arm, on to the hand, on to the foot */ if (pow > 0.42) { if (zone === "head") W.mark(w, "torso", "spray", pow * 0.6, { y: -50, a: PI / 2 }); else if (zone === "torso") W.mark(w, "legs:thigh", "spray", pow * 0.6, { x: 10, a: 0 }); else if (legs) W.mark(w, slot.replace("thigh", "calf"), "spray", pow * 0.5, { a: 0 }); } return q;
+  };
+  /* somebody else's blood */
+  W.spatter = (w, v, a = PI) => { const z = R(); W.mark(w, z < 0.34 ? "torso" : z < 0.52 ? "head" : z < 0.8 ? "arm:fore" : "legs:thigh", "spray", v, { a }); w.hands = Math.min(1, w.hands + v * 0.5); };
   /* somebody whose last fight still shows, or who likes to look that way. v 0..1, b: with blood */
-  W.make = (v, b, seed) => { const w = W.fresh(), r = U.make(seed || 5); w.dust = v * 0.95; w.tear = v > 0.4 ? v : 0; w.sweat = v * 0.4; ZONES.forEach((z) => { for (let i = 0, n = Math.round(v * 3.4); i < n; i++) W.mark(w, z, z === "shield" ? "dent" : b && i % 2 === 0 ? "blood" : i % 3 === 1 ? "cut" : "dirt", 2 + r() * 2.6 * (0.5 + v), r); }); return w; };
+  W.make = (v, b, seed) => { const w = W.fresh(), r = U.make(seed || 5); ids--; w.id = "m" + [Math.round(v * 100), b ? 1 : 0, seed || 5].join("_"); w.own = 0; w.dust = v * 0.95; w.tear = v > 0.4 ? v : 0; w.sweat = v * 0.4; w.hurt = b ? v * 0.8 : 0; w.soak = b ? v * 0.5 : 0; w.hands = b ? v * 0.4 : 0; for (const z of ["torso", "head", "arm:upper", "arm:fore", "legs:thigh", "legs:calf", "arm2:upper", "legs2:calf"]) for (let i = 0, n = Math.round(v * (z === "torso" ? 3.6 : z === "head" ? 1.6 : 1.4) * (0.7 + r() * 0.5)); i < n; i++) W.mark(w, z, b ? (i % 2 ? "spray" : "gash") : "dirt", (b ? 0.18 : 0.3) + r() * 0.4 * v, { dry: 1 }, r); for (let i = 0; i < v * 3.4; i++) W.mark(w, "shield", "dent", 0.2 + r() * 0.5, {}, r); return w; };
   const GRIT = { dusty: [0.3, 0], battle: [0.66, 0], bloody: [0.8, 1] };
   /* the look they chose, or this day's fight, whichever is worse */
   W.of = (f) => { const on = GL.set.wear !== 0, s = f.scuff, G = GL.G, g = GRIT[(f.look || {}).grit], a = on && s && G && s.d === G.day ? s.v : 0; if (g && g[0] >= a) return W.make(g[0], g[1] && GL.set.blood, 11); return a ? W.make(a, s.b && GL.set.blood, 7 + G.day) : null; };
-  W.key = (f) => { const s = f.scuff, G = GL.G; return s && G && s.d === G.day ? "~" + s.v + (s.b || 0) + (GL.set.wear ?? 1) + GL.set.blood : ""; };
-
-  /* fresh blood is bright and still running; ten seconds later it is brown and does not move. Each tint multiplies the skin or
-     metal below it, so the shading underneath stays */
-  const inkOf = (dry, k) => `rgb(${Math.round(U.lerp(222, 150, dry) * k)},${Math.round(U.lerp(44, 62, dry) * k)},${Math.round(U.lerp(30, 42, dry) * k)})`;
-  const each = (c, l, dark) => {
-    for (const m of l) {
-      const age = W.now !== undefined && m.b !== undefined ? Math.max(0, W.now - m.b) : 99, grow = Math.min(1, 0.35 + age * 3.2), dry = U.clamp((age - 3) / 11, 0, 1); c.save(); c.translate(m.x, m.y);
-      if (m.k === "blood" && W.lite) { c.scale(grow, grow); c.globalAlpha = 0.86; c.fillStyle = `rgb(${Math.round(134 - dry * 50)},${Math.round(24 + dry * 12)},${Math.round(14 + dry * 8)})`; c.fill(m.p); c.restore(); continue; }
-      if (m.k === "blood") {
-        const run = Math.min(1, age / 1.8) * m.dl; c.scale(grow, grow); c.globalAlpha = (dark ? 0.3 : 0.5) * (1 - dry * 0.45); c.fillStyle = "#97200f"; c.fill(m.p); c.globalCompositeOperation = "multiply"; c.globalAlpha = dark ? 0.7 : 0.94; c.fillStyle = inkOf(dry, 0.62); c.save(); c.translate(0.2, 0.7); c.scale(1.12, 1.12); c.fill(m.p); c.restore(); c.fillStyle = inkOf(dry, 1); c.fill(m.p);
-        if (run > 0.6) { c.lineCap = "round"; c.strokeStyle = inkOf(dry, 0.86); c.lineWidth = 1.5; c.beginPath(); c.moveTo(m.dx, 0); c.quadraticCurveTo(m.dx + 0.5, run * 0.6, m.dx, m.r * 0.6 + run); c.stroke(); c.beginPath(); c.arc(m.dx, m.r * 0.6 + run, 1.05, 0, 7); c.fillStyle = inkOf(dry, 0.86); c.fill(); }
-        if (dry < 0.9 && m.r > 2.2) { c.globalCompositeOperation = "source-over"; c.globalAlpha = 0.42 * (1 - dry); c.fillStyle = "#ffc9b0"; c.beginPath(); c.ellipse(-m.r * 0.3, -m.r * 0.32, m.r * 0.3, m.r * 0.11, -0.5, 0, 7); c.fill(); } c.restore(); continue;
-      }
-      if (m.k === "cut") { c.rotate(m.a - 0.5); c.lineWidth = 2.2; c.strokeStyle = "rgba(58,12,6,.85)"; c.beginPath(); c.moveTo(-m.r, 0); c.quadraticCurveTo(0, -1.4, m.r, 0.4); c.stroke(); c.lineWidth = 0.9; c.strokeStyle = "#b8402c"; c.stroke(); }
-      else if (m.k === "dent") { c.rotate(m.a); c.lineWidth = 1.7; c.strokeStyle = "rgba(28,14,6,.7)"; c.beginPath(); c.moveTo(-m.r, 0.7); c.lineTo(m.r * 0.8, 0); c.stroke(); c.lineWidth = 0.8; c.strokeStyle = "rgba(255,240,205,.75)"; c.beginPath(); c.moveTo(-m.r, -0.4); c.lineTo(m.r * 0.8, -1); c.stroke(); }
-      else { const C = MUD; c.globalAlpha = dark ? 0.6 : 0.88; c.save(); c.translate(0.3, 0.9); c.fillStyle = C[0]; c.fill(m.p); c.restore(); c.fillStyle = C[1]; c.fill(m.p); }
-      c.restore();
-    }
-  };
-  const TORSO = new Path2D("M-11 -2 Q-13 -18 -18 -36 Q-20 -50 -8 -55 L7 -56 Q18 -53 19 -41 Q20 -30 13 -18 Q11 -10 13 -2 Q0 3 -11 -2 Z");
-  /* bruises come up slowly, one after the other, as the fight wears somebody down */
-  const BLUE = [[0.22, 9, -24, 7, 5.5], [0.42, -7, -38, 6.5, 5], [0.6, 5, -44, 6, 4], [0.76, -4, -14, 7, 4]];
-  const bruise = (c, hurt, l) => { if (hurt < 0.2 || W.lite) return; c.save(); c.globalCompositeOperation = "multiply"; for (const [at, x, y, rx, ry] of l) { const k = U.clamp((hurt - at) / 0.16, 0, 1); if (!k) continue; for (const [z, col, a] of [[1, "#c79a9c", 0.7], [0.62, "#94606f", 0.62]]) { c.globalAlpha = k * a; c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx * z, ry * z, 0.4, 0, 7); c.fill(); } } c.restore(); };
+  W.key = (f) => { const s = f.scuff, G = GL.G; return s && G && s.d === G.day ? "~" + s.v + (s.b || 0) + (GL.set.wear ?? 1) + GL.set.blood + (GL.set.gore ?? 1) : ""; };
   W.hurt = (w, v, dt) => { w.hurt = U.lerp(w.hurt || 0, v, 1 - Math.pow(0.35, dt)); };
-  /* each of these is called by dress.js in the frame of the part */
-  W.torso = (c, S) => { const w = S.wr; if (w.dust < 0.05 && !w.m.torso.length && w.sweat < 0.2 && !(w.hurt > 0.2)) return; c.save(); c.scale(S.bt, 1); c.clip(TORSO); bruise(c, w.hurt || 0, BLUE); if (w.dust > 0.05) { c.globalAlpha = w.dust * 0.42; c.fillStyle = "#b08d5c"; c.fillRect(-20, -24, 40, 28); c.globalAlpha = w.dust * 0.2; c.fillRect(-20, -58, 40, 34); c.globalAlpha = 1; } each(c, w.m.torso); if (w.sweat > 0.2) { c.strokeStyle = "rgba(255,244,220," + w.sweat * 0.5 + ")"; c.lineWidth = 1.1; c.beginPath(); c.moveTo(12, -49); c.lineTo(14, -43); c.moveTo(8, -34); c.lineTo(9, -29); c.moveTo(-6, -47); c.lineTo(-7, -42); c.stroke(); } c.restore(); };
-  W.limb = (c, S, zone, x1, y1, x2, y2, far) => {
-    const w = S.wr, l = w.m[zone], leg = zone === "legs"; if (leg && w.dust > 0.05) { c.save(); c.globalAlpha = w.dust * (far ? 0.4 : 0.62); c.strokeStyle = far ? "#7d6340" : "#b8955f"; c.lineCap = "round"; c.lineWidth = 8.6 * S.bl; c.beginPath(); c.moveTo(U.lerp(x1, x2, 0.62), U.lerp(y1, y2, 0.62)); c.lineTo(x2, y2); c.stroke(); c.restore(); }
-    if (far || !l.length) return; c.save(); c.translate(x1, y1); c.rotate(Math.atan2(y2 - y1, x2 - x1)); c.beginPath(); c.rect(-2, leg ? -8 : -7, 46, leg ? 16 : 14); c.clip(); each(c, l); c.restore();
+
+  /* ---- the name of what is on a part. The same words mean the same picture ---- */
+  const step = (v, l) => { let n = 0; for (const x of l) if (v >= x) n++; return n; }, dustOf = (w) => step(w.dust, W.lite ? [0.5] : [0.3, 0.7]), hurtOf = (w) => step(w.hurt || 0, W.lite ? [0.6] : [0.3, 0.6, 0.82]);
+  W.at = (S, slot) => {
+    const w = S.wr; if (!w) return ""; const n = base(slot); let k = w.r[slot] ? "!" + w.id + slot + w.r[slot] : ""; const d = n === "shield" || n === "upper" ? 0 : dustOf(w); if (d) k += "~d" + d; if (n === "torso" || n === "head") { const h = hurtOf(w); if (h) k += "~h" + h; if (n === "torso" && w.belly) k += "~b"; if (n === "torso" && w.off === "head") k += "~n"; } if (n === "upper" && w.off === "arm" && slot[3] === ":") k += "~s"; return k;
   };
-  W.head = (c, S) => { const w = S.wr; if (!S.shut) bruise(c, w.hurt || 0, [[0.45, 5, 1.6, 3.6, 2.4], [0.7, 2, 5.4, 3.4, 2]]); if (w.dust > 0.25) { c.save(); c.globalAlpha = w.dust * 0.34; c.fillStyle = "#a8854f"; c.beginPath(); c.ellipse(-1, 5, 7.5, 5, 0.3, 0, 7); c.fill(); c.restore(); } if (w.m.head.length) { c.save(); c.beginPath(); c.ellipse(-0.6, -2.6, 11, 13, 0, 0, 7); c.clip(); c.scale(0.72, 0.72); each(c, w.m.head); c.restore(); } if (w.sweat > 0.35 && !S.shut) { c.fillStyle = "rgba(225,242,250," + w.sweat * 0.8 + ")"; c.beginPath(); c.ellipse(3, -7, 0.8, 1.6, 0, 0, 7); c.ellipse(-3, 1, 0.7, 1.5, 0, 0, 7); c.fill(); } };
-  /* scratches, then bites out of the rim */
-  W.shield = (c, S) => { const w = S.wr, tall = S.off === "scutum"; if (S.off === "net" || (!w.m.shield.length && w.dust < 0.1)) return; c.save(); c.beginPath(); if (tall) c.rect(-12, -46, 30, 92); else c.ellipse(4, 0, 13, S.off === "clipeus" ? 24 : 17, 0, 0, 7); c.clip(); if (!tall) c.scale(1, 0.55); if (w.dust > 0.1) { c.globalAlpha = w.dust * 0.4; c.fillStyle = "#b8955f"; c.fillRect(-14, 16, 34, 40); c.globalAlpha = 1; } each(c, w.m.shield); c.restore(); if (tall) { const n = Math.min(4, Math.floor(w.dents / 4)); c.fillStyle = "#24120a"; c.strokeStyle = "#c79a63"; c.lineWidth = 1; for (let i = 0; i < n; i++) { const y = [-30, 14, -8, 34][i], x = 17 + (1 - Math.abs(y) / 50) * 4; c.beginPath(); c.moveTo(x + 2, y - 5); c.lineTo(x - 5 - (i % 2) * 2, y); c.lineTo(x + 2, y + 4); c.closePath(); c.fill(); c.beginPath(); c.moveTo(x, y - 5); c.lineTo(x - 5 - (i % 2) * 2, y); c.lineTo(x, y + 4); c.stroke(); } } };
-  /* rips along the hem */
-  W.hem = (c, S, sw, y) => { const t = S.wr.tear, k = S.wr.soak || 0; if (k > 0.08 && y > 0) { /* cloth drinks from the belt down */ c.save(); if (!W.lite) c.globalCompositeOperation = "multiply"; for (const [x, q, w] of [[5, 0.95, 5.5], [-6, 0.62, 4], [11, 0.45, 3]]) { const l = y * Math.min(1, k * 1.3) * q; if (l < 4) continue; c.globalAlpha = Math.min(0.85, 0.35 + k * 0.6); c.fillStyle = W.lite ? "#6e2418" : "#a8483a"; c.beginPath(); c.moveTo(x - w, 3); c.quadraticCurveTo(x - w * 0.8 + sw * 0.2, l * 0.7, x + sw * 0.35, l); c.quadraticCurveTo(x + w * 0.9 + sw * 0.2, l * 0.6, x + w, 3); c.closePath(); c.fill(); } c.restore(); } if (t < 0.25) return; const n = Math.min(4, Math.floor(t * 5)); c.fillStyle = "rgba(34,16,8,.82)"; for (let i = 0; i < n; i++) { const x = [6, -9, 11, -2][i] + sw * 0.5, h = 7 + ((i * 5) % 7); c.beginPath(); c.moveTo(x - 2.6, y + 1); c.lineTo(x + 0.4, y - h); c.lineTo(x + 2.4, y + 1); c.closePath(); c.fill(); } c.strokeStyle = S.c1; c.lineWidth = 1; c.beginPath(); c.moveTo(6 + sw * 0.5, y); c.lineTo(7 + sw, y + 6); c.moveTo(-8 + sw * 0.5, y); c.lineTo(-10 + sw, y + 5); c.stroke(); };
-  /* in the weapon's own frame, along +x */
-  W.blade = (c, wet, tip, pole) => { const a = pole ? tip - 26 : tip * 0.45, b = tip - 2; c.save(); c.globalAlpha = Math.min(0.9, wet); c.lineCap = "round"; c.strokeStyle = RED[1]; c.lineWidth = pole ? 3.4 : 2.6; c.beginPath(); c.moveTo(a, 1.4); c.quadraticCurveTo((a + b) / 2, 2.6, b, 0); c.stroke(); c.fillStyle = RED[0]; c.beginPath(); c.ellipse(U.lerp(a, b, 0.4), 2.6, 3, 1.5, 0, 0, 7); c.ellipse(U.lerp(a, b, 0.75), 2, 2, 1.3, 0, 0, 7); c.fill(); c.restore(); };
+  /* cloth: how much blood it has drunk, and how torn it is. Hands and feet: how red, how dusty */
+  W.hemAt = (S) => { const w = S.wr; if (!w) return ""; const k = step(w.soak, [0.08, 0.3, 0.6]), t = step(w.tear, [0.3, 0.7]), d = dustOf(w); return k + t + d ? `~k${k}${t}${d}` : ""; };
+  W.endAt = (S, foot) => { const w = S.wr; if (!w) return ""; const h = step(foot ? w.soak - 0.2 : w.hands, [0.18, 0.55]), d = foot ? dustOf(w) : 0; return h + d ? `~e${h}${d}` : ""; };
+
+  /* ---- painting, inside the part. down: where the ground is, seen from the part ---- */
+  const CLOTH = 25;
+  W.paint = (K, S, slot, down = PI / 2) => {
+    const w = S.wr; if (!w) return; const n = base(slot), a = AT[n], limb = HALF[n], bt = n === "torso" ? S.bt : 1, wide = limb ? (n === "upper" || n === "fore" ? S.ba : S.bl) : 1; K.save(); if (limb) K.scale(1, wide); else if (bt !== 1) K.scale(bt, 1);
+    const h = n === "torso" || n === "head" ? hurtOf(w) : 0, bare = (x, y) => { const m = K.what(x, y); return m > 92 && m < 110; };
+    /* bruises come up slowly, one after the other */ if (h) for (const [at, x, y, rx, ry] of n === "torso" ? [[1, 9, -24, 8, 6.4], [2, -7, -38, 7.6, 6], [3, 5, -45, 7, 5], [3, -4, -14, 8, 5]] : [[2, 5, 2.4, 4.4, 3], [3, 1, 6, 4, 2.6]]) if (h >= at && (n === "head" ? !S.shut : bare(x, y))) { K.blush(x, y, rx * 1.2, ry * 1.2, 0.4, "#6b2a4c", 0.5); K.blush(x + 1, y, rx * 0.7, ry * 0.7, 0.2, "#3f1838", 0.4); K.blush(x - rx * 0.6, y + ry * 0.5, rx * 0.7, ry * 0.6, 0, "#8a7a34", 0.28); if (n === "head") K.bump(x, y - 0.6, rx * 0.8, ry * 0.8, 0, 1.2); }
+    for (const q of w.p[slot] || []) {
+      const m = K.what(q.x, q.y); if (m < 0) continue; const hard = m > 125, cloth = m < CLOTH, z = { ...q }; let k = q.k; if (cloth && HEAVY[k]) { /* cloth drinks first, then it gives */ const r = U.make(q.seed + 5); K.coat(Go.blob(r, q.x + Math.cos(down) * 3, q.y + Math.sin(down) * 3, a[4] * (0.5 + q.s * 0.3), a[4] * (0.4 + q.s * 0.34), 12, 0.6), q.dry ? "#4a1a12" : "#6a120a", 0.82, 0, null); }
+      if (cloth && k === "dent") k = "dirt"; if (hard && k === "crush" && q.s < 0.3) k = "dent"; if (hard && HEAVY[k]) z.s *= 0.72; if (!GL.set.blood && (HEAVY[k] || k === "spray") && k !== "crush") continue; if (!Go.on()) z.s = Math.min(z.s, 0.5);
+      Go.wound(K, z, { skin: S.skin, hard, big: a[4], lim: a[5], dir: down, bone: n !== "torso", k: n === "head" ? 0.66 : limb ? 0.8 : 1, wet: n === "head" ? 0.7 : 1.4 });
+    }
+    if (n === "torso" && w.belly) Go.belly(K, S);
+    const d = n === "shield" || n === "upper" ? 0 : dustOf(w); if (d) for (const [x, y, rx, ry, v] of n === "torso" ? [[-6, -8, 16, 12, 0.5], [12, -46, 9, 9, 0.34], [-12, -48, 9, 10, 0.4]] : n === "head" ? [[-3, 7, 9, 5, 0.42], [-7, -5, 6, 7, 0.3]] : n === "calf" ? [[30, 2, 17, 9, 0.75], [4, -2, 8, 7, 0.4]] : n === "thigh" ? [[38, 0, 12, 10, 0.45]] : [[2, 3, 8, 6, 0.5], [18, 3, 9, 5, 0.3]]) K.blush(x, y, rx, ry, 0.2, "#c39a62", v * (d > 1 ? 1 : 0.6));
+    if (w.sweat > 0.35 && n === "torso" && h > 0) for (const [x, y] of [[11, -48], [8, -33], [-6, -46], [2, -28], [13, -40]]) if (bare(x, y)) K.coat(`M${x} ${y - 1.5} Q${x + 0.9} ${y + 0.4} ${x} ${y + 1} Q${x - 0.9} ${y + 0.4} ${x} ${y - 1.5} Z`, S.skin, 0.4, 0.7); K.restore();
+  };
+  /* the lower garment: len is where the hem is */
+  W.hem = (K, S, len) => {
+    const w = S.wr; if (!w || len <= 0) return; const k = step(w.soak, [0.08, 0.3, 0.6]), t = step(w.tear, [0.3, 0.7]), d = dustOf(w), r = U.make(77); if (d) K.blush(-2, len, 20, len * 0.6, 0, "#b48c56", d * 0.26);
+    for (let i = 0; i < k * 2; i++) { const x = [5, -6, 11, 1, -11, 8][i], l = len * [0.92, 0.6, 0.5, 0.8, 0.45, 1][i] * (0.55 + k * 0.17), g = [6, 4.4, 3.4, 4, 3, 4][i], L = [[x - g, -1]]; for (let j = 1; j < 5; j++) L.push([x - g * (1 - j * 0.12) + (r() - 0.5) * 2, (l * j) / 5]); L.push([x, l]); for (let j = 4; j > 0; j--) L.push([x + g * (1 - j * 0.12) + (r() - 0.5) * 2, (l * j) / 5]); L.push([x + g, -1]); const p = Go.smooth(L, 1); K.coat(p, "#5e1009", 0.66, 0, null); if (k > 1 && i % 2 === 0) Go.run(K, r, x, 1, 1.5, l * 0.86, PI / 2, Go.RED.blood, 0.3); }
+    for (let i = 0; i < t * 2; i++) { const x = [7, -9, 12, -2][i], h = 7 + i * 2.4 + r() * 4; K.rip(`M${x - 2.2} ${len + 16} L${x - 1.8} ${len - 2} L${x - 0.6} ${len - h * 0.6} L${x + 0.3} ${len - h} L${x + 1} ${len - h * 0.5} L${x + 2} ${len - 1} L${x + 2.6} ${len + 16} Z`); }
+  };
+  /* a hand that has been in it, a foot that has stood in it */
+  W.end = (K, S, foot) => { const w = S.wr; if (!w) return; const h = step(foot ? w.soak - 0.2 : w.hands, [0.18, 0.55]), d = foot ? dustOf(w) : 0, r = U.make(foot ? 21 : 13); if (d) K.blush(2, 4, 17, 8, 0, "#c39a62", d * 0.38); for (let i = 0; i < h * 5; i++) K.coat(Go.blob(r, (r() - 0.5) * (foot ? 24 : 10), (r() - 0.5) * (foot ? 8 : 9), 0.8 + r() * 2, 0.6 + r() * 1.4, 8, 0.6), r() < 0.6 ? Go.RED.blood : Go.RED.deep, 0.92, 0.4); };
+  /* what stays on a weapon. x0..x1: the part that did the work; w: how broad it is there */
+  W.blade = (K, n, x0, x1, w) => { const r = U.make(41 + n), l = x1 - x0; for (let i = 0; i < 4 + n * 4; i++) { const u = 1 - Math.pow(r(), 1.7) * (0.4 + n * 0.2), x = x0 + l * u, s = (1 + r() * 2.6) * (0.6 + n * 0.22); K.coat(Go.blob(r, x, (r() - 0.45) * w, s * 2.1, s * 0.9, 9, 0.8), r() < 0.7 ? Go.RED.blood : Go.RED.deep, 1, 0.4 + r() * 0.4); } for (let i = 0; i < n + 1; i++) Go.run(K, r, x1 - r() * l * 0.3, 0, 1.3, -l * (0.25 + r() * 0.3), 0, Go.RED.blood, 0.5); if (n > 2 && Go.on()) for (let i = 0; i < 3; i++) K.coat(Go.blob(r, x1 - r() * l * 0.35, (r() - 0.5) * w * 0.8, 1.5, 1, 8, 0.7), Go.RED.meat, 1, 1.2); };
+  W.wetOf = (v) => step(v || 0, [0.08, 0.34, 0.68]);
   /* a painted face, 200 units wide. n 1: marked, 2: battered */
-  W.face = (c, n, blood) => {
-    c.save(); c.globalAlpha = 0.34; c.fillStyle = "#8a6a3e"; for (const [x, y, r, q] of [[70, 118, 15, 8], [128, 132, 14, 7], [118, 66, 13, 5]]) { c.beginPath(); c.ellipse(x, y, r, q, -0.4, 0, 7); c.fill(); } c.globalAlpha = 0.3; c.fillStyle = "#4b1f3c"; c.beginPath(); c.ellipse(120, 106, 13, 6.5, 0.1, 0, 7); c.fill(); if (n > 1) { c.beginPath(); c.ellipse(74, 124, 11, 9, 0.4, 0, 7); c.fill(); } c.globalAlpha = 1; c.lineCap = "round";
-    const cut = (x, y, x2, y2) => { c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.strokeStyle = "rgba(70,16,8,.9)"; c.lineWidth = 4; c.stroke(); c.strokeStyle = "#b8402c"; c.lineWidth = 1.8; c.stroke(); }; cut(126, 72, 137, 79); if (n > 1) cut(68, 112, 80, 118);
-    if (blood) { c.strokeStyle = RED[1]; c.lineWidth = 3; c.beginPath(); c.moveTo(134, 79); c.quadraticCurveTo(139, 94, 136, n > 1 ? 120 : 98); if (n > 1) { c.moveTo(103, 122); c.lineTo(104, 131); } c.stroke(); } c.restore();
+  W.face = (K, n, blood, skin) => {
+    const o = { skin, k: 2.7, big: 26, lim: 34, wet: 0.7, bone: 1, dir: PI / 2 }; for (const [x, y, r, q] of [[70, 118, 17, 10], [128, 134, 16, 9], [118, 62, 16, 7]]) K.blush(x, y, r, q, -0.4, "#8a6a3e", 0.5); K.blush(121, 105, 17, 11, 0.1, "#5a1f44", n > 1 ? 0.72 : 0.42); K.blush(114, 110, 12, 7, 0.1, "#34122e", n > 1 ? 0.5 : 0.24); if (n > 1) { K.bump(121, 104, 13, 8, 0, 2.6); K.blush(74, 126, 15, 13, 0.4, "#6b2440", 0.6); K.bump(74, 124, 13, 10, 0, 2.2); K.blush(80, 134, 10, 7, 0, "#8a7a34", 0.4); }
+    if (!blood) return; Go.wound(K, { k: "gash", x: 127, y: 76, a: 0.42, s: n > 1 ? 0.6 : 0.3, seed: 12 }, o); const r = U.make(8); Go.run(K, r, 101, 121, 3, n > 1 ? 15 : 8, PI / 2, Go.RED.blood, 0.5); if (n < 2) return; Go.wound(K, { k: "gash", x: 72, y: 112, a: 0.36, s: 0.46, seed: 31 }, o); K.cut("M92 98 L104 101 M95 103 L103 106", 1.6, 1.4, 0.6, "#4a0705");
+    /* a split lip, and red teeth behind it */ Go.wound(K, { k: "gash", x: 108, y: 140, a: 1.3, s: 0.2, seed: 5 }, { ...o, big: 18 }); Go.run(K, r, 109, 143, 3, 20, PI / 2 + 0.1, Go.RED.blood, 0.6); Go.run(K, r, 97, 122, 2.6, 17, PI / 2, Go.RED.blood, 0.5); Go.wound(K, { k: "spray", x: 84, y: 124, a: 1.2, s: 0.55, seed: 77 }, { ...o, big: 46, k: 2 });
   };
 })(globalThis.GL);
