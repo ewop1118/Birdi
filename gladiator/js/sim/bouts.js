@@ -24,7 +24,7 @@
   };
   B.TPAY = [0, 380, 780, 1250, 1800, 2700];
   const MYTHS = ["Achilles and Hector", "Theseus in the Labyrinth", "Hercules at the Crossroads", "The Fall of Troy", "Perseus and the Sea King"];
-  const PAIR = { murmillo: ["thraex", "hoplomachus"], thraex: ["murmillo", "hoplomachus"], retiarius: ["secutor", "murmillo"], secutor: ["retiarius"], hoplomachus: ["murmillo", "thraex", "dimachaerus", "crupellarius"], crupellarius: ["hoplomachus", "retiarius", "thraex"], dimachaerus: ["hoplomachus", "dimachaerus", "thraex"] };
+  const PAIR = { murmillo: ["thraex", "hoplomachus"], thraex: ["murmillo", "hoplomachus"], retiarius: ["secutor", "murmillo"], secutor: ["retiarius"], hoplomachus: ["murmillo", "thraex", "dimachaerus", "crupellarius"], crupellarius: ["hoplomachus", "retiarius", "thraex"], dimachaerus: ["hoplomachus", "dimachaerus", "thraex"], provocator: ["provocator", "provocator", "murmillo"], eques: ["eques", "eques", "essedarius"], sagittarius: ["sagittarius", "murmillo", "hoplomachus"], laquearius: ["murmillo", "scissor", "thraex"], essedarius: ["essedarius", "secutor", "eques"], scissor: ["retiarius", "retiarius", "laquearius"] };
   const WT = { Heavy: 3, Medium: 2, Light: 1 };
   const kg = (f) => WT[GL.CLASSES[f.cls].wt];
 

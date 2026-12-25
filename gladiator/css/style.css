@@ -438,3 +438,7 @@ body.pro{--top:0px;--nav:0px}body.pro :is(#top,#side,#nav,#here,#tour,.endw,.edg
 body.pro #noted{bottom:auto;top:calc(72px + var(--st));translate:-50% -10px}body.pro #noted.on{translate:-50% 0}
 .fsk button.ask{animation:askme .8s infinite alternate}@keyframes askme{to{box-shadow:0 0 0 3px #ffd75e,0 0 20px #ffb84a;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.fsk button.ask{animation:none;box-shadow:0 0 0 3px #ffd75e}}
 @media (max-width:600px){.pgoal{font-size:16px;padding:7px 14px 8px}.pact{bottom:calc(34px + var(--sb))}}@media (max-height:520px){.pgoal{font-size:15.5px;padding:5px 14px 6px;top:calc(8px + var(--st))}.pact{left:auto;right:calc(18px + var(--sr));translate:0 0;bottom:calc(14px + var(--sb))}.pbar{width:300px}body.pro #noted{top:calc(48px + var(--st))}}
+
+/* a horse under its rider, and what is left in the quiver */
+.fb.ms{height:7px;display:none;position:relative;margin-top:3px;overflow:visible}.fb.ms.on{display:block}.fb.ms i{background:linear-gradient(#e8dcc4,#b89a6a)}.fb.ms .ic{position:absolute;left:-17px;top:-4px;width:14px;height:14px;color:#e8dcc4}.fc.foe .fb.ms .ic{left:auto;right:-17px}
+.fsk button[data-n]::after{content:attr(data-n);position:absolute;right:-5px;top:-7px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#7a1f16;color:#ffe9b8;font:700 13px/20px Alegreya,Georgia,serif;text-align:center;box-shadow:0 0 0 1.5px #e0b24a}.fsk button[data-n="0"]::after{background:#3a2a22;color:#c9b8a8}

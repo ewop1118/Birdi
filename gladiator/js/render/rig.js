@@ -84,6 +84,7 @@
   };
   /* the shoulders turn with the arm that works */
   const LEFT = { jab: 1, gut: 1, bash: 1, ram: 1, off: 1, throw: 1 }, turn = (mv, v) => (mv === "cross" || mv === "spin" || mv === "kick" || mv === "shove" ? 0 : LEFT[mv] ? -v : v);
+  Rig.book = { P, BASE, ACT, CLS, GAIT, OWN, LEFT };
   const mix = (a, b, t) => { const o = { ...a }; for (const q in b) if (typeof b[q] === "number") o[q] = q in a ? lerp(a[q], b[q], t) : b[q]; return o; };
   const STY = { low: { hy: 9, ffx: 7, fbx: -8, lean: 0.1, hwy: 6, hsy: 4 }, tall: { hy: -3, lean: -0.09, ffx: -9, fbx: 9, hwy: -2 }, wide: { hy: 4, ffx: 10, fbx: -11, lean: -0.03 }, lean: { hx: -4, lean: 0.18, hwx: -7, hwy: -5, hsx: 4, ffx: 5 }, proud: { hy: -3, lean: -0.14, ffx: -4, fbx: 6, hsx: -7, hsy: 7, hd: -0.12 } };
   const beat = (T, every, len) => { const q = (T % every) / len; return q < 1 ? q : -1; };
@@ -163,7 +164,7 @@
       if (s.does && GL.Habit) p = GL.Habit.pose(p, s.does, T, mix);
     }
     if (s.stance === "fist") { /* light on the feet, hands never quite still */ if (!s.guard && (s.st === "idle" || s.st === "move")) { const b = Math.sin(T * 5.2), tired = s.wind || 0; p.hy += Math.abs(b) * 3 * (1 - tired * 0.7) + tired * 4; p.hsx += Math.sin(T * 3.1) * 3; p.hsy += b * 2 + tired * 15; p.hwy += Math.cos(T * 4.1) * 2 + tired * 11; p.hwx += Math.cos(T * 2.7) * 2; p.lean += Math.sin(T * 2.6) * 0.03; }
-      if (s.guard) p = mix(p, { hsx: 25, hsy: -149, hwx: 21, hwy: -141, hy: p.hy + 9, hx: p.hx - 3, lean: 0.24, hd: 0.26 }, s.guardK ?? 1); } else if (s.guard) { p = mix(p, { hsx: s.twin ? 26 : 35, hsy: -116, as: s.twin ? -1.1 : 0, hy: p.hy + 6, lean: 0.17, hwx: s.twin ? 20 : p.hwx - 6, hwy: s.twin ? -112 : p.hwy, aw: s.twin ? -0.5 : s.pole ? -0.5 : p.aw, hd: 0.12 }, s.guardK ?? 1); }
+      if (s.guard) p = mix(p, { hsx: 25, hsy: -149, hwx: 21, hwy: -141, hy: p.hy + 9, hx: p.hx - 3, lean: 0.24, hd: 0.26 }, s.guardK ?? 1); } else if (s.guard) { p = mix(p, { hsx: s.twin ? 26 : 35, hsy: -116, as: s.twin ? -1.1 : s.bow ? 0.5 : 0, hy: p.hy + 6, lean: 0.17, hwx: s.twin ? 20 : p.hwx - 6, hwy: s.twin ? -112 : p.hwy, aw: s.twin ? -0.5 : s.pole ? -0.5 : p.aw, hd: 0.12 }, s.guardK ?? 1); }
     const act = s.st === "attack" && ((OWN[s.cls] && OWN[s.cls][s.mv]) || ACT[s.mv]);
     if (act) {
       const [W, S] = act;
@@ -197,7 +198,7 @@
     if (s.st === "down") { /* rocked back, knees go, then the finger goes up */ const u = clamp(s.t / 0.2, 0, 1), q = U.ease(clamp((s.t - 0.14) / 0.42, 0, 1)); p = mix(p, { lean: -0.46, hx: -16, hy: -74, hwx: -28, hwy: -104, aw: 0.5, hsx: -4, hsy: -130, as: -0.9, ffx: 28, fbx: -30, hd: -0.55 }, U.outQ(u) * (1 - q)); p = mix(p, { hx: -4, hy: -42, lean: 0.36, ffx: 22, ffy: 0, fbx: -36, fby: -2, hwx: 22, hwy: -14, aw: 0.05, hsx: 43, hsy: -114 - Math.sin(T * 3) * 2, as: 1.2, hd: 0.4, kneel: 1 }, q); p.kneel = q > 0.5; p.finger = q > 0.95; }
     p.feel = s.feel || { stagger: "pain", floor: "pain", netted: "worry", taunt: "shout", win: "laugh", down: "sad", dead: "pain", dodge: "worry" }[s.st] || (s.st === "attack" ? (s.t > s.w ? "shout" : "angry") : s.flinch > 0 || (s.react && s.react.t < 0.35 && !/block|parry|jar/.test(s.react.k)) ? "pain" : s.guard ? "angry" : s.tired ? "worry" : { laugh: "laugh", wave: "glad", box: "angry", stretch: "glad" }[s.does] || "");
     if (s.st === "dead") { const fl = p.feel; p = mix(p, { hy: -74, lean: -0.06, fbx: 1, fby: 0, ffx: 13, ffy: -9, hwx: 20, hwy: -150, aw: -0.8, hsx: 15, hsy: -88, as: 0.4, hd: -0.3 }, U.ease(clamp(s.t / 0.5, 0, 1))); p.fall = U.outQ(clamp(s.t / 0.6, 0, 1)); p.feel = fl; }
-    return p;
+    return GL.SixArt.extra(p, s);
   };
 
   Rig.kit = { limb, ik, poly, METAL, STEEL };

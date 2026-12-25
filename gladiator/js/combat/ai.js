@@ -15,6 +15,7 @@
     if (cls === "hoplomachus") { b.guard += 0.1; b.patience += 0.12; }
     if (cls === "crupellarius") { b.aggro += 0.12; b.guard += 0.08; b.dodge -= 0.15; b.patience += 0.1; }
     if (cls === "dimachaerus") { b.aggro += 0.22; b.parry += 0.14; b.guard -= 0.12; b.dodge += 0.1; }
+    if (cls) GL.Six.lean(cls, b);
     ((f && f.traits) || []).forEach((t) => { const a = GL.TRAITS[t].ai; for (const k in a) b[k] += a[k]; });
     if (s.ai) for (const k in s.ai) b[k] = (b[k] || 0) + s.ai[k];
     const lvl = f ? f.lvl + f.attr.tec * 0.12 : (s.beast ? s.beast.lvl : 5), sk = clamp(lvl / 26, 0.06, 1) ;
@@ -59,10 +60,10 @@
       if (key === a.seen || !near || (c.x - o.x) * o.face < -10) continue;
       if (o.mv.k === "net" ? o.t < o.mv.w * 0.5 : false) continue;
       a.seen = key;
-      const land = o.mv.w - o.t, r = rnd(), can = S.net || c.st.twin ? 0.6 : 1;
+      const fly = GL.Six.FLY[o.mv.k], land = o.mv.w - o.t + (fly ? Math.abs(o.x - c.x) / fly : 0), r = rnd(), can = S.net || c.st.twin ? 0.6 : 1;
       const delay = a.p.react * (0.75 + rnd() * 0.6);
       if (c.state === "attack" && c.t < c.mv.w) break;
-      if (o.mv.k === "net") { a.resp = r < 0.25 + p.skill * 0.5 ? { at: delay + 0.05, d: "dodge", side: 1 } : null; break; }
+      if (o.mv.k === "yank" || o.mv.k === "call") { a.resp = null; break; } if (o.mv.k === "net" || o.mv.k === "noose" || o.mv.k === "haul") { a.resp = r < 0.25 + p.skill * 0.5 ? { at: Math.max(delay + 0.05, land - 0.14), d: "dodge", side: 1 } : null; break; }
       if (land > delay && r < p.parry * can + (o.mv.hv ? 0.08 : 0)) a.resp = { at: Math.max(delay, land - 0.06 - rnd() * 0.05), d: "block", hold: 0.28 };
       else if (o.mv.k === "bash" || o.sp ? r < 0.3 + p.dodge + p.skill * 0.3 : r < p.parry + p.dodge * (o.mv.hv ? 1.6 : 1)) a.resp = { at: Math.min(delay, Math.max(0.02, land - 0.1)), d: "dodge", side: rnd() < 0.5 };
       else if (r < p.parry + p.dodge + p.guard + p.skill * 0.18 && S.block > 0.35) a.resp = { at: delay * 0.7, d: "block", hold: 0.45 + p.patience * 0.4 };
@@ -77,9 +78,10 @@
       }
     }
     if (a.hold > 0) w.block = 1;
+    /* a rider, an archer and somebody with a rope have other things to think about */ if (GL.Six.think(g, c, dt, w, a, p, t)) return w;
 
     /* 2. Read the situation */
-    const ranged = S.mv === "pole", reach = S.reach * GL.CLASSES[S.cls].range, open = (t.state === "stagger" && t.dur - t.t > 0.2) || t.state === "netted" || t.state === "taunt" || c.rip > 0;
+    const ranged = S.pole, reach = S.reach * GL.CLASSES[S.cls].range, open = (t.state === "stagger" && t.dur - t.t > 0.2) || t.state === "netted" || t.state === "taunt" || c.rip > 0;
     const lowSt = c.stam < S.maxSt * (0.2 + p.patience * 0.18), inR = ad < reach + 8 && Math.abs(dz) < 26;
     if (lowSt && a.mode !== "rest" && !open) { a.mode = "rest"; a.restTo = c.capSt * (0.62 + p.patience * 0.2); }
     if (a.mode === "rest" && (c.stam > a.restTo || open)) a.mode = "in";
@@ -112,18 +114,18 @@
         if (!chained) {
           a.chain = Math.floor(rnd() * (1.2 + aggro * 2.6)); a.cd = 0.35 + (1 - aggro) * 0.8 + p.patience * rnd() * 1.1;
           if (c.furor >= S.spCost && rnd() < 0.2 + p.trick * 0.4) { w.press = "special"; return w; }
-          if (t.guard && t.guardT > 0.3 && !S.net && ad < 80 && rnd() < (a.plan === "bully" || a.read === "guard" ? 0.3 : 0) + 0.3 + p.trick * 0.5 + p.skill * 0.25) { w.press = "bash"; a.cd = 0.05; return w; }
+          if (t.guard && t.guardT > 0.3 && !S.net && (!S.noose || c.rope) && ad < 80 && rnd() < (a.plan === "bully" || a.read === "guard" ? 0.3 : 0) + 0.3 + p.trick * 0.5 + p.skill * 0.25) { w.press = "bash"; a.cd = 0.05; return w; }
           if (rnd() < 0.14 + aggro * 0.14 - (t.state === "idle" ? 0.05 : 0) && c.stam > 34) { w.press = "heavy"; a.feint = rnd() < (p.trick - 0.2) * (0.3 + p.skill) * (t.ctrl === "human" ? 1 : 0.4) ? 1 : 0; return w; }
         } else a.chain--;
         w.press = "light";
         return w;
       }
-      if (c.furor >= S.spCost && ad < reach + 110 && ad > reach && ["secutor", "murmillo", "thraex"].includes(S.cls) && rnd() < dt * (0.6 + p.trick)) { w.press = "special"; return w; }
+      if (c.furor >= S.spCost && ad < reach + 110 && ad > reach && ["secutor", "murmillo", "thraex", "eques", "scissor"].includes(S.cls) && rnd() < dt * (0.6 + p.trick)) { w.press = "special"; return w; }
       if (ad > 210 && rnd() < p.show * dt * 0.8 && t.state !== "attack") { w.press = "taunt"; return w; }
     }
 
     /* 4. Feet */
-    if (a.next <= 0) { a.next = 0.4 + rnd() * 0.7; if (rnd() < 0.4) a.strafe *= -1; const y = c.way.burst; a.lean = rnd() < aggro - y * 0.3 ? 1 : rnd() < 0.5 - y * 0.3 ? 0 : -1; if (S.cls === "secutor") a.lean = 1; }
+    if (a.next <= 0) { a.next = 0.4 + rnd() * 0.7; if (rnd() < 0.4) a.strafe *= -1; const y = c.way.burst; a.lean = rnd() < aggro - y * 0.3 ? 1 : rnd() < 0.5 - y * 0.3 ? 0 : -1; if (S.cls === "secutor" || S.cls === "provocator") a.lean = 1; }
     let ideal = a.mode === "rest" ? reach + 95 : a.cd > 0.35 && a.lean <= 0 ? reach + 44 : reach - 10;
     if (a.plan === "skirmish" && !ranged && a.mode !== "rest" && a.cd > 0.25) ideal = reach + 62; if (a.plan === "counter" && a.mode !== "rest" && a.cd > 0.1) ideal = reach + 24;
     if (ranged && a.mode !== "rest") ideal = a.cd > 0.2 ? reach + 14 : reach - 6;

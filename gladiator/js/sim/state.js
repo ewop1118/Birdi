@@ -41,7 +41,7 @@
   GL.houseDef = (id) => (id === "suranus" && GL.G && GL.G.flags.lost_pompeii ? { ...GL.HOUSES.find((h) => h.id === id), city: "rome" } : null) || GL.HOUSES.find((h) => h.id === id) || { name: "Independent", col: "#4b4138", col2: "#c9b27c", str: 5, city: "capua", beast: "swords", lan: "nobody" };
   GL.house = (id) => GL.G.houses.find((h) => h.id === id);
   GL.houseRecruit = (h, lvl) => {
-    const D = GL.houseDef(h.id), fav = { nets: "retiarius", heavy: "murmillo", spears: "hoplomachus", show: "dimachaerus", beasts: "hoplomachus", brutal: "secutor" }[D.style];
+    const D = GL.houseDef(h.id), fav = R.pick(GL.SCHOOL_FAV[D.style] || [undefined]);
     const f = GL.makeFighter({ lvl, house: h.id, cls: fav && R.chance(0.45) ? fav : undefined, gift: D.style === "elite" || D.style === "skill" ? 0.12 : 0, traits: D.style === "brutal" && R.chance(0.5) ? ["brutal", R.pick(["hothead", "stoic", "greedy", "cunning"])] : undefined });
     GL.G.fighters[f.id] = f; h.roster.push(f.id); return f;
   };

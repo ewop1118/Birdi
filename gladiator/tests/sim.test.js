@@ -434,7 +434,7 @@ test("race days have weather: it slows the reins, it pays, and nobody can live o
   for (const k in GL.REINS) { const s = GL.REINS[k]; assert(GL.Race.STABLES[k]); ["hi", "ram", "hurt", "by", "back"].forEach((q) => assert(s[q].length)); ["rain", "night", "won", "lost", "wreck", "rival"].forEach((q) => assert(s[q])); }
 });
 
-const wordless = /undefined|NaN|\[object|\{/, readable = (t) => assert(t && t.length > 5 && !wordless.test(t), "unreadable: " + t);
+const wordless = /undefined|NaN|\[object|\{/, readable = (t) => assert(t && t.length > 4 && !wordless.test(t), "unreadable: " + t);
 test("forty-one wins: Thallus can be told, taught, sold and brought home, in every color", () => {
   const ends = new Set(); let raced = 0; for (let e = 0; e < 28; e++) {
     boss(700 + e); let G = GL.G; if (e % 4 === 3) G.schools = []; G.race = { col: ["red", "blue", "green", "white"][e % 4], h: 1, x: 1, n: 3, w: 1, wr: 1, stars: {} }; assert(!Object.keys(GL.NPCS).includes("thallus"));

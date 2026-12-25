@@ -8,7 +8,7 @@
   GL.pop = (f) => Math.round(f.pop ?? U.clamp((f.elo - 1040) / 11 + f.w * 0.5 + (f.famous ? 18 : 0), 0, 95));
   GL.addPop = (f, n) => { f.pop = U.clamp((f.pop ?? GL.pop(f)) + n * (n > 0 ? 1 + ((f.crs || {}).crowd || 0) * 0.15 : 1), 0, 100); };
   /* ---- the price of each kind of fighter goes up and down ---- */
-  M.state = () => { const G = G_(); return (G.mk = G.mk || { ix: Object.fromEntries(GL.CLASS_IDS.map((k) => [k, 1])), hist: [], why: "Quiet. Nobody is in a hurry.", hot: null }); };
+  M.state = () => { const G = G_(); const x = (G.mk = G.mk || { ix: {}, hist: [], why: "Quiet. Nobody is in a hurry.", hot: null }); /* schools that a save has never heard of start at the going rate */ if (!x.six) { x.six = 1; GL.CLASS_IDS.forEach((k) => { if (!(x.ix[k] > 0)) x.ix[k] = 1; }); x.hist.forEach((h) => { while (h.length <= GL.CLASS_IDS.length) h.push(1); }); } return x; };
   M.ix = (cls) => M.state().ix[cls] || 1;
   M.worth = (f) => r10(GL.price(f) * M.ix(f.cls) * (0.88 + GL.pop(f) / 300));
   M.push = (cls, n) => { const x = M.state(); x.ix[cls] = U.clamp((x.ix[cls] || 1) + n, 0.65, 1.6); };
@@ -48,7 +48,7 @@
   M.buy = (f, price) => { const G = G_(); if (!GL.school()) return "You have no school."; if (beds() < 1) return "Your quarters are full."; if (G.money < price) return "You cannot afford it."; if (f.forHire) { const m = G.market[G.city]; if (!m || !m.people.includes(f.id)) return "Gone."; const e = S.recruit(f.id, undefined, price); if (e) return e; delete G.hag[f.id]; return null; } const e = M.canAsk(f); if (e) return e; M.join(f, price, "transfer"); delete G.hag[f.id]; return null; };
 
   /* ================= the auction ================= */
-  const SOLD = ["hard", "sly", "vain", "def"], manner = (h) => GL.BIDDERS[{ brutal: "hard", elite: "vain", show: "vain", skill: "sly", nets: "sly", beasts: "hard" }[GL.houseDef(h).style] || "def"] || SOLD, FAV = { nets: "retiarius", heavy: "murmillo", spears: "hoplomachus", show: "dimachaerus", beasts: "hoplomachus", brutal: "secutor" };
+  const SOLD = ["hard", "sly", "vain", "def"], manner = (h) => GL.BIDDERS[{ brutal: "hard", elite: "vain", show: "vain", skill: "sly", nets: "sly", beasts: "hard" }[GL.houseDef(h).style] || "def"] || SOLD, FAV = (h, c) => (GL.SCHOOL_FAV[GL.houseDef(h).style] || []).includes(c);
   M.manner = manner;
   M.schedule = (soon) => {
     const G = G_(), open = GL.World.open().filter((c) => !G.flags["lost_" + c]), home = G.schools.map((s) => s.city).filter((c) => open.includes(c)), city = home.length && R.chance(0.65) ? R.pick(home) : R.pick(open), A = (G.auc = { day: G.day + (soon || R.i(8, 12)), city, lots: [], n: ((G.auc && G.auc.n) || 0) + 1 });
@@ -64,7 +64,7 @@
   M.here = () => { const a = G_().auc; return !!a && a.city === G_().city && !G_().travel; };
   /* who in the hall wants this one, and how far they will go. The purse of each owner is real */
   M.hall = (l) => {
-    const G = G_(), f = GL.F(l.id), w = M.worth(f); return R.shuffle(G.houses.filter((h) => h.id !== l.from && h.money > l.min * 1.3 && h.roster.length < 14)).slice(0, R.i(2, 4)).map((h) => { const D = GL.houseDef(h.id), b = manner(h.id); return { h: h.id, max: r10(Math.min(h.money * 0.55, w * R.f(0.66, 1.12) * b.nerve * (FAV[D.style] === f.cls ? 1.18 : 1) * (h.att < -25 ? 1.1 : 1) * (f.star ? 1.2 : 1))), pace: b.pace }; });
+    const G = G_(), f = GL.F(l.id), w = M.worth(f); return R.shuffle(G.houses.filter((h) => h.id !== l.from && h.money > l.min * 1.3 && h.roster.length < 14)).slice(0, R.i(2, 4)).map((h) => { const b = manner(h.id); return { h: h.id, max: r10(Math.min(h.money * 0.55, w * R.f(0.66, 1.12) * b.nerve * (FAV(h.id, f.cls) ? 1.18 : 1) * (h.att < -25 ? 1.1 : 1) * (f.star ? 1.2 : 1))), pace: b.pace }; });
   };
   M.open = (i) => { const l = G_().auc.lots[i]; return { i, l, f: GL.F(l.id), price: l.min, who: null, log: [], in: M.hall(l), calls: 0, done: 0 }; };
   M.step = (p) => r10(p < 500 ? 20 : p < 1500 ? 50 : p < 5000 ? 150 : p < 15000 ? 400 : 1000);
@@ -103,6 +103,6 @@
     if (G.auc.day < G.day) { const had = G.auc; had.lots.forEach((l, i) => { if (!l.res && GL.F(l.id)) { const L = M.quiet(i); if (L.who === "me") stops.push(["note", "Your messenger bought " + L.f.name + " for " + U.hs(L.price) + "."]); else if (l.lim) stops.push(["note", L.f.name + " went for more than your limit: " + U.hs(L.price) + "."]); } }); G.aucLast = { d: had.day, city: had.city, lots: had.lots.filter((l) => l.res).map((l) => ({ nm: l.nm, res: l.res })) }; M.schedule(); }
     else if (G.auc.day === G.day) stops.push(["note", M.here() ? "Auction day. The hall opens this morning: Fighters, Recruit, Auction." : "Auction day in " + GL.CITIES[G.auc.city].name + ". Your messenger will be there with your limits."]);
     const l = (G.bidsIn = (G.bidsIn || []).filter((b) => b.until > G.day && GL.F(b.f) && GL.isMine(b.f)));
-    GL.crew().forEach((f) => { if (!f.sale || !R.chance(0.3) || l.filter((b) => b.f === f.id).length > 2) return; const w = M.worth(f), h = R.pick(G.houses.filter((x) => x.money > w * 1.2 && x.roster.length < 14 && x.att > -70 && !l.some((b) => b.f === f.id && b.h === x.id))); if (!h) return; const sweet = U.clamp(1.25 - (f.sale.ask / w) * 0.35, 0.4, 1), n = r10(Math.min(f.sale.ask, w * R.f(0.72, 1.12) * (FAV[GL.houseDef(h.id).style] === f.cls ? 1.15 : 1))); if (!R.chance(sweet)) return; l.push({ f: f.id, h: h.id, n, until: G.day + 5 }); stops.push(["note", GL.houseDef(h.id).name + " offers " + U.hs(n) + " for " + f.name + "."]); });
+    GL.crew().forEach((f) => { if (!f.sale || !R.chance(0.3) || l.filter((b) => b.f === f.id).length > 2) return; const w = M.worth(f), h = R.pick(G.houses.filter((x) => x.money > w * 1.2 && x.roster.length < 14 && x.att > -70 && !l.some((b) => b.f === f.id && b.h === x.id))); if (!h) return; const sweet = U.clamp(1.25 - (f.sale.ask / w) * 0.35, 0.4, 1), n = r10(Math.min(f.sale.ask, w * R.f(0.72, 1.12) * (FAV(h.id, f.cls) ? 1.15 : 1))); if (!R.chance(sweet)) return; l.push({ f: f.id, h: h.id, n, until: G.day + 5 }); stops.push(["note", GL.houseDef(h.id).name + " offers " + U.hs(n) + " for " + f.name + "."]); });
   };
 })(globalThis.GL);
