@@ -25,7 +25,54 @@
   const freeze = (t) => { if (holdCd <= 0 && !aside) { hold = Math.max(hold, t); holdCd = 0.45; } };
   const roar = (amp, x, mood, hush) => GL.Arena.roar(layers, amp, x, mood, hush);
   const jolt = (f, k, z, pow, from) => { f.re = { k, z, pow, t: 0, back: from ? (from.x - f.x) * f.face < -4 : 0 }; };
-  const wearOf = (f) => (GL.set.wear !== 0 && !f.beast && f.spec ? (f.spec.wr = f.spec.wr || Wr.fresh()) : null);
+  const wearOf = (f, must) => ((GL.set.wear !== 0 || must) && !f.beast && f.spec ? (f.spec.wr = f.spec.wr ? Wr.own(f.spec.wr) : Wr.fresh()) : null);
+
+  /* ---- what a blow leaves behind. None of it changes who wins ---- */
+  const wet = () => !!GL.set.blood && !meta.blunt, side = (d, a) => Math.sign(at(d) - at(a)) || a.face;
+  const kindOf = (a, mv) => (mv.k === "bash" || a.st.mv === "maul" ? "crush" : mv.k === "thrust" || (a.st.mv === "dagger" && !FX.SW[mv.n]) ? "stab" : "gash");
+  /* a cut lies on the body the way the blade went over it */
+  const slant = (mv) => { const s = FX.SW[mv.n]; return s ? Math.PI - s[0] : undefined; };
+  const bleed = (f, dur, pow, from) => { if (wet()) f.jet = { t: 0, dur, pow, from }; };
+  function gore(e, pow, x, h, f) {
+    const { a, d, mv } = e, w = wearOf(d), k = kindOf(a, mv), cuts = mv.k !== "bash"; if (w) Wr.hit(w, e.zone, pow, { blood: wet() && cuts, kind: k, a: slant(mv), metal: e.metal }); if (!wet() || !cuts) return;
+    if (d.beast) { d.cuts = d.cuts || []; if (d.cuts.length < 5) d.cuts.push([k, pow, (d.cuts.length * 37) % 50, (d.cuts.length * 17) % 14]); }
+    if (a.spec) a.spec.W1.wet = Math.min(0.95, (a.spec.W1.wet || 0) + 0.12 + pow * 0.35);
+    /* whoever stands that close gets some of it */
+    if (pow > 0.3 && a.spec && R() < 0.35 + pow * 0.6) { const v = wearOf(a); if (v) Wr.spatter(v, 0.2 + pow * 0.6, Math.PI); }
+    if (pow > 0.45) { GL.Audio.play("squelch", 0); bleed(d, 0.7 + pow * 1.6, 90 + pow * 120, e.zone); FX.bits(x, d.z, h, f, pow * 3, 0.8, k === "crush" ? [0, 1, 4] : [0, 1, 5]); if (e.zone === "head" && pow > 0.6) FX.bits(x, d.z, h, f, 2, 0.9, [4]); }
+    if (e.crit && pow > 0.7) FX.glass(2);
+  }
+  /* the last blow, when there is no way back from it. how: head | arm | belly | throat | through | skull */
+  const ENDS = { sword: ["head", "belly", "arm", "throat"], sica: ["belly", "arm", "head"], dagger: ["throat", "belly", "through"], pole: ["through", "through", "throat"], maul: ["skull"] };
+  function endOf(a) { const l = a.beast ? ["throat", "belly"] : ENDS[a.st.mv] || ENDS.sword; return l[Math.floor(R() * l.length)]; }
+  function finisher(d, a, how) {
+    if (!wet() || d.beast) return; const w = wearOf(d, 1); if (!w) return; const f = side(d, a), s = gs(d.z), S = d.spec, x = at(d), full = GL.Gore.on(), up = (d.lp ? -d.lp.hy : 60) * s, z = d.z, say = GL.Audio.play; if (!full && /head|arm|belly/.test(how)) how = "throat";
+    const draw = (what) => (c1) => { c1.scale(s, s); Rig.piece(c1, S, what); }; FX.pool(x, z, 30, 6); w.hands = 1; w.soak = 1;
+    if (how === "head") { w.off = "head"; FX.limb({ x: x + f * 6, z: z + 4, h: up + 74 * s, vx: f * rr(80, 150), vh: rr(190, 250), va: f * rr(5, 9), lo: 13 * s, rest: f * 1.5, draw: draw("head"), land: () => GL.Audio.play("thud") }); bleed(d, 3.6, 330, "vent"); FX.jet(x, z, up + 60 * s, -Math.PI / 2 + f * 0.3, 330, 26); say("bone"); }
+    else if (how === "arm") { w.off = "arm"; Wr.mark(w, "torso", "gash", 1, { x: 4, y: -34, a: 2.3 }); FX.limb({ x: x + d.face * 24, z: z + 5, h: up + 40 * s, vx: f * rr(60, 130), vh: rr(200, 280), va: f * rr(6, 10), lo: 13 * s, rest: 1.18, draw: draw("arm"), land: () => GL.Audio.play("clang") }); bleed(d, 3.6, 270, "vent"); FX.jet(x + d.face * 20, z, up + 40 * s, d.face > 0 ? -0.5 : Math.PI + 0.5, 300, 20); say("bone"); }
+    else if (how === "belly") { w.belly = 0.05; w.gut = 1; bleed(d, 3, 120, "vent"); FX.bits(x + d.face * 14, z, up + 10, d.face, 4, 0.5, [2, 0, 2]); say("squelch"); }
+    else if (how === "through") { Wr.mark(w, "torso", "stab", 1, { x: 5, y: -36 }); bleed(d, 3.2, 210, "torso"); FX.jet(x - d.face * 14, z, up + 36 * s, f > 0 ? -0.2 : Math.PI + 0.2, 380, 24); FX.bits(x - d.face * 14, z, up + 36 * s, f, 4, 1, [0, 1, 3]); say("spear"); }
+    else if (how === "skull") { Wr.mark(w, "head", "crush", 1, { x: 1, y: -5 }); Wr.mark(w, "head", "crush", 0.9, { x: 5, y: 3 }); Wr.mark(w, "torso", "spray", 1, { y: -50, a: Math.PI / 2 }); bleed(d, 2.6, 170, "head"); FX.bits(x, z, up + 78 * s, f, 11, 1.05, [0, 1, 3, 4, 4]); say("bone"); }
+    else { Wr.mark(w, "torso", "gash", 0.95, { x: 3, y: -54, a: 0.12 }); Wr.mark(w, "torso", "spray", 1, { x: 3, y: -42, a: Math.PI / 2 }); bleed(d, 4, 250, "neck"); }
+    say("squelch"); say("gush"); const v = wearOf(a); if (v && !a.beast) for (let i = 0; i < 4; i++) Wr.spatter(v, 0.75, Math.PI); if (a.spec) a.spec.W1.wet = 0.95; FX.glass(5); d.ended = how; const g0 = g; setTimeout(() => { if (done && g === g0 && GL.Chat.gore) GL.Chat.gore(how, T); }, 900);
+  }
+  const rr = (a, b) => a + R() * (b - a);
+  /* somebody goes down for good, or to their knees with one deep wound more and a hand pressed on it */
+  function fell(d, a, f) {
+    if (!wet()) return; if (d.beast) { bleed(d, 3, 170, "torso"); FX.bits(at(d), d.z, 50, f, 7, 0.9, [0, 1, 2, 5]); FX.pool(at(d), d.z, 40, 7); GL.Audio.play("squelch"); return; } if (!a) return; if (fated(d)) { finisher(d, a, endOf(a)); settle(d, d.spec.wr.off || d.spec.wr.belly ? 0.95 : 0.6); return; }
+    const w = wearOf(d); if (w) { const k = kindOf(a, (d.lastHit || {}).mv || { n: "slash" }); Wr.mark(w, "torso", k, 0.95, { x: 5, y: -25, a: 2.4 }); w.soak = 1; w.hands = 1; d.clutch = 1; } bleed(d, 2.6, 130, "torso"); FX.bits(at(d), d.z, 80, f, 3, 0.8, [0, 1, 5]); GL.Audio.play("squelch"); FX.glass(2);
+  }
+  /* nobody walks away from this one: a match to the death, against one person whose story does not need them later */
+  const fated = (d) => !!meta.lethal && d.team > 0 && !d.beast && d.src && !["orcus", "ferox", "bato"].includes(d.src.id) && g.list.filter((x) => x.team > 0).length === 1 && !g.waves.length;
+  const settle = (d, secs, g0 = g) => setTimeout(() => { if (done && g === g0) { d.end = "dead"; d.endT = 0; GL.Audio.play("down"); FX.quake(at(d), d.z, 1); FX.pool(at(d) - d.face * 82, d.z + 2, 42, 6); } }, secs * 1000);
+  /* the heart goes on for a while. m: the picture's own scale, to find the place again on the sand */
+  function spout(f, tip, m, s, dt) {
+    const w = f.spec && f.spec.wr, j = f.jet; if (w && w.gut && w.belly < 1) w.belly = Math.min(1, w.belly + dt * 1.6); if (!j) { if (wet() && E.alive(f) && !(hold > 0)) { const q = 1 - f.hp / f.st.maxHp; if (q > 0.35 && R() < dt * q * 5) FX.bleed(at(f) + rr(-12, 12), f.z + 1, rr(40, 100) * s); if (tip && f.spec && f.spec.W1.wet > 0.3 && !f.mv && R() < dt * f.spec.W1.wet * 2.4) FX.bleed(at(f) + tip.x * s * f.face, f.z + 1, Math.max(4, -tip.y * s)); } return; }
+    if (hold > 0) return; j.t += dt; const u = j.t / j.dur; if (u >= 1) { f.jet = null; return; } const beat = Math.pow(Math.max(0, Math.sin(j.t * 8.4 + 0.9)), 1.4) * (1 - u * 0.75); let x, h, a;
+    if (tip && tip.vent && (j.from === "vent" || !j.from)) { const [vx, vy, va] = tip.vent, dx = vx - m.e, dy = vy - m.f, n = m.a * m.a + m.b * m.b; x = (m.a * dx + m.b * dy) / n; h = gy(f.z) - (m.a * dy - m.b * dx) / n; x += at(f) - wx(at(f), f.z); a = va; }
+    else { const [zx, zh] = f.beast || !f.lp ? [0, 50] : j.from === "neck" ? spot(f.lp, "head").map((v, i) => (i ? v - 14 : v)) : spot(f.lp, j.from === "vent" ? "torso" : j.from); x = at(f) + zx * f.face * s; h = zh * s; a = f.face > 0 ? -0.55 : Math.PI + 0.55; if (f.end === "dead") { x = at(f) - f.face * (j.from === "neck" || j.from === "head" ? 96 : 60) * s; h = 26 * s; a = -Math.PI / 2 - f.face * 0.3; } }
+    if (beat > 0.12 && R() < dt * 60 * 0.8) FX.jet(x, f.z, Math.max(3, h), a, j.pow * (0.4 + beat * 0.75), beat * 3.4); if (u > 0.1 && R() < dt * 0.9) FX.pool(x, f.z, 12, 3);
+  }
   const HEAVY = { over: "over", leap: "over", thrust: "thrust", poke: "thrust", lunge: "thrust", rush: "thrust" };
   /* the painted face by the health bar tells how it is going */
   function mug(f) { if (f.beast || !f.src) return; const q = f.hp / f.st.maxHp, n = q < 0.34 ? 2 : q < 0.67 ? 1 : 0; if (n === (f.mug || 0)) return; f.mug = n; const box = hud.querySelector(f === g.list[0] ? ".fc.me .por" : f === el.foe ? ".fc.foe .por" : ".x"); if (!box) return; const t = document.createElement("div"); t.innerHTML = GL.Portrait.img(f.src.id, "", { ...faceOf(f) }); if (t.firstElementChild) box.replaceWith(t.firstElementChild); }
@@ -44,8 +91,7 @@
       case "hit": {
         A(meta.blunt ? "wood" : e.crit ? "crit" : e.metal ? (e.heavy ? "crash" : "plate") : e.mv.k === "bash" ? "thud" : { pole: "spear", sica: "hookcut", dagger: "stab", maul: "maul", sword: e.mv.k === "thrust" ? "stab" : "cut" }[e.a.st.mv] || "cut");
         const d = e.d, f = Math.sign(at(d) - at(e.a)) || e.a.face, pow = clamp((e.dmg / d.st.maxHp) * 5 + (e.crit ? 0.25 : 0) + (e.heavy ? 0.15 : 0) + (e.rip ? 0.15 : 0), 0.08, 1), s1 = gs(d.z), [zx, zh] = d.beast || !d.lp ? [0, 66] : spot(d.lp, e.zone), h = zh * s1, x = at(d) + zx * d.face - f * (d.beast ? 34 : 9);
-        FX.hit(e, pow, x, h, f); if (pow > 0.24 && R() < 0.35 + pow) cry(d, "pain", 0.45 + pow * 0.6); jolt(d, e.mv.k === "bash" ? "thrust" : HEAVY[e.mv.n] || "cut", e.zone, pow, e.a); const w = wearOf(d); if (w) Wr.hit(w, e.zone, pow, { blood: GL.set.blood && !meta.blunt, edge: e.mv.k !== "bash", metal: e.metal });
-        if (!meta.blunt && GL.set.blood && e.mv.k !== "bash" && e.a.spec) e.a.spec.W1.wet = Math.min(0.95, (e.a.spec.W1.wet || 0) + 0.12 + pow * 0.35);
+        FX.hit(e, pow, x, h, f); if (pow > 0.24 && R() < 0.35 + pow) cry(d, "pain", 0.45 + pow * 0.6); jolt(d, e.mv.k === "bash" ? "thrust" : HEAVY[e.mv.n] || "cut", e.zone, pow, e.a); gore(e, pow, x, h, f); d.lastHit = { zone: e.zone, mv: e.mv };
         if (pow > 0.5) { shake(0.2 + pow * 0.32, f, 0.25); freeze(0.02 + pow * 0.045); punch = Math.max(punch, pow * 0.055); FX.scuff(at(d), d.z, f, 26 + pow * 40); } if (e.crit) { slow = Math.max(slow, 0.16); flash = Math.max(flash, 0.12); }
         if (e.crit || e.rip || pow > 0.75) roar(0.55 + pow * 0.35, d.x, "shout"); mug(d);
         /* your blows are cheered, theirs are winced at */
@@ -68,7 +114,7 @@
       case "ringout": { A("plunge"); cry(e.c, "fall", 1); shake(0.45, e.c.out, 0.6); FX.splash(at(e.c) + e.c.out * 46, e.c.z); call(e.c, "Into the water", "#a9dfe6", 1); roar(1.1, at(e.c), "glad"); if (!cine && e.by && !g.list.some((x) => x.team === e.c.team && E.alive(x))) { cine = { t: 0, len: 99, on: e.by, off: e.c, big: grand() }; punch = 0.12; } break; }
       case "wound": call(e.c, { arm: "Arm wounded", legs: "Leg wounded", head: "Dazed", torso: "Ribs hurt" }[e.zone], "#ff8a70", 1); say(mine(e.c) ? "bad" : "ooh", 0.75); roar(0.5, at(e.c), "shock"); break;
       case "taunted": say("great", 0.5); break; case "gift": say("adore", 0.8); call(e.c, "Roses from the stands", "#ffb8a8", 1); FX.petals(at(e.c), e.c.z, 26); roar(0.7, at(e.c), "glad"); break;
-      case "down": { cry(e.c, "fall", 1); const f = Math.sign(at(e.c) - (e.by ? e.by.x : at(e.c) - 1)) || 1; A("down"); shake(0.55, f, 0.4); FX.quake(at(e.c), e.c.z, 1.1); if (!meta.blunt) FX.pool(at(e.c), e.c.z, 20); roar(1.1, at(e.c), "shout", 0.22); mug(e.c); if (!g.list.some((x) => x.team === e.c.team && E.alive(x)) && e.by && !cine) { cine = { t: 0, len: 99, on: e.by, off: e.c, big: grand() }; punch = 0.16; } else say("fall", 0.9); break; }
+      case "down": { cry(e.c, "fall", 1); const f = Math.sign(at(e.c) - (e.by ? e.by.x : at(e.c) - 1)) || 1; A("down"); shake(0.55, f, 0.4); FX.quake(at(e.c), e.c.z, 1.1); if (!meta.blunt) { FX.pool(at(e.c), e.c.z, 24, 5); fell(e.c, e.by, f); } roar(1.1, at(e.c), "shout", 0.22); mug(e.c); if (!g.list.some((x) => x.team === e.c.team && E.alive(x)) && e.by && !cine) { cine = { t: 0, len: 99, on: e.by, off: e.c, big: grand() }; punch = 0.16; } else say("fall", 0.9); break; }
       case "stand": call(e.c, "Leave my friend alone!", "#ffe08a", 1); cry(e.c, "effort", 1); say("great", 0.7); roar(0.8, at(e.c), "glad"); break; case "shrug": call(e.c, "Not my problem", "#c9b8a8"); say("ooh", 0.5); break;
       case "wave": A("horn"); banner(g.waves.length ? "The gate opens again" : "The last of them"); break; case "tired": if (e.c === human) { call(human, "Exhausted", "#ff9d86"); A("bad"); } break; case "nofuror": if (e.c === human) A("bad"); break;
       case "begin": A("horn"); GL.Audio.stands.herald("fight", 0.9, 0.35); if (!meta.blunt) { const s = g.list.find((x) => x.team > 0 && x.sig); if (s) setTimeout(() => { if (done && phase === "fight") banner(s.sig.name, s.sig.tip); }, g.cond ? 3200 : 700); } if (g.cond) setTimeout(() => { if (done) banner(GL.CONDS[g.cond].name, GL.CONDS[g.cond].d); }, 500); break;
@@ -102,20 +148,20 @@
     Wr.now = T; Wr.lite = GL.Fight.low; if (f.spec && f.spec.wr && !meta.blunt) Wr.hurt(f.spec.wr, 1 - f.hp / f.st.maxHp, fdt);
     const S = f.spec; let pose = null; if (!f.beast) { f.gk = lerp(f.gk || 0, f.guard ? 1 : 0, 0.35); if (f.mv) { base.mv = f.mv.n; base.w = f.mv.w; base.a = f.mv.a; base.r = f.mv.r; } pose = Rig.pose({ ...base, stance: S.stance, sty: S.sty, idle: T < 2.2 ? S.idle : 0, twin: S.twin, pole: S.pole, guard: f.gk > 0.05, guardK: f.gk, tired: f.stam < f.st.maxSt * 0.2 && f.state === "idle", seed: f.uid });
       /* leave the last pose instead of jumping out of it */
-      const id = st + (f.mv ? f.mv.n : ""); if (id !== f.pid) { if (f.pid !== undefined) { f.from = f.lp; f.bt = 0; } f.pid = id; f.bl = st === "attack" ? Math.min(0.07, f.mv ? f.mv.w * 0.4 : 0.07) : /stagger|floor|down|dead/.test(st) ? 0.05 : 0.12; } if (f.from) { f.bt += fdt; const q = f.bt / f.bl; if (q >= 1) f.from = null; else pose = Rig.blend(f.from, pose, U.ease(q)); } f.lp = pose; heft(f, pose, fdt); }
+      const id = st + (f.mv ? f.mv.n : ""); if (id !== f.pid) { if (f.pid !== undefined) { f.from = f.lp; f.bt = 0; } f.pid = id; f.bl = st === "attack" ? Math.min(0.07, f.mv ? f.mv.w * 0.4 : 0.07) : /stagger|floor|down|dead/.test(st) ? 0.05 : 0.12; } if (f.from) { f.bt += fdt; const q = f.bt / f.bl; if (q >= 1) f.from = null; else pose = Rig.blend(f.from, pose, U.ease(q)); } if (f.clutch && st === "down" && pose.finger) { /* one finger for the editor, one hand for the wound */ const q = f.press = lerp(f.press || 0, 1, 1 - Math.pow(0.02, fdt)); pose.hwx = lerp(pose.hwx, pose.hx + 17, q); pose.hwy = lerp(pose.hwy, pose.hy - 21 + Math.sin(T * 3) * 1.2, q); } f.lp = pose; heft(f, pose, fdt); }
     if (f.out) { c.save(); c.beginPath(); c.rect(x - 200, y - 420, 400, 420 - 62 * f.sink ** 2 + 4 + Math.sin(T * 3) * 1.4); c.clip(); } if (f.out) void 0; else if (pose) FX.shadow(c, x, y, s, f.face, pose, S, f.y); else { c.fillStyle = "rgba(30,12,4,.36)"; c.beginPath(); c.ellipse(x + 6, y + 3, 62 * s, 10 * s, 0, 0, 7); c.fill(); }
     if (f === human) { c.strokeStyle = "rgba(255,214,120,.55)"; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y + 3, 40 * s, 10 * s, 0, 0, 7); c.stroke(); }
     /* thrown off the feet they leave the ground, land, and bounce once. Turning round takes a moment */
     const lie = f.state === "floor" && !f.end ? f.t : -1, lift = lie < 0 ? 0 : lie < 0.24 ? Math.sin((lie / 0.24) * Math.PI) * 24 : lie < 0.4 ? Math.sin(((lie - 0.24) / 0.16) * Math.PI) * 6 : 0; if (lie > 0.22 && f.thud !== f.lieT) { f.thud = f.lieT; FX.quake(at(f) - f.face * f.fell * 34, f.z, 0.75); FX.scuff(at(f), f.z, -f.face * f.fell, 70); }
     f.tn = f.tn === undefined || lie >= 0 ? f.face : clamp(f.tn + Math.sign(f.face - f.tn) * fdt * 15, -1, 1); const fx = f.beast ? f.face : Math.abs(f.tn) < 0.3 ? 0.3 * f.face : f.tn;
-    const tr0 = hold > 0 && f.re && f.re.t < 0.05 ? (Math.floor(T * 60) % 2 ? 2.2 : -2.2) * f.re.pow : 0; c.save(); c.translate(x + tr0, y - (f.y + lift) * s); c.scale(s * fx, s);
+    const m0 = c.getTransform(), tr0 = hold > 0 && f.re && f.re.t < 0.05 ? (Math.floor(T * 60) % 2 ? 2.2 : -2.2) * f.re.pow : 0; c.save(); c.translate(x + tr0, y - (f.y + lift) * s); c.scale(s * fx, s);
     if (f.beast) { if (f.mv) { base.mv = f.mv.n; base.w = f.mv.w; base.a = f.mv.a; base.r = f.mv.r; } if (f.re) { const e = Math.exp(-f.re.t * 9) * f.re.pow; c.rotate(-0.16 * e); c.translate(-10 * e, 3 * e); } }
-    if (f.beast) { Rig.beast(c, f.beast, base); c.restore(); return; }
+    if (f.beast) { Rig.beast(c, f.beast, base); if (f.cuts && GL.set.wear !== 0) { const dn = /down|dead/.test(st); c.save(); if (dn) { c.translate(0, -12); c.scale(1, 0.6); } for (const [i, [k, v, cx, cy]] of f.cuts.entries()) { c.save(); c.translate(24 - cx, -58 + cy); c.scale(0.9, 0.9); GL.Relief.put(c, GL.Gore.hide(k, i, 0.3 + v * 0.6)); c.restore(); } c.restore(); } c.restore(); spout(f, null, m0, s, fdt); return; }
     const tip = Rig.draw(c, S, pose, { time: t, guard: f.guard, netOut: f.st.net && f.netCd > 0 });
     if (f.out) { c.restore(); c.restore(); c.strokeStyle = "rgba(220,240,242,.7)"; c.lineWidth = 2; for (let i = 0; i < 2; i++) { const q = (T * 0.7 + i * 0.5) % 1; c.globalAlpha = 1 - q; c.beginPath(); c.ellipse(x, y - 62 * f.sink ** 2 + 4, 26 + q * 50, 5 + q * 9, 0, 0, 7); c.stroke(); } c.globalAlpha = 1; return; }
     if (f.state === "netted") { c.strokeStyle = "rgba(226,206,150,.9)"; c.lineWidth = 1.3; c.beginPath(); for (let i = -4; i <= 4; i++) { c.moveTo(i * 10 - 6, -132 + Math.abs(i) * 7); c.quadraticCurveTo(i * 15, -70, i * 13, -4); } for (let j = 0; j < 7; j++) { c.moveTo(-34 - j * 3, -116 + j * 17); c.quadraticCurveTo(4, -100 + j * 18, 40 + j * 3, -116 + j * 17); } c.stroke(); }
     if (f.bleedT > 0 && R() < fdt * 6) FX.bleed(at(f) + (R() - 0.5) * 14, f.z + 1, 90 * s);
-    c.restore();
+    c.restore(); spout(f, tip, m0, s, fdt);
     /* blade trail */
     const m = f.mv, live = f.state === "attack" && m.k !== "bash" && m.k !== "net" && f.t > m.w * 0.82 && f.t < m.w + m.a + 0.05, tr = trails.get(f) || []; if (live) { const w = (px, py) => [x + px * s * f.face, y - f.y * s + py * s]; tr.push([...w(tip.x, tip.y), ...w(tip.hx, tip.hy), 0]); if (tr.length > 9) tr.shift(); } else if (tr.length) tr.shift(); trails.set(f, tr);
     if (tr.length > 1) ribbon(tr, f.sp ? "255,176,64" : f.rip > 0 || f.sly > 0 ? "255,214,110" : "255,250,232", m && m.hv ? 0.62 : 0.42);
@@ -164,6 +210,7 @@
     if (theme === "night") { c.fillStyle = "rgba(10,8,34,.24)"; c.fillRect(0, 0, W, H); } if (theme === "rain") { c.strokeStyle = "rgba(200,215,225,.4)"; c.lineWidth = 1.2; c.beginPath(); for (let i = 0; i < 90; i++) { const x = (i * 97 + T * 300) % (W + 60) - 30, y = (i * 53 + T * 1100 + i * i) % H; c.moveTo(x, y); c.lineTo(x - 5, y + 20); } c.stroke(); }
     weatherFx(H, dt);
     if (flash > 0) { c.fillStyle = "rgba(255,226,160," + flash * 0.5 + ")"; c.fillRect(0, 0, W, H); flash -= dt * 2.4; }
+    FX.lens(c, W, H, dt);
     /* bars close in for the last blow */
     if (cine) { const q = U.ease(clamp(cine.t / 0.45, 0, 1)) * (1 - U.ease(clamp((cine.t - cine.len) / 0.4, 0, 1))), b = H * (cine.big ? 0.085 : 0.05) * q; if (b > 0.5) { c.fillStyle = "#0c0504"; c.fillRect(0, 0, W, b); c.fillRect(0, H - b, W, b + 1); } }
     if (human && human.hp < human.st.maxHp * 0.3 && E.alive(human)) { const a = 0.24 + 0.12 * Math.sin(T * 5), q = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.62); q.addColorStop(0, "rgba(130,10,0,0)"); q.addColorStop(1, "rgba(130,10,0," + a + ")"); c.fillStyle = q; c.fillRect(0, 0, W, H); }
@@ -187,7 +234,7 @@
   function camera(dt) {
     let focus = g.list.filter(E.alive); if (phase !== "fight" || !focus.length) focus = [g.list[0], g.list.find((f) => f.team > 0 && f.by === g.list[0]) || g.list.find((f) => f.team > 0)].filter(Boolean);
     /* after the last blow: both of them, then the one still standing */
-    if (cine && cine.t > 0.75 && !meta.asked) focus = [cine.on];
+    if (cine && cine.t > 0.75 && !meta.asked) focus = cine.off && cine.off.ended ? [cine.on, cine.off] : [cine.on];
     const h = human && E.alive(human) ? human : focus[0]; let near = focus; if (focus.length > 3) near = [h, h.tgt || h]; let a = 1e9, b = -1e9; near.forEach((f) => { const lie = f.end === "dead" ? at(f) - f.face * 130 : at(f); a = Math.min(a, at(f), lie); b = Math.max(b, at(f), lie); });
     const fw = room.r - room.l, span = b - a + (W > cv.height / scale ? 205 : 190), most = Math.min(phase === "end" || cine ? 2.05 : 1.7, (room.feet - room.t) / (phase === "end" ? 222 * gs(near[0].z) : 208)); cam.fz = near.reduce((n, f) => n + f.z, 0) / near.length; const zt = clamp(fw / span, Math.min(0.86, most), Math.max(0.6, most)); const half = fw / 2 / cam.z, xt = clamp((a + b) / 2, Math.min(g.W / 2, half - 170), Math.max(g.W / 2, g.W - half + 170)); const k = 1 - Math.pow(0.02, dt); cam.x = lerp(cam.x, xt, k); cam.z = lerp(cam.z, zt, k * 0.6); punch *= Math.pow(cine && cine.t < 0.7 ? 0.35 : 0.004, dt);
     /* a spring brings the camera back after a knock */
@@ -284,7 +331,7 @@
     el.fOver.innerHTML = `<div class="verdict"><h2>${U.esc(foe.src.name)} raises a finger</h2><p>${cr} The editor waits to see what you will do.</p><div class="mm"><i style="width:${Math.round(m * 100)}%"></i><span>Mercy</span><span>Death</span></div><div class="row"><button class="btn gold" data-v="spare">Step back. Let them live</button><button class="btn red" data-v="kill">Finish it</button></div><small>${GL.free() ? "If you kill without need, you owe the owner compensation." : "Every owner remembers who killed their fighters."}</small></div>`;
     requestAnimationFrame(() => done && arrange());
     const asked = performance.now(); touch.x = touch.z = 0; touch.block = false;
-    el.fOver.querySelectorAll("[data-v]").forEach((b) => { b.onclick = () => { /* a thumb that was still striking decides nothing */ if (performance.now() - asked < 450) return; el.fOver.innerHTML = ""; arrange(); const v = b.dataset.v; if (v === "kill") { const a = g.list[0]; a.end = null; a.state = "attack"; a.mv = { ...E.M.sword.heavy, n: a.st.mv === "pole" ? "lunge" : "over", w: 0.4, a: 0.12, r: 0.7 }; a.t = 0; a.x = foe.x - a.face * 66; const go = () => { a.t += 1 / 60; if (a.t < 1.1) setTimeout(go, 16); else { a.state = "idle"; a.end = "win"; a.endT = 0; } }; go(); setTimeout(() => { foe.end = "dead"; foe.endT = 0; GL.Audio.play("crit"); shake(0.6, 0, 1); FX.quake(foe.x, foe.z, 1); FX.pool(foe.x, foe.z, 30); roar(1.1, foe.x, m > 0.55 ? "shock" : "shout", 0.3); slow = 0.3; GL.Audio.stands.react(m > 0.55 ? "boo" : "fall", 1); }, 440); setTimeout(() => finish("kill"), 2300); } else { GL.Audio.stands.react("great", 1); roar(1, g.list[0].x, "glad"); FX.petals(g.list[0].x, g.list[0].z, 30); banner("Missus", "Sent away alive"); setTimeout(() => finish("spare"), 1500); } }; });
+    el.fOver.querySelectorAll("[data-v]").forEach((b) => { b.onclick = () => { /* a thumb that was still striking decides nothing */ if (performance.now() - asked < 450) return; el.fOver.innerHTML = ""; arrange(); const v = b.dataset.v; if (v === "kill") { const a = g.list[0]; a.end = null; a.state = "attack"; a.mv = { ...E.M.sword.heavy, n: a.st.mv === "pole" ? "lunge" : "over", w: 0.4, a: 0.12, r: 0.7 }; a.t = 0; a.x = foe.x - a.face * 66; const go = () => { a.t += 1 / 60; if (a.t < 1.1) setTimeout(go, 16); else { a.state = "idle"; a.end = "win"; a.endT = 0; } }; go(); setTimeout(() => { if (!done) return; foe.clutch = 0; GL.Audio.play("crit"); shake(0.6, 0, 1); hold = 0.07; finisher(foe, a, endOf(a)); FX.pool(at(foe), foe.z, 34, 6); const w = foe.spec.wr; settle(foe, w && (w.off || w.belly) ? 0.85 : 0.12); roar(1.1, foe.x, m > 0.55 ? "shock" : "shout", 0.3); slow = 0.5; GL.Audio.stands.react(m > 0.55 ? "boo" : "fall", 1); }, 440); setTimeout(() => finish("kill"), GL.set.blood ? 3700 : 2300); } else { GL.Audio.stands.react("great", 1); roar(1, g.list[0].x, "glad"); FX.petals(g.list[0].x, g.list[0].z, 30); banner("Missus", "Sent away alive"); setTimeout(() => finish("spare"), 1500); } }; });
   }
   function finish(v) { if (!done) return; const d = done, o = GL.Bouts.outcome(g); stop(); d({ g, out: o, verdict: v }); }
   function stop() { done = null; Wr.now = undefined; Wr.lite = 0; cancelAnimationFrame(raf); ["keydown", "keyup", "pointerdown", "pointerup", "contextmenu", "blur"].forEach((n, i) => removeEventListener(n, [kd, ku, md, mu, nomenu, blur][i])); GL.Audio.stands.leave(); GL.Audio.bowl(0); GL.Audio.mood("calm"); keys = {}; layers = null; FX.end(); hud.classList.remove("cine"); hud.cine = 0; }
@@ -297,5 +344,5 @@
     hud.onpointerdown = (e) => { const b = e.target.closest(".fsk [data-f]"); if (!b || !human) return; e.preventDefault(); if (b.dataset.f === "block") { touch.block = true; touch.id = e.pointerId; } else press = b.dataset.f; }; hud.onpointerup = hud.onpointercancel = (e) => { if (e.pointerId === touch.id) touch.block = false; };
     ["keydown", "keyup", "pointerdown", "pointerup", "contextmenu", "blur"].forEach((n, i) => addEventListener(n, [kd, ku, md, mu, nomenu, blur][i])); GL.Audio.mood("fight"); GL.Audio.heat(0); meta.wet = cfg.theme === "rain" || cfg.cond === "mud" ? "rain" : ""; GL.Audio.place(cfg.theme === "rain" ? "rain" : cfg.theme === "night" ? "night" : m.style === "yard" ? "ludus" : "sand", m.city); GL.Audio.bowl(layers.crowd.length ? 1 : 0); GL.Audio.stands.enter(layers.crowd.length ? clamp(0.6 + (m.tier || 1) * 0.09, 0.6, 1) : 0, (g.list[0].src || {}).name); if (!cfg.blunt) GL.Audio.stands.herald("name", 0.95, 0.5); GL.Audio.play("drum"); banner(m.title || "To the sand", m.sub); raf = requestAnimationFrame(frame);
   });
-  F.dbg = () => ({ g, cam, human, layers, cine, hud, freeze, press: () => press });
+  F.dbg = () => ({ ends: ENDS, g, cam, human, layers, cine, hud, freeze, press: () => press });
 })(globalThis.GL);

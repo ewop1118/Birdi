@@ -3,28 +3,22 @@
 (function (GL) {
   "use strict";
   const U = GL.U, P = GL.P, FX = (GL.FX = {}), R = Math.random, lerp = U.lerp, TAU = Math.PI * 2, rr = (a, b) => a + R() * (b - a);
-  let L, V, list = [], clean = null, healT = 0, rain = 0, night = 0, blood = 1, puffs = null, stains = 0, haze = 0;
-  const cap = () => (!GL.set.q || GL.Fight.low ? 60 : 150), lod = () => (!GL.set.q || GL.Fight.low ? 0.5 : 1);
+  let L, V, list = [], bits = [], lakes = [], lens = [], clean = null, healT = 0, rain = 0, night = 0, blood = 1, puffs = null, stains = 0, haze = 0;
+  const cap = () => (!GL.set.q || GL.Fight.low ? 90 : 240), lod = () => (!GL.set.q || GL.Fight.low ? 0.5 : 1);
   FX.count = () => list.length; FX.cap = cap; FX.list = () => list;
 
   /* ---- painted once ---- */
   const soft = (col) => { const q = P.canvas(64, 64), c = q.getContext("2d"), g = c.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, col + "1)"); g.addColorStop(0.35, col + ".5)"); g.addColorStop(1, col + "0)"); c.fillStyle = g; c.fillRect(0, 0, 64, 64); return q; };
   /* a rolled cloud with a lit top and a dark belly, like the rest of the painting */
   const cloud = (top, mid, low, seed) => { const q = P.canvas(96, 72), c = q.getContext("2d"), r = U.make(seed), b = []; for (let i = 0; i < 9; i++) b.push([48 + (r() - 0.5) * 52, 42 + (r() - 0.5) * 22, 9 + r() * 11]); for (const [col, dy, k] of [[low, 3, 1], [mid, 0, 0.96], [top, -4, 0.66]]) { c.fillStyle = col; c.beginPath(); for (const [x, y, s] of b) { c.moveTo(x + s, y); c.arc(x, y + dy, s * k, 0, 7); } c.fill(); } c.globalCompositeOperation = "destination-in"; const g = c.createRadialGradient(48, 40, 12, 48, 40, 46); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(0.6, "rgba(0,0,0,.75)"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(0, 0, 96, 72); return q; };
-  /* one splash, inked like everything else: a thick root that breaks into fingers and beads. It flies towards +x */
-  const gout = (seed) => {
-    const q = P.canvas(168, 120), c = q.getContext("2d"), r = U.make(seed), F = []; c.scale(1.2, 1.2); c.translate(14, 50); for (let i = 0; i < 9; i++) { const a = (i - 4) * 0.19 + (r() - 0.5) * 0.2, l = (74 - Math.abs(i - 4) * 8) * (i % 2 ? 0.3 + r() * 0.25 : 0.55 + r() * 0.45); F.push([a, l, 1.2 + r() * 2.2]); }
-    const paint = (g) => { c.beginPath(); c.moveTo(0, -4 - g); for (const [a, l, w] of F) { const X = Math.cos(a) * l, Y = Math.sin(a) * l, nx = -Math.sin(a), ny = Math.cos(a), k = l * 0.42; c.quadraticCurveTo(Math.cos(a) * k + nx * -w, Math.sin(a) * k + ny * -w, X - nx * w * 0.5, Y - ny * w * 0.5 - g * 0.4); c.arc(X, Y, w * 0.72 + g, a - 1.5, a + 1.5); c.quadraticCurveTo(Math.cos(a) * k * 0.8 + nx * w * 0.6, Math.sin(a) * k * 0.8 + ny * w * 0.6, Math.cos(a + 0.12) * 17, Math.sin(a + 0.12) * 17); } c.quadraticCurveTo(6, 9, 0, 5 + g); c.closePath(); c.fill(); for (const [a, l, w] of F) for (const [d0, k, off] of [[7, 0.95, 0.03], [17, 0.6, -0.07]]) { const d = l + d0 + w * 2; c.beginPath(); c.ellipse(Math.cos(a + off) * d, Math.sin(a + off) * d, w * k * 1.25 + g * 0.7, w * k * 0.8 + g * 0.7, a, 0, 7); c.fill(); } };
-    c.fillStyle = "#3d0805"; paint(1.7); c.fillStyle = "#94190f"; paint(0); c.globalCompositeOperation = "source-atop"; c.fillStyle = "rgba(226,84,58,.5)"; for (const [a, l] of F) { c.beginPath(); c.ellipse(Math.cos(a) * l * 0.6, Math.sin(a) * l * 0.6 - 2.4, l * 0.24, 1.2, a, 0, 7); c.fill(); } return q;
-  };
   FX.reset = (layers, view, o) => {
-    L = layers; V = view; list = []; healT = 0; stains = 0; rain = o.theme === "rain" || o.cond === "mud" ? 1 : 0; night = o.theme === "night" ? 1 : 0; blood = !!GL.set.blood && !o.blunt; const C = o.theme === "sea" ? ["#dcecea", "#a9cfd2", "#5f9aa4"] : rain ? (o.cond === "mud" ? ["#a08a68", "#745d40", "#4a3826"] : ["#b6ab98", "#8d8069", "#5c5141"]) : night ? ["#b99b78", "#8a6d50", "#4c3826"] : ["#f2dcb0", "#d3b07a", "#a27d4b"];
+    L = layers; V = view; list = []; bits = []; lakes = []; lens = []; healT = 0; stains = 0; rain = o.theme === "rain" || o.cond === "mud" ? 1 : 0; night = o.theme === "night" ? 1 : 0; blood = !!GL.set.blood && !o.blunt; const C = o.theme === "sea" ? ["#dcecea", "#a9cfd2", "#5f9aa4"] : rain ? (o.cond === "mud" ? ["#a08a68", "#745d40", "#4a3826"] : ["#b6ab98", "#8d8069", "#5c5141"]) : night ? ["#b99b78", "#8a6d50", "#4c3826"] : ["#f2dcb0", "#d3b07a", "#a27d4b"];
     puffs = [3, 8, 21].map((s) => cloud(...C, s)); FX.soft = FX.soft || { light: soft("rgba(255,214,140,"), red: soft("rgba(120,18,10,"), pale: soft("rgba(255,250,232,") };
-    FX.gouts = FX.gouts || [4, 9, 17, 26].map(gout); FX.stains = FX.stains || [3, 11, 19, 27].map((n) => stain(n)).concat([3, 11, 19, 27].map((n) => stain(n, 1))); wetAt.clear(); haze = 0;
+    FX.stains = FX.stains || [3, 11, 19, 27].map((n) => stain(n)).concat([3, 11, 19, 27].map((n) => stain(n, 1))); wetAt.clear(); haze = 0;
     if (!FX.veil) { const q = (FX.veil = P.canvas(8, 128)), v = q.getContext("2d"), g = v.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, "rgba(232,204,152,0)"); g.addColorStop(0.55, "rgba(232,204,152,.9)"); g.addColorStop(1, "rgba(214,178,120,.2)"); v.fillStyle = g; v.fillRect(0, 0, 8, 128); }
     clean = P.canvas(L.ground.width / 2, L.ground.height / 2); clean.getContext("2d").drawImage(L.ground, 0, 0, clean.width, clean.height);
   };
-  FX.end = () => { list = []; clean = null; L = null; puffs = null; };
+  FX.end = () => { list = []; bits = []; lakes = []; lens = []; clean = null; L = null; puffs = null; };
 
   const add = (o) => { if (list.length < cap()) { o.t = 0; list.push(o); } };
   /* ---- the sand remembers, for a while ---- */
@@ -45,7 +39,18 @@
     if (r > 1.7) { const d = clean.getContext("2d"); d.save(); d.scale(0.5, 0.5); d.translate(sx, sy); d.globalAlpha = rain ? 0.4 : 0.9; d.drawImage(FX.stains[4 + i], (-w / 2) * 1.12, (-h / 2) * 1.12, w * 1.12, h * 1.12); d.restore(); }
     if (r > 2.6) wetAt.set(cell(sx, sy), 14); stains++;
   };
-  FX.pool = (x, z, r) => { if (!blood) return; for (let i = 0; i < 4; i++) splat(x + (i ? rr(-0.5, 0.5) * r : 0), z + (i ? rr(-3, 3) : 0), r * (i ? rr(0.4, 0.6) : 0.95)); for (let i = 0; i < 7; i++) splat(x + rr(-1, 1) * r * 1.7, z + rr(-9, 9), rr(1.5, 4)); const [sx, sy] = gnd(x, z); for (let i = -1; i < 2; i++) wetAt.set(cell(sx + i * 24, sy), 24); };
+  /* it goes on spreading for as long as somebody lies in it, and only then the sand drinks it. o.secs: how long */
+  FX.pool = (x, z, r, secs = 3) => { if (!blood) return; const old = lakes.find((l) => Math.abs(l.x - x) < 46 && Math.abs(l.z - z) < 16); if (old) { old.r = Math.max(old.r, r) * 1.08; old.secs = Math.max(old.secs, old.t + secs); } else { if (lakes.length > 6) dry(lakes.shift()); lakes.push({ x, z: Math.max(0, z), r, t: 0, secs, i: (R() * 4) | 0, f: R() < 0.5 ? -1 : 1 }); } for (let i = 0; i < 7; i++) splat(x + rr(-1, 1) * r * 1.7, z + rr(-9, 9), rr(1.5, 4)); const [sx, sy] = gnd(x, z); for (let i = -1; i < 2; i++) wetAt.set(cell(sx + i * 24, sy), 24); };
+  const lakeAt = (c, l, x, y) => { const k = (0.24 + 0.76 * U.outQ(Math.min(1, l.t / l.secs))) * l.r / 26; c.save(); c.translate(x, y); c.scale(k * l.f, k); GL.Relief.put(c, GL.Gore.pool(l.i)); c.restore(); }, dry = (l) => { for (const [q, m, a] of [[L.gx, 1, 1], [clean.getContext("2d"), 0.5, 0.7]]) { const [sx, sy] = gnd(l.x, l.z); q.save(); q.scale(m, m); q.globalAlpha = a; lakeAt(q, l, sx, sy); q.restore(); } };
+  /* pieces: they fly, bounce once and stay. Small ones become part of the ground; a limb keeps its picture. o.draw(c): how it looks */
+  FX.bit = (x, z, h, f, i, v = 1) => { if (!blood || !GL.Gore.on() || bits.length > 26) return; bits.push({ x, z: z + rr(-4, 6), h, vx: f * rr(30, 210) * v + rr(-50, 50), vz: rr(-26, 30), vh: rr(90, 300) * v, a: rr(0, 6), va: rr(-15, 15), i, s: rr(0.7, 1.25), t: 0 }); };
+  FX.bits = (x, z, h, f, n, v, set) => { for (let i = 0; i < Math.ceil(n * lod()); i++) FX.bit(x, z, h, f, set ? set[(R() * set.length) | 0] : (R() * GL.Gore.BITS) | 0, v); };
+  FX.limb = (o) => { if (blood && GL.Gore.on()) bits.push({ t: 0, big: 1, a: 0, s: 1, ...o }); };
+  /* blood under pressure: one beat of the heart. a: which way, as an angle on the screen */
+  FX.jet = (x, z, h, a, p, n = 3) => { if (!blood) return; n = Math.max(1, Math.round(n * lod())); for (let i = 0; i < n; i++) { const q = a + rr(-0.13, 0.13), v = p * rr(0.62, 1.06); add({ k: "drop", b: 1, c: R() < 0.55 ? "#8f1c11" : "#b8240f", x, z: z + rr(-2, 2), vz: rr(-26, 34), h, vx: Math.cos(q) * v, vh: -Math.sin(q) * v, life: 1.6, sz: rr(1.4, 3.5), g: 760 }); } };
+  /* some of it reaches whoever is watching */
+  FX.glass = (n) => { if (!blood || !GL.Gore.on() || GL.Fight.low) return; for (let i = 0; i < n && lens.length < 9; i++) { const e = R() < 0.5; lens.push({ x: e ? rr(0.02, 0.2) : rr(0.8, 0.98), y: rr(0.06, 0.6), s: rr(0.6, 1.7), i: (R() * 3) | 0, t: -rr(0, 0.2), life: rr(1.8, 3) }); } };
+  FX.lens = (c, W, H, dt) => { if (!lens.length) return; for (const l of lens) { l.t += dt; if (l.t < 0) continue; const q = l.t / l.life; c.save(); c.globalAlpha = Math.min(0.8, l.t * 14) * Math.min(1, (1 - q) * 2.4); c.translate(l.x * W, l.y * H + q * q * 40 * l.s); c.scale(l.s, l.s * (0.4 + Math.min(1, q * 2.4) * 0.6)); GL.Relief.put(c, GL.Gore.bead(l.i)); c.restore(); } lens = lens.filter((l) => l.t < l.life); };
   /* a heel dragged through the sand */
   FX.scuff = (x, z, d, len) => { const q = L.gx, [sx, sy] = gnd(x, z); q.lineCap = "round"; q.lineWidth = 4.5; q.strokeStyle = "rgba(70,38,12,.2)"; q.beginPath(); q.moveTo(sx, sy); q.quadraticCurveTo(sx + (d * len) / 2, sy + rr(-2, 2), sx + d * len, sy + rr(-1, 1)); q.stroke(); q.lineWidth = 1.4; q.strokeStyle = "rgba(255,238,204,.24)"; q.beginPath(); q.moveTo(sx, sy - 3); q.lineTo(sx + d * len, sy - 3); q.stroke(); };
   FX.step_ = (x, z, f) => { const q = L.gx, [sx, sy] = gnd(x, z); if (f && blood) { if (wetAt.has(cell(sx, sy))) f.sole = 5; if (f.sole > 0) { f.sole--; q.save(); q.translate(sx, sy); q.scale(f.face || 1, 1); q.globalAlpha = 0.16 + f.sole * 0.11; q.fillStyle = "#6e150b"; q.beginPath(); q.ellipse(2.4, 0, 4.6, 2.1, 0, 0, TAU); q.ellipse(-5, 0.2, 2.4, 1.6, 0, 0, TAU); q.fill(); q.restore(); return; } } q.fillStyle = "rgba(76,42,14,.17)"; q.beginPath(); q.ellipse(sx, sy, 6.5, 2.4, 0, 0, TAU); q.fill(); };
@@ -61,6 +66,7 @@
 
   /* where a blow of each kind travels, as seen from the one who strikes: angle (down is positive), length of the mark */
   const SW = { slash: [0.85, 1], back: [-0.7, 1], over: [1.25, 1.2], hook: [0.6, 1], off: [0.7, 0.9], cross: [0.8, 1.2], spin: [0.05, 1.2], leap: [1.1, 1.2], slip: [-0.5, 1] };
+  FX.SW = SW;
   const TALL = { head: 152, torso: 112, arm: 118, legs: 46 };
   FX.height = (z) => TALL[z] || 108;
   /* a clean hit. e: the engine's event; pow 0..1; h: height; f: which way the blow went */
@@ -70,8 +76,8 @@
     if (blunt) FX.dust(x, z, 4, { h, d: f * 0.4, k: 0.7, up: 0.5 });
     if (blood && !blunt) {
       /* a thrust sprays back along the blade, a cut throws an arc after it; a heavy or well timed blow throws more */
-      const n = Math.round((4 + pow * 18) * lod() * (e.rip || e.counter || e.crit ? 1.35 : 1)); if (sw) drops(x, z, h, n, dir + (f > 0 ? 1 : -1) * (ang * 0.5 - 0.55), 0.42 + pow * 0.2, 170 + pow * 260); else { drops(x, z, h, Math.ceil(n * 0.65), dir - f * 0.3, 0.26, 200 + pow * 280); drops(x, z, h, Math.floor(n * 0.35), dir + Math.PI, 0.5, 110); }
-      if (pow > 0.2) add({ k: "gout", x: x + f * 4, z, h, vx: f * 40, vh: 0, life: 0.17 + pow * 0.09, sz: 36 + pow * 40, i: (R() * 4) | 0, a: sw ? (f > 0 ? 1 : -1) * (ang * 0.5 - 0.4) + (f > 0 ? 0 : Math.PI) : f > 0 ? -0.12 : Math.PI + 0.12, fl: R() < 0.5 ? 1 : -1 });
+      const n = Math.round((8 + pow * 30) * lod() * (e.rip || e.counter || e.crit ? 1.35 : 1)); if (sw) drops(x, z, h, n, dir + (f > 0 ? 1 : -1) * (ang * 0.5 - 0.55), 0.42 + pow * 0.2, 170 + pow * 290); else { drops(x, z, h, Math.ceil(n * 0.65), dir - f * 0.3, 0.26, 200 + pow * 280); drops(x, z, h, Math.floor(n * 0.35), dir + Math.PI, 0.5, 110); }
+      if (pow > 0.12) for (let j = pow > 0.55 ? 2 : 1; j > 0; j--) add({ k: "gout", x: x + f * 4, z, h, vx: f * 40, vh: 0, life: 0.2 + pow * 0.14, sz: (j > 1 ? 30 : 42) + pow * 52, i: (R() * 5) | 0, a: (j > 1 ? rr(-0.7, 0.7) : 0) + (sw ? (f > 0 ? 1 : -1) * (ang * 0.5 - 0.4) + (f > 0 ? 0 : Math.PI) : f > 0 ? -0.12 : Math.PI + 0.12), fl: R() < 0.5 ? 1 : -1 });
       add({ k: "mist", x: x + f * 8, z, h, vx: f * (30 + pow * 60), vh: 12, life: 0.2 + pow * 0.16, sz: 14 + pow * 24 });
     } else if (!blunt) FX.dust(x, z, 1 + pow * 3, { h, d: f * 0.5, k: 0.55, up: 0.4 });
     if (e.metal) { FX.sparks(x, z, h, 6 + pow * 8, dir + Math.PI, 1, 300 + pow * 160); FX.light(x, z, h, 46 + pow * 30, 0.12); }
@@ -89,9 +95,12 @@
   /* somebody goes into the water */
   FX.splash = (x, z) => { for (let i = 0; i < 34; i++) add({ k: "drop", w: 1, c: i % 3 ? "#dff0f0" : "#8fb6bc", x: x + rr(-22, 22), z, h: rr(0, 12), vx: rr(-150, 150), vh: rr(160, 470), life: 1.3, sz: rr(1.8, 4.6), g: 820 }); for (let i = 0; i < 3; i++) add({ k: "wave", x, z: z + i, h: 0, vx: 0, vh: 0, life: 0.5 + i * 0.22, sz: 80 + i * 40 }); };
   FX.sand = (x, z, f) => { for (let i = 0; i < 14; i++) add({ k: "drop", c: i % 2 ? "#d8b878" : "#b8905a", x, z, h: 120, vx: f * rr(160, 390), vh: rr(-40, 70), life: 0.6, sz: rr(1.6, 3.2), g: 420 }); FX.dust(x + f * 30, z, 3, { h: 118, d: f * 1.6, k: 0.8, up: 0.2 }); };
-  FX.bleed = (x, z, h) => { if (blood) add({ k: "drop", b: 1, c: "#8f1c11", x, z, h, vx: rr(-10, 10), vh: 0, life: 1, sz: rr(1.6, 2.6), g: 620 }); };
+  FX.bleed = (x, z, h) => { if (blood) add({ k: "drop", b: 1, c: "#8f1c11", x, z, h, vx: rr(-14, 14), vh: 0, life: 1, sz: rr(1.6, 2.6), g: 620 }); };
 
+  const bitAt = (c, b, x, y, still) => { c.save(); c.translate(x, y); if (still && !b.big) c.scale(1, 0.62); c.rotate(b.a); c.scale(b.s, b.s); if (b.draw) b.draw(c); else { const e = GL.Gore.bit(b.i); GL.Relief.line(c, e); GL.Relief.put(c, e); } c.restore(); }, stamp = (b) => { const [sx, sy] = gnd(b.x, b.z); bitAt(L.gx, b, sx, sy, 1); const d = clean.getContext("2d"); d.save(); d.scale(0.5, 0.5); bitAt(d, b, sx, sy, 1); d.restore(); };
   FX.step = (dt) => {
+    for (const l of lakes) l.t += dt; while (lakes.length && lakes[0].t > lakes[0].secs + 9) dry(lakes.shift());
+    let m = 0; for (const b of bits) { b.t += dt; if (b.still) { bits[m++] = b; continue; } b.vh -= 800 * dt; b.x += b.vx * dt; b.h += b.vh * dt; b.z = U.clamp(b.z + (b.vz || 0) * dt, 0, 250); b.a += b.va * dt; if (b.big && R() < dt * 34) FX.bleed(b.x, b.z, Math.max(4, b.h)); const lo = b.lo || 3; if (b.h <= lo && b.vh < 0) { b.h = lo; splat(b.x, b.z, b.big ? rr(6, 9) : rr(2.4, 4), b.vx); if (b.vh < -150 && !b.b2) { b.b2 = 1; b.vh *= -0.28; b.vx *= 0.45; b.vz = 0; b.va *= 0.5; if (b.big && b.land) b.land(b); } else { b.vx = b.vh = b.va = 0; b.still = 1; if (b.rest !== undefined) b.a = b.rest; if (b.big) FX.pool(b.x, b.z, 9, 4); else { stamp(b); continue; } } } bits[m++] = b; } bits.length = m;
     let n = 0; for (const p of list) {
       p.t += dt; if (p.t >= p.life) continue; if (p.vx || p.vh) { p.x += p.vx * dt; p.h += p.vh * dt; if (p.vz) p.z += p.vz * dt; } if (p.g) p.vh -= p.g * dt; if (p.va) p.a += p.va * dt;
       if (p.k === "puff" || p.k === "mist") { const q = Math.pow(0.05, dt); p.vx *= q; p.vh *= q; }
@@ -104,13 +113,14 @@
 
   /* back: before the fighters (waves, dust behind them). front: after them */
   FX.draw = (c, front) => {
+    if (!front) { for (const l of lakes) lakeAt(c, l, V.wx(l.x, l.z), V.gy(l.z)); for (const b of bits) if (b.still) bitAt(c, b, V.wx(b.x, b.z), V.gy(b.z) - b.h); } else for (const b of bits) if (!b.still) bitAt(c, b, V.wx(b.x, b.z), V.gy(b.z) - b.h);
     let hot = 0; const back = (p) => p.k === "wave" || (p.k === "puff" && p.i === 0 && p.h < 60) || p.k === "ghost";
     for (const p of list) {
       if (back(p) === !!front) continue; const q = 1 - p.t / p.life, x = V.wx(p.x, p.z), y = V.gy(p.z) - p.h, s = p.sz;
       switch (p.k) {
         case "puff": { const w = s * (1.7 + (1 - q) * 1.5), h = w * 0.72; c.globalAlpha = Math.min(1, q * 1.5) * 0.6; c.drawImage(puffs[p.i], x - w / 2, y - h * 0.8, w, h); break; }
         case "mist": { const w = s * (1 + (1 - q) * 1.4) * 2; c.globalAlpha = q * 0.7; c.drawImage(FX.soft.red, x - w / 2, y - w / 2, w, w); break; }
-case "gout": { const g = 1 - q, k = (0.45 + U.outQ(Math.min(1, g * 2.2)) * 0.65) * s / 100; c.save(); c.translate(x, y); c.rotate(p.a); c.globalAlpha = Math.min(1, q * 2.6); c.scale(k * (1 + g * 0.35), k * p.fl * (1 - g * 0.25)); c.drawImage(FX.gouts[p.i], -17, -60); c.restore(); break; }
+case "gout": { const g = 1 - q, k = ((0.45 + U.outQ(Math.min(1, g * 2.2)) * 0.65) * s) / 84; c.save(); c.translate(x, y); c.rotate(p.a); c.globalAlpha = Math.min(1, q * 2.6); c.scale(k * (1 + g * 0.35), k * p.fl * (1 - g * 0.25)); { const e = GL.Gore.splash(p.i); GL.Relief.line(c, e); GL.Relief.put(c, e); } c.restore(); break; }
         case "drop": { const v = Math.hypot(p.vx, p.vh) || 1, l = 1 + Math.min(1.1, v * 0.0022); c.globalAlpha = 1; if (p.b || p.w) { /* a bead with a thread behind it, thinner the faster it goes */ const ux = p.vx / v, uy = -p.vh / v, w = s * 0.62, tl = s * (1.4 + Math.min(3, v * 0.009)); for (const [e, col] of p.w ? [[0, p.c]] : [[0.7, "#3d0805"], [0, p.c]]) { c.fillStyle = col; c.beginPath(); c.moveTo(x - uy * (w + e), y + ux * (w + e)); c.lineTo(x - ux * (tl + e * 2), y - uy * (tl + e * 2)); c.lineTo(x + uy * (w + e), y - ux * (w + e)); c.arc(x, y, w + e, 0, TAU); c.fill(); } break; } c.fillStyle = p.c; c.beginPath(); c.ellipse(x, y, s * l, s / Math.sqrt(l), Math.atan2(-p.vh, p.vx), 0, TAU); c.fill(); break; }
         case "spark": hot = 1; break;
         case "chip": c.globalAlpha = Math.min(1, q * 3); c.save(); c.translate(x, y); c.rotate(p.a); c.fillStyle = p.c; c.strokeStyle = "rgba(40,18,6,.7)"; c.lineWidth = 0.8; c.beginPath(); c.moveTo(-s * 1.4, -s * 0.3); c.lineTo(s * 1.3, -s * 0.5); c.lineTo(s, s * 0.4); c.lineTo(-s, s * 0.5); c.closePath(); c.fill(); c.stroke(); c.restore(); break;

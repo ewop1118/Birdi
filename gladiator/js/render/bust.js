@@ -18,12 +18,11 @@
     /* the wall behind them: painted plaster, with the shadow they throw on it */
     c.fillStyle = P.lin(c, 0, 0, 200, 200, [tone(bg, 0.12), bg, tone(bg, -0.42)]); c.fillRect(0, 0, 200, 200); for (let i = 0; i < 34; i++) { c.fillStyle = i % 3 ? "rgba(255,240,210,.035)" : "rgba(30,10,4,.05)"; c.beginPath(); c.ellipse(v(0, 200), v(0, 200), v(8, 40), v(4, 18), v(0, 3), 0, 7); c.fill(); }
     c.strokeStyle = "rgba(40,16,6,.2)"; c.lineWidth = 0.8; for (let i = 0; i < 7; i++) { let x = v(0, 200), y = v(0, 200); c.beginPath(); c.moveTo(x, y); for (let j = 0; j < 5; j++) { x += v(-18, 18); y += v(-14, 18); c.lineTo(x, y); } c.stroke(); } let g = c.createRadialGradient(84, 108, 20, 84, 108, 96); g.addColorStop(0, "rgba(14,4,1,.55)"); g.addColorStop(1, "rgba(14,4,1,0)"); c.fillStyle = g; c.fillRect(0, 0, 200, 200);
-    const Q = Math.max(1.5, S / SIDE), [cw, , , cy] = size(L), nk = neckOf(L), e = R.make([0, 0, SIDE, SIDE], Q, (K) => { K.scale(Z, Z); K.c.lineCap = "round"; bust(K, L); }, { form: (x, y) => {
+    const Q = Math.max(1.5, S / SIDE), [cw, , , cy] = size(L), nk = neckOf(L), e = R.make([0, 0, SIDE, SIDE], Q, (K) => { K.scale(Z, Z); K.c.lineCap = "round"; bust(K, L); if (L.hurt && GL.set.wear !== 0) GL.Wear.face(K, L.hurt, GL.set.blood, typeof L.skin === "string" ? L.skin : GL.SKINS[L.skin ?? 2]); }, { form: (x, y) => {
       const X = x / Z - 100, Y = y / Z, a = 1 - (X / (cw + 3)) ** 2 - ((Y - 92) / (Y < 92 ? 62 : cy - 86)) ** 2, b = 1 - (X / (cw + 20)) ** 2 - ((Y - 84) / 68) ** 2, n = 1 - (X / (nk + 7)) ** 2; let z = Y > 146 ? Math.min(1, (Y - 146) / 20) * 3.4 * Math.sqrt(Math.max(0, 1 - (X / 104) ** 2)) + (Y - 146) * 0.05 : 0;
       if (Y > 118 && Y < 176 && n > 0) z = Math.max(z, Math.sqrt(n) * 5 * (Y > 160 ? (176 - Y) / 16 : 1)); if (b > 0) z = Math.max(z, b * b * (3 - 2 * b) * 8.6); if (a > 0) z = Math.max(z, 2 + Math.sqrt(a) * 10); return z;
     }, light: [0.5, -0.6, 0.72], wear: 0.3, seed: (L.face || 1) % 40 });
     const ln = R.edge(e, Q, 0.34); c.drawImage(ln, -ln.pad / Q / Z, -ln.pad / Q / Z, ln.width / Q / Z, ln.height / Q / Z); c.drawImage(e, 0, 0, e.width / Q / Z, e.height / Q / Z);
-    if (L.hurt && GL.set.wear !== 0) GL.Wear.face(c, L.hurt, GL.set.blood);
     g = c.createRadialGradient(112, 84, 56, 100, 100, 142); g.addColorStop(0, "rgba(255,214,150,.08)"); g.addColorStop(1, "rgba(20,6,2,.55)"); c.fillStyle = g; c.fillRect(0, 0, 200, 200); c.restore();
   };
   const size = (L) => { const f = (FS[L.fs] || FS.oval).slice(); if (L.f) { f[0] -= 2.5; f[1] -= 4.5; f[2] -= 2; f[3] -= 4; } return f; }, neckOf = (L) => (L.f ? 17 : 25) * (L.build === "powerful" || L.build === "heavy" ? 1.16 : L.build === "lean" ? 0.92 : 1);

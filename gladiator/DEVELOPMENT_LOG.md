@@ -2,6 +2,26 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Blood, wounds and last blows
+
+### Done
+
+- **Wounds are painted into the body** (`js/render/gore.js`, `wear.js`). Cuts have lips, depth, muscle, fat and, on limbs, bone. Thrusts leave holes, clubs burst the skin. Cloth soaks and tears, plates are dented and scored, bruises come up as health goes down. Every mark belongs to the part it hit, is lit like it and moves with it. The kind of wound follows the weapon and the angle follows the blow.
+- **Blood** (`js/combat/fx.js`) comes out in glossy splashes, pumps with the heart from deep wounds, drips from people and blades, lands on whoever stands close, spreads into pools and gets carried off on sandals. Pieces fly and stay on the sand. A few drops reach the glass.
+- **Last blows** (`js/combat/view.js`, `ENDS`). In a match to the death, and when the player chooses death, the weapon decides: a head, an arm, an opened belly, a throat, a thrust right through, a broken skull. Animals bleed too. Somebody who may still live only gets a deep wound and holds it while raising a finger. None of this changes who wins or who dies.
+- **Portraits** show a split brow, a broken nose, a swollen eye and a split lip.
+- **The crowd** has lines for each kind of last blow (`GL.GORE`). New sounds: squelch, bone, gush.
+- **Settings.** "Gore" is new and on by default; off, it keeps the blood but not the lost limbs, bone and bowels. "Blood" off removes all of it. Training and blunt bouts stay bloodless.
+
+### Not tested
+
+- Real Safari, iPhone, iPad and Chromebook. Nobody has listened to the new sounds yet.
+
+### Next
+
+- Animals are still painted the old flat way, so their wounds look finer than they do.
+- The body of the loser is not carried out through the gate.
+
 ## Character art, equipment and the way up from rags
 
 ### Done

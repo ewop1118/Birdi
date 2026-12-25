@@ -5,7 +5,7 @@
   "use strict";
   const U = GL.U, R = (GL.Relief = {}), PI = Math.PI;
   /* what a surface is made of. The number is what the height canvas holds in blue */
-  const M = (R.M = { cloth: 0, hair: 50, skin: 100, leather: 150, wood: 200, metal: 250 });
+  const M = (R.M = { cloth: 0, hair: 50, wet: 84, skin: 100, leather: 150, wood: 200, metal: 250 });
   /* a level of red is a layer worn on top; green is fine relief around the middle. In units of the figure */
   const KR = 12 / 255, KG = 3 / 127;
   const paths = new Map(), D = (R.D = (d) => { if (typeof d !== "string") return d; let p = paths.get(d); if (!p) { if (paths.size > 3000) paths.clear(); paths.set(d, (p = new Path2D(d))); } return p; });
@@ -42,6 +42,14 @@
     /* a groove: deep in units, dark by a little */
     cut(d, w = 1, deep = 0.8, a = 0.35, col = "#1e0b04") { const p = D(d), g = Math.max(0, 128 - deep / KG); h.lineCap = h.lineJoin = "round"; h.globalCompositeOperation = "multiply"; h.strokeStyle = `rgb(255,${Math.round((g / 128) * 255)},255)`; h.lineWidth = w; h.stroke(p); h.globalCompositeOperation = "source-over"; if (a) K.ink(p, col, w * 0.8, a); },
     ridge(d, w = 1, up = 0.6, col, a = 1) { const p = D(d); h.lineCap = h.lineJoin = "round"; h.globalCompositeOperation = "lighter"; h.strokeStyle = `rgb(0,${Math.min(127, Math.round(up / KG))},0)`; h.lineWidth = w; h.stroke(p); h.globalCompositeOperation = "source-over"; if (col) K.ink(p, col, w, a); },
+    /* what is there becomes something else, and keeps its shape */
+    mat(d, m) { const p = D(d); h.globalCompositeOperation = "multiply"; h.fillStyle = "rgb(255,255,0)"; h.fill(p); h.globalCompositeOperation = "lighter"; h.fillStyle = `rgb(0,0,${m})`; h.fill(p); h.globalCompositeOperation = "source-over"; },
+    /* a wet film over whatever is there. up: how thick it stands */
+    coat(d, col, a = 1, up = 0.3, m = M.wet) { const p = D(d); K.tint(p, col, a); if (m !== null) K.mat(p, m); if (up) { h.globalCompositeOperation = "lighter"; h.fillStyle = `rgb(0,${Math.min(127, Math.round(up / KG))},0)`; h.fill(p); h.globalCompositeOperation = "source-over"; } },
+    /* what lies at a point: its material, or -1 for nothing */
+    what(x, y) { const t = h.getTransform(), X = Math.round(t.a * x + t.c * y + t.e), Y = Math.round(t.b * x + t.d * y + t.f); if (X < 0 || Y < 0 || X >= W0 || Y >= H0) return -1; if (!c.getImageData(X, Y, 1, 1).data[3]) return -1; return h.getImageData(X, Y, 1, 1).data[2]; },
+    /* torn away: neither color nor height */
+    rip(d) { const p = D(d); for (const x of [c, h]) { x.globalCompositeOperation = "destination-out"; x.fillStyle = "#000"; x.fill(p); x.globalCompositeOperation = "source-over"; } h.globalCompositeOperation = "destination-over"; h.fillStyle = "rgb(0,128,100)"; h.fill(p); h.globalCompositeOperation = "source-over"; },
     /* a hair or a thread: it lies on whatever is there and may stick out past the edge */
     strand(d, w, l, up, col, a = 1, m = M.hair) { const p = D(d); h.lineCap = h.lineJoin = "round"; h.strokeStyle = `rgb(${lv(l)},${128 + Math.min(120, Math.round(up / KG))},${m})`; h.lineWidth = w; h.stroke(p); K.ink(p, col, w, a, 1); },
     /* a soft swelling or hollow. big: how it moves the whole layer, for muscles */
@@ -61,7 +69,7 @@
     for (const x of [c, h]) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = "source-over"; } c.clearRect(0, 0, w, H); h.fillStyle = "rgb(0,128,100)"; h.fillRect(0, 0, w, H); for (const x of [c, h]) { x.save(); x.beginPath(); x.rect(0, 0, w, H); x.clip(); x.scale(Q, Q); x.translate(-bx[0], -bx[1]); x.lineJoin = x.lineCap = "round"; }
     paint(K); c.restore(); h.restore(); c.setTransform(1, 0, 0, 1, 0, 0); h.setTransform(1, 0, 0, 1, 0, 0);
     const im = c.getImageData(0, 0, w, H), P = im.data, V = h.getImageData(0, 0, w, H).data, form = o.form, wear = o.wear || 0, far = o.far ? 0.74 : 1, sd = (o.seed || 0) * 37;
-    for (let y = 0, i = 0, j = 0; y < H; y++) { const uy = bx[1] + (y + 0.5) / Q; for (let x = 0; x < w; x++, i++, j += 4) { if (!P[j + 3]) { A[i] = -1; continue; } const m = V[j + 2], n = (((y + sd) & 127) << 7) + ((x + sd) & 127); let f = V[j] * KR + (V[j + 1] - 128) * KG; if (form) f += form(bx[0] + (x + 0.5) / Q, uy); if (m < 25) f += ((x + y) & 1 ? 0.05 : -0.05) + fine[n] * 0.05; else if (m > 125 && m < 175) f += fine[n] * 0.12 + slow[n] * 0.2; else if (m > 175 && m < 225) f += streak[n] * 0.2; else if (m > 225) f += slow[n] * 0.22 * (0.5 + wear); else if (m > 75) f += fine[n] * 0.022; A[i] = f; } }
+    for (let y = 0, i = 0, j = 0; y < H; y++) { const uy = bx[1] + (y + 0.5) / Q; for (let x = 0; x < w; x++, i++, j += 4) { if (!P[j + 3]) { A[i] = -1; continue; } const m = V[j + 2], n = (((y + sd) & 127) << 7) + ((x + sd) & 127); let f = V[j] * KR + (V[j + 1] - 128) * KG; if (o.only && (m < 75 || m > 92)) P[j + 3] = 0; if (form) f += form(bx[0] + (x + 0.5) / Q, uy); if (m < 25) f += ((x + y) & 1 ? 0.05 : -0.05) + fine[n] * 0.05; else if (m > 125 && m < 175) f += fine[n] * 0.12 + slow[n] * 0.2; else if (m > 175 && m < 225) f += streak[n] * 0.2; else if (m > 225) f += slow[n] * 0.22 * (0.5 + wear); else if (m > 75) f += fine[n] * 0.022; A[i] = f; } }
     /* smooth out the steps of the canvas, then a wide blur: what lies lower than its surroundings is in the shade */
     box(A, B, w, H, 1); const S = A; A = B; B = S; const wide = Math.max(2, Math.round(Q * 1.7)); box(A, B, w, H, wide);
     const L = o.light || [0.46, -0.62, 0.64], lx = L[0], ly = L[1], lz = L[2], hz = Math.hypot(lx, ly, lz + 1), gx = lx / hz, gy = ly / hz, gz = (lz + 1) / hz, g0 = Q * 0.5;
@@ -75,6 +83,7 @@
         /* rubbed bright on the edges, tarnished in the creases */ if (cav < -0.16) { const q = Math.min(0.45, (-cav - 0.16) * 0.9) * (0.6 + slow[n]); if (q > 0) { r += (255 - r) * q; g += (240 - g) * q; b += (205 - b) * q; } } if (wear > 0 && cav > 0.05) { const q = Math.min(0.55, cav * 1.4) * wear; r += (52 - r) * q; g += (58 - g) * q; b += (38 - b) * q; } if (wear > 0.3 && slow[n] > 0.5) { const q = (slow[n] - 0.5) * wear * 0.9; r += (92 - r) * q; g += (58 - g) * q; b += (30 - b) * q; }
       } else if (m > 175) { const q = 1 + streak[n] * 0.13 + slow[n] * 0.08; k = (0.46 + t * 0.7) * q; r *= k; g *= k * 0.985; b *= k * 0.96; s = sp > 0.9 ? (sp - 0.9) * 0.7 : 0; if (wear) { const z = Math.max(0, cav) * wear * 0.8; r *= 1 - z; g *= 1 - z; b *= 1 - z; }
       } else if (m > 125) { const q = 1 + slow[n] * (0.1 + wear * 0.16) + fine[n] * 0.05; k = (0.42 + t * 0.72) * q; r *= k; g *= k * 0.98; b *= k * 0.95; const p2 = sp * sp, p8 = p2 * p2 * p2 * p2; s = p8 * p8 * 0.2 * (1 - wear * 0.6); if (cav < -0.2) { const z = Math.min(0.3, (-cav - 0.2) * 0.6) * (0.4 + wear); r += (196 - r) * z; g += (150 - g) * z; b += (98 - b) * z; }
+      } else if (m > 75 && m < 93) { /* blood and open flesh: dark in the hollows, and every edge has a hard wet light on it */ k = 0.34 + t * 0.74; r *= k * 1.06; g *= k * 0.94; b *= k * 0.94; const p2 = sp * sp, p8 = p2 * p2 * p2 * p2; s = p8 * p8 * p8 * 0.78 + p8 * 0.08;
       } else if (m > 75) { /* skin: the shade is never black, it is red */ const v = fine[n] * 0.018 + slow[n] * 0.035; r *= 0.6 + t * 0.5 + v; g *= 0.45 + t * 0.62 + v; b *= 0.42 + t * 0.62 + v; const p2 = sp * sp, p8 = p2 * p2 * p2 * p2; s = p8 * p2 * p2 * 0.13; ao = 1 - (1 - ao) * 0.8;
       } else if (m > 25) { k = 0.42 + t * 0.78; r *= k; g *= k; b *= k; const p2 = sp * sp, p8 = p2 * p2 * p2 * p2; s = p8 * 0.12;
       } else { const q = 1 + ((x ^ y) & 1 ? 0.018 : -0.018) + slow[n] * (0.05 + wear * 0.12); k = (0.44 + t * 0.68) * q; r *= k; g *= k * 0.985; b *= k * 0.985; if (wear > 0.2 && slow[n] > 0.35) { const z = (slow[n] - 0.35) * wear * 0.7; r += (112 - r) * z; g += (84 - g) * z; b += (52 - b) * z; } }
@@ -93,7 +102,7 @@
   R.go = () => { R.live = 1; Promise.resolve().then(() => { R.live = 0; }); };
   R.get = (key, q, bx, paint, o) => {
     const id = key + q; let e = store.get(id); if (e) { store.delete(id); store.set(id, e); return e; } const T = Math.floor(now() / 15); if (T !== stamp) { if (T - stamp > 1) spent = 0; else spent = Math.max(0, spent - 8); stamp = T; }
-    if (R.live && spent > R.LOT) { R.missed = 1; if (o.alt && (e = store.get(o.alt + q))) return e; for (let k = q - 1; k >= 0; k--) if ((e = store.get(key + k))) return e; for (let k = q + 1; k < TIER.length; k++) if ((e = store.get(key + k))) return e; if (q > 1) return bake(key, 0, bx, paint, o); }
+    if (R.live && spent > R.LOT) { R.missed = 1; if (o.alt) for (const z of [].concat(o.alt)) if (z && (e = store.get(z + q))) return e; for (let k = q - 1; k >= 0; k--) if ((e = store.get(key + k))) return e; for (let k = q + 1; k < TIER.length; k++) if ((e = store.get(key + k))) return e; if (q > 1) return bake(key, 0, bx, paint, o); }
     return bake(key, q, bx, paint, o);
   };
   R.put = (x, e) => { const b = e.bx, Q = e.Q; x.drawImage(e.s, b[0], b[1], e.s.width / Q, e.s.height / Q); };
