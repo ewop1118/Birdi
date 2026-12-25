@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Primal: Before Civilization</title>
+<meta name="description" content="An open-world prehistoric survival game. Live as a human who builds a tribe, or as one of ten dinosaurs.">
+<meta name="theme-color" content="#14110d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Primal">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="primal.webmanifest">
+<link rel="stylesheet" href="css/primal.css?v=20261231">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="game">
+  <div id="view"></div>
+  <div id="hud"></div>
+  <div class="stick"><i></i></div>
+  <div id="place" class="no-look" hidden><b></b><span></span><div><button id="pl" aria-label="Turn left"></button><button id="pr" aria-label="Turn right"></button><button id="px">Cancel</button><button id="pgo" class="go">Place</button></div></div>
+</div>
+<div id="banner" aria-live="polite"></div>
+<div id="panel"></div>
+<div id="menu" class="menu"></div>
+<div id="turn"><p>Turn your device sideways</p></div>
+<div id="lost" hidden><div><p>The picture was lost, but your life is saved.</p><button onclick="location.reload()">Return to the island</button></div></div>
+<noscript>Primal needs JavaScript.</noscript>
+<script type="module" src="js/main.js?v=20261231"></script>
+</body>
+</html>
