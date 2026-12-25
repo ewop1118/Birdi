@@ -20,7 +20,7 @@ const lookSig = (p) => { const l = p.look; return [p.sex, l.build, l.face, l.ski
 /** One animal on stage. */
 export function makeDino(d) {
   const S = d.S || SPECIES[d.sp], G = dinoGeometry(d.sp), P = S.pals[(d.pal || 0) % S.pals.length], sk = skeleton(G.bones), jit = (c, k) => { const q = new THREE.Color(c), h = {}; q.getHSL(h); q.setHSL((h.h + k * 0.016 + 1) % 1, clamp(h.s * (1 + k * 0.12)), clamp(h.l * (1 + k * 0.13))); return q.getHex(); }, r = (((d.id || 1) * 0.618) % 1) * 2 - 1, v = d.vary ?? 1;
-  const mat = skinMaterial({ a: jit(P.a, r * v), b: jit(P.b, -r * v * 0.6), c: P.c, d: d.sex ? P.d : jit(P.d, -0.6), pat: d.pat ?? S.pat, h: S.hip, scale: 2.2 / Math.pow(S.hip, 0.7), seed: (d.id || 0) % 17 });
+  const mat = skinMaterial({ a: jit(P.a, r * v), b: jit(P.b, -r * v * 0.6), c: P.c, d: d.sex ? P.d : jit(P.d, -0.6), pat: d.pat ?? S.pat, h: S.hip, scale: 2.2 / Math.pow(S.hip, 0.7), seed: (d.id || 0) % 17, fur: G.spec.d.fur?.strand || 0, iris: S.iris, slit: S.fur ? 0 : 1 });
   const m = new THREE.SkinnedMesh(G.hi, mat); m.add(sk.arr[0]); m.bind(sk.sk, new THREE.Matrix4()); m.bindMode = "attached"; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.rig = sk; m.spec = G.spec; const g = new THREE.Group(); g.add(m); g.mesh = m; g.mat = mat; g.geo = G; g.anim = new DinoAnim(G.spec, sk, d.sp); g.lod = 0; g.dino = true; g.setLod = (l) => { if (g.lod !== l) { g.lod = l; m.geometry = l ? G.lo : G.hi; } }; return g;
 }
 export function makePerson(p, lo = false) { const L = { ...p.look, sex: p.sex, child: p.age < 13 ? 1 : 0, young: youngOf(p.age), old: oldOf(p.age), beard: p.age < 17 ? 0 : p.look.beard }; const g = makeHuman(L, lo); g.anim = new HumanAnim(g.spec, g.rig); g.sig = lookSig(p); return g; }

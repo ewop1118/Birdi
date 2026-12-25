@@ -2,7 +2,7 @@
    Surfaces. Ground, bark, rock and leaves are photographs (see assets/CREDITS.md), packed into texture arrays while the
    game loads. Noise, ripples and skin detail are computed here. */
 import * as THREE from "three";
-import { Noise, RNG, clamp, lerp, smooth, TAU } from "../core/util.js";
+import { Noise, RNG, clamp } from "../core/util.js";
 
 const canvas = (s, h = s) => { const c = document.createElement("canvas"); c.width = s; c.height = h; return c; };
 const NZ = new Noise(99);

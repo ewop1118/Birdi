@@ -34,6 +34,8 @@ export class Terrain {
     this.base = A.slice(); U.uMapA.value = mk(A); U.uMapB.value = mk(C);
   }
   /** Trodden earth around a settlement: blends the ground toward mud. */
+  /** How grassy the ground is here, 0..1, after feet have worn it. */
+  grassAt(x, z) { const u = clamp((x + HALF) / CELL, 0, N - 1.001), v = clamp((z + HALF) / CELL, 0, N - 1.001), i = u | 0, j = v | 0, a = u - i, b = v - j, A = this.A, q = (j * N + i) * 4 + 1; return ((A[q] * (1 - a) + A[q + 4] * a) * (1 - b) + (A[q + N * 4] * (1 - a) + A[q + N * 4 + 4] * a) * b) / 255; }
   tread(list) {
     this.A.set(this.base); for (const p of list) this.w.eachCell(p.x, p.z, p.r + 3, (k, x, z) => { const f = smooth(p.r + 2.5, p.r * 0.35, Math.hypot(x - p.x, z - p.z)) * (p.k ?? 0.85), q = k * 4, A = this.A; if (f <= 0) return; for (let c = 0; c < 4; c++) A[q + c] = A[q + c] * (1 - f) + (c === 2 ? 255 * f * 0.8 : c === 3 ? 255 * f * 0.2 : 0); });
     U.uMapA.value.needsUpdate = true;

@@ -61,6 +61,11 @@ export class Body {
     }
     for (const i of s.idx) this.I.push(base + i); return this;
   }
+  /** Coats of fur over a surface: n layers, each vertex moved by at(x,y,z,normal) -> [length, direction]. Colour carries layer and height. */
+  shells(s, prims, o, at, n) {
+    const p0 = this.P.length, v0 = p0 / 3; this.addSurface({ p: s.p, n: s.n, idx: [] }, prims, o); const nv = this.P.length / 3 - v0, take = (a, k) => a.splice(v0 * k, nv * k), P = take(this.P, 3), N = take(this.N, 3), SI = take(this.SI, 4), SW = take(this.SW, 4); take(this.C, 3); take(this.K, 1); const F = []; let mx = 0; for (let v = 0; v < nv; v++) { const f = at(P[v * 3], P[v * 3 + 1], P[v * 3 + 2], N[v * 3], N[v * 3 + 1], N[v * 3 + 2]); F.push(f); mx = Math.max(mx, f[0]); }
+    for (let l = 1; l <= n; l++) { const t = l / n, m = new Int32Array(nv).fill(-1); for (let i = 0; i < s.idx.length; i += 3) { const T = [s.idx[i], s.idx[i + 1], s.idx[i + 2]]; if (Math.max(F[T[0]][0], F[T[1]][0], F[T[2]][0]) < mx * 0.03) continue; for (const v of T) { if (m[v] < 0) { m[v] = this.P.length / 3; const f = F[v], e = f[0] * t, bend = t * t * 0.35 * f[0]; this.P.push(P[v * 3] + (N[v * 3] * 0.35 + f[1] * 0.65) * e, P[v * 3 + 1] + (N[v * 3 + 1] * 0.35 + f[2] * 0.65) * e - bend, P[v * 3 + 2] + (N[v * 3 + 2] * 0.35 + f[3] * 0.65) * e); this.N.push(N[v * 3], N[v * 3 + 1], N[v * 3 + 2]); this.C.push(1, t, Math.min(1, f[0] * 2)); this.K.push(8); for (let q = 0; q < 4; q++) { this.SI.push(SI[v * 4 + q]); this.SW.push(SW[v * 4 + q]); } } this.I.push(m[v]); } } } return this;
+  }
   /** Hard part from a Mesher, bound to one bone or to a function (x,y,z) -> [[bone,weight],...]. */
   addPart(m, bone, kind = 1) {
     const base = this.P.length / 3, f = typeof bone === "function" ? bone : null, b = f ? 0 : this.bi[bone]; for (let i = 0; i < m.p.length; i += 3) { this.P.push(m.p[i], m.p[i + 1], m.p[i + 2]); this.N.push(m.n[i], m.n[i + 1], m.n[i + 2]); this.C.push(m.c[i], m.c[i + 1], m.c[i + 2]); this.K.push(kind); if (f) { const w = f(m.p[i], m.p[i + 1], m.p[i + 2]).slice(0, 4); let t = 0; for (const q of w) t += q[1]; for (let k = 0; k < 4; k++) { this.SI.push(w[k] ? this.bi[w[k][0]] : 0); this.SW.push(w[k] ? w[k][1] / t : 0); } } else { this.SI.push(b, 0, 0, 0); this.SW.push(1, 0, 0, 0); } }

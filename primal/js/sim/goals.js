@@ -29,7 +29,7 @@ export const GOALS = {
     { id: "days", text: "Survive two nights", hint: "Lie down somewhere quiet, then sleep.", n: 2, check: (s) => Math.floor(s.day - 0.2), xp: 40 },
     { id: "grow", text: "Grow to full size", hint: "Eat well. Time does the rest.", check: (s) => (s.pe.age >= s.pe.S.grow ? 1 : 0), xp: 60 },
     { id: "mate", text: "Find a mate", hint: "Spend time with an adult of your kind, then court.", check: (s) => (s.player.mate ? 1 : 0), xp: 50 },
-    { id: "nest", text: "Make a nest", hint: "Dry ground, away from hunters, with your mate close by.", check: (s) => (s.nests.some((q) => q.own) || s.beasts.list.some((d) => d.own) ? 1 : 0), xp: 60 },
+    { id: "nest", text: "Raise young of your own", hint: "Dry ground, away from hunters, with your mate close by.", check: (s) => (s.nests.some((q) => q.own) || s.beasts.list.some((d) => d.own) ? 1 : 0), xp: 60 },
     { id: "young", text: "Raise a young one until it stands tall", hint: "Feed it, keep it close, face what comes.", check: (s) => (s.beasts.list.some((d) => d.own && !d.dead && d.age > d.S.grow * 0.6) ? 1 : 0), xp: 150 },
     { id: "herd", text: "Lead a family of six", hint: "Your blood on the island.", n: 6, check: (s) => s.player.pack().length + 1, xp: 300 },
   ],

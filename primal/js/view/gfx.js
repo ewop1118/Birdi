@@ -65,6 +65,7 @@ export function patch(mat, o = {}) {
       #include <lights_fragment_end>\n${o.lights || ""}`)
       .replace("#include <fog_fragment>", `${o.late || ""}\ngl_FragColor.rgb = applyHaze(gl_FragColor.rgb, vWP);`);
     if (o.map) s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", o.map);
+    if (o.color) s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", o.color);
     if (o.normal) s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${o.normal}`);
     if (o.normalBegin) s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_begin>", o.normalBegin);
     if (o.rough) s.fragmentShader = s.fragmentShader.replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${o.rough}`);
@@ -97,10 +98,10 @@ function pass(frag, uniforms, extra = {}) {
 }
 
 export const QUALITY = {
-  low: { name: "Low", scale: 0.8, maxPx: 1.1e6, shadow: 1024, shadowR: 38, near: 26, mid: 62, far: 480, plants: 0.4, plantR: 26, shafts: 0, ao: 0, ssr: 0, bloom: 1, msaa: 0, lights: 2, creatures: 70 },
-  medium: { name: "Medium", scale: 1, maxPx: 1.9e6, shadow: 1536, shadowR: 48, near: 34, mid: 84, far: 640, plants: 0.7, plantR: 36, shafts: 1, ao: 0, ssr: 10, bloom: 1, msaa: 0, lights: 3, creatures: 110 },
-  high: { name: "High", scale: 1.25, maxPx: 2.9e6, shadow: 2048, shadowR: 58, near: 44, mid: 105, far: 800, plants: 1, plantR: 46, shafts: 1, ao: 1, ssr: 16, bloom: 1, msaa: 0, lights: 4, creatures: 150 },
-  ultra: { name: "Ultra", scale: 1.5, maxPx: 5e6, shadow: 3072, shadowR: 72, near: 62, mid: 150, far: 1100, plants: 1.5, plantR: 62, shafts: 1, ao: 1, ssr: 24, bloom: 1, msaa: 4, lights: 4, creatures: 200 },
+  low: { name: "Low", scale: 0.8, maxPx: 1.1e6, shadow: 1024, shadowR: 38, near: 26, mid: 62, far: 480, plants: 0.4, plantR: 26, bladeR: 8, bladeS: 0.6, shafts: 0, ao: 0, ssr: 0, bloom: 1, msaa: 0, lights: 2, creatures: 70 },
+  medium: { name: "Medium", scale: 1, maxPx: 1.9e6, shadow: 1536, shadowR: 48, near: 34, mid: 84, far: 640, plants: 0.7, plantR: 36, bladeR: 12, bladeS: 0.5, shafts: 1, ao: 0, ssr: 10, bloom: 1, msaa: 0, lights: 3, creatures: 110 },
+  high: { name: "High", scale: 1.25, maxPx: 2.9e6, shadow: 2048, shadowR: 58, near: 44, mid: 105, far: 800, plants: 1, plantR: 46, bladeR: 17, bladeS: 0.42, shafts: 1, ao: 1, ssr: 16, bloom: 1, msaa: 0, lights: 4, creatures: 150 },
+  ultra: { name: "Ultra", scale: 1.5, maxPx: 5e6, shadow: 3072, shadowR: 72, near: 62, mid: 150, far: 1100, plants: 1.5, plantR: 62, bladeR: 22, bladeS: 0.4, shafts: 1, ao: 1, ssr: 24, bloom: 1, msaa: 4, lights: 4, creatures: 200 },
 };
 
 export class Gfx {
