@@ -66,8 +66,8 @@
     messor: { name: "Reaping Hook", dmg: 9.4, spd: 1.12, reach: 70, st: 8.2, wt: 2.2, mv: "sickle", hook: 0.44, mods: { bleed: 0.14 }, price: 320, lvl: 4, desc: "Short, round and very sharp on the inside. Works on barley, and on hamstrings." },
     /* the rider. side: what is drawn once the horse has gone home */
     hasta_eq: { name: "Rider's Hasta", dmg: 13.2, spd: 1, reach: 134, st: 9.8, wt: 3.4, mv: "lance", side: "gladius", pierce: 0.15, price: 180, desc: "A light spear for use from the saddle. There is a gladius on the belt for afterwards." },
-    hasta_num: { name: "Numidian Lance", dmg: 11.2, spd: 1.16, reach: 124, st: 8.4, wt: 2.4, mv: "lance", side: "pompeii", mods: { speed: 0.03 }, price: 300, lvl: 4, desc: "Thin, quick, and ridden without a bridle at home. The sword that goes with it is as light as the rest." },
-    contus: { name: "Contus", dmg: 16.6, spd: 0.86, reach: 158, st: 12.4, wt: 5.8, mv: "lance", side: "spatha", pierce: 0.25, mods: { poise: 0.2 }, price: 560, lvl: 8, desc: "The two-handed lance of the Sarmatians. It takes a long run and a brave horse, and then it takes whatever is in the way." },
+    hasta_num: { name: "Numidian Lance", dmg: 11.2, spd: 1.16, reach: 124, st: 8.4, wt: 2.4, mv: "lanceq", side: "pompeii", mods: { speed: 0.03 }, price: 300, lvl: 4, desc: "Thin, quick, and ridden without a bridle at home. The sword that goes with it is as light as the rest." },
+    contus: { name: "Contus", dmg: 16.6, spd: 0.86, reach: 158, st: 12.4, wt: 5.8, mv: "lanceh", side: "spatha", pierce: 0.25, mods: { poise: 0.2 }, price: 560, lvl: 8, desc: "The two-handed lance of the Sarmatians. It takes a long run and a brave horse, and then it takes whatever is in the way." },
     pertica: { name: "Drover's Pole", dmg: 11.6, spd: 0.97, reach: 126, st: 9.8, wt: 3.4, mv: "lance", side: "ferrum", poor: 1, price: 40, desc: "It has only ever been used on oxen. The point was filed on yesterday." },
     /* bows. draw: how long, and what it does, is in combat/six.js under the same names */
     arcus: { name: "Syrian Bow", dmg: 11.4, spd: 1, reach: 420, st: 7.4, wt: 1.6, mv: "bow", side: "pugio", price: 200, desc: "Horn on the inside, sinew on the outside, wood somewhere in between. Bends the wrong way until it is strung." },
@@ -134,7 +134,7 @@
   const MV = { gladius_long: "broad", pompeii: "fence", xiphos: "leaf", falcata: "cleave", machaera: "rider", falx: "reap", rhomphaia: "reap", sica_long: "sickle", trident_war: "boar", bidens: "fork", harpago: "harpoon", lancea: "peck", venabulum: "boar", securis: "axe", malleus: "sledge" };
   for (const k in MV) B[k].mv = MV[k];
   /* which ways of moving are done with a long shaft in the hand */
-  GL.POLE = { pole: 1, boar: 1, fork: 1, harpoon: 1, peck: 1, lance: 1, gaff: 1 }; GL.CLUB = { maul: 1, axe: 1, sledge: 1, flail: 1 }; GL.BOW = { bow: 1, bowq: 1, bowh: 1 };
+  GL.POLE = { pole: 1, boar: 1, fork: 1, harpoon: 1, peck: 1, lance: 1, lanceq: 1, lanceh: 1, gaff: 1 }; GL.CLUB = { maul: 1, axe: 1, sledge: 1, flail: 1 }; GL.BOW = { bow: 1, bowq: 1, bowh: 1 };
   /* the large families, for everything that only needs to know what sort of thing it is */
   const FAM = { lash: "whip", sickle: "sica", sica: "sica", dagger: "dagger", beast: "beast", fist: "fist" }; GL.FAM = (mv) => (GL.POLE[mv] ? "pole" : GL.CLUB[mv] ? "maul" : GL.BOW[mv] ? "bow" : FAM[mv] || "sword");
 
@@ -175,11 +175,20 @@
     essedarius: { hard: 2, sure: 2, how: "Throw, jump, swing wide.", fact: "The chariot fighter is on many gravestones and in Petronius, where one fights to the music of a water organ. Named after the war chariot of the Britons.", guess: "What it looked like. No picture is certain, so the sword, the shield and the driver are taken from the peoples who used the chariot." },
     scissor: { hard: 2, sure: 1, how: "Pull the shield down, then cut.", fact: "The name stands on one stone, a list of a gladiator school in Venusia. Several reliefs show a fighter with an iron tube over the arm that ends in a crescent blade.", guess: "That the name and the picture belong together. It is a modern idea, a good one, and not proven." },
   };
+  /* for work at arm's length (the post, a friendly bout in the yard) the bow and the lance stay on their pegs, and the blade from the belt comes out */
+  GL.atHand = (f) => { const w = f && f.gear && f.gear.weapon, side = w && B[w.base] && B[w.base].side; return side ? { ...f, gear: { ...f.gear, weapon: { base: side, q: w.q }, off: f.gear.off && B[f.gear.off.base].shape === "quiver" ? null : f.gear.off } } : f; };
+  /* what somebody has to be told once, on the first day in new arms: [with keys, with fingers] */
+  GL.FIRST = {
+    provocator: ["Stay close. Every exchange up close makes you stronger, and stepping back loses it"], eques: ["You are mounted. Ride past them and strike. <b>U</b> takes you down swinging", "You are mounted. Ride past them and strike. The Dismount button takes you down swinging"],
+    sagittarius: ["<b>J</b> shoots, <b>K</b> draws a heavy arrow. Up close the knife comes out. Walk over arrows in the sand to pick them up", "Strike shoots, Heavy draws a strong arrow. Up close the knife comes out. Walk over arrows in the sand to pick them up"],
+    laquearius: ["<b>U</b> throws the noose. When it holds, press it again to pull them off their feet", "The button above Heavy throws the noose. When it holds, tap it again to pull them off their feet"], essedarius: ["<b>U</b> throws a javelin, and you have two. Your special calls the chariot", "The button above Heavy throws a javelin, and you have two. Your special calls the chariot"],
+    scissor: ["<b>U</b> hooks the shield down. Strike before they get it up again", "The button above Heavy hooks the shield down. Strike before they get it up again"],
+  };
   /* one line on how it handles, for whoever has to choose */
   GL.HANDLE = {
     sword: "Short, quick, forgiving", broad: "Cuts as well as it stabs", long: "Long cuts, slow to stop", sica: "Reaches round a shield", sickle: "Hooks, and pulls the shield along", pole: "Keeps them at a distance", boar: "Slow, heavy, stops a charge", dagger: "Three stabs in one breath", maul: "Breaks guards and balance", fence: "Quick points, a sharp answer",
     leaf: "One cut and one deep thrust", cleave: "Chops through armor", rider: "Long draw cuts on the move", reap: "Sweeps wide, over the shield", fork: "Catches a blade and turns it", harpoon: "Goes in, and drags them closer", peck: "Light and very fast at the tip", axe: "Tires the arm behind the shield", sledge: "One blow, and all your patience",
-    point: "Finds the gaps in armor", flail: "Goes over the edge of a guard", lance: "Best at a gallop", bow: "A fair pull, a fair range", bowq: "Two quick arrows, little weight", bowh: "Slow to draw, hard to forget", gaff: "Pulls feet and shields away", lash: "Cracks from far off, hurts skin more than iron", great: "Huge arcs that need room",
+    point: "Finds the gaps in armor", flail: "Goes over the edge of a guard", lance: "One thrust in passing, best at a gallop", lanceq: "Overhand, two quick stabs in passing", lanceh: "Aim early, and it goes through a guard", bow: "A fair pull, a fair range", bowq: "Two quick arrows, little weight", bowh: "Slow to draw, hard to forget", gaff: "Pulls feet and shields away", lash: "Cracks from far off, hurts skin more than iron", great: "Huge arcs that need room",
   };
   GL.SURE = ["", "One source", "Thin sources", "Well known"]; GL.HARD = ["", "Easy to learn", "Takes practice", "Hard to master"];
 })(globalThis.GL);

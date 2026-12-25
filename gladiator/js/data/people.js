@@ -48,6 +48,13 @@
     { id: "nefer", name: "Neferkare", ep: "the Mask", house: "pharos", cls: "dimachaerus", lvl: 16, or: "egypt", tr: ["showman", "cunning"], age: 27, w: 25, l: 3, bio: "Enters by barge. Leaves by barge. In between, very fast." },
     { id: "leonid", name: "Damon", ep: "the Last Spartan", house: "syracus", cls: "hoplomachus", lvl: 12, or: "greece", tr: ["proud", "devout"], age: 35, w: 26, l: 7, bio: "Too old for this, as he will tell you himself, standing over you." },
     { id: "albus", name: "Albus Pertax", ep: "the Ditch", house: "thamesis", cls: "secutor", lvl: 10, or: "britannia", tr: ["brutal", "greedy"], age: 36, w: 17, l: 7, bio: "Twenty years in the Second Augusta. Digs a small line in the sand before each bout." },
+    /* the newer schools. since: 2 means that careers begun before they came are told about them later (state.js) */
+    { id: "bebryx", since: 2, name: "Bebryx", ep: "", house: "suranus", cls: "eques", lvl: 11, or: "thrace", tr: ["proud", "stoic"], age: 28, w: 15, l: 4, bio: "Opens the games at Pompeii on a white horse, and talks only to the horse. Somebody has already carved him on somebody else's tomb." },
+    { id: "mansuetus", since: 2, name: "Mansuetus", ep: "", house: "neronian", cls: "provocator", lvl: 9, or: "italy", tr: ["devout", "loyal"], age: 27, w: 12, l: 4, bio: "Has promised his shield to Venus if he wins. He has won twelve times, and she has twelve shields." },
+    { id: "scylax", since: 2, name: "Scylax", ep: "the Wheel", house: "thamesis", cls: "essedarius", lvl: 12, or: "britannia", tr: ["showman", "hothead"], age: 29, w: 21, l: 6, bio: "Runs out along the pole of a moving chariot because somebody's grandfather once did. Has fallen off it twice, both times on top of the other man." },
+    { id: "ino", since: 2, name: "Ino", ep: "the Knot", house: "neptuni", cls: "laquearius", lvl: 10, or: "greece", tr: ["cunning", "diligent"], age: 26, w: 16, l: 5, f: 1, bio: "Grew up on a sponge boat, where a bad knot is a funeral. Ties one more for each bout, and never shows how." },
+    { id: "abgar", since: 2, name: "Abgar", ep: "the Quiet", house: "artemis", cls: "sagittarius", lvl: 13, or: "syria", tr: ["stoic", "diligent"], age: 31, w: 18, l: 3, bio: "Served nine years on the Euphrates. Counts his arrows aloud before a bout, and once more after it. He is rarely short." },
+    { id: "myrtilus", since: 2, name: "Myrtilus", ep: "the Tailor", house: "magnus", cls: "scissor", lvl: 16, or: "syria", tr: ["brutal", "kind"], age: 38, w: 29, l: 7, bio: "Was a tailor. Will take in your tunic after the bout, and will know the measurements." },
   ];
 
   /* NPCs. where: [city, place]; '*' means whichever city you are in. look: portrait and figure hints. */

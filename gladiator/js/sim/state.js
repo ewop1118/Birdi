@@ -15,12 +15,12 @@
       v: GL.VERSION, seed, nid: 1, day: 0, ap: 3, phase: "slave", diff: o.diff || "normal", city: "capua", place: "ludus",
       me: null, money: 0, fame: 0, rep: 0, inf: 0, human: 0, freedom: { price: 12000, paid: 0 },
       fighters: {}, houses: [], schools: [], cur: 0, dom: {}, domSp: 0, inv: [], shop: {}, market: {}, offers: [], booked: [], titles: {}, rel: {}, fac: { plebs: 0, senate: 0, palace: 0, legion: 0 },
-      flags: {}, chapter: 1, seen: {}, quests: {}, ach: {}, news: [], ledger: [], dead: [], evSeen: {}, nextEv: 6, buffs: [], spons: null, arenas: [], favs: {}, talk: {}, munus: null, st: { fights: 0, wins: 0, kills: 0, spared: 0, earned: 0, parries: 0, best: 0, streak: 0, tourneys: 0, teamWins: 0, freed: 0, munera: 0, trained: 0 }, nem: {},
+      flags: { six: 1 }, chapter: 1, seen: {}, quests: {}, ach: {}, news: [], ledger: [], dead: [], evSeen: {}, nextEv: 6, buffs: [], spons: null, arenas: [], favs: {}, talk: {}, munus: null, st: { fights: 0, wins: 0, kills: 0, spared: 0, earned: 0, parries: 0, best: 0, streak: 0, tourneys: 0, teamWins: 0, freed: 0, munera: 0, trained: 0 }, nem: {},
     });
     GL.HOUSES.forEach((h) => { G.houses.push({ id: h.id, rep: h.str * 8, money: h.money, roster: [], att: h.id === "suranus" ? -10 : 0, w: 0, l: 0 }); });
     G.houses.forEach((h) => {
       const D = GL.houseDef(h.id);
-      GL.FAMOUS.filter((x) => x.house === h.id).forEach((x) => { const f = GL.makeFighter({ id: x.id, name: x.name, ep: x.ep, cls: x.cls, lvl: x.lvl, origin: x.or, traits: x.tr.slice(), age: x.age, w: x.w, l: x.l, f: x.f || 0, house: h.id, bio: x.bio, cap: x.lvl + 4, gift: 0.15 }); f.famous = 1; f.elo += 60; if (x.id === "orcus") { f.gear.head = GL.makeUnique("u_orcus"); f.elo = 1950; } if (x.id === "bato") { f.lvl = 2; f.elo = 1040; } G.fighters[x.id] = f; h.roster.push(x.id); });
+      GL.FAMOUS.filter((x) => x.house === h.id).forEach((x) => famous(G, h, x));
       const n = 7 - h.roster.length;
       for (let i = 0; i < n; i++) { const f = GL.houseRecruit(h, Math.max(1, Math.round(U.lerp(1, D.str, i / n) + R.n() * 1.5))); f.hist = []; }
     });
@@ -38,6 +38,7 @@
     GL.news("A new consignment of captives has been sold at Capua.");
     return G;
   };
+  function famous(G, h, x) { const f = GL.makeFighter({ id: x.id, name: x.name, ep: x.ep, cls: x.cls, lvl: x.lvl, origin: x.or, traits: x.tr.slice(), age: x.age, w: x.w, l: x.l, f: x.f || 0, house: h.id, bio: x.bio, cap: x.lvl + 4, gift: 0.15 }); f.famous = 1; f.elo += 60; if (x.id === "orcus") { f.gear.head = GL.makeUnique("u_orcus"); f.elo = 1950; } if (x.id === "bato") { f.lvl = 2; f.elo = 1040; } G.fighters[x.id] = f; h.roster.push(x.id); }
   GL.houseDef = (id) => (id === "suranus" && GL.G && GL.G.flags.lost_pompeii ? { ...GL.HOUSES.find((h) => h.id === id), city: "rome" } : null) || GL.HOUSES.find((h) => h.id === id) || { name: "Independent", col: "#4b4138", col2: "#c9b27c", str: 5, city: "capua", beast: "swords", lan: "nobody" };
   GL.house = (id) => GL.G.houses.find((h) => h.id === id);
   GL.houseRecruit = (h, lvl) => {
@@ -66,7 +67,10 @@
     import: (t) => { const g = JSON.parse(t); if (!g || !g.me || !g.fighters || !g.houses) throw new Error("Not a Gladiator save"); GL.G = migrate(g); GL.rng.set(g.rs || 1); },
   };
   /* later versions add their upgrades here, one step per version */
-  function migrate(g) { g.v = GL.VERSION; g.cos = g.cos || {}; GL.Style.settle(g.me); [g.me, ...Object.values(g.fighters || {})].forEach(GL.dressOld); return g; }
+  function migrate(g) { g.v = GL.VERSION; g.cos = g.cos || {}; GL.Style.settle(g.me); [g.me, ...Object.values(g.fighters || {})].forEach(GL.dressOld);
+    /* careers from before the newer schools hear of their best people now */
+    if (g.day && !g.flags.six) { const was = GL.G; GL.G = g; for (const x of GL.FAMOUS) if (x.since === 2 && !g.fighters[x.id]) { const h = g.houses.find((q) => q.id === x.house); if (h) famous(g, h, x); } GL.G = was; g.news.unshift({ d: g.day, t: "New schools of arms are in fashion: riders, archers, rope-men and worse. The houses are hiring.", k: "town" }); }
+    g.flags.six = 1; return g; }
   const SK = "gladiator-settings-v1";
   GL.set = { sfx: 0.7, crowd: 0.7, music: 0.4, amb: 0.6, blood: 1, gore: 1, wear: 1, shake: 1, q: 1, hints: 1 };
   try { Object.assign(GL.set, JSON.parse(store().getItem(SK) || "{}")); } catch { /* defaults */ }

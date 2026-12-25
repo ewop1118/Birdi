@@ -214,7 +214,7 @@
     if (b === "special") {
       if (c.furor < s.spCost || c.beast) { ev(g, "nofuror", { c }); return true; }
       c.furor -= s.spCost; face();
-      c.seq = X.special(g, c); if (c.src && c.src.sig && GL.SIGNS[c.src.sig] && !c.mount && !s.bow) c.seq = GL.SIGNS[c.src.sig].seq; c.seqI = 0; c.stats.specials++;
+      c.seq = X.special(g, c); if (c.src && c.src.sig && GL.SIGNS[c.src.sig] && !c.mount && !!GL.SIGNS[c.src.sig].bow === !!s.bow) c.seq = GL.SIGNS[c.src.sig].seq; c.seqI = 0; c.stats.specials++;
       begin(g, c, c.seq[0], true); c.kindMove = "special";
       ev(g, "special", { c }); favor(g, c, 6); granted(g, c, "special");
       return true;
