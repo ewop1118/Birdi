@@ -65,7 +65,7 @@ export class Terrain {
         c = mix(c, vec3(0.034, 0.046, 0.016) * (0.7 + mid.r * 0.9), far * smoothstep(0.25, 0.7, Bm.b));
         float wet = Bm.a; float char_ = 0.0; for (int i = 0; i < 4; i++) { vec4 b = uBurn[i]; if (b.z > 0.0) char_ = max(char_, smoothstep(b.z, b.z * 0.7, distance(vWP.xz, b.xy) + (mid.r - 0.5) * 22.0) * b.w); }
         c = mix(c, vec3(0.018, 0.016, 0.014) + c * 0.12, char_ * (0.6 + 0.4 * mid.g));
-        gPud = smoothstep(0.62, 0.5, mid.r + (a2.a - 0.5) * 0.2) * smoothstep(0.045, 0.01, slope) * smoothstep(0.25, 0.9, uWet) * (1.0 - w.w) * (0.35 + 0.65 * (w.z + w.x));
+        gPud = smoothstep(0.47, 0.37, mid.r + (a2.a - 0.5) * 0.2) * smoothstep(0.045, 0.01, slope) * smoothstep(0.25, 0.9, uWet) * (1.0 - w.w) * (0.35 + 0.65 * (w.z + w.x));
         float damp_ = max(wet * 0.9, uWet * 0.8); c *= 1.0 - damp_ * 0.42; c = mix(c, c * vec3(0.55, 0.5, 0.42), gPud);
         vec2 dn = (lan(p, 0.0) * w.x + lan(p * 0.93 + 0.3, 1.0) * w.y + lan(p * 0.8 + 0.6, 2.0) * w.z + lan(p * 0.7, 3.0) * w.w) * (1.0 - smoothstep(30.0, 90.0, d));
         vec2 rn = tw.x > tw.z ? lan(vWP.zy * 0.13, 4.0) : lan(vWP.xy * 0.13, 4.0); vec3 rnn = tw.x > tw.z ? vec3(0.0, rn.y, rn.x) : vec3(rn.x, rn.y, 0.0);
@@ -73,7 +73,7 @@ export class Terrain {
         diffuseColor.rgb = c; }`,
       normalBegin: "vec3 normal = normalize((viewMatrix * vec4(gN, 0.0)).xyz); vec3 nonPerturbedNormal = normal;",
       rough: "roughnessFactor = gRough;",
-      late: `{ vec3 V = normalize(cameraPosition - vWP); float fr = 0.02 + 0.98 * pow(1.0 - max(dot(gN, V), 0.0), 5.0); vec3 rr = reflect(-V, gN); gl_FragColor.rgb += skyBase(rr) * fr * (gPud * 0.95 + uWet * 0.12) * (1.0 - canopyAt(vWP) * 0.55) * (1.0 - uCave);
+      late: `{ vec3 V = normalize(cameraPosition - vWP); float fr = 0.02 + 0.98 * pow(1.0 - max(dot(gN, V), 0.0), 5.0); vec3 rr = reflect(-V, gN); gl_FragColor.rgb += skyBase(rr) * (min(fr, 0.55) * gPud * 0.8 + min(fr, 0.2) * uWet * 0.12) * (1.0 - canopyAt(vWP) * 0.55) * (1.0 - uCave);
         #ifdef PUD
         #endif
       }`,
