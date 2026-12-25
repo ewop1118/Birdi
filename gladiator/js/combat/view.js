@@ -29,6 +29,8 @@
   function mug(f) { if (f.beast || !f.src) return; const q = f.hp / f.st.maxHp, n = q < 0.34 ? 2 : q < 0.67 ? 1 : 0; if (n === (f.mug || 0)) return; f.mug = n; const box = hud.querySelector(f === g.list[0] ? ".fc.me .por" : f === el.foe ? ".fc.foe .por" : ".x"); if (!box) return; const t = document.createElement("div"); t.innerHTML = GL.Portrait.img(f.src.id, "", { ...faceOf(f) }); if (t.firstElementChild) box.replaceWith(t.firstElementChild); }
   const faceOf = (f) => ({ ...(GL.G.fighters[f.src.id] || f.src.id === "me" ? GL.Portrait.look(f.src.id) : GL.Style.face(f.src)), hurt: meta.blunt ? 0 : f.mug || 0, feel: f.mug > 1 ? "pain" : f.mug ? "angry" : "" });
 
+  /* where on the body a blow lands: on the body as it stands, crouched or thrown back, not where a straight one would have been */
+  const spot = (p, z) => { const k = z === "head" ? 68 : z === "legs" ? -22 : z === "arm" ? 40 : 30, sn = Math.sin(p.lean), cs = Math.cos(p.lean); return k < 0 ? [(p.hx + p.ffx) / 2, -(p.hy + k) * 0.62] : [p.hx + sn * k, -(p.hy - cs * k)]; };
   function onEvent(e) {
     aside = !!human && E.alive(human) && g.list.length > 3 && APART.has(e.n) && e.a !== human && e.d !== human && e.c !== human; if (GL.Chat && !aside && phase === "fight" && ["hit", "parry", "block", "down"].includes(e.n)) GL.Chat.event(e, T); if (!aside) return react(e);
     const s = slow, p = punch, f = flash, L = FX.light; FX.light = () => {}; react(e); FX.light = L; slow = s; punch = p; flash = f; aside = false;
@@ -39,7 +41,7 @@
       case "swing": A(e.mv.hv || e.c.sp ? "heavy" : e.c.st.mv === "pole" ? "whoosh" : "swing"); if (e.c.beast) A("roar"); else if (e.mv.hv || e.c.sp || R() < 0.2) cry(e.c, "effort", e.mv.hv || e.c.sp ? 0.9 : 0.5); break;
       case "hit": {
         A(meta.blunt ? "wood" : e.crit ? "crit" : e.metal ? "crash" : e.mv.k === "bash" ? "thud" : { pole: "spear", sica: "hookcut", dagger: "stab", maul: "maul", sword: e.mv.k === "thrust" ? "stab" : "cut" }[e.a.st.mv] || "cut");
-        const d = e.d, f = Math.sign(at(d) - at(e.a)) || e.a.face, pow = clamp((e.dmg / d.st.maxHp) * 5 + (e.crit ? 0.25 : 0) + (e.heavy ? 0.15 : 0) + (e.rip ? 0.15 : 0), 0.08, 1), s1 = gs(d.z), h = (d.beast ? 66 : FX.height(e.zone)) * s1, x = at(d) - f * (d.beast ? 34 : 12);
+        const d = e.d, f = Math.sign(at(d) - at(e.a)) || e.a.face, pow = clamp((e.dmg / d.st.maxHp) * 5 + (e.crit ? 0.25 : 0) + (e.heavy ? 0.15 : 0) + (e.rip ? 0.15 : 0), 0.08, 1), s1 = gs(d.z), [zx, zh] = d.beast || !d.lp ? [0, 66] : spot(d.lp, e.zone), h = zh * s1, x = at(d) + zx * d.face - f * (d.beast ? 34 : 9);
         FX.hit(e, pow, x, h, f); if (pow > 0.24 && R() < 0.35 + pow) cry(d, "pain", 0.45 + pow * 0.6); jolt(d, e.mv.k === "bash" ? "thrust" : HEAVY[e.mv.n] || "cut", e.zone, pow, e.a); const w = wearOf(d); if (w) Wr.hit(w, e.zone, pow, { blood: GL.set.blood && !meta.blunt, edge: e.mv.k !== "bash", metal: e.metal });
         if (!meta.blunt && GL.set.blood && e.mv.k !== "bash" && e.a.spec) e.a.spec.W1.wet = Math.min(0.95, (e.a.spec.W1.wet || 0) + 0.12 + pow * 0.35);
         if (pow > 0.5) { shake(0.2 + pow * 0.32, f, 0.25); freeze(0.02 + pow * 0.045); punch = Math.max(punch, pow * 0.055); FX.scuff(at(d), d.z, f, 26 + pow * 40); } if (e.crit) { slow = Math.max(slow, 0.16); flash = Math.max(flash, 0.12); }
@@ -79,6 +81,11 @@
       case "wind": call(e.c, "One last breath", "#ffb08a", 1); A("roar"); if (human && e.c.team > 0) banner(e.c.name + " will not go down", "They have found one last breath"); break;
       case "wish": say("word", 0.8); wishBox(); break; case "granted": say("adore", 0.9); wishBox(1); call(e.c, "The crowd is yours", "#ffd75e", 1); break; case "ungranted": wishBox(); break;
       case "gust": A("gust"); break;
+      /* bodies and habits */
+      case "bump": A("thud"); jolt(e.d, "thrust", "torso", 0.6, e.a); shake(0.2, Math.sign(e.d.x - e.a.x)); FX.scuff(at(e.d), e.d.z, Math.sign(e.d.x - e.a.x), 50); if (e.a === human) call(e.a, "Shouldered", "#d8cdb8"); break;
+      case "room": FX.scuff(at(e.a), e.a.z, Math.sign(e.a.x - e.c.x), 80); call(e.c, e.c === human ? "Off the wall" : "Fights off the wall", "#bfe3d6"); break;
+      case "thud": A("thud"); shake(0.34, 0, 1); FX.quake(at(e.c) + e.c.face * 60, e.c.z, 1); break;
+      case "knack": if ((e.c === human || !human) && T - (e.c.kt || -9) > 4) { e.c.kt = T; call(e.c, { answer: "Answered", set: "Onto the point", side: "Round the shield", flow: "In full flow" }[e.k], "#ffd9a0"); } break;
       case "end": phase = "end"; verdictT = 0; slow = cine ? (cine.big ? 1 : 0.7) : 0.5; dimTo = 1; A(e.w === 0 ? "win" : "lose"); GL.Audio.stands.herald("victor", 1, 1.5); if (e.w === 0) GL.Audio.stands.herald("name", 1, 2.7); say(e.w === 0 ? "win" : "lose", cine && cine.big ? 1 : 0.8); break;
     }
     if (["hit", "parry", "break", "netted"].includes(e.n)) g.excite = Math.min(1, g.excite + 0.05);
@@ -89,14 +96,17 @@
     if (f.out) { f.sink = Math.min(1, (f.sink || 0) + fdt * 2.2); if (f.sink > 0.98) f.wet = 1; } const x = wx(at(f), f.z) + (f.out || 0) * 58 * (f.sink || 0), y = gy(f.z) + (f.sink || 0) ** 2 * 62, s = gs(f.z), t = T + f.uid; f.spec = f.spec || (f.beast ? null : { ...Rig.spec({ ...f.src, wood: meta.blunt }, f.team) });
     if (f.spec && meta.theme === "myth" && !f.myth) { f.myth = 1; f.spec.col = f.team ? "#30455a" : "#7b1f3a"; f.spec.col2 = "#f0d080"; f.spec.hq = Math.max(f.spec.hq, 4); }
     if (human && g.list.length > 3 && f !== human && !f.end && !f.out && (((x - cam.x) * cam.z) < -W / 2 - 240 || ((x - cam.x) * cam.z) > W / 2 + 240)) { trails.delete(f); return; } /* out of the picture */
-    const st = f.end || f.state, base = { st, t: f.end ? f.endT : f.t, time: t, moving: f.moving, walk: f.walk, back: f.vx * f.face < 0, dur: f.dur, flinch: f.flinch, why: f.why, react: f.re };
+    const st = f.end || f.state, base = { st, t: f.end ? f.endT : f.t, time: t, moving: f.moving, walk: f.walk, back: f.vx * f.face < 0, dur: f.dur, flinch: f.flinch, why: f.why, react: f.re, cls: f.beast ? "" : f.st.cls, tilt: (f.tilt || 0) * f.face, fell: f.fell, ph: f.ph, pace: f.pace, wind: 1 - f.stam / f.st.maxSt, breath: f.br, drag: clamp((f.kx || 0) * f.face * 0.05, -18, 18) };
     Wr.now = T; Wr.lite = GL.Fight.low; if (f.spec && f.spec.wr && !meta.blunt) Wr.hurt(f.spec.wr, 1 - f.hp / f.st.maxHp, fdt);
     const S = f.spec; let pose = null; if (!f.beast) { f.gk = lerp(f.gk || 0, f.guard ? 1 : 0, 0.35); if (f.mv) { base.mv = f.mv.n; base.w = f.mv.w; base.a = f.mv.a; base.r = f.mv.r; } pose = Rig.pose({ ...base, stance: S.stance, sty: S.sty, idle: T < 2.2 ? S.idle : 0, twin: S.twin, pole: S.pole, guard: f.gk > 0.05, guardK: f.gk, tired: f.stam < f.st.maxSt * 0.2 && f.state === "idle", seed: f.uid });
       /* leave the last pose instead of jumping out of it */
-      const id = st + (f.mv ? f.mv.n : ""); if (id !== f.pid) { if (f.pid !== undefined) { f.from = f.lp; f.bt = 0; } f.pid = id; f.bl = st === "attack" ? Math.min(0.07, f.mv ? f.mv.w * 0.4 : 0.07) : /stagger|floor|down|dead/.test(st) ? 0.05 : 0.12; } if (f.from) { f.bt += fdt; const q = f.bt / f.bl; if (q >= 1) f.from = null; else pose = Rig.blend(f.from, pose, U.ease(q)); } f.lp = pose; }
+      const id = st + (f.mv ? f.mv.n : ""); if (id !== f.pid) { if (f.pid !== undefined) { f.from = f.lp; f.bt = 0; } f.pid = id; f.bl = st === "attack" ? Math.min(0.07, f.mv ? f.mv.w * 0.4 : 0.07) : /stagger|floor|down|dead/.test(st) ? 0.05 : 0.12; } if (f.from) { f.bt += fdt; const q = f.bt / f.bl; if (q >= 1) f.from = null; else pose = Rig.blend(f.from, pose, U.ease(q)); } f.lp = pose; heft(f, pose, fdt); }
     if (f.out) { c.save(); c.beginPath(); c.rect(x - 200, y - 420, 400, 420 - 62 * f.sink ** 2 + 4 + Math.sin(T * 3) * 1.4); c.clip(); } if (f.out) void 0; else if (pose) FX.shadow(c, x, y, s, f.face, pose, S, f.y); else { c.fillStyle = "rgba(30,12,4,.36)"; c.beginPath(); c.ellipse(x + 6, y + 3, 62 * s, 10 * s, 0, 0, 7); c.fill(); }
     if (f === human) { c.strokeStyle = "rgba(255,214,120,.55)"; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y + 3, 40 * s, 10 * s, 0, 0, 7); c.stroke(); }
-    const tr0 = hold > 0 && f.re && f.re.t < 0.05 ? (Math.floor(T * 60) % 2 ? 2.2 : -2.2) * f.re.pow : 0; c.save(); c.translate(x + tr0, y - f.y * s); c.scale(s * f.face, s);
+    /* thrown off the feet they leave the ground, land, and bounce once. Turning round takes a moment */
+    const lie = f.state === "floor" && !f.end ? f.t : -1, lift = lie < 0 ? 0 : lie < 0.24 ? Math.sin((lie / 0.24) * Math.PI) * 24 : lie < 0.4 ? Math.sin(((lie - 0.24) / 0.16) * Math.PI) * 6 : 0; if (lie > 0.22 && f.thud !== f.lieT) { f.thud = f.lieT; FX.quake(at(f) - f.face * f.fell * 34, f.z, 0.75); FX.scuff(at(f), f.z, -f.face * f.fell, 70); }
+    f.tn = f.tn === undefined || lie >= 0 ? f.face : clamp(f.tn + Math.sign(f.face - f.tn) * fdt * 15, -1, 1); const fx = f.beast ? f.face : Math.abs(f.tn) < 0.3 ? 0.3 * f.face : f.tn;
+    const tr0 = hold > 0 && f.re && f.re.t < 0.05 ? (Math.floor(T * 60) % 2 ? 2.2 : -2.2) * f.re.pow : 0; c.save(); c.translate(x + tr0, y - (f.y + lift) * s); c.scale(s * fx, s);
     if (f.beast) { if (f.mv) { base.mv = f.mv.n; base.w = f.mv.w; base.a = f.mv.a; base.r = f.mv.r; } if (f.re) { const e = Math.exp(-f.re.t * 9) * f.re.pow; c.rotate(-0.16 * e); c.translate(-10 * e, 3 * e); } }
     if (f.beast) { Rig.beast(c, f.beast, base); c.restore(); return; }
     const tip = Rig.draw(c, S, pose, { time: t, guard: f.guard, netOut: f.st.net && f.netCd > 0 });
@@ -113,6 +123,21 @@
     if (E.alive(f) && g.list.length > 2 && f !== human) { c.fillStyle = f.team ? "#c33b26" : "#8fb8a0"; c.beginPath(); c.moveTo(x - 7, y - 196 * s); c.lineTo(x + 7, y - 196 * s); c.lineTo(x, y - 186 * s); c.fill(); if (f.team) { const w = 46; c.fillStyle = "rgba(20,8,4,.7)"; c.fillRect(x - w / 2, y - 207 * s, w, 5); c.fillStyle = "#c8452e"; c.fillRect(x - w / 2, y - 207 * s, (w * f.hp) / f.st.maxHp, 5); } }
     if (f.state === "stagger" && (f.why === "fooled" || f.why === "blind" || f.why === "exhaust" || f.why === "head")) for (let i = 0; i < 3; i++) { const a = T * 6 + i * 2.1; c.fillStyle = "#ffe08a"; c.beginPath(); c.arc(x + Math.cos(a) * 22 * s, y - 186 * s + Math.sin(a) * 6, 3, 0, 7); c.fill(); }
     if (human && f === human.tgt && f.state === "attack" && (f.mv.hv || (f.sp && f.mv.w > 0.24)) && f.t < f.mv.w) { c.fillStyle = "rgba(255,90,50," + (0.5 + 0.5 * Math.sin(T * 30)) + ")"; c.font = "800 34px Cinzel,serif"; c.textAlign = "center"; c.fillText("!", x, y - 200 * s); }
+  }
+  /* a weapon has a will of its own: the hand leads, the weight comes after, swings past and settles. Clubs argue the longest */
+  function heft(f, p, dt) {
+    const m = GL.Body.feel(f).m, hot = f.state === "attack" && f.mv && f.t > f.mv.w * 0.7 && f.t < f.mv.w + f.mv.a, k = hot ? 1500 : 420 - m * 260, d = hot ? 60 : 17 - m * 7, top = f.st.mv === "pole" ? 0.16 : 0.5;
+    if (f.wa === undefined || dt > 0.045 || hold > 0) { f.wa = p.aw; f.wv = 0; return; } for (let i = 0; i < 2; i++) { f.wv += ((p.aw - f.wa) * k - f.wv * d) * (dt / 2); f.wa += f.wv * (dt / 2); }
+    f.wa = p.aw + clamp(f.wa - p.aw, -top, top); p.aw = f.wa;
+    /* steel does not pass through people: somebody close makes a long weapon draw back, and a thrust stops in what it hits */
+    const o = f.tgt, tl = o && E.alive(o) && o.state !== "floor" && Math.abs(o.z - f.z) < 46 && f.spec.weapon && !/floor|down|netted/.test(f.state) ? Rig.tip(f.spec.weapon) : 0; let over = 0;
+    if (tl && (f.st.mv === "pole" || (f.mv && f.mv.k === "thrust" && f.t > f.mv.w * 0.7))) { const gap = (at(o) - at(f)) * f.face, end = p.hwx + Math.cos(p.aw) * tl, stuck = f.mv && f.hits && f.hits.size && f.t > f.mv.w; if (gap > 0) over = clamp(end - gap - (stuck ? 24 : f.state === "attack" ? 12 : -14), 0, 66); }
+    f.pull = lerp(f.pull || 0, over, 1 - Math.pow(0.00001, dt)); if (f.pull > 0.5) { p.hwx -= f.pull; p.hwy += f.pull * 0.1; if (f.st.mv === "pole" && f.state !== "attack") p.aw -= f.pull * 0.004; }
+  }
+  /* what the feet and lungs are doing, once a frame */
+  function gait(f, dt) {
+    const G = Rig.gait(f.beast ? "" : f.st.cls), v = Math.hypot(f.vx || 0, f.vz || 0); f.pace = lerp(f.pace ?? 1, clamp(0.45 + (v / f.st.speed) * 0.68, 0.5, 1.12), 1 - Math.pow(0.001, dt)); f.br = (f.br ?? f.uid) + dt * (2.3 + 3.4 * (1 - f.stam / f.st.maxSt));
+    const w = f.walk - (f.w0 || 0); f.w0 = f.walk; if (!f.moving) { f.ph = f.ph === undefined ? 0 : f.ph; return; } f.ph = (f.ph || 0) + (w * Math.PI) / (2.5 * G.sw * f.pace);
   }
   /* the sweep of a blade: between two frames it is bent along the arc the weapon really took */
   function ribbon(tr, col, al) {
@@ -227,7 +252,7 @@
     g.list.forEach((f) => { if (f.re && (f.re.t += fz ? 0 : dt * k) > 0.7) f.re = null; const wr = f.spec && f.spec.wr; if (wr && E.alive(f)) wr.sweat = Math.max(wr.sweat, (1 - f.stam / f.st.maxSt) * 0.7); if (!fz && Math.abs(f.kx || 0) > 130 && R() < dt * 26) FX.dust(at(f), f.z, 1, { d: Math.sign(f.kx) * 0.6 });
       /* heavy swings and lunges drag the sand along */
       if (f.state === "attack" && f.mv && f.mv.hv && f.t > f.mv.w && f.swept !== f.mv) { f.swept = f.mv; FX.dust(at(f) + f.face * 30, f.z, 3, { d: f.face * 0.7, k: 0.9 }); } if ((f.y || 0) > 6) f.air = 1; else if (f.air) { f.air = 0; FX.quake(at(f), f.z, 0.8); shake(0.2, 0, 1); }
-      if (f.end) f.endT += dt; if (f.moving && E.alive(f) && Math.floor(f.walk / 60) !== f.lastStep) { f.lastStep = Math.floor(f.walk / 60); const hw = f.beast || f.st.weight > 13; FX.step_(at(f), f.z + (f.lastStep % 2 ? 3 : -3), f); if (R() < (hw ? 0.9 : 0.55)) FX.dust(at(f) - f.face * 8, f.z, 1, { k: hw ? 0.85 : 0.65, s: 20 }); if (f.spec && f.spec.wr) f.spec.wr.dust = Math.min(1, f.spec.wr.dust + 0.0035); GL.Audio.play(g.ring ? "plank" : f.beast || f.st.weight < 12 ? "sandstep" : "jingle", clamp(((at(f) - cam.x) * cam.z) / (W / 2), -0.8, 0.8)); } });
+      if (f.end) f.endT += dt; if (!fz) gait(f, dt * k); const sn = f.beast ? Math.floor(f.walk / 60) : Math.floor(f.ph / Math.PI + 0.5); if (f.moving && E.alive(f) && sn !== f.lastStep) { f.lastStep = sn; const hw = f.beast || f.st.weight > 13; FX.step_(at(f), f.z + (f.lastStep % 2 ? 3 : -3), f); if (R() < (hw ? 0.9 : 0.55)) FX.dust(at(f) - f.face * 8, f.z, 1, { k: hw ? 0.85 : 0.65, s: 20 }); if (f.spec && f.spec.wr) f.spec.wr.dust = Math.min(1, f.spec.wr.dust + 0.0035); GL.Audio.play(g.ring ? "plank" : f.beast || f.st.weight < 12 ? "sandstep" : "jingle", clamp(((at(f) - cam.x) * cam.z) / (W / 2), -0.8, 0.8)); } });
     if (human) { const q = human.hp / human.st.maxHp, z = el.foe ? el.foe.hp / el.foe.st.maxHp : 1; GL.Audio.heat(clamp(1.1 - Math.min(q, z) * 1.3, 0, 1)); }
     feel(); camera(dt); draw(dt); updHud(); tutorial();
   }
