@@ -1,0 +1,66 @@
+/* PRIMAL · view/water.js
+   Sea, lakes, rivers and falls. One shader: refraction and depth colour from the drawn scene, reflections traced on
+   screen with the sky as fallback, flow, foam at the edges, rain rings. */
+import * as THREE from "three";
+import { U, GLSL_SKY } from "./gfx.js";
+import { rippleTex } from "./textures.js";
+import { TAU } from "../core/util.js";
+
+export class Water {
+  constructor(gfx, world) {
+    this.gfx = gfx; this.w = world; this.group = new THREE.Group(); gfx.fx.add(this.group); this.ripple = rippleTex();
+    this.uni = { ...U, tRip: { value: this.ripple }, uSteps: { value: 16 }, uRain: { value: 0 }, uFlood: { value: 0 }, uWakes: { value: [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector4(0, 0, 0, 0)) }, ...gfx.shared };
+    this.mat = new THREE.ShaderMaterial({ uniforms: this.uni, side: THREE.DoubleSide, vertexShader: `attribute vec4 aFlow; varying vec3 vP; varying vec4 vF; varying vec4 vC; uniform float uTime, uFlood; void main(){ vP = (modelMatrix * vec4(position, 1.0)).xyz; if (aFlow.w > 0.5) vP.y += uFlood; vF = aFlow; vC = projectionMatrix * viewMatrix * vec4(vP, 1.0); gl_Position = vC; }`,
+      fragmentShader: `precision highp float; varying vec3 vP; varying vec4 vF; varying vec4 vC; uniform float uTime, uRain, uWet, uCloud, uCave; uniform vec3 uWind; uniform vec4 uFog; uniform vec4 uWakes[6]; uniform sampler2D tRip, tScene, uNoise, uMapB; uniform highp sampler2D tDepth; uniform mat4 uProjInv, uProj, uCamWorld; uniform int uSteps; uniform vec2 uRes; ${GLSL_SKY}
+        vec3 vpos(vec2 uv, float z){ vec4 p = uProjInv * vec4(vec3(uv, z) * 2.0 - 1.0, 1.0); return p.xyz / p.w; }
+        vec3 rip(vec2 p){ return texture2D(tRip, p).rgb * 2.0 - 1.0; }
+        float hh(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 45758.5); }
+        void main(){
+          vec2 suv = gl_FragCoord.xy / uRes; float z0 = texture2D(tDepth, suv).r; if (z0 < gl_FragCoord.z - 1e-7) discard;
+          vec3 V = normalize(cameraPosition - vP); float dist = length(cameraPosition - vP); vec2 fl = vF.xy; float speed = length(fl), steep = vF.z; vec2 p = vP.xz;
+          float calm = 1.0 - smoothstep(20.0, 260.0, dist) * 0.75; vec3 n1;
+          float sea = 1.0 - step(0.5, vF.w);
+          if (speed > 0.05) { float ph = fract(uTime * 0.42), ph2 = fract(ph + 0.5), k = abs(ph - 0.5) * 2.0; vec3 a = rip(p * 0.16 - fl * ph * 0.42) + 0.6 * rip(p * 0.41 - fl * ph * 1.0), b = rip(p * 0.16 - fl * ph2 * 0.42 + 0.37) + 0.6 * rip(p * 0.41 - fl * ph2 * 1.0 + 0.61); n1 = mix(a, b, k) * (0.55 + speed * 0.5); }
+          else { vec2 w = uWind.xy * uTime; n1 = rip(p * 0.045 + w * 0.012) + rip(p.yx * 0.11 - w * 0.02) * 0.8 + rip(p * 0.33 + w * 0.04) * 0.5; n1 *= 0.32 + uWind.z * 0.4; if (sea > 0.5) n1 = n1 * 1.25 + rip(p * 0.012 + w * 0.006) * 0.9; }
+          float am = (sea > 0.5 ? 0.17 : 0.115) * calm; vec2 nx = n1.xy * am;
+          if (uRain > 0.02) for (int i = 0; i < 2; i++) { vec2 q = p * (1.5 + float(i) * 0.9), c = floor(q), f = fract(q) - 0.5; float h = hh(c + float(i) * 7.0), t = fract(uTime * 1.3 + h), r = length(f - (vec2(hh(c + 3.0), hh(c + 5.0)) - 0.5) * 0.5); nx += normalize(f + 1e-3) * sin((r - t * 0.5) * 46.0) * exp(-abs(r - t * 0.5) * 22.0) * (1.0 - t) * 0.6 * uRain * calm; }
+          float wakeF = 0.0; for (int i = 0; i < 6; i++) { vec4 k = uWakes[i]; if (k.w > 0.0) { vec2 d = p - k.xy; float r = length(d); if (r < k.z * 5.0) { float a = k.w * smoothstep(k.z * 5.0, k.z * 0.4, r); nx += d / max(r, 0.05) * sin(r * 5.0 / max(k.z, 0.4) - uTime * 7.0) * a * 0.16; wakeF = max(wakeF, a * smoothstep(k.z * 1.9, k.z * 0.8, r)); } } }
+          vec3 N = normalize(vec3(nx.x, 1.0, nx.y)); if (V.y < 0.0) N = -N;
+          vec3 me = (viewMatrix * vec4(vP, 1.0)).xyz; float thick = me.z - vpos(suv, z0).z; vec2 off = nx * clamp(thick * 0.5, 0.0, 1.0) * 0.55 / (1.0 + dist * 0.04); float zr = texture2D(tDepth, suv + off).r; vec3 bp = vpos(suv + off, zr); float th = me.z - bp.z; if (th < 0.05) { off = vec2(0.0); zr = z0; bp = vpos(suv, z0); th = thick; }
+          vec3 bed = (uCamWorld * vec4(bp, 1.0)).xyz; float depth = max(vP.y - bed.y, 0.0); th = min(th, 60.0);
+          vec3 refr = texture2D(tScene, suv + off).rgb; float can = texture2D(uMapB, p / 3072.0 + 0.5).b;
+          // moving light on the bed
+          float ca = texture2D(tRip, bed.xz * 0.21 + uTime * 0.03).b * texture2D(tRip, bed.xz * 0.27 - uTime * 0.024).b; refr *= 1.0 + pow(ca * 1.9, 3.0) * smoothstep(0.05, 0.6, depth) * exp(-depth * 0.5) * 0.7 * (1.0 - uNight);
+          vec3 tint = sea > 0.5 ? vec3(0.02, 0.105, 0.12) : vec3(0.035, 0.075, 0.045), absorb = sea > 0.5 ? vec3(0.42, 0.1, 0.075) : vec3(0.5, 0.26, 0.42); if (sea > 0.5 && texture2D(uMapB, p / 3072.0 + 0.5).a > 0.4 && abs(p.x - 690.0) < 420.0 && p.y > 600.0) { tint = vec3(0.045, 0.05, 0.02); absorb = vec3(0.9, 0.75, 1.3); }
+          vec3 light = uHor * 0.9 + uZen * 0.4 + uSunCol * 0.22 * max(uSunDir.y, 0.0); vec3 body = tint * light * 1.4; vec3 col = mix(body, refr, exp(-absorb * th * 0.85)); col = mix(col, col * 0.86, smoothstep(0.0, 0.4, depth));
+          // reflection: march through the depth buffer, else sky
+          vec3 R = reflect(-V, N); R.y = abs(R.y) + 0.01; vec3 rc = skyBase(R) * (1.0 - uCave); { float cn = texture2D(uNoise, (R.xz / (R.y + 0.2)) * 0.055 + uWind.xy * uTime * 0.0011).r; rc = mix(rc, uHor * 0.85 + uSunCol * 0.16, smoothstep(0.62 - uCloud * 0.3, 0.85, cn) * 0.5 * (1.0 - uCave)); }
+          if (uSteps > 0) { vec3 rv = normalize((viewMatrix * vec4(R, 0.0)).xyz), q = me; float st = 0.35 + dist * 0.02, hit = 0.0; vec2 hu; float jj = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); q += rv * st * jj; for (int i = 0; i < 28; i++) { if (i >= uSteps) break; q += rv * st; st *= 1.33; vec4 c = uProj * vec4(q, 1.0); vec2 u = c.xy / c.w * 0.5 + 0.5; if (c.w < 0.0 || u.x < 0.0 || u.x > 1.0 || u.y < 0.0 || u.y > 1.0) break; float zz = vpos(u, texture2D(tDepth, u).r).z; if (q.z < zz && zz - q.z < st * 1.6 + 1.0) { hit = 1.0; vec3 a = q - rv * st / 1.33, b = q; for (int k = 0; k < 4; k++) { vec3 m = (a + b) * 0.5; vec4 mc = uProj * vec4(m, 1.0); vec2 mu = mc.xy / mc.w * 0.5 + 0.5; if (m.z < vpos(mu, texture2D(tDepth, mu).r).z) b = m; else a = m; hu = mu; } break; } } if (hit > 0.5) { vec2 e = smoothstep(vec2(0.0), vec2(0.12), hu) * smoothstep(vec2(0.0), vec2(0.12), 1.0 - hu); rc = mix(rc, min(texture2D(tScene, hu).rgb, vec3(3.0)), e.x * e.y); } else rc = mix(rc, vec3(0.03, 0.05, 0.02) * light, can * 0.6); }
+          else rc = mix(rc, vec3(0.03, 0.05, 0.02) * light * 2.0, smoothstep(0.4, 0.05, R.y) * 0.5 * (1.0 - sea));
+          float fr = 0.022 + 0.978 * pow(1.0 - max(dot(N, V), 0.0), 5.0); fr = min(fr, 0.85); col = mix(col, rc, fr * smoothstep(0.0, 0.12, thick + 0.03));
+          vec3 H = normalize(uSunDir + V); float sp = pow(max(dot(N, H), 0.0), 420.0) * 9.0 + pow(max(dot(N, H), 0.0), 60.0) * 0.2; col += uSunCol * sp * (1.0 - can * 0.8) * (1.0 - uCloud * 0.6);
+          // foam: edges, falls, wading bodies, surf
+          float fn = texture2D(tRip, p * 0.3 - fl * uTime * 0.12).b * 0.6 + texture2D(uNoise, p * 0.21 + uTime * 0.01 - fl * uTime * 0.1).g * 0.6; float foam = smoothstep(0.2, 0.0, depth) * smoothstep(0.5, 0.75, fn) * (0.1 + speed * 0.4) + smoothstep(0.12, 0.7, steep) * smoothstep(0.2, 0.6, fn + steep * 0.45) + wakeF * smoothstep(0.45, 0.75, fn);
+          foam += speed * 0.35 * smoothstep(0.72, 0.95, fn);
+          if (sea > 0.5) { float s = sin(depth * 2.6 + uTime * 0.85 + texture2D(uNoise, p * 0.01).r * 9.0); foam += smoothstep(0.62, 1.0, s) * smoothstep(2.6, 0.15, depth) * smoothstep(0.36, 0.62, fn) * 1.1 + smoothstep(0.3, 0.02, depth) * 0.55; foam *= 1.0 - step(0.4, texture2D(uMapB, p / 3072.0 + 0.5).b) * 0.8; }
+          col = mix(col, (light * 0.55 + uSunCol * 0.08) * vec3(0.92, 1.0, 1.0) * (0.6 + 0.5 * fn), clamp(foam, 0.0, 0.9));
+          // haze
+          float k = uFog.y, dy = (vP.y - cameraPosition.y) * k, integ = abs(dy) > 1e-3 ? (1.0 - exp(-dy)) / dy : 1.0, amt = uFog.x * exp(-max(cameraPosition.y - uFog.z, -20.0) * k) * integ * dist; vec3 dir = -V; col = mix(col, skyBase(normalize(vec3(dir.x, max(dir.y, 0.03), dir.z))), (1.0 - exp(-amt)) * (1.0 - uCave));
+          float edge = smoothstep(0.0, 0.09, thick); gl_FragColor = vec4(mix(texture2D(tScene, suv).rgb, col, edge), 1.0);
+        }` });
+    this.sea(); for (const l of world.lakes) this.lake(l); for (const r of world.rivers) this.river(r); this.fallSheets();
+  }
+  mesh(g) { const m = new THREE.Mesh(g, this.mat); m.frustumCulled = true; this.group.add(m); return m; }
+  geo(p, f, i) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("aFlow", new THREE.Float32BufferAttribute(f, 4)); g.setIndex(i); g.computeBoundingSphere(); return g; }
+  sea() { const p = [], f = [], i = [], n = 24, R = 4200; for (let a = 0; a <= n; a++) for (let b = 0; b <= n; b++) { p.push((b / n - 0.5) * 2 * R, 0, (a / n - 0.5) * 2 * R); f.push(0, 0, 0, 0); if (a && b) { const q = a * (n + 1) + b; i.push(q, q - 1, q - n - 2, q, q - n - 2, q - n - 1); } } this.seaMesh = this.mesh(this.geo(p, f, i)); }
+  lake(l) { const n = 72, p = [l.x, l.y, l.z], f = [0, 0, 0, 1], i = []; for (let k = 0; k <= n; k++) { const a = (k / n) * TAU; let r = l.r * 0.5; for (; r < l.r + 60; r += 1.5) if (this.w.height(l.x + Math.sin(a) * r, l.z + Math.cos(a) * r) > l.y + 0.02) break; r += 5; p.push(l.x + Math.sin(a) * r, l.y, l.z + Math.cos(a) * r); f.push(0, 0, 0, 1); if (k) i.push(0, k, k + 1); } this.mesh(this.geo(p, f, i)); }
+  river(r) {
+    const P = r.pts; for (let s = 0; s < P.length - 1; s += 60) { const e = Math.min(P.length - 1, s + 60), p = [], f = [], i = []; for (let k = s; k <= e; k++) { const a = P[Math.max(0, k - 1)], b = P[Math.min(P.length - 1, k + 1)], dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, st = Math.max(0, (a.y - b.y) / l), v = Math.min(1.9, 0.75 + st * 2.4), W = P[k].w * 1.22 + 1.4, lake = this.w.lakes.some((q) => Math.hypot(q.x - P[k].x, q.z - P[k].z) < q.r * 0.86); const y = P[k].y - (lake ? 0.4 : 0); for (let c = -2; c <= 2; c++) { const u = c / 2; p.push(P[k].x + nx * W * u, y, P[k].z + nz * W * u); const q = v * (1 - Math.abs(u) * 0.6); f.push((dx / l) * q, (dz / l) * q, Math.min(1, st * 1.1), 1); } if (k > s) for (let c = 0; c < 4; c++) { const q = (k - s) * 5 + c; i.push(q, q + 1, q - 5, q + 1, q - 4, q - 5); } } this.mesh(this.geo(p, f, i)); }
+  }
+  fallSheets() {
+    this.fallMat = new THREE.ShaderMaterial({ uniforms: this.uni, side: THREE.DoubleSide, transparent: true, depthWrite: false, vertexShader: "varying vec2 vQ; varying vec3 vP; varying float vL; attribute float aLen; void main(){ vQ = uv; vL = aLen; vP = (modelMatrix * vec4(position,1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); }", fragmentShader: `precision highp float; varying vec2 vQ; varying vec3 vP; varying float vL; uniform sampler2D uNoise, tRip; uniform highp sampler2D tDepth; uniform float uTime; uniform vec2 uRes; ${GLSL_SKY} void main(){ if (texture2D(tDepth, gl_FragCoord.xy / uRes).r < gl_FragCoord.z) discard; float y = pow(vQ.y, 0.72) * vL; vec2 q = vec2(vQ.x * 2.1, y * 0.045 - uTime * 0.62); float a = texture2D(uNoise, q).r * 0.5 + texture2D(uNoise, q * vec2(3.0, 1.6) + 0.4).g * 0.55 + texture2D(tRip, q * vec2(2.0, 0.6)).b * 0.35; float e = smoothstep(0.0, 0.16, vQ.x) * smoothstep(1.0, 0.84, vQ.x); float st = texture2D(uNoise, vec2(vQ.x * 5.0, y * 0.02 - uTime * 0.5)).a; a = a * 0.75 + st * 0.35; float al = smoothstep(0.4, 0.95, a + vQ.y * 0.2) * e * smoothstep(0.0, 0.03, vQ.y); vec3 l = uHor * 0.75 + uZen * 0.3 + uSunCol * 0.2; gl_FragColor = vec4(l * vec3(0.86, 0.96, 1.0) * (0.16 + smoothstep(0.45, 1.05, a) * 0.72), al * 0.9); }` });
+    for (const f of this.w.falls) for (let layer = 0; layer < 2; layer++) { const n = 12, m = 10, p = [], uv = [], len = [], i = [], H = f.top - f.bottom, nx = -f.dz, nz = f.dx; for (let a = 0; a <= n; a++) for (let b = 0; b <= m; b++) { const t = a / n, u = b / m - 0.5, out = -1.6 + layer * 0.9 + Math.sqrt(t) * (2.8 + layer * 1.1) + Math.sin(b * 1.9 + layer) * 0.35, y = f.top + 0.12 - t * t * H * 0.55 - t * H * 0.45; p.push(f.x + nx * u * f.w * (1.9 + t * 0.4) + f.dx * out, y, f.z + nz * u * f.w * (1.9 + t * 0.4) + f.dz * out); uv.push(b / m, t); len.push(H); if (a && b) { const q = a * (m + 1) + b; i.push(q, q - 1, q - m - 2, q, q - m - 2, q - m - 1); } } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("aLen", new THREE.Float32BufferAttribute(len, 1)); g.setIndex(i); const M = new THREE.Mesh(g, this.fallMat); M.renderOrder = 2; g.computeBoundingSphere(); this.group.add(M); }
+  }
+  update(cam, wx) { this.uni.uSteps.value = this.gfx.q.ssr; this.uni.uRain.value = wx.rain; this.uni.uFlood.value = this.w.flood || 0; this.seaMesh.position.set(Math.round(cam.x / 100) * 100, 0, Math.round(cam.z / 100) * 100); this.seaMesh.updateMatrixWorld(); }
+  bind(sh) { Object.assign(this.uni, sh); this.mat.uniforms = this.uni; this.fallMat.uniforms = this.uni; this.mat.needsUpdate = this.fallMat.needsUpdate = true; }
+}
