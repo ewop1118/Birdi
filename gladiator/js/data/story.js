@@ -55,6 +55,12 @@
       ["corvus", "What are you called? Not that I need to know. The crowd likes a name."],
       ["me", "{name}."],
       ["corvus", "{name}. It will do. I am Gnaeus Servilius Corvus, and that is my wagon. You will find it has only one direction."],
+      { say: (G) => { const D = GL.PROLOGUE[G.me.origin], p = G.flags.pro, L = []; if (!D || !p) return L; L.push(["corvus", D.cor], ["me", D.me]); if (p.quick) return L;
+        L.push(["", "He takes the dealer's tablet, and holds it at the far end of his arm, the way people do who will not admit to their eyes."]);
+        L.push(["corvus", p.free ? "“Three men to hold it.” Three. He has written that as a complaint. I should have written it larger." : "“Quiet when taken.” Hm. In my experience the quiet ones are doing arithmetic."]);
+        L.push(["corvus", p.win ? "And won a fight with bare hands, the same day. In front of a village. So you have had an audience before." : "And lost a fight with bare hands, the same day, and stood up again. Good. Winning cannot be taught to somebody who does not stand up again."]);
+        L.push(["", p.cup === "cupGave" ? "At the end of the platform the old one from the line lifts one hand, as far as the rope allows. Then somebody buys the rope." : p.cup === "cupHalf" ? "Behind you in the line, somebody says “half”, quite softly, and two others laugh. It is not much of a joke. It is yours." : "The old one from the line is standing at the end of the platform. You look for something to say. By the time you have it, the place is empty."]);
+        L.push(p.keep === "keepHid" ? ["corvus", "There is something in your left hand. I have bad eyes. Keep it that way."] : p.keep === "keepSwap" ? ["corvus", "And what is that? No. Never mind. If the port let you keep it, it is not worth what I should have to write."] : ["", "Your hand closes on nothing. It will do that for some weeks."]); return L; } },
       { bg: "yard" },
       ["", "A square of raked sand, a high wall, and wooden posts hacked into the shape of men. Thirty fighters stop what they are doing and look at your feet."],
       ["maro", "I am Maro. You will call me Doctore. I was bought for less than you, and I have a wooden sword on my wall that says I may leave. Ask yourself why I am still here, and you will start to learn."],

@@ -77,7 +77,7 @@
   /* own: the owner's colors and improvements, when the arena is yours */
   A.build = (style, th, city, own) => {
     const K = GL.set.q ? 1.5 : 1, L = { style, night: th === "night", rain: th === "rain", rows: [], crowd: [], flags: [], birds: th !== "night" && th !== "rain" }, night = L.night, rain = L.rain; P.seed(41 + (city || style).length * 7);
-    if (style === "yard") return yard(L, K);
+    if (style === "yard") return yard(L, K); if (style.startsWith("home:")) return home(L, K, style.slice(5));
     const C = { ...(CITY[city] || CITY[{ stone: "pompeii", flavian: "rome" }[style]] || CITY.capua) }; L.C = C; if (own) { C.cl = [own.col, own.look > 1 ? "#efe2c2" : own.col2]; if (own.look > 2 && !C.timber) C.st = "#e8dec8"; if (own.seat > 2) C.rows = Math.min(6, C.rows + 1); if (own.boxes > 1) C.box = 1; } const st = C.st;
     const dusk = (h) => (night ? sh(h, -0.72) : rain || C.grey ? sh(h, -0.22) : h);
     /* the lowest row is the nearest: its people are the largest */
@@ -159,8 +159,8 @@
     if (wet) for (let i = 0; i < 22; i++) { const x = P.r(0, 1900), y = P.r(50, 290), w = P.r(30, 100); q.fillStyle = "rgba(40,34,28,.35)"; q.beginPath(); q.ellipse(x, y, w + 5, w * 0.13 + 2, 0, 0, 7); q.fill(); q.fillStyle = L.night ? "rgba(90,100,140,.4)" : "rgba(176,196,206,.5)"; q.beginPath(); q.ellipse(x, y, w, w * 0.13, 0, 0, 7); q.fill(); q.fillStyle = "rgba(240,246,250,.35)"; q.beginPath(); q.ellipse(x - w * 0.2, y - 1, w * 0.4, w * 0.03, 0, 0, 7); q.fill(); }
     if (C && !wet) mark(q, C, L);
     /* the shadow of the sails lies across the far side */
-    if (!wet && !L.night && L.style !== "yard") { q.fillStyle = "rgba(70,34,40,.24)"; q.beginPath(); q.moveTo(0, 0); q.lineTo(1900, 0); q.lineTo(1900, 26); for (let i = 15; i >= 0; i--) q.quadraticCurveTo(i * 120 + 62, 52 + (15 - i) * 4, i * 120, 34 + (15 - i) * 3); q.fill(); }
-    q.fillStyle = P.lin(q, 0, 0, 0, 46, ["rgba(20,8,2,.55)", "rgba(20,8,2,0)"]); q.fillRect(0, 0, 1900, 46); void th;
+    if (!wet && !L.night && !L.yard && L.style !== "yard") { q.fillStyle = "rgba(70,34,40,.24)"; q.beginPath(); q.moveTo(0, 0); q.lineTo(1900, 0); q.lineTo(1900, 26); for (let i = 15; i >= 0; i--) q.quadraticCurveTo(i * 120 + 62, 52 + (15 - i) * 4, i * 120, 34 + (15 - i) * 3); q.fill(); }
+    if (L.yard && L.style !== "yard") { /* trodden earth has no edge: it frays into the grass */ q.globalCompositeOperation = "destination-out"; q.fillStyle = "#000"; q.beginPath(); q.moveTo(0, -4); for (let x = 0; x <= 1900; x += 38) q.quadraticCurveTo(x + 19, P.r(2, 24), x + 38, P.r(4, 14)); q.lineTo(1900, -4); q.fill(); q.globalCompositeOperation = "source-over"; } else { q.fillStyle = P.lin(q, 0, 0, 0, 46, ["rgba(20,8,2,.55)", "rgba(20,8,2,0)"]); q.fillRect(0, 0, 1900, 46); } void th;
     L.ground = gr; L.gx = q; L.deep = base[1];
   }
   /* every editor has the sand laid his own way */
@@ -184,6 +184,21 @@
     s.fillStyle = "rgba(20,8,2,.26)"; s.fillRect(0, 236, LW, 40); P.roof(s, 0, 236, LW, 58, 0); for (let i = 0; i < 16; i++) P.column(s, 40 + i * 128, 402, 172, 25, { lower: "#8d2c1d" });
     const [wl, w] = mk(LW, 124, K); w.fillStyle = P.lin(w, 0, 14, 0, 124, ["#c89a5c", "#a87b45"]); w.fillRect(0, 30, LW, 94); w.fillStyle = "rgba(60,28,8,.3)"; w.fillRect(0, 30, LW, 8); L.wall = wl; L.torch = []; ground(L, K, ["#dcb880", "#b0824a"], null); return L;
   }
+
+  /* a quarrel at home: the same village, seen from between the people who came running. No walls, no seats, no sand */
+  const SOIL = { dacia: ["#ab9067", "#86693f"], thrace: ["#cfae7a", "#a3814e"], britannia: ["#8f7856", "#64503a"], germania: ["#7a6242", "#4e3a26"], numidia: ["#e8c891", "#bd9152"], greece: ["#e4d8b8", "#b8a47a"], syria: ["#e8c899", "#bb8d5d"], gaul: ["#ab8d60", "#7f6540"], italy: ["#d8b988", "#a88856"], egypt: ["#dbbb84", "#a9834f"] };
+  function home(L, K, id) {
+    const O = GL.Homes.L[id], sq = GL.Homes.AT[id].sq, z = 1.25, w = LW / z; L.yard = 1; L.torch = []; L.sy = 404 - 535 * z; L.sh = 535 * z; L.top = 190; L.stands = GL.Homes.slice(id, sq, w, 535, 0, K, z); L.wall = GL.Homes.slice(id, sq, w, 124 / z, 535, K, z);
+    const [sky, k] = mk(1560, 760, K); P.sky(k, 1560, 620, O.sky); P.glow(k, 330, 160, 300, "rgba(255,240,196,.34)"); P.clouds(k, 1560, 60, 330, O.cloud || "#fffaf0", Math.min(24, O.clouds || 14)); L.sky = sky; L.skyTop = O.sky[0]; L.skyY = 190 - 380 - 26;
+    ground(L, K, SOIL[id], null); const Hw = GL.HOMEWEAR[id], G = GL.PROLOGUE[id], own = [G.k, G.p, G.o, G.a].map((p, i) => GL.Homes.look(id, p, i)); L.folk = [];
+    for (let i = 0; i < 11; i++) { const x = 560 + i * 92 + ((i * 37) % 30), me = i % 3 === 1 && own.length; L.folk.push({ x, y: 500 + ((i * 53) % 20), look: me ? own.shift() : { ...Hw[i % 2 ? "f" : "m"][(i >> 1) % 2], f: i % 2, age: 22 + ((i * 17) % 44), skin: GL.ORIGINS[id].skin[i % GL.ORIGINS[id].skin.length], hair: GL.ORIGINS[id].hair[i % GL.ORIGINS[id].hair.length], beard: i % 2 ? 0 : i % 3, face: i * 7 + 2 }, face: x < 1020 ? 1 : -1, act: ["", "hips", "", "basket"][i % 4], cv: null }); }
+    L.folk.sort((a, b) => a.y - b.y); L.fn = 0; return L;
+  }
+  /* one of them moves in each picture, so a whole village costs no more than one person */
+  A.folk = (c, L, X, T, ex, hw) => {
+    if (!L.folk) return; const n = L.folk.length, k = Math.min(1.4, L.stands.width / LW), one = (f, i) => { if (!f.cv) f.cv = P.canvas(190 * k, 270 * k); const q = f.cv.getContext("2d"); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, f.cv.width, f.cv.height); q.setTransform(k, 0, 0, k, 0, 0); const loud = ex > 0.45 && (Math.floor(T * 0.7 + i * 1.7) % 3 !== 0); GL.ui.person(q, f.look, 95, 258, 1.22, T + i * 1.3, f.face, { act: loud ? "cheer" : f.act, talk: loud ? 1 : 0, feel: L.moodT > 0 && L.mood === "glad" ? "laugh" : ex > 0.6 ? "shout" : i % 3 ? "worry" : "" }); };
+    L.folk.forEach((f, i) => { if (!f.cv) one(f, i); }); L.fn = (L.fn + 1) % n; one(L.folk[L.fn], L.fn); for (const f of L.folk) if (Math.abs(X + f.x) < hw + 90) c.drawImage(f.cv, X + f.x - 82, f.y - 222, 163, 232);
+  };
 
   /* one wedge of the bowl is repainted each frame, so ten thousand people cost no more than a few hundred.
      Spectators sit between the stairs; the louder it is, the more of them are standing */
@@ -214,7 +229,7 @@
     const X = bx(LW, 0.55); if (!L.yard) for (const [x, y, col] of L.flags) flag(c, X + x, y, col, T);
     if (L.yard) c.drawImage(L.stands, X, L.sy, LW, L.sh);
     else { if (!L.bowl) { L.bowl = P.canvas(L.stands.width, L.stands.height); L.bc = L.bowl.getContext("2d"); L.bc.scale(L.bowl.width / LW, L.bowl.width / LW); L.bc.translate(0, -L.sy); for (let i = 0; i < 8; i++) wedge(L, i, T, ex); L.nw = 0; } for (let n = (L.rT ?? 9) < 1.4 && GL.set.q && !GL.Fight.low ? 2 : 1; n--;) wedge(L, L.nw = (L.nw + 1) % 8, T, ex); c.drawImage(L.bowl, X, L.sy, LW, L.sh); }
-    const wx = bx(LW, 0.86); c.drawImage(L.wall, wx, 370, LW, 124); for (const t of L.torch) { const x = wx + t; if (x < -hw - 60 || x > hw + 60) continue; c.fillStyle = "#3a2616"; c.fillRect(x - 3, 366, 6, 26); c.fillStyle = "#8a6230"; c.beginPath(); c.moveTo(x - 12, 356); c.lineTo(x + 12, 356); c.lineTo(x + 6, 369); c.lineTo(x - 6, 369); c.fill(); fire(c, x, 358, L.night ? 1.25 : 0.95, T + t, L.night); }
+    const wx = L.folk ? X : bx(LW, 0.86); c.drawImage(L.wall, wx, L.folk ? 403 : 370, LW, 124); for (const t of L.torch) { const x = wx + t; if (x < -hw - 60 || x > hw + 60) continue; c.fillStyle = "#3a2616"; c.fillRect(x - 3, 366, 6, 26); c.fillStyle = "#8a6230"; c.beginPath(); c.moveTo(x - 12, 356); c.lineTo(x + 12, 356); c.lineTo(x + 6, 369); c.lineTo(x - 6, 369); c.fill(); fire(c, x, 358, L.night ? 1.25 : 0.95, T + t, L.night); }
   };
   function flag(c, x, y, col, T) { const w = 46, h = 21; c.fillStyle = col; c.beginPath(); c.moveTo(x, y); for (let i = 1; i <= 6; i++) c.lineTo(x + (w * i) / 6, y + S(T * 5 + i * 0.9 + x) * i * 0.9 + i * 0.6); for (let i = 6; i >= 0; i--) c.lineTo(x + (w * i) / 6 - (i === 6 ? 10 : 0), y + h - i * 1.2 + S(T * 5 + i * 0.9 + x) * i * 0.9); c.fill(); c.strokeStyle = "rgba(30,12,4,.4)"; c.lineWidth = 1; c.stroke(); }
   /* two planks wide and nowhere to go: a timber bridge over a flooded trench, painted once. The water moves */

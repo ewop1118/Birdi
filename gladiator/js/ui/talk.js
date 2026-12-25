@@ -2,24 +2,27 @@
 (function (GL) {
   "use strict";
   const U = GL.U, ui = GL.ui, $ = ui.$, T = (GL.Talk = {});
-  const who = (id) => { if (id === "herald") return { n: "The herald", r: "", np: 1 }; if (id === "me") return { n: GL.G ? GL.G.me.name : "", l: null }; const N = GL.NPCS[id]; if (N) return { n: N.short, r: N.role, l: N.look }; const f = GL.G.fighters[id] || GL.FAMOUS.find((x) => x.id === id); return { n: f ? f.name : id, r: f ? GL.CLASSES[f.cls].name : "", l: null }; };
+  const who = (id) => { if (T.local && T.local[id]) { const q = T.local[id]; return { n: q.n, r: q.r, l: q.look }; } if (id === "herald") return { n: "The herald", r: "", np: 1 }; if (id === "me") return { n: GL.G ? GL.G.me.name : "", l: null }; const N = GL.NPCS[id]; if (N) return { n: N.short, r: N.role, l: N.look }; const f = GL.G.fighters[id] || GL.FAMOUS.find((x) => x.id === id); return { n: f ? f.name : id, r: f ? GL.CLASSES[f.cls].name : "", l: null }; };
   const box = () => $("#talk");
+  /* people of a story that is not part of the game proper bring their own faces */
+  const face = (id, w, feel) => (w.l && T.local && T.local[id] ? GL.Portrait.img(id, "big", { ...w.l, feel }) : GL.Portrait.felt(id, feel, "big"));
+  let off = null; T.cut = () => { if (off) off(); off = null; };
   /* one line of speech; resolves when the reader moves on */
   function line(id, text, skip) {
     const feel = id ? GL.Feel.tone(text) : "";
     return new Promise((res) => {
-      const w = id ? who(id) : null, e = box(); e.className = "on" + (id ? "" : " nar"); e.innerHTML = `${w && !w.np ? `<div class="tp">${GL.Portrait.felt(id, feel, "big")}</div>` : ""}<div class="tb">${w ? `<div class="tn">${U.esc(w.n)}${w.r ? `<small>${U.esc(w.r)}</small>` : ""}</div>` : ""}<p aria-live="polite"></p><div class="tf"><button class="lnk" data-t="ff">Skip ahead</button><button class="btn sm" data-t="n">Continue</button></div></div>`;
+      const w = id ? who(id) : null, e = box(); e.className = "on" + (id ? "" : " nar"); e.innerHTML = `${w && !w.np ? `<div class="tp">${face(id, w, feel)}</div>` : ""}<div class="tb">${w ? `<div class="tn">${U.esc(w.n)}${w.r ? `<small>${U.esc(w.r)}</small>` : ""}</div>` : ""}<p aria-live="polite"></p><div class="tf"><button class="lnk" data-t="ff">Skip ahead</button><button class="btn sm" data-t="n">Continue</button></div></div>`;
       const p = e.querySelector("p"); let i = 0, iv; ui.view.talk = id ? 1 : 0; const done = () => { ui.view.talk = 0; clearInterval(iv); p.textContent = text; i = text.length; };
       if (skip.v) { done(); } else iv = setInterval(() => { i += 2; p.textContent = text.slice(0, i); if (i >= text.length) done(); }, 18);
-      let over = 0; const end = (ff) => { if (over) return; over = 1; removeEventListener("keydown", kd, true); e.onclick = null; clearInterval(iv); if (ff) skip.v = 1; res(); }, next = () => (i < text.length ? done() : end());
-      const kd = (ev) => { if (ui.topModal()) return; if ([" ", "Enter", "ArrowRight"].includes(ev.key)) { ev.preventDefault(); ev.stopPropagation(); if (!ev.repeat) next(); } }; addEventListener("keydown", kd, true);
+      let over = 0; const stop = () => { over = 1; off = null; removeEventListener("keydown", kd, true); e.onclick = null; clearInterval(iv); }, end = (ff) => { if (over) return; stop(); if (ff) skip.v = 1; res(); }, next = () => (i < text.length ? done() : end());
+      const kd = (ev) => { if (ui.topModal()) return; if ([" ", "Enter", "ArrowRight"].includes(ev.key)) { ev.preventDefault(); ev.stopPropagation(); if (!ev.repeat) next(); } }; addEventListener("keydown", kd, true); off = stop;
       e.onclick = (ev) => { GL.Audio.start(); const t = ev.target.closest("[data-t]"); if (t && t.dataset.t === "ff") return end(1); next(); }; if (skip.v) setTimeout(end, 0);
     });
   }
   function choose(list, head) {
     return new Promise((res) => {
       const G = GL.G, e = box(), ok = list.map((c, i) => ({ c, i })).filter(({ c }) => !c.if || c.if(G, GL.Events.ctx && GL.Events.ctx.f)); e.className = "on ch"; e.innerHTML = `<div class="tb">${head || ""}<div class="chs">${ok.map(({ c, i }, n) => { const no = c.need && ((c.need.money || 0) > G.money || (c.need.inf || 0) > G.inf); return `<button data-i="${i}" ${no ? "disabled" : ""}><b>${n + 1}</b><span>${U.esc(T.fill(c.t))}</span></button>`; }).join("")}</div></div>`;
-      const pick = (i) => { removeEventListener("keydown", kd, true); e.onclick = null; GL.Audio.play("click"); res(i); }; const kd = (ev) => { const b = e.querySelectorAll(".chs button")[+ev.key - 1]; if (b && !b.disabled) { ev.stopPropagation(); pick(+b.dataset.i); } }; addEventListener("keydown", kd, true); e.onclick = (ev) => { const b = ev.target.closest("[data-i]"); if (b && !b.disabled) pick(+b.dataset.i); };
+      const stop = () => { off = null; removeEventListener("keydown", kd, true); e.onclick = null; }, pick = (i) => { stop(); GL.Audio.play("click"); res(i); }; const kd = (ev) => { const b = e.querySelectorAll(".chs button")[+ev.key - 1]; if (b && !b.disabled) { ev.stopPropagation(); pick(+b.dataset.i); } }; addEventListener("keydown", kd, true); off = stop; e.onclick = (ev) => { const b = ev.target.closest("[data-i]"); if (b && !b.disabled) pick(+b.dataset.i); };
     });
   }
   T.line = (id, t, skip) => line(id, t, skip || { v: 0 }); T.choose = choose;
@@ -52,6 +55,8 @@
     while (i < s.length) {
       const x = s[i];
       if (Array.isArray(x)) { stage(x[0], T.fill(x[1])); await line(x[0], T.fill(x[1]), skip); i++; continue; }
+      /* lines that depend on the life behind you */
+      if (x.say) { for (const [k, l] of x.say(GL.G) || []) { stage(k, T.fill(l)); await line(k, T.fill(l), skip); } i++; continue; }
       if (x.bg) { cast = []; ui.setScene(x.bg, [], { zoom: 1 }); await wait(skip.v ? 60 : 500); i++; continue; }
       if (x.c) { skip.v = 0; const k = await choose(x.c), c = x.c[k]; const o = GL.fx(c.fx); outToast(o); i = c.go ? go(c.go) : i + 1; continue; }
       if (x.fight) { skip.v = 0; hide(); const w = await GL.Flow.lesson(x.fight); i = go(w ? x.win : x.lose); ui.talking = 1; document.body.classList.add("talking"); continue; }
