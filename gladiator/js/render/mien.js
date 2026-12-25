@@ -43,6 +43,7 @@
   const to = (a, b, r, dt) => a + (b - a) * (1 - Math.exp(-r * dt));
   /* one step. c: {st, hp, foe (their hp), stam, guard, hit (the blow has left the hand), wind (winding up), breath, gap, shut} */
   M.tick = (m, dt, c) => {
+    for (const k of ["hp", "foe", "stam"]) if (!Number.isFinite(c[k])) c[k] = 1; /* a bad number here would fold the whole body into one point */
     const w = m.who; m.T += dt; m.pain = Math.max(0, m.pain - dt * (1.9 + w.calm * 0.8)); m.shock = Math.max(0, m.shock - dt * 1.7); m.daze = c.st === "floor" ? 1 : Math.max(0, m.daze - dt * 0.8); m.a = Math.max(0, m.a - dt * (0.035 + Math.max(0, w.calm) * 0.05)); m.f = Math.max(0, m.f - dt * 0.05); m.lost = Math.max(0, m.lost - dt * 0.16); m.luck = to(m.luck, 0, 0.09, dt);
     m.tired = to(m.tired, clamp((0.52 - c.stam) / 0.44, 0, 1), c.stam < 0.3 ? 2.4 : 0.9, dt);
     const lead = c.hp - c.foe, bad = clamp(-lead * 1.2 - 0.12, 0, 1), good = clamp(lead * 1.1 - 0.06, 0, 1), edge = c.hp < 0.35 && c.foe < 0.35 ? 1 : 0;

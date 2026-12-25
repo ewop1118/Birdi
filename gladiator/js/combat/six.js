@@ -119,7 +119,7 @@
 
   /* ---- the button that is different for everybody ---- */
   X.bash = (g, c, gap) => {
-    const s = c.st, k = GL.CLASSES[s.cls].bash; if (s.mv === "fist" || c.beast) return null;
+    if (c.beast) return null; const s = c.st, k = GL.CLASSES[s.cls].bash; if (s.mv === "fist") return null;
     if (c.mount) { if (c.stam < 8) return "none"; X.unhorse(g, c); spend(c, 8); begin(g, c, BASH.vault); c.kindMove = "bash"; return "done"; }
     if (k === "noose") { if (c.rope) { if (c.stam < 8) return "none"; spend(c, 11); begin(g, c, BASH.yank); c.kindMove = "bash"; return "done"; } if (c.netCd > 0 || c.stam < 8) return "none"; spend(c, 13); begin(g, c, BASH.rope); c.netCd = s.noose.cd; c.kindMove = "net"; return "done"; }
     if (k === "javelin") return c.jav > 0 && gap > 118 ? BASH.cast : null; if (k === "snag") return BASH.snag; if (s.cls === "sagittarius") return BASH.back; return null;
