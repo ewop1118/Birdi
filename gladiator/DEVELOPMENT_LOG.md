@@ -2,6 +2,33 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## A life before the arena, bare hands and living faces
+
+### Done
+
+- **A playable beginning** (`js/ui/prologue.js`, `js/data/origins.js`). A new game starts at home: a morning with family and friends, two pieces of work, two choices, a quarrel, an evening by the fire, the night of the capture, the road, the ship, the clerk's table, and Corvus. The two choices set the two starting traits, and all 24 traits can be reached.
+- **Ten homelands** (`js/render/homes.js`, `lands.js`, `folk.js`, `herd.js`), each with its own land, houses, plants, clothes, animals, work, people, sounds, night and road.
+- **Bare hands** (`engine.js`, `stats.js`, `body.js`, `ai.js`). Own moves, guard and stance. The quarrel teaches one thing at a time. Winning and losing both go on, and people remember which it was.
+- **Faces in combat** (`js/render/mien.js`). Brows, lids, eyes, mouth and jaw move separately with pain, anger, fear, shock, tiredness and luck. Every trait changes how. Closed helms show no face: the head, the arms and the back speak instead.
+- **Echoes** (`js/data/echo.js`). Corvus, seven later events and yard talk depend on where you are from and on what you did.
+- **Saves.** The beginning is saved as it goes (`G.pro`) and can be left and resumed. Old saves never see it. Whoever has reached the end of it once may skip it.
+- **People without armor** stand and walk upright everywhere in the game.
+
+### Tested
+
+- Every origin, from the morning to Corvus, in parts, with a script in Chromium: mouse and touch, desktop, tablet and phone sizes. All three answers, winning and losing. Most quarrels were ended by the script; five were fought out with real key presses.
+- Four scenes in WebKitGTK, which is close to Safari but is not Safari.
+- Fights run as fast as in the last version on the test machine.
+
+### Not tested
+
+- Real Safari, iPhone, iPad and Chromebook. Nobody has listened to the new sounds.
+
+### Next
+
+- Animals in the arena are still painted the old flat way.
+- The older places could get the depth that the ten homelands have.
+
 ## Blood, wounds and last blows
 
 ### Done

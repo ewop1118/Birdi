@@ -30,6 +30,7 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/sim/season.js`: the school league, yard ranks and quarrels, town days, hidden places and the lifelong rival
 - `js/data/voices.js`, `js/data/nooks.js`, `js/data/hearth.js`, `js/data/yard.js`: what everybody says. A voice for each of the 24 traits, 41 corners to look into, the wall, the dog, evenings by the fire, the song, the shelf and the trainers
 - `js/sim/life.js`, `js/sim/heart.js`, `js/ui/heart.js`: how all of that is used, remembered and shown. `js/render/habits.js`: how people stand when nobody is looking. `js/combat/chat.js`: words, heckles and banners during a fight. `js/render/trinkets.js`: keepsakes and small props
+- `js/ui/prologue.js`, `js/data/origins.js`: the playable life before the arena, one story for each origin. `js/render/homes.js`, `lands.js`, `folk.js`, `herd.js`: the ten homelands, their roads, clothes and animals. `js/data/echo.js`: what comes back later. `js/render/mien.js`: faces in combat
 - `js/data/people2.js`: a day for each kind of person, and what they say about it weeks later. `js/data/younger.js`: the story of the successor. `js/data/drivers.js`: rival drivers and horses
 - `js/data/pears.js`: the story of the rival driver, and the race at dawn. `js/data/town2.js`: the days of the townspeople
 - `js/data/pairs.js`: friends and enemies among your fighters. `js/data/dogs.js`: tricks, a favorite and trouble

@@ -19,7 +19,7 @@
   };
 
   O.dacia = {
-    t: "Above the Orăștie pass", sub: "The first warm morning of the year",
+    t: "The village above the pass", sub: "The first warm morning of the year",
     a: { n: "Drenis", r: "Your mother", f: 1, age: 46 }, k: { n: "Brasus", r: "Your brother, nine", kid: 1, age: 9 }, p: { n: "Tarbus", r: "Your friend", age: 23, beard: 1 }, n: { n: "Moskon", r: "A widower with a bad knee", age: 57, beard: 3 }, o: { n: "Old Komakiza", r: "The oldest woman on the mountain", f: 1, age: 78 }, f: { n: "Ziper", r: "The headman's son", age: 24, beard: 1, col: "#8a2f22", cls: "murmillo" },
     hello: [["a", "You slept through the cock, the goat and your brother falling off the roof. I was impressed by the third."], ["me", "What was he doing on the roof?"], ["a", "Learning. Go and get the sheep in before the headman counts them. He counts better when they are not his."]],
     task: { k: "herd", b: "sheep", n: 4, t: "Drive the sheep into the fold", d: [["k", "I would have done it faster."], ["me", "You would have done it from the roof."]] },
