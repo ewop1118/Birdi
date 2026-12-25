@@ -150,6 +150,8 @@
     const G = GL.G, f = GL.F(m.who || "me"), mine = f.id === "me", T = B.TYPES[m.type], S = { win: out.win, lines: [], f, m, out, money: 0, xp: 0, fame: 0, rep: 0 };
     const foes = (o.foes || m.foes || []).map((x) => GL.F(typeof x === "string" ? x : x?.id)).filter(Boolean), last = !o.round || o.round === 3, avgL = foes.length ? foes.reduce((n, x) => n + x.lvl, 0) / foes.length : f.lvl;
     G.st.fights += mine ? 1 : 0;
+    /* whom you have met on the sand: the class page remembers it */
+    if (mine) for (const x of foes) if (GL.CLASSES[x.cls]) { G.met = G.met || {}; const q = G.met[x.cls]; if (!q && x.cls !== f.cls) S.lines.push("The first " + GL.CLASSES[x.cls].name.toLowerCase() + " you have met. Now you can watch two masters of it, under Training, Class."); const r = q || [0, 0]; r[0]++; if (out.win) r[1]++; G.met[x.cls] = r; }
     /* records and ranking */
     if (T.blunt || m.blunt) S.lines.push(out.win ? "The judges count your touches and raise your arm." : "The judges give it to the other side.");
     else foes.forEach((x) => { const r = out.foes.find((y) => y.id === x.id) || {}; elo(f, x, out.win, foes.length); if (out.win) { f.w += x === foes[0] ? 1 : 0; x.l++; } else { if (m.type !== "last" || !r.down) x.w++; if (x === foes[0]) f.l++; } x.met = G.day; x.cond = 40; if (r.down && !T.safe) (r.wounds.length ? r.wounds : ["torso"]).slice(0, 1).forEach((z) => GL.injure(x, z, R.chance(0.3) ? 2 : 1)); });

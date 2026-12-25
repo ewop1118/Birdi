@@ -51,6 +51,7 @@
     /* somebody who is only being quarrelsome: they walk up, they swing one at a time, and they leave room to learn. 1 stands about, 2 swings now and then, 3 mostly covers up */
     if (a.tame) {
       const far = S.reach + (a.tame === 2 ? 0 : 26); if (ad > far + 14) w.mx = dir * 0.8; else if (ad < far - 26) w.mx = -dir * 0.6; if (Math.abs(dz) > 12) w.mz = Math.sign(dz) * 0.6; if (a.tame === 3 && ad < 130) w.block = 1;
+      if (a.tame === 4) { /* runs in, swings once, walks off again */ if (a.off > 0) { a.off -= dt; w.block = 0; w.mx = ad < 330 ? -dir : 0; if (ad > 320) a.off = Math.min(a.off, 0.5); } else { w.mx = dir; if (ad < S.reach + 8 && c.state === "idle") { a.off = 2.6; w.press = "light"; } } return w; }
       a.tm = (a.tm ?? 1.2) - dt; if (a.tame === 2 && c.state === "idle" && a.tm <= 0 && ad < S.reach + 14 && Math.abs(dz) < 24) { a.tm = 1.5 + rnd() * 0.9; w.press = rnd() < 0.3 ? "heavy" : "light"; } return w;
     }
     /* 1. Notice incoming blows and answer after a human-like delay */
@@ -63,7 +64,7 @@
       const fly = GL.Six.FLY[o.mv.k], land = o.mv.w - o.t + (fly ? Math.abs(o.x - c.x) / fly : 0), r = rnd(), can = S.net || c.st.twin ? 0.6 : 1;
       const delay = a.p.react * (0.75 + rnd() * 0.6);
       if (c.state === "attack" && c.t < c.mv.w) break;
-      if (o.mv.k === "yank" || o.mv.k === "call") { a.resp = null; break; } if (o.mv.k === "net" || o.mv.k === "noose" || o.mv.k === "haul") { a.resp = r < 0.25 + p.skill * 0.5 ? { at: Math.max(delay + 0.05, land - 0.14), d: "dodge", side: 1 } : null; break; }
+      if (o.mv.k === "yank" || o.mv.k === "call") { a.resp = null; break; } if (o.mv.k === "feat") { a.resp = null; break; } if (o.mv.k === "net" || o.mv.k === "noose" || o.mv.k === "haul") { a.resp = r < 0.25 + p.skill * 0.5 ? { at: Math.max(delay + 0.05, land - 0.14), d: "dodge", side: 1 } : null; break; }
       if (land > delay && r < p.parry * can + (o.mv.hv ? 0.08 : 0)) a.resp = { at: Math.max(delay, land - 0.06 - rnd() * 0.05), d: "block", hold: 0.28 };
       else if (o.mv.k === "bash" || o.sp ? r < 0.3 + p.dodge + p.skill * 0.3 : r < p.parry + p.dodge * (o.mv.hv ? 1.6 : 1)) a.resp = { at: Math.min(delay, Math.max(0.02, land - 0.1)), d: "dodge", side: rnd() < 0.5 };
       else if (r < p.parry + p.dodge + p.guard + p.skill * 0.18 && S.block > 0.35) a.resp = { at: delay * 0.7, d: "block", hold: 0.45 + p.patience * 0.4 };
@@ -78,7 +79,7 @@
       }
     }
     if (a.hold > 0) w.block = 1;
-    /* a rider, an archer and somebody with a rope have other things to think about */ if (GL.Six.think(g, c, dt, w, a, p, t)) return w;
+    /* a rider, an archer and somebody with a rope have other things to think about */ if (GL.Feats.think(g, c, dt, w, a, p, t)) return w; if (GL.Six.think(g, c, dt, w, a, p, t)) return w;
 
     /* 2. Read the situation */
     const ranged = S.pole, reach = S.reach * GL.CLASSES[S.cls].range, open = (t.state === "stagger" && t.dur - t.t > 0.2) || t.state === "netted" || t.state === "taunt" || c.rip > 0;

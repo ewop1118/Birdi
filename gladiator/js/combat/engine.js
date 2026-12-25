@@ -78,7 +78,7 @@
       furor: s.furor || 0, favor: 35 + (s.team === 0 ? g.cfg.warm || 0 : 0), bleedT: 0, bleedD: 0, netCd: 0, rip: 0, wounds: {}, lastMoves: [], walk: 0, moving: 0, idleT: 0, buf: null, bufT: 0,
       stats: { hits: 0, thrown: 0, parry: 0, block: 0, dealt: 0, taken: 0, crit: 0, dodge: 0, specials: 0, big: 0 }, ai: GL.AI.make(s, g), gift: 0, downT: 0, hab: {}, run: 0, slipT: 0, sly: 0, held: 0, sandCd: 0, wt: beast ? 1.5 : 1, low: 1, used: {}, stunN: 0, stunT: -9, safe: 0, lieT: -9, sig: beast || g.cfg.fists ? null : GL.signOf(s.f), sigCd: 7 + g.rnd() * 5,
     };
-    Bo.init(c); g.list.push(c); GL.Six.init(g, c);
+    Bo.init(c); g.list.push(c); GL.Six.init(g, c); GL.Feats.init(g, c);
     return c;
   };
   const BEASTS = {
@@ -114,10 +114,10 @@
   }
   function begin(g, c, mv, sp) {
     c.state = "attack"; c.mv = { ...mv }; c.t = 0; c.hits = new Set(); c.guard = 0; c.mvId = (c.mvId || 0) + 1; c.sp = !!sp;
-    const k = 1 / c.st.aspd / (c.wounds.arm ? 0.88 : 1) / (c.stam < 8 ? 0.72 : 1) / (c.st.tech.rage && c.hp < c.st.maxHp * 0.5 ? 1.1 : 1) / (1 + 0.085 * c.flow);
+    const k = GL.Feats.quick(c) / c.st.aspd / (c.wounds.arm ? 0.88 : 1) / (c.stam < 8 ? 0.72 : 1) / (c.st.tech.rage && c.hp < c.st.maxHp * 0.5 ? 1.1 : 1) / (1 + 0.085 * c.flow);
     if (c.ansT > 0 && mv.k !== "net" && mv.k !== "sand") { c.ansT = 0; c.mv.w *= 0.72; c.mv.d *= 1.14; ev(g, "knack", { c, k: "answer" }); }
     c.mv.w *= k; c.mv.r *= k; c.mv.a = Math.max(0.08, c.mv.a * (sp ? 1 : k));
-    c.stats.thrown++;
+    c.stats.thrown++; GL.Feats.begun(g, c);
     ev(g, "swing", { c, mv: c.mv });
   }
   function spend(c, v) { c.stam = Math.max(0, c.stam - v); c.capSt = Math.max(c.st.maxSt * 0.5, c.capSt - v * 0.028); c.idleT = 0; }
@@ -131,7 +131,7 @@
 
   /* What the fighter wants this step -> state changes */
   function act(g, c, want, dt) {
-    const s = c.st;
+    want = GL.Feats.steer(g, c, want); const s = c.st;
     if (want.press) { c.buf = want.press; c.bufT = 0.2; }
     if (c.bufT > 0) { c.bufT -= dt; if (c.bufT <= 0) c.buf = null; }
     if (c.state === "netted") { if (want.press) { c.netT -= c.ctrl === "human" ? 0.14 : 0; c.buf = null; } return; }
@@ -158,7 +158,7 @@
       c.guard = want.block && c.stam > 1 && !c.beast && !(c.st.bow && c.buf) ? 1 : 0;
       if (c.guard && !wasG) { habit(c, "guard"); }
       if (c.guard && !wasG) { c.guardT = c.guardCd > 0 ? 9 : 0; c.guardCd = 0.35; }
-      const wy = c.way; let sp = s.speed * (c.guard ? wy.guard - 0.06 : 1) * (s.cls === "secutor" ? 1 + 0.13 * Math.min(1, c.chase) : 1) * (c.wounds.legs ? 0.78 : 1) * (c.stam < 10 ? 0.75 : 1) * GL.Six.speed(c);
+      const wy = c.way; let sp = s.speed * (c.guard ? wy.guard - 0.06 : 1) * (s.cls === "secutor" ? 1 + 0.13 * Math.min(1, c.chase) : 1) * (c.wounds.legs ? 0.78 : 1) * (c.stam < 10 ? 0.75 : 1) * GL.Six.speed(c) * GL.Feats.speed(c);
       const mx = want.mx || 0, mz = want.mz || 0, l = Math.hypot(mx, mz) || 1;
       if (mx * c.face < 0 && !c.mount) sp *= wy.back; sp *= 1 - 0.08 * wx(g, c, "soft") - 0.1 * wx(g, c, "mud");
       c.vx = (mx / Math.max(1, l)) * sp; c.vz = (mz / Math.max(1, l)) * sp * wy.side;
@@ -211,7 +211,9 @@
       ev(g, "dodge", { c });
       return true;
     }
+    if (b === "feat") { GL.Feats.use(g, c); return true; }
     if (b === "special") {
+      if (c.eff) GL.Feats.over(g, c);
       if (c.furor < s.spCost || c.beast) { ev(g, "nofuror", { c }); return true; }
       c.furor -= s.spCost; face();
       c.seq = X.special(g, c); if (c.src && c.src.sig && GL.SIGNS[c.src.sig] && !c.mount && !!GL.SIGNS[c.src.sig].bow === !!s.bow) c.seq = GL.SIGNS[c.src.sig].seq; c.seqI = 0; c.stats.specials++;
@@ -233,7 +235,7 @@
     d.idleT = 0;
     /* one of a pair is in trouble. The other sees it, and it depends on what is between them */
     if (g.tie && d.team === 0 && a && !d.tied && d.hp < d.st.maxHp * 0.38 && d.hp > 0) { const p = g.list.slice(0, 2).find((q) => q !== d && q.team === 0 && alive(q)); if (p && g.list.indexOf(d) < 2) { d.tied = 1; if (g.tie > 0) { p.rally = g.t + 8; furor(p, 34); p.stam = Math.min(p.capSt, p.stam + 25); if (p.ctrl !== "human") { p.tgt = a; p.tgtT = 4; if (p.ai) p.ai.rage = 5; } } ev(g, g.tie > 0 ? "stand" : "shrug", { c: p, d }); } }
-    if (g.cfg.touch) { if (a && !info.block) { a.touches = (a.touches || 0) + (info.heavy || info.crit ? 2 : 1); } if (d.hp < 1) d.hp = 1; }
+    if (g.cfg.touch) { if (a && !info.block) { a.touches = (a.touches || 0) + (info.heavy || info.crit ? 2 : 1); } if (d.hp < 1) d.hp = 1; } if (g.cfg.soft) d.hp = Math.max(d.hp, d.st.maxHp * 0.3);
     if (a && a.st.mods.drink && dmg > 0 && alive(a)) a.hp = Math.min(a.st.maxHp, a.hp + dmg * 0.1);
     if (d.hp <= 0 && d.st.mods.last && !d.lasted) { d.lasted = 1; d.hp = d.st.maxHp * 0.18; d.stam = Math.max(d.stam, d.capSt * 0.6); d.bleedT = 0; ev(g, "relic", { c: d, t: "Not yet", big: 1 }); favor(g, d, 12); g.slow = Math.max(g.slow, 0.5); if (a) a.kx -= a.face * 220; return; }
     if (g.cfg.first ? d.hp <= d.st.maxHp * g.cfg.first : d.hp <= 0) {
@@ -245,7 +247,7 @@
   }
 
   function resolve(g, a, d, mv) {
-    if ((d.state === "floor" && !mv.ground) || d.safe > 0) return;
+    if ((d.state === "floor" && !mv.ground) || d.safe > 0 || GL.Feats.incoming(g, a, d, mv)) return;
     if (d.state === "dodge" && d.t < d.st.iframes) {
       if (!d.dodged) { d.dodged = 1; d.stats.dodge++; favor(g, d, 3); granted(g, d, "dodge"); furor(d, 7); ev(g, "evade", { c: d }); d.rip = Math.max(d.rip, 0.7); if (d.st.mods.stride) d.stam = Math.min(d.capSt, d.stam + 14); }
       return;
@@ -262,12 +264,12 @@
     if (s.mods.lowHp && a.hp < s.maxHp * 0.35) dmg *= 1 + s.mods.lowHp;
     if (s.tech.rage && a.hp < s.maxHp * 0.5) dmg *= 1.15; if (a.sly > 0 && mv.k !== "bash") { dmg *= s.tech.snake ? 1.5 : 1.15; a.sly = 0; }
     if (a.wounds.arm) dmg *= 0.88;
-    if (a.stam < 6) dmg *= 0.8; dmg *= X.power(g, a, d, mv);
+    if (a.stam < 6) dmg *= 0.8; dmg *= X.power(g, a, d, mv) * GL.Feats.power(g, a, d, mv);
     if (s.min && dist < s.min && mv.k === "thrust") dmg *= 0.72;
     /* weight behind it, the right part of the weapon, and what each school does best */
     const run = mv.shot ? 0 : clamp(((a.ux - d.ux) * a.face) / 200, -0.4, 1), fl = Bo.feel(a), far = dist / s.reach, off = Bo.off(d, a.face), arms = mv.k !== "bash" && !a.beast;
     dmg *= 1 + run * 0.09; if (arms) dmg *= far >= fl.a && far <= fl.b ? fl.k : 0.95;
-    let poise = mv.p * s.poise * (1 + Math.max(0, run) * 0.3 + off * 0.35) * X.steady(d); const shove = 1 + Math.max(0, run) * 0.5 + off * 0.3;
+    let poise = mv.p * s.poise * (1 + Math.max(0, run) * 0.3 + off * 0.35) * X.steady(d) * GL.Feats.steady(d, mv); const shove = 1 + Math.max(0, run) * 0.5 + off * 0.3;
     const set = s.cls === "hoplomachus" && mv.k === "thrust" && d.ux * a.face < -80 && front, flank = s.cls === "thraex" && arms && a.angT > 0 && !a.sp;
     if (a.flow && arms) dmg *= 1 + 0.045 * a.flow;
     if (set) { dmg *= 1.14; poise *= 1.4; ev(g, "knack", { c: a, k: "set" }); }
@@ -289,7 +291,7 @@
       }
       if (flank) ev(g, "knack", { c: a, k: "side" });
       const bl = X.block(d), thru = (1 - bl) + Math.max(s.hook, mv.over ? 0.8 : 0) * bl * (flank ? 0.86 : 0.62), drain = (dmg * 0.62 + poise * 0.3) * d.st.stab * (1 + s.crush);
-      d.stam -= drain; d.capSt = Math.max(d.st.maxSt * 0.5, d.capSt - drain * 0.05); X.stopped(g, a, d, mv); d.idleT = 0; d.stats.block++; if (d.st.tech.wall) d.wall = (d.wall || 0) + 1; furor(d, 3); furor(a, 2);
+      d.stam -= drain; d.capSt = Math.max(d.st.maxSt * 0.5, d.capSt - drain * 0.05); X.stopped(g, a, d, mv); GL.Feats.stopped(g, a, d, mv); d.idleT = 0; d.stats.block++; if (d.st.tech.wall) d.wall = (d.wall || 0) + 1; furor(d, 3); furor(a, 2);
       const chip = dmg * thru * (1 - d.st.prot.arm * 0.4);
       d.kx += (a.face * ((mv.hv ? 150 : 56) + (s.pole ? 70 : 0)) * shove) / Math.sqrt(d.mass); if (!mv.shot) a.kx -= a.face * (24 + 26 * d.st.block);
       Bo.push(d, a.face * (mv.hv ? 0.75 : 0.3) * shove); if (!mv.shot) Bo.push(a, -a.face * d.st.block * (mv.hv ? 0.5 : 0.22)); if (d.st.cls === "murmillo") d.ansT = 0.9;
@@ -332,7 +334,7 @@
     const res = 1 - (d.st.mods.woundRes || 0);
     if (!g.cfg.blunt && !d.beast && dmg > d.st.maxHp * 0.13 && !d.wounds[z] && g.rnd() < 0.3 * res) { d.wounds[z] = 1; ev(g, "wound", { c: d, zone: z }); if (z === "head") stagger(g, d, 0.8, "head"); }
     if (!g.cfg.blunt && (mv.bleed || g.rnd() < s.bleed * res)) { d.bleedT = 5; d.bleedD = Math.max(d.bleedD, s.dmg * 0.16); ev(g, "bleed", { c: d }); }
-    X.landed(g, a, d, mv); if (d.state === "netted") return;
+    X.landed(g, a, d, mv); GL.Feats.landed(g, a, d, mv); if (d.state === "netted" || mv.n === "tread") return;
     if (d.why === "lock" && d.state === "stagger" && d.t === 0) return;
     if (!(d.mv && d.mv.armor && d.state === "attack")) {
       d.poise -= poise;
@@ -360,7 +362,7 @@
   }
   E.step = (g, dt, input) => {
     if (g.stop > 0) { g.stop -= dt; return; }
-    g.t += dt; GL.Six.world(g, dt);
+    g.t += dt; GL.Six.world(g, dt); GL.Feats.world(g, dt);
     if (g.intro > 0) { g.intro -= dt; if (g.intro <= 0) ev(g, "begin", {}); return; }
     g.excite = Math.max(0.12, g.excite - dt * 0.035); weather(g, dt);
     for (const c of g.list) {
@@ -369,14 +371,14 @@
       if (!c.tgt || !alive(c.tgt) || c.tgtT <= 0) { c.tgt = pickTarget(g, c); c.tgtT = 0.6; }
       const s = c.st;
       c.guardT += dt; c.guardCd = Math.max(0, (c.guardCd || 0) - dt); c.rip = Math.max(0, c.rip - dt); c.netCd = Math.max(0, c.netCd - dt); c.comboT = Math.max(0, c.comboT - dt); c.flinch = Math.max(0, (c.flinch || 0) - dt); c.idleT += dt; c.slipT = Math.max(0, c.slipT - dt); c.sly = Math.max(0, c.sly - dt); c.sandCd = Math.max(0, c.sandCd - dt); c.safe = Math.max(0, c.safe - dt); c.sigCd -= dt;
-      c.poise = Math.min(s.poiseMax, c.poise + dt * s.poiseMax * 0.16); GL.Six.tick(g, c, dt);
+      c.poise = Math.min(s.poiseMax, c.poise + dt * s.poiseMax * 0.16); GL.Six.tick(g, c, dt); GL.Feats.tick(g, c, dt);
       const rg = s.regen * (c.guard ? 0.3 : c.state === "attack" ? 0.25 : c.idleT > 0.7 ? 1.25 : 0.8) * (c.wounds.head ? 0.85 : 1) * (1 - 0.16 * wx(g, c, "heat")) * (g.cond === "cold" ? (g.t < (c.prep ? 9 : 18) ? 0.76 : 1.12) : 1);
       c.stam = Math.min(c.capSt, c.stam + rg * dt);
       if (c.bleedT > 0) { c.bleedT -= dt; hurt(g, null, c, c.bleedD * dt, {}); if (!alive(c)) { c.by = pickTarget(g, c); continue; } }
       if (c.bleedT <= 0) c.bleedD = 0; if (c.st.mods.spring && c.favor > 60 && alive(c)) c.hp = Math.min(c.st.maxHp, c.hp + c.st.maxHp * 0.006 * dt);
       const human = c.ctrl === "human", want = human ? input || {} : GL.AI.think(g, c, dt);
       c.vx = c.vz = 0; c.moving = 0; c.up = 0; c.stride = 0;
-      act(g, c, want, dt);
+      const f0 = c.face; act(g, c, want, dt); if (c.lost > 0 && c.state !== "dodge") c.face = f0;
       if (human && c.idleT > 4 && g.t > 8) favor(g, c, -dt * 3);
       switch (c.state) {
         case "attack": {
@@ -384,7 +386,7 @@
           if (lung && m.l) { const t = c.tgt, gap = t ? Math.abs(t.x - c.x) : 999; if (m.l && (gap > 42 || m.push || c.mount)) c.vx = c.face * (m.l / (m.w * 0.45 + m.a)); if (t && Math.abs(t.z - c.z) > 6) c.vz = Math.sign(t.z - c.z) * (c.sp ? 90 : 46); }
           if (m.hop) c.y = Math.sin(clamp(c.t / (m.w + m.a), 0, 1) * Math.PI) * 46;
           if (c.t >= m.w + (m.d && !m.aoe ? m.a * 0.18 : 0) && c.t < m.w + m.a) {
-            if (GL.Six.active(g, c, m)) void 0; else if (m.k === "sand") { if (!m.done) { m.done = 1; const o = c.tgt; ev(g, "sand", { c }); if (o && alive(o) && !o.beast && o.state !== "dodge" && o.state !== "floor" && Math.abs(o.x - c.x) < 185 && Math.abs(o.z - c.z) < 60) { stagger(g, o, 0.95, "blind"); ev(g, "blind", { c: o }); favor(g, c, -2); } } } else if (m.k === "net") { if (!m.done) { m.done = 1; const t = c.tgt; g.shots.push({ x: c.x + c.face * 40, z: c.z, face: c.face, t: 0, a: c, vz: t ? clamp((t.z - c.z) / 0.42, -160, 160) : 0 }); ev(g, "throw", { c }); } } else {
+            if (GL.Feats.active(g, c, m) || GL.Six.active(g, c, m)) void 0; else if (m.k === "sand") { if (!m.done) { m.done = 1; const o = c.tgt; ev(g, "sand", { c }); if (o && alive(o) && !o.beast && o.state !== "dodge" && o.state !== "floor" && Math.abs(o.x - c.x) < 185 && Math.abs(o.z - c.z) < 60) { stagger(g, o, 0.95, "blind"); ev(g, "blind", { c: o }); favor(g, c, -2); } } } else if (m.k === "net") { if (!m.done) { m.done = 1; const t = c.tgt; g.shots.push({ x: c.x + c.face * 40, z: c.z, face: c.face, t: 0, a: c, vz: t ? clamp((t.z - c.z) / 0.42, -160, 160) : 0 }); ev(g, "throw", { c }); } } else {
               const rc = (m.rcAbs || s.reach * m.rc) * Bo.sweep(m, (c.t - m.w) / m.a);
               for (const o of g.list) {
                 if (o.team === c.team || !alive(o) || c.hits.has(o)) continue;
@@ -409,9 +411,9 @@
           break;
         case "netted": c.netT -= dt; if (c.netT <= 0) { c.state = "idle"; ev(g, "free", { c }); } break;
       }
-      if (c.state !== "attack") c.y = 0;
+      if (c.state !== "attack") c.y = 0; GL.Feats.after(g, c, dt);
       /* the blade has gone by and met nothing: the body follows it. An iron club shakes the ground anyway */
-      if (c.state === "attack" && c.mv.sw === 1 && c.t >= c.mv.w + c.mv.a) { c.mv.sw = 2; if (!c.hits.size && !(c.mv.k in GL.Six.FLY)) { Bo.whiff(c, c.mv); if (s.cls === "crupellarius" && c.mv.hv) { ev(g, "thud", { c }); for (const o of E.foes(g, c)) if (Math.abs(o.x - c.x) < 170 && Math.abs(o.z - c.z) < 70 && o.state !== "floor" && o.state !== "dodge") { o.poise = Math.max(1, o.poise - 8); Bo.push(o, Math.sign(o.x - c.x) * 0.8); if (o.state === "idle") o.ux *= 0.2; } } } }
+      if (c.state === "attack" && c.mv.sw === 1 && c.t >= c.mv.w + c.mv.a) { c.mv.sw = 2; if (!c.hits.size && !(c.mv.k in GL.Six.FLY) && c.mv.k !== "feat") { Bo.whiff(c, c.mv); if (s.cls === "crupellarius" && c.mv.hv) { ev(g, "thud", { c }); for (const o of E.foes(g, c)) if (Math.abs(o.x - c.x) < 170 && Math.abs(o.z - c.z) < 70 && o.state !== "floor" && o.state !== "dodge") { o.poise = Math.max(1, o.poise - 8); Bo.push(o, Math.sign(o.x - c.x) * 0.8); if (o.state === "idle") o.ux *= 0.2; } } } }
       Bo.tick(c, dt); Bo.feet(c, dt, wx(g, c, "slick")); c.moving = (c.state === "idle" || c.up) && Math.hypot(c.vx, c.vz) > 14 ? 1 : 0;
       /* roses and wine from the front rows */
       if (c.favor > 88 && !c.gift && !c.beast) { c.gift = 1; c.stam = c.capSt = Math.max(c.capSt, s.maxSt * 0.9); c.hp = Math.min(s.maxHp, c.hp + s.maxHp * 0.06); ev(g, "gift", { c }); g.excite = 1; }
@@ -426,7 +428,7 @@
     /* bodies do not overlap */
     for (let i = 0; i < g.list.length; i++) for (let j = i + 1; j < g.list.length; j++) {
       const a = g.list[i], b = g.list[j];
-      if (!alive(a) || !alive(b) || (a.state === "dodge" && a.team !== b.team) || (b.state === "dodge" && a.team !== b.team) || a.state === "floor" || b.state === "floor") continue;
+      if (!alive(a) || !alive(b) || (a.state === "dodge" && a.team !== b.team) || (b.state === "dodge" && a.team !== b.team) || GL.Feats.ghost(a) || GL.Feats.ghost(b) || a.toss || b.toss || a.state === "floor" || b.state === "floor") continue;
       const dx = b.x - a.x, dz = b.z - a.z; if ((a.mount || b.mount) && Math.abs(dx) < 62 && Math.abs(dz) < 26 && GL.Six.ride(g, a, b)) continue;
       if (Math.abs(dx) < 42 && Math.abs(dz) < 24) { const p = (42 - Math.abs(dx)) / 2 * (dx >= 0 ? 1 : -1); Bo.meet(g, a, b, dx, Math.abs(p), ev); if (a.team === b.team) { a.z -= Math.sign(dz || 1) * 2; b.z += Math.sign(dz || 1) * 2; } }
     }
@@ -434,7 +436,7 @@
       if (GL.Six.shot(g, n, dt)) continue; n.t += dt; n.x += (n.face * 560 + g.gust * 150) * dt; n.z += n.vz * dt;
       if (n.done || n.t > 0.55) { n.dead = 1; continue; }
       for (const o of g.list) if (o.team !== n.a.team && alive(o) && o.state !== "floor" && Math.abs(o.x - n.x) < 34 && Math.abs(o.z - n.z) < 36) {
-        if (o.state === "dodge" && o.t < o.st.iframes + 0.08) { ev(g, "evade", { c: o }); favor(g, o, 5); n.done = 1; n.dead = 1; break; }
+        if (o.state === "dodge" && o.t < o.st.iframes + 0.08) { ev(g, "evade", { c: o }); favor(g, o, 5); n.done = 1; n.dead = 1; break; } if (GL.Feats.deflect(g, o, n)) { n.dead = 1; break; }
         const held = o.guard && g.rnd() < 0.3, T = n.a.st.net.t * (1 - o.st.netRes) * (held ? 0.4 : 1) * (o.beast ? 1.3 : 1);
         o.state = "netted"; o.t = 0; o.netT = T; o.netMax = T; o.guard = 0; o.mv = null; o.seq = null; o.y = 0;
         favor(g, n.a, 9); furor(n.a, 12); ev(g, "netted", { c: o, by: n.a }); n.dead = 1; break;

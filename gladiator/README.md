@@ -13,6 +13,7 @@ Plain HTML, CSS and JavaScript. There is no build step and there are no dependen
 | L | Guard; press it late to parry |
 | Space | Dodge |
 | U / I / T | Class move / special (full furor) / taunt |
+| O | Technique: the second ability of your class, on a timer |
 | Esc | Pause a fight, or close a window |
 | 1 to 6 | Open a section |
 | E | End the day |
@@ -47,6 +48,8 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets, `wear.js` remembers the dirt, dents and wounds they pick up and `gore.js` paints them into the body, `scars.js` the healed wounds, mixed from the skin they sit on, `folk.js` the townspeople and animals, `feel.js` the expressions, `air.js` roofs, walls, light and everything that moves in the wind)
 - How a fighter is painted: `js/render/relief.js` lights each part from a height map, so skin, leather, cloth and metal catch light differently. `anatomy.js` draws bodies, faces, hair and scars; `armor.js`, `helms.js`, `arsenal.js` and `armory.js` what is worn and held; `figure.js` puts it on a moving skeleton. `bust.js` paints portraits, `folk.js` the townspeople, from the same parts
 - `js/render/hair.js`: every head of hair and every beard, grown from the scalp, from the side and from the front
+- Techniques, one for each class: `js/data/feats.js` (names, costs, what they are good for), `js/combat/feats.js` (the rules, and how the computer uses and answers them), `js/combat/featview.js` (poses, effects, sounds, the button)
+- `js/ui/trial.js`: trying a class. It runs in a copy of the career, and nothing in it is ever saved
 - The six newer classes: `js/data/six.js` (classes, gear, what is known about them), `js/combat/six.js` (horse, bow, rope, javelin, chariot, hook), `js/combat/sixview.js` (how that looks on the sand), `js/render/six.js` and `steed.js` (stances, gear and the horse), `js/ui/classes.js` (the page where a class is chosen)
 - `js/data/arms.js`: most weapons, shields and armor, and the ten places to wear something. `js/ui/kit.js`: the equipment screen and its mirror
 - `js/ui/`: windows, story, the six sections, and `realm.js`: the world you walk around in, `errands.js`: what people there do all day, `style.js`: the character creator, `season.js`: the league and yard screens, `drills.js`: the rules of the five training games, and `train.js`: the training yard they are played in (stage, cards, rewards)

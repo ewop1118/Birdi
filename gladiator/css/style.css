@@ -455,3 +455,22 @@ body.pro #noted{bottom:auto;top:calc(72px + var(--st));translate:-50% -10px}body
 #panel .body:has(.sch) .hint{display:none}
 .fsk button[data-n]{position:relative;overflow:visible}
 @media (max-width:600px){.scd{flex-basis:98px}.scd b{font-size:12px}}
+
+/* the second button of every class: a shade runs off it while it comes back */
+.fsk [data-f=feat]{position:relative;overflow:hidden}.fsk [data-f=feat]>*{position:relative;z-index:1}.fsk [data-f=feat]::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--w,0%);background:#0f0603b0}.fsk [data-f=feat][data-w]:not([data-w=""])::after{content:attr(data-w);position:absolute;right:6px;top:3px;font:700 15px/1 var(--ui);color:#ffe9b8;z-index:2;text-shadow:0 1px 2px #000}.fsk [data-f=feat].can{background:linear-gradient(#2f7468,#174038) padding-box,var(--rim) border-box}.fsk [data-f=feat].off{color:#cdb893}
+.touch .fsk [data-f=feat]{grid-area:t}.touch .fsk:not(.coach) [data-f=taunt]{position:fixed;left:calc(18px + var(--sl));bottom:calc(152px + var(--sb));width:66px;height:42px;font-size:13px;gap:1px;padding:2px}.touch .fsk [data-f=taunt] .ic{font-size:15px}
+@media (min-width:700px) and (min-height:600px){.touch .fsk:not(.coach) [data-f=taunt]{left:62px;bottom:206px;width:78px;height:46px}}
+@media (min-width:0) and (pointer:fine){html:not(.touch) .fsk:not(.coach) button{min-width:66px}}
+
+/* an afternoon in somebody else's armor */
+.fighting #title{display:none!important}.fbtn{display:flex;gap:10px;align-items:center}.fbtn .fdone{border-radius:22px;padding:10px 20px;font:700 17px var(--ui);color:#ffe9b8}
+.modal.trial .win{width:min(860px,94vw)}.trh{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center}.trh h2{margin:0 0 4px}.trh p{margin:5px 0}.trf{width:170px;height:auto;border-radius:6px;background:linear-gradient(#5a3420,#b98a50);box-shadow:0 0 0 2px #1c0d05,0 0 0 3.5px #8a6430}.abl p{margin:7px 0;font-size:16.5px;line-height:1.35}.abl .ic{margin-right:7px;vertical-align:-3px;color:#7b2118}
+.trs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 8px}.tro{display:grid;justify-items:center;align-content:start;gap:3px;padding:12px 10px;border-radius:6px;background:linear-gradient(#6a4427,#3b2413);color:#f6e2b8;box-shadow:0 0 0 2px #1c0d05,0 0 0 3.5px #8a6430;text-align:center;min-height:92px}.tro .ic{font-size:26px}.tro b{font:700 18px var(--head,Cinzel,serif)}.tro small{font-size:14.5px;line-height:1.25;color:#dcc496}.tro.gold{background:linear-gradient(#a8341f,#6a1a0e)}.tro.gold small{color:#ffdcb8}.tro:disabled{filter:saturate(.4);opacity:.72}.trn{font-size:15px;color:#5c4026}
+.trg{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}.trg button{display:grid;justify-items:center;padding:0 2px 7px;border-radius:5px;background:linear-gradient(#6a4427,#3b2413);color:#f0dcb4;box-shadow:0 0 0 1.5px #1c0d05,0 0 0 2.5px #8a603080}.trg canvas{width:100%;max-width:96px;height:auto}.trg b{font:700 14px/1.1 var(--head,Cinzel,serif)}.trg small{font-size:13px;color:#d6bd8c}.trg .on{box-shadow:0 0 0 3px var(--gold)}
+.abi{margin:8px 0;padding:9px 11px;border-radius:5px;background:#fff5;box-shadow:inset 0 0 0 1.5px #7b211833}.abi header{display:flex;gap:9px;align-items:center}.abi header>div{flex:1;min-width:0}.abi header b{display:block;font-size:17.5px}.abi header small{font-size:14px;color:#5c4026}.abi header .ic{font-size:22px;color:#7b2118}.abi .btn{flex:none}
+.at{grid-auto-columns:auto}.plus.five{width:auto;min-width:40px;padding:0 6px;font-size:14px}
+@media (max-width:600px){.trh{grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start}.trf{width:104px}.trs{grid-template-columns:1fr}.tro{grid-template-columns:34px 1fr;justify-items:start;text-align:left;min-height:56px;padding:9px 12px}.tro .ic{grid-row:1/3;align-self:center}.trg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-height:520px){.trs{margin:8px 0 6px}.tro{min-height:0;padding:8px}.trf{width:120px}.trh{grid-template-columns:120px minmax(0,1fr)}}
+.at:has(.five){grid-template-columns:96px 1fr 30px 42px 46px;gap:8px}
+@media (max-height:520px){.touch .fbtn:has(.fdone){flex-direction:column;gap:6px}}.touch .fsk [data-f=feat]{gap:0;padding:2px 4px;line-height:1.1}.touch .fsk [data-f=feat] .ic{font-size:17px}.touch .fbtn .fdone{padding:7px 14px;font-size:15px}
+@media (max-width:1100px){html:not(.touch) .fbtn{bottom:96px}}
