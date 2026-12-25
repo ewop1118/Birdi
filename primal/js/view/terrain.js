@@ -48,18 +48,19 @@ export class Terrain {
         vec2 mu = mapUv(vWP.xz); vec4 A = texture2D(uMapA, mu), Bm = texture2D(uMapB, mu); vec3 n; n.xz = Bm.rg * 2.0 - 1.0; n.y = sqrt(max(0.02, 1.0 - dot(n.xz, n.xz)));
         vec4 mac = texture2D(uNoise, vWP.xz * 0.011), mid = texture2D(uNoise, vWP.xz * 0.083);
         float slope = 1.0 - n.y; float rk = smoothstep(0.17, 0.34, slope + (mid.r - 0.5) * 0.16) ; rk = max(rk, 1.0 - clamp(dot(A, vec4(1.0)) * 1.1, 0.0, 1.0));
-        vec2 p = vWP.xz * 0.31; vec4 a0 = lay(p, 0.0), a1 = lay(p * 0.93 + 0.3, 1.0), a2 = lay(p * 0.8 + 0.6, 2.0), a3 = lay(p * 0.7, 3.0);
+        vec2 p = vWP.xz * 0.40, pr = vec2(p.x * 0.80 + p.y * 0.60, p.y * 0.80 - p.x * 0.60) * 0.41 + 0.37; float br = smoothstep(0.4, 0.6, texture2D(uNoise, vWP.xz * 0.037 + 0.2).r); // a second, turned copy hides the repeat
+        vec4 a0 = mix(lay(p, 0.0), lay(pr, 0.0), br * 0.85), a1 = mix(lay(p * 0.93 + 0.3, 1.0), lay(pr, 1.0), br * 0.85), a2 = lay(p * 0.8 + 0.6, 2.0), a3 = mix(lay(p * 0.7, 3.0), lay(pr * 0.6, 3.0), br * 0.7);
         vec3 tw = pow(abs(n), vec3(5.0)); tw /= tw.x + tw.y + tw.z; vec4 r0 = lay(vWP.zy * vec2(0.13, 0.13), 4.0) * tw.x + lay(vWP.xy * 0.13, 4.0) * tw.z + lay(vWP.xz * 0.13, 4.0) * tw.y;
         { vec4 rb = lay(vWP.zy * 0.031, 4.0) * tw.x + lay(vWP.xy * 0.031, 4.0) * tw.z + lay(vWP.xz * 0.031, 4.0) * tw.y; float band = texture2D(uNoise, vec2(vWP.y * 0.021 + mid.r * 0.05, 0.3)).r, band2 = texture2D(uNoise, vec2(vWP.y * 0.09, 0.7 + mac.r * 0.1)).a; r0.rgb = mix(r0.rgb, rb.rgb, 0.45) * (0.5 + rb.a * 0.75); r0.rgb *= mix(vec3(0.72, 0.68, 0.66), vec3(1.22, 1.08, 0.9), smoothstep(0.35, 0.65, band)) * (0.78 + band2 * 0.45); float drip = texture2D(uNoise, vec2((vWP.x + vWP.z) * 0.045, vWP.y * 0.006)).r; r0.rgb *= mix(1.0, 0.62, smoothstep(0.55, 0.75, drip)); }
         // height-aware blending: grass grows out of the cracks, leaves lie on top
         vec4 w = A * (1.0 - rk); w *= vec4(0.35 + a0.a, 0.35 + a1.a, 0.35 + a2.a, 0.35 + a3.a); w += A * (1.0 - rk) * (vec4(mac.r, 1.0 - mac.r, mid.a, 0.5) - 0.5) * 0.5; w = max(w, 0.0); float wr = rk * (0.4 + r0.a);
         float mx = max(max(max(w.x, w.y), max(w.z, w.w)), wr); w = max(w - mx + 0.24, 0.0); wr = max(wr - mx + 0.24, 0.0); float s = w.x + w.y + w.z + w.w + wr; w /= s; wr /= s;
         vec3 c = a0.rgb * w.x + a1.rgb * w.y + a2.rgb * w.z + a3.rgb * w.w + r0.rgb * wr;
-        float gt = w.y; c = mix(c, c * mix(vec3(0.82, 1.02, 0.66), vec3(1.3, 1.12, 0.66), mac.a), gt); c = mix(c, c * vec3(1.45, 1.12, 0.62), gt * uDry * 0.8);
+        float gt = w.y; c = mix(c, c * mix(vec3(0.86, 0.95, 0.8), vec3(1.28, 1.1, 0.86), mac.a), gt); c = mix(c, c * vec3(1.5, 1.14, 0.72), gt * uDry * 0.8);
         c *= 0.72 + mac.r * 0.36 + (mid.g - 0.5) * 0.25;
-        c = mix(c, c * vec3(0.62, 0.8, 0.45), smoothstep(0.55, 0.8, mid.a) * w.x * 0.8 + wr * smoothstep(0.5, 0.8, mac.a) * n.y * 0.7); // moss
+        { vec4 ms = lay(vWP.xz * 0.23, 5.0); float mk = clamp(smoothstep(0.52, 0.7, mid.a) * w.x * 0.75 + wr * smoothstep(0.42, 0.62, mac.a + (r0.a - 0.5) * 0.3) * smoothstep(0.35, 0.8, n.y) * 0.95, 0.0, 1.0) * smoothstep(0.15, 0.5, Bm.b + Bm.a); c = mix(c, ms.rgb * (0.7 + mid.g * 0.6), mk); }
         float d = distance(vWP, cameraPosition); float far = smoothstep(${"160.0, 700.0"}, d); // far forest floor reads as canopy
-        c = mix(c, vec3(0.030, 0.052, 0.014) * (0.7 + mid.r * 0.9), far * smoothstep(0.25, 0.7, Bm.b));
+        c = mix(c, vec3(0.034, 0.046, 0.016) * (0.7 + mid.r * 0.9), far * smoothstep(0.25, 0.7, Bm.b));
         float wet = Bm.a; float char_ = 0.0; for (int i = 0; i < 4; i++) { vec4 b = uBurn[i]; if (b.z > 0.0) char_ = max(char_, smoothstep(b.z, b.z * 0.7, distance(vWP.xz, b.xy) + (mid.r - 0.5) * 22.0) * b.w); }
         c = mix(c, vec3(0.018, 0.016, 0.014) + c * 0.12, char_ * (0.6 + 0.4 * mid.g));
         gPud = smoothstep(0.62, 0.5, mid.r + (a2.a - 0.5) * 0.2) * smoothstep(0.045, 0.01, slope) * smoothstep(0.25, 0.9, uWet) * (1.0 - w.w) * (0.35 + 0.65 * (w.z + w.x));
