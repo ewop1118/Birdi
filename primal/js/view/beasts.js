@@ -4,7 +4,7 @@ import { MeshoptDecoder } from "../../vendor/meshopt_decoder.js";
 import { SPECIES } from "../data/species.js";
 import { dinoSpec } from "./dinobody.js";
 
-const DIR = new URL("../../assets/beasts/", import.meta.url).href, V = "2", got = new Map(), cache = new Map();
+const DIR = new URL("../../assets/beasts/", import.meta.url).href, V = "b9e127fa", got = new Map(), cache = new Map();
 /** Fetch every animal. step(k) reports progress 0..1. */
 export async function loadBeasts(step) {
   await MeshoptDecoder.ready; const ids = Object.keys(SPECIES); let n = 0;

@@ -81,7 +81,7 @@ export class Forest {
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
       const ix = tx * 64 + i, iz = tz * 64 + j, h1 = hash2(ix, iz, 1), h2 = hash2(ix, iz, 2), h3 = hash2(ix, iz, 3), h4 = hash2(ix, iz, 4), x = tx * 12 + (i + h1) * st, z = tz * 12 + (j + h2) * st;
       const b = w.biomeAt(x, z), sl = w.slope(x, z); if (sl > 0.95 || b === B.OCEAN || b === B.PEAK && h3 > 0.12) continue; const lv = w.waterLevel(x, z), dep = lv > DRY ? lv - w.height(x, z) : -9;
-      if (w.caveAt(x, z, 2.5) > 0 || w.tunnel(x, z) > 3 || this.inside(x, z)) continue; const patchy = w.noise.n2(x / 9, z / 9), p2 = w.noise.n2(x / 17 + 50, z / 17), s = 0.7 + h4 * 0.65, r = h1 * 97;
+      if (w.caveAt(x, z, 2.5) > 0 || w.tunnel(x, z) > 3 || this.inside(x, z) || (this.open && (x - this.open.x) ** 2 + (z - this.open.z) ** 2 < 34)) continue; const patchy = w.noise.n2(x / 9, z / 9), p2 = w.noise.n2(x / 17 + 50, z / 17), s = 0.7 + h4 * 0.65, r = h1 * 97;
       if (dep > -0.1) { if (dep < 0.6 && lv > 0 && patchy > 0.05 && h3 < 0.5) add("reeds", x, z, s, r); else if (dep < 0.5 && b === B.SWAMP && h3 < 0.25) add("reeds", x, z, s * 0.9, r); continue; }
       switch (b) {
         case B.FOREST: case B.DEEP: case B.VALLEY: { const dn = b === B.DEEP ? 0.62 : 0.46; if (h3 < dn * (0.55 + patchy)) add(p2 > 0.3 ? "broadleaf" : p2 < -0.35 ? "fan" : h4 > 0.82 ? "shrub" : "fern", x, z, s * (b === B.DEEP ? 1.35 : 1.12), r); else if (h3 < 0.8) add(patchy > 0.1 && b !== B.DEEP ? "grass" : h3 < 0.62 ? "moss" : "grass", x, z, s * 0.8, r); else if (h3 > 0.93 && patchy > 0.35) add("flowers", x, z, s * 0.65, r); break; }

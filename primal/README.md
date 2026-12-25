@@ -38,6 +38,7 @@ js/view    drawing: renderer, sky, terrain, water, forest, bodies, animation, bu
 js/audio   sound made with Web Audio
 js/ui      menus, HUD, pages, icons
 js/game    touch, keyboard, gamepad and camera
+tools      bakes the pictures, people and animals; stamp.mjs versions the files
 tests      sim.test.mjs (parts: person, dino, days, tribe, society) and viewers for looking at models
 ```
 
@@ -47,6 +48,16 @@ The simulation never touches the view. It sends events on `sim.bus`; the view, s
 node primal/tests/sim.test.mjs          # everything
 node primal/tests/sim.test.mjs tribe    # one part
 ```
+
+## Animals, and publishing a change
+
+Each animal is sculpted ahead of time by `tools/sculpt` (muscle, folds, scutes, feathers, teeth, claws) into `assets/beasts`, in three levels of detail plus a base for fur. `js/view/hide.js` draws scales and fur on top. After changing a sculpt, or the proportions in `dinobody.js` or `mammals.js`, bake again with the npm package `meshoptimizer` unpacked somewhere outside the project:
+
+```
+cd primal && MESHOPT=/path/to/meshoptimizer node tools/bake_beasts.mjs rex wolf   # or no names for all
+```
+
+After any change to Primal's scripts, styles or animals, run `node primal/tools/stamp.mjs`. It writes a version taken from each file's contents into `index.html`, so a browser never mixes old and new files. `npm run build` stops if this was forgotten.
 
 ## What has and has not been checked
 

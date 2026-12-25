@@ -102,3 +102,4 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 /* the council */
 .council .voices { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 5px; } .council .voices li { border-left: 2px solid #ffffff30; padding-left: 10px; line-height: 1.35; } .council .voices li.ok { border-color: #8fae6a; } .council .voices li.no { border-color: #b8694e; } .council .voices b { margin-right: 7px; font-weight: 600; opacity: .75; }
 .council .tally { margin-top: 6px; } .council .opts button.on { outline: 1.5px solid #d9c08a; } .note.council { color: #e8d3a0; }
+#boot { position: fixed; inset: 0; z-index: 90; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; background: #14110d; color: #e9dcc3; } #boot h1 { font-size: 46px; } #boot button { padding: 12px 22px; background: var(--ochre); color: #14110d; border-radius: 10px; font-weight: 600; } #boot [hidden] { display: none; }

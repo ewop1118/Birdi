@@ -26,7 +26,7 @@ const at = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
 export function body(S, sp, rows) { S.flesh(rows.map((r) => [r[0], r[1], r[2], r[3], r[4], 2])); S.trunk = S.L.at(-1).dist; return S; }
 /** Bird-like hind leg: quadriceps, hamstrings, drumstick, tendons, padded toes. */
 export function birdLeg(S, sp, o = {}) {
-  const { d } = sp, L = d.rear, [r0, r1, r2, r3] = L.r, x = L.x, X = x * 1.06, [hy, hz] = L.hip, [ky, kz] = L.knee, [ay, az] = L.ankle, [ty, tz] = L.toe, m = o.mass ?? 1, fl = o.flat ?? 0.62, h = d.h;
+  const { d } = sp, L = d.rear, [r0, r1, r2, r3] = L.r, x = L.x, X = x * 1.06, [hy, hz] = L.hip, [ky, kz] = L.knee, [ay, az] = L.ankle, [ty, tz] = L.toe, m = o.mass ?? 1, fl = o.flat ?? 0.62;
   S.ball([x * 0.62, hy + r0 * 0.5, hz], [r0 * 0.62 * m, r0 * 0.95 * m, r0 * 1.45 * m], { k: r0 * 0.7 }); // hip
   S.limb([[x * 0.8, hy + r0 * 0.55, hz + r0 * 0.5, r0 * 0.5 * m], [x * 0.98, lerp(hy, ky, 0.4), lerp(hz, kz, 0.4) + r0 * 0.34, r0 * 0.72 * m], [X, lerp(hy, ky, 0.78), lerp(hz, kz, 0.8) + r1 * 0.25, r1 * 1.02], [X, ky, kz + r1 * 0.05, r1 * 0.74]], { flat: fl + 0.1, k: r0 * 0.42 });
   S.limb([[x * 0.72, hy + r0 * 0.25, hz - r0 * 0.75, r0 * 0.5 * m], [x * 0.96, lerp(hy, ky, 0.42), lerp(hz, kz, 0.3) - r0 * 0.5, r0 * 0.68 * m], [X * 0.98, lerp(hy, ky, 0.85), lerp(hz, kz, 0.72) - r1 * 0.75, r1 * 0.68], [X * 0.98, lerp(ky, ay, 0.16), lerp(kz, az, 0.16) - r1 * 0.55, r1 * 0.36]], { flat: fl, k: r0 * 0.34 });
@@ -55,7 +55,7 @@ export function arm(S, sp, o = {}) {
 }
 /** Pillar leg of a heavy animal: shoulder or haunch, muscled upper leg, column, round flat foot with nails. */
 export function pillar(S, sp, front, o = {}) {
-  const { d } = sp, L = front ? d.fore : d.rear, [r0, r1, r2, r3] = L.r, x = L.x, X = x * 1.06, [hy, hz] = L.hip, [ky, kz] = L.knee, [ay, az] = L.ankle, [ty, tz] = L.toe, m = o.mass ?? 1, h = d.h;
+  const { d } = sp, L = front ? d.fore : d.rear, [r0, r1, r2, r3] = L.r, x = L.x, X = x * 1.06, [hy, hz] = L.hip, [ky, kz] = L.knee, [ay, az] = L.ankle, [, tz] = L.toe, m = o.mass ?? 1;
   if (front) { S.limb([[x * 0.5, hy + r0 * 1.5, hz - r0 * 0.9, r0 * 0.5], [x * 0.88, hy + r0 * 0.55, hz - r0 * 0.25, r0 * 0.95 * m], [x * 1.02, hy - r0 * 0.25, hz + r0 * 0.15, r0 * 0.95 * m]], { flat: 0.6, k: r0 * 0.8 });
     S.limb([[x, hy, hz + r0 * 0.1, r0 * 0.88 * m], [lerp(x, X, 0.5), lerp(hy, ky, 0.5), lerp(hz, kz, 0.5) - r0 * 0.1, r0 * 0.82 * m], [X, ky, kz, r1 * 0.98]], { flat: 0.8, k: r0 * 0.5 }); S.limb([[x * 0.95, lerp(hy, ky, 0.15), hz - r0 * 0.65, r0 * 0.5], [X, lerp(hy, ky, 0.7), kz - r1 * 0.55, r1 * 0.62], [X, ky + r1 * 0.1, kz - r1 * 0.5, r1 * 0.5]], { flat: 0.75, k: r0 * 0.3 });
     S.limb([[X, ky, kz, r1 * 0.98], [X, lerp(ky, ay, 0.28), lerp(kz, az, 0.3), r1 * 1.0], [X, lerp(ky, ay, 0.7), lerp(kz, az, 0.72), lerp(r1, r2, 0.75)], [X, ay, az, r2 * 0.98]], { flat: 0.92, k: r1 * 0.35 }); S.ball([X, ky - r1 * 0.1, kz - r1 * 0.55], [r1 * 0.5, r1 * 0.6, r1 * 0.5], { k: r1 * 0.35 });
