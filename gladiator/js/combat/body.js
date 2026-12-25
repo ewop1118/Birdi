@@ -24,7 +24,7 @@
   };
   B.way = (c) => B.WAY[c.beast ? "beast" : c.st.mv === "fist" ? "fist" : c.st.cls] || B.WAY.beast;
   B.feel = (c) => B.FEEL[c.st.mv] || B.FEEL.sword;
-  B.init = (c) => { const w = B.way(c); c.ux = c.uz = 0; c.tilt = c.tiltV = 0; c.mass = w.mass * (c.beast ? 1 : 0.86 + c.st.weight / 90); c.way = w; c.flow = 0; c.flowT = 0; c.ansT = 0; c.angT = 0; c.chase = 0; c.pin = 0; c.pinT = -9; c.bumpT = 0; c.fell = 1; };
+  B.init = (c) => { const w = B.way(c); c.ux = c.uz = 0; c.tilt = c.tiltV = 0; c.mass = w.mass * (c.beast ? GL.Wild.MASS[c.beast] || 1 : 0.86 + c.st.weight / 90); c.way = w; c.flow = 0; c.flowT = 0; c.ansT = 0; c.angT = 0; c.chase = 0; c.pin = 0; c.pinT = -9; c.bumpT = 0; c.fell = 1; };
 
   /* a push on the balance, in the direction it came. Heavy people hardly notice */
   B.push = (c, v) => { c.tiltV += (v * 7) / c.mass; };

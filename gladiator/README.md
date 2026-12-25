@@ -31,7 +31,7 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/sim/season.js`: the school league, yard ranks and quarrels, town days, hidden places and the lifelong rival
 - `js/data/voices.js`, `js/data/nooks.js`, `js/data/hearth.js`, `js/data/yard.js`: what everybody says. A voice for each of the 24 traits, 41 corners to look into, the wall, the dog, evenings by the fire, the song, the shelf and the trainers
 - `js/sim/life.js`, `js/sim/heart.js`, `js/ui/heart.js`: how all of that is used, remembered and shown. `js/render/habits.js`: how people stand when nobody is looking. `js/combat/chat.js`: words, heckles and banners during a fight. `js/render/trinkets.js`: keepsakes and small props
-- `js/ui/prologue.js`, `js/data/origins.js`: the playable life before the arena, one story for each origin. `js/render/homes.js`, `lands.js`, `folk.js`, `herd.js`: the ten homelands, their roads, clothes and animals. `js/data/echo.js`: what comes back later. `js/render/mien.js`: faces in combat
+- `js/ui/prologue.js`, `js/data/origins.js`: the playable life before the arena, one story for each origin. `js/render/homes.js`, `lands.js`, `folk.js`: the ten homelands, their roads, clothes and animals. `js/data/echo.js`: what comes back later. `js/render/mien.js`: faces in combat
 - `js/data/people2.js`: a day for each kind of person, and what they say about it weeks later. `js/data/younger.js`: the story of the successor. `js/data/drivers.js`: rival drivers and horses
 - `js/data/pears.js`: the story of the rival driver, and the race at dawn. `js/data/town2.js`: the days of the townspeople
 - `js/data/pairs.js`: friends and enemies among your fighters. `js/data/dogs.js`: tricks, a favorite and trouble
@@ -50,6 +50,7 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/render/hair.js`: every head of hair and every beard, grown from the scalp, from the side and from the front
 - Techniques, one for each class: `js/data/feats.js` (names, costs, what they are good for), `js/combat/feats.js` (the rules, and how the computer uses and answers them), `js/combat/featview.js` (poses, effects, sounds, the button)
 - `js/ui/trial.js`: trying a class. It runs in a copy of the career, and nothing in it is ever saved
+- Animals: `js/render/fauna.js` paints them all, `js/render/wildart.js` poses them (arena, yard, road, birds). `js/combat/wild.js` is how the arena animals fight, `js/combat/wildview.js` how that looks and sounds.
 - The six newer classes: `js/data/six.js` (classes, gear, what is known about them), `js/combat/six.js` (horse, bow, rope, javelin, chariot, hook), `js/combat/sixview.js` (how that looks on the sand), `js/render/six.js` and `steed.js` (stances, gear and the horse), `js/ui/classes.js` (the page where a class is chosen)
 - `js/data/arms.js`: most weapons, shields and armor, and the ten places to wear something. `js/ui/kit.js`: the equipment screen and its mirror
 - `js/ui/`: windows, story, the six sections, and `realm.js`: the world you walk around in, `errands.js`: what people there do all day, `style.js`: the character creator, `season.js`: the league and yard screens, `drills.js`: the rules of the five training games, and `train.js`: the training yard they are played in (stage, cards, rewards)

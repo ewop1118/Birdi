@@ -74,7 +74,7 @@
   };
   B.diff = (p) => (p > 0.68 ? ["Favorable", "good"] : p > 0.52 ? ["Even", ""] : p > 0.36 ? ["Hard", "warn"] : ["Brutal", "bad"]);
   B.chance = (m, f) => {
-    if (m.type === "hunt" || m.type === "survival") return m.type === "hunt" ? 0.78 : 0.56;
+    if (m.type === "hunt" || m.type === "survival") return m.type === "hunt" ? (m.beasts ? GL.Wild.odds(m.beasts) : 0.78) : 0.56;
     const foes = (m.foes || []).map(GL.F).filter(Boolean); if (!foes.length) return 0.5;
     if (m.type === "tourney") return foes.reduce((p, x) => p * Math.pow(GL.odds(f, x), 3 / foes.length), 1);
     const with_ = m.ally && GL.F(m.ally); let p = foes.reduce((s, x) => s + (with_ ? (GL.odds(f, x) + GL.odds(with_, x)) / 2 : GL.odds(f, x)), 0) / foes.length;
@@ -119,7 +119,7 @@
     const tie = B.tie(m); B.sky(m); list.push({ f, team: 0, ctrl, hpFrac: o.hp ?? 1, furor: 0, edge: tie * 0.1, prep: m.prep ? 1 : 0 });
     if (m.ally && GL.F(m.ally)) list.push({ f: GL.F(m.ally), team: 0, edge: tie * 0.1, prep: m.prep ? 1 : 0 });
     const foes = o.foes || (m.foes || []).map((x) => GL.F(x) || B.stranger(f, GL.power(f) * 0.95));
-    if (m.beasts) m.beasts.forEach((b, i) => list.push({ beast: GL.beast(b, f.lvl), team: 1, x: E.W / 2 + 250 + i * 90, z: 40 + i * 65 }));
+    if (m.beasts) GL.Wild.herd(m.beasts, f.lvl, m.day).forEach((b, i) => list.push({ beast: b, team: 1, x: E.W / 2 + 250 + i * 90, z: 40 + i * 65 }));
     else if (m.type !== "survival") foes.forEach((x) => list.push({ f: x, team: 1, knows: G.hab && f.id === "me" && (G.nem[x.id] >= 1 || x.famous) ? G.hab : null, edge: (G.diff === "iron" ? 0.08 : G.diff === "story" ? -0.12 : 0) - (f.id === "me" && f.lvl < 3 ? 0.14 : 0) }));
     const cfg = { fighters: list, blunt: !!T.blunt || m.blunt, seed: (G.seed + G.day * 977 + m.day * 31 + (o.round || 0) * 7) >>> 0, theme: T.theme || m.theme, dark: T.theme === "night", cond: m.cond || "", tie, wish: ctrl === "human" && !(T.blunt || m.blunt) && f.lvl > 1, limit: T.blunt ? 90 : 240 };
     if (m.type === "duo") cfg.duo = 1;

@@ -2,6 +2,20 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Animals
+
+### Done
+
+- **The body that folded into one point.** Blocking an animal used a number animals did not have. Stamina stopped being a number, and the pose is worked out from stamina. Fixed at the source, with guards in the engine and the face, and a check that holds a shield against every animal with every class.
+- **One painter for every animal** (`js/render/fauna.js`): wolf, boar, lion, leopard, bear, bull, dog, cat, pig, ox, goat, sheep, donkey and camel. Horses on the road are the horse of the eques. Birds are repainted. The old drawings are gone.
+- **Six ways to fight** (`js/combat/wild.js`). Wolves take turns and go round. A boar charges and rips. A lion waits, swipes three times and pounces. A leopard is in, twice, and gone. A bear stands up before it slams. A bull scrapes, runs, and is sorry when it meets the wall.
+- **Names, faces and voices.** The hunt card shows who is waiting, and one line on how to live through it. Odds for a hunt depend on what is in it.
+- Hunts are harder than they were: a computer fighter used to win nearly all of them.
+
+### Worth another look
+
+- The animal voices are made by rule and not judged by ear. Three animals at once cost some frames in a browser without a graphics card (46 against 56 a second).
+
 ## Thirteen ways to fight, and an afternoon in each of them
 
 ### Done

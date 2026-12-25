@@ -42,7 +42,7 @@
   AI.think = (g, c, dt) => {
     const a = c.ai, p = a.p, t = c.tgt, w = { mx: 0, mz: 0 };
     if (!t) return w;
-    if (c.beast) return beast(g, c, dt, w);
+    if (c.beast) return GL.Wild.think(g, c, dt, w);
     const rnd = g.rnd, dx = t.x - c.x, ad = Math.abs(dx), dz = t.z - c.z, dir = Math.sign(dx) || 1, S = c.st;
     study(g, c, t, dt); a.cd -= dt; a.next -= dt; a.rage = Math.max(0, a.rage - dt); a.hold = Math.max(0, a.hold - dt);
     /* the clever ones use the weather: the sun behind them, the wind behind them, or the mist */
@@ -147,16 +147,4 @@
     if (S.block > 0.6 && diff > 0 && ad < t.st.reach + 50 && a.cd > 0.2 && rnd() < p.guard) w.block = 1;
     return w;
   };
-
-  function beast(g, c, dt, w) {
-    const a = c.ai, t = c.tgt, dx = t.x - c.x, ad = Math.abs(dx), dz = t.z - c.z, dir = Math.sign(dx) || 1, r = g.rnd;
-    a.cd -= dt; a.next -= dt;
-    if (a.next <= 0) { a.next = 0.8 + r() * 1.2; a.mode = r() < 0.55 ? "in" : "circle"; a.strafe = r() < 0.5 ? 1 : -1; }
-    if (a.cd <= 0 && Math.abs(dz) < 30) {
-      if (ad < c.st.reach) { w.press = "light"; a.cd = 0.7 + r() * 0.9; return w; }
-      if (ad > 130 && ad < 270 && c.beast !== "bear" && r() < dt * 3) { w.press = "heavy"; a.cd = 1.4 + r(); return w; }
-    }
-    if (a.mode === "circle" && ad < 260) { w.mx = ad < 170 ? -dir * 0.6 : 0; w.mz = a.strafe; if (c.z < 25) a.strafe = 1; if (c.z > g.D - 25) a.strafe = -1; } else { w.mx = ad > c.st.reach - 14 ? dir : 0; w.mz = Math.abs(dz) > 10 ? Math.sign(dz) : 0; }
-    return w;
-  }
 })(globalThis.GL);
