@@ -40,9 +40,23 @@
   const belt = (S, n) => part(n.belt, [-20, -14, 40, 44], (K) => { K.scale(S.waist < 1 ? 0.95 : 1 + S.belly * 0.012, 1); Ar.belt(K, { ...S, wq: S.wt }); }, { form: (x) => An.round(1 - (x / 15) ** 2) * 9, wear: S.wt ?? 0.3 });
   const HEM = (S) => (S.cloth === "silk" ? 44 : S.cloth === "brac" ? 0 : S.cloth === "strips" ? 27 : 30), kilt = (S, n) => marked(n.kilt, HEM(S) ? We.hemAt(S) : "", [-24, -4, 48, (Ar.LEN[S.cloth] || 31) + 14], (K) => { Ar.kilt(K, S); We.hem(K, S, HEM(S)); }, { form: (x) => An.round(1 - (x / 19) ** 2) * 6, wear: S.cloth === "ragk" ? 0.9 : 0.3, seed: 5 });
   const cape = (S, n) => part(n.cape, [-42, -14, 60, (Ar.CAPE[S.cape] || 124) + 46], (K) => Ar.cape(K, S), { form: (x) => An.round(1 - ((x + 10) / 26) ** 2) * 6, wear: S.cape === "torn" ? 0.8 : 0.2, seed: 8 });
+  const CALM = { i: 0, o: 0, e: 1, gx: 0, gy: 0, m: 0, w: 0, j: 0, t: 0, c: 0 }, WU = [0, -11, 15, 13.4], WD = [1.6, 2, 13, 13.6];
+  /* the edges of a window fade, so nobody sees where it is */
+  const soft = (e) => { const x = e.s.getContext("2d"), w = e.s.width, h = e.s.height, m = Math.max(1.5, 1.1 * e.Q); x.globalCompositeOperation = "destination-in"; for (const [a, b, c2, d] of [[0, 0, m, 0], [w, 0, w - m, 0], [0, 0, 0, m], [0, h, 0, h - m]]) { const g = x.createLinearGradient(a, b, c2, d); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "#000"); x.fillStyle = g; x.fillRect(0, 0, w, h); } x.globalCompositeOperation = "source-over"; };
   const HB = [-34, -44, 64, 78], hform = { form: An.headForm }, head = (S, n) => {
-    const shut = S.shut, bl = !shut && S.blink && q > 1, id = n.head + (shut ? "" : (S.feel || "") + (S.say || "") + (bl ? "~" : "")), paint = (K) => { const open = Ar.OPEN.includes(S.helm); if (!shut) An.face(K, S); else K.fill("M-6 2 L6 6 L6 13 L-8 12 Z", tone(S.skin, -0.3)); An.beard(K, S, shut); if (Ar.BARE.includes(S.helm)) An.hairTop(K, S); else if (open && !["bald", "shaved"].includes(S.hs)) An.sheet(K, [-5, -7, -6, -1, -4.4, 4.6], [0.6, -7, 0.6, -3, -1.6, 2.4], S.hair, { n: 14, seed: 6, l: 0.8, b: 0.8 }); if (!shut && (!open || S.helm === "phryg") && An.earOut(S)) An.ear(K, S); if (!shut && S.mask !== "none") Ar.mask(K, S); Ar.helm(K, { ...S, wq: S.wh }); We.paint(K, S, "head"); }, wk = We.at(S, "head");
-    /* no time for a new face this instant? The one they wore a moment ago will do */ const e = part(id + wk, HB, paint, { ...hform, wear: S.wh ?? 0.3, seed: 4, line: 0.95, alt: [n.face, id] }); if (e.key === id + wk) n.face = id + wk; return e;
+    const shut = S.shut, id = n.head + "N", paint = (K) => { const open = Ar.OPEN.includes(S.helm); if (!shut) An.face(K, S); else K.fill("M-6 2 L6 6 L6 13 L-8 12 Z", tone(S.skin, -0.3)); An.beard(K, S, shut); if (Ar.BARE.includes(S.helm)) An.hairTop(K, S); else if (open && !["bald", "shaved"].includes(S.hs)) An.sheet(K, [-5, -7, -6, -1, -4.4, 4.6], [0.6, -7, 0.6, -3, -1.6, 2.4], S.hair, { n: 14, seed: 6, l: 0.8, b: 0.8 }); if (!shut && (!open || S.helm === "phryg") && An.earOut(S)) An.ear(K, S); if (!shut && S.mask !== "none") Ar.mask(K, S); Ar.helm(K, { ...S, wq: S.wh }); We.paint(K, S, "head"); }, wk = We.at(S, "head"), o = { ...hform, wear: S.wh ?? 0.3, seed: 4, line: 0.95 };
+    S.mi = CALM; const e = part(id + wk, HB, paint, { ...o, alt: [n.face, id] }); if (e.key === id + wk) n.face = id + wk; S.mi = null; if (shut) return [e];
+    /* two small windows in that head, one with the eyes in it and one with the mouth. They are painted by the same hand from hair to helmet, with only the features moved,
+       so whatever is worn in front of a face stays in front of it */
+    const v = GL.Mien.step(GL.Mien.of(S, performance.now() / 1000), q), L = [e];
+    for (const [w, box, k] of [["u", WU, [v.i, v.o, v.e, v.gx, v.gy, v.c]], ["d", WD, [v.m, v.w, v.j, v.t]]]) {
+      if (w === "u" ? S.mask === "wrap2" : ["wrap", "veil"].includes(S.mask)) continue; const g = id + wk + w, key = g + k.map((x) => +x.toFixed(2)).join(), t = performance.now(), F = n.win || (n.win = {}), was = F[w];
+      /* a new window every few hundredths of a second is enough for the eye, and all a slow machine gets */
+      let id2 = key; if (R.live && was && was.key !== key && was.q === q && t - was.t < 42 && !R.has(key, q) && R.has(was.key, q)) id2 = was.key; if (!R.has(id2, q) && R.over() && was) { if (R.has(was.key, q)) id2 = was.key; else continue; }
+      const m = w === "u" ? { ...CALM, i: v.i, o: v.o, e: v.e, gx: v.gx, gy: v.gy, c: v.c } : { ...CALM, m: v.m, w: v.w, j: v.j, t: v.t }; const z = part(id2, box, (K) => { S.mi = m; paint(K); S.mi = null; if (w === "d" && v.j) { const c2 = K.c; c2.globalCompositeOperation = "destination-over"; c2.strokeStyle = "#1c0a04"; c2.lineWidth = 1.7; S.mi = m; c2.stroke(R.D(An.skull(S))); S.mi = null; c2.globalCompositeOperation = "source-over"; } }, { ...o, line: 0, after: soft });
+      if (id2 === key && (!was || was.key !== key)) F[w] = { key, q, t }; L.push(z);
+    }
+    return L;
   };
   const hairBack = (S, n) => (An.hangs(S) && (!["hood"].includes(S.helm) || ["braid", "twin", "beads"].includes(S.hs)) && !(S.shut && ["bun", "melon", "flavian", "cirrus", "topknot"].includes(S.hs)) ? part(n.hair, HB, (K) => An.hairBack(K, S), { ...hform, line: 0.95 }) : null), plume = (S, n) => (Ar.hasPlume(S) ? part(n.plume, [-46, -48, 72, 76], (K) => Ar.plume(K, S), { form: () => 0, line: 0.95 }) : null);
   const shieldE = (S, n, guard, b) => marked(n.off + (guard ? "g" : "") + (S.off === "gaunt" ? b : ""), S.off === "net" ? "" : We.at(S, "shield"), Ar.SBOX[S.off === "scutum" ? "scutum" : S.off === "net" ? "net" : S.off === "gaunt" ? "gaunt" : "small"], (K) => { Ar.shield(K, S, guard); if (S.off !== "net") We.paint(K, S, "shield"); }, { form: S.off === "net" ? undefined : Ar.shieldForm(S), light: S.off === "gaunt" ? LIT[b] : LIGHT, wear: S.wo ?? 0.3, seed: 7 });
@@ -62,7 +76,7 @@
   }
   Rig.weapon = weapon;
   Rig.part = (k, S, what) => { c = k; zoom(k, what === "off" ? 1 : 1.12); const n = nm(S); if (what === "off") put(shieldE(S, n, 0, 0), () => 0); else { c.save(); c.scale(1.12, 1.12); headAll(S, n, 0); c.restore(); } };
-  const headAll = (S, n, sw) => { put(hairBack(S, n), () => { c.translate(-5, -8); c.rotate(clamp(sw, -14, 14) * 0.022); c.translate(5, 8); }); put(plume(S, n), () => c.transform(1, 0, sw * -0.018, 1, sw * -0.018 * 14, 0)); put(head(S, n), () => 0); };
+  const headAll = (S, n, sw) => { put(hairBack(S, n), () => { c.translate(-5, -8); c.rotate(clamp(sw, -14, 14) * 0.022); c.translate(5, 8); }); put(plume(S, n), () => c.transform(1, 0, sw * -0.018, 1, sw * -0.018 * 14, 0)); const H = head(S, n); put(H[0], () => 0); for (let i = 1; i < H.length; i++) R.put(c, H[i]); };
 
   /* the same parts for people who wear a robe: folk.js brings its own bones */
   Rig.kin = {
@@ -75,7 +89,7 @@
   /* ---- everything together. o.other shows the shield side ---- */
   Rig.draw = (k, S, p, o = {}) => {
     if (o.bare) S = S._bare || (S._bare = { ...S, _bare: null, off: null, helm: ["band", "laurel", "hood"].includes(S.helm) ? S.helm : "none", shut: false, mask: S.mask === "wrap" || S.mask === "veil" ? S.mask : "none" });
-    const n = nm(S), Z = S.tall, flip = o.other, t = o.time || 0; S.feel = o.feel || p.feel || ""; S.blink = (t * 0.8 + S.tall * 7 + S.bt * 11) % 3.7 < 0.1; c = k; zoom(k, Z); c.save(); c.lineCap = "round"; c.scale(Z, Z);
+    const n = nm(S), Z = S.tall, flip = o.other, t = o.time || 0; S.feel = o.feel || p.feel || ""; S.mien = o.mien || null; S.blink = (t * 0.8 + S.tall * 7 + S.bt * 11) % 3.7 < 0.1; c = k; zoom(k, Z); c.save(); c.lineCap = "round"; c.scale(Z, Z);
     if (p.low) { c.beginPath(); c.rect(-260, -420, 520, 421.5); c.clip(); } if (p.fall) { c.translate(-8 * p.fall, -9 * Math.abs(p.fall)); c.rotate(-1.42 * p.fall); } if (p.spin !== undefined) { const z = Math.cos(p.spin * PI * 2); c.scale(Math.abs(z) < 0.25 ? 0.25 * Math.sign(z || 1) : z, 1); }
     const up = S.legUp, hx = p.hx, hy = p.hy - up, hw = p.hwy - up, hsy = p.hsy - up, sl = Math.sin(p.lean), cl = Math.cos(p.lean), T = (x, y) => [hx + x * cl - y * sl, hy + x * sl + y * cl], tw = (p.tw || 0) * (o.other ? -1 : 1), [bsx, bsy] = T(9.4 * S.wide - tw * 6, -45 + tw * 1.2), [fsx, fsy] = T(-9.6 * S.wide + tw * 8, -44 - tw * 1.5), sw = Math.sin(t * 5) * 1.5 - p.lean * 14, sg = 41 + up / 2, drop = p.kneel || p.fall, turn = p.fall ? -1.42 * p.fall : 0, B = (a) => buck(a + turn);
     const legs = (x, y, far) => {

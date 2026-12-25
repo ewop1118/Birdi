@@ -105,6 +105,7 @@
     if (R.live && spent > R.LOT) { R.missed = 1; if (o.alt) for (const z of [].concat(o.alt)) if (z && (e = store.get(z + q))) return e; for (let k = q - 1; k >= 0; k--) if ((e = store.get(key + k))) return e; for (let k = q + 1; k < TIER.length; k++) if ((e = store.get(key + k))) return e; if (q > 1) return bake(key, 0, bx, paint, o); }
     return bake(key, q, bx, paint, o);
   };
+  R.has = (key, q) => store.has(key + q); /* has this frame used up its time for new pictures? */ R.over = () => R.live && spent > R.LOT;
   R.put = (x, e) => { const b = e.bx, Q = e.Q; x.drawImage(e.s, b[0], b[1], e.s.width / Q, e.s.height / Q); };
   R.line = (x, e) => { const b = e.bx, Q = e.Q, l = e.l; if (l) x.drawImage(l, b[0] - l.pad / Q, b[1] - l.pad / Q, l.width / Q, l.height / Q); };
   R.count = () => [store.size, Math.round(px / 1e5) / 10]; R.clear = () => { store.clear(); px = 0; };

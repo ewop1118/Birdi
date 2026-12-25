@@ -6,6 +6,7 @@
   F.K = {
     glad: { i: -1, o: 0, e: 0.78, m: 5, j: 0, n: 1 }, laugh: { i: -2, o: 0, e: 0.45, m: 6, j: 8, t: 1, n: 1 }, angry: { i: 6, o: -3, e: 0.72, m: -4, n: -1 }, shout: { i: 6, o: -3, e: 0.9, m: -3, j: 10, t: 1, n: -1 },
     sad: { i: -6, o: 4, e: 0.66, m: -5, n: -1 }, pain: { i: 4, o: 2, e: 0.32, m: -3, j: 5, t: 1, n: -1 }, proud: { i: -2, o: -4, e: 0.74, m: 3, n: 0.5 }, shock: { i: -5, o: -4, e: 1.4, m: -1, j: 8, n: -0.6 }, worry: { i: -5, o: 1, e: 1.08, m: -3, n: -0.6 },
+    tired: { i: -1.4, o: 3, e: 0.46, m: -2, j: 4, n: -0.6 }, daze: { i: -3.6, o: 3, e: 0.44, m: -1, j: 3, n: -1 }, smirk: { i: -1, o: -3.6, e: 0.76, m: 3.4, w: 1, n: 0.6 }, focus: { i: 2.4, o: -1, e: 0.86, m: -0.8 }, strain: { i: 6, o: -2, e: 0.66, m: -3, j: 6, t: 1, n: -0.6 },
   };
   F.of = (k) => (k && F.K[k] ? { ...N, ...F.K[k] } : N);
   /* how somebody of your world feels today */

@@ -75,12 +75,26 @@
   }
   const HEAVY = { over: "over", leap: "over", thrust: "thrust", poke: "thrust", lunge: "thrust", rush: "thrust" };
   /* the painted face by the health bar tells how it is going */
-  function mug(f) { if (f.beast || !f.src) return; const q = f.hp / f.st.maxHp, n = q < 0.34 ? 2 : q < 0.67 ? 1 : 0; if (n === (f.mug || 0)) return; f.mug = n; const box = hud.querySelector(f === g.list[0] ? ".fc.me .por" : f === el.foe ? ".fc.foe .por" : ".x"); if (!box) return; const t = document.createElement("div"); t.innerHTML = GL.Portrait.img(f.src.id, "", { ...faceOf(f) }); if (t.firstElementChild) box.replaceWith(t.firstElementChild); }
-  const faceOf = (f) => ({ ...(GL.G.fighters[f.src.id] || f.src.id === "me" ? GL.Portrait.look(f.src.id) : GL.Style.face(f.src)), hurt: meta.blunt ? 0 : f.mug || 0, feel: f.mug > 1 ? "pain" : f.mug ? "angry" : "" });
+  function mug(f) { if (f.beast || !f.src) return; const q = f.hp / f.st.maxHp; f.mug = q < 0.34 ? 2 : q < 0.67 ? 1 : 0; }
+  /* it is a slow thing to paint, so a new one is only made while nobody is in the middle of a blow, and it is kept */
+  let mugT = 0;
+  function mugs(dt) {
+    if ((mugT -= dt) > 0 || !hud) return; mugT = 0.35; const calm = !g.list.some((f) => f.mv || f.state === "stagger" || f.state === "dodge") || phase !== "fight";
+    for (const [f, sel] of [[g.list[0], ".fc.me .por"], [el.foe, ".fc.foe .por"]]) {
+      if (!f || f.beast || !f.src || !f.mien) continue; const w = GL.Mien.word(f.mien); if (w !== f.wrd) { f.wrd = w; f.wrdT = T; } if (T - f.wrdT < 0.3 && w !== "pain") continue;
+      const L = faceOf(f), key = L.hurt + L.feel; if (key === f.shown) continue; if (!GL.Portrait.has(L) && (!calm || F.low > 1)) continue; f.shown = key; const box = hud.querySelector(sel); if (!box) continue; const t = document.createElement("div"); t.innerHTML = GL.Portrait.img(f.src.id, "", L); if (t.firstElementChild) box.replaceWith(t.firstElementChild); if (!calm) return;
+    }
+  }
+  const faceOf = (f) => ({ ...(GL.G.fighters[f.src.id] || f.src.id === "me" ? GL.Portrait.look(f.src.id) : GL.Style.face(f.src)), hurt: meta.blunt ? 0 : f.mug || 0, feel: f.wrd || (f.mug > 1 ? "worry" : "") });
 
   /* where on the body a blow lands: on the body as it stands, crouched or thrown back, not where a straight one would have been */
   const spot = (p, z) => { const k = z === "head" ? 68 : z === "legs" ? -22 : z === "arm" ? 40 : 30, sn = Math.sin(p.lean), cs = Math.cos(p.lean); return k < 0 ? [(p.hx + p.ffx) / 2, -(p.hy + k) * 0.62] : [p.hx + sn * k, -(p.hy - cs * k)]; };
+  /* who takes what how */
+  function heartOf(e) {
+    const F_ = GL.Mien.feel; switch (e.n) { case "hit": { const q = clamp((e.dmg / e.d.st.maxHp) * 5 + (e.crit ? 0.25 : 0), 0.08, 1); F_(e.d.mien, "hurt", q); F_(e.a.mien, "landed", q); break; } case "block": F_(e.a.mien, "blocked"); F_(e.d.mien, "saved"); break; case "parry": F_(e.a.mien, "parried"); F_(e.d.mien, "saved"); break; case "break": F_(e.d.mien, "stagger", 0.7); F_(e.a.mien, "landed", 0.3); break; case "floor": F_(e.c.mien, "floor"); break; case "taunt": F_((e.c.tgt || {}).mien, "taunted"); break; case "evade": F_(e.c.mien, "saved"); break; case "feint": if (e.fooled && e.c.tgt) F_(e.c.tgt.mien, "fooled"); break; case "blind": case "netted": F_((e.c || {}).mien, "stagger", 0.9); break; }
+  }
   function onEvent(e) {
+    heartOf(e);
     aside = !!human && E.alive(human) && g.list.length > 3 && APART.has(e.n) && e.a !== human && e.d !== human && e.c !== human; if (GL.Chat && !aside && phase === "fight" && ["hit", "parry", "block", "down"].includes(e.n)) GL.Chat.event(e, T); if (!aside) return react(e);
     const s = slow, p = punch, f = flash, L = FX.light; FX.light = () => {}; react(e); FX.light = L; slow = s; punch = p; flash = f; aside = false;
   }
@@ -144,11 +158,11 @@
     if (f.out) { f.sink = Math.min(1, (f.sink || 0) + fdt * 2.2); if (f.sink > 0.98) f.wet = 1; } const x = wx(at(f), f.z) + (f.out || 0) * 58 * (f.sink || 0), y = gy(f.z) + (f.sink || 0) ** 2 * 62, s = gs(f.z), t = T + f.uid; f.spec = f.spec || (f.beast ? null : { ...Rig.spec({ ...f.src, wood: meta.blunt }, f.team) });
     if (f.spec && meta.theme === "myth" && !f.myth) { f.myth = 1; f.spec.col = f.team ? "#30455a" : "#7b1f3a"; f.spec.col2 = "#f0d080"; f.spec.hq = Math.max(f.spec.hq, 4); }
     if (human && g.list.length > 3 && f !== human && !f.end && !f.out && (((x - cam.x) * cam.z) < -W / 2 - 240 || ((x - cam.x) * cam.z) > W / 2 + 240)) { trails.delete(f); return; } /* out of the picture */
-    const st = f.end || f.state, base = { st, t: f.end ? f.endT : f.t, time: t, moving: f.moving || (g.intro > 0 && f.come), walk: f.walk, back: f.vx * f.face < 0, dur: f.dur, flinch: f.flinch, why: f.why, react: f.re, cls: f.beast ? "" : f.st.cls, temper: f.mood_, quirk: f.quirk || 0, tilt: (f.tilt || 0) * f.face, fell: f.fell, ph: f.ph, pace: f.pace, wind: 1 - f.stam / f.st.maxSt, breath: f.br, drag: clamp((f.kx || 0) * f.face * 0.05, -18, 18) };
+    const st = f.end || f.state, base = { st, t: f.end ? f.endT : f.t, time: t, moving: f.moving || (g.intro > 0 && f.come), walk: f.walk, back: f.vx * f.face < 0, dur: f.dur, flinch: f.flinch, why: f.why, react: f.re, cls: f.beast ? "" : f.st.cls, temper: f.mood_, quirk: f.quirk || 0, tilt: (f.tilt || 0) * f.face, fell: f.fell, ph: f.ph, pace: f.pace, wind: 1 - f.stam / f.st.maxSt, breath: f.br, feel: f.mien ? "focus" : "", drag: clamp((f.kx || 0) * f.face * 0.05, -18, 18) };
     Wr.now = T; Wr.lite = GL.Fight.low; if (f.spec && f.spec.wr && !meta.blunt) Wr.hurt(f.spec.wr, 1 - f.hp / f.st.maxHp, fdt);
     const S = f.spec; let pose = null; if (!f.beast) { f.gk = lerp(f.gk || 0, f.guard ? 1 : 0, 0.35); if (f.mv) { base.mv = f.mv.n; base.w = f.mv.w; base.a = f.mv.a; base.r = f.mv.r; } pose = Rig.pose({ ...base, stance: S.stance, sty: S.sty, idle: T < 2.2 ? S.idle : 0, twin: S.twin, pole: S.pole, guard: f.gk > 0.05, guardK: f.gk, tired: f.stam < f.st.maxSt * 0.2 && f.state === "idle", seed: f.uid });
       /* leave the last pose instead of jumping out of it */
-      const id = st + (f.mv ? f.mv.n : ""); if (id !== f.pid) { if (f.pid !== undefined) { f.from = f.lp; f.bt = 0; } f.pid = id; f.bl = st === "attack" ? Math.min(0.07, f.mv ? f.mv.w * 0.4 : 0.07) : /stagger|floor|down|dead/.test(st) ? 0.05 : 0.12; } if (f.from) { f.bt += fdt; const q = f.bt / f.bl; if (q >= 1) f.from = null; else pose = Rig.blend(f.from, pose, U.ease(q)); } if (f.clutch && st === "down" && pose.finger) { /* one finger for the editor, one hand for the wound */ const q = f.press = lerp(f.press || 0, 1, 1 - Math.pow(0.02, fdt)); pose.hwx = lerp(pose.hwx, pose.hx + 17, q); pose.hwy = lerp(pose.hwy, pose.hy - 21 + Math.sin(T * 3) * 1.2, q); } f.lp = pose; heft(f, pose, fdt); }
+      const id = st + (f.mv ? f.mv.n : ""); if (id !== f.pid) { if (f.pid !== undefined) { f.from = f.lp; f.bt = 0; } f.pid = id; f.bl = st === "attack" ? Math.min(0.07, f.mv ? f.mv.w * 0.4 : 0.07) : /stagger|floor|down|dead/.test(st) ? 0.05 : 0.12; } if (f.from) { f.bt += fdt; const q = f.bt / f.bl; if (q >= 1) f.from = null; else pose = Rig.blend(f.from, pose, U.ease(q)); } if (f.clutch && st === "down" && pose.finger) { /* one finger for the editor, one hand for the wound */ const q = f.press = lerp(f.press || 0, 1, 1 - Math.pow(0.02, fdt)); pose.hwx = lerp(pose.hwx, pose.hx + 17, q); pose.hwy = lerp(pose.hwy, pose.hy - 21 + Math.sin(T * 3) * 1.2, q); } GL.Mien.pose(f.mien || face(f), pose); f.lp = pose; heft(f, pose, fdt); }
     if (f.out) { c.save(); c.beginPath(); c.rect(x - 200, y - 420, 400, 420 - 62 * f.sink ** 2 + 4 + Math.sin(T * 3) * 1.4); c.clip(); } if (f.out) void 0; else if (pose) FX.shadow(c, x, y, s, f.face, pose, S, f.y); else { c.fillStyle = "rgba(30,12,4,.36)"; c.beginPath(); c.ellipse(x + 6, y + 3, 62 * s, 10 * s, 0, 0, 7); c.fill(); }
     if (f === human) { c.strokeStyle = "rgba(255,214,120,.55)"; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y + 3, 40 * s, 10 * s, 0, 0, 7); c.stroke(); }
     /* thrown off the feet they leave the ground, land, and bounce once. Turning round takes a moment */
@@ -157,7 +171,7 @@
     const m0 = c.getTransform(), tr0 = hold > 0 && f.re && f.re.t < 0.05 ? (Math.floor(T * 60) % 2 ? 2.2 : -2.2) * f.re.pow : 0; c.save(); c.translate(x + tr0, y - (f.y + lift) * s); c.scale(s * fx, s);
     if (f.beast) { if (f.mv) { base.mv = f.mv.n; base.w = f.mv.w; base.a = f.mv.a; base.r = f.mv.r; } if (f.re) { const e = Math.exp(-f.re.t * 9) * f.re.pow; c.rotate(-0.16 * e); c.translate(-10 * e, 3 * e); } }
     if (f.beast) { Rig.beast(c, f.beast, base); if (f.cuts && GL.set.wear !== 0) { const dn = /down|dead/.test(st); c.save(); if (dn) { c.translate(0, -12); c.scale(1, 0.6); } for (const [i, [k, v, cx, cy]] of f.cuts.entries()) { c.save(); c.translate(24 - cx, -58 + cy); c.scale(0.9, 0.9); GL.Relief.put(c, GL.Gore.hide(k, i, 0.3 + v * 0.6)); c.restore(); } c.restore(); } c.restore(); spout(f, null, m0, s, fdt); return; }
-    const tip = Rig.draw(c, S, pose, { time: t, guard: f.guard, netOut: f.st.net && f.netCd > 0 });
+    const tip = Rig.draw(c, S, pose, { time: t, guard: f.guard, netOut: f.st.net && f.netCd > 0, mien: f.mien });
     if (f.out) { c.restore(); c.restore(); c.strokeStyle = "rgba(220,240,242,.7)"; c.lineWidth = 2; for (let i = 0; i < 2; i++) { const q = (T * 0.7 + i * 0.5) % 1; c.globalAlpha = 1 - q; c.beginPath(); c.ellipse(x, y - 62 * f.sink ** 2 + 4, 26 + q * 50, 5 + q * 9, 0, 0, 7); c.stroke(); } c.globalAlpha = 1; return; }
     if (f.state === "netted") { c.strokeStyle = "rgba(226,206,150,.9)"; c.lineWidth = 1.3; c.beginPath(); for (let i = -4; i <= 4; i++) { c.moveTo(i * 10 - 6, -132 + Math.abs(i) * 7); c.quadraticCurveTo(i * 15, -70, i * 13, -4); } for (let j = 0; j < 7; j++) { c.moveTo(-34 - j * 3, -116 + j * 17); c.quadraticCurveTo(4, -100 + j * 18, 40 + j * 3, -116 + j * 17); } c.stroke(); }
     if (f.bleedT > 0 && R() < fdt * 6) FX.bleed(at(f) + (R() - 0.5) * 14, f.z + 1, 90 * s);
@@ -173,6 +187,9 @@
     if (human && f === human.tgt && f.state === "attack" && (f.mv.hv || (f.sp && f.mv.w > 0.24)) && f.t < f.mv.w) { c.fillStyle = "rgba(255,90,50," + (0.5 + 0.5 * Math.sin(T * 30)) + ")"; c.font = "800 34px Cinzel,serif"; c.textAlign = "center"; c.fillText("!", x, y - 200 * s); }
   }
   /* a weapon has a will of its own: the hand leads, the weight comes after, swings past and settles. Clubs argue the longest */
+  /* a mood of their own for everybody who has a head: made at the first look, moved once a frame by what the engine says is going on */
+  function face(f) { return (f.mien = GL.Mien.make(f.src && f.src.traits, f.uid)); }
+  function moods(dt) { for (const f of g.list) { if (f.beast) continue; const m = f.mien || face(f), o = f.tgt || g.list.find((x) => x.team !== f.team) || f, st = f.end || f.state, v = f.mv; GL.Mien.tick(m, dt, { st, hp: f.hp / f.st.maxHp, foe: o.hp / o.st.maxHp, stam: f.stam / f.st.maxSt, guard: f.guard, wind: st === "attack" && v && v.hv && f.t < v.w, hit: st === "attack" && v && f.t > v.w * 0.75 && f.t < v.w + v.a + 0.1, breath: f.br, low: o.state === "floor" || o.state === "down", shut: f.spec && f.spec.shut }); } }
   function heft(f, p, dt) {
     const m = GL.Body.feel(f).m, hot = f.state === "attack" && f.mv && f.t > f.mv.w * 0.7 && f.t < f.mv.w + f.mv.a, k = hot ? 1500 : 420 - m * 260, d = hot ? 60 : 17 - m * 7, top = f.st.mv === "pole" ? 0.16 : 0.5;
     if (f.wa === undefined || dt > 0.045 || hold > 0) { f.wa = p.aw; f.wv = 0; return; } for (let i = 0; i < 2; i++) { f.wv += ((p.aw - f.wa) * k - f.wv * d) * (dt / 2); f.wa += f.wv * (dt / 2); }
@@ -302,7 +319,7 @@
       /* heavy swings and lunges drag the sand along */
       if (f.state === "attack" && f.mv && f.mv.hv && f.t > f.mv.w && f.swept !== f.mv) { f.swept = f.mv; FX.dust(at(f) + f.face * 30, f.z, 3, { d: f.face * 0.7, k: 0.9 }); } if ((f.y || 0) > 6) f.air = 1; else if (f.air) { f.air = 0; FX.quake(at(f), f.z, 0.8); shake(0.2, 0, 1); }
       if (f.end) f.endT += dt; if (!fz) gait(f, dt * k); const sn = f.beast ? Math.floor(f.walk / 60) : Math.floor(f.ph / Math.PI + 0.5); if (f.moving && E.alive(f) && sn !== f.lastStep) { f.lastStep = sn; const hw = f.beast || f.st.weight > 13; FX.step_(at(f), f.z + (f.lastStep % 2 ? 3 : -3), f); if (R() < (hw ? 0.9 : 0.55)) FX.dust(at(f) - f.face * 8, f.z, 1, { k: hw ? 0.85 : 0.65, s: 20 }); if (f.spec && f.spec.wr) f.spec.wr.dust = Math.min(1, f.spec.wr.dust + 0.0035); GL.Audio.play(g.ring ? "plank" : /rain|mud/.test(meta.wet || "") ? "wetstep" : f.beast || f.st.weight < 12 ? "sandstep" : f.st.weight > 21 ? "ironstep" : "jingle", clamp(((at(f) - cam.x) * cam.z) / (W / 2), -0.8, 0.8)); } });
-    enter(dt); manner(dt); drama();
+    if (!fz) moods(dt * k); mugs(dt); enter(dt); manner(dt); drama();
     if (human) { const q = human.hp / human.st.maxHp, z = el.foe ? el.foe.hp / el.foe.st.maxHp : 1; GL.Audio.heat(clamp(1.1 - Math.min(q, z) * 1.3, 0, 1)); }
     feel(); camera(dt); draw(dt); updHud(); tutorial();
   }
