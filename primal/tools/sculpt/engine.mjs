@@ -1,0 +1,94 @@
+/* PRIMAL · tools/sculpt/engine.mjs · offline sculpting: smooth volumes in, detailed skinned surfaces out.
+   Everything is modelled on the left half (x >= 0) and mirrored. Units are metres. */
+import { prim, primDist } from "../../js/view/sdf.js";
+void prim;
+export const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), lerp = (a, b, t) => a + (b - a) * t, smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const cr = (a, b, c, d, t) => { const m1 = (c - a) / 2, m2 = (d - b) / 2, t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * b + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * c + (t3 - t2) * m2; };
+/** Smooth curve through rows of numbers, resampled to n steps per span. */
+export function spline(P, n = 8) { const o = [], L = P.length; for (let i = 0; i < L - 1; i++) for (let s = 0; s < n; s++) { const t = s / n, a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(L - 1, i + 2)]; o.push(b.map((_, k) => cr(a[k], b[k], c[k], d[k], t))); } o.push(P[L - 1].slice()); return o; }
+
+export class Sculpt {
+  constructor() { this.L = []; }
+  add(dist, lo, hi, k, op = 0) { this.L.push({ dist, lo, hi, k, op }); return this; }
+  /** Ellipsoid. o.rot = [rx, ry, rz] radians, applied x then y then z. op 1 cuts. */
+  ball(c, r, o = {}) {
+    if (typeof r === "number") r = [r, r, r]; const [rx, ry, rz] = r, [ax, ay, az] = o.rot || [0, 0, 0], ca = Math.cos(ax), sa = Math.sin(ax), cb = Math.cos(ay), sb = Math.sin(ay), cc = Math.cos(az), sc = Math.sin(az), m = Math.max(rx, ry, rz), mn = Math.min(rx, ry, rz);
+    // rows of the inverse (transpose) rotation
+    const R = [cc * cb, sc * cb, -sb, cc * sb * sa - sc * ca, sc * sb * sa + cc * ca, cb * sa, cc * sb * ca + sc * sa, sc * sb * ca - cc * sa, cb * ca];
+    const f = (x, y, z) => { x -= c[0]; y -= c[1]; z -= c[2]; const X = (R[0] * x + R[1] * y + R[2] * z) / rx, Y = (R[3] * x + R[4] * y + R[5] * z) / ry, Z = (R[6] * x + R[7] * y + R[8] * z) / rz, l = Math.sqrt(X * X + Y * Y + Z * Z); if (l < 1e-5) return -mn; const g = Math.sqrt((X * X) / (rx * rx) + (Y * Y) / (ry * ry) + (Z * Z) / (rz * rz)); return ((l - 1) * l) / g; };
+    return this.add(f, c.map((v) => v - m), c.map((v) => v + m), o.k ?? mn * 0.5, o.op || 0);
+  }
+  /** Chain of round cones along a smooth curve: pts [x,y,z,r]. o.flat squashes across the direction o.nrm (default x). */
+  limb(pts, o = {}) {
+    const Q = o.raw ? pts : spline(pts, o.n || 6), N = Q.length - 1, A = new Float64Array(N * 9); for (let i = 0; i < N; i++) { const a = Q[i], b = Q[i + 1], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; A.set([a[0], a[1], a[2], d[0], d[1], d[2], 1 / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2 || 1e-9), a[3], b[3] - a[3]], i * 9); }
+    const fl = o.flat || 1, nn = o.nrm || [1, 0, 0], q = 1 / fl - 1, c0 = Q[N >> 1]; // stretch space along nrm about the middle of the curve
+    const st = (x, y, z) => { const e = ((x - c0[0]) * nn[0] + (y - c0[1]) * nn[1] + (z - c0[2]) * nn[2]) * q; return [x + e * nn[0], y + e * nn[1], z + e * nn[2]]; }; if (fl !== 1) for (let i = 0; i < N; i++) { const a = st(Q[i][0], Q[i][1], Q[i][2]), b = st(Q[i + 1][0], Q[i + 1][1], Q[i + 1][2]), d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; A.set([...a, ...d, 1 / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2 || 1e-9)], i * 9); }
+    const f = (x, y, z) => { if (fl !== 1) { const e = ((x - c0[0]) * nn[0] + (y - c0[1]) * nn[1] + (z - c0[2]) * nn[2]) * q; x += e * nn[0]; y += e * nn[1]; z += e * nn[2]; } let m = 1e9; for (let i = 0, k = 0; i < N; i++, k += 9) { const px = x - A[k], py = y - A[k + 1], pz = z - A[k + 2]; let t = (px * A[k + 3] + py * A[k + 4] + pz * A[k + 5]) * A[k + 6]; t = t < 0 ? 0 : t > 1 ? 1 : t; const ex = px - A[k + 3] * t, ey = py - A[k + 4] * t, ez = pz - A[k + 5] * t, d = Math.sqrt(ex * ex + ey * ey + ez * ez) - A[k + 7] - A[k + 8] * t; if (d < m) m = d; } return m * (fl < 1 ? fl * 0.5 + 0.5 : 1); };
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; let rm = 0; for (const p of Q) { rm = Math.max(rm, p[3]); for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p[i] - p[3]); hi[i] = Math.max(hi[i], p[i] + p[3]); } } return this.add(f, lo, hi, o.k ?? rm * 0.4, o.op || 0);
+  }
+  /** Lofted body along a curve in the middle plane: rows [z, y, up, down, halfWidth, squareness 2..4]. */
+  loft(rows, o = {}) {
+    const Q = spline(rows.map((r) => [r[0], r[1], r[2], r[3], r[4], r[5] ?? 2]), o.n || 8), N = Q.length, X = o.x || 0, T = []; for (let i = 0; i < N; i++) { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(N - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; T.push([(b[0] - a[0]) / l, (b[1] - a[1]) / l]); }
+    const DD = new Float64Array(N), TT = new Float64Array(N), ev = (i, t, ba, x, y, z) => { const a = Q[i], b = Q[i + 1], tz = lerp(T[i][0], T[i + 1][0], t), ty = lerp(T[i][1], T[i + 1][1], t), n = (y - lerp(a[1], b[1], t)) * tz - (z - lerp(a[0], b[0], t)) * ty, r = n > 0 ? lerp(a[2], b[2], t) : lerp(a[3], b[3], t), w = Math.max(1e-4, lerp(a[4], b[4], t)), e = lerp(a[5], b[5], t), u = Math.abs((x - X) / w), v = Math.abs(n / Math.max(1e-4, r)), ra = Math.min(w, r) * (o.cap ?? 0.8), s = ba / Math.max(1e-4, ra), q = Math.pow(Math.pow(u, e) + Math.pow(v, e) + Math.pow(s, e), 1 / e); if (q < 1e-4) return -Math.min(w, r); const gu = Math.pow(u / q, e - 1) / w, gv = Math.pow(v / q, e - 1) / Math.max(1e-4, r), gs = Math.pow(s / q, e - 1) / Math.max(1e-4, ra); return (q - 1) / Math.sqrt(gu * gu + gv * gv + gs * gs); };
+    const f = (x, y, z) => { let bi = 0, bd = 1e9; for (let i = 0; i < N - 1; i++) { const a = Q[i], b = Q[i + 1], dz = b[0] - a[0], dy = b[1] - a[1]; let t = ((z - a[0]) * dz + (y - a[1]) * dy) / (dz * dz + dy * dy || 1e-9); TT[i] = t; t = t < 0 ? 0 : t > 1 ? 1 : t; const ez = z - a[0] - dz * t, ey = y - a[1] - dy * t; if ((DD[i] = ez * ez + ey * ey) < bd) { bd = DD[i]; bi = i; } }
+      const i = bi, tr = TT[i], t = tr < 0 ? 0 : tr > 1 ? 1 : tr, L = Math.hypot(Q[i + 1][0] - Q[i][0], Q[i + 1][1] - Q[i][1]); return ev(i, t, i === 0 && tr < 0 ? -tr * L : i === N - 2 && tr > 1 ? (tr - 1) * L : 0, x, y, z); };
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const r of Q) { const m = Math.max(r[2], r[3]); lo[0] = Math.min(lo[0], X - r[4]); hi[0] = Math.max(hi[0], X + r[4]); lo[1] = Math.min(lo[1], r[1] - m); hi[1] = Math.max(hi[1], r[1] + m); lo[2] = Math.min(lo[2], r[0] - m); hi[2] = Math.max(hi[2], r[0] + m); } return this.add(f, lo, hi, o.k ?? 0, o.op || 0);
+  }
+  /** Whole body from tail to skull as a soft sum of many oval sections: bends as much as it likes without a crease. */
+  flesh(rows) {
+    const Q = spline(rows, 10), N = Q.length, L = []; let acc = 0; for (let i = 0; i < N; i++) { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(N - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, q = Q[i], r = Math.max(1e-3, Math.min(q[2], q[3], q[4])), h = i ? Math.hypot(q[0] - Q[i - 1][0], q[1] - Q[i - 1][1]) : 0; acc += h; if (i && i < N - 1 && acc < r * 0.09) continue; const k = r * 0.16, ax = Math.max(acc * 1.6, r * 0.5); L.push({ z: q[0], y: q[1], tz: (b[0] - a[0]) / l, ty: (b[1] - a[1]) / l, u: Math.max(1e-3, q[2]), d: Math.max(1e-3, q[3]), w: Math.max(1e-3, q[4]), ax, k, m: Math.max(q[2], q[3], q[4], ax), g: Math.log(Math.max(0.02, (acc || r * 0.09) / Math.sqrt(6.28 * k * ax * ax / r))) }); acc = 0; }
+    const M = L.length, D = new Float64Array(M), f = (x, y, z) => { let best = 1e9, kk = 1; for (let i = 0; i < M; i++) { const s = L[i], dz = z - s.z, dy = y - s.y; if (Math.sqrt(x * x + dy * dy + dz * dz) - s.m > best + s.k * 9) { D[i] = 1e9; continue; } const a = (dz * s.tz + dy * s.ty) / s.ax, nn = dy * s.tz - dz * s.ty, r = nn > 0 ? s.u : s.d, n = nn / r, u = x / s.w, q = Math.sqrt(a * a + n * n + u * u), g = Math.sqrt((a / s.ax) ** 2 + (n / r) ** 2 + (u / s.w) ** 2); const v = q < 1e-3 ? -Math.min(r, s.w, s.ax) : (q * (q - 1)) / g; D[i] = v; if (v < best) { best = v; kk = s.k; } } let sum = 0; for (let i = 0; i < M; i++) if (D[i] < best + kk * 9) sum += Math.exp((best - D[i]) / kk + L[i].g); return best - kk * Math.log(Math.max(1e-6, sum)); };
+    const lo = [0, 1e9, 1e9], hi = [0, -1e9, -1e9]; for (const s of L) { hi[0] = Math.max(hi[0], s.w); lo[1] = Math.min(lo[1], s.y - s.m); hi[1] = Math.max(hi[1], s.y + s.m); lo[2] = Math.min(lo[2], s.z - s.m); hi[2] = Math.max(hi[2], s.z + s.m); } lo[0] = -hi[0]; const e = hi[0] * 0.15; for (let c = 0; c < 3; c++) { lo[c] -= e; hi[c] += e; } return this.add(f, lo, hi, 0, 0);
+  }
+  /** Free push or pull of the surface: fn(d,x,y,z) -> d inside a box. */
+  warp(lo, hi, fn) { this.L.push({ warp: fn, lo, hi, k: 0, op: 2 }); return this; }
+}
+export const smin = (a, b, k) => { if (k <= 0) return a < b ? a : b; const h = k - Math.abs(a - b); return h > 0 ? (a < b ? a : b) - (h * h) / k * 0.25 : a < b ? a : b; };
+
+/** One light blur that takes out faceting without losing form. */
+function soften(F, nx, ny, nz, amt) { for (const st of [1, nx, nx * ny]) { const G = F.slice(); for (let o = st; o < F.length - st; o++) { const v = G[o], a = G[o - st], b = G[o + st]; if (a < 900 && b < 900 && v < 900) F[o] = v + ((a + b) * 0.5 - v) * amt; } } }
+/** Fill a mirrored distance grid. */
+export function grid(sc, cell, floor = null, blur = 0.45) {
+  const lo = [0, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of sc.L) if (!p.op) for (let i = 0; i < 3; i++) { if (i) lo[i] = Math.min(lo[i], p.lo[i] - p.k * 0.3); hi[i] = Math.max(hi[i], p.hi[i] + p.k * 0.3); }
+  const pad = cell * 4, hx = Math.ceil((hi[0] + pad) / cell), org = [-hx * cell, lo[1] - pad, lo[2] - pad], nx = hx * 2 + 1, ny = Math.ceil((hi[1] - lo[1] + 2 * pad) / cell) + 1, nz = Math.ceil((hi[2] - lo[2] + 2 * pad) / cell) + 1, sxy = nx * ny, F = new Float32Array(sxy * nz).fill(1e3);
+  for (const p of sc.L) { const e = p.k + cell * 3, a = [0, 1, 2].map((i) => Math.max(i ? 0 : hx, Math.floor((p.lo[i] - e - org[i]) / cell))), b = [0, 1, 2].map((i) => Math.min([nx, ny, nz][i] - 1, Math.ceil((p.hi[i] + e - org[i]) / cell)));
+    for (let k = a[2]; k <= b[2]; k++) for (let j = a[1]; j <= b[1]; j++) { let o = k * sxy + j * nx + a[0]; const y = org[1] + j * cell, z = org[2] + k * cell; for (let i = a[0]; i <= b[0]; i++, o++) { const v = F[o]; if (p.op && v > cell * 4 + p.k) continue; const x = org[0] + i * cell; if (p.op === 2) { F[o] = p.warp(v, x, y, z); continue; } const d = p.dist(x, y, z); F[o] = p.op ? -smin(-v, d, p.k) : smin(v, d, p.k); } } }
+  soften(F, nx, ny, nz, blur);
+  if (floor !== null) for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) { const y = org[1] + j * cell; if (y > floor + cell * 6) break; let o = k * sxy + j * nx + hx; for (let i = hx; i < nx; i++, o++) if (F[o] < 1) F[o] = -smin(-F[o], -(floor - y), cell * 2.2); }
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) { const o = k * sxy + j * nx; for (let i = 0; i < hx; i++) F[o + i] = F[o + nx - 1 - i]; }
+  return { F, nx, ny, nz, sxy, org, cell, at(x, y, z) { const u = clamp((x - org[0]) / cell, 0, nx - 1.001), v = clamp((y - org[1]) / cell, 0, ny - 1.001), w = clamp((z - org[2]) / cell, 0, nz - 1.001), i = u | 0, j = v | 0, k = w | 0, a = u - i, b = v - j, c = w - k, o = k * sxy + j * nx + i; const l = (p, q, t) => p + (q - p) * t; return l(l(l(F[o], F[o + 1], a), l(F[o + nx], F[o + nx + 1], a), b), l(l(F[o + sxy], F[o + sxy + 1], a), l(F[o + sxy + nx], F[o + sxy + nx + 1], a), b), c); } };
+}
+class Grow { constructor(T, n = 1 << 18) { this.T = T; this.a = new T(n); this.n = 0; } push3(x, y, z) { if (this.n + 3 > this.a.length) { const b = new this.T(this.a.length * 2); b.set(this.a); this.a = b; } this.a[this.n++] = x; this.a[this.n++] = y; this.a[this.n++] = z; } get() { return this.a.slice(0, this.n); } }
+/** Surface nets over the whole grid. */
+export function nets(g) {
+  const { F, nx, ny, nz, sxy, org, cell } = g, vid = new Int32Array(F.length).fill(-1), P = new Grow(Float32Array), I = new Grow(Uint32Array), co = [0, 1, nx, nx + 1, sxy, sxy + 1, sxy + nx, sxy + nx + 1], ed = [0, 1, 0, 2, 0, 4, 1, 3, 1, 5, 2, 3, 2, 6, 3, 7, 4, 5, 4, 6, 5, 7, 6, 7];
+  for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0, o = k * sxy + j * nx; i < nx - 1; i++, o++) { let m = 0; for (let c = 0; c < 8; c++) if (F[o + co[c]] < 0) m |= 1 << c; if (m === 0 || m === 255) continue; let X = 0, Y = 0, Z = 0, n = 0; for (let e = 0; e < 24; e += 2) { const a = ed[e], b = ed[e + 1]; if (((m >> a) & 1) === ((m >> b) & 1)) continue; const fa = F[o + co[a]], fb = F[o + co[b]], t = fa / (fa - fb); X += (a & 1) + ((b & 1) - (a & 1)) * t; Y += ((a >> 1) & 1) + (((b >> 1) & 1) - ((a >> 1) & 1)) * t; Z += (a >> 2) + ((b >> 2) - (a >> 2)) * t; n++; } vid[o] = P.n / 3; P.push3(org[0] + (i + X / n) * cell, org[1] + (j + Y / n) * cell, org[2] + (k + Z / n) * cell); }
+  const q = (a, b, c, d, f) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (f) { I.push3(a, b, c); I.push3(a, c, d); } else { I.push3(a, c, b); I.push3(a, d, c); } };
+  for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1, o = k * sxy + j * nx + 1; i < nx - 1; i++, o++) { const a = F[o] < 0; if (a !== F[o + 1] < 0) q(vid[o - nx - sxy], vid[o - sxy], vid[o], vid[o - nx], a); if (a !== F[o + nx] < 0) q(vid[o - 1 - sxy], vid[o - 1], vid[o], vid[o - sxy], a); if (a !== F[o + sxy] < 0) q(vid[o - 1 - nx], vid[o - nx], vid[o], vid[o - 1], a); }
+  const p = P.get(), idx = I.get(), N = new Float32Array(p.length), h = cell * 1.1; for (let v = 0; v < p.length; v += 3) { const x = p[v], y = p[v + 1], z = p[v + 2], a = g.at(x + h, y, z) - g.at(x - h, y, z), b = g.at(x, y + h, z) - g.at(x, y - h, z), c = g.at(x, y, z + h) - g.at(x, y, z - h), l = Math.hypot(a, b, c) || 1; N[v] = a / l; N[v + 1] = b / l; N[v + 2] = c / l; }
+  return { p, n: N, idx };
+}
+/** Drop islands smaller than a share of the mesh (specks left by cuts). */
+export function mainParts(m, share = 0.02) { const nv = m.p.length / 3, par = new Int32Array(nv).map((_, i) => i), f = (i) => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; }; for (let i = 0; i < m.idx.length; i += 3) { const a = f(m.idx[i]); par[f(m.idx[i + 1])] = a; par[f(m.idx[i + 2])] = a; } const c = new Map(); for (let i = 0; i < nv; i++) { const r = f(i); c.set(r, (c.get(r) || 0) + 1); } const ok = new Set([...c].filter((q) => q[1] > nv * share).map((q) => q[0])), I = []; for (let i = 0; i < m.idx.length; i += 3) if (ok.has(f(m.idx[i]))) I.push(m.idx[i], m.idx[i + 1], m.idx[i + 2]); m.idx = Uint32Array.from(I); return m; }
+/** Reduce to about n triangles, spending them where w(x,y,z) is high. */
+export function reduce(S, m, n, w) {
+  const nv = m.p.length / 3, A = new Float32Array(nv * 3); for (let i = 0; i < nv; i++) { const k = w(m.p[i * 3], m.p[i * 3 + 1], m.p[i * 3 + 2]); for (let j = 0; j < 3; j++) A[i * 3 + j] = m.n[i * 3 + j] * k; }
+  const [I] = S.simplifyWithAttributes(m.idx, m.p, 3, A, 3, [0.5, 0.5, 0.5], null, Math.min(Math.round(n) * 3, m.idx.length), 1, []), map = new Int32Array(nv).fill(-1), P = [], N = []; const idx = Uint32Array.from(I, (v) => { if (map[v] < 0) { map[v] = P.length / 3; P.push(m.p[v * 3], m.p[v * 3 + 1], m.p[v * 3 + 2]); N.push(m.n[v * 3], m.n[v * 3 + 1], m.n[v * 3 + 2]); } return map[v]; });
+  return { p: Float32Array.from(P), n: Float32Array.from(N), idx };
+}
+/** Baked shade: [occlusion, cavity] per vertex. gs = grids that block light. */
+export function shade(m, gs, size) {
+  const g0 = gs[0], st = Math.max(2, Math.round((size * 0.012) / g0.cell)), cell = g0.cell * st, occ = gs.map((g) => { const nx = Math.ceil(g.nx / st) + 1, ny = Math.ceil(g.ny / st) + 1, nz = Math.ceil(g.nz / st) + 1, O = new Uint8Array(nx * ny * nz); for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = Math.min(g.nx - 1, i * st), b = Math.min(g.ny - 1, j * st), c = Math.min(g.nz - 1, k * st); O[(k * ny + j) * nx + i] = g.F[c * g.sxy + b * g.nx + a] < 0 ? 1 : 0; } return { O, nx, ny, nz, org: g.org }; });
+  const hit = (x, y, z) => { for (const o of occ) { const i = Math.round((x - o.org[0]) / cell), j = Math.round((y - o.org[1]) / cell), k = Math.round((z - o.org[2]) / cell); if (i >= 0 && j >= 0 && k >= 0 && i < o.nx && j < o.ny && k < o.nz && o.O[(k * o.ny + j) * o.nx + i]) return true; } return false; };
+  const D = [], ND = 56; for (let i = 0; i < ND; i++) { const z = 1 - (2 * (i + 0.5)) / ND, r = Math.sqrt(1 - z * z), a = i * 2.399963; D.push([Math.cos(a) * r, z, Math.sin(a) * r]); }
+  const nv = m.p.length / 3, out = new Float32Array(nv * 2), R = size * 0.55, steps = 22; for (let v = 0; v < nv; v++) { const x = m.p[v * 3], y = m.p[v * 3 + 1], z = m.p[v * 3 + 2], a = m.n[v * 3], b = m.n[v * 3 + 1], c = m.n[v * 3 + 2], ox = x + a * cell * 1.3, oy = y + b * cell * 1.3, oz = z + c * cell * 1.3; let s = 0, t = 0; for (const d of D) { const q = d[0] * a + d[1] * b + d[2] * c; if (q <= 0.05) continue; t += q; let l = 1; for (let i = 1; i <= steps; i++) { const e = cell * 0.7 + R * Math.pow(i / steps, 1.7); if (hit(ox + d[0] * e, oy + d[1] * e, oz + d[2] * e)) { l = Math.min(1, (e / R) * 1.1); break; } } s += q * l; } out[v * 2] = t ? s / t : 1;
+    let cv = 0; const g = gs[m.src || 0]; for (const h of [size * 0.006, size * 0.014]) cv += (g.at(x + a * h, y + b * h, z + c * h) + g.at(x - a * h, y - b * h, z - c * h)) * 0 + curv(g, x, y, z, a, b, c, Math.max(h, g.cell * 1.5)); out[v * 2 + 1] = clamp(0.5 + cv * 0.9); }
+  return out;
+}
+function curv(g, x, y, z, a, b, c, h) { let ux = b, uy = -a, uz = 0, l = Math.hypot(ux, uy); if (l < 0.2) { ux = 0; uy = c; uz = -b; l = Math.hypot(uy, uz); } ux /= l; uy /= l; uz /= l; const vx = b * uz - c * uy, vy = c * ux - a * uz, vz = a * uy - b * ux; const cl = (d) => clamp(d, -h, h); return (cl(g.at(x + ux * h, y + uy * h, z + uz * h)) + cl(g.at(x - ux * h, y - uy * h, z - uz * h)) + cl(g.at(x + vx * h, y + vy * h, z + vz * h)) + cl(g.at(x - vx * h, y - vy * h, z - vz * h))) / (4 * h); }
+/** Bone weights from the coarse volumes, soft round the joints: [index x4, weight x4]. */
+export function weights(m, prims, bi, soft) {
+  const nb = Object.keys(bi).length, D = new Float32Array(nb), live = prims.filter((p) => !p.op && p.w > 0).map((p) => [p, bi[p.bone]]), nv = m.p.length / 3, SI = new Uint8Array(nv * 4), SW = new Float32Array(nv * 4);
+  for (let v = 0; v < nv; v++) { const x = m.p[v * 3], y = m.p[v * 3 + 1], z = m.p[v * 3 + 2]; D.fill(1e9); let mn = 1e9; for (const [p, b] of live) { if (p.side && p.side * x < -soft * 0.5) continue; const q = primDist(p, x, y, z); if (q < D[b]) D[b] = q; if (q < mn) mn = q; } const c = []; for (let b = 0; b < nb; b++) if (D[b] < mn + soft * 6) c.push([Math.exp(-(D[b] - mn) / soft), b]); c.sort((a, b) => b[0] - a[0]); c.length = Math.min(4, c.length); let t = 0; for (const q of c) t += q[0]; for (let i = 0; i < c.length; i++) { SI[v * 4 + i] = c[i][1]; SW[v * 4 + i] = c[i][0] / t; } }
+  return { SI, SW };
+}

@@ -5,6 +5,7 @@ import { Sim, VERSION } from "./sim/sim.js";
 import { Stage } from "./view/stage.js";
 import { loadTextures } from "./view/textures.js";
 import { loadPeople } from "./view/people.js";
+import { loadBeasts } from "./view/beasts.js";
 import { Snaps } from "./view/snaps.js";
 import { makePerson, makeDino } from "./view/actors.js";
 import { Control, Rig } from "./game/control.js";
@@ -29,7 +30,7 @@ class App {
   async boot() {
     const M = this.menu, nap = () => new Promise((r) => (document.hidden ? setTimeout(r, 0) : requestAnimationFrame(() => setTimeout(r, 0)))); M.load("Finding the island", 0.02); await nap();
     try {
-      this.world = new World(7, (t, k) => M.load(t, 0.02 + (k || 0) * 0.2)); await nap(); this.scatter = new Scatter(this.world); M.load("Calling the herds", 0.24); await nap(); this.sim = this.demoSim(); M.load("Gathering leaves and stone", 0.26); await loadPeople(); await loadTextures((k) => M.load("Gathering leaves and stone", 0.26 + k * 0.04)); this.stage = new Stage($("#view"), this.set.quality); this.gfx = this.stage.gfx; this.gfx.targetFps = this.set.fps; this.gfx.dyn = this.set.dyn; this.spotMenu(); for (const [t, k] of this.stage.load(this.sim)) { M.load(t, k); await nap(); }
+      this.world = new World(7, (t, k) => M.load(t, 0.02 + (k || 0) * 0.2)); await nap(); this.scatter = new Scatter(this.world); M.load("Calling the herds", 0.24); await nap(); this.sim = this.demoSim(); M.load("Gathering leaves and stone", 0.26); await loadPeople(); await loadTextures((k) => M.load("Gathering leaves and stone", 0.26 + k * 0.03)); await loadBeasts((k) => M.load("Waking the herds", 0.29 + k * 0.01)); this.stage = new Stage($("#view"), this.set.quality); this.gfx = this.stage.gfx; this.gfx.targetFps = this.set.fps; this.gfx.dyn = this.set.dyn; this.spotMenu(); for (const [t, k] of this.stage.load(this.sim)) { M.load(t, k); await nap(); }
     } catch (e) { console.error(e); this.fail(e); return; }
     this.snaps = new Snaps(this.gfx, this.stage); this.ctl = new Control($("#game"), this.set); this.rig = new Rig(this.gfx, this.ctl); this.hud = new Hud($("#hud"), this); this.panels = new Panels($("#panel"), this); this.bindCtl(); this.gfx.r.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (this.state === "play") this.save(); $("#lost").hidden = false; });
     addEventListener("visibilitychange", () => { if (document.hidden && this.state === "play") { this.save(); if (!this.panels.cur && !this.busy) this.open("menu"); } }); addEventListener("pagehide", () => this.state === "play" && this.save()); this.toTitle(true, true); this.last = performance.now(); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop); window.primal = this;

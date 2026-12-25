@@ -2,10 +2,10 @@
    Bodies for whoever is near. Keeps a limited cast on stage (nearest and most visible first), picks their detail,
    and translates what they are doing in the simulation into movement. */
 import * as THREE from "three";
-import { dinoGeometry } from "./dinobody.js";
+import { beast, coat } from "./beasts.js";
 import { makeHuman } from "./humanbody.js";
 import { DinoAnim, HumanAnim } from "./anim.js";
-import { skinMaterial } from "./skin.js";
+import { hideMaterial } from "./hide.js";
 import { skeleton } from "./sdf.js";
 import { itemGeometry, LONG } from "./props.js";
 import { SPECIES } from "../data/species.js";
@@ -19,17 +19,20 @@ const lookSig = (p) => { const l = p.look; return [p.sex, l.build, l.face, l.ski
 
 /** One animal on stage. */
 export function makeDino(d) {
-  const S = d.S || SPECIES[d.sp], G = dinoGeometry(d.sp), P = S.pals[(d.pal || 0) % S.pals.length], sk = skeleton(G.bones), jit = (c, k) => { const q = new THREE.Color(c), h = {}; q.getHSL(h); q.setHSL((h.h + k * 0.016 + 1) % 1, clamp(h.s * (1 + k * 0.12)), clamp(h.l * (1 + k * 0.13))); return q.getHex(); }, r = (((d.id || 1) * 0.618) % 1) * 2 - 1, v = d.vary ?? 1;
-  const mat = skinMaterial({ a: jit(P.a, r * v), b: jit(P.b, -r * v * 0.6), c: P.c, d: d.sex ? P.d : jit(P.d, -0.6), pat: d.pat ?? S.pat, h: S.hip, scale: 2.2 / Math.pow(S.hip, 0.7), seed: (d.id || 0) % 17, fur: G.spec.d.fur?.strand || 0, iris: S.iris, slit: S.fur ? 0 : 1 });
-  const m = new THREE.SkinnedMesh(G.hi, mat); m.add(sk.arr[0]); m.bind(sk.sk, new THREE.Matrix4()); m.bindMode = "attached"; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.rig = sk; m.spec = G.spec; const g = new THREE.Group(); g.add(m); g.mesh = m; g.mat = mat; g.geo = G; g.anim = new DinoAnim(G.spec, sk, d.sp); g.lod = 0; g.dino = true; g.setLod = (l) => { if (g.lod !== l) { g.lod = l; m.geometry = l ? G.lo : G.hi; } }; return g;
+  const S = d.S || SPECIES[d.sp], G = beast(d.sp), P = S.pals[(d.pal || 0) % S.pals.length], sk = skeleton(G.bones), jit = (c, k) => { const q = new THREE.Color(c), h = {}; q.getHSL(h); q.setHSL((h.h + k * 0.016 + 1) % 1, clamp(h.s * (1 + k * 0.12)), clamp(h.l * (1 + k * 0.13))); return q.getHex(); }, r = (((d.id || 1) * 0.618) % 1) * 2 - 1, v = d.vary ?? 1, F = G.spec.d.fur;
+  const mat = hideMaterial({ a: jit(P.a, r * v), b: jit(P.b, -r * v * 0.6), c: P.c, d: d.sex ? P.d : jit(P.d, -0.6), pat: d.pat ?? S.pat, h: S.hip, scale: 1.35 / Math.pow(S.hip, 0.74), seed: (d.id || 0) % 17, fur: F?.strand || 0, len: G.fur?.userData.len, iris: S.iris, slit: S.fur ? 0 : 1, eye: G.eye || 0.36 });
+  const mk = (geo, mt) => { const m = new THREE.SkinnedMesh(geo, mt); m.frustumCulled = false; m.bindMode = "attached"; return m; }, m = mk(G.hi, mat); m.add(sk.arr[0]); m.bind(sk.sk, new THREE.Matrix4()); m.castShadow = m.receiveShadow = true; m.rig = sk; m.spec = G.spec; const g = new THREE.Group(); g.add(m); g.mesh = m; g.mat = mat; g.geo = G; g.anim = new DinoAnim(G.spec, sk, d.sp); g.lod = -1; g.dino = true;
+  if (G.fur) { const f = mk(coat(G, 12), mat.userData.fur); f.bind(sk.sk, m.bindMatrix); f.receiveShadow = true; g.add(f); g.fur = f; }
+  /** 0 close, 1 middle, 2 far. layers thins the coat with distance. */
+  g.setLod = (l, layers = 12) => { if (g.lod !== l) { g.lod = l; m.geometry = G.lods[l]; } if (g.fur) { g.fur.visible = layers > 0; if (layers > 0 && g.lay !== layers) { g.lay = layers; g.fur.geometry = coat(G, layers); } } }; g.setLod(0); g.free = () => { mat.dispose(); mat.userData.fur?.dispose(); sk.sk.dispose(); }; return g;
 }
 export function makePerson(p, lo = false) { const L = { ...p.look, sex: p.sex, child: p.age < 13 ? 1 : 0, young: youngOf(p.age), old: oldOf(p.age), beard: p.age < 17 ? 0 : p.look.beard }; const g = makeHuman(L, lo); g.anim = new HumanAnim(g.spec, g.rig); g.sig = lookSig(p); return g; }
 
 export class Actors {
   constructor(gfx, sim, stage) { this.gfx = gfx; this.s = sim; this.st = stage; this.map = new Map(); this.f = 0; this.items = new Map(); }
   /** Build every species once, up front, so nobody pops in with a hitch. */
-  static *warm() { for (const k in SPECIES) { dinoGeometry(k); yield SPECIES[k].short; } }
-  drop(id) { const o = this.map.get(id); if (!o) return; this.gfx.scene.remove(o.g); o.g.mat.dispose(); o.g.ornMat?.dispose(); (o.g.mesh ? [o.g.mesh] : o.g.parts).forEach((m) => m.skeleton.dispose()); this.map.delete(id); }
+  static *warm() { for (const k in SPECIES) { beast(k); yield SPECIES[k].short; } }
+  drop(id) { const o = this.map.get(id); if (!o) return; this.gfx.scene.remove(o.g); if (o.g.free) o.g.free(); else { o.g.mat.dispose(); o.g.ornMat?.dispose(); o.g.parts.forEach((m) => m.skeleton.dispose()); } this.map.delete(id); }
   clear() { for (const k of [...this.map.keys()]) this.drop(k); }
   hold(o, side, k) { const key = "h" + side; if (o[key] === k) return; if (o[key + "m"]) o[key + "m"].removeFromParent(); o[key] = k; o[key + "m"] = null; if (!k) return; const m = new THREE.Mesh(itemGeometry(k), this.st.propMat), b = o.g.rig.by[side === "R" ? "haR" : "haL"]; m.castShadow = true; m.customDepthMaterial = this.st.propMat.userData.depth; m.position.set(0, -0.075, 0.025); if (LONG.has(k)) { if (k === "bow") m.rotation.set(Math.PI / 2, 0, 0); else m.rotation.set(0, 0, 0); } else { m.scale.setScalar(0.5); m.position.y = -0.1; } b.add(m); o[key + "m"] = m; }
   update(dt, cam) {
@@ -43,7 +46,7 @@ export class Actors {
   get(e) { return this.map.get(e.id); }
   pose(o, e, d, big, dt) {
     const s = this.s, g = o.g, me = e === s.pe, w = s.world, k = me || !e.far ? 1 : 1 - Math.exp(-dt * 9), jump = Math.hypot(e.x - o.x, e.z - o.z) > 7 + big * 2; if (jump) { o.x = e.x; o.y = e.y; o.z = e.z; } o.x += (e.x - o.x) * k; o.z += (e.z - o.z) * k; o.y += (e.y - o.y) * k; o.yaw = me || !e.far ? e.yaw : turn(o.yaw, e.yaw, dt * 4);
-    const size = e.S ? e.size : e.h || 1; g.position.set(o.x, o.y, o.z); g.rotation.y = o.yaw; g.scale.setScalar(size); SP.center.set(o.x, o.y + big, o.z); SP.radius = big * (e.S ? 3.2 : 1.6) + 0.5; const seen = FR.intersectsSphere(SP); const sh = d < this.gfx.q.shadowR * 1.25; g.visible = seen || sh; o.fade = damp(o.fade, 0, 3, dt); const u = g.mat.userData.u; u.uFade.value = o.fade < 0.04 ? (me && this.st.camFade ? this.st.camFade : 0) : o.fade; const l = me ? 0 : d / Math.sqrt(big) > this.gfx.q.near * 0.5 ? 1 : 0; g.setLod(l); for (const m of g.mesh ? [g.mesh] : g.parts) m.castShadow = sh;
+    const size = e.S ? e.size : e.h || 1; g.position.set(o.x, o.y, o.z); g.rotation.y = o.yaw; g.scale.setScalar(size); SP.center.set(o.x, o.y + big, o.z); SP.radius = big * (e.S ? 3.2 : 1.6) + 0.5; const seen = FR.intersectsSphere(SP); const sh = d < this.gfx.q.shadowR * 1.25; g.visible = seen || sh; o.fade = damp(o.fade, 0, 3, dt); const u = g.mat.userData.u; u.uFade.value = o.fade < 0.04 ? (me && this.st.camFade ? this.st.camFade : 0) : o.fade; const nr = this.gfx.q.near, dr = d / Math.sqrt(big); if (e.S) { const l = me || dr < nr * 0.3 ? 0 : dr < nr * 0.95 ? 1 : 2; g.setLod(l, dr > nr * 0.75 && !me ? 0 : me || dr < nr * 0.22 ? (nr > 40 ? 16 : nr > 30 ? 12 : 8) : dr < nr * 0.45 ? 8 : 5); } else g.setLod(me ? 0 : dr > nr * 0.5 ? 1 : 0); for (const m of g.mesh ? [g.mesh] : g.parts) m.castShadow = sh;
     o.acc += dt; const every = seen ? (d < 30 + big * 8 || me ? 1 : d < 90 ? 2 : 4) : 6; if (!g.visible || (this.f + e.id) % every) return; const t = o.acc; o.acc = 0; const A = g.anim, a = { speed: e.v / size, yawRate: e.S ? e.yr || 0 : wrap(e.yaw - (o.y0 ?? e.yaw)) / Math.max(t, 0.001), dead: e.dead }; o.y0 = e.yaw; a.accel = (e.v - o.pv) / Math.max(t, 0.01); o.pv = e.v; a.tired = clamp(1 - (e.sta ?? 100) / 45);
     if (e.act) { a.action = ACT[e.act.k] || e.act.k; a.at = e.act.dur ? clamp(e.act.t / e.act.dur) : 0; if (e.act.k === "bow") { a.action = a.at < 0.62 ? "aim" : "throw"; } }
     if (d < 45 + big * 6 && !e.dead) { const c = Math.cos(o.yaw) * size, n = Math.sin(o.yaw) * size; a.ground = (gx, gz) => (s.ground(o.x + gx * c + gz * n, o.z - gx * n + gz * c) - o.y) / size; if (e.air) a.ground = null; }
