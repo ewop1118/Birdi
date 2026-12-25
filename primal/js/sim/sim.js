@@ -20,7 +20,7 @@ export const VERSION = 1;
 
 export class Sim {
   constructor(o = {}) {
-    this.bus = new Bus(); this.o = o; const s = o.save; this.seed = s?.seed ?? o.seed ?? 7; this.world = o.world || new World(this.seed, o.onStep); this.world.flood = 0; this.scatter = o.scatter || new Scatter(this.world); this.rng = new RNG(s?.rng ?? this.seed * 977 + 13);
+    this.bus = new Bus(); this.o = o; const s = o.save; this.seed = s?.seed ?? o.seed ?? 7; this.world = o.world || new World(this.seed, o.onStep); this.world.flood = 0; this.scatter = o.scatter || new Scatter(this.world); this.rng = new RNG(s?.rng ?? (o.rs ?? 0) * 31 + this.seed * 977 + 13);
     this.day = s?.day ?? 0.31; this.dayLen = 720; this.mode = s?.mode ?? o.mode ?? "human"; this.difficulty = s?.difficulty ?? o.difficulty ?? 1; this.pace = s?.pace ?? o.pace ?? 1; this.nid = s?.nid ?? 1; this.time = 0;
     this.sky = { k: "clear", until: this.day + 0.35, ...SKY.clear, wet: 0 }; this.wind = { a: 0.8, s: 0.3 }; this.structs = []; this.items = []; this.nests = []; this.proj = []; this.fires = []; this.fish = []; this.noises = []; this.grid = new Map(); this.regrowT = 0; this.log = [];
     this.food = new Float32Array(GN * GN); this.foodMax = new Float32Array(GN * GN); this.initForage();

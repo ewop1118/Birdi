@@ -49,7 +49,7 @@ export class Sky {
     g.hemi.color.setRGB(k.zen.r * 0.55 + k.hor.r * 0.75 + 0.02 + fl, k.zen.g * 0.55 + k.hor.g * 0.8 + 0.025 + fl, k.zen.b * 0.55 + k.hor.b * 0.8 + 0.04 + fl); g.hemi.groundColor.setRGB(k.hor.r * 0.26 + k.sun.r * 0.045, k.hor.g * 0.25 + k.sun.g * 0.048, k.hor.b * 0.14 + k.sun.b * 0.025); g.hemi.intensity = amb * 2.2 + night * 1.5;
     const dawn = smooth(4.2, 5.8, hour) * smooth(9.4, 6.8, hour); const dens = 0.00062 + wx.fog * 0.009 + wx.rain * 0.0042 + dawn * 0.0006 + (env.humid || 0) * 0.0006;
     U.uFog.value.set(dens, 0.017, env.groundY ?? 8, dawn * 0.4 * (env.humid || 0) + wx.fog * 0.5 + night * 0.1);
-    g.shaftAmt = (0.018 + 0.13 * (env.canopy || 0)) * (1 - gloom) * (1 + dawn * 1.4) * (1 - night * 0.6) * smooth(-0.05, 0.12, Math.abs(e)); const target = lerp(0.62, 1.55, night) * (1 + (env.canopy || 0) * 0.7) * (1 + gloom * 0.25) * (1 + (env.cave || 0) * 1.1); g.exposure = g.exposure + (target - g.exposure) * (1 - Math.exp(-dt * 1.4));
+    g.shaftAmt = (0.018 + 0.13 * (env.canopy || 0)) * (1 - gloom) * (1 + dawn * 1.4) * (1 - night * 0.6) * smooth(-0.05, 0.12, Math.abs(e)); const target = lerp(0.62, 2.15, night) * (1 + (env.canopy || 0) * (1.25 - night * 0.5)) * (1 + gloom * 0.25) * (1 + (env.cave || 0) * 1.1); g.exposure = g.exposure + (target - g.exposure) * (1 - Math.exp(-dt * 1.4));
     this.sunY = e; this.night = night;
   }
 }

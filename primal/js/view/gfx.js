@@ -188,8 +188,8 @@ export class Gfx {
         // grade: warm highs, slightly green-blue lows, gentle contrast
         float l = L(m); m = mix(m, m*m*(3.0-2.0*m), 0.42);
         m = mix(m * vec3(0.95,1.0,1.04), m * vec3(1.035,1.0,0.95), smoothstep(0.1, 0.75, l));
-        m = mix(vec3(L(m)), m, 1.1 - uDesat);
-        m = mix(m, vec3(L(m)) * vec3(0.62,0.78,1.18), uNight * 0.42);
+        m = mix(vec3(L(m)), m, 1.1 - uDesat); { float gx = m.g - max(m.r, m.b); m = mix(m, vec3(L(m)) * vec3(0.98, 1.06, 0.74), 0.62 * smoothstep(0.03, 0.34, gx)); }
+        { float wl = L(m), warm = smoothstep(0.02, 0.12, m.r - m.b); m = mix(m, vec3(wl) * vec3(0.62,0.80,1.18), uNight * 0.5 * (1.0 - warm)); m = mix(m, m * vec3(1.08, 1.0, 0.72) + vec3(0.0, m.r * 0.1, 0.0), uNight * warm); }
         vec2 q = vUv - 0.5; float vig = smoothstep(0.92, 0.28, length(q * vec2(1.0, 0.86)));
         if (uSense > 0.0) { m = mix(m, vec3(l) * vec3(0.85,0.7,0.5), uSense * 0.75); vig = mix(vig, vig*vig, uSense); }
         m *= mix(0.62, 1.0, vig);

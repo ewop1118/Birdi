@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { U } from "./gfx.js";
 import { itemGeometry, buildGeometry, LONG } from "./props.js";
+import { ITEMS } from "../data/items.js";
 import { makePerson, makeDino } from "./actors.js";
 
 export class Snaps {
@@ -13,8 +14,8 @@ export class Snaps {
   }
   mat() { if (!this._m) { this._m = this.st.propMat.clone(); this._m.onBeforeCompile = this.st.propMat.onBeforeCompile; this._m.customProgramCacheKey = this.st.propMat.customProgramCacheKey; } return this._m; }
   get(key, f) { let v = this.c.get(key); if (!v) { try { v = f(); } catch (e) { console.warn("portrait", key, e); v = ""; } this.c.set(key, v); } return v; }
-  model(geo, size, yaw, pitch, w = 1, pad = 1.06) { const m = new THREE.Mesh(geo, this.mat()); geo.computeBoundingSphere(); const s = geo.boundingSphere, d = (s.radius * pad) / Math.sin((13 * Math.PI) / 180), a = s.center; return this.shot(m, size, [a.x + Math.sin(yaw) * Math.cos(pitch) * d, a.y + Math.sin(pitch) * d, a.z + Math.cos(yaw) * Math.cos(pitch) * d], [a.x, a.y, a.z], w); }
-  item(k) { return this.get("i" + k, () => (LONG.has(k) ? this.model(itemGeometry(k), 112, 1.15, k === "bow" ? 0.1 : 0.62, 1, k === "bow" ? 0.95 : 0.86) : this.model(itemGeometry(k), 112, 0.62, 0.55, 1, 0.92))); }
+  model(geo, size, yaw, pitch, w = 1, pad = 1.06, tip = 0) { const m = new THREE.Mesh(geo, this.mat()); geo.computeBoundingSphere(); const s = geo.boundingSphere.clone(); if (tip) { s.center.z += s.radius * 0.62; s.radius *= 0.4; } const d = (s.radius * pad) / Math.sin((13 * Math.PI) / 180), a = s.center; return this.shot(m, size, [a.x + Math.sin(yaw) * Math.cos(pitch) * d, a.y + Math.sin(pitch) * d, a.z + Math.cos(yaw) * Math.cos(pitch) * d], [a.x, a.y, a.z], w); }
+  item(k) { return this.get("i" + k, () => (LONG.has(k) ? this.model(itemGeometry(k), 112, 1.15, k === "bow" ? 0.1 : 0.62, 1, k === "bow" ? 0.95 : 0.86, ITEMS[k]?.style === "thrust" ? 1 : 0) : this.model(itemGeometry(k), 112, 0.62, 0.55, 1, 0.92))); }
   build(k) { return this.get("b" + k, () => this.model(buildGeometry(k), 150, 0.6, 0.32, 1.35, ["platform", "bridge"].includes(k) ? 0.8 : 0.9)); }
   person(p) { const l = p.look, key = "p" + [p.sex, l.build, l.face, l.skin, l.hair, l.hairC, l.beard, l.eyes, l.fit, l.hide, l.orn, l.paint, l.scar, p.age < 14 ? p.age | 0 : p.age > 58 ? 99 : 20].join(); return this.get(key, () => { const g = makePerson({ ...p, look: { ...l } }); g.anim.update(0.016, { speed: 0, look: { yaw: 0.12, pitch: 0 } }); g.mat.userData.u.uAge.value = Math.max(0, Math.min(1, (p.age - 30) / 40)); g.updateMatrixWorld(true); const v = this.shot(g, 116, [0.32, 1.66, 1.28], [0.0, 1.57, 0]); g.mat.dispose(); return v; }); }
   dino(sp, pal = 0, w = 1.6) { return this.get("d" + sp + pal + w, () => { const g = makeDino({ sp, pal, id: 1, vary: 0 }); g.anim.update(0.016, { speed: 0 }); g.updateMatrixWorld(true); const geo = g.geo.hi; geo.computeBoundingBox(); const b = geo.boundingBox, L = b.max.z - b.min.z, H = b.max.y - b.min.y, cz = (b.max.z + b.min.z) / 2, d = (Math.max(H, L / w) * 0.5 * 1.18) / Math.tan((13 * Math.PI) / 180); const v = this.shot(g, 150, [d * 0.94, H * 0.62, cz + d * 0.34], [0, H * 0.5, cz], w); g.mat.dispose(); return v; }); }
