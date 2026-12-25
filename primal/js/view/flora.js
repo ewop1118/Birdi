@@ -35,7 +35,7 @@ export function floraMaterial(tex, o = {}) {
   const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, alphaTest: 0.42 }); m.alphaToCoverage = !!o.a2c;
   const sway = SWAY.replace("SWAYAMP", (o.amp ?? 0.35).toFixed(2)).replace("PUSH", o.push ? PUSH.replaceAll("FADER", "uFadeR") : "");
   const uni = { tFlora: { value: tex }, uFadeR: o.fadeR || { value: 50 } };
-  const MAP = `{ vec4 tx = texture(tFlora, vec3(vUv2, floor(vLayer + 0.5))); vec2 du = fwidth(vUv2) * 512.0; tx.a *= 1.0 + max(0.0, log2(max(du.x, du.y))) * 0.2; if (vLayer < 1.5) tx.a = 1.0; diffuseColor = vec4(diffuseColor.rgb * tx.rgb, tx.a);
+  const MAP = `{ vec4 tx = texture(tFlora, vec3(vUv2, floor(vLayer + 0.5))); vec2 du = fwidth(vUv2) * 512.0; tx.a *= 1.0 + max(0.0, log2(max(du.x, du.y))) * 0.2; if (vLayer < 1.5) tx.a = 1.0; ${o.own ? 'if (vLayer < 1.5 || abs(vLayer - 7.0) < 0.5 || abs(vLayer - 11.0) < 0.5) { vec4 av = textureLod(tFlora, vec3(0.5, 0.5, floor(vLayer + 0.5)), 12.0); float g = dot(tx.rgb, vec3(0.34)) / max(dot(av.rgb, vec3(0.34)), 0.004); tx.rgb = vec3(clamp(mix(1.0, g, 0.72), 0.25, 1.9)); }' : ''} diffuseColor = vec4(diffuseColor.rgb * tx.rgb, tx.a);
         ${o.near === false ? "" : "float cd = distance(vWP, cameraPosition), jj = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); if (cd < uNearCut && jj > cd / uNearCut) discard;"} }`;
   patch(m, {
     key: "flora" + (o.key || "") + (o.a2c ? "c" : ""), uniforms: { ...uni, uNearCut: NEARCUT },

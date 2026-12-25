@@ -38,7 +38,7 @@ export class Terrain {
     U.uMapA.value.needsUpdate = true;
   }
   material(size) {
-    const t = groundTex(size), m = (this.mat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 })); this.burns = { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) };
+    const t = groundTex(size); this.tAlb = { value: t.albedo }; const m = (this.mat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 })); this.burns = { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) };
     patch(m, {
       key: "terrain", uniforms: { tAlb: { value: t.albedo }, tNrm: { value: t.normal }, uBurn: this.burns },
       fragPars: `uniform highp sampler2DArray tAlb, tNrm; uniform vec4 uBurn[4]; vec3 gN; float gRough; float gPud;
