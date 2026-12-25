@@ -60,5 +60,5 @@
     if (m.water) { const [x, y, w, h] = m.water; c.fillStyle = "rgba(255,255,255,.25)"; for (let i = 0; i < 9; i++) c.fillRect(x + 90 + ((i * 53 + t * 8) % (w - 190)), y + 10 + ((i * 29) % (h - 20)), 22 + Math.sin(t * 2 + i) * 10, 1.6); }
     if (m.ashfall) { c.fillStyle = "rgba(200,190,185,.5)"; for (let i = 0; i < m.ashfall; i++) { const a = motes[i], y = (a[1] + t * 34 * a[2]) % H, x = (a[0] + Math.sin(t + a[3]) * 20) % W; c.fillRect(x, y, a[2] * 1.8, a[2] * 1.8); } }
   };
-  Sc.ids = Object.keys(S);
+  Sc.ids = Object.keys(S); Sc.painters = S;
 })(globalThis.GL);

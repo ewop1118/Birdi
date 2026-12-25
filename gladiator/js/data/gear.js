@@ -10,7 +10,7 @@
       desc: "The wall. A great scutum, a short sword and a fish-crested helm. Slow to tire an enemy, hard to hurt, and ruinous once a guard is broken.",
       plus: "Best block in the arena. Heavy blows cannot be interrupted.", minus: "Slow feet. Tires when chasing.",
       attr: { str: 6, agi: -3, end: 6, tec: 0, cha: 1 }, weapons: ["gladius", "gladius_long", "spatha"], off: ["scutum"], heads: ["h_murm"], arms: ["manica", "manica_seg"], legs: ["ocrea", "fascia"],
-      passive: { drainRes: 0.16, heavyArmor: 1, hp: 0.1, dmg: 0.05 }, range: 0.82, bash: "shield", good: ["thraex", "hoplomachus"], bad: ["retiarius"],
+      passive: { drainRes: 0.16, heavyArmor: 1, hp: 0.1, dmg: 0.08 }, range: 0.82, bash: "shield", good: ["thraex", "hoplomachus"], bad: ["retiarius"],
       special: { id: "crush", name: "Wall of Iron", desc: "Charge behind the scutum, scattering anyone in the way, and finish with an overhead cut." },
     },
     thraex: {
@@ -50,7 +50,7 @@
       desc: "The storm. Two blades and no shield. All attack, all nerve, and adored by the crowd.",
       plus: "Fastest attacks. The crowd loves every exchange.", minus: "No shield: survive by parrying and by footwork.",
       attr: { str: 2, agi: 4, end: -1, tec: 4, cha: 3 }, weapons: ["gladius", "sica", "pugio"], off: ["off_gladius", "off_sica", "off_pugio"], heads: ["h_open"], arms: ["manica", "manica_seg"], legs: ["ocrea", "fascia"],
-      passive: { aspd: 0.05, favor: 0.15, parryWin: 0.35, hp: 0.05 }, range: 0.8, bash: "kick", good: ["retiarius", "murmillo"], bad: ["hoplomachus"],
+      passive: { aspd: 0.05, favor: 0.15, parryWin: 0.35, hp: 0.08 }, range: 0.8, bash: "kick", good: ["retiarius", "murmillo"], bad: ["hoplomachus"],
       special: { id: "whirl", name: "Whirlwind", desc: "Spin through five cuts that strike everyone within reach." },
     },
   };

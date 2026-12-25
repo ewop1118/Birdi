@@ -118,14 +118,17 @@
     }
 
     /* 4. Feet */
-    if (a.next <= 0) { a.next = 0.4 + rnd() * 0.7; if (rnd() < 0.4) a.strafe *= -1; a.lean = rnd() < aggro ? 1 : rnd() < 0.5 ? 0 : -1; }
+    if (a.next <= 0) { a.next = 0.4 + rnd() * 0.7; if (rnd() < 0.4) a.strafe *= -1; const y = c.way.burst; a.lean = rnd() < aggro - y * 0.3 ? 1 : rnd() < 0.5 - y * 0.3 ? 0 : -1; if (S.cls === "secutor") a.lean = 1; }
     let ideal = a.mode === "rest" ? reach + 95 : a.cd > 0.35 && a.lean <= 0 ? reach + 44 : reach - 10;
     if (a.plan === "skirmish" && !ranged && a.mode !== "rest" && a.cd > 0.25) ideal = reach + 62; if (a.plan === "counter" && a.mode !== "rest" && a.cd > 0.1) ideal = reach + 24;
     if (ranged && a.mode !== "rest") ideal = a.cd > 0.2 ? reach + 14 : reach - 6;
+    /* every school waits in its own way: some lean on you, some hang just out of reach and circle */
+    if (a.mode !== "rest" && a.cd > 0.18) ideal += c.way.gap;
     const diff = ad - ideal;
     if (diff > 8) w.mx = dir; else if (diff < -14) w.mx = -dir * (ranged || a.mode === "rest" ? 1 : 0.7);
     if (Math.abs(dz) > 12 && (ad < 220 || a.mode !== "rest")) w.mz = Math.sign(dz) * Math.min(1, Math.abs(dz) / 30);
-    else if (a.mode === "rest" || a.cd > 0.3) w.mz = a.strafe * 0.45;
+    else if (S.cls === "thraex" && a.mode !== "rest" && a.cd < 0.4 && Math.abs(dz) < 18 && ad < reach + 40) w.mz = a.strafe;
+    else if (a.mode === "rest" || a.cd > 0.3) w.mz = a.strafe * (0.3 + c.way.circ * 0.7); if ((c.z < 24 && a.strafe < 0) || (c.z > g.D - 24 && a.strafe > 0)) a.strafe *= -1;
     if (a.mode === "rest") {
       if (S.block > 0.5 && ad < t.st.reach + 40) w.block = 1;
       if ((c.x < 110 && dir > 0) || (c.x > g.W - 110 && dir < 0)) { w.mx = 0; w.mz = c.z > g.D / 2 ? -1 : 1; if (ad < 90 && c.stam > 26 && rnd() < dt * 2) { w.press = "dodge"; w.mx = dir; } }

@@ -2,6 +2,30 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## The big overhaul: one world, weight, ten arenas
+
+### Done
+
+- **World.** School, streets and rooms are repainted as solid places (`js/render/places.js`, `rooms.js`, `props.js`). Names of places are painted boards on the buildings (`GL.Boards`), things stand on the ground and can be walked around, people get smaller with distance, and a person's name never lies across a board.
+- **Living school** (`js/ui/errands.js`). Fighters have somewhere to go: they drink, clean weapons, lift stones, stretch, bind a wound, rest, watch, or talk to a friend, by trait and by injury. After a bout up to four come to meet you, with lines by temperament and result (`G.home`). The dog sits by people who eat; hens run from you.
+- **Combat** (`js/combat/body.js`). Mass, momentum, balance, blades that reach as they sweep, bodies that push each other, a way out for anyone pinned at the wall, and steps allowed in the last third of getting up. A blow pressed just before that comes at once.
+- **Seven classes** (`GL.Body.WAY`). Each has its own gait, stance, blows, distance, rhythm and one knack, shown when you choose a class.
+- **Ten arenas** (`js/combat/setting.js`). Each city has its own gallery in the seats, its own things standing by the wall, its own crowd clothes and its own sounds. All painted once per bout.
+- **Temperament in the arena.** Five kinds of taunt, victory and waiting habit, chosen by trait. The crowd answers a comeback and a bout that is one blow from ending. Fighters walk in at the start.
+- **Standing you can see** (`js/render/dress.js`). An iron tag for the enslaved, undyed cloth and a rope belt for beginners, a gold torc for the best, and the wooden sword at your own belt once you run a school.
+- **Interface.** One set of materials for every button, tab, tip, message, bar and window, at the end of `css/style.css` (`--rim`, `--face`, `--note`).
+- **Sound.** Every play of a sound differs a little from the last. Shields sound of wood or bronze, heavy armor is heard in the steps, and a full arena answers with a soft echo.
+- **Slow machines.** The school and the streets now lower their picture size when they cannot keep up, as bouts already did. On one processor core without graphics hardware the streets went from 19 to 50 frames a second.
+
+### Not tested
+
+- Real Safari, iPhone, iPad and Chromebook. Checks ran in Chromium at the sizes of those screens, and partly in WebKit on Linux.
+- The new sounds were not judged by ear.
+
+### Next
+
+- The school yard is still the heaviest place: about 20 frames a second on one core without graphics hardware.
+
 ## Fix: buttons that did not answer
 
 - Seen on an iPad: the mercy buttons after a bout did nothing. With another finger on the glass, such as a thumb resting on the stick, the browser sends no click. `js/ui/core.js` now makes the click itself when a finger lifts from a button and none has come.

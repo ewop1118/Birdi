@@ -53,6 +53,29 @@
     leap: [k({ hwx: -26, hwy: -148, aw: -2.6, hy: -64, lean: 0.1 }), k({ hwx: 52, hwy: -96, aw: 0.9, lean: 0.5, hy: -84, ffx: 40, ffy: -20, fbx: -34, fby: -26 })],
     throw: [k({ hsx: -34, hsy: -148, as: -1, lean: -0.2, hx: -10 }), k({ hsx: 56, hsy: -128, as: 0.4, lean: 0.36, hx: 8, ffx: 36, hwx: -18 })],
   };
+  /* the same weapon is not the same fight. Each school stands, walks and strikes in its own way: offsets on the stance, a gait, and its own blows */
+  const CLS = {
+    murmillo: { hy: 5, ffx: 6, fbx: -7, lean: 0.1, hsx: 3, hsy: 2, hwx: -11, hwy: 10, aw: 0.32 },
+    thraex: { hy: 10, ffx: 9, fbx: -11, lean: 0.17, hwx: -13, hwy: -30, aw: -0.75, hsx: 6, hsy: -2, hd: -0.08 },
+    retiarius: { hy: 4, ffx: 11, fbx: -13, lean: 0.03, hwx: 5, hwy: 6, aw: -0.1, hsx: -6, hsy: 18, hd: -0.03 },
+    secutor: { hx: 4, hy: 3, ffx: 4, fbx: -9, lean: 0.21, hsx: 7, hsy: -9, hwx: -13, hwy: 2, hd: 0.06 },
+    hoplomachus: { hy: -2, ffx: 3, fbx: -6, lean: -0.05, hwx: -6, hwy: -34, aw: 0.2, hsx: 2, hsy: 2, hd: 0.04 },
+    dimachaerus: { hy: 7, ffx: 11, fbx: -10, lean: 0.13, hwx: 5, hwy: -14, hsx: 5, hsy: 12, as: 0.2 },
+    crupellarius: { hy: 1, ffx: 9, fbx: -13, lean: 0.05, hwx: 3, hwy: -4, hsx: 5, hsy: 6 },
+  };
+  /* sw: half a stride. up: how high the foot comes. bob, roll: what the body does meanwhile. lean: into the walk */
+  const GAIT = { murmillo: { sw: 18, up: 8, bob: 2.4, roll: 0.02, lean: 0.05 }, thraex: { sw: 25, up: 9, bob: 2, roll: 0.015, lean: 0.1 }, retiarius: { sw: 27, up: 18, bob: 5.5, roll: 0.01, lean: 0.05 }, secutor: { sw: 23, up: 11, bob: 3, roll: 0.03, lean: 0.16 }, hoplomachus: { sw: 19, up: 9, bob: 1.6, roll: 0, lean: 0.01 }, dimachaerus: { sw: 25, up: 15, bob: 4.6, roll: 0.02, lean: 0.11 }, crupellarius: { sw: 21, up: 8, bob: 5, roll: 0.075, lean: 0.06 } }, WALK = { sw: 21, up: 13, bob: 3, roll: 0, lean: 0.07 };
+  Rig.gait = (cls) => GAIT[cls] || WALK;
+  const OWN = {
+    murmillo: { thrust: [{ hwx: -28, hwy: -86, aw: 0.03, lean: 0.12, hx: -6, hsx: 34, hsy: -104 }, { hwx: 57, hwy: -100, aw: -0.1, lean: 0.3, hx: 10, ffx: 38, hsx: 2, hsy: -106 }], slash: [{ hwx: -20, hwy: -142, aw: -2.3, lean: -0.02, hx: -7, hsx: 32 }, { hwx: 44, hwy: -90, aw: 0.75, lean: 0.34, hx: 8, ffx: 32, hsx: 6 }] },
+    secutor: { thrust: [{ hwx: -20, hwy: -124, aw: 0.12, lean: 0.14, hx: -4, hsx: 34, hsy: -112 }, { hwx: 58, hwy: -124, aw: 0.12, lean: 0.5, hx: 15, ffx: 44, fbx: -30, hsx: 20, hsy: -108 }] },
+    hoplomachus: { poke: [{ hwx: -26, hwy: -150, aw: 0.13, lean: -0.1, hx: -9 }, { hwx: 46, hwy: -140, aw: 0.22, lean: 0.32, hx: 9, ffx: 36, hsx: 8 }], lunge: [{ hwx: -34, hwy: -146, aw: 0.08, lean: -0.22, hx: -14, hy: -74 }, { hwx: 60, hwy: -124, aw: 0.12, lean: 0.56, hx: 15, hy: -66, ffx: 56, fbx: -40, hsx: -8, hsy: -108 }] },
+    retiarius: { poke: [{ hwx: -36, hwy: -90, aw: -0.12, lean: -0.08, hx: -11, hsx: 18, hsy: -92 }, { hwx: 52, hwy: -106, aw: -0.02, lean: 0.38, hx: 12, ffx: 46, fbx: -34, hsx: -20, hsy: -98 }] },
+    thraex: { slash: [{ hwx: -20, hwy: -152, aw: -2.9, lean: 0.02, hx: -5, hy: -68 }, { hwx: 46, hwy: -84, aw: 0.95, lean: 0.44, hx: 8, hy: -66, ffx: 38 }], back: [{ hwx: 20, hwy: -62, aw: 2.5, lean: 0.42, hy: -62 }, { hwx: 38, hwy: -152, aw: -0.95, lean: 0, hx: 7, ffx: 30 }] },
+    crupellarius: { slash: [{ hwx: -24, hwy: -162, aw: -2.9, lean: -0.2, hx: -12, fbx: -30 }, { hwx: 46, hwy: -80, aw: 0.95, lean: 0.48, hx: 12, ffx: 42, hsx: -8 }], back: [{ hwx: 8, hwy: -72, aw: 2.75, lean: 0.34, hx: -4 }, { hwx: 42, hwy: -146, aw: -0.8, lean: 0.06, hx: 9, ffx: 34 }] },
+  };
+  /* the shoulders turn with the arm that works */
+  const LEFT = { bash: 1, ram: 1, off: 1, throw: 1 }, turn = (mv, v) => (mv === "cross" || mv === "spin" || mv === "kick" ? 0 : LEFT[mv] ? -v : v);
   const mix = (a, b, t) => { const o = { ...a }; for (const q in b) if (typeof b[q] === "number") o[q] = q in a ? lerp(a[q], b[q], t) : b[q]; return o; };
   const STY = { low: { hy: 9, ffx: 7, fbx: -8, lean: 0.1, hwy: 6, hsy: 4 }, tall: { hy: -3, lean: -0.09, ffx: -9, fbx: 9, hwy: -2 }, wide: { hy: 4, ffx: 10, fbx: -11, lean: -0.03 }, lean: { hx: -4, lean: 0.18, hwx: -7, hwy: -5, hsx: 4, ffx: 5 }, proud: { hy: -3, lean: -0.14, ffx: -4, fbx: 6, hsx: -7, hsy: 7, hd: -0.12 } };
   const beat = (T, every, len) => { const q = (T % every) / len; return q < 1 ? q : -1; };
@@ -96,19 +119,28 @@
     else { p.lean -= 0.3 * e * b; p.hd -= 0.26 * e * b; p.hx -= 7 * e * b; p.hwx -= 13 * e; p.hsx += 9 * e; p.hsy += 8 * e; }
   }
   /* no pose starts from nowhere: blend out of the last one */
-  Rig.blend = (a, b, t) => { const o = mix(a, b, t); for (const q of ["kneel", "finger", "spin", "feel"]) o[q] = b[q]; o.fall = lerp(a.fall || 0, b.fall || 0, t) || undefined; return o; };
+  Rig.blend = (a, b, t) => { const o = mix(a, b, t); for (const q of ["kneel", "finger", "spin", "feel"]) o[q] = b[q]; o.fall = lerp(a.fall || 0, b.fall || 0, t) || undefined; o.tw = lerp(a.tw || 0, b.tw || 0, t); return o; };
   /* s: {st: state, mv, t, w,a,r, walk, moving, guard, time, seed, flinch, back} */
+  /* the same three moments as five sorts of people live them: provoking somebody, winning, and waiting */
+  const MIND = {
+    hot: { taunt: (T) => { const b = Math.abs(Math.sin(T * 13)); return { lean: 0.16, hy: -78, hwx: 26 - b * 8, hwy: -104, aw: -0.9, hsx: 28 - b * 4, hsy: -104, hd: -0.25, ffx: 22, fbx: -20 }; }, win: (T) => { const w = Math.abs(Math.sin(T * 5.4)); return { lean: -0.24, hy: -76, hwx: -22, hwy: -162 - w * 9, aw: -2.2, hsx: 40, hsy: -152 - w * 9, as: -0.7, hd: -0.45, ffx: 24, fbx: -24 }; }, idle: (T, u) => { const b = Math.abs(Math.sin(u * 15)); return { lean: 0.12, hwx: 32 - b * 9, hwy: -100, aw: -1.05, hsx: 30, hsy: -102, hd: 0.06 }; } },
+    cool: { taunt: (T, u) => { const b = Math.sin(u * 14) * 9; return { lean: 0.02, hwx: 44, hwy: -112 + b, aw: -0.35 - b * 0.03, hsx: 16, hsy: -84, hd: 0.02 }; }, win: (T) => ({ lean: 0.03, hy: -83, hwx: 10, hwy: -72 + Math.sin(T * 1.7), aw: 1.15, hsx: 14, hsy: -80, ffx: 10, fbx: -9, hd: 0.16 }), idle: () => ({ lean: 0.1, hy: -74, hd: 0.08, hwx: 20, hwy: -86, aw: 0.1 }) },
+    vain: { taunt: (T) => { const w = Math.sin(T * 16) * 5; return { lean: -0.16, hwx: 14 + w, hwy: -184, aw: -1.4, hsx: 34, hsy: -112, hd: -0.2 }; }, win: (T, t) => { /* a bow to each side first, then the blade goes up and stays up */ const b = t < 2.4 ? Math.max(0, Math.sin(t * 2.6)) : 0, w = Math.abs(Math.sin(T * 2.6)) * 5; return { lean: -0.12 + b * 0.75, hy: -82 + b * 4, hwx: 6 - b * 26, hwy: -180 - w + b * 84, aw: -1.5 - b * 0.7, hsx: 34 + b * 8, hsy: -112 + b * 10, ffx: 18, fbx: -10, hd: -0.28 + b * 0.5 }; }, idle: (T, u) => ({ lean: -0.08, hwx: 26 + Math.cos(u * 19) * 9, hwy: -112 + Math.sin(u * 19) * 9, aw: -1.2 + Math.sin(u * 19) * 1.3, hd: -0.18 }) },
+    soft: { taunt: (T) => ({ lean: -0.04, hwx: 20, hwy: -76, aw: 0.9, hsx: 42, hsy: -110, as: 0.4, hd: Math.sin(T * 9) * 0.16 }), win: (T, t) => { /* down on one knee. It is not joy so much as relief */ const k = U.ease(clamp((t - 0.5) / 0.7, 0, 1)), br = Math.sin(T * 2.4) * 1.5; return { lean: 0.08 + k * 0.2, hy: -82 + k * 36, hwx: 24, hwy: -78 + k * 40, aw: 1.3, hsx: 12, hsy: -92 + br + k * 8, ffx: 16 + k * 8, fbx: -14 - k * 20, hd: 0.1 + k * 0.22, kneel: k > 0.5 }; }, idle: (T, u) => ({ lean: -0.05, hy: -84 - Math.sin(u * PI) * 3, hwx: 16, hwy: -92, aw: -0.7, hd: -0.22 }) },
+    odd: { taunt: (T) => { const h = Math.abs(Math.sin(T * 9)); return { lean: -0.1 + Math.sin(T * 9) * 0.1, hy: -82 - h * 9, ffy: -h * 9, fby: -h * 6, hwx: -18, hwy: -138, aw: -2.6, hsx: 26, hsy: -150, hd: Math.sin(T * 9) * 0.2 }; }, win: (T) => { /* nobody has taught them this dance */ const a = Math.sin(T * 6), h = Math.max(0, a); return { lean: a * 0.13, hy: -82 - Math.abs(a) * 7, ffx: 16, ffy: -h * 22, fbx: -14, fby: -Math.max(0, -a) * 22, hwx: 18 + a * 10, hwy: -150 - h * 14, aw: -1.3 + a * 0.5, hsx: 32 - a * 8, hsy: -122 - (1 - h) * 14, hd: a * 0.16 }; }, idle: (T, u) => ({ lean: 0.04 + Math.sin(u * 12) * 0.05, ffx: 26 + Math.max(0, Math.sin(u * 12)) * 10, ffy: -Math.max(0, Math.sin(u * 12)) * 7, hd: Math.sin(u * 7) * 0.26 }) },
+  };
   Rig.pose = (s) => {
-    let p = { ...(BASE[s.stance] || BASE.sword) }; const T = s.time + (s.seed || 0), br = Math.sin(T * 2.6) * 1.3 * (s.tired ? 2 : 1);
+    let p = { ...(BASE[s.stance] || BASE.sword) }; const T = s.time + (s.seed || 0), br = Math.sin(s.breath ?? T * 2.6) * 1.3 * (s.wind !== undefined ? 1 + 1.7 * s.wind : s.tired ? 2 : 1);
     p.hy += br * 0.5; p.hwy += br; p.hsy += br * 0.8;
     if (s.tired) { p.lean += 0.1; p.hy += 3; p.hwy += 5; }
     /* how they like to stand, and what they do while they wait */
+    const C = !s.bare && CLS[s.cls]; if (C) for (const z in C) p[z] = (p[z] || 0) + C[z] * (s.moving ? 0.75 : 1); p.tw = 0;
     const Q = STY[s.sty]; if (Q && !s.moving) for (const z in Q) p[z] += Q[z];
     if (s.idle && s.st === "idle" && !s.moving && !s.guard) idle(p, s.idle, T, s);
     if (s.moving) {
-      const w = s.walk * 0.052, sw = 21;
-      p.ffx = 5 + Math.cos(w) * sw; p.ffy = -Math.max(0, -Math.sin(w)) * 13; p.fbx = -5 - Math.cos(w) * sw; p.fby = -Math.max(0, Math.sin(w)) * 13;
-      p.hy += Math.abs(Math.sin(w)) * -3 + 1; p.lean += s.back ? -0.06 : 0.07; p.hwx += Math.cos(w) * 2.5;
+      const G = s.bare ? WALK : Rig.gait(s.cls), w = s.ph ?? s.walk * 0.052, sw = G.sw * (s.pace ?? 1), up = G.up * (0.5 + 0.5 * (s.pace ?? 1));
+      p.ffx = 5 + Math.cos(w) * sw; p.ffy = -Math.max(0, -Math.sin(w)) * up; p.fbx = -5 - Math.cos(w) * sw; p.fby = -Math.max(0, Math.sin(w)) * up;
+      p.hy += Math.abs(Math.sin(w)) * -G.bob + 1; p.lean += (s.back ? -0.06 : G.lean) + Math.sin(w) * G.roll; p.hwx += Math.cos(w) * 2.5; p.tw = -Math.cos(w) * 0.4; if (!s.bare && s.cls) { p.hwy += Math.abs(Math.cos(w)) * G.bob * 0.5; p.hsy += Math.abs(Math.sin(w)) * G.bob * 0.5; p.hd -= Math.sin(w) * G.roll * 0.8; }
     }
     /* nothing in the hands: arms hang, swing with the step, talk, or stretch */
     if (s.bare) {
@@ -122,24 +154,35 @@
       if (s.does && GL.Habit) p = GL.Habit.pose(p, s.does, T, mix);
     }
     if (s.guard) { p = mix(p, { hsx: s.twin ? 26 : 35, hsy: -116, as: s.twin ? -1.1 : 0, hy: p.hy + 6, lean: 0.17, hwx: s.twin ? 20 : p.hwx - 6, hwy: s.twin ? -112 : p.hwy, aw: s.twin ? -0.5 : s.pole ? -0.5 : p.aw, hd: 0.12 }, s.guardK ?? 1); }
-    const act = s.st === "attack" && ACT[s.mv];
+    const act = s.st === "attack" && ((OWN[s.cls] && OWN[s.cls][s.mv]) || ACT[s.mv]);
     if (act) {
       const [W, S] = act;
-      if (s.t < s.w) { const u = clamp(s.t / s.w, 0, 1); p = mix(p, W, u < 0.62 ? U.ease(u / 0.62) * 0.94 : 0.94 + (u - 0.62) * 0.3); if (W.run) { const w = T * 24; p.ffx = Math.cos(w) * 24 + 8; p.ffy = -Math.max(0, -Math.sin(w)) * 15; p.fbx = -Math.cos(w) * 24 - 8; p.fby = -Math.max(0, Math.sin(w)) * 15; } }
-      else if (s.t < s.w + s.a) { const q = clamp((s.t - s.w) / s.a, 0, 1); p = mix(mix(p, W, 1), S, U.outQ(clamp(q * 1.5, 0, 1))); if (S.spin) p.spin = q; if (S.run) { const w = T * 22; p.ffx = Math.cos(w) * 26 + 8; p.ffy = -Math.max(0, -Math.sin(w)) * 16; p.fbx = -Math.cos(w) * 26 - 8; p.fby = -Math.max(0, Math.sin(w)) * 16; } }
-      else { /* the weight carries on past the target before it is pulled back */ const u = clamp((s.t - s.w - s.a) / s.r, 0, 1), o = Math.sin(clamp(u / 0.42, 0, 1) * PI), sw = S.aw !== undefined && W.aw !== undefined && Math.abs(S.aw - W.aw) > 1 ? Math.sign(S.aw - W.aw) : 0; p = mix(mix(p, S, 1), p, U.ease(clamp((u - 0.14) / 0.86, 0, 1))); p.lean += o * 0.07; p.aw += o * sw * 0.42; p.hwy += o * sw * 9; p.hwx += o * (sw ? -3 : 5); }
+      /* the stroke gathers speed before it lands: at the moment of the blow the weapon is already there */
+      const lead = Math.min(0.075, s.w * 0.34), t0 = s.w - lead;
+      if (s.t < t0) { const u = clamp(s.t / t0, 0, 1); p = mix(p, W, u < 0.62 ? U.ease(u / 0.62) * 0.94 : 0.94 + (u - 0.62) * 0.3); p.tw = turn(s.mv, -U.ease(Math.min(1, u / 0.7))); if (W.run) { const w = T * 24; p.ffx = Math.cos(w) * 24 + 8; p.ffy = -Math.max(0, -Math.sin(w)) * 15; p.fbx = -Math.cos(w) * 24 - 8; p.fby = -Math.max(0, Math.sin(w)) * 15; } }
+      else if (s.t < s.w + s.a) { const q = clamp((s.t - s.w) / s.a, 0, 1), x = clamp((s.t - t0) / (lead + s.a * 0.42), 0, 1), e = x * x * (2.6 - 1.6 * x); p = mix(mix(p, W, 1.02), S, e); p.tw = turn(s.mv, -1 + 2.2 * Math.min(1, x * 1.3)); if (S.spin) p.spin = q; if (S.run) { const w = T * 22; p.ffx = Math.cos(w) * 26 + 8; p.ffy = -Math.max(0, -Math.sin(w)) * 16; p.fbx = -Math.cos(w) * 26 - 8; p.fby = -Math.max(0, Math.sin(w)) * 16; } }
+      else { /* the weight carries on past the target before it is pulled back */ const u = clamp((s.t - s.w - s.a) / s.r, 0, 1), o = Math.sin(clamp(u / 0.42, 0, 1) * PI), sw = S.aw !== undefined && W.aw !== undefined && Math.abs(S.aw - W.aw) > 1 ? Math.sign(S.aw - W.aw) : 0; p = mix(mix(p, S, 1), p, U.ease(clamp((u - 0.14) / 0.86, 0, 1))); p.tw = turn(s.mv, 1.2 * (1 - U.ease(u))); p.lean += o * 0.07; p.aw += o * sw * 0.42; p.hwy += o * sw * 9; p.hwx += o * (sw ? -3 : 5); }
     }
     if (s.st === "stagger") {
       const u = clamp(s.t / (s.dur || 0.6), 0, 1), q = Math.min(1, s.t / 0.07) * (1 - U.ease(clamp((u - 0.58) / 0.42, 0, 1))), H = REEL[s.why] || REEL[s.react && s.react.z] || REEL.poise, st = Math.sin(T * 15) * 7 * (1 - u); p = mix(p, H, q); if (H.step) { p.ffx += st * q; p.fbx -= st * q; }
       if (s.why === "blind") { p.hwx += Math.sin(T * 9) * 10 * q; p.hwy += Math.cos(T * 7) * 8 * q; } if (s.why === "head" || s.why === "fooled") { p.hd += Math.sin(T * 7) * 0.14 * q; p.lean += Math.sin(T * 5) * 0.06 * q; }
     }
+    /* the balance: the body goes where it was sent and the feet hurry after it */
+    if (s.tilt && !/floor|down|dead|netted/.test(s.st)) {
+      const k = s.tilt * (s.st === "attack" ? 0.75 : 1), n = Math.abs(k), st = Math.max(0, n - 0.22) * 34; p.lean += k * 0.4; p.hx += k * 10; p.hd -= k * 0.24; p.hy += n * 3; p.hsy -= n * 7; p.hsx += k * 4; p.hwy -= n * 4;
+      if (k > 0) p.ffx += st; else p.fbx -= st; if (s.drag) { p.ffx -= s.drag; p.fbx -= s.drag * 0.8; }
+    }
     if (s.react) react(p, s.react, s.st === "attack" ? 0.4 : s.st === "stagger" ? 0.6 : 1);
     /* knocked flat, then up again over one knee */
-    if (s.st === "floor") { const u = clamp(s.t / (s.dur || 1.1), 0, 1), dn = U.outQ(clamp(u / 0.2, 0, 1)), up = U.ease(clamp((u - 0.52) / 0.48, 0, 1)); p = mix(p, { hy: -60 - up * 8, lean: 0.1 + up * 0.25, ffx: 26, fbx: -4 - up * 26, hwx: -10 + up * 24, hwy: -70, aw: 0.3, hsx: 24, hsy: -96, as: 0.6, hd: 0.3 - up * 0.3 }, dn * (1 - Math.max(0, (u - 0.86) / 0.14))); p.fall = dn * Math.max(0, 1 - up * 1.7) * 0.98; p.kneel = up > 0.15 && up < 0.8; }
+    if (s.st === "floor") { const u = clamp(s.t / (s.dur || 1.1), 0, 1), dn = U.outQ(clamp(u / 0.2, 0, 1)), up = U.ease(clamp((u - 0.52) / 0.48, 0, 1)); p = mix(p, { hy: -60 - up * 8, lean: 0.1 + up * 0.25, ffx: 26, fbx: -4 - up * 26, hwx: -10 + up * 24, hwy: -70, aw: 0.3, hsx: 24, hsy: -96, as: 0.6, hd: 0.3 - up * 0.3 }, dn * (1 - Math.max(0, (u - 0.86) / 0.14))); p.fall = dn * Math.max(0, 1 - up * 1.7) * 0.98; p.kneel = up > 0.15 && up < 0.8;
+      /* face down: the arms go out to meet the sand, and push it away again */
+      if (s.fell < 0) { const g = p.fall; p.fall = -p.fall * 0.96; p = mix(p, { hwx: 34, hwy: -132, aw: -0.5, hsx: 40, hsy: -118, as: -0.7, hd: -0.35, ffx: 6, fbx: -14, lean: 0.02 }, g); } }
     if (s.st === "dodge") { const u = clamp(s.t / 0.36, 0, 1), q = Math.min(1, u / 0.22) * (1 - U.ease(clamp((u - 0.55) / 0.45, 0, 1))); p = mix(p, s.back ? { hy: -62, hx: -16, lean: -0.42, ffx: 36, ffy: -5, fbx: -36, hwx: -26, hwy: -98, aw: -0.9, hsx: 26, hsy: -118, hd: 0.3 } : { hy: -50, hx: 4, lean: 0.62, ffx: 34, fbx: -40, hwx: -20, hwy: -72, aw: 0.1, hsx: 26, hsy: -84, hd: -0.35 }, q); }
     if (s.st === "netted") { const w = Math.sin(T * 17) * 4; p = mix(p, { hy: -58, lean: 0.42, hwx: 20 + w, hwy: -78, aw: 0.6, hsx: 24 - w, hsy: -92, hd: 0.3 }, 1); }
-    if (s.st === "taunt") { const q = Math.sin(clamp(s.t / 0.95, 0, 1) * PI), w = Math.sin(T * 16) * 5; p = mix(p, { lean: -0.16, hwx: 14 + w, hwy: -184, aw: -1.4, hsx: 34, hsy: -112, hd: -0.2 }, clamp(q * 2, 0, 1)); }
-    if (s.st === "win") { const w = Math.abs(Math.sin(T * 4)) * 10; p = mix(p, { lean: -0.1, hwx: 8, hwy: -178 - w, aw: -1.5, hsx: 30, hsy: -96, ffx: 14, fbx: -14, hd: -0.25 }, clamp(s.t * 3, 0, 1)); }
+    if (s.st === "taunt") { const u = clamp(s.t / 0.95, 0, 1), q = Math.sin(u * PI), k = clamp(q * 2, 0, 1); p = mix(p, (MIND[s.temper] || MIND.vain).taunt(T, u), k); }
+    if (s.st === "win") { const q = (MIND[s.temper] || MIND.vain).win(T, s.t); /* a spear is stood on its butt, not in the sand */ if (s.pole && q.aw > 0.5) { q.aw = -1.5; q.hwy = Math.min(q.hwy, -84); q.hwx = 26; } p = mix(p, q, clamp(s.t * 3, 0, 1)); }
+    /* a quiet moment with room to spare: everybody fills it in their own way */
+    if (s.quirk > 0 && (s.st === "idle" || s.st === "move")) { const u = 1 - s.quirk; p = mix(p, (MIND[s.temper] || MIND.cool).idle(T, u), clamp(Math.sin(u * PI) * 1.8, 0, 1)); }
     if (s.st === "salute") { p = mix(p, { hwx: 22, hwy: -142, aw: -1.5, lean: 0, ffx: 8, fbx: -8, hy: -82 }, 1); }
     if (s.st === "down") { /* rocked back, knees go, then the finger goes up */ const u = clamp(s.t / 0.2, 0, 1), q = U.ease(clamp((s.t - 0.14) / 0.42, 0, 1)); p = mix(p, { lean: -0.46, hx: -16, hy: -74, hwx: -28, hwy: -104, aw: 0.5, hsx: -4, hsy: -130, as: -0.9, ffx: 28, fbx: -30, hd: -0.55 }, U.outQ(u) * (1 - q)); p = mix(p, { hx: -4, hy: -42, lean: 0.36, ffx: 22, ffy: 0, fbx: -36, fby: -2, hwx: 22, hwy: -14, aw: 0.05, hsx: 20, hsy: -118 - Math.sin(T * 3) * 2, as: 1.2, hd: 0.4, kneel: 1 }, q); p.kneel = q > 0.5; p.finger = q > 0.95; }
     p.feel = s.feel || { stagger: "pain", floor: "pain", netted: "worry", taunt: "shout", win: "laugh", down: "sad", dead: "pain", dodge: "worry" }[s.st] || (s.st === "attack" ? (s.t > s.w ? "shout" : "angry") : s.flinch > 0 || (s.react && s.react.t < 0.35 && !/block|parry|jar/.test(s.react.k)) ? "pain" : s.guard ? "angry" : s.tired ? "worry" : { laugh: "laugh", wave: "glad", box: "angry", stretch: "glad" }[s.does] || "");

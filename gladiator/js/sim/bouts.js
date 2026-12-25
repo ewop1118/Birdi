@@ -213,6 +213,7 @@
         if (R.chance(Math.max(0.01, p))) { S.died = 1; S.lines.push(f.name + " did not leave the arena alive."); GL.news(f.name + ", of your school, was killed in " + GL.CITIES[m.city].name + ".", "arena"); GL.kill(f, "in the arena at " + GL.CITIES[m.city].name); }
       }
     } else {
+      G.home = { d: G.day, w: out.win ? 1 : 0, hp: U.clamp(out.hp ?? 1, 0, 1) };
       G.hab = out.hab || G.hab; const st = G.st, add = (k, v) => { st[k] = (st[k] || 0) + (v || 0); }; add("guards", out.stats.block); add("dodges", out.stats.dodge); add("feints", out.stats.feints); add("wishes", out.wishes); if (m.beasts && out.win) add("hunts", 1); if (m.type === "last" && out.win) add("lasts", 1);
       G.st.parries += out.stats.parry; G.st.best = Math.max(G.st.best, Math.round(out.stats.big));
       if (out.win) { G.st.wins++; G.st.streak++; G.me.morale = U.clamp(G.me.morale + 5, 0, 100); } else { G.st.streak = 0; G.me.morale = U.clamp(G.me.morale - 7, 0, 100); }
