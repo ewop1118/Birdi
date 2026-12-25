@@ -40,11 +40,11 @@
   };
   X.HOME = HOME;
   const kind = (f) => Object.keys(GL.TEMPER).find((k) => (f.traits || []).some((t) => GL.TEMPER[k].includes(t))) || "cool";
-  X.greet = (G) => (G.seen && G.seen.d >= G.day - 1 && !G.seen.met ? (G.seen.w ? (G.seen.hp < 0.25 ? "close" : "won") : "lost") : "");
+  X.greet = (G) => (G.home && G.home.d >= G.day - 1 && !G.home.met ? (G.home.w ? (G.home.hp < 0.25 ? "close" : "won") : "lost") : "");
   X.word = (f, k) => pick(HOME[k][kind(f)]);
   /* the nearest few come over; whoever is sparring only lifts a hand */
   X.welcome = (live, t) => {
-    const G = GL.G, k = X.greet(G); if (!k) return null; G.seen.met = 1; const me = live.me, l = live.people.filter((a) => a.f && !a.rival && !a.duel && !a.sour && !a.still && Math.abs(a.x - me.x) < 1100).sort((a, b) => Math.abs(a.x - me.x) - Math.abs(b.x - me.x)).slice(0, 4);
+    const G = GL.G, k = X.greet(G); if (!k) return null; G.home.met = 1; const me = live.me, l = live.people.filter((a) => a.f && !a.rival && !a.duel && !a.sour && !a.still && Math.abs(a.x - me.x) < 1100).sort((a, b) => Math.abs(a.x - me.x) - Math.abs(b.x - me.x)).slice(0, 4);
     l.forEach((a, i) => { const d = i % 2 ? -1 : 1; a.err = { k: k === "lost" ? "still" : i % 3 === 0 ? "cheer" : i % 3 === 1 ? "clap" : "wave", x: Math.max(80, me.x + d * (100 + (i >> 1) * 74)), y: Math.min(664, me.y + (i > 1 ? -14 : 8)), face: -d, s: 7 + i }; a.tx = a.err.x; a.ty = a.err.y; if (Math.abs(a.x - a.tx) > 420) a.x = a.tx + Math.sign(a.x - a.tx) * 420; });
     return l.length ? { a: l[0], b: l[1], k, t: t + 1.4 } : null;
   };

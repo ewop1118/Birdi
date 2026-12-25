@@ -470,6 +470,9 @@ test("every city has corners and jokes of its own, and every keepsake looks like
   const G = boss(800), H = GL.Heart; for (const c of GL.CITY_IDS) { G.city = c; const own = H.nooks("street").filter((n) => n.city); assert(own.every((n) => n.city === c) && own.length === (c === "capua" ? 0 : 2), c); assert(GL.WALL.filter((w) => w.city === c).length >= 3); for (let i = 0; i < 6; i++) { G.day += 3; const w = H.wall(); assert(w.length <= 5 && new Set(w).size === w.length); w.forEach((t) => assert(!wordless.test(t), t)); assert(GL.WALL.some((x) => x.city === c && H.fill(x.t) === w[0])); } }
   const k = [...GL.SHELF.map((x) => x[4]), ...Object.values(GL.QUIRK_TALES).map((q) => q.gift[2]), ...Object.values(GL.OWN_TALES).map((q) => q[2][2])]; assert.strictEqual(new Set(k).size, k.length, "two that look alike: " + k.filter((x, i) => k.indexOf(x) !== i)); G.keep = [{ n: "A clothes peg", t: "x", k: "wood" }]; assert.strictEqual(H.shelf().find((x) => x.n === "A clothes peg").k, "peg", "an old save");
 });
+test("a bout leaves word at home, and the story's memory alone", () => {
+  const G = setup(23), n = Object.keys(G.seen).length, m = GL.Bouts.make(G.me, { type: "duel", city: "capua" }); m.who = "me"; fight(m); assert(G.home && G.home.d === G.day && "w" in G.home && G.home.hp >= 0 && G.home.hp <= 1); assert(Object.keys(G.seen).length >= n, "scenes already seen were forgotten"); assert(!("hp" in G.seen));
+});
 function endings() { GL.G = GL.newGame({ seed: 3 }); const G = GL.G; G.phase = "free"; G.human = 50; G.inf = 200; GL.School.found("capua", "X"); const c = GL.SCENES.legend.s.find((x) => x.c).c; assert(c.every((x) => !x.if || x.if(G))); c.forEach(() => { delete G.flags.ended; playScene("legend"); assert(G.flags.ended); }); }
 const RUNS = [["murmillo", 11], ["retiarius", 22], ["dimachaerus", 33], ["thraex", 44], ["hoplomachus", 55], ["secutor", 66]];
 const DAYS = 480, arg = process.argv.indexOf("--career");
