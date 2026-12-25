@@ -56,7 +56,7 @@
   GL.Save = {
     list: () => { const s = read(); return [1, 2, 3].map((i) => (s[i] ? { slot: i, ...s[i].meta } : { slot: i, empty: 1 })); },
     write: (slot = GL.slot || 1) => {
-      const G = GL.G; if (!G || G.over) return false;
+      const G = GL.G; if (!G || G.over || GL.Save.hold) return false;
       G.rs = GL.rng.get(); const s = read();
       s[slot] = { meta: { name: G.me.name, day: G.day, lvl: G.me.lvl, phase: G.pro ? "home" : G.phase, chapter: G.chapter, fame: G.fame, cls: G.me.cls, t: Date.now() }, g: G };
       try { store().setItem(KEY, JSON.stringify(s)); GL.slot = slot; return true; } catch { GL.toast("The save could not be written: browser storage is full or blocked.", "bad"); return false; }

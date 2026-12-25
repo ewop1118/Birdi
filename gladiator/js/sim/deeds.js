@@ -64,11 +64,20 @@
   };
   D.mates = () => { const G = G_(); const own = D.own(); if (own) return own.roster.map(GL.F); if (G.city === "capua") return GL.house("corvinus").roster.map(GL.F).filter(Boolean); return []; };
   D.sparEnd = (f, win) => { const G = G_(); GL.bond(G.me, f, win ? 4 : 7); const xp = 16 + f.lvl * 4, u = GL.addXp(G.me, xp); if (GL.isMine(f.id)) { GL.addXp(f, 20); f.loyalty = U.clamp(f.loyalty + 2, 0, 100); } GL.train(G.me, "tec", 0.5); me("cond", -10); return { xp, u }; };
-  D.classCost = () => 3;
+  /* a master of one class, staying at the school for a week */
+  D.guest = () => { const G = G_(); if (G.guest && G.guest.d < G.day) G.guest = null; return G.guest || null; };
+  D.classCost = (c) => (D.guest() && G_().guest.k === c ? 1 : 3);
+  /* new arms, new body: every point ever put into a skill, a mastery or an attribute comes back, to be spent again. What you were born with stays */
+  D.respec = (M) => {
+    const O = GL.ORIGINS[M.origin].mods, n = { ap: 0, sp: 0 }; for (const k in M.skills) n.sp += M.skills[k]; for (const c in M.mastery) for (const k in M.mastery[c]) n.sp += M.mastery[c][k]; M.skills = {}; M.mastery = {}; M.sp += n.sp;
+    for (const k of GL.ATTR_IDS) { const b = 12 + (O[k] || 0), v = Math.floor(M.attr[k]); if (v > b) { n.ap += v - b; M.attr[k] = M.attr[k] - (v - b); } } M.ap += n.ap; return n;
+  };
+  /* where a fighter of this class would put them */
+  D.spread = (M) => { const L = GL.LEAN[M.cls], got = GL.ATTR_IDS.map(() => 0); let n = 0; while (M.ap > 0) { let b = -1; GL.ATTR_IDS.forEach((k, i) => { if (M.attr[k] < 99 && (b < 0 || (got[i] + 1) / L[i] < (got[b] + 1) / L[b])) b = i; }); if (b < 0) break; M.attr[GL.ATTR_IDS[b]]++; got[b]++; M.ap--; n++; } return n; };
   D.setClass = (c) => {
-    const G = G_(), M = G.me; if (M.cls === c) return null; if (G.ap < 3) return "Learning new footing takes a whole day.";
+    const G = G_(), M = G.me; if (M.cls === c) return null; const cost = D.classCost(c); if (G.ap < cost) return cost > 1 ? "Learning new footing takes a whole day." : "Your day is used up.";
     if (G.booked.some((m) => (m.who === "me" || m.ally === "me") && m.day - G.day < 2)) return "Not the day before a bout.";
-    G.ap = 0; const o = GL.CLASSES[M.cls].attr, n = GL.CLASSES[c].attr; void o; void n; M.cls = c;
+    G.ap -= cost; M.cls = c; D.back = D.respec(M);
     for (const k in M.gear) if (M.gear[k] && !GL.canUse(c, M.gear[k])) { G.inv.push(M.gear[k]); M.gear[k] = null; }
     const C = GL.CLASSES[c]; [["weapon", C.weapons], ["off", C.off], ["head", C.heads]].forEach(([s, ids]) => { if (M.gear[s]) return; const i = G.inv.filter((x) => ids.includes(x.base) && !x.lock).sort((a, b) => b.q - a.q)[0]; if (i) { M.gear[s] = i; G.inv = G.inv.filter((x) => x !== i); } else M.gear[s] = GL.makeItem(ids[0], 0); });
     /* and whatever of your own fits the empty places */ for (const s in GL.LISTS) if (!M.gear[s]) { const i = G.inv.filter((x) => GL.BASES[x.base].slot === s && GL.canUse(c, x) && !x.lock).sort((a, b) => b.q - a.q)[0]; if (i) { M.gear[s] = i; G.inv = G.inv.filter((x) => x !== i); } }

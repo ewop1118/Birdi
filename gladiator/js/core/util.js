@@ -50,6 +50,7 @@ globalThis.GL = globalThis.GL || {};
 
   U.num = (n) => Math.round(n).toLocaleString("en-US");
   U.hs = (n) => U.num(n) + " HS";
+  GL.aOr = (w) => (/^[aeiou]/.test(w) ? "an " : "a ") + w;
   U.plural = (n, w, p) => n + " " + (n === 1 ? w : p || w + "s");
   U.roman = (n) => {
     let s = "";

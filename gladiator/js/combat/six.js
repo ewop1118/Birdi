@@ -150,7 +150,7 @@
     if (!n.kind) return false; n.t += dt; n.x += (n.face * n.sp + g.gust * 60) * dt; n.z += n.vz * dt; const land = (x) => { n.dead = 1; if (n.kind === "arrow" && !n.mv.free && !g.ring) (g.drops = g.drops || []).push({ x: clamp(x ?? n.x, 60, g.W - 60), z: clamp(n.z + (g.rnd() - 0.5) * 16, 14, g.D - 14), k: n.kind, face: n.face }); if (n.kind === "javelin") ev(g, "stick", { x: n.x, z: n.z, k: n.kind, face: n.face }); else if (n.kind === "arrow") ev(g, "stick", { x: n.x, z: n.z, k: "arrow", face: n.face, quiet: 1 }); };
     if (n.t > n.life || n.x < 20 || n.x > g.W - 20) { land(); return true; }
     for (const o of g.list) if (o.team !== n.a.team && alive(o) && !n.met.has(o) && Math.abs(o.x - n.x) < 30 && Math.abs(o.z - n.z) < (o.mount ? 44 : 32)) {
-      n.met.add(o); if (o.state === "floor" || o.safe > 0) continue;
+      n.met.add(o); if (o.state === "floor" || o.safe > 0) continue; if (GL.Feats.deflect(g, o, n)) { n.dead = 1; break; }
       if (n.kind === "noose") {
         if (o.state === "dodge" && o.t < o.st.iframes + 0.08) { ev(g, "evade", { c: o }); favor(g, o, 5); continue; } n.dead = 1; if (o.bound) break;
         const res = o.st.netRes || 0; if (res > 0.4 && g.rnd() < 0.35) { ev(g, "cut", { c: o }); break; } if (o.guard && o.face !== n.face && g.rnd() < 0.3) { ev(g, "slid", { c: o }); break; }

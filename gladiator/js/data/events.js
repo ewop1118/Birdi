@@ -10,7 +10,12 @@
   const luck = (p, a, b) => (G, f) => (R.chance(p) ? a : b)(G, f);
   const say = (t, e) => (G, f) => { const o = typeof e === "function" ? e(G, f) : GL.fx(e); return [{ say: t }, ...(o || [])]; };
 
+  /* a master of some other class asks for a bed. Which one follows from the life you are living, so that the page and the event agree */
+  const guest = (G) => { const L = GL.CLASS_IDS.filter((k) => k !== G.me.cls && !(G.guests || []).includes(k)); return L[(G.seed + (G.guests || []).length * 5) % L.length]; };
+  const stay = (days) => (G) => { const k = guest(G); G.guests = (G.guests || []).concat(k).slice(-8); G.guest = { k, n: GL.GUESTS[k][0], d: G.day + days }; return [GL.GUESTS[k][0] + " stays for " + days + " days", "Changing to " + GL.CLASSES[k].name.toLowerCase() + " takes one hour while they are here"]; };
   E.LIST = [
+    { id: "guest", w: 5, if: (G) => G.flags.oath && G.day > 6 && !(G.guest && G.guest.d >= G.day), title: "Somebody at the gate", get text() { const k = guest(GL.G); return `${GL.GUESTS[k][0]}, ${GL.aOr(GL.CLASSES[k].name.toLowerCase())}, is on the road to the next games and asks for a bed. ${GL.GUESTS[k][1]}`; }, c: [
+      { t: "Give them your own bed, and ask questions.", fx: many(stay(8), { cond: -6 }), res: "You sleep on the straw, badly, and learn a great deal at breakfast. You can try those arms under Training, Class, whenever you like." }, { t: "Pay for a proper supper. (60 HS)", need: { money: 60 }, fx: many({ money: -60, why: "Supper for a guest" }, stay(12), { xp: 30 }), res: "It is the kind of supper after which people show you things. You can try those arms under Training, Class, whenever you like." }, { t: "“There is an inn down the road.”", fx: { human: -1 }, res: "There is. It has fleas, and a better cook." }] },
     /* --- while a slave --- */
     { id: "bread", w: 3, if: slave, who: "bato", title: "Extra barley", text: "The cook has miscounted. There is one bowl too many, and three people looking at it.", c: [
       { t: "Take it. You fight tomorrow, or soon enough.", fx: { cond: 25, rel: { achil: -3 } }, res: "It tastes of nothing at all. It is wonderful." }, { t: "Give it to the new boy who has not eaten.", fx: { human: 4, rel: { maro: 5, philaenis: 4 } }, res: "He eats it standing up, in case you change your mind." }, { t: "Wrestle for it.", fx: luck(0.6, say("You win the bowl, and most of it is still inside.", { cond: 15, xp: 25, rel: { achil: 3 } }), say("You lose, to Achillia, in about a breath.", { cond: -8, xp: 20, rel: { achil: 5 } })) }] },

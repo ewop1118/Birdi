@@ -2,6 +2,21 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Thirteen ways to fight, and an afternoon in each of them
+
+### Done
+
+- **A technique for every class** (`js/combat/feats.js`). The special stays what it was: paid with Furor, one big moment. The technique costs breath, has its own timer, and changes how the class is played: saved-up blows behind the scutum, a step round the back, a vault on the trident, a run with the head down, a planted spear, fighting with no guard, a throw, a line in the sand, a whistle for the horse, iron thorns, a humming rope, a step on the javelin, a caught blade. Same breath, poise, guard and dodge as everything else.
+- **The computer uses them and answers them.** Clever ones stop hitting the boards, wait out a planted spear, walk round the thorns, and hold back when the iron arm is out.
+- **Trying a class** (`js/ui/trial.js`), from the class page at the gate and in training, and by borrowing the arms of somebody in the yard: a lesson with every blow, a practice bout, or two masters to watch. The career is put aside and a copy steps in. Nothing is saved while a trial runs, not even if the page is closed.
+- **The class page** plays both abilities on the stage, says what they are for and how people get round them, and whom you know who fights like that.
+- **Guests.** A master of another class asks for a bed. While they stay, changing to that class takes an hour. Classes you have met on the sand can be watched.
+- **Changing class starts the numbers over.** Every attribute and skill point ever spent comes back. They can be spent one by one, five at a time, or the way the class spends them.
+
+### Worth another look
+
+- Sounds were made by rule and not judged by ear. Real iPhones, iPads and Chromebooks have not been tried.
+
 ## Hair that grows, and thirteen schools
 
 ### Done
