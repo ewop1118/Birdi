@@ -11,7 +11,9 @@
   /* skin tones after the first six are only for the creator, so older saves keep their numbers */
   GL.SKINS.push("#f6d9bf", "#a9714a", "#7c4c30", "#4d2d1c"); GL.SKIN_ORDER = [6, 0, 1, 2, 3, 7, 4, 8, 5, 9];
   const S = (GL.STYLE = {
-    hairCol: ["#17110d", "#33241a", "#5a3d24", "#7a3b1c", "#a35a2a", "#c98a3c", "#e0c07a", "#8f8a84", "#d9d5cc"],
+    hairCol: ["#17110d", "#33241a", "#5a3d24", "#7a3b1c", "#a35a2a", "#c98a3c", "#e0c07a", "#8f8a84", "#d9d5cc", "#46301f", "#7b5836", "#9a7748", "#5c2a18", "#8a4a26", "#5f5a55", "#efebe2"],
+    /* the same colors in the order a comb would find them: black, the browns, auburn and red, the blonds, gray and white */
+    hairShow: ["#17110d", "#33241a", "#46301f", "#5a3d24", "#7b5836", "#5c2a18", "#7a3b1c", "#8a4a26", "#a35a2a", "#9a7748", "#c98a3c", "#e0c07a", "#5f5a55", "#8f8a84", "#d9d5cc", "#efebe2"],
     eyeCol: ["#3a2212", "#6b4423", "#8a6a2a", "#5d6b3a", "#3f6a5a", "#3f5a7a", "#7f97a8", "#5a5a5e"],
     dye: ["#7b1a14", "#a5402b", "#c9782c", "#d8b25c", "#5f7038", "#2d4a37", "#1f4657", "#23407a", "#4b3a66", "#5a1838", "#e9dfc8", "#8f8674", "#5b3a2a", "#2b2422", "#141214"],
     ink: ["#22344f", "#1f1a18", "#7b2118", "#2f5a4a"],
@@ -27,9 +29,11 @@
     mouth: [["even", "Even"], ["full", "Full"], ["thin", "Thin"], ["smirk", "Smirk"], ["stern", "Stern"]],
     brow: [["natural", "Natural"], ["thick", "Thick"], ["thin", "Thin"], ["arched", "Arched"], ["joined", "Joined"], ["slit", "Slit", hs(60)], ["none", "Shaved"]],
     mark: [["none", "None"], ["freckles", "Freckles"], ["mole", "Mole"], ["gaunt", "Hollow cheeks"], ["lines", "Deep lines"], ["paint", "Eye paint", hs(80)]],
-    hair: [["short", "Short"], ["crop", "Caesar"], ["shaved", "Shaved"], ["bald", "Bald"], ["wavy", "Wavy"], ["curly", "Curly"], ["long", "Long"], ["tail", "Tied back"], ["rows", "Braided rows"], ["braid", "Long braid"], ["twin", "Two braids"], ["bun", "Bun"], ["undercut", "Shaved sides"], ["topknot", "Topknot"], ["bob", "Nile cut"],
-      ["knot", "Suebian knot", hs(180)], ["cirrus", "Boxer's tail", hs(140)], ["locks", "Dreadlocks", hs(160)], ["crest", "Crest", wins(10)], ["melon", "Melon waves", hs(220)], ["flavian", "Flavian curls", rep(120)], ["mane", "Lion's mane", hunts(1)], ["beads", "Golden braids", win]],
-    beard: [["none", "None"], ["stubble", "Stubble"], ["short", "Short"], ["full", "Full"], ["goatee", "Goatee"], ["stache", "Moustache"], ["chops", "Whiskers"], ["strap", "Chin strap"], ["curled", "Curled"], ["long", "Long"], ["fork", "Forked", hs(120)], ["plait", "Plaited", hs(150)], ["ringed", "Gold rings", win]],
+    hair: [["short", "Short"], ["crop", "Close crop"], ["shaved", "Shaved"], ["bald", "Bald"], ["buzz", "Stubbled scalp"], ["textured", "Rough cut"], ["caesar", "Combed forward"], ["side", "Parted"], ["swept", "Swept back"], ["messy", "Slept on it"], ["wavy", "Wavy"], ["curly", "Curly"], ["coils", "Tight coils"], ["cloud", "Full curls"],
+      ["medium", "To the jaw"], ["long", "Long"], ["waves", "Long waves"], ["ringlets", "Ringlets"], ["half", "Half tied"], ["tail", "Tied high"], ["nape", "Tied low"], ["rows", "Braided rows"], ["braid", "Long braid"], ["twin", "Two braids"], ["war", "Braids and loose"], ["bun", "Bun and pin"], ["lowbun", "Low bun"], ["ring", "Thin on top"], ["undercut", "Shaved sides"], ["topknot", "Topknot"], ["bob", "Nile cut"],
+      ["knot", "Suebian knot", hs(180)], ["cirrus", "Boxer's tail", hs(140)], ["lock", "One long lock", hs(120)], ["crownb", "Braided crown", hs(160)], ["locks", "Dreadlocks", hs(160)], ["crest", "Crest", wins(10)], ["melon", "Melon waves", hs(220)], ["flavian", "Flavian curls", rep(120)], ["mane", "Lion's mane", hunts(1)], ["beads", "Golden braids", win]],
+    line: [["even", "Even"], ["low", "Low"], ["high", "High"], ["peak", "Peaked"], ["square", "Square"], ["recede", "Receding"], ["thin", "Far back"]],
+    beard: [["none", "Clean-shaven"], ["stubble", "Stubble"], ["heavy", "Heavy stubble"], ["short", "Short"], ["box", "Trimmed"], ["full", "Full"], ["wild", "Wild"], ["sage", "Philosopher's"], ["goatee", "Goatee"], ["tuft", "Tuft"], ["stache", "Moustache"], ["walrus", "Heavy moustache"], ["gaul", "Gaulish moustache"], ["burns", "Sideburns"], ["chops", "Whiskers"], ["mutton", "Whiskers and lip"], ["strap", "Chin strap"], ["curled", "Curled"], ["long", "Long"], ["square", "Squared, eastern", hs(130)], ["fork", "Forked", hs(120)], ["plait", "Plaited", hs(150)], ["ringed", "Gold rings", win]],
     build: [["lean", "Lean"], ["athletic", "Athletic"], ["powerful", "Powerful"], ["stocky", "Stocky"], ["heavy", "Heavy"]],
     prop: [["even", "Balanced"], ["broad", "Broad shoulders"], ["legs", "Long legs"], ["arms", "Big arms"], ["narrow", "Slim waist"]],
     height: [["s2", "Short"], ["s1", "Below average"], ["m", "Average"], ["t1", "Tall"], ["t2", "Giant"]],

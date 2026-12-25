@@ -52,6 +52,9 @@
     rip(d) { const p = D(d); for (const x of [c, h]) { x.globalCompositeOperation = "destination-out"; x.fillStyle = "#000"; x.fill(p); x.globalCompositeOperation = "source-over"; } h.globalCompositeOperation = "destination-over"; h.fillStyle = "rgb(0,128,100)"; h.fill(p); h.globalCompositeOperation = "source-over"; },
     /* a hair or a thread: it lies on whatever is there and may stick out past the edge */
     strand(d, w, l, up, col, a = 1, m = M.hair) { const p = D(d); h.lineCap = h.lineJoin = "round"; h.strokeStyle = `rgb(${lv(l)},${128 + Math.min(120, Math.round(up / KG))},${m})`; h.lineWidth = w; h.stroke(p); K.ink(p, col, w, a, 1); },
+    /* the same, for a path that is already made and a hand in a hurry */
+    lay(p, w, l, up, col, a) { h.strokeStyle = `rgb(${lv(l)},${128 + Math.min(120, Math.round(up / KG))},50)`; h.lineWidth = w; h.stroke(p); c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = w; c.stroke(p); c.globalAlpha = 1; },
+    slab(p, l, col) { h.fillStyle = `rgb(${lv(l)},128,50)`; h.fill(p); c.fillStyle = col; c.fill(p); },
     /* a soft swelling or hollow. big: how it moves the whole layer, for muscles */
     bump(x, y, rx, ry, a, up) { h.save(); h.translate(x, y); h.rotate(a); h.scale(rx, ry); const g = h.createRadialGradient(0, 0, 0, 0, 0, 1), q = Math.abs(up) / KG; if (up > 0) { h.globalCompositeOperation = "lighter"; for (const [t, k] of [[0, 1], [0.35, 0.86], [0.7, 0.36], [1, 0]]) g.addColorStop(t, `rgb(0,${Math.min(127, Math.round(q * k))},0)`); } else { h.globalCompositeOperation = "multiply"; for (const [t, k] of [[0, 1], [0.35, 0.86], [0.7, 0.36], [1, 0]]) g.addColorStop(t, `rgb(255,${Math.max(0, Math.round(255 * (1 - (q * k) / 128)))},255)`); } h.fillStyle = g; h.beginPath(); h.arc(0, 0, 1, 0, 7); h.fill(); h.restore(); },
     blush(x, y, rx, ry, a, col, al) { c.save(); c.globalCompositeOperation = "source-atop"; c.translate(x, y); c.rotate(a); c.scale(rx, ry); const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, col); g.addColorStop(1, col + "00"); c.globalAlpha = al; c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore(); },
@@ -63,11 +66,19 @@
 
   const box = (S, O, w, hh, r) => { const n = 2 * r + 1; for (let y = 0; y < hh; y++) { const i0 = y * w; let s = 0; for (let k = -r; k <= r; k++) s += S[i0 + Math.min(w - 1, Math.max(0, k))]; for (let x = 0; x < w; x++) { Z[i0 + x] = s / n; s += S[i0 + Math.min(w - 1, x + r + 1)] - S[i0 + Math.max(0, x - r)]; } } for (let x = 0; x < w; x++) { let s = 0; for (let k = -r; k <= r; k++) s += Z[Math.min(hh - 1, Math.max(0, k)) * w + x]; for (let y = 0; y < hh; y++) { O[y * w + x] = s / n; s += Z[Math.min(hh - 1, y + r + 1) * w + x] - Z[Math.max(0, y - r) * w + x]; } } };
 
+  /* something laid over the rest that stays the same while the rest changes, such as the hair over a face that frowns: painted once by itself, color and height, and then only put down */
+  const layers = new Map(); let at0 = null;
+  R.layer = (key, bx, paint) => {
+    if (!at0) return paint(K); const Q = at0[1], id = key + "@" + Q, w = Math.ceil(bx[2] * Q), H = Math.ceil(bx[3] * Q); let L = layers.get(id); if (L) { layers.delete(id); layers.set(id, L); } else {
+      const mk = () => { const k = document.createElement("canvas"); k.width = w; k.height = H; const x = k.getContext("2d"); x.scale(Q, Q); x.translate(-bx[0], -bx[1]); x.lineJoin = x.lineCap = "round"; return x; }, a = mk(), b = mk(), c0 = c, h0 = h, b0 = R.bx; c = a; h = b; R.bx = bx; try { paint(K); } finally { c = c0; h = h0; R.bx = b0; } b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = "destination-in"; b.drawImage(a.canvas, 0, 0); L = [a.canvas, b.canvas]; layers.set(id, L); if (layers.size > 36) layers.delete(layers.keys().next().value); }
+    const x = Math.round((bx[0] - at0[0][0]) * Q), y = Math.round((bx[1] - at0[0][1]) * Q); for (const [k, i] of [[c, 0], [h, 1]]) { k.save(); k.setTransform(1, 0, 0, 1, 0, 0); k.globalAlpha = 1; k.globalCompositeOperation = "source-over"; k.drawImage(L[i], x, y); k.restore(); }
+  };
+
   /* box: [x, y, w, h] in units. o.form(x, y): the volume underneath. o.light: where it comes from. o.wear 0..1. o.far: the arm on the other side */
   R.make = (bx, Q, paint, o = {}) => {
     const w = Math.ceil(bx[2] * Q), H = Math.ceil(bx[3] * Q); room(w, H);
     for (const x of [c, h]) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = "source-over"; } c.clearRect(0, 0, w, H); h.fillStyle = "rgb(0,128,100)"; h.fillRect(0, 0, w, H); for (const x of [c, h]) { x.save(); x.beginPath(); x.rect(0, 0, w, H); x.clip(); x.scale(Q, Q); x.translate(-bx[0], -bx[1]); x.lineJoin = x.lineCap = "round"; }
-    paint(K); c.restore(); h.restore(); c.setTransform(1, 0, 0, 1, 0, 0); h.setTransform(1, 0, 0, 1, 0, 0);
+    R.bx = o.cull === 0 ? null : bx; at0 = [bx, Q]; paint(K); R.bx = at0 = null; c.restore(); h.restore(); c.setTransform(1, 0, 0, 1, 0, 0); h.setTransform(1, 0, 0, 1, 0, 0);
     const im = c.getImageData(0, 0, w, H), P = im.data, V = h.getImageData(0, 0, w, H).data, form = o.form, wear = o.wear || 0, far = o.far ? 0.74 : 1, sd = (o.seed || 0) * 37;
     for (let y = 0, i = 0, j = 0; y < H; y++) { const uy = bx[1] + (y + 0.5) / Q; for (let x = 0; x < w; x++, i++, j += 4) { if (!P[j + 3]) { A[i] = -1; continue; } const m = V[j + 2], n = (((y + sd) & 127) << 7) + ((x + sd) & 127); let f = V[j] * KR + (V[j + 1] - 128) * KG; if (o.only && (m < 75 || m > 92)) P[j + 3] = 0; if (form) f += form(bx[0] + (x + 0.5) / Q, uy); if (m < 25) f += ((x + y) & 1 ? 0.05 : -0.05) + fine[n] * 0.05; else if (m > 125 && m < 175) f += fine[n] * 0.12 + slow[n] * 0.2; else if (m > 175 && m < 225) f += streak[n] * 0.2; else if (m > 225) f += slow[n] * 0.22 * (0.5 + wear); else if (m > 75) f += fine[n] * 0.022; A[i] = f; } }
     /* smooth out the steps of the canvas, then a wide blur: what lies lower than its surroundings is in the shade */

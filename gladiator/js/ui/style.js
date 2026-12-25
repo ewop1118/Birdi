@@ -16,7 +16,7 @@
   const armed = (d) => { const w = d.f.gear && d.f.gear.weapon ? d.f.gear.weapon.base : "gladius"; return GL.Rig.kind(w); };
   const CATS = [
     ["face", "Face", "eye", [["fs", "Face", look("fs", "face")], ["skin", "Skin", { sw: "skin" }], ["ec", "Eyes", { sw: "ec" }], ["ns", "Nose", look("ns", "nose")], ["mt", "Mouth", look("mt", "mouth")], ["br", "Eyebrows", look("br", "brow")], ["mk", "Features", look("mk", "mark")]]],
-    ["hair", "Hair", "comb", [["hs", "Hairstyle", look("hs", "hair")], ["hc", "Hair color", { sw: "hair" }], ["bs", "Beard", { ...look("bs", "beard"), if: (d) => !d.f.f }]]],
+    ["hair", "Hair", "comb", [["hs", "Hairstyle", look("hs", "hair")], ["hc", "Color", { sw: "hair" }], ["hl", "Hairline", { ...look("hl", "line"), get: (d) => d.look.hl || "even" }], ["bs", "Beard", { ...look("bs", "beard"), if: (d) => !d.f.f }]]],
     ["body", "Body", "hand", [["build", "Build", look("build", "build")], ["height", "Height", look("height", "height")], ["prop", "Proportions", look("prop", "prop")], ["tone", "Muscle", look("tone", "tone")], ["stance", "Stance", look("stance", "stance")], ["idle", "Habit", look("idle", "idle")]]],
     ["marks", "Marks", "scars", [["grit", "Wear and dirt", { ...look("grit", "grit"), get: (d) => d.look.grit || "none" }], ["sc", "Scars", { l: "scar", many: 1, get: (d) => d.look.sc || [], set: (d, v) => { const h = d.look.sc || []; d.look.sc = h.includes(v) ? h.filter((x) => x !== v) : [...h, v]; mark = h.includes(v) ? d.look.sc[d.look.sc.length - 1] || "" : v; } }], ["tface", "Face", tat("face")], ["tneck", "Neck", tat("neck")], ["tchest", "Chest", tat("chest")], ["tarm", "Arm", tat("arm")], ["tfore", "Forearm", tat("fore")], ["tleg", "Leg", tat("leg")], ["tc", "Ink", { sw: "tc" }]]],
     ["armor", "Armor", "helm", [["helm", "Helmet", wear("helm", { mat: 1, c: 1 })], ["plume", "Plume", wear("plume")], ["mask", "Face cover", wear("mask", { mat: 1 })], ["chest", "Chest", wear("chest", { mat: 1 })], ["shoulder", "Shoulders", wear("shoulder", { mat: 1 })], ["arm", "Arms", wear("arm", { mat: 1 })], ["legs", "Legs", wear("legs", { mat: 1 })], ["shield", "Shield", wear("shield", { mat: 1, c: 1, c2: 1 })]]],
@@ -30,7 +30,7 @@
   /* ---- drawing ---- */
   const person = (d) => { const f = d.f; f.look = d.look; f.wear = d.wear; f._k = null; return f; };
   const ONFACE = ["eye", "cheek", "brow", "lip", "nose", "temple", "jaw"];
-  const FACEY = new Set(["fs", "ns", "mt", "br", "mk", "hs", "bs", "tface", "tneck", "mask", "sc"]);
+  const FACEY = new Set(["fs", "ns", "mt", "br", "mk", "hs", "hl", "bs", "tface", "tneck", "mask", "sc"]);
   /* where to look for each kind of thing: [x, y of the middle, height shown] in the figure's own units */
   const AT = { helm: [4, -150, 74], plume: [0, -158, 86], mask: [6, -146, 60], chest: [0, -112, 84], shoulder: [0, -122, 84], arm: [16, -106, 92], legs: [4, -30, 84], feet: [6, -12, 56], belt: [0, -84, 64], cloth: [0, -72, 96], cape: [-8, -96, 190], shield: [26, -96, 130], tchest: [0, -112, 74], tarm: [8, -112, 76], tfore: [16, -100, 76], tleg: [4, -34, 92], build: [0, -92, 205], height: [0, -92, 215], prop: [0, -92, 205], tone: [0, -104, 110], stance: [0, -88, 205], idle: [0, -88, 205], grit: [0, -92, 205] };
   const tile = (cv, id, g, o) => {
@@ -67,7 +67,7 @@
 
   /* ---- the panel ---- */
   const swatch = (g, list, v) => `<div class="sws">${list.map((c, i) => `<button class="${c === v ? "on" : ""}" style="--c:${g === "skin" ? GL.SKINS[c] : c}" data-a="sty:sw:${g}:${i}" aria-label="${U.esc(g === "skin" ? "Skin" : "Color")} ${i + 1}"></button>`).join("")}</div>`;
-  const SW = { skin: () => [GL.SKIN_ORDER, D.look.skin], ec: () => [S.eyeCol, D.look.ec], hair: () => [S.hairCol, D.look.hair], tc: () => [S.ink, D.look.tc] };
+  const SW = { skin: () => [GL.SKIN_ORDER, D.look.skin], ec: () => [S.eyeCol, D.look.ec], hair: () => [S.hairShow, D.look.hair], tc: () => [S.ink, D.look.tc] };
   const badge = (k, id) => { if (Y.has(k, id)) return GL.G && (GL.G.cosNew || {})[k + ":" + id] ? `<i class="nw">New</i>` : ""; const p = Y.price(k, id); return `<i class="lk">${p ? U.num(p) : GL.icon("lock")}</i>`; };
   const opts = () => {
     const [g, , o] = cur(), d = D;
@@ -112,7 +112,7 @@
     if (k === "cat") { cat = a; grp = ""; pend = null; view = a === "face" || a === "hair" ? "face" : "body"; return shown(); } if (k === "grp") { grp = a; pend = null; if (cat === "armor") view = "body"; if (cat === "marks") view = a === "tface" || a === "tneck" ? "face" : "body"; if (GL.G && GL.G.cosNew) { const l = cur()[2].l; for (const q in GL.G.cosNew) if (q.startsWith(l + ":")) chat = q; } return shown(); }
     if (k === "view") { view = view === "face" ? "body" : "face"; return bars(); } if (k === "turn") { side = -side; view = "body"; return bars(); } if (k === "pose") { act1 = (act1 + 1) % POSES.length; view = "body"; return bars(); }
     if (k === "pick") { const o = cur()[2]; o.set(D, a); pend = a ? [o.l, a] : null; if (o.many && a) view = ONFACE.includes(mark) ? "face" : "body"; if (chat) { delete GL.G.cosNew[o.l + ":" + a]; } return changed(); }
-    if (k === "sw") { const i = +b, c = S.dye[i]; if (a === "skin") D.look.skin = GL.SKIN_ORDER[i]; else if (a === "ec") D.look.ec = S.eyeCol[i]; else if (a === "hair") D.look.hair = S.hairCol[i]; else if (a === "tc") D.look.tc = S.ink[i]; else if (a === "main" || a === "trim") D.wear[a] = c; else if (a === "pc") piece().c = c; else if (a === "pc2") piece().c2 = c; else if (a === "banc") (D.wear.ban = D.wear.ban || {}).c = c; else if (a === "banc2") (D.wear.ban = D.wear.ban || {}).c2 = c; return changed(); }
+    if (k === "sw") { const i = +b, c = S.dye[i]; if (a === "skin") D.look.skin = GL.SKIN_ORDER[i]; else if (a === "ec") D.look.ec = S.eyeCol[i]; else if (a === "hair") D.look.hair = S.hairShow[i]; else if (a === "tc") D.look.tc = S.ink[i]; else if (a === "main" || a === "trim") D.wear[a] = c; else if (a === "pc") piece().c = c; else if (a === "pc2") piece().c2 = c; else if (a === "banc") (D.wear.ban = D.wear.ban || {}).c = c; else if (a === "banc2") (D.wear.ban = D.wear.ban || {}).c2 = c; return changed(); }
     if (k === "scar") { if (a === "on") { mark = b; view = ONFACE.includes(b) ? "face" : "body"; } else { const x = (D.look.scx = { ...(D.look.scx || {}) }), o = (x[mark] = { ...(x[mark] || {}) }); if (b && b !== "auto") o[a] = b; else delete o[a]; } return changed(); }
     if (k === "mat") { const p = piece(); if (a) p.m = a; else delete p.m; pend = a ? ["mat", a] : null; return changed(); } if (k === "fin") { piece().f = a; pend = ["fin", a]; return changed(); }
     if (k === "school") { delete D.wear.main; delete D.wear.trim; return changed(); } if (k === "aff") { if (a) D.wear.aff = a; else delete D.wear.aff; return changed(); } if (k === "ban") { (D.wear.ban = D.wear.ban || {})[a] = b; pend = a === "s" ? ["banner", b] : null; return changed(); }
