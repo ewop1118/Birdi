@@ -454,3 +454,4 @@ body.pro #noted{bottom:auto;top:calc(72px + var(--st));translate:-50% -10px}body
 @media (max-height:520px){.sch{grid-template-columns:104px minmax(180px,34%) minmax(0,1fr);grid-template-rows:none;gap:8px}.scl{grid-column:auto;display:grid;grid-template-columns:1fr;overflow-y:auto;overflow-x:hidden}.scd canvas{max-width:62px}.stt{padding:6px 10px 14px}.stt h3{font-size:19px}.stt p{font-size:15px}.swn{font-size:13.5px;padding:14px 10px 6px}.sin{padding:8px 12px}#panel .body:has(.sch) .sch{height:calc(100dvh - 110px);min-height:230px}.wideC:has(.sch) h2{position:static;margin:0 0 5px;font-size:18px}}
 #panel .body:has(.sch) .hint{display:none}
 .fsk button[data-n]{position:relative;overflow:visible}
+@media (max-width:600px){.scd{flex-basis:98px}.scd b{font-size:12px}}

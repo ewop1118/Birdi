@@ -12,7 +12,7 @@
     reap: at(B.sica, [8, -92], -1.05), sickle: at(B.sica, [6, -100], -0.9), great: at(B.long, [-8, -112], -2.05), boar: at(B.pole, [-2, -92], -0.02, { hy: -75, ffx: 26, fbx: -26 }), peck: at(B.pole, [-4, -140], 0.14), fork: at(B.pole, [6, -94], -0.12), harpoon: at(B.pole, [0, -112], 0.05), gaff: at(B.pole, [4, -96], -0.35), lance: at(B.pole, [4, -104], -0.32), lanceq: at(B.pole, [-4, -138], 0.12), lanceh: at(B.pole, [0, -100], -0.12),
     axe: at(B.maul, [-2, -114], -2.25), sledge: at(B.maul, [-10, -128], -2.7), flail: at(B.maul, [8, -112], -1.1), lash: at(B.sword, [9, -98], 0.45, { lean: 0.08 }),
     bow: P(-2, -80, 0.05, [19, 0], [-18, 0], [15, -92], 0, [37, -98], 0.62, 0),
-  }); B.bowq = { ...B.bow, hy: -77, lean: 0.1, hwy: -98, hsy: -104 }; B.bowh = { ...B.bow, ffx: 23, fbx: -23, lean: 0 };
+  }); B.bowq = { ...B.bow, hy: -77, lean: 0.1, hwy: -98, hsy: -104 }; B.bowh = { ...B.bow, ffx: 23, fbx: -23, lean: 0 }; B.bowm = { ...B.bow, hy: -78, lean: -0.05 };
   Object.assign(ACT, {
     chop: [{ hwx: -8, hwy: -178, aw: -2.5, lean: -0.14, hx: -7 }, { hwx: 47, hwy: -88, aw: 0.85, lean: 0.42, hx: 9, ffx: 36, hsx: 12 }], fell: [{ hwx: -18, hwy: -184, aw: -3, lean: -0.28, hx: -12, hy: -85, hsx: 26, hsy: -132 }, { hwx: 50, hwy: -64, aw: 1.12, lean: 0.68, hx: 12, hy: -64, ffx: 46, fbx: -32, hsx: 4, hsy: -84 }],
     reap: [{ hwx: 54, hwy: -142, aw: -0.95, lean: 0.4, hx: 11, ffx: 38, hsx: 4 }, { hwx: 8, hwy: -84, aw: 0.28, lean: -0.1, hx: -9, ffx: 30, hsx: 24 }], sweep: [{ hwx: -38, hwy: -126, aw: -3.02, lean: -0.06, hx: -8, hsx: 30 }, { hwx: 49, hwy: -106, aw: 0.16, lean: 0.34, hx: 10, ffx: 40, hsx: -6, hsy: -108 }],

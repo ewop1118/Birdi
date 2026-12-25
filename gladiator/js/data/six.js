@@ -72,7 +72,7 @@
     /* bows. draw: how long, and what it does, is in combat/six.js under the same names */
     arcus: { name: "Syrian Bow", dmg: 11.4, spd: 1, reach: 420, st: 7.4, wt: 1.6, mv: "bow", side: "pugio", price: 200, desc: "Horn on the inside, sinew on the outside, wood somewhere in between. Bends the wrong way until it is strung." },
     arcus_num: { name: "Numidian Bow", dmg: 8.2, spd: 1.12, reach: 360, st: 5.6, wt: 1.1, mv: "bowq", side: "pugio", price: 260, lvl: 3, desc: "Short and quick. The second arrow leaves before the first has been noticed." },
-    arcus_scyth: { name: "Scythian Bow", dmg: 12.4, spd: 1.04, reach: 440, st: 7.8, wt: 1.6, mv: "bow", side: "falcula", mods: { crit: 0.05 }, price: 440, lvl: 6, desc: "Shaped like a pair of lips. The people who invented it shoot it backwards, from a horse, in the dark." },
+    arcus_scyth: { name: "Scythian Bow", dmg: 12.4, spd: 1.04, reach: 440, st: 7.8, wt: 1.6, mv: "bowm", side: "falcula", mods: { crit: 0.05 }, price: 440, lvl: 6, desc: "Shaped like a pair of lips. The people who invented it shoot it backwards, from a horse, in the dark." },
     arcus_horn: { name: "Great Horn Bow", dmg: 17.4, spd: 0.86, reach: 520, st: 10.6, wt: 2.4, mv: "bowh", side: "ferrum", pierce: 0.2, mods: { poise: 0.2 }, price: 580, lvl: 8, desc: "Two ibexes went into it. Few can string it, and nobody stays on their feet in front of it." },
     arcus_boy: { name: "Boy's Bow", dmg: 9.6, spd: 0.98, reach: 340, st: 7.2, wt: 1, mv: "bow", side: "ferrum", poor: 1, price: 35, desc: "A stick and a string. It was good enough for the pigeons." },
     /* rope work */
@@ -134,7 +134,7 @@
   const MV = { gladius_long: "broad", pompeii: "fence", xiphos: "leaf", falcata: "cleave", machaera: "rider", falx: "reap", rhomphaia: "reap", sica_long: "sickle", trident_war: "boar", bidens: "fork", harpago: "harpoon", lancea: "peck", venabulum: "boar", securis: "axe", malleus: "sledge" };
   for (const k in MV) B[k].mv = MV[k];
   /* which ways of moving are done with a long shaft in the hand */
-  GL.POLE = { pole: 1, boar: 1, fork: 1, harpoon: 1, peck: 1, lance: 1, lanceq: 1, lanceh: 1, gaff: 1 }; GL.CLUB = { maul: 1, axe: 1, sledge: 1, flail: 1 }; GL.BOW = { bow: 1, bowq: 1, bowh: 1 };
+  GL.POLE = { pole: 1, boar: 1, fork: 1, harpoon: 1, peck: 1, lance: 1, lanceq: 1, lanceh: 1, gaff: 1 }; GL.CLUB = { maul: 1, axe: 1, sledge: 1, flail: 1 }; GL.BOW = { bow: 1, bowq: 1, bowh: 1, bowm: 1 };
   /* the large families, for everything that only needs to know what sort of thing it is */
   const FAM = { lash: "whip", sickle: "sica", sica: "sica", dagger: "dagger", beast: "beast", fist: "fist" }; GL.FAM = (mv) => (GL.POLE[mv] ? "pole" : GL.CLUB[mv] ? "maul" : GL.BOW[mv] ? "bow" : FAM[mv] || "sword");
 
@@ -188,7 +188,7 @@
   GL.HANDLE = {
     sword: "Short, quick, forgiving", broad: "Cuts as well as it stabs", long: "Long cuts, slow to stop", sica: "Reaches round a shield", sickle: "Hooks, and pulls the shield along", pole: "Keeps them at a distance", boar: "Slow, heavy, stops a charge", dagger: "Three stabs in one breath", maul: "Breaks guards and balance", fence: "Quick points, a sharp answer",
     leaf: "One cut and one deep thrust", cleave: "Chops through armor", rider: "Long draw cuts on the move", reap: "Sweeps wide, over the shield", fork: "Catches a blade and turns it", harpoon: "Goes in, and drags them closer", peck: "Light and very fast at the tip", axe: "Tires the arm behind the shield", sledge: "One blow, and all your patience",
-    point: "Finds the gaps in armor", flail: "Goes over the edge of a guard", lance: "One thrust in passing, best at a gallop", lanceq: "Overhand, two quick stabs in passing", lanceh: "Aim early, and it goes through a guard", bow: "A fair pull, a fair range", bowq: "Two quick arrows, little weight", bowh: "Slow to draw, hard to forget", gaff: "Pulls feet and shields away", lash: "Cracks from far off, hurts skin more than iron", great: "Huge arcs that need room",
+    point: "Finds the gaps in armor", flail: "Goes over the edge of a guard", lance: "One thrust in passing, best at a gallop", lanceq: "Overhand, two quick stabs in passing", lanceh: "Aim early, and it goes through a guard", bow: "A fair pull, a fair range", bowq: "Two quick arrows, little weight", bowh: "Slow to draw, hard to forget", bowm: "Shoots while you walk", gaff: "Pulls feet and shields away", lash: "Cracks from far off, hurts skin more than iron", great: "Huge arcs that need room",
   };
   GL.SURE = ["", "One source", "Thin sources", "Well known"]; GL.HARD = ["", "Easy to learn", "Takes practice", "Hard to master"];
 })(globalThis.GL);

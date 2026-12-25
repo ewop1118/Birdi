@@ -169,8 +169,8 @@
   }
   /* some schools keep their feet while the hands are busy: the net fighter leaves as the trident comes home, the spearman edges about behind the point */
   function stride(c, want) {
-    const m = c.mv, id = c.st.cls, home = m && c.t > m.w + m.a, k = c.sp || !m || c.beast ? 0 : id === "retiarius" ? (home ? 0.8 : 0) : id === "laquearius" || id === "sagittarius" ? (home ? 0.7 : 0) : id === "eques" ? (c.mount ? 1.9 : home ? 0.4 : 0) : id === "hoplomachus" && !m.hv ? 0.42 : id === "dimachaerus" && home ? 0.5 : 0;
-    c.stride = k && (want.mx || want.mz) ? 1 : 0; if (!c.stride) return; const sp = c.st.speed * k * (want.mx * c.face < 0 ? c.way.back : 1); c.vx = (want.mx || 0) * sp; c.vz = (want.mz || 0) * sp * c.way.side;
+    const m = c.mv, id = c.st.cls, home = m && c.t > m.w + m.a, k = c.sp || !m || c.beast ? 0 : id === "retiarius" ? (home ? 0.8 : 0) : id === "laquearius" || id === "sagittarius" ? (home ? 0.7 : 0) : id === "eques" ? (c.mount ? 1.9 : home ? 0.4 : 0) : id === "hoplomachus" && !m.hv ? 0.42 : id === "dimachaerus" && home ? 0.5 : 0, wk = !k && m && m.move && !c.sp && !c.beast ? 0.62 : k;
+    c.stride = wk && (want.mx || want.mz) ? 1 : 0; if (!c.stride) return; const sp = c.st.speed * wk * (want.mx * c.face < 0 ? c.way.back : 1); c.vx = (want.mx || 0) * sp; c.vz = (want.mz || 0) * sp * c.way.side;
   }
   function tryAct(g, c, b, want) {
     const s = c.st, X = GL.Six;

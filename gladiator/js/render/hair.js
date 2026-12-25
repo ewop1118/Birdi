@@ -214,7 +214,7 @@
       const base = gr && o.t && o.g < gr ? GREY : h; const pa = o.p || (o.p = new Path2D(o.d)); if (o.t) K.lay(pa, o.w, o.l, o.u, tn(base, o.c), o.a); else K.slab(pa, o.l, tn(h, o.c));
     }
   };
-  const greyOf = (S) => clamp(((S.age || 0) - 37) / 15, 0, 1) * 0.42, modeOf = (S) => (S.helm && !["none", "band", "laurel", "sun", "brow"].includes(S.helm) ? (S.shut ? 2 : 1) : 0);
+  const greyOf = (S) => clamp(((S.age || 0) - 37) / 15, 0, 1) * 0.42, modeOf = (S) => (S.helm && !GL.Armory.BARE.includes(S.helm) && S.helm !== "petas" ? (S.shut ? 2 : 1) : 0);
   const HB = [-24, -26, 42, 48], keyOf = (S) => [S.hs, S.hl || "", S.fs || "", S.fem ? 1 : 0, S.hair, S.trim, greyOf(S).toFixed(2)].join(), lay = (K, k, S, view, fn) => (view || !R.layer ? fn(K) : R.layer(k + keyOf(S), HB, fn));
   /* before the face: what is on the far side of the head */
   H.under = (K, S, view = 0, mode = modeOf(S)) => { const L = compile(S, view, mode); if (L.under.length) lay(K, "u" + mode, S, view, (k) => run(k, L.under, tone(S.hair, -0.16), S, greyOf(S))); };

@@ -137,6 +137,10 @@ test("rope, horse, arrows, javelins, chariot and hook all happen", () => {
   for (let i = 0; i < 26 && !want.every((w) => met.has(w)); i++) for (const k of ["eques", "sagittarius", "laquearius", "essedarius"]) { const g = E.create({ fighters: [{ f: GL.makeFighter({ lvl: 12, cls: k }), team: 0 }, { f: GL.makeFighter({ lvl: 12, cls: GL.CLASS_IDS[(i * 5 + 3) % 13] }), team: 1 }], seed: i + 40 }); let n = 0; while (!g.over && n++ < 9000) { E.step(g, 1 / 60, null); for (const e of g.ev) met.add(e.n); g.ev.length = 0; } }
   assert.deepStrictEqual(want.filter((w) => !met.has(w)), []);
 });
+test("some weapons let you walk while you use them, and the others do not", () => {
+  setup(8); const E = GL.Engine, go = (cls, base) => { const a = GL.makeFighter({ cls, lvl: 8 }); a.gear = GL.fullKit(cls, 1); a.gear.weapon = { base, q: 1 }; const g = E.create({ fighters: [{ f: a, team: 0, ctrl: "human" }, { f: GL.makeFighter({ cls: "murmillo", lvl: 8 }), team: 1 }], seed: 4 }), h = g.list[0]; g.list[1].x = 1300; for (let i = 0; i < 20; i++) E.step(g, 1 / 60, {}); E.step(g, 1 / 60, { press: "light", mx: -1 }); assert.strictEqual(h.state, "attack"); const x = h.x; for (let i = 0; i < 12; i++) E.step(g, 1 / 60, { mx: -1, mz: 0 }); return x - h.x; };
+  assert(go("sagittarius", "arcus_scyth") > 8); assert(Math.abs(go("sagittarius", "arcus")) < 4);
+});
 test("the best people of the newer schools turn up in careers that began without them, once", () => {
   const G = GL.newGame({ seed: 5 }); GL.G = G; G.day = 30; delete G.flags.six; const late = GL.FAMOUS.filter((x) => x.since === 2); assert(late.length === 6); late.forEach((x) => { delete G.fighters[x.id]; G.houses.forEach((h) => { h.roster = h.roster.filter((r) => r !== x.id); }); });
   GL.Save.import(JSON.stringify(G)); late.forEach((x) => assert(GL.G.fighters[x.id] && GL.house(x.house).roster.filter((r) => r === x.id).length === 1, x.id)); delete GL.G.fighters.ino; GL.Save.import(JSON.stringify(GL.G)); assert(!GL.G.fighters.ino, "the dead stay dead");
@@ -516,7 +520,7 @@ test("a slave who wins is given one real thing at a time, and freedom ends it", 
   const G = GL.newGame({ seed: 4, cls: "thraex", origin: "gaul", name: "Rag" }); G.phase = "free"; assert.strictEqual(GL.Bouts.issue(G.me), null);
 });
 function endings() { GL.G = GL.newGame({ seed: 3 }); const G = GL.G; G.phase = "free"; G.human = 50; G.inf = 200; GL.School.found("capua", "X"); const c = GL.SCENES.legend.s.find((x) => x.c).c; assert(c.every((x) => !x.if || x.if(G))); c.forEach(() => { delete G.flags.ended; playScene("legend"); assert(G.flags.ended); }); }
-const RUNS = [["murmillo", 11], ["retiarius", 22], ["dimachaerus", 33], ["thraex", 44], ["hoplomachus", 55], ["secutor", 66]];
+const RUNS = [["murmillo", 11], ["retiarius", 22], ["dimachaerus", 33], ["thraex", 44], ["hoplomachus", 55], ["secutor", 66], ["eques", 77], ["sagittarius", 88], ["laquearius", 99]];
 const DAYS = 480, arg = process.argv.indexOf("--career");
 if (arg > 0) {
   skip = false;
