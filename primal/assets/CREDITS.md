@@ -7,6 +7,8 @@ Everything here was reworked for Primal (cropped, relit, made to tile, packed). 
 | `tex/g_*`, `tex/n_*`, `tex/f_bark`, `tex/f_hide` and parts of the leaves | Poly Haven and ambientCG scans, as packed in `aframe-enviropacks` | CC0 1.0, public domain |
 | `tex/f_fibre`, `tex/f_spray`, `tex/f_glossy`, `tex/f_needle`, `tex/f_grass` and the leaf pictures built from them | EZ Tree by Daniel Greenheck | MIT, below |
 | `human/human.bin`, `tex/p_skin_*`, `tex/p_hair` | MakeHuman (makehumancommunity.org): Data Collection AB, Joel Palmius, Jonas Hauquier, as packed in `ara3d-data` | CC0 1.0, public domain |
+| `beasts/*.bin` | Made for Primal: sculpted by the scripts in `primal/tools/sculpt` | Part of this project |
+| `../vendor/meshopt_decoder.js` | meshoptimizer 1.3.0 by Arseny Kapoulkine | MIT, same terms as below, Copyright (c) 2016-2026 Arseny Kapoulkine |
 
 ## EZ Tree licence
 

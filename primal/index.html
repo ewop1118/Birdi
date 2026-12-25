@@ -13,10 +13,24 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="primal.webmanifest">
-<link rel="stylesheet" href="css/primal.css?v=20270102">
-<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<link rel="stylesheet" href="css/primal.css?h=18377023">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js?h=fa706bfc","./js/audio/audio.js":"./js/audio/audio.js?h=cd8e1544","./js/core/util.js":"./js/core/util.js?h=d258d6e8","./js/data/items.js":"./js/data/items.js?h=e7b35f93","./js/data/species.js":"./js/data/species.js?h=3a374985","./js/game/control.js":"./js/game/control.js?h=b159b41d","./js/sim/beasts.js":"./js/sim/beasts.js?h=3adec657","./js/sim/events.js":"./js/sim/events.js?h=11a2feb7","./js/sim/folk.js":"./js/sim/folk.js?h=dbd855a0","./js/sim/goals.js":"./js/sim/goals.js?h=c6ef5db7","./js/sim/player.js":"./js/sim/player.js?h=3998dbe7","./js/sim/sim.js":"./js/sim/sim.js?h=d9735da6","./js/sim/society.js":"./js/sim/society.js?h=4c9cf9a1","./js/sim/tracks.js":"./js/sim/tracks.js?h=e1a4de10","./js/ui/hud.js":"./js/ui/hud.js?h=27f87a05","./js/ui/icons.js":"./js/ui/icons.js?h=cffd73e7","./js/ui/menu.js":"./js/ui/menu.js?h=e0b22d92","./js/ui/panels.js":"./js/ui/panels.js?h=aa320919","./js/view/actors.js":"./js/view/actors.js?h=e84ec424","./js/view/anim.js":"./js/view/anim.js?h=14b9c5c4","./js/view/beasts.js":"./js/view/beasts.js?h=6a5cbd51","./js/view/caves.js":"./js/view/caves.js?h=202a29be","./js/view/dinobody.js":"./js/view/dinobody.js?h=a5bd7c67","./js/view/flora.js":"./js/view/flora.js?h=8d51e66b","./js/view/forest.js":"./js/view/forest.js?h=d0bd5a31","./js/view/fx.js":"./js/view/fx.js?h=d88d5fae","./js/view/gfx.js":"./js/view/gfx.js?h=dd4f929a","./js/view/grass.js":"./js/view/grass.js?h=a2f0d17b","./js/view/hide.js":"./js/view/hide.js?h=37483d40","./js/view/humanbody.js":"./js/view/humanbody.js?h=f02785ed","./js/view/humanskin.js":"./js/view/humanskin.js?h=46f8616c","./js/view/life.js":"./js/view/life.js?h=03df728b","./js/view/mammals.js":"./js/view/mammals.js?h=c67a6944","./js/view/mesh.js":"./js/view/mesh.js?h=e956973e","./js/view/people.js":"./js/view/people.js?h=92d4d070","./js/view/props.js":"./js/view/props.js?h=f1a3a884","./js/view/sdf.js":"./js/view/sdf.js?h=3b831374","./js/view/skin.js":"./js/view/skin.js?h=e91540a9","./js/view/sky.js":"./js/view/sky.js?h=e6876828","./js/view/snaps.js":"./js/view/snaps.js?h=fb940b2a","./js/view/stage.js":"./js/view/stage.js?h=6e347935","./js/view/terrain.js":"./js/view/terrain.js?h=1ad33081","./js/view/textures.js":"./js/view/textures.js?h=d7f02bee","./js/view/tracks.js":"./js/view/tracks.js?h=37de0a8b","./js/view/water.js":"./js/view/water.js?h=68ad56b2","./js/world/scatter.js":"./js/world/scatter.js?h=2aaedef9","./js/world/worldgen.js":"./js/world/worldgen.js?h=2bfee6c1","./vendor/meshopt_decoder.js":"./vendor/meshopt_decoder.js?h=6dc3a103","./vendor/three.module.min.js":"./vendor/three.module.min.js?h=fa706bfc"}}</script>
 </head>
 <body>
+<div id="boot"><h1>Primal</h1><p>Opening</p><button hidden>Try again</button></div>
+<script>
+// Before the game itself is running, any failure is shown here instead of a blank page.
+(function () {
+  var b = document.getElementById("boot"), p = b.querySelector("p"), g = b.querySelector("button"), on = true;
+  function say(t) { if (!on) return; p.textContent = t; g.hidden = false; }
+  g.onclick = function () { location.replace(location.pathname + "?r=" + Date.now()); };
+  window.primalUp = function () { if (on) { on = false; b.remove(); } };
+  if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("importmap"))) say("This browser is too old for Primal. On an iPad it needs iPadOS 16.4 or later.");
+  window.addEventListener("error", function (e) { var t = e.target; say(t && t.src || t && t.href ? "Part of the game did not arrive. Check the connection." : "The game could not start here."); }, true);
+  window.addEventListener("unhandledrejection", function () { say("The game could not start here."); });
+  setTimeout(function () { say("Still opening. The connection may be slow."); }, 20000);
+})();
+</script>
 <div id="game">
   <div id="view"></div>
   <div id="hud"></div>
@@ -29,6 +43,6 @@
 <div id="turn"><p>Turn your device sideways</p></div>
 <div id="lost" hidden><div><p>The picture was lost, but your life is saved.</p><button onclick="location.reload()">Return to the island</button></div></div>
 <noscript>Primal needs JavaScript.</noscript>
-<script type="module" src="js/main.js?v=20270102"></script>
+<script type="module" src="js/main.js?h=5192fa58"></script>
 </body>
 </html>

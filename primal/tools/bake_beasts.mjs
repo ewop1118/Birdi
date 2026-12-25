@@ -1,0 +1,14 @@
+/* PRIMAL · tools/bake_beasts.mjs · sculpts every animal and packs the meshes into assets/beasts/.
+   node primal/tools/bake_beasts.mjs [ids] [--draft] [--clay dir]   (needs meshoptimizer; set MESHOPT to its folder) */
+import { Worker, isMainThread, parentPort, workerData } from "worker_threads";
+import { writeFileSync, mkdirSync } from "fs"; import { fileURLToPath, pathToFileURL } from "url"; import path from "path"; import { registerHooks } from "module";
+const here = path.dirname(fileURLToPath(import.meta.url)), out = path.join(here, "../assets/beasts"); const MO = process.env.MESHOPT || "meshoptimizer";
+const three = pathToFileURL(path.join(here, "../vendor/three.module.min.js")).href; registerHooks({ resolve: (n, c, next) => (n === "three" ? { url: three, shortCircuit: true } : next(n, c)) });
+if (isMainThread) {
+  const a = process.argv.slice(2), draft = a.includes("--draft"), ci = a.indexOf("--clay"), clay = ci >= 0 ? a[ci + 1] : null, { ALL } = await import("./sculpt/make.mjs"), ids = a.filter((x, i) => !x.startsWith("--") && i !== ci + (ci >= 0 ? 1 : 1e9)), list = ids.length ? ids : ALL.slice(); mkdirSync(out, { recursive: true }); if (clay) mkdirSync(clay, { recursive: true });
+  let bad = 0; await Promise.all([0, 1, 2, 3].map(async () => { while (list.length) { const id = list.shift(); await new Promise((r) => { const w = new Worker(fileURLToPath(import.meta.url), { workerData: { id, draft, clay }, resourceLimits: { maxOldGenerationSizeMb: 3500 } }); w.on("message", (m) => console.log(m)); w.on("error", (e) => { bad = 1; console.log(id, "FAILED", e.stack.slice(0, 500)); r(); }); w.on("exit", r); }); } })); process.exit(bad);
+} else {
+  const { id, draft, clay } = workerData, { make, pack } = await import("./sculpt/make.mjs"), imp = (f) => import(MO.startsWith("/") ? pathToFileURL(path.join(MO, f)).href : `${MO}/${f}`); const { MeshoptSimplifier: S } = await imp("meshopt_simplifier.js"); await S.ready; S.useExperimentalFeatures = true; const t = Date.now(), r = await make(id, S, draft);
+  if (clay) for (const k of ["hi", "lo"]) { const m = r[k], n = m.p.length / 3, B = Buffer.alloc(8 + n * 40 + m.idx.length * 4); B.writeUInt32LE(n, 0); B.writeUInt32LE(m.idx.length / 3, 4); Buffer.from(new Float32Array(m.p).buffer).copy(B, 8); Buffer.from(new Float32Array(m.n).buffer).copy(B, 8 + n * 12); Buffer.from(new Float32Array(m.c).buffer).copy(B, 8 + n * 24); Buffer.from(new Uint32Array(m.idx).buffer).copy(B, 8 + n * 40); writeFileSync(path.join(clay, id + (k === "lo" ? "_lo" : "") + ".clay"), B); }
+  let kb = 0; if (!draft) { const { MeshoptEncoder: E } = await imp("meshopt_encoder.js"); await E.ready; const b = pack(r, E); kb = b.length / 1024; writeFileSync(path.join(out, id + ".bin"), b); } parentPort.postMessage(`${id}: hi ${r.hi.idx.length / 3} mid ${r.mid.idx.length / 3} lo ${r.lo.idx.length / 3} tris, ${kb | 0} KB, ${((Date.now() - t) / 1000).toFixed(1)} s`);
+}

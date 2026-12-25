@@ -13,6 +13,9 @@ const SHIP = ["index.html", "404.html", "site.webmanifest", "assets", "styles", 
 // 1. Questions must be valid.
 execSync(`node "${path.join(__dirname, "validate-questions.js")}"`, { stdio: ["ignore", "ignore", "inherit"] });
 
+// Primal stamps its own files by content; a stale stamp would let a browser mix old and new files.
+execSync(`node "${path.join(root, "primal", "tools", "stamp.mjs")}" --check`, { stdio: ["ignore", "ignore", "inherit"] });
+
 // 2. Version stamp: date + git commit when available.
 let sha = "";
 try { sha = execSync("git rev-parse --short HEAD", { cwd: root, stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch { /* not a git checkout */ }
