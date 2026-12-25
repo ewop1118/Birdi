@@ -175,5 +175,11 @@
     essedarius: { hard: 2, sure: 2, how: "Throw, jump, swing wide.", fact: "The chariot fighter is on many gravestones and in Petronius, where one fights to the music of a water organ. Named after the war chariot of the Britons.", guess: "What it looked like. No picture is certain, so the sword, the shield and the driver are taken from the peoples who used the chariot." },
     scissor: { hard: 2, sure: 1, how: "Pull the shield down, then cut.", fact: "The name stands on one stone, a list of a gladiator school in Venusia. Several reliefs show a fighter with an iron tube over the arm that ends in a crescent blade.", guess: "That the name and the picture belong together. It is a modern idea, a good one, and not proven." },
   };
+  /* one line on how it handles, for whoever has to choose */
+  GL.HANDLE = {
+    sword: "Short, quick, forgiving", broad: "Cuts as well as it stabs", long: "Long cuts, slow to stop", sica: "Reaches round a shield", sickle: "Hooks, and pulls the shield along", pole: "Keeps them at a distance", boar: "Slow, heavy, stops a charge", dagger: "Three stabs in one breath", maul: "Breaks guards and balance", fence: "Quick points, a sharp answer",
+    leaf: "One cut and one deep thrust", cleave: "Chops through armor", rider: "Long draw cuts on the move", reap: "Sweeps wide, over the shield", fork: "Catches a blade and turns it", harpoon: "Goes in, and drags them closer", peck: "Light and very fast at the tip", axe: "Tires the arm behind the shield", sledge: "One blow, and all your patience",
+    point: "Finds the gaps in armor", flail: "Goes over the edge of a guard", lance: "Best at a gallop", bow: "A fair pull, a fair range", bowq: "Two quick arrows, little weight", bowh: "Slow to draw, hard to forget", gaff: "Pulls feet and shields away", lash: "Cracks from far off, hurts skin more than iron", great: "Huge arcs that need room",
+  };
   GL.SURE = ["", "One source", "Thin sources", "Well known"]; GL.HARD = ["", "Easy to learn", "Takes practice", "Hard to master"];
 })(globalThis.GL);

@@ -28,7 +28,7 @@
       case "shy": f.shy = X.T(); if (X.T() - (f.nT || -9) > 2.6) { f.nT = X.T(); A("neigh"); } break;
       case "enough": A("neigh"); call(f, "The horse has had enough", "#ffb08a", 1); break;
       case "trample": A(e.held ? "boards" : "thud"); A("gallop"); FX.dust(e.x, e.z, 9, { k: 1.1 }); FX.scuff(e.x, e.z, Math.sign(e.a.vx || e.a.face), 100); shake(e.held ? 0.22 : 0.42, Math.sign(e.a.vx || e.a.face)); jolt(e.d, "thrust", "torso", e.held ? 0.5 : 1, e.a); if (!e.held) { call(e.d, "Ridden down", mine(e.a) ? "#ffd75e" : "#ff9d86"); say(mine(e.a) ? "great" : "bad", 0.7); } break;
-      case "chariot": A("horn"); setTimeout(() => { if (X && X.on()) A("gallop"); }, 240); roar(1, at(f), "shout", 0.2); say("great", 0.9); X.banner("The gate opens", "Out of the way of the horses"); break;
+      case "chariot": A("horn"); setTimeout(() => { if (X && X.on()) A("gallop"); }, 240); roar(1, at(f), "shout", 0.2); say("great", 0.9); break;
       case "supply": A("tock"); call(f, "Fresh javelins", "#ffd9a0", 1); break;
       case "pick": A("tock"); if (f === human) call(f, "Arrow back", "#d8cdb8"); break;
       default: return false;
@@ -40,7 +40,7 @@
   V.block = (e) => { if (e.mv && e.mv.k === "arrow") { GL.Audio.play("tock", 0); const L = (e.d.sa = e.d.sa || []); if (L.length < 6 && e.d.spec && !["net", "noose", "quiver", "blade", "none", null, undefined].includes(e.d.spec.off)) L.push([(Math.random() - 0.5) * 22, (Math.random() - 0.5) * 46, (Math.random() - 0.5) * 0.4, GL.Armory.FLETCH[e.a.spec && e.a.spec.offId]]); } };
   /* drawn in the space of the body, right after the body: tip is what Rig.draw gave back */
   V.on = (c, f, tip, spot) => {
-    if (f.jv && f.guard === 0 && f.state === "idle" && Math.random() < 0.002) f.jv--; if (tip.fx !== undefined && f.spec && f.spec.off && !f.hand) { for (const [x, y, a, col] of f.sa || []) if (Math.abs(y) < (/scut|gaul/.test(f.spec.off) ? 26 : 16)) GL.Armory.arrow(c, tip.fx + 12 + x * 0.4, tip.fy + y + 4, PI + a, { stuck: 1, f: col }); for (let i = 0; i < (f.jv || 0); i++) GL.Armory.arrow(c, tip.fx + 8, tip.fy - 6 + i * 16, PI - 0.36 + i * 0.3, { jav: 1, stuck: 1 }); }
+    if (f.jv && !(f.openT > 0)) f.jv = 0; if (tip.fx !== undefined && f.spec && f.spec.off && !f.hand) { for (const [x, y, a, col] of f.sa || []) if (Math.abs(y) < (/scut|gaul/.test(f.spec.off) ? 26 : 16)) GL.Armory.arrow(c, tip.fx + 12 + x * 0.4, tip.fy + y + 4, PI + a, { stuck: 1, f: col }); for (let i = 0; i < (f.jv || 0); i++) GL.Armory.arrow(c, tip.fx + 8, tip.fy - 6 + i * 16, PI - 0.36 + i * 0.3, { jav: 1, stuck: 1 }); }
     if (!f.ar || !f.lp || GL.set.wear === 0) return; const down = /down|dead|floor/.test(f.end || f.state); for (const q of f.ar) { const [x, y] = spot(f.lp, q.z), u = f.mount ? GL.SixArt.LIFT : 0; if (down && q.z === "legs") continue; c.save(); c.beginPath(); c.rect(-200, -300, 400, 320); c.clip(); GL.Armory.arrow(c, x + (q.back ? -3 : 3), -y - u + q.y * 0.6, (q.back ? 0 : PI) + q.a + f.lp.lean * 0.6, { stuck: 1, f: q.f }); c.restore(); }
   };
 
@@ -61,6 +61,8 @@
     c.save(); c.translate(0, -40 + S(T * 31) * 1.2); { const e = side(a1, a2), b = e.bx, p = e.l ? e.l.pad / e.Q : 0; if (e.l) c.drawImage(e.l, b[0] - p, b[1] - p, e.l.width / e.Q, e.l.height / e.Q); R.put(c, e); } c.restore(); W1(0, -30); c.save(); c.translate(146, 0); c.scale(1.12, 1.12); Hs(c, w, { coat: "#8a5a34", run: 1, t: T, tack: a1, blaze: 1, sock: 1 }); c.restore();
     c.strokeStyle = "#3a2212"; c.lineWidth = 2; for (const d of [0, 10]) { c.beginPath(); c.moveTo(34, -132); c.quadraticCurveTo(120, -112 + d, 222 + d, -140); c.stroke(); }
   };
+
+  V.cart = cart;
 
   /* ================= everything with a place on the sand ================= */
   const rope = (o) => GL.SixArt.ROPE[o.spec && o.spec.offId] || "#cdb078";
