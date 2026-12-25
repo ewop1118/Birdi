@@ -24,12 +24,12 @@ export class DinoAnim {
   }
   /** a: {speed, yawRate, action, at (0..1), look:{yaw,pitch}, sleep, eat, crouch, dead, swim, sit, limp, call, browse, ground:(x,z)=>y offset} */
   update(dt, a) {
-    const { b, h, rest, s, sp } = this, d = sp.d, t = (this.t += dt); const k = 1 - Math.exp(-dt * 6);
+    const { b, h, rest, s, sp } = this, d = sp.d, t = (this.t += dt);
     for (const n of ["sleep", "eat", "crouch", "swim", "sit", "browse"]) s[n] = damp(s[n] || 0, a[n] || 0, n === "sleep" || n === "sit" ? 1.6 : n === "browse" ? 2 : 3.4 * (0.5 + this.light * 0.6), dt); s.dead = damp(s.dead, a.dead ? 1 : 0, 2.6 * (0.5 + this.light), dt);
     const v = (this.sp0 = damp(this.sp0, a.speed || 0, 9, dt)), yr = (this.yr = damp(this.yr || 0, a.yawRate || 0, 6, dt)), leg = d.rear.hip[0], fr = v / Math.sqrt(9.81 * leg), run = smooth(0.7, 1.7, fr), mv = clamp(Math.max(v / (0.25 * Math.sqrt(leg)), Math.abs(yr) * 0.9)); const down = clamp(s.sleep + s.sit + s.dead);
     // stride grows with speed; frequency follows
     const eff = Math.max(v, Math.abs(yr) * leg * 0.4), S = leg * clamp(0.95 + 1.25 * Math.pow(eff / Math.sqrt(9.81 * leg), 0.85), 0.8, this.quad ? 2.9 : 3.5), f = eff / S, duty = lerp(this.quad ? 0.7 : 0.64, 0.4, run); const p0 = this.ph; this.ph = (this.ph + f * dt * (a.back ? -1 : 1) + 1) % 1; const ph = this.ph; this.step = null;
-    const hipsR = rest.hips, mass = lerp(1.0, 0.55, this.light); const idle = 1 - mv; const br = Math.sin(t * TAU * (0.16 + this.light * 0.22 + run * 0.5 + (a.tired || 0) * 0.5));
+    const hipsR = rest.hips; const idle = 1 - mv; const br = Math.sin(t * TAU * (0.16 + this.light * 0.22 + run * 0.5 + (a.tired || 0) * 0.5));
     const bob = Math.cos(ph * TAU * 2) * leg * lerp(0.012, 0.045, run) * mv, sway = Math.sin(ph * TAU) * 0.045 * mv * (1 - run * 0.6);
     const act = a.action, at = a.at ?? 0; let lunge = 0, rear = 0, hx = 0, hy = 0, jaw = 0, tailS = 0, bodyY = 0, headDip = 0, crouch = s.crouch * 0.16 + s.eat * (this.quad ? 0.02 : 0.05), neckUp = 0, kick = 0, armR = 0;
     if (act) switch (act) {

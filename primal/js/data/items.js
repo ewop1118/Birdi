@@ -37,7 +37,7 @@ export const BUILD = {
   fire: { name: "Fire pit", cat: "camp", need: { stone: 4, wood: 3 }, work: 6, r: 0.9, hp: 120, tier: 0, fire: 1, burn: 1, note: "Light, warmth and a place to gather. Feed it wood.", solid: 0.55 },
   leanto: { name: "Lean-to", cat: "shelter", need: { wood: 6, fibre: 4 }, work: 14, r: 1.7, hp: 160, tier: 0, beds: 2, warm: 8, note: "Sleeps two. Keeps most rain off." },
   pile: { name: "Drying rack", cat: "food", need: { wood: 5, fibre: 3 }, work: 10, r: 1.2, hp: 120, tier: 0, dry: 1, note: "Turns meat and fish into food that keeps.", solid: 0.7 },
-  store: { name: "Storage baskets", cat: "store", need: { reed: 6, wood: 3 }, work: 10, r: 1.2, hp: 140, tier: 0, cap: 90, note: "Holds 90 goods for the whole tribe.", solid: 1 },
+  store: { name: "Storage baskets", cat: "store", need: { reed: 6, wood: 3 }, alt: { fibre: 8, wood: 5 }, work: 10, r: 1.2, hp: 140, tier: 0, cap: 90, note: "Holds 90 goods for the whole tribe.", solid: 1 },
   bench: { name: "Workshop", cat: "work", need: { wood: 8, stone: 4, fibre: 3 }, work: 20, r: 1.6, hp: 260, tier: 1, bench: 1, note: "Better tools, bows and clothing are made here.", solid: 1.1 },
   hut: { name: "Hide hut", cat: "shelter", need: { wood: 12, hide: 5, fibre: 6 }, alt: { wood: 14, fibre: 12, reed: 8 }, work: 34, r: 2.6, hp: 420, tier: 1, beds: 4, warm: 16, note: "Sleeps four, warm and dry.", solid: 2.35, door: 1 },
   cook: { name: "Cooking hearth", cat: "food", need: { stone: 8, clay: 4, wood: 4 }, work: 20, r: 1.3, hp: 260, tier: 1, fire: 1, burn: 0.6, cook: 1, note: "Cooks for everyone. Needed for stew.", solid: 0.9 },
