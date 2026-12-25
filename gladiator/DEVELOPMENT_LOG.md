@@ -10,6 +10,7 @@ The working list for this game. Newest work first. Update it at the end of every
 - **The computer uses them and answers them.** Clever ones stop hitting the boards, wait out a planted spear, walk round the thorns, and hold back when the iron arm is out.
 - **Trying a class** (`js/ui/trial.js`), from the class page at the gate and in training, and by borrowing the arms of somebody in the yard: a lesson with every blow, a practice bout, or two masters to watch. The career is put aside and a copy steps in. Nothing is saved while a trial runs, not even if the page is closed.
 - **The class page** plays both abilities on the stage, says what they are for and how people get round them, and whom you know who fights like that.
+- **Every weapon bleeds a little.** A clean hit leaves a small cut that closes after two and a half seconds. Deep wounds are still a matter of chance and of the right weapon, and the thraex opens the worst of them.
 - **Guests.** A master of another class asks for a bed. While they stay, changing to that class takes an hour. Classes you have met on the sand can be watched.
 - **Changing class starts the numbers over.** Every attribute and skill point ever spent comes back. They can be spent one by one, five at a time, or the way the class spends them.
 

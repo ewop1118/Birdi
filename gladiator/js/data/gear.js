@@ -16,7 +16,7 @@
     thraex: {
       name: "Thraex", wt: "Medium", icon: "sica",
       desc: "The serpent. A curved sica that reaches around shields, a small square parma and quick feet.",
-      plus: "Cuts slip past shields and bleed. Forgiving parries.", minus: "The little parma soaks up stamina if you hide behind it.",
+      plus: "Cuts slip past shields, and nobody opens deeper wounds. Forgiving parries.", minus: "The little parma soaks up stamina if you hide behind it.",
       attr: { str: 1, agi: 5, end: 0, tec: 4, cha: 1 }, weapons: ["sica", "sica_long"], off: ["parmula"], heads: ["h_thra"], arms: ["manica", "manica_seg"], legs: ["ocrea_high", "ocrea"],
       passive: { parryWin: 0.2, bleed: 0.12 }, range: 0.85, bash: "kick", good: ["murmillo", "crupellarius"], bad: ["hoplomachus", "sagittarius"],
       special: { id: "arc", name: "Serpent's Arc", desc: "A leaping hooked cut that ignores shields and opens a deep, bleeding wound." },
@@ -192,7 +192,7 @@
   /* a record from before there were belts and boots: fill what is missing with something plain, once */
   GL.dressOld = (f) => { const g = f && f.gear; if (!g || g.body !== undefined || !GL.CLASSES[f.cls]) return; const l = f.lvl || 1, li = !GL.CLASSES[f.cls].bodies.includes("b_plate"), it = (b) => GL.makeItem(b, l > 12 ? 2 : l > 3 ? 1 : 0); g.body = it(l < 6 ? "b_strap" : li ? "b_leather" : l < 10 ? "b_plate" : "b_mail"); g.belt = it(l < 3 ? "c_strap" : "c_wide"); g.feet = it(l < 3 ? "f_sandal" : "f_caliga"); g.hands = l < 5 ? null : it("m_glove"); };
   GL.MODNAMES = {
-    dmg: "damage", light: "quick attack damage", heavy: "heavy attack damage", crit: "critical chance", critDmg: "critical damage", bleed: "chance to cause bleeding", poise: "stagger power", pierce: "armor ignored",
+    dmg: "damage", light: "quick attack damage", heavy: "heavy attack damage", crit: "critical chance", critDmg: "critical damage", bleed: "chance of a deep, bleeding wound", poise: "stagger power", pierce: "armor ignored",
     aspd: "attack speed", reach: "reach", hp: "health", block: "damage blocked", drainRes: "less stamina lost blocking", parryWin: "parry window", armor: "armor", armorHead: "head protection", woundRes: "wound resistance",
     poiseRes: "steadiness", stMax: "stamina", stRegen: "stamina recovery", stCost: "stamina cost", speed: "movement speed", dodgeCost: "dodge cost", iframes: "dodge safety", favor: "crowd favor", furor: "furor gained",
     taunt: "taunt effect", purse: "prize money", spCost: "special cost", spDmg: "special damage", bash: "guard-break power", netT: "net duration", netRes: "net resistance", riposte: "riposte damage", lowHp: "damage when badly hurt", xp: "experience", heal: "recovery from injury",

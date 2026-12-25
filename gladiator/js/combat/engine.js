@@ -75,7 +75,7 @@
       x: s.x ?? g.W / 2 + side * (s.late ? 640 : 170 + mates * 60), z: s.z ?? clamp(g.D / 2 + (mates ? (mates % 2 ? 62 : -62) : 0), 20, g.D - 20),
       y: 0, vx: 0, vz: 0, kx: 0, face: -side, hp: st.maxHp * (s.hpFrac ?? 1), stam: st.maxSt, capSt: st.maxSt, poise: st.poiseMax,
       state: "idle", t: 0, mv: null, seq: null, seqI: 0, combo: 0, comboT: 0, hits: null, guard: 0, guardT: 9, dodgeT: 9, dodgeDir: 0,
-      furor: s.furor || 0, favor: 35 + (s.team === 0 ? g.cfg.warm || 0 : 0), bleedT: 0, bleedD: 0, netCd: 0, rip: 0, wounds: {}, lastMoves: [], walk: 0, moving: 0, idleT: 0, buf: null, bufT: 0,
+      furor: s.furor || 0, favor: 35 + (s.team === 0 ? g.cfg.warm || 0 : 0), bleedT: 0, bleedD: 0, cutT: 0, cutD: 0, netCd: 0, rip: 0, wounds: {}, lastMoves: [], walk: 0, moving: 0, idleT: 0, buf: null, bufT: 0,
       stats: { hits: 0, thrown: 0, parry: 0, block: 0, dealt: 0, taken: 0, crit: 0, dodge: 0, specials: 0, big: 0 }, ai: GL.AI.make(s, g), gift: 0, downT: 0, hab: {}, run: 0, slipT: 0, sly: 0, held: 0, sandCd: 0, wt: beast ? 1.5 : 1, low: 1, used: {}, stunN: 0, stunT: -9, safe: 0, lieT: -9, sig: beast || g.cfg.fists ? null : GL.signOf(s.f), sigCd: 7 + g.rnd() * 5,
     };
     Bo.init(c); g.list.push(c); GL.Six.init(g, c); GL.Feats.init(g, c);
@@ -229,6 +229,8 @@
     return false;
   }
 
+  /* what bruises and does not cut */
+  const SOFT = { bash: 1, punch: 1, net: 1, noose: 1, yank: 1, feat: 1, thorn: 1 };
   function hurt(g, a, d, dmg, info) {
     if (d.mount && a) dmg = GL.Six.share(g, a, d, dmg, info);
     d.hp -= dmg; d.stats.taken += dmg; if (a) a.stats.dealt += dmg; d.low = Math.min(d.low, d.hp / d.st.maxHp);
@@ -237,7 +239,7 @@
     if (g.tie && d.team === 0 && a && !d.tied && d.hp < d.st.maxHp * 0.38 && d.hp > 0) { const p = g.list.slice(0, 2).find((q) => q !== d && q.team === 0 && alive(q)); if (p && g.list.indexOf(d) < 2) { d.tied = 1; if (g.tie > 0) { p.rally = g.t + 8; furor(p, 34); p.stam = Math.min(p.capSt, p.stam + 25); if (p.ctrl !== "human") { p.tgt = a; p.tgtT = 4; if (p.ai) p.ai.rage = 5; } } ev(g, g.tie > 0 ? "stand" : "shrug", { c: p, d }); } }
     if (g.cfg.touch) { if (a && !info.block) { a.touches = (a.touches || 0) + (info.heavy || info.crit ? 2 : 1); } if (d.hp < 1) d.hp = 1; } if (g.cfg.soft) d.hp = Math.max(d.hp, d.st.maxHp * 0.3);
     if (a && a.st.mods.drink && dmg > 0 && alive(a)) a.hp = Math.min(a.st.maxHp, a.hp + dmg * 0.1);
-    if (d.hp <= 0 && d.st.mods.last && !d.lasted) { d.lasted = 1; d.hp = d.st.maxHp * 0.18; d.stam = Math.max(d.stam, d.capSt * 0.6); d.bleedT = 0; ev(g, "relic", { c: d, t: "Not yet", big: 1 }); favor(g, d, 12); g.slow = Math.max(g.slow, 0.5); if (a) a.kx -= a.face * 220; return; }
+    if (d.hp <= 0 && d.st.mods.last && !d.lasted) { d.lasted = 1; d.hp = d.st.maxHp * 0.18; d.stam = Math.max(d.stam, d.capSt * 0.6); d.bleedT = d.cutT = 0; ev(g, "relic", { c: d, t: "Not yet", big: 1 }); favor(g, d, 12); g.slow = Math.max(g.slow, 0.5); if (a) a.kx -= a.face * 220; return; }
     if (g.cfg.first ? d.hp <= d.st.maxHp * g.cfg.first : d.hp <= 0) {
       d.hp = Math.max(0, d.hp); d.state = "down"; d.t = 0; d.guard = 0; d.mv = null; d.seq = null; d.vx = d.vz = 0; d.by = a; d.netT = 0;
       if (d.mount) GL.Six.unhorse(g, d); ev(g, "down", { c: d, by: a, big: info.heavy || info.crit });
@@ -333,7 +335,9 @@
     /* wounds and bleeding */
     const res = 1 - (d.st.mods.woundRes || 0);
     if (!g.cfg.blunt && !d.beast && dmg > d.st.maxHp * 0.13 && !d.wounds[z] && g.rnd() < 0.3 * res) { d.wounds[z] = 1; ev(g, "wound", { c: d, zone: z }); if (z === "head") stagger(g, d, 0.8, "head"); }
-    if (!g.cfg.blunt && (mv.bleed || g.rnd() < s.bleed * res)) { d.bleedT = 5; d.bleedD = Math.max(d.bleedD, s.dmg * 0.16); ev(g, "bleed", { c: d }); }
+    if (!g.cfg.blunt && (mv.bleed || g.rnd() < s.bleed * res)) { d.bleedT = 5; d.bleedD = Math.max(d.bleedD, s.dmg * (s.cls === "thraex" ? 0.2 : 0.16)); ev(g, "bleed", { c: d }); }
+    /* every weapon draws a little blood when it lands clean: a small cut that closes by itself. It never adds to a deep wound, and nobody opens those like the thraex */
+    else if (!g.cfg.blunt && !a.beast && dmg > 1 && !SOFT[mv.k]) { d.cutT = 2.5; d.cutD = Math.max(d.cutD, s.dmg * 0.045 * res); }
     X.landed(g, a, d, mv); GL.Feats.landed(g, a, d, mv); if (d.state === "netted" || mv.n === "tread") return;
     if (d.why === "lock" && d.state === "stagger" && d.t === 0) return;
     if (!(d.mv && d.mv.armor && d.state === "attack")) {
@@ -375,7 +379,8 @@
       const rg = s.regen * (c.guard ? 0.3 : c.state === "attack" ? 0.25 : c.idleT > 0.7 ? 1.25 : 0.8) * (c.wounds.head ? 0.85 : 1) * (1 - 0.16 * wx(g, c, "heat")) * (g.cond === "cold" ? (g.t < (c.prep ? 9 : 18) ? 0.76 : 1.12) : 1);
       c.stam = Math.min(c.capSt, c.stam + rg * dt);
       if (c.bleedT > 0) { c.bleedT -= dt; hurt(g, null, c, c.bleedD * dt, {}); if (!alive(c)) { c.by = pickTarget(g, c); continue; } }
-      if (c.bleedT <= 0) c.bleedD = 0; if (c.st.mods.spring && c.favor > 60 && alive(c)) c.hp = Math.min(c.st.maxHp, c.hp + c.st.maxHp * 0.006 * dt);
+      else if (c.cutT > 0) { hurt(g, null, c, c.cutD * dt, {}); if (!alive(c)) { c.by = pickTarget(g, c); continue; } }
+      c.cutT = Math.max(0, c.cutT - dt); if (c.cutT <= 0) c.cutD = 0; if (c.bleedT <= 0) c.bleedD = 0; if (c.st.mods.spring && c.favor > 60 && alive(c)) c.hp = Math.min(c.st.maxHp, c.hp + c.st.maxHp * 0.006 * dt);
       const human = c.ctrl === "human", want = human ? input || {} : GL.AI.think(g, c, dt);
       c.vx = c.vz = 0; c.moving = 0; c.up = 0; c.stride = 0;
       const f0 = c.face; act(g, c, want, dt); if (c.lost > 0 && c.state !== "dodge") c.face = f0;
