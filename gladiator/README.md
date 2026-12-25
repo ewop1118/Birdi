@@ -25,7 +25,7 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 
 - `js/data/`: gear, skills, cities, people, story scenes and events
 - `js/data/marks.js`: the signature moves of the famous fighters and of your rival, and the bonuses for fighting well
-- `js/combat/`: fighter numbers, AI, the fight engine, fighting styles (`arts.js`), `arena.js`, which paints the ten arenas, `view.js`, which draws the fight, and `fx.js`, which draws blood, dust, sparks and marks on the sand (the number on screen is capped)
+- `js/combat/`: fighter numbers, AI, the fight engine, fighting styles (`arts.js`), `body.js`, which gives fighters weight and each class its way of fighting, `arena.js` and `setting.js`, which paint the ten arenas, `view.js`, which draws the fight, and `fx.js`, which draws blood, dust, sparks and marks on the sand (the number on screen is capped)
 - `js/sim/`: the game state, matchmaking and pay, schools, the daily tick, things you can do in a day, and `life.js`: next steps, visitors, chatter
 - `js/sim/season.js`: the school league, yard ranks and quarrels, town days, hidden places and the lifelong rival
 - `js/data/voices.js`, `js/data/nooks.js`, `js/data/hearth.js`, `js/data/yard.js`: what everybody says. A voice for each of the 24 traits, 41 corners to look into, the wall, the dog, evenings by the fire, the song, the shelf and the trainers
@@ -44,7 +44,7 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/sim/roads.js`, `js/ui/roads.js`, `js/data/roads.js`: the Cup of Three, the second half of the rival's story, and the events between freedom and the first school
 - `js/sim/relics.js`: ten relics, their trails, keepers, powers and pairs
 - `js/render/`: the figures, scenery and portraits, all drawn in code (`places.js` paints the school and the city streets, `dress.js` the fighters and what they wear, `wear.js` the dirt, dents and cuts they pick up, `scars.js` the healed wounds, mixed from the skin they sit on, `folk.js` the townspeople and animals, `feel.js` the expressions, `air.js` roofs, walls, light and everything that moves in the wind)
-- `js/ui/`: windows, story, the six sections, and `realm.js`: the world you walk around in, `style.js`: the character creator, `season.js`: the league and yard screens, `drills.js`: the rules of the five training games, and `train.js`: the training yard they are played in (stage, cards, rewards)
+- `js/ui/`: windows, story, the six sections, and `realm.js`: the world you walk around in, `errands.js`: what people there do all day, `style.js`: the character creator, `season.js`: the league and yard screens, `drills.js`: the rules of the five training games, and `train.js`: the training yard they are played in (stage, cards, rewards)
 
 The engine and simulation never touch the page, so they also run in Node. The game state, `GL.G`, is plain JSON. Three saves are kept in localStorage under `gladiator-saves-v1`, and Settings can export and import them.
 

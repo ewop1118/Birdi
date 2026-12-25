@@ -414,3 +414,5 @@ body.fighting #noted,body.talking #noted{display:none}
 @media (prefers-reduced-motion:reduce){.btn,.act,.fsk button{transition:none}}
 .six,.sheet .six{grid-template-columns:repeat(2,minmax(0,1fr))}@media (min-width:480px){.sheet .six{grid-template-columns:repeat(3,minmax(0,1fr))}}.card .six{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px 14px}
 .sty-grps button,.wood .sty-grps button{border:2px solid transparent;border-radius:4px;color:#f3e0b6;background:var(--face) padding-box,var(--rim2) border-box;box-shadow:0 1px 0 #ffe9b83d inset,0 2px 4px #0007}.sty-grps .on,.wood .sty-grps .on{color:#fff3d4;background:var(--faceR) padding-box,var(--rim) border-box;box-shadow:0 1px 5px #0009 inset}
+/* on a tall screen the news of a bout hangs below the pause button, not over it */
+@media (orientation:portrait) and (max-width:700px){.touch #fBan{top:calc(146px + var(--st))}}
