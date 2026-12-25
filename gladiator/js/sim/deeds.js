@@ -71,6 +71,7 @@
     G.ap = 0; const o = GL.CLASSES[M.cls].attr, n = GL.CLASSES[c].attr; void o; void n; M.cls = c;
     for (const k in M.gear) if (M.gear[k] && !GL.canUse(c, M.gear[k])) { G.inv.push(M.gear[k]); M.gear[k] = null; }
     const C = GL.CLASSES[c]; [["weapon", C.weapons], ["off", C.off], ["head", C.heads]].forEach(([s, ids]) => { if (M.gear[s]) return; const i = G.inv.filter((x) => ids.includes(x.base) && !x.lock).sort((a, b) => b.q - a.q)[0]; if (i) { M.gear[s] = i; G.inv = G.inv.filter((x) => x !== i); } else M.gear[s] = GL.makeItem(ids[0], 0); });
+    /* and whatever of your own fits the empty places */ for (const s in GL.LISTS) if (!M.gear[s]) { const i = G.inv.filter((x) => GL.BASES[x.base].slot === s && GL.canUse(c, x) && !x.lock).sort((a, b) => b.q - a.q)[0]; if (i) { M.gear[s] = i; G.inv = G.inv.filter((x) => x !== i); } }
     GL.hist(M, "Took up the arms of the " + C.name.toLowerCase() + "."); return null;
   };
 
@@ -82,6 +83,8 @@
 
   /* ---- equipment ---- */
   D.equip = (f, id) => { const G = G_(), it = G.inv.find((x) => x.id === id); if (!it) return "Not in your stores."; if (!GL.canUse(f.cls, it)) return "A " + GL.CLASSES[f.cls].name.toLowerCase() + " cannot use that."; const sl = GL.BASES[it.base].slot, old = f.gear[sl]; G.inv = G.inv.filter((x) => x !== it); if (f.id !== "me") { it.mine = 1; if (old && !old.mine) f.kit = { ...(f.kit || {}), [sl]: old }; else if (old) G.inv.push(old); } else if (old) G.inv.push(old); f.gear[sl] = it; return null; };
+  /* the best of what you own, slot by slot. How many pieces changed */
+  D.dressBest = (f) => { const G = G_(); let n = 0; for (const [sl] of GL.SLOTS) { const was = f.gear[sl], p = (it) => { f.gear[sl] = it && GL.Relics.fitted(f, it); const v = GL.power(f); f.gear[sl] = was; return v; }, now = p(was), top = G.inv.filter((it) => GL.BASES[it.base].slot === sl && GL.canUse(f.cls, it)).map((it) => [p(it), it]).sort((a, b) => b[0] - a[0])[0]; if (top && top[0] > now && !D.equip(f, top[1].id)) n++; } return n; };
   D.unequip = (f, sl) => { const G = G_(), it = f.gear[sl]; if (!it) return "Nothing there."; if (f.id !== "me" && !it.mine) return "That is the fighter's own kit."; if (sl === "weapon" && f.id === "me") return "You would rather not walk out empty-handed."; G.inv.push(it); f.gear[sl] = (f.kit && f.kit[sl]) || null; if (f.kit) delete f.kit[sl]; return null; };
   D.sell = (id) => { const G = G_(), it = G.inv.find((x) => x.id === id); if (!it) return "Gone."; if (it.u === "u_rudis") return "Nobody sells a wooden sword that was earned."; const v = Math.round(GL.itemPrice(it) * 0.4); G.inv = G.inv.filter((x) => x !== it); GL.pay(v, "Sold: " + GL.itemName(it), "gear"); return null; };
   D.buyPrice = (it) => Math.round(GL.itemPrice(it) * (1 + (GL.school() ? GL.dom("buy") : 0)) * (GL.npcRel("tubal") >= 40 ? 0.9 : 1) / 5) * 5;

@@ -29,7 +29,7 @@
   const mods = GL.modsOf; GL.modsOf = (f) => { const m = mods(f); if (f.gear) Q.pairs(f).forEach((p) => { for (const k in p.mods) m[k] = (m[k] || 0) + p.mods[k]; }); return m; };
   const power = GL.power; GL.power = (f) => { const n = f.gear ? Object.values(f.gear).filter((x) => x && x.u && NEW[x.u]).length : 0; return n ? Math.round(power(f) * (1 + n * 0.035)) : power(f); };
   /* the best shape this class can carry */
-  const fit = (u, cls) => { const x = NEW[u], c = GL.CLASSES[cls], l = { weapon: c.weapons, off: c.off, head: c.heads, arm: c.arms, legs: c.legs }[x.slot]; return l ? [...l].sort((a, b) => GL.BASES[b].price - GL.BASES[a].price)[0] : x.base; };
+  const fit = (u, cls) => { const x = NEW[u], c = GL.CLASSES[cls], l = { weapon: c.weapons, off: c.off, head: c.heads, arm: c.arms, legs: c.legs, body: c.bodies, belt: c.belts, hands: c.hands, feet: c.feet }[x.slot]; return l ? l.filter((k) => !GL.BASES[k].poor && (GL.BASES[k].lvl || 0) < 9).sort((a, b) => GL.BASES[b].price - GL.BASES[a].price)[0] : x.base; };
   Q.make = (u, cls) => ({ ...GL.makeUnique(u), base: fit(u, cls) });
   Q.refit = (f, it) => { if (it && NEW[it.u] && NEW[it.u].slot === GL.BASES[it.base].slot) it.base = fit(it.u, f.cls); };
 
@@ -66,7 +66,7 @@
     if (h.s === 2) { h.s = 3; }
     const f = keeper(city); return { event: "relic_" + city + "|" + f.id + "|||" };
   };
-  function keeper(city) { const G = G_(), h = st(city), T = Q.TRAIL[city]; let f = h.k && G.fighters[h.k]; const lvl = Math.max(6, G.me.lvl + 2); if (!f || f.dead) { f = GL.makeFighter({ lvl, cls: T.k[1], status: "free", gift: 0.15 }); f.name = T.k[0]; f.f = ["Melissa", "Ktesibia"].includes(f.name) ? 1 : 0; f.house = null; f.keeper = 1; G.fighters[f.id] = f; h.k = f.id; } let n = 0; while (f.lvl < lvl && n++ < 40) GL.addXp(f, GL.xpNeed(f.lvl)); f.inj = []; f.cond = 100; const u = of(city); f.gear = GL.gearFor(f.cls, f.lvl); f.gear[NEW[u].slot] = Q.make(u, f.cls); return f; }
+  function keeper(city) { const G = G_(), h = st(city), T = Q.TRAIL[city]; let f = h.k && G.fighters[h.k]; const lvl = Math.max(6, G.me.lvl + 2); if (!f || f.dead) { f = GL.makeFighter({ lvl, cls: T.k[1], status: "free", gift: 0.15 }); f.name = T.k[0]; f.f = ["Melissa", "Ktesibia"].includes(f.name) ? 1 : 0; f.house = null; f.keeper = 1; G.fighters[f.id] = f; h.k = f.id; } let n = 0; while (f.lvl < lvl && n++ < 40) GL.addXp(f, GL.xpNeed(f.lvl)); f.inj = []; f.cond = 100; const u = of(city); f.gear = GL.gearFor(f.cls, f.lvl, GL.tasteOf(f)); f.gear[NEW[u].slot] = Q.make(u, f.cls); return f; }
   Q.keeper = keeper;
   const gain = (u) => { const G = G_(), it = Q.make(u, G.me.cls), h = st(NEW[u].city), f = G.fighters[h.k]; G.inv.push(it); h.s = 4; Q.seen(); if (f && f.keeper && !f.dead) delete G.fighters[f.id]; delete h.k; G.fame += 15; GL.news(G.me.name + " has found " + GL.UNIQUE[u].name + ". Half the empire says that it never existed.", "title"); GL.hist(G.me, "Found " + GL.UNIQUE[u].name + " in " + GL.CITIES[NEW[u].city].name + "."); GL.Ach.check(); return ["You hold " + GL.UNIQUE[u].name, "+15 fame"]; };
   Q.gain = gain;

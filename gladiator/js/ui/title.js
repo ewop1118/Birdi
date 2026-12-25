@@ -5,7 +5,7 @@
   
   /* somebody is always waiting on the sand: another class every time you come back */
   let who = Math.floor(Math.random() * 7); const HC = ["#8c2618", "#1f4a6a", "#466a2e", "#5a2f66"];
-  const hero = () => { const id = GL.CLASS_IDS[who++ % GL.CLASS_IDS.length], c = GL.CLASSES[id], g = (l, i = 0) => (l && l.length ? { base: l[Math.min(i, l.length - 1)], q: 3 } : null), o = ["dacia", "numidia", "gaul", "thrace"][who % 4], f = { id: "title", origin: o, cls: id, f: 0, age: 27, look: { ...GL.Style.fresh(o, 0), cloth: HC[who % 4] }, wear: {}, gear: { weapon: g(c.weapons, 1), off: g(c.off), head: g(c.heads), arm: g(c.arms), legs: g(c.legs) }, attr: { str: 30, end: 26 } }; const b = ui.box(), tall = b[0] < b[1]; return { f, x: 930, y: tall ? 668 : 664, s: tall ? 1.8 : 2.05, face: -1 }; };
+  const hero = () => { const id = GL.CLASS_IDS[who++ % GL.CLASS_IDS.length], o = ["dacia", "numidia", "gaul", "thrace"][who % 4], f = { id: "title", origin: o, cls: id, f: 0, age: 27, look: { ...GL.Style.fresh(o, 0), cloth: HC[who % 4] }, wear: {}, gear: GL.fullKit(id, 3, 1), attr: { str: 30, end: 26 } }; const b = ui.box(), tall = b[0] < b[1]; return { f, x: 930, y: tall ? 668 : 664, s: tall ? 1.8 : 2.05, face: -1 }; };
   T.show = () => {
     ui.closeAll(); GL.Realm.leave(); document.body.classList.remove("paneled"); mode("title"); ui.panel = null; $("#panel").className = ""; ["#top", "#side", "#nav", "#here", "#folk"].forEach((s) => { $(s).innerHTML = ""; }); GL.G = null; ui.setScene("title", [], { zoom: 1, hero: hero() }); GL.Audio.mood("title"); const L = GL.Save.list(), last = L.filter((s) => !s.empty).sort((a, b) => b.t - a.t)[0];
     $("#title").innerHTML = `<div class="logo"><h1>Gladiator</h1><p>Rise of the Arena</p></div><nav>${last ? ui.btn("Continue", "load:" + last.slot, { cls: "gold big", sub: U.esc(last.name) + ", level " + last.lvl }) : ""}${ui.btn("New life", "newgame", { cls: last ? "big" : "gold big" })}${last ? ui.btn("Saved lives", "slots") : ""}${ui.btn("Settings", "settings")}</nav>`;
@@ -20,7 +20,7 @@
 
   /* ---- creation on the auction platform ---- */
   let C;
-  const demo = () => { const c = GL.CLASSES[C.cls], g = { weapon: { base: c.weapons[0], q: 1 }, off: { base: c.off[0], q: 1 }, head: C.step ? { base: c.heads[0], q: 1 } : null, arm: { base: c.arms[0], q: 1 }, legs: { base: c.legs[0], q: 1 } }; return { id: "new", origin: C.origin, cls: C.cls, f: C.f, age: 22, look: C.look, wear: C.wear, gear: C.step === 0 ? { weapon: { base: "pugio", q: 0 } } : g, attr: { str: 22, end: 22 } }; };
+  const demo = () => { const g = GL.fullKit(C.cls, 1); if (!C.step) g.head = null; return { id: "new", origin: C.origin, cls: C.cls, f: C.f, age: 22, look: C.look, wear: C.wear, gear: C.step === 0 ? { weapon: null, body: { base: "b_tunic", q: 0 }, belt: { base: "c_rope", q: 0 }, feet: { base: "f_wrap", q: 0 } } : g, attr: { str: 22, end: 22 } }; };
   const newLook = () => { C.look = { ...GL.Style.fresh(C.origin, C.f) }; C.wear = {}; GL.Look.open({ ...demo(), name: C.name, ep: C.nick, look: C.look, wear: C.wear }, { cat: "face", make: sync }); };
   const sync = (d) => { C.look = d.look; C.wear = d.wear; C.name = d.name; C.nick = d.nick; C.f = d.f.f; const n = $("#nm"); if (n && n !== document.activeElement) n.value = C.name; };
   const create = (slot) => { C = { slot, step: 0, origin: "dacia", cls: "murmillo", f: 0, name: "", diff: "normal" }; newLook(); mode("create"); $("#title").innerHTML = ""; GL.Talk.home = C.origin; draw(); };

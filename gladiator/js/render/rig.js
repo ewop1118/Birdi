@@ -184,14 +184,14 @@
     /* a quiet moment with room to spare: everybody fills it in their own way */
     if (s.quirk > 0 && (s.st === "idle" || s.st === "move")) { const u = 1 - s.quirk; p = mix(p, (MIND[s.temper] || MIND.cool).idle(T, u), clamp(Math.sin(u * PI) * 1.8, 0, 1)); }
     if (s.st === "salute") { p = mix(p, { hwx: 22, hwy: -142, aw: -1.5, lean: 0, ffx: 8, fbx: -8, hy: -82 }, 1); }
-    if (s.st === "down") { /* rocked back, knees go, then the finger goes up */ const u = clamp(s.t / 0.2, 0, 1), q = U.ease(clamp((s.t - 0.14) / 0.42, 0, 1)); p = mix(p, { lean: -0.46, hx: -16, hy: -74, hwx: -28, hwy: -104, aw: 0.5, hsx: -4, hsy: -130, as: -0.9, ffx: 28, fbx: -30, hd: -0.55 }, U.outQ(u) * (1 - q)); p = mix(p, { hx: -4, hy: -42, lean: 0.36, ffx: 22, ffy: 0, fbx: -36, fby: -2, hwx: 22, hwy: -14, aw: 0.05, hsx: 20, hsy: -118 - Math.sin(T * 3) * 2, as: 1.2, hd: 0.4, kneel: 1 }, q); p.kneel = q > 0.5; p.finger = q > 0.95; }
+    if (s.st === "down") { /* rocked back, knees go, then the finger goes up */ const u = clamp(s.t / 0.2, 0, 1), q = U.ease(clamp((s.t - 0.14) / 0.42, 0, 1)); p = mix(p, { lean: -0.46, hx: -16, hy: -74, hwx: -28, hwy: -104, aw: 0.5, hsx: -4, hsy: -130, as: -0.9, ffx: 28, fbx: -30, hd: -0.55 }, U.outQ(u) * (1 - q)); p = mix(p, { hx: -4, hy: -42, lean: 0.36, ffx: 22, ffy: 0, fbx: -36, fby: -2, hwx: 22, hwy: -14, aw: 0.05, hsx: 43, hsy: -114 - Math.sin(T * 3) * 2, as: 1.2, hd: 0.4, kneel: 1 }, q); p.kneel = q > 0.5; p.finger = q > 0.95; }
     p.feel = s.feel || { stagger: "pain", floor: "pain", netted: "worry", taunt: "shout", win: "laugh", down: "sad", dead: "pain", dodge: "worry" }[s.st] || (s.st === "attack" ? (s.t > s.w ? "shout" : "angry") : s.flinch > 0 || (s.react && s.react.t < 0.35 && !/block|parry|jar/.test(s.react.k)) ? "pain" : s.guard ? "angry" : s.tired ? "worry" : { laugh: "laugh", wave: "glad", box: "angry", stretch: "glad" }[s.does] || "");
     if (s.st === "dead") { const fl = p.feel; p = mix(p, { hy: -74, lean: -0.06, fbx: 1, fby: 0, ffx: 13, ffy: -9, hwx: 20, hwy: -150, aw: -0.8, hsx: 15, hsy: -88, as: 0.4, hd: -0.3 }, U.ease(clamp(s.t / 0.5, 0, 1))); p.fall = U.outQ(clamp(s.t / 0.6, 0, 1)); p.feel = fl; }
     return p;
   };
 
   Rig.kit = { limb, ik, poly, METAL, STEEL };
-  Rig.tip = (id) => (!id ? 0 : GL.BASES[id].mv === "pole" ? 122 : { gladius: 46, gladius_long: 53, spatha: 66, pugio: 27, sica: 46, sica_long: 54, clava: 60, clava_iron: 66 }[id]);
+
   /* the signs of the schools; dress.js adds more, and draws the fighter */
   Rig.emblem = (c, id, x, y, r, col) => {
     c.save(); c.translate(x, y); c.scale(r / 10, r / 10); c.fillStyle = c.strokeStyle = col; c.lineWidth = 2; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath();
