@@ -177,6 +177,7 @@
     const tip = Rig.draw(c, S, pose, { time: t, guard: f.guard, netOut: (f.st.net && f.netCd > 0) || X6.out(f, g, T), mien: f.mien, bare: bare(f), side: f.hand, mount: f.mount ? X6.horse(f, T) : null }); f.fh = [x + tip.fx * s * f.face, y - f.y * s + tip.fy * s]; if (!f.end || f.end !== "win" || f.ar) X6.on(c, f, tip, spot);
     if (f.out) { c.restore(); c.restore(); c.strokeStyle = "rgba(220,240,242,.7)"; c.lineWidth = 2; for (let i = 0; i < 2; i++) { const q = (T * 0.7 + i * 0.5) % 1; c.globalAlpha = 1 - q; c.beginPath(); c.ellipse(x, y - 62 * f.sink ** 2 + 4, 26 + q * 50, 5 + q * 9, 0, 0, 7); c.stroke(); } c.globalAlpha = 1; return; }
     if (f.state === "netted") { c.strokeStyle = "rgba(226,206,150,.9)"; c.lineWidth = 1.3; c.beginPath(); for (let i = -4; i <= 4; i++) { c.moveTo(i * 10 - 6, -132 + Math.abs(i) * 7); c.quadraticCurveTo(i * 15, -70, i * 13, -4); } for (let j = 0; j < 7; j++) { c.moveTo(-34 - j * 3, -116 + j * 17); c.quadraticCurveTo(4, -100 + j * 18, 40 + j * 3, -116 + j * 17); } c.stroke(); }
+    if (f.cutT > 0 && !(f.bleedT > 0) && R() < fdt * 2.6) FX.bleed(at(f) + (R() - 0.5) * 16, f.z + 1, (70 + R() * 40) * s);
     if (f.bleedT > 0 && R() < fdt * 6) FX.bleed(at(f) + (R() - 0.5) * 14, f.z + 1, 90 * s);
     c.restore(); spout(f, tip, m0, s, fdt);
     if (f.eff) FV.around(c, f, x, y, s, T);
