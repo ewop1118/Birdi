@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { prim, surface, Body, skeleton } from "./sdf.js";
 import { Mesher } from "./mesh.js";
 import { RNG, clamp, lerp, TAU } from "../core/util.js";
+import { MDEF, MHEAD, mammalParts, furAt } from "./mammals.js";
 
 const S = 1;
 /* Stations are [z, y, radius, widthFactor]. Hips sit at z = 0. Legs: [x, [y,z] hip, knee, ankle, toe], radii. */
@@ -54,6 +55,7 @@ const HEAD = {
   sauropod: { sk: [[[0, 0.04, 0.12], 0.21, [0, 0.03, 0.45], 0.19, [0.82, 1, 1]], [[0, 0.0, 0.45], 0.18, [0, -0.09, 0.88], 0.12, [1, 0.85, 1]], [[0, 0.14, 0.3], 0.11, [0, 0.13, 0.52], 0.08, [0.6, 1, 1]]], side: [[[0.13, 0.1, 0.24], 0.045, [0.11, 0.09, 0.42], 0.03], [[0.12, -0.06, 0.1], 0.12, [0.1, -0.07, 0.35], 0.08]], carve: null, jaw: [[[0, -0.17, 0.08], 0.1, [0, -0.19, 0.8], 0.075, [1.3, 0.9, 1]]], eye: [0.15, 0.07, 0.36, 0.034], nos: [0.05, 0.16, 0.5], jp: [0, -0.1, 0.08] },
 };
 
+Object.assign(DEF, MDEF); Object.assign(HEAD, MHEAD);
 const BONE_C = [0.62, 0.52, 0.38], CLAW = [0.09, 0.075, 0.06], GUM = [0.42, 0.13, 0.12];
 export const headTop = {}; // for attaching things and cameras
 
@@ -92,6 +94,7 @@ export function dinoSpec(id) {
   if (H.carve) P.push(prim("head", hp(H.carve[0]), H.carve[1] * d.hl, null, null, { s: H.carve[2], op: 1, k: 0.02 * d.hl }));
   for (const s of [1, -1]) { P.push(prim("head", hp([H.eye[0] * s * 1.05, H.eye[1], H.eye[2]]), H.eye[3] * 1.15 * d.hl, null, null, { op: 1, k: H.eye[3] * d.hl * 0.6 })); P.push(prim("head", hp([H.nos[0] * s, H.nos[1], H.nos[2]]), 0.016 * d.hl, null, null, { op: 1, k: 0.012 * d.hl })); }
   for (const q of H.jaw) J.push(prim("jaw", hp(q[0]), q[1] * d.hl, hp(q[2]), q[3] * d.hl, { s: q[4], k: 0.05 * d.hl })); J.push(prim("jaw", hp([0, H.jaw[0][0][1] + H.jaw[0][1] * 0.62, 0.22]), 0.045 * d.hl, hp([0, H.jaw[0][0][1] + H.jaw[0][1] * 0.55, 0.62]), 0.03 * d.hl, { s: [1.5, 0.7, 1], k: 0.01 })); // tongue
+  if (d.trunk) { let pr = "head"; const T = [[0, 0.02, 0.66, 0.17], [0, -0.32, 0.86, 0.125], [0, -0.78, 0.92, 0.095], [0, -1.22, 0.9, 0.075], [0, -1.62, 0.92, 0.055], [0, -1.86, 1.0, 0.045]]; T.forEach((q, i) => { add("trunk" + i, pr, hp(q)); pr = "trunk" + i; if (i) P.push(prim("trunk" + (i - 1), hp(T[i - 1]), T[i - 1][3] * d.hl, hp(q), q[3] * d.hl, { k: 0.03 * d.hl })); }); }
   return { id, d, H, bones, P, J, legs, hd, hp, st };
 }
 
@@ -99,14 +102,14 @@ const cache = new Map();
 /** {hi, lo, bones, spec}. Built once per species. */
 export function dinoGeometry(id) {
   let g = cache.get(id); if (g) return g; const sp = dinoSpec(id), { d, H, bones, P, J, hd } = sp, r = new RNG(5), C = d.cell, hl = d.hl, HC = d.headCell || Math.min(C * 0.55, hl / 26), hc = [0, hd[1] + 0.05 * hl, hd[2] + (H.frill ? 0.18 : 0.35) * hl], HR = hl * (H.frill ? 1.02 : 0.8), inH = (x, y, z) => Math.hypot(x, y - hc[1], z - hc[2]);
-  const mouth = H.teeth ? H.teeth.y : -0.12, flesh = (x, y, z, nx, ny) => { const u = (z - hd[2]) / hl, v = (y - hd[1]) / hl; return ny < -0.55 && u > 0.3 && v < mouth + 0.05 && v > mouth - 0.1 && inH(x, y, z) < HR ? [...GUM, 1] : null; };
+  const mouth = H.teeth ? H.teeth.y : -0.12, flesh = d.fur ? () => null : (x, y, z, nx, ny) => { const u = (z - hd[2]) / hl, v = (y - hd[1]) / hl; return ny < -0.55 && u > 0.3 && v < mouth + 0.05 && v > mouth - 0.1 && inH(x, y, z) < HR ? [...GUM, 1] : null; };
   const beakPaint = (x, y, z) => H.beak && inH(x, y, z) < HR && (z - hd[2]) / hl > H.beak ? [0.16, 0.13, 0.1, 1] : null;
   const paint = (x, y, z, nx, ny, nz) => flesh(x, y, z, nx, ny, nz) || beakPaint(x, y, z), jpaint = (x, y, z, nx, ny) => (ny > 0.5 && (z - hd[2]) / hl > 0.12 ? [...GUM, 1] : beakPaint(x, y, z));
   const build = (lo) => {
     const b = new Body(bones), soft = C * 1.6; let ref;
     if (lo) { ref = surface(P, C * 2.3); b.addSurface(ref, P, { soft, paint }); b.addSurface(surface(J, HC * 2.4), J, { paint: jpaint }); }
     else { ref = surface(P, C, { clip: (x, y, z) => inH(x, y, z) > HR - C * 2.2 }); b.addSurface(ref, P, { soft, paint }); b.addSurface(surface(P, HC, { min: hc.map((v) => v - HR), max: hc.map((v) => v + HR), clip: (x, y, z) => inH(x, y, z) < HR }), P, { soft, paint }); b.addSurface(surface(J, HC), J, { paint: jpaint }); }
-    parts(b, sp, lo, r, ref); return b.build();
+    if (d.fur && !lo) b.shells(surface(P, C * 1.45), P, { soft }, furAt(sp), 7); parts(b, sp, lo, r, ref); return b.build();
   };
   g = { id, spec: sp, bones, hi: build(false), lo: build(true) }; cache.set(id, g); return g;
 }
@@ -119,8 +122,9 @@ function parts(b, sp, lo, r, ref) {
   if (H.teeth) { const T = H.teeth, up = M(), dn = M(); up.col = dn.col = [0.78, 0.72, 0.58]; const n = lo ? Math.ceil(T.n / 2) : T.n; for (let i = 0; i < n; i++) { const t = i / (n - 1), z = lerp(T.z0, T.z1, t), x = lerp(T.x0, T.x1, Math.pow(t, 1.4)), L = T.len * hl * (0.62 + 0.38 * Math.sin(t * 7 + 1)) * (d.head === "rex" ? 1 : 0.95); for (const s of [1, -1]) { cone(up, hp([x * s, T.y + 0.025, z]), [0, -1, -0.12], L, L * 0.26, { curl: [0, 0, -0.35], sides: 5, n: 2 }); if (i < n - 1) cone(dn, hp([x * s * 0.88, T.jy - 0.03, z - 0.05]), [0, 1, -0.05], L * 0.72, L * 0.22, { sides: 5, n: 2 }); } } b.addPart(up, "head"); b.addPart(dn, "jaw"); }
   for (const h of H.horns || []) for (const s of h[0] ? [1, -1] : [1]) { const m = M(); m.col = BONE_C; cone(m, hp([h[0] * s, h[1], h[2]]), [h[3] * s, h[4], h[5]], h[6] * hl, h[7] * hl, { n: 7, sides: 10, k0: 0.45, pow: 0.72, curl: H.frill && h[0] ? [0.1 * s, 0.35, 0.25] : [0, 0.3, 0.1] }); b.addPart(m, "head"); }
   if (H.frill && !lo) { const m = M(); m.col = BONE_C; for (let i = 0; i < 19; i++) { const a = -0.55 + (i / 18) * (Math.PI + 1.1), c = Math.cos(a), s = Math.sin(a), p = hp([c * 0.6, 0.42 + s * 0.57 * 0.87, -0.24 - s * 0.57 * 0.5]); cone(m, p, [c, s * 0.8, -s * 0.5], 0.09 * hl, 0.05 * hl, { n: 2, sides: 5, k0: 0.6 }); } b.addPart(m, "head"); }
+  if (d.fur) mammalParts(b, sp, lo, r, cone);
   // claws and nails
-  for (const L of [d.rear, d.fore]) if (L) { for (const c of L.claws) { const m = M(); m.col = CLAW; const dir = [Math.sin(c.a), c.hoof ? -0.25 : -0.12, Math.cos(c.a)]; if (c.hoof) { const p = [c.p[0], c.r * 0.78, c.p[2]]; m.col = [0.3, 0.26, 0.2]; m.blob(p[0] + dir[0] * c.r * 0.45, p[1] - c.r * 0.12, p[2] + dir[2] * c.r * 0.45, c.r * 0.72, c.r * 0.66, c.r * 0.72, { seg: lo ? 5 : 8, rings: lo ? 3 : 6 }); } else cone(m, c.p, dir, c.r * 2.5, c.r * 0.66, { curl: [0, -0.5, 0], sides: 6, n: 3 }); b.addPart(m, "to" + c.sfx); } }
+  for (const L of [d.rear, d.fore]) if (L) { for (const c of L.claws) { const m = M(); m.col = CLAW; const dir = [Math.sin(c.a), c.hoof ? -0.25 : -0.12, Math.cos(c.a)]; if (c.hoof) { const p = [c.p[0], c.r * 0.78, c.p[2]]; m.col = [0.3, 0.26, 0.2]; m.blob(p[0] + dir[0] * c.r * 0.45, p[1] - c.r * 0.12, p[2] + dir[2] * c.r * 0.45, c.r * 0.72, c.r * 0.66, c.r * 0.72, { seg: lo ? 5 : 8, rings: lo ? 3 : 6 }); } else cone(m, c.p, dir, c.r * (d.fur ? d.claw || 0.85 : 2.5), c.r * (d.fur ? (d.claw ? 0.6 : 0.34) : 0.66), { curl: [0, -0.5, 0], sides: 6, n: 3 }); b.addPart(m, "to" + c.sfx); } }
   if (d.arm) for (const c of d.arm.claws) { const m = M(); m.col = CLAW; cone(m, c.p, [-0.1 * c.s, -0.6, 0.7], c.r * (d.sail ? 5.5 : 4.2), c.r * 0.95, { curl: [0, -0.9, -0.35], sides: 6 }); b.addPart(m, "ha" + c.f); }
   if (d.head === "raptor") for (const s of ["L", "R"]) { const L = d.rear, sg = s === "L" ? 1 : -1, m = M(); m.col = CLAW; cone(m, [L.x * 1.06 * sg - sg * L.r[3] * 0.9, L.toe[0] * 1.35, L.toe[1] + L.tl * 0.2], [0, 0.7, 0.8], L.tl * 0.55, L.r[3] * 0.55, { curl: [0, -2.1, 0.2], n: 5, sides: 6 }); b.addPart(m, "toR" + s); } // the raised killing claw
   // where the back is: height of the topline and blended bones along the body

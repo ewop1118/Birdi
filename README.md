@@ -41,7 +41,7 @@ If the address changes, update the 4 `og:`/`twitter:` URLs near the top of `inde
 
 `gladiator/` holds **Gladiator: Rise of the Arena**, a Roman career game drawn on canvas: start as a slave in Capua, fight in real time, buy your freedom, then run schools, politics and games across the empire. It is served at https://ewop1118.github.io/Birdi/gladiator/ and keeps its own saves. See [gladiator/README.md](gladiator/README.md).
 
-`primal/` holds **PRIMAL: Before Civilization**, a 3D prehistoric survival simulator (three.js, ES modules, no build step), made for iPad and touch: live as a caveman who builds a tribe that outlives them, or as one of ten dinosaurs. It is served at https://ewop1118.github.io/Birdi/primal/ and keeps its own saves. See [primal/README.md](primal/README.md).
+`primal/` holds **PRIMAL: Before Civilization**, a 3D prehistoric survival simulator (three.js, ES modules, no build step), made for iPad and touch: live as a human whose people argue, decide and outlive them, or as one of ten dinosaurs or five Ice Age mammals. It is served at https://ewop1118.github.io/Birdi/primal/ and keeps its own saves. See [primal/README.md](primal/README.md).
 
 ## Project structure
 

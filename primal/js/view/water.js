@@ -40,10 +40,10 @@ export class Water {
           float fr = 0.022 + 0.978 * pow(1.0 - max(dot(N, V), 0.0), 5.0); fr = min(fr, 0.85); col = mix(col, rc, fr * smoothstep(0.0, 0.12, thick + 0.03));
           vec3 H = normalize(uSunDir + V); float sp = pow(max(dot(N, H), 0.0), 420.0) * 9.0 + pow(max(dot(N, H), 0.0), 60.0) * 0.2; col += uSunCol * sp * (1.0 - can * 0.8) * (1.0 - uCloud * 0.6);
           // foam: edges, falls, wading bodies, surf
-          float fn = texture2D(tRip, p * 0.3 - fl * uTime * 0.12).b * 0.6 + texture2D(uNoise, p * 0.21 + uTime * 0.01 - fl * uTime * 0.1).g * 0.6; float foam = smoothstep(0.2, 0.0, depth) * smoothstep(0.5, 0.75, fn) * (0.1 + speed * 0.4) + smoothstep(0.12, 0.7, steep) * smoothstep(0.2, 0.6, fn + steep * 0.45) + wakeF * smoothstep(0.45, 0.75, fn);
+          float fn = texture2D(tRip, p * 0.3 - fl * uTime * 0.12).b * 0.6 + texture2D(uNoise, p * 0.21 + uTime * 0.01 - fl * uTime * 0.1).g * 0.6; float foam = smoothstep(0.2, 0.0, depth) * smoothstep(0.5, 0.75, fn) * (0.1 + speed * 0.4) + smoothstep(0.22, 1.0, steep) * smoothstep(0.42, 0.95, fn + steep * 0.35) + wakeF * smoothstep(0.45, 0.75, fn);
           foam += speed * 0.35 * smoothstep(0.72, 0.95, fn);
           if (sea > 0.5) { float s = sin(depth * 2.6 + uTime * 0.85 + texture2D(uNoise, p * 0.01).r * 9.0); foam += smoothstep(0.62, 1.0, s) * smoothstep(2.6, 0.15, depth) * smoothstep(0.36, 0.62, fn) * 1.1 + smoothstep(0.3, 0.02, depth) * 0.55; foam *= 1.0 - step(0.4, texture2D(uMapB, p / 3072.0 + 0.5).b) * 0.8; }
-          col = mix(col, (light * 0.55 + uSunCol * 0.08) * vec3(0.92, 1.0, 1.0) * (0.6 + 0.5 * fn), clamp(foam, 0.0, 0.9));
+          col = mix(col, (light * 0.42 + uSunCol * 0.06) * (1.0 - can * 0.72) * vec3(0.94, 1.0, 0.98) * (0.45 + 0.6 * fn), clamp(foam, 0.0, 0.8));
           // haze
           float k = uFog.y, dy = (vP.y - cameraPosition.y) * k, integ = abs(dy) > 1e-3 ? (1.0 - exp(-dy)) / dy : 1.0, amt = uFog.x * exp(-max(cameraPosition.y - uFog.z, -20.0) * k) * integ * dist; vec3 dir = -V; col = mix(col, skyBase(normalize(vec3(dir.x, max(dir.y, 0.03), dir.z))), (1.0 - exp(-amt)) * (1.0 - uCave));
           float edge = smoothstep(0.0, 0.09, thick); gl_FragColor = vec4(mix(texture2D(tScene, suv).rgb, col, edge), 1.0);

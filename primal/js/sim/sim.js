@@ -9,6 +9,8 @@ import { SPECIES } from "../data/species.js";
 import { BUILD, ITEMS } from "../data/items.js";
 import { Beasts } from "./beasts.js";
 import { Folk } from "./folk.js";
+import { Society } from "./society.js";
+import { Tracks } from "./tracks.js";
 import { Player } from "./player.js";
 import { Events } from "./events.js";
 
@@ -24,7 +26,7 @@ export class Sim {
     this.day = s?.day ?? 0.31; this.dayLen = 720; this.mode = s?.mode ?? o.mode ?? "human"; this.difficulty = s?.difficulty ?? o.difficulty ?? 1; this.pace = s?.pace ?? o.pace ?? 1; this.nid = s?.nid ?? 1; this.time = 0;
     this.sky = { k: "clear", until: this.day + 0.35, ...SKY.clear, wet: 0 }; this.wind = { a: 0.8, s: 0.3 }; this.structs = []; this.items = []; this.nests = []; this.proj = []; this.fires = []; this.fish = []; this.noises = []; this.grid = new Map(); this.regrowT = 0; this.log = [];
     this.food = new Float32Array(GN * GN); this.foodMax = new Float32Array(GN * GN); this.initForage();
-    this.beasts = new Beasts(this); this.folk = new Folk(this); this.events = new Events(this); this.player = new Player(this);
+    this.beasts = new Beasts(this); this.folk = new Folk(this); this.society = new Society(this); this.tracks = new Tracks(this); this.events = new Events(this); this.player = new Player(this);
     if (s) this.load(s); else { this.beasts.populate(); this.folk.populate(); this.player.create(o.char || {}); } this.regrid();
   }
   emit(t, d) { this.bus.emit(t, d); }
@@ -82,7 +84,7 @@ export class Sim {
   seat(k, x, z, yaw) { const D = BUILD[k]; if (D.deck) { const wl = this.world.waterLevel(x, z), c = Math.cos(yaw), n = Math.sin(yaw), L = k === "bridge" ? 3 : 2.2, a = this.world.height(x + n * L, z + c * L), b = this.world.height(x - n * L, z - c * L); let y = Math.max(wl > DRY ? wl + 0.45 : -99, k === "bridge" ? Math.max(a, b) + 0.05 : 0, this.world.height(x, z) + 0.1); for (const s of this.structs) if (s.deck && dist2(s.x, s.z, x, z) < 60) { y = Math.max(y, s.y); break; } return y; } return this.world.height(x, z); }
   clear(x, z, r) { this.scatter.cleared.push({ x, z, r }); this.scatter.touchAround(x, z, r + 1); this.emit("cleared"); }
   unbuild(s, why) { const i = this.structs.indexOf(s); if (i < 0) return; this.structs.splice(i, 1); const c = this.scatter.cleared.findIndex((q) => q.x === s.x && q.z === s.z); if (c >= 0) this.scatter.cleared.splice(c, 1); this.scatter.touchAround(s.x, s.z, 6); for (const p of this.folk.list) { if (p.home === s.id) p.home = 0; if (p.inside === s.id) p.inside = 0; } this.emit("unstruct", { s, why }); }
-  harmStruct(s, d, src) { if (s.hp <= 0) return; s.hp -= d; s.shakeT = 0.4; this.emit("structhit", { s, src }); if (s.hp <= 0) { const D = BUILD[s.k]; for (const k in D.need) this.drop(k, Math.floor(D.need[k] * 0.4 * s.done), s.x, s.z); this.note(`${D.name} was destroyed`, "bad", s); this.folk.remember(s.tribe, "raid", s); this.unbuild(s, "broken"); } }
+  harmStruct(s, d, src) { if (s.hp <= 0) return; s.hp -= d; s.shakeT = 0.4; this.emit("structhit", { s, src }); if (s.hp <= 0) { const D = BUILD[s.k]; for (const k in D.need) this.drop(k, Math.floor(D.need[k] * 0.4 * s.done), s.x, s.z); if (s.tribe === 1) this.note(`${D.name} was destroyed`, "bad", s); this.folk.remember(s.tribe, "raid", s); this.unbuild(s, "broken"); } }
 
   /* ---------- weather ---------- */
   get temp() { const S = SEASON[this.season], h = this.hour; return S.temp + Math.sin(((h - 9) / 24) * TAU) * 6 - this.sky.rain * 4 - this.sky.cloud * 1.5; }
@@ -97,15 +99,15 @@ export class Sim {
   /* ---------- the step ---------- */
   step(dt) {
     dt = Math.min(dt, 2.5); this.time += dt; const d0 = this.day; this.day += (dt / this.dayLen); this.weather(dt); this.rt = (this.rt || 0) - dt; if (this.rt <= 0) { this.rt = 0.25; this.regrid(); } for (const n of this.noises) n.t -= dt; if (this.noises.length) this.noises = this.noises.filter((n) => n.t > 0);
-    this.player.step(dt); const px = this.pe?.x ?? 0, pz = this.pe?.z ?? 0; this.beasts.step(dt, px, pz); this.folk.step(dt, px, pz); this.projectiles(dt); this.places(dt); this.schools(dt, px, pz); this.wildfire(dt); this.events.step(dt);
-    if (Math.floor(d0 * 6) !== Math.floor(this.day * 6)) this.slow(1 / 6); if (Math.floor(d0) !== Math.floor(this.day)) { this.emit("day", Math.floor(this.day)); this.beasts.daily(); this.folk.daily(); this.events.daily(); if (Math.floor(d0 / SEASON_DAYS) !== Math.floor(this.day / SEASON_DAYS)) { this.note(`The season turns: ${SEASONS[this.season]}`, "season"); this.emit("season", this.season); } }
+    this.player.step(dt); const px = this.pe?.x ?? 0, pz = this.pe?.z ?? 0; this.beasts.step(dt, px, pz); this.folk.step(dt, px, pz); this.projectiles(dt); this.places(dt); this.schools(dt, px, pz); this.wildfire(dt); this.events.step(dt); this.society.step(dt); this.tracks.step(dt);
+    if (Math.floor(d0 * 6) !== Math.floor(this.day * 6)) this.slow(1 / 6); if (Math.floor(d0) !== Math.floor(this.day)) { this.emit("day", Math.floor(this.day)); this.beasts.daily(); this.folk.daily(); this.society.daily(); this.events.daily(); if (Math.floor(d0 / SEASON_DAYS) !== Math.floor(this.day / SEASON_DAYS)) { this.note(`The season turns: ${SEASONS[this.season]}`, "season"); this.emit("season", this.season); } }
   }
   slow(days) { this.folk.slow(days); const g = SEASON[this.season].grow * (0.55 + this.sky.wet * 0.7) * days * 0.5; for (let i = 0; i < this.food.length; i++) this.food[i] = Math.min(this.foodMax[i], this.food[i] + g * (0.12 + this.food[i]) * (1 - this.food[i] / (this.foodMax[i] + 0.01)) + g * 0.03 * this.foodMax[i]); this.scatter.regrow(this.day); this.items = this.items.filter((i) => i.until > this.day); }
   isLit(s) { return s.fuel > 0 && s.done >= 1; }
   /** Fires burn down, racks dry, gardens grow, basins fill. */
   places(dt) {
     this.pt = (this.pt || 0) + dt; if (this.pt < 0.5) return; const t = this.pt; this.pt = 0; const days = t / this.dayLen;
-    for (const s of this.structs.slice()) { const D = BUILD[s.k]; if (s.done < 1) continue;
+    for (const s of this.structs.slice()) { const D = BUILD[s.k]; if (s.done < 1) continue; if (s.ruin && this.day - s.ruin > 14 && this.rng.chance(0.0004 * t)) { this.unbuild(s, "left"); continue; }
       if (D.fire && s.fuel > 0) { s.fuel = Math.max(0, s.fuel - days * 2.1 * (D.burn || 1) * (1 + this.sky.rain * (this.covered(s) ? 0.2 : 1.6))); if (s.fuel === 0) this.emit("fireout", s); } if (D.light) s.fuel = this.night > 0.2 ? 1 : 0;
       if (D.dry && s.rack) for (const r of s.rack) if (r.p < 1) r.p = Math.min(1, r.p + days / (0.55 * (1 + this.sky.rain * 2))); if (D.grow) { s.crop = Math.min(1, (s.crop || 0) + (days / 2.4) * SEASON[this.season].grow * (0.6 + this.sky.wet * 0.6) * (s.tended > this.day ? 1.6 : 1)); }
       if (D.basin) s.water = clamp((s.water || 0) + (this.sky.rain * 0.012 - 0.0004) * t); if (this.sky.storm > 0.7 && !D.deck && this.rng.chance(0.0035 * t)) this.harmStruct(s, 24, null); if (this.world.flood > 0.6 && this.depthAt(s.x, s.z) > 0.35 && !D.deck) { if (s.fuel) s.fuel = 0; this.harmStruct(s, 2.4 * t, null); s.flooded = this.day; } }
@@ -142,8 +144,8 @@ export class Sim {
   /* ---------- keeping ---------- */
   save() {
     const r2 = (v) => (typeof v === "number" ? Math.round(v * 1000) / 1000 : v), pick = (o, ks) => { const q = {}; for (const k of ks) if (o[k] !== undefined && o[k] !== null && o[k] !== 0 && o[k] !== false) q[k] = r2(o[k]); return q; };
-    return { v: VERSION, seed: this.seed, mode: this.mode, difficulty: this.difficulty, pace: this.pace, rng: this.rng.s, day: this.day, nid: this.nid, sky: this.sky, wind: this.wind, flood: this.world.flood, food: Array.from(this.food, (v) => Math.round(v * 100)), taken: [...this.scatter.taken].map(([a, b]) => [a, r2(b)]), burns: this.scatter.burns, cleared: this.scatter.cleared, structs: this.structs.map((s) => ({ ...pick(s, Object.keys(s)), id: s.id })), items: this.items.map((i) => pick(i, Object.keys(i))), nests: this.nests.map((n) => ({ ...n })), beasts: this.beasts.save(pick), folk: this.folk.save(pick), player: this.player.save(), events: this.events.save(), log: this.log.slice(-40), when: Date.now() };
+    return { v: VERSION, seed: this.seed, mode: this.mode, difficulty: this.difficulty, pace: this.pace, rng: this.rng.s, day: this.day, nid: this.nid, sky: this.sky, wind: this.wind, flood: this.world.flood, food: Array.from(this.food, (v) => Math.round(v * 100)), taken: [...this.scatter.taken].map(([a, b]) => [a, r2(b)]), burns: this.scatter.burns, cleared: this.scatter.cleared, structs: this.structs.map((s) => ({ ...pick(s, Object.keys(s)), id: s.id })), items: this.items.map((i) => pick(i, Object.keys(i))), tracks: this.tracks.save(), nests: this.nests.map((n) => ({ ...n })), beasts: this.beasts.save(pick), folk: this.folk.save(pick), player: this.player.save(), events: this.events.save(), log: this.log.slice(-40), when: Date.now() };
   }
-  load(s) { Object.assign(this.sky, s.sky); Object.assign(this.wind, s.wind); this.world.flood = s.flood || 0; s.food.forEach((v, i) => (this.food[i] = v / 100)); const S = this.scatter; S.taken = new Map(s.taken); S.burns = s.burns || []; S.cleared = s.cleared || []; S.cells.clear(); this.structs = s.structs.map((o) => ({ fuel: 0, ...o })); this.items = s.items; this.nests = s.nests; this.log = s.log || []; this.beasts.load(s.beasts); this.folk.load(s.folk); this.events.load(s.events); this.player.load(s.player); }
+  load(s) { Object.assign(this.sky, s.sky); Object.assign(this.wind, s.wind); this.world.flood = s.flood || 0; s.food.forEach((v, i) => (this.food[i] = v / 100)); const S = this.scatter; S.taken = new Map(s.taken); S.burns = s.burns || []; S.cleared = s.cleared || []; S.cells.clear(); this.structs = s.structs.map((o) => ({ fuel: 0, ...o })); this.items = s.items; this.nests = s.nests; this.tracks.load(s.tracks); this.log = s.log || []; this.beasts.load(s.beasts); this.folk.load(s.folk); this.events.load(s.events); this.player.load(s.player); if (!s.tracks) this.beasts.populate((sp) => SPECIES[sp].fur && !this.beasts.count(sp)); }
 }
 void lerp; void ND; void SPECIES; void ITEMS;
