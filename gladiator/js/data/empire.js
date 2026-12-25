@@ -48,6 +48,10 @@
     { name: "Decebal's Shadow", or: "dacia", cls: "secutor", tr: ["brutal", "loyal"], bio: "Guarded a king who does not admit to having lost him." },
     { name: "Nitocris", f: 1, or: "egypt", cls: "retiarius", tr: ["devout", "diligent"], bio: "Raised in a temple of Sekhmet. Prays before the bout, and for the other one after it." },
     { name: "Gannicus the Younger", or: "gaul", cls: "dimachaerus", tr: ["showman", "hothead"], bio: "Claims a famous grandfather. Fights as if it were true." },
+    { name: "Zenobas", or: "syria", cls: "sagittarius", tr: ["melancholy", "diligent"], bio: "Shot the lamp out of a king's hand, for a bet. The king had not been told about the bet." },
+    { name: "Tascova", f: 1, or: "britannia", cls: "essedarius", tr: ["proud", "hothead"], bio: "Her grandmother burned Londinium. She has asked for directions." },
+    { name: "Masintha", or: "numidia", cls: "eques", tr: ["showman", "loyal"], bio: "Rides without a bridle, talks to the horse in verse, and is answered." },
+    { name: "Old Philon", or: "greece", cls: "laquearius", tr: ["cunning", "kind"], bio: "Forty-four, and has never been hit twice by the same person. Nobody who is tied up hits twice." },
   ];
   /* ---- an arena of your own. Four grades of everything ---- */
   GL.VEN = {

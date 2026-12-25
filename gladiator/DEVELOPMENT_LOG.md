@@ -2,6 +2,36 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Hair that grows, and thirteen schools
+
+### Done
+
+- **Hair** (`js/render/hair.js`). Every style is grown from the scalp: roots, hairline, strands, partings, braids, beards. The same head of hair is used from the side and from the front. Long hair moves in a fight. Under a helmet only what would hang out is shown, and it is all there again when the helmet comes off.
+- **Six more classes** (`js/data/six.js`, `js/combat/six.js`): provocator, eques, sagittarius, laquearius, essedarius, scissor. Each has its own helmets, shields, armor, stances, blows, defense, special, mastery and way of being played by the computer. A horse that can be lost, arrows that run out and can be picked up, a noose that holds and pulls, javelins that stay in the shield, a chariot, and a hook that drags a guard down.
+- **What is known and what is guessed.** Every class says how well it is documented, and which parts of it are our guess (`GL.LORE`).
+- **Weapons.** At least five for each class. No two weapons have the same numbers and handling, and there is a check for it.
+- **The class page** (`js/ui/classes.js`): all thirteen drawn as they fight, a large one who shows real blows, and weapons that can be tapped to see them used. The same page is used for a new game and in Training.
+- **People.** Six new famous fighters with looks and signature moves, and four rare ones at auction. Careers that began earlier hear of the famous six once.
+- **A bug that was already there.** The famous fighters never wore the looks made for them, because two lists had the same name. They do now.
+- **Drawing** is in `js/render/six.js` (stances, gear), `steed.js` (the horse) and `js/combat/sixview.js` (arrows, ropes, horse and chariot on the sand).
+
+### Tested
+
+- All checks, and nine whole careers, three of them in new classes. Every weapon of every class is fought with to the end.
+- Balance: all thirteen against each other at levels 1, 7 and 14. Each won between about 40% and 61%.
+- Looked at in Chromium on desktop, tablet and phone sizes: the class page, fights with the new controls, bridge, hunt, troop battle, equipment, wardrobe, portraits. A save made by the last version was loaded and played on.
+- The class page in WebKitGTK, which is close to Safari but is not Safari.
+- A duel runs as fast as before on the test machine. A battle with four horses in it is slower: 29 frames a second, where the same kind of battle on foot had 33 to 44.
+
+### Not tested
+
+- Real Safari, iPhone, iPad and Chromebook. Nobody has listened to the new sounds.
+
+### Next
+
+- The horses in the circus and the beasts in the arena are still painted the old flat way.
+- The older places could get the depth that the ten homelands have.
+
 ## A life before the arena, bare hands and living faces
 
 ### Done
