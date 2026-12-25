@@ -21,10 +21,14 @@
       heavy: { n: "cross", w: 0.48, a: 0.14, r: 0.44, d: 1.75, rc: 1.08, s: 2.1, p: 28, l: 46, k: "slash", hv: 1 } },
     maul: { light: [{ n: "slash", w: 0.29, a: 0.13, r: 0.27, d: 1, rc: 1, s: 1, p: 19, l: 22, k: "slash" }, { n: "back", w: 0.27, a: 0.13, r: 0.38, d: 1.15, rc: 1, s: 1.1, p: 22, l: 24, k: "slash" }],
       heavy: { n: "over", w: 0.64, a: 0.16, r: 0.48, d: 2.25, rc: 1.06, s: 2.3, p: 48, l: 34, k: "slash", hv: 1 } },
+    /* bare hands: the front hand measures, the back hand means it, and one goes to the ribs. z: where it is aimed */
+    fist: { light: [{ n: "jab", w: 0.14, a: 0.09, r: 0.15, d: 0.8, rc: 1.06, s: 0.8, p: 7, l: 22, k: "punch", z: "head" }, { n: "straight", w: 0.18, a: 0.1, r: 0.2, d: 1.1, rc: 1.1, s: 1.05, p: 11, l: 30, k: "punch", z: "head" }, { n: "gut", w: 0.17, a: 0.1, r: 0.2, d: 1, rc: 1, s: 1, p: 12, l: 22, k: "punch", z: "torso" }, { n: "round", w: 0.24, a: 0.11, r: 0.34, d: 1.5, rc: 1, s: 1.3, p: 18, l: 28, k: "punch", z: "head" }],
+      heavy: { n: "upper", w: 0.5, a: 0.13, r: 0.46, d: 2.6, rc: 1.04, s: 2.2, p: 40, l: 40, k: "punch", z: "head", hv: 1 } },
     beast: { light: [{ n: "bite", w: 0.32, a: 0.12, r: 0.4, d: 1, rc: 1, s: 1, p: 14, l: 36, k: "slash" }], heavy: { n: "pounce", w: 0.6, a: 0.3, r: 0.7, d: 1.7, rc: 1.1, s: 2, p: 34, l: 200, k: "slash", hv: 1 } },
   };
   const BASH = {
     shield: { n: "bash", w: 0.17, a: 0.1, r: 0.32, d: 0.35, rcAbs: 74, s: 1.5, p: 26, l: 40, k: "bash", breaks: 1 },
+    fist: { n: "shove", w: 0.18, a: 0.1, r: 0.32, d: 0.25, rcAbs: 86, s: 1.4, p: 24, l: 40, k: "bash", breaks: 1, push: 80 },
     kick: { n: "kick", w: 0.18, a: 0.1, r: 0.32, d: 0.3, rcAbs: 70, s: 1.4, p: 22, l: 26, k: "bash", breaks: 1 },
     beast: { n: "bite", w: 0.3, a: 0.1, r: 0.4, d: 0.6, rcAbs: 74, s: 1, p: 30, l: 30, k: "bash", breaks: 1 },
   };
@@ -41,8 +45,8 @@
 
   /* moves that depend on the moment: running in, straight out of a dodge, at the end of a chain, a handful of sand */
   const MOMENT = {
-    dash: (st, gap) => ({ n: st.mv === "pole" ? "lunge" : "rush", w: 0.2, a: 0.16, r: 0.42, d: 1.25, rc: 1.06, s: 1.7, p: 20, l: clamp(gap - st.reach + 50, 40, 190), k: "thrust", dash: 1, breaks: st.tech.step ? 1 : 0, armor: st.block > 0.7 ? 1 : 0 }),
-    slip: (st) => ({ n: st.mv === "pole" ? "poke" : "slip", w: 0.13, a: 0.11, r: 0.28, d: 1.1, rc: 1.06, s: 1, p: 14, l: 34, k: "slash", slip: 1 }),
+    dash: (st, gap) => ({ n: st.mv === "pole" ? "lunge" : "rush", w: 0.2, a: 0.16, r: 0.42, d: 1.25, rc: 1.06, s: 1.7, p: 20, l: clamp(gap - st.reach + 50, 40, 190), k: st.mv === "fist" ? "punch" : "thrust", z: "head", dash: 1, breaks: st.tech.step ? 1 : 0, armor: st.block > 0.7 ? 1 : 0 }),
+    slip: (st) => ({ n: st.mv === "pole" ? "poke" : "slip", w: 0.13, a: 0.11, r: 0.28, d: 1.1, rc: 1.06, s: 1, p: 14, l: 34, k: st.mv === "fist" ? "punch" : "slash", z: "torso", slip: 1 }),
     fin: (h) => ({ ...h, w: h.w * 0.86, d: h.d * 0.95, p: h.p * 2, s: h.s * 1.1, fin: 1, kd: 1 }),
     sand: () => ({ n: "throw", w: 0.17, a: 0.08, r: 0.3, d: 0, rcAbs: 0, s: 0, p: 0, l: 0, k: "sand" }),
   };
@@ -57,13 +61,13 @@
   E.create = (cfg) => {
     const g = {
       cfg, t: 0, rnd: U.make(cfg.seed || 1), list: [], shots: [], ev: [], over: false, winner: null, stop: 0, slow: 0, W: cfg.W || E.W, D: E.D,
-      excite: 0.25, cond: cfg.cond || "", tie: cfg.tie || 0, sun: (cfg.seed || 1) % 2 ? 1 : -1, gustT: 5, gust: 0, wish: null, wishT: 9, wishes: 0, ring: cfg.ring ? [(cfg.W || E.W) / 2 - cfg.ring, (cfg.W || E.W) / 2 + cfg.ring] : null, waves: (cfg.waves || []).slice(), wave: 1, limit: cfg.limit || 240, duo: cfg.duo || 0, started: false, intro: cfg.intro || 0,
+      excite: 0.25, cond: cfg.cond || "", tie: cfg.tie || 0, sun: (cfg.seed || 1) % 2 ? 1 : -1, gustT: 5, gust: 0, wish: null, wishT: cfg.fists ? Infinity : 9, wishes: 0, ring: cfg.ring ? [(cfg.W || E.W) / 2 - cfg.ring, (cfg.W || E.W) / 2 + cfg.ring] : null, waves: (cfg.waves || []).slice(), wave: 1, limit: cfg.limit || 240, duo: cfg.duo || 0, started: false, intro: cfg.intro || 0,
     };
     cfg.fighters.forEach((s) => E.add(g, s));
     return g;
   };
   E.add = (g, s) => {
-    const beast = s.beast, st = beast ? beastStats(beast) : GL.combatStats(s.f, { blunt: g.cfg.blunt });
+    const beast = s.beast, st = beast ? beastStats(beast) : GL.combatStats(s.f, { blunt: g.cfg.blunt, fists: g.cfg.fists });
     const mates = g.list.filter((c) => c.team === s.team).length, side = s.team === 0 ? -1 : 1;
     if (g.cfg.dark && !beast) st.parry *= 0.8;
     const c = {
@@ -72,7 +76,7 @@
       y: 0, vx: 0, vz: 0, kx: 0, face: -side, hp: st.maxHp * (s.hpFrac ?? 1), stam: st.maxSt, capSt: st.maxSt, poise: st.poiseMax,
       state: "idle", t: 0, mv: null, seq: null, seqI: 0, combo: 0, comboT: 0, hits: null, guard: 0, guardT: 9, dodgeT: 9, dodgeDir: 0,
       furor: s.furor || 0, favor: 35 + (s.team === 0 ? g.cfg.warm || 0 : 0), bleedT: 0, bleedD: 0, netCd: 0, rip: 0, wounds: {}, lastMoves: [], walk: 0, moving: 0, idleT: 0, buf: null, bufT: 0,
-      stats: { hits: 0, thrown: 0, parry: 0, block: 0, dealt: 0, taken: 0, crit: 0, dodge: 0, specials: 0, big: 0 }, ai: GL.AI.make(s, g), gift: 0, downT: 0, hab: {}, run: 0, slipT: 0, sly: 0, held: 0, sandCd: 0, wt: beast ? 1.5 : 1, low: 1, used: {}, stunN: 0, stunT: -9, safe: 0, lieT: -9, sig: beast ? null : GL.signOf(s.f), sigCd: 7 + g.rnd() * 5,
+      stats: { hits: 0, thrown: 0, parry: 0, block: 0, dealt: 0, taken: 0, crit: 0, dodge: 0, specials: 0, big: 0 }, ai: GL.AI.make(s, g), gift: 0, downT: 0, hab: {}, run: 0, slipT: 0, sly: 0, held: 0, sandCd: 0, wt: beast ? 1.5 : 1, low: 1, used: {}, stunN: 0, stunT: -9, safe: 0, lieT: -9, sig: beast || g.cfg.fists ? null : GL.signOf(s.f), sigCd: 7 + g.rnd() * 5,
     };
     Bo.init(c); g.list.push(c);
     return c;
@@ -192,7 +196,7 @@
         return true;
       }
       if (c.stam < 5) return true;
-      const mv = c.beast ? BASH.beast : BASH[GL.CLASSES[s.cls].bash];
+      const mv = c.beast ? BASH.beast : s.mv === "fist" ? BASH.fist : BASH[GL.CLASSES[s.cls].bash];
       spend(c, 9 * mv.s); habit(c, "bash"); begin(g, c, mv); c.mv.p *= 1 + (s.mods.bash || 0); c.kindMove = "bash";
       return true;
     }
@@ -297,7 +301,7 @@
       return;
     }
     /* clean hit */
-    const r = g.rnd(), low = mv.n === "kick", z = low ? "legs" : mv.k === "slash" ? (r < 0.26 ? "head" : r < 0.52 ? "arm" : r < 0.84 ? "torso" : "legs") : r < 0.16 ? "head" : r < 0.36 ? "arm" : r < 0.8 ? "torso" : "legs";
+    const r = g.rnd(), low = mv.n === "kick", z = low ? "legs" : mv.k === "punch" ? (r < 0.74 ? mv.z : r < 0.86 ? "arm" : mv.z === "head" ? "torso" : "head") : mv.k === "slash" ? (r < 0.26 ? "head" : r < 0.52 ? "arm" : r < 0.84 ? "torso" : "legs") : r < 0.16 ? "head" : r < 0.36 ? "arm" : r < 0.8 ? "torso" : "legs";
     const open = d.state === "stagger" || d.state === "netted" || d.state === "taunt" || !front;
     let crit = g.rnd() < s.crit + (open ? 0.14 : 0) + (mv.slip ? 0.15 : 0) || (mv.slip && s.tech.hare); let kd = mv.kd;
     if (a.rip > 0 && mv.k !== "bash") { dmg *= 1.35 + (s.mods.riposte || 0); a.rip = 0; info.rip = 1; if (s.tech.mirror) { kd = 1; poise += 99; } }
