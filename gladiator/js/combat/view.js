@@ -244,7 +244,7 @@
     if (tall) { room.b = Math.min(pad.t, st ? st.t : H) - 14; room.feet = Math.min(room.b - 26, t0 + (room.b - t0) * 0.8); } else if (st) { if (H / u < 560) { room.l = Math.min(st.r + 10, W * 0.3); room.r = Math.max(pad.l - 10, W * 0.62); room.feet = H * 0.84; } else { room.feet = Math.min(H * 0.77, pad.t - 24); room.b = pad.t; } } else { room.b = pad.t; room.feet = Math.min(H * 0.84, pad.t - 20); }
   }
   function frame(now) {
-    if (!done) return; raf = requestAnimationFrame(frame); let dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; if (F.paused) return;
+    if (!done) return; raf = requestAnimationFrame(frame); GL.Relief.go(); let dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; if (F.paused) return;
     /* a machine that cannot keep up gets a smaller picture, within a second and not after ten. The first frames never count, and a phone that saves power at a steady thirty is left alone after the first step */
     if (++frames > 0) lowFps += dt; if (frames === 24) { const ms = lowFps / 24, was = F.low || 0; F.low = Math.max(was, ms > 0.042 || (was && ms > 0.037) ? 2 : ms > 0.028 ? 1 : 0); if (F.low !== was) { size(); frames = -8; } else frames = 0; lowFps = 0; }
     T += dt; let k = 1; if (slow > 0) { slow -= dt; k = 0.3; } holdCd -= dt; if (hold > 0) { hold -= dt; k = 0; } if (phase === "end" && verdictT >= 0.4) g.stop = 0; const fz = hold > 0 || g.stop > 0; layers.rT = (layers.rT ?? 9) + dt; layers.moodT = (layers.moodT || 0) - dt;

@@ -98,7 +98,7 @@ function career(seed, days, cls, log) {
   return { G, freeDay, marks };
 }
 
-const setup = (seed, cls = "murmillo") => { const G = GL.newGame({ seed, cls, origin: "dacia", name: "T" }); G.flags.oath = 1; G.phase = "free"; GL.addXp(G.me, 5000); GL.autoSkill(G.me); return G; };
+const setup = (seed, cls = "murmillo") => { const G = GL.newGame({ seed, cls, origin: "dacia", name: "T" }); G.flags.oath = 1; G.phase = "free"; GL.addXp(G.me, 5000); GL.autoSkill(G.me); G.me.gear = { ...G.me.gear, ...GL.gearFor(cls, G.me.lvl) }; return G; };
 if (!process.argv.includes("--career")) {
 const pair = (o = {}, a = {}, b = {}) => GL.Engine.create({ fighters: [{ f: GL.makeFighter({ lvl: 8, ...a }), team: 0, ctrl: "human" }, { f: GL.makeFighter({ lvl: 8, ...b }), team: 1, ctrl: "x" }], seed: 5, intro: 0, ...o });
 test("knockdowns: tapping gets you up sooner, a dodge rolls clear, nobody is felled twice in a row", () => {
@@ -220,7 +220,7 @@ test("a day's activities, money and gear", () => {
   const it = GL.World.shop().items[0], n = G.inv.length, m = G.money, c = D.buyPrice(it); assert.strictEqual(D.buy(it.id), null); assert.strictEqual(G.inv.length, n + 1); assert.strictEqual(G.money, m - c); assert(D.buy(it.id), "sold once only");
   assert.strictEqual(D.sell(it.id), null); assert.strictEqual(G.inv.length, n); assert(G.money < m, "selling back loses money");
   const w = G.me.gear.weapon, q = w.q; if (!w.u && q < 3) { assert.strictEqual(D.forge(w), null); assert.strictEqual(w.q, q + 1); }
-  assert(D.unequip(G.me, "weapon"), "never empty-handed"); assert.strictEqual(D.unequip(G.me, "head"), null); const h = G.inv[G.inv.length - 1]; assert.strictEqual(D.equip(G.me, h.id), null); assert.strictEqual(G.me.gear.head.id, h.id);
+  assert(D.unequip(G.me, "weapon"), "never empty-handed"); assert.strictEqual(D.unequip(G.me, "arm"), null); const h = G.inv[G.inv.length - 1]; assert.strictEqual(D.equip(G.me, h.id), null); assert.strictEqual(G.me.gear.arm.id, h.id);
   assert.strictEqual(D.ship(0), null); assert(D.ship(1), "one cargo at a time"); for (let i = 0; i < 9; i++) GL.World.day(); assert(!G.cargo, "the ship comes home");
   assert.strictEqual(D.buyLudus("capua", "Test", { col: "#123456", col2: "#ffffff", beast: "claws" }), null); assert.strictEqual(G.schools.length, 1); assert(D.buyLudus("capua", "Again", {}), "one gate a city");
   G.money = 90000; G.inf = 500; assert.strictEqual(D.buyArena("capua"), null); assert(G.arenas.includes("capua")); assert(D.buyArena("rome"), "not for sale");
@@ -472,6 +472,29 @@ test("every city has corners and jokes of its own, and every keepsake looks like
 });
 test("a bout leaves word at home, and the story's memory alone", () => {
   const G = setup(23), n = Object.keys(G.seen).length, m = GL.Bouts.make(G.me, { type: "duel", city: "capua" }); m.who = "me"; fight(m); assert(G.home && G.home.d === G.day && "w" in G.home && G.home.hp >= 0 && G.home.hp <= 1); assert(Object.keys(G.seen).length >= n, "scenes already seen were forgotten"); assert(!("hp" in G.seen));
+});
+test("every piece of equipment is whole, and every class can fill every place", () => {
+  const B = GL.BASES, S = GL.SLOTS.map((x) => x[0]); assert.strictEqual(S.length, 10); assert.strictEqual(new Set(S).size, 10);
+  for (const [id, b] of Object.entries(B)) { assert(S.includes(b.slot), id + " has a slot"); assert(b.name && b.desc && b.price > 0, id + " has a name, a line and a price"); if (b.slot === "weapon") assert(b.dmg > 0 && b.spd > 0 && b.reach > 0 && b.mv, id); assert(!/—/.test(b.desc), id); }
+  for (const c of GL.CLASS_IDS) { const C = GL.CLASSES[c]; for (const [slot, l] of Object.entries(GL.LISTS)) { assert(C[l].length >= 2 || slot === "arm", c + " " + slot); C[l].forEach((id) => { assert(B[id], c + " " + id); assert.strictEqual(B[id].slot, slot, c + " " + id); }); } assert(C.weapons.length >= 5, c + " has a rack to choose from"); for (const s in C.start) if (C.start[s]) assert(GL.canUse(c, { base: C.start[s] }), c + " may use " + C.start[s]); assert(B[C.start.weapon].poor && B[C.start.body].shape === "rag", c + " starts with nothing"); const k = GL.fullKit(c, 2, 1); for (const s in k) if (k[s]) assert(GL.canUse(c, k[s]), c + " picture " + k[s].base); }
+});
+test("weight costs something, and no weapon of a class is best at everything", () => {
+  for (const c of GL.CLASS_IDS) { const L = GL.CLASSES[c].weapons.filter((id) => !GL.BASES[id].poor).map((id) => GL.BASES[id]); for (const a of L) for (const b of L) if (a !== b) assert(!(a.dmg >= b.dmg && a.spd >= b.spd && a.reach >= b.reach && a.wt <= b.wt && (a.pierce || 0) >= (b.pierce || 0) && !b.mods && !b.crush && !b.hook && a.price <= b.price), c + ": " + a.name + " leaves no reason for " + b.name); }
+  const f = GL.makeFighter({ cls: "murmillo", lvl: 6 }), g = (o) => { f.gear = { ...GL.fullKit("murmillo", 1), ...o }; return GL.combatStats(f); }, bare = g({ body: null, feet: null }), heavy = g({ body: { base: "b_seg", q: 1 }, feet: { base: "f_iron", q: 1 } }); assert(heavy.prot.torso > bare.prot.torso + 0.1 && heavy.poiseMax > bare.poiseMax); assert(heavy.speed < bare.speed && heavy.regen < bare.regen && heavy.aspd < bare.aspd && heavy.dodgeCost > bare.dodgeCost, "iron is paid for in breath and footwork");
+});
+test("people dress by their purse and their temper", () => {
+  const n = {}; for (let i = 0; i < 300; i++) { const lvl = 1 + (i % 20), c = GL.CLASS_IDS[i % 7], g = GL.gearFor(c, lvl, ["", "show", "heavy", "light"][i % 4]); for (const s in g) if (g[s]) { assert(GL.canUse(c, g[s]), c + " " + g[s].base); assert(GL.BASES[g[s].base].slot === s); if (GL.BASES[g[s].base].poor) n[lvl] = (n[lvl] || 0) + 1; } assert(g.weapon, "armed"); } assert((n[1] || 0) > 0, "beginners in rags"); assert(!n[12] && !n[20], "and nobody of rank in them");
+});
+test("a save from before the new places opens dressed, with nothing lost", () => {
+  const G = GL.newGame({ seed: 5, cls: "thraex", origin: "gaul", name: "Old" }), old = { weapon: GL.makeItem("sica", 2), off: GL.makeItem("parmula", 1), head: GL.makeItem(GL.CLASSES.thraex.heads[0], 1), arm: null, legs: GL.makeItem("ocrea", 1), charm: null }; G.me.gear = { ...old }; const other = Object.values(G.fighters)[1]; other.gear = { weapon: other.gear.weapon }; GL.Save.import(JSON.stringify(G)); const back = GL.G;
+  for (const s in old) assert.deepStrictEqual(back.me.gear[s] && back.me.gear[s].base, old[s] && old[s].base, s + " is still there"); for (const [s] of GL.SLOTS) assert(back.me.gear[s] !== undefined, "me: " + s); for (const s of ["body", "belt", "feet"]) assert(Object.values(back.fighters).every((f) => f.gear[s] !== undefined), "everybody: " + s); GL.combatStats(back.me);
+});
+test("the best of what you own is what you put on, and nothing goes missing", () => {
+  const G = GL.newGame({ seed: 9, cls: "murmillo", origin: "gaul", name: "Rag" }), M = G.me, D = GL.Deeds; G.inv = [["falcata", 2], ["b_mail", 2], ["h_fin", 3], ["sica", 4], ["c_disc", 1]].map(([b, q]) => GL.makeItem(b, q)); const all = () => [...G.inv, ...Object.values(M.gear)].filter(Boolean).map((x) => x.id).sort().join(), was = all(), p = GL.power(M), n = D.dressBest(M); assert(n >= 2, "changed " + n); assert(GL.power(M) > p); assert.strictEqual(all(), was); assert(G.inv.some((x) => x.base === "sica"), "a murmillo leaves the sica alone"); assert.strictEqual(D.dressBest(M), 0, "and then it is done");
+});
+test("a slave who wins is given one real thing at a time, and freedom ends it", () => {
+  for (const cls of GL.CLASS_IDS) { const G = GL.newGame({ seed: 4, cls, origin: "gaul", name: "Rag" }), M = G.me, got = []; for (let i = 0; i < 12; i++) { const g = GL.Bouts.issue(M); if (!g) break; got.push(g.it.base); assert(g.say.length > 20 && GL.canUse(cls, g.it)); } assert(got.length >= 6 && got.length <= 8, cls + " " + got); for (const [s] of GL.SLOTS) if (M.gear[s]) assert(!GL.BASES[M.gear[s].base].poor, cls + " still in " + M.gear[s].base); assert(G.inv.length >= 5, "the rags are kept"); }
+  const G = GL.newGame({ seed: 4, cls: "thraex", origin: "gaul", name: "Rag" }); G.phase = "free"; assert.strictEqual(GL.Bouts.issue(G.me), null);
 });
 function endings() { GL.G = GL.newGame({ seed: 3 }); const G = GL.G; G.phase = "free"; G.human = 50; G.inf = 200; GL.School.found("capua", "X"); const c = GL.SCENES.legend.s.find((x) => x.c).c; assert(c.every((x) => !x.if || x.if(G))); c.forEach(() => { delete G.flags.ended; playScene("legend"); assert(G.flags.ended); }); }
 const RUNS = [["murmillo", 11], ["retiarius", 22], ["dimachaerus", 33], ["thraex", 44], ["hoplomachus", 55], ["secutor", 66]];

@@ -20,7 +20,7 @@
     if (fem) f.look.beard = 0;
     for (let i = 1; i < lvl; i++) npcLevel(f);
     if (o.w === undefined && lvl > 1) { const n = Math.round(lvl * R.f(1, 1.7)); f.w = Math.round(n * R.f(0.5, 0.78)); f.l = n - f.w; }
-    f.gear = GL.gearFor(cls, lvl);
+    f.gear = GL.gearFor(cls, lvl, GL.tasteOf(f));
     if (o.bio) f.bio = o.bio;
     return f;
   };

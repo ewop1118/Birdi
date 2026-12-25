@@ -9,11 +9,11 @@
   /* ---- what can be changed. kind: list = pick one entry, sw = colors, form = own html ---- */
   const look = (k, l) => ({ l, get: (d) => d.look[k], set: (d, v) => { d.look[k] = v; } });
   const tat = (k) => ({ l: "t_" + k, tat: k, get: (d) => (d.look.tt || {})[k] || "none", set: (d, v) => { d.look.tt = { ...(d.look.tt || {}), [k]: v }; } });
-  const DEF = { helm: "auto", mask: "none", plume: "auto", chest: "strap", shoulder: "auto", arm: "auto", legs: "auto", feet: "sandal", belt: "wide", cloth: "sub", cape: "none", shield: "emblem" };
+  const DEF = { helm: "auto", mask: "none", plume: "auto", chest: "auto", shoulder: "auto", arm: "auto", legs: "auto", feet: "auto", belt: "auto", cloth: "auto", cape: "none", shield: "emblem" };
   const wear = (k, o = {}) => ({ l: k, piece: k, ...o, get: (d) => (d.wear[k] || {}).s || DEF[k], set: (d, v) => { d.wear[k] = { ...(d.wear[k] || {}), s: v }; } });
   const blade = (k) => ({ l: "b_" + k, get: (d) => (d.wear.weapon || {})[k] || "classic", set: (d, v) => { d.wear.weapon = { ...(d.wear.weapon || {}), [k]: v }; } });
   const wpn = (l, k, d0) => ({ l, get: (d) => (d.wear.weapon || {})[k] || d0, set: (d, v) => { d.wear.weapon = { ...(d.wear.weapon || {}), [k]: v }; } });
-  const armed = (d) => { const w = d.f.gear && d.f.gear.weapon ? d.f.gear.weapon.base : "gladius"; return /^trident/.test(w) ? "trident" : /^hasta/.test(w) ? "spear" : /^sica/.test(w) ? "sica" : /^clava/.test(w) ? "maul" : "sword"; };
+  const armed = (d) => { const w = d.f.gear && d.f.gear.weapon ? d.f.gear.weapon.base : "gladius"; return GL.Rig.kind(w); };
   const CATS = [
     ["face", "Face", "eye", [["fs", "Face", look("fs", "face")], ["skin", "Skin", { sw: "skin" }], ["ec", "Eyes", { sw: "ec" }], ["ns", "Nose", look("ns", "nose")], ["mt", "Mouth", look("mt", "mouth")], ["br", "Eyebrows", look("br", "brow")], ["mk", "Features", look("mk", "mark")]]],
     ["hair", "Hair", "comb", [["hs", "Hairstyle", look("hs", "hair")], ["hc", "Hair color", { sw: "hair" }], ["bs", "Beard", { ...look("bs", "beard"), if: (d) => !d.f.f }]]],
@@ -131,6 +131,6 @@
     html: () => { const G = GL.G, crew = GL.crew ? GL.crew().filter((f) => f.id !== "me") : []; if (who !== "me" && !crew.some((f) => f.id === who)) who = "me"; const [a, n] = Y.count(), f = GL.F(who), pc = Y.polishCost(f); return `<div class="styh">${crew.length ? `<div class="who">${[G.me, ...crew].map((x) => `<button class="${x.id === who ? "on" : ""}" data-a="stywho:${x.id}">${GL.Portrait.img(x.id)}<small>${x.id === "me" ? "You" : U.esc(x.name)}</small></button>`).join("")}</div>` : ""}<p><b>${a}</b> of ${n} styles unlocked${pc ? ". Your gear has seen some fighting" : ""}</p>${pc ? ui.btn("Polish the gear, " + U.hs(pc), "polish", { cls: "sm", no: G.money < pc ? "You cannot afford it." : "" }) : ""}</div>${X.html()}`; },
     on: (e) => { const f = GL.F(who), keep = D && D.src === f && dirty() ? D : null; if (!keep) { if (who !== "me") { const o = Y.of(f); f.look = { ...copy(o.L) }; f.wear = copy(o.W); } Y.settle(f); X.open(f); } X.mount(e); },
   };
-  act.stywho = (id) => { who = id; D = null; GL.Flow.refresh(); };
+  act.stywho = (id) => { who = id; D = null; GL.Flow.refresh(); }; act.styof = (id) => { who = id; D = null; act.open("style"); };
   act.polish = () => { const e = Y.polish(GL.F(who)); if (e) return ui.no(e); GL.Audio.play("coin"); GL.toast("It shines again.", "good"); D = null; GL.Flow.refresh(); };
 })(globalThis.GL);

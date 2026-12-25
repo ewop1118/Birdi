@@ -68,14 +68,14 @@
   GL.BASES = {
     gladius: { slot: "weapon", name: "Gladius", dmg: 11, spd: 1.08, reach: 80, st: 9, wt: 3, mv: "sword", price: 160, desc: "Short, balanced, honest. Quick thrusts and few openings." },
     gladius_long: { slot: "weapon", name: "Mainz Gladius", dmg: 12.6, spd: 0.99, reach: 87, st: 10.5, wt: 4, mv: "sword", price: 260, lvl: 4, desc: "The old broad-bladed legion pattern. Slower, with a wicked taper." },
-    spatha: { slot: "weapon", name: "Spatha", dmg: 13.5, spd: 0.88, reach: 100, st: 12, wt: 5, mv: "long", price: 420, lvl: 8, desc: "A cavalry sword. Wide sweeping cuts that keep men away." },
+    spatha: { slot: "weapon", name: "Spatha", dmg: 14.6, spd: 1.0, reach: 100, st: 10.4, wt: 5, mv: "long", price: 420, lvl: 8, desc: "A cavalry sword. Wide sweeping cuts that keep men away." },
     sica: { slot: "weapon", name: "Sica", dmg: 10.4, spd: 1.12, reach: 78, st: 8.5, wt: 3, mv: "sica", hook: 0.4, mods: { bleed: 0.1 }, price: 170, desc: "Curved to reach behind a shield. Part of every blow slips past a block." },
     sica_long: { slot: "weapon", name: "Sica Supina", dmg: 11.8, spd: 1.03, reach: 86, st: 10, wt: 3.5, mv: "sica", hook: 0.5, mods: { bleed: 0.14 }, price: 300, lvl: 5, desc: "Sharply bent, almost a sickle. Shields mean very little to it." },
     trident: { slot: "weapon", name: "Fuscina", dmg: 13.6, spd: 0.92, reach: 136, st: 11, wt: 4, mv: "pole", min: 58, mods: { poise: 0.1 }, price: 180, desc: "Three points and a long ash shaft. Keep the enemy at the end of it." },
-    trident_war: { slot: "weapon", name: "War Trident", dmg: 15.6, spd: 0.84, reach: 144, st: 13, wt: 5.5, mv: "pole", min: 64, mods: { poise: 0.2 }, price: 380, lvl: 7, desc: "Heavier tines on a longer shaft. It knocks men off balance." },
+    trident_war: { slot: "weapon", name: "War Trident", dmg: 15.6, spd: 0.91, reach: 144, st: 12, wt: 5.5, mv: "pole", min: 64, mods: { poise: 0.2 }, price: 380, lvl: 7, desc: "Heavier tines on a longer shaft. It knocks men off balance." },
     hasta: { slot: "weapon", name: "Hasta", dmg: 13.2, spd: 0.99, reach: 128, st: 10, wt: 3.5, mv: "pole", min: 54, pierce: 0.2, price: 180, desc: "A leaf-bladed thrusting spear that finds the gaps in armor." },
-    hasta_long: { slot: "weapon", name: "Hoplite Dory", dmg: 15, spd: 0.9, reach: 140, st: 11.5, wt: 4.5, mv: "pole", min: 60, pierce: 0.25, price: 360, lvl: 6, desc: "The spear of Marathon. Unmatched reach behind a shield." },
-    pugio: { slot: "weapon", name: "Pugio", dmg: 8, spd: 1.42, reach: 62, st: 6, wt: 1.5, mv: "dagger", pierce: 0.25, mods: { crit: 0.08 }, price: 120, desc: "A soldier's dagger. No reach at all, but it strikes before a sword can turn." },
+    hasta_long: { slot: "weapon", name: "Hoplite Dory", dmg: 15, spd: 0.97, reach: 140, st: 10.8, wt: 4.5, mv: "pole", min: 60, pierce: 0.25, price: 360, lvl: 6, desc: "The spear of Marathon. Unmatched reach behind a shield." },
+    pugio: { slot: "weapon", name: "Pugio", dmg: 6.4, spd: 1.32, reach: 62, st: 6, wt: 1.5, mv: "dagger", pierce: 0.25, mods: { crit: 0.06 }, price: 120, desc: "A soldier's dagger. No reach at all, but it strikes before a sword can turn." },
     clava: { slot: "weapon", name: "Clava", dmg: 14.4, spd: 0.97, reach: 93, st: 9.6, wt: 4.4, mv: "maul", crush: 0.3, pierce: 0.25, mods: { poise: 0.12 }, price: 170, desc: "An oak club, bound and studded with iron. It does not care what you are wearing." },
     clava_iron: { slot: "weapon", name: "Iron-Headed Clava", dmg: 16.6, spd: 0.92, reach: 98, st: 11, wt: 5.4, mv: "maul", crush: 0.4, pierce: 0.32, mods: { poise: 0.2 }, price: 400, lvl: 6, desc: "Six flanges of black iron on an ash haft. Shields crack. So does everything else." },
     bracchium: { slot: "off", name: "Iron Bracchium", block: 0.6, stab: 0.9, wt: 4, shape: "gaunt", mods: { bash: 0.1 }, price: 150, desc: "A plated sleeve and fist for the left arm. You catch the blade and keep it." },
@@ -158,29 +158,39 @@
     if (b.block) o.block = Math.min(0.95, b.block * (0.75 + 0.25 * m));
     if (b.stab) o.stab = b.stab / (0.5 + 0.5 * m);
     if (b.prot) o.prot = Math.min(0.8, b.prot * m);
+    /* a good smith fits the piece to the body, and a fitted piece weighs less */ if (b.prot && b.wt) o.wt = b.wt * (1 - it.q * 0.05);
     if (b.netT) o.netT = b.netT * (0.6 + 0.4 * m);
     return o;
   };
   GL.itemPrice = (it) => Math.round((GL.BASES[it.base].price * GL.QUAL[it.q].price * (it.affix ? 1.35 : 1) * (it.u ? 1.6 : 1)) / 5) * 5;
   /* A random piece for a buyer around `lvl`; opts.slot / opts.cls narrow it */
   GL.rollItem = (lvl, opts = {}) => {
-    let pool = Object.keys(GL.BASES).filter((k) => (GL.BASES[k].lvl || 0) <= lvl + 1);
-    if (opts.cls) { const c = GL.CLASSES[opts.cls], ok = [...c.weapons, ...c.off, ...c.heads, ...c.arms, ...c.legs, "bulla", "fist", "nemesis"]; pool = pool.filter((k) => ok.includes(k)); }
+    let pool = Object.keys(GL.BASES).filter((k) => (GL.BASES[k].lvl || 0) <= lvl + 1 && (!GL.BASES[k].poor || (lvl < 4 && !opts.luck)));
+    if (opts.cls) { const ok = [...GL.kitOf(opts.cls), "bulla", "fist", "nemesis"]; pool = pool.filter((k) => ok.includes(k)); }
     if (opts.slot) pool = pool.filter((k) => GL.BASES[k].slot === opts.slot);
     const base = R.pick(pool), x = lvl / 26 + R.f(-0.28, 0.3) + (opts.luck || 0);
     const q = x < 0.02 ? 0 : x < 0.38 ? 1 : x < 0.74 ? 2 : 3;
     const slot = GL.BASES[base].slot, af = Object.keys(GL.AFFIX).filter((a) => GL.AFFIX[a].s.includes(slot));
-    return GL.makeItem(base, q, slot === "charm" || R.chance(0.12 + q * 0.18) ? R.pick(af) : undefined);
+    return GL.makeItem(base, q, slot === "charm" || (af.length && R.chance(0.12 + q * 0.18)) ? R.pick(af) : undefined);
   };
-  GL.canUse = (cls, it) => { const c = GL.CLASSES[cls], b = GL.BASES[it.base]; return b.slot === "charm" || [...c.weapons, ...c.off, ...c.heads, ...c.arms, ...c.legs].includes(it.base); };
-  GL.gearFor = (cls, lvl) => {
-    const c = GL.CLASSES[cls], g = {}, best = (ids) => R.pick(ids.filter((k) => (GL.BASES[k].lvl || 0) <= lvl));
+  /* everything a class is trained to carry */
+  GL.kitOf = (cls) => { const c = GL.CLASSES[cls]; return c.kit || (c.kit = Object.values(GL.LISTS).flatMap((k) => c[k])); };
+  GL.canUse = (cls, it) => GL.BASES[it.base].slot === "charm" || GL.kitOf(cls).includes(it.base);
+  /* what somebody of this level would own. Beginners carry what the school hands out; taste decides between pieces that are equally good.
+     want: "heavy", "light" or "show", from a fighter's temper */
+  GL.gearFor = (cls, lvl, want) => {
+    const c = GL.CLASSES[cls], g = {}, of = (k) => GL.BASES[k].lvl || 0;
+    const best = (slot, ids) => {
+      const poor = ids.filter((k) => GL.BASES[k].poor), good = ids.filter((k) => !GL.BASES[k].poor && of(k) <= lvl); if (!good.length || (poor.length && R.chance(lvl <= 1 ? 0.85 : lvl === 2 ? 0.6 : lvl === 3 ? 0.3 : 0))) return R.pick(poor.length ? poor : ids);
+      const w = good.map((k) => { const b = GL.BASES[k]; return (1 + of(k) * (lvl > 5 ? 0.16 : 0.08)) * (slot === "weapon" || slot === "off" ? 1 : want === "heavy" ? 0.6 + b.wt * 0.35 : want === "light" ? 1.6 / (0.6 + b.wt * 0.4) : want === "show" && b.mods && b.mods.favor > 0 ? 2.4 : 1); }); let x = R.f(0, w.reduce((a, b) => a + b, 0)); for (let i = 0; i < w.length; i++) if ((x -= w[i]) <= 0) return good[i]; return good[good.length - 1];
+    };
     const q = () => { const x = lvl / 24 + R.f(-0.25, 0.2); return x < 0.05 ? 0 : x < 0.42 ? 1 : x < 0.85 ? 2 : 3; };
-    const put = (slot, ids) => { const af = Object.keys(GL.AFFIX).filter((a) => GL.AFFIX[a].s.includes(slot)); g[slot] = GL.makeItem(best(ids), q(), R.chance(lvl / 50) ? R.pick(af) : undefined); };
-    put("weapon", c.weapons); put("off", c.off); put("head", c.heads); put("arm", c.arms); put("legs", c.legs);
+    for (const slot in GL.LISTS) { if (slot === "hands" && R.chance(lvl < 4 ? 0.7 : 0.35)) continue; if (slot === "head" && lvl < 2 && R.chance(0.4)) continue; const af = Object.keys(GL.AFFIX).filter((a) => GL.AFFIX[a].s.includes(slot)); g[slot] = GL.makeItem(best(slot, c[GL.LISTS[slot]]), q(), af.length && R.chance(lvl / 50) ? R.pick(af) : undefined); }
     if (lvl > 9 && R.chance(0.5)) g.charm = GL.makeItem("nemesis", 1, R.pick(["mars", "minerva", "hercules", "mercury", "venus"]));
     return g;
   };
+  /* a record from before there were belts and boots: fill what is missing with something plain, once */
+  GL.dressOld = (f) => { const g = f && f.gear; if (!g || g.body !== undefined || !GL.CLASSES[f.cls]) return; const l = f.lvl || 1, li = !GL.CLASSES[f.cls].bodies.includes("b_plate"), it = (b) => GL.makeItem(b, l > 12 ? 2 : l > 3 ? 1 : 0); g.body = it(l < 6 ? "b_strap" : li ? "b_leather" : l < 10 ? "b_plate" : "b_mail"); g.belt = it(l < 3 ? "c_strap" : "c_wide"); g.feet = it(l < 3 ? "f_sandal" : "f_caliga"); g.hands = l < 5 ? null : it("m_glove"); };
   GL.MODNAMES = {
     dmg: "damage", light: "quick attack damage", heavy: "heavy attack damage", crit: "critical chance", critDmg: "critical damage", bleed: "chance to cause bleeding", poise: "stagger power", pierce: "armor ignored",
     aspd: "attack speed", reach: "reach", hp: "health", block: "damage blocked", drainRes: "less stamina lost blocking", parryWin: "parry window", armor: "armor", armorHead: "head protection", woundRes: "wound resistance",

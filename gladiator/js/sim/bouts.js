@@ -227,6 +227,7 @@
     }
     if (m.type === "tourney" && last && out.win) { if (mine) G.st.tourneys++; const it = GL.rollItem(f.lvl + 3, { cls: f.cls, luck: 0.3 }); G.inv.push(it); S.item = it; GL.news(f.name + " won the tournament at " + GL.CITIES[m.city].name + ".", "title"); }
     else if (out.win && !T.blunt && R.chance(0.1 + m.tier * 0.02 + (out.favor > 85 ? 0.12 : 0))) { const it = GL.rollItem(f.lvl + 1, { cls: f.cls, luck: 0.12 }); G.inv.push(it); S.item = it; }
+    if (out.win && mine && !S.item) { const g = B.issue(f); if (g) { S.item = g.it; S.word = g.say; } }
     if (out.win && m.after) GL.fx(m.after); if (!out.win && m.fail) GL.fx(m.fail);
     if (out.win && G.schools.length) { G.domXp = (G.domXp || 0) + m.tier * (mine ? 1 : 2); while (G.domXp >= 6 + (G.domLv || 0) * 3) { G.domXp -= 6 + (G.domLv || 0) * 3; G.domLv = (G.domLv || 0) + 1; G.domSp++; S.lines.push("You have learned something about running a school: one Dominus point."); } }
     if (m.story) G.flags[(out.win ? "won_" : "lost_") + m.story] = 1;
@@ -237,6 +238,13 @@
   };
   function elo(a, b, win, n) { const e = 1 / (1 + Math.pow(10, (b.elo - a.elo) / 400)), d = (28 * ((win ? 1 : 0) - e)) / n; a.elo += d; b.elo -= d; }
   B.elo = elo;
+  /* a school does not waste iron on somebody who may be dead by Friday. Each win, while you are owned, gets one rag replaced by something with a smith's mark on it */
+  const ISSUE = [["weapon", "The armorer takes the old one out of your hand and puts this in it. “That one was for people we expected to bury.”"], ["head", "It has somebody else's dent in it. The armorer says he lived."], ["off", "“Three of these came back this month,” says the armorer. “Yours is one of the good two.”"], ["arm", "You are shown how to tie it. Then you are shown again, more slowly."], ["legs", "They are not new. They have been boiled, which is more than you have."], ["body", "The master looks you over and says a number. It is what you are worth now. Then he has this brought."], ["belt", "A fighter's belt. In the baths they will see it and move over."], ["feet", "Shoes. You had forgotten what the ground feels like when it is not trying to get in."]];
+  B.issue = (f) => {
+    const G = GL.G; if (G.phase !== "slave" || f.id !== "me") return null; const poor = (x) => !x || GL.BASES[x.base].poor;
+    for (const [s, say] of ISSUE) { if (!poor(f.gear[s]) || G.inv.some((x) => GL.BASES[x.base].slot === s && !poor(x) && GL.canUse(f.cls, x))) continue; const id = GL.CLASSES[f.cls][GL.LISTS[s]].find((k) => !GL.BASES[k].poor && k !== "b_strap"); if (!id) continue; const it = GL.makeItem(id, 0); if (f.gear[s]) G.inv.push(f.gear[s]); f.gear[s] = it; return { it, say }; }
+    return null;
+  };
   function finish(m) { const G = GL.G; G.booked = G.booked.filter((x) => x.id !== m.id); Object.keys(G.fighters).forEach((id) => { const x = G.fighters[id]; if (x.temp && !G.booked.concat(G.offers).some((q) => (q.foes || []).includes(id))) delete G.fighters[id]; }); }
   B.finish = finish;
   /* the other bouts of a tournament day */

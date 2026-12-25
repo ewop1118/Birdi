@@ -45,7 +45,7 @@
     const G = GL.G, s = G.schools.find((q) => q.roster.includes(f.id)); s.roster = s.roster.filter((x) => x !== f.id);
     G.booked = G.booked.filter((m) => m.who !== f.id && m.ally !== f.id);
     Object.keys(f.gear).forEach((k) => { if (f.gear[k] && f.gear[k].mine) { G.inv.push(f.gear[k]); f.gear[k] = null; } });
-    if (sell) { const h = to ? GL.house(to) : R.pick(G.houses), v = price ?? Math.round(GL.price(f) * 0.6 / 10) * 10; ["reg", "was", "cur", "con", "want", "mentor", "sale"].forEach((k) => delete f[k]); GL.pay(v, "Contract of " + f.name + " sold to " + GL.houseDef(h.id).name, "recruit"); f.house = h.id; h.roster.push(f.id); f.gear = { ...GL.gearFor(f.cls, f.lvl) }; G.human = Math.max(-100, G.human - 4); GL.crew().forEach((x) => { x.loyalty = U.clamp(x.loyalty - 5, 0, 100); }); G.nem[f.id] = 2; GL.hist(f, "Sold to " + GL.houseDef(h.id).name + "."); return v; }
+    if (sell) { const h = to ? GL.house(to) : R.pick(G.houses), v = price ?? Math.round(GL.price(f) * 0.6 / 10) * 10; ["reg", "was", "cur", "con", "want", "mentor", "sale"].forEach((k) => delete f[k]); GL.pay(v, "Contract of " + f.name + " sold to " + GL.houseDef(h.id).name, "recruit"); f.house = h.id; h.roster.push(f.id); f.gear = { ...GL.gearFor(f.cls, f.lvl, GL.tasteOf(f)) }; G.human = Math.max(-100, G.human - 4); GL.crew().forEach((x) => { x.loyalty = U.clamp(x.loyalty - 5, 0, 100); }); G.nem[f.id] = 2; GL.hist(f, "Sold to " + GL.houseDef(h.id).name + "."); return v; }
     G.human = Math.min(100, G.human + 1); delete G.fighters[f.id]; return 0;
   };
   S.train = (s, f) => {
