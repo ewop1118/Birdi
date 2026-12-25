@@ -25,6 +25,13 @@
     bind: (T) => ({ ...SIT, hwx: 24 + S(T * 2.6) * 7, hwy: -52 + Math.cos(T * 2.6) * 6, hsx: 30, hsy: -46, lean: 0.22, hd: 0.24 }),
     cheer: (T) => { const w = Math.abs(S(T * 5)); return { hwx: 6, hwy: -170 - w * 9, hsx: 22, hsy: -168 - w * 12, lean: -0.06, hd: -0.2, hy: -82 - w * 5 }; }, clap: (T) => { const w = Math.abs(S(T * 7)) * 8; return { hwx: 21 - w * 0.2, hwy: -112 - w * 0.4, hsx: 27 + w, hsy: -114, lean: 0.04, hd: -0.05 }; },
   });
+  /* work: H.sw goes from 0 to 1, and says how far the blow has fallen or how hard the rope is pulled. A load is carried in front, or on the shoulder, and the legs do as they like */
+  Object.assign(P, {
+    chop: () => { const q = H.sw || 0; return { hwx: -8 + q * 42, hwy: -166 + q * 108, hsx: 2 + q * 42, hsy: -168 + q * 110, lean: -0.1 + q * 0.5, hy: -83 + q * 13, ffx: 20, fbx: -17, hd: -0.14 + q * 0.34 }; },
+    haul: (T) => { const q = H.sw || 0, w = S(T * 17) * q * 1.4; return { hwx: 30 - q * 10 + w, hwy: -96, hsx: 38 - q * 10 + w, hsy: -100, lean: -0.04 - q * 0.36, hy: -82 + q * 9, hx: -q * 9, ffx: 27, fbx: -18, hd: 0.06 + q * 0.1 }; },
+    crouch: (T) => ({ hy: -58 + S(T * 1.5) * 1.4, lean: 0.34, hwx: 20, hwy: -72, hsx: 27, hsy: -70, ffx: 17, fbx: -17, hd: -0.12 + S(T * 0.7) * 0.1 }),
+    carry: () => ({ hwx: 17, hwy: -88, hsx: 25, hsy: -86, lean: -0.05 }), shoulder: () => ({ hwx: 6, hwy: -124, hsx: 20, hsy: -119, lean: 0.05, hd: 0.06 }),
+  });
   H.has = (k) => !!P[k]; H.low = (k) => ["clean", "bind", "sit", "rest", "warm", "cup", "speak", "roar", "nap", "cloud", "sing", "arm"].includes(k);
   H.pose = (p, k, T, mix) => { const f = P[k]; if (!f) return p; const q = f(T), r = mix(p, q, 1); if (q.kneel) r.kneel = 1; if (q.fall) { r.fall = q.fall; return r; } if (H.low(k) || q.kneel) r.low = 1; return r; };
   /* the moods that go with them */

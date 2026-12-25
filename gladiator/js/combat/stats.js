@@ -30,6 +30,8 @@
   const HARDY = { murmillo: [0.84, 1.01, 1.06, 0.96], thraex: [0.96, 1.03, 1.04, 1.01], retiarius: [0.83, 0.84, 0.95, 1.22], secutor: [1.05, 1.15, 1.15, 1.06], hoplomachus: [0.92, 0.92, 0.91, 0.85], dimachaerus: [1.03, 0.99, 1.11, 1.13], crupellarius: [1.2, 1.02, 0.86, 0.83] };
   const hardy = (cls, l) => { const h = HARDY[cls], i = l < 6 ? 0 : l < 13 ? 1 : 2, a = [1, 6, 13, 20], k = U.clamp((l - a[i]) / (a[i + 1] - a[i]), 0, 1); return h[i] + (h[i + 1] - h[i]) * k; };
   GL.HARDY = HARDY;
+  /* two hands and nothing in them. They are not in the shop, so they are not in the list of things either */
+  const HANDS = { dmg: 6, spd: 1.06, reach: 86, st: 6.4, wt: 0, mv: "fist", crush: 0 };
   const NAKED = { weapon: { base: "pugio", q: 0 } };
 
   GL.combatStats = (f, opt = {}) => {
@@ -40,8 +42,8 @@
     const inj = f.inj || [];
     let armI = 0, legI = 0, headI = 0, torI = 0;
     inj.forEach((i) => { const s = i.sev; if (i.part === "arm") armI += s; else if (i.part === "legs") legI += s; else if (i.part === "head") headI += s; else torI += s; });
-    const get = (k) => m[k] || 0, gear = f.gear || {};
-    const w = GL.itemStat(gear.weapon || NAKED.weapon), o = gear.off ? GL.itemStat(gear.off) : null;
+    const get = (k) => m[k] || 0, gear = opt.fists ? {} : f.gear || {};
+    const w = opt.fists ? HANDS : GL.itemStat(gear.weapon || NAKED.weapon), o = gear.off ? GL.itemStat(gear.off) : null;
     const prot = { head: 0, arm: 0, torso: 0.04, legs: 0 };
     let weight = w.wt + (o ? o.wt : 0), eased = 0;
     [["head", "head"], ["arm", "arm"], ["legs", "legs"], ["body", "torso"], ["belt", "torso"], ["hands", "arm"], ["feet", "legs"]].forEach(([s, z]) => { if (gear[s]) { const it = GL.itemStat(gear[s]); /* each layer stops part of what the last one let through */ prot[z] += (it.prot || 0) * (1 - prot[z]); weight += it.wt; if (WORN[s]) eased += it.wt * 0.6; } });
@@ -70,6 +72,7 @@
       netRes: U.clamp(get("netRes"), 0, 0.8), dodgeCost: 19 * (1 + get("dodgeCost")) * (1 + load * 0.02), iframes: 0.24 * (1 + get("iframes")),
       spCost: 60 * (1 + get("spCost")), spDmg: 1 + get("spDmg"), attr: a,
     };
+    if (opt.fists) { s.block = 0.62; s.stab = 1.15; s.spCost = Infinity; s.tech = {}; s.net = null; s.twin = false; }
     if (opt.blunt) s.dmg *= 0.62;
     return s;
   };

@@ -30,6 +30,7 @@
   const P = (hx, hy, lean, ff, fb, hw, aw, hs, as, hd = 0) => ({ hx, hy, lean, ffx: ff[0], ffy: ff[1], fbx: fb[0], fby: fb[1], hwx: hw[0], hwy: hw[1], aw, hsx: hs[0], hsy: hs[1], as, hd });
   const BASE = {
     sword: P(-2, -79, 0.1, [20, 0], [-20, 0], [4, -92], -0.5, [31, -100], 0), sica: P(-2, -77, 0.14, [21, 0], [-21, 0], [2, -98], -0.75, [32, -104], 0), pole: P(-4, -78, 0.1, [22, 0], [-22, 0], [2, -100], -0.06, [30, -98], 0),
+    fist: P(-3, -77, 0.13, [19, 0], [-20, 0], [15, -126], 0, [32, -132], 0, 0.1),
     dagger: P(-2, -76, 0.16, [20, 0], [-20, 0], [14, -96], -0.2, [30, -100], 0), twin: P(-2, -77, 0.13, [21, 0], [-21, 0], [6, -96], -0.7, [32, -104], -0.35), maul: P(-3, -77, 0.12, [23, 0], [-22, 0], [0, -100], -2.05, [27, -96], 0), long: P(-2, -79, 0.08, [20, 0], [-20, 0], [0, -94], -0.8, [31, -100], 0),
   };
   const k = (o) => o;
@@ -51,6 +52,13 @@
     ram: [k({ hsx: 26, hsy: -106, lean: 0.1, hy: -70 }), k({ hsx: 44, hsy: -106, lean: 0.5, hx: 6, hy: -72, hwx: -24, hwy: -98, run: 1 })],
     kick: [k({ ffx: 6, ffy: -34, lean: -0.05 }), k({ ffx: 62, ffy: -74, lean: -0.34, hx: -4, hwx: -10 })],
     leap: [k({ hwx: -26, hwy: -148, aw: -2.6, hy: -64, lean: 0.1 }), k({ hwx: 52, hwy: -96, aw: 0.9, lean: 0.5, hy: -84, ffx: 40, ffy: -20, fbx: -34, fby: -26 })],
+    /* without a weapon the whole body is one: the back foot pushes, the hips turn, and the hand is only the last to know */
+    jab: [k({ hsx: 22, hsy: -128, lean: 0.06, hx: -6, hwx: 17, hwy: -130 }), k({ hsx: 92, hsy: -141, lean: 0.27, hx: 9, ffx: 33, hwx: 13, hwy: -134, hd: 0.02 })],
+    straight: [k({ hwx: -8, hwy: -122, lean: -0.03, hx: -9, fbx: -24, hsx: 32, hsy: -134 }), k({ hwx: 96, hwy: -141, lean: 0.4, hx: 14, hy: -74, ffx: 37, fbx: -25, fby: -5, hsx: 9, hsy: -130, hd: -0.06 })],
+    gut: [k({ hsx: 6, hsy: -98, hy: -66, lean: 0.26, hx: -4, hwx: 20, hwy: -132 }), k({ hsx: 88, hsy: -104, hy: -64, lean: 0.46, hx: 11, ffx: 36, hwx: 18, hwy: -128, hd: -0.12 })],
+    round: [k({ hwx: -26, hwy: -134, lean: -0.1, hx: -10, hd: 0.08, hsx: 30, hsy: -130 }), k({ hwx: 66, hwy: -146, lean: 0.34, hx: 12, ffx: 34, fbx: -22, fby: -6, hsx: 6, hsy: -122, hd: -0.1 })],
+    upper: [k({ hwx: -10, hwy: -72, hy: -58, lean: 0.3, hx: -5, ffx: 26, fbx: -26, hsx: 30, hsy: -124, hd: 0.06 }), k({ hwx: 58, hwy: -164, hy: -88, lean: 0.08, hx: 15, ffx: 30, fbx: -18, fby: -9, hsx: 6, hsy: -112, hd: -0.18 })],
+    shove: [k({ hwx: 12, hwy: -112, hsx: 17, hsy: -114, lean: -0.08, hx: -9, hy: -70 }), k({ hwx: 84, hwy: -120, hsx: 90, hsy: -122, lean: 0.44, hx: 14, hy: -72, ffx: 42, fbx: -34, hd: 0.08 })],
     throw: [k({ hsx: -34, hsy: -148, as: -1, lean: -0.2, hx: -10 }), k({ hsx: 56, hsy: -128, as: 0.4, lean: 0.36, hx: 8, ffx: 36, hwx: -18 })],
   };
   /* the same weapon is not the same fight. Each school stands, walks and strikes in its own way: offsets on the stance, a gait, and its own blows */
@@ -75,7 +83,7 @@
     crupellarius: { slash: [{ hwx: -24, hwy: -162, aw: -2.9, lean: -0.2, hx: -12, fbx: -30 }, { hwx: 46, hwy: -80, aw: 0.95, lean: 0.48, hx: 12, ffx: 42, hsx: -8 }], back: [{ hwx: 8, hwy: -72, aw: 2.75, lean: 0.34, hx: -4 }, { hwx: 42, hwy: -146, aw: -0.8, lean: 0.06, hx: 9, ffx: 34 }] },
   };
   /* the shoulders turn with the arm that works */
-  const LEFT = { bash: 1, ram: 1, off: 1, throw: 1 }, turn = (mv, v) => (mv === "cross" || mv === "spin" || mv === "kick" ? 0 : LEFT[mv] ? -v : v);
+  const LEFT = { jab: 1, gut: 1, bash: 1, ram: 1, off: 1, throw: 1 }, turn = (mv, v) => (mv === "cross" || mv === "spin" || mv === "kick" || mv === "shove" ? 0 : LEFT[mv] ? -v : v);
   const mix = (a, b, t) => { const o = { ...a }; for (const q in b) if (typeof b[q] === "number") o[q] = q in a ? lerp(a[q], b[q], t) : b[q]; return o; };
   const STY = { low: { hy: 9, ffx: 7, fbx: -8, lean: 0.1, hwy: 6, hsy: 4 }, tall: { hy: -3, lean: -0.09, ffx: -9, fbx: 9, hwy: -2 }, wide: { hy: 4, ffx: 10, fbx: -11, lean: -0.03 }, lean: { hx: -4, lean: 0.18, hwx: -7, hwy: -5, hsx: 4, ffx: 5 }, proud: { hy: -3, lean: -0.14, ffx: -4, fbx: 6, hsx: -7, hsy: 7, hd: -0.12 } };
   const beat = (T, every, len) => { const q = (T % every) / len; return q < 1 ? q : -1; };
@@ -109,6 +117,7 @@
   function react(p, r, m) {
     const e = Math.exp(-r.t * 8) * Math.cos(r.t * 15) * (0.45 + r.pow * 0.85) * m, b = r.back ? -1 : 1; if (Math.abs(e) < 0.01) return;
     if (r.k === "block") { p.hsx -= 14 * e; p.hsy += 4 * e; p.as -= 0.22 * e; p.lean -= 0.16 * e; p.hx -= 7 * e; p.hy += 6 * Math.abs(e); p.hd += 0.16 * e; return; }
+    if (r.k === "forearms") { p.hsx -= 11 * e; p.hwx -= 8 * e; p.hsy -= 3 * e; p.lean -= 0.2 * e; p.hx -= 10 * e; p.hy += 5 * Math.abs(e); p.hd += 0.2 * e; return; }
     if (r.k === "parry") { p.hsx += 17 * e; p.hsy -= 16 * e; p.as -= 0.6 * e; p.lean += 0.14 * e; p.hx += 5 * e; return; }
     if (r.k === "jar") { p.hwx -= 12 * e; p.hwy -= 6 * e; p.aw -= 0.55 * e; p.lean -= 0.1 * e; return; }
     if (r.k === "over") { p.hy += 11 * Math.abs(e); p.hd += 0.42 * e; p.lean += 0.12 * e; p.hsy += 12 * e; }
@@ -134,7 +143,7 @@
     p.hy += br * 0.5; p.hwy += br; p.hsy += br * 0.8;
     if (s.tired) { p.lean += 0.1; p.hy += 3; p.hwy += 5; }
     /* how they like to stand, and what they do while they wait */
-    const C = !s.bare && CLS[s.cls]; if (C) for (const z in C) p[z] = (p[z] || 0) + C[z] * (s.moving ? 0.75 : 1); p.tw = 0;
+    const C = !s.bare && s.stance !== "fist" && CLS[s.cls]; if (C) for (const z in C) p[z] = (p[z] || 0) + C[z] * (s.moving ? 0.75 : 1); p.tw = 0;
     const Q = STY[s.sty]; if (Q && !s.moving) for (const z in Q) p[z] += Q[z];
     if (s.idle && s.st === "idle" && !s.moving && !s.guard) idle(p, s.idle, T, s);
     if (s.moving) {
@@ -144,7 +153,7 @@
     }
     /* nothing in the hands: arms hang, swing with the step, talk, or stretch */
     if (s.bare) {
-      const w = s.walk * 0.052, q = s.moving ? Math.cos(w) * 15 : 0, k = Math.sin(T * 0.45) * 2.5; p = mix(p, { hx: s.moving ? 0 : k, lean: s.moving ? 0.06 : 0.01, hy: s.moving ? p.hy : -83 + br * 0.3, hwx: -9 - q + (s.moving ? 0 : k), hwy: -76 + br * 0.5, hsx: 9 + q + (s.moving ? 0 : k), hsy: -75 + br * 0.5, hd: Math.sin(T * 0.6) * 0.06, ...(s.moving ? {} : { ffx: 9, fbx: -9, ffy: 0, fby: 0 }) }, 1);
+      const w = s.walk * 0.052, q = s.moving ? Math.cos(w) * 15 : 0, k = Math.sin(T * 0.45) * 2.5; p = mix(p, { hx: s.moving ? 0 : k, lean: s.moving ? 0.06 : 0.01, hy: s.moving ? -86 + Math.abs(Math.cos(w)) * 2.6 : -88.5 + br * 0.3, hwx: -9 - q + (s.moving ? 0 : k), hwy: -76 + br * 0.5, hsx: 9 + q + (s.moving ? 0 : k), hsy: -75 + br * 0.5, hd: Math.sin(T * 0.6) * 0.06, ...(s.moving ? {} : { ffx: 7, fbx: -7, ffy: 0, fby: 0 }) }, 1);
       if (s.talk) p = mix(p, { hsx: 27 + Math.sin(T * 3.1) * 8, hsy: -104 - Math.abs(Math.sin(T * 2.3)) * 20, hwx: Math.sin(T * 1.1) > 0 ? 18 + Math.sin(T * 2.7) * 6 : -9, hwy: Math.sin(T * 1.1) > 0 ? -98 : -76, hd: Math.sin(T * 4) * 0.07 }, 1);
       /* the hands say it too */
       const fl = s.feel; if (s.talk && (fl === "angry" || fl === "shout")) { const q = Math.max(0, Math.sin(T * 5)); p = mix(p, { hsx: 36 + q * 9, hsy: -126 - q * 8, hwx: -12, hwy: -84, lean: 0.1, hd: 0.06 }, 1); } if (fl === "sad") p = mix(p, { hd: 0.3, lean: 0.08, hsx: 12, hsy: -80, hwx: 4, hwy: -78 }, 1); if (s.talk && fl === "worry") p = mix(p, { hsx: 20, hsy: -96 + Math.sin(T * 2) * 3, hwx: 12, hwy: -93 - Math.sin(T * 2) * 3, hd: 0.1 }, 1); if (s.talk && fl === "glad") p = mix(p, { hsx: 34, hsy: -108 + Math.sin(T * 3) * 6, hwx: -17, hwy: -88 - Math.sin(T * 3) * 4, hd: -0.08 }, 1);
@@ -153,7 +162,8 @@
       if (s.does === "stretch") p = mix(p, { hwx: 2 + Math.sin(T) * 9, hwy: -182, hsx: 8 + Math.sin(T) * 9, hsy: -181, lean: Math.sin(T) * 0.16, hd: -0.2 }, 1); if (s.does === "squat") { const d = (1 - Math.cos(T * 3)) / 2; p = mix(p, { hy: -83 + d * 30, lean: 0.1 + d * 0.28, hwx: 26, hwy: -118 + d * 26, hsx: 30, hsy: -116 + d * 26, ffx: 16, fbx: -14 }, 1); } if (s.does === "cross") p = mix(p, { hwx: 19, hwy: -106, hsx: 4, hsy: -103 }, 1); if (s.does === "hips") p = mix(p, { hwx: -4, hwy: -86, hsx: 14, hsy: -85, lean: -0.05 }, 1);
       if (s.does && GL.Habit) p = GL.Habit.pose(p, s.does, T, mix);
     }
-    if (s.guard) { p = mix(p, { hsx: s.twin ? 26 : 35, hsy: -116, as: s.twin ? -1.1 : 0, hy: p.hy + 6, lean: 0.17, hwx: s.twin ? 20 : p.hwx - 6, hwy: s.twin ? -112 : p.hwy, aw: s.twin ? -0.5 : s.pole ? -0.5 : p.aw, hd: 0.12 }, s.guardK ?? 1); }
+    if (s.stance === "fist") { /* light on the feet, hands never quite still */ if (!s.guard && (s.st === "idle" || s.st === "move")) { const b = Math.sin(T * 5.2), tired = s.wind || 0; p.hy += Math.abs(b) * 3 * (1 - tired * 0.7) + tired * 4; p.hsx += Math.sin(T * 3.1) * 3; p.hsy += b * 2 + tired * 15; p.hwy += Math.cos(T * 4.1) * 2 + tired * 11; p.hwx += Math.cos(T * 2.7) * 2; p.lean += Math.sin(T * 2.6) * 0.03; }
+      if (s.guard) p = mix(p, { hsx: 25, hsy: -149, hwx: 21, hwy: -141, hy: p.hy + 9, hx: p.hx - 3, lean: 0.24, hd: 0.26 }, s.guardK ?? 1); } else if (s.guard) { p = mix(p, { hsx: s.twin ? 26 : 35, hsy: -116, as: s.twin ? -1.1 : 0, hy: p.hy + 6, lean: 0.17, hwx: s.twin ? 20 : p.hwx - 6, hwy: s.twin ? -112 : p.hwy, aw: s.twin ? -0.5 : s.pole ? -0.5 : p.aw, hd: 0.12 }, s.guardK ?? 1); }
     const act = s.st === "attack" && ((OWN[s.cls] && OWN[s.cls][s.mv]) || ACT[s.mv]);
     if (act) {
       const [W, S] = act;

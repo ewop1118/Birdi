@@ -47,6 +47,11 @@
     /* the clever ones use the weather: the sun behind them, the wind behind them, or the mist */
     const sky = !g.cond ? 0 : g.cond === "sun" ? (t.face === g.sun ? 0.2 : -0.12) : g.cond === "wind" && g.gust ? (g.gust === dir ? 0.28 : -0.2) : g.cond === "cold" && g.t < 16 ? -0.12 : 0, aggro = clamp(p.aggro + (a.rage > 0 ? 0.5 : 0) + sky * p.skill, 0.05, 1.2);
 
+    /* somebody who is only being quarrelsome: they walk up, they swing one at a time, and they leave room to learn. 1 stands about, 2 swings now and then, 3 mostly covers up */
+    if (a.tame) {
+      const far = S.reach + (a.tame === 2 ? 0 : 26); if (ad > far + 14) w.mx = dir * 0.8; else if (ad < far - 26) w.mx = -dir * 0.6; if (Math.abs(dz) > 12) w.mz = Math.sign(dz) * 0.6; if (a.tame === 3 && ad < 130) w.block = 1;
+      a.tm = (a.tm ?? 1.2) - dt; if (a.tame === 2 && c.state === "idle" && a.tm <= 0 && ad < S.reach + 14 && Math.abs(dz) < 24) { a.tm = 1.5 + rnd() * 0.9; w.press = rnd() < 0.3 ? "heavy" : "light"; } return w;
+    }
     /* 1. Notice incoming blows and answer after a human-like delay */
     for (const o of g.list) {
       if (o.team === c.team || o.state !== "attack" || !o.mv) continue;

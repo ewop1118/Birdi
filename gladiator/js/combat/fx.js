@@ -71,7 +71,7 @@
   FX.height = (z) => TALL[z] || 108;
   /* a clean hit. e: the engine's event; pow 0..1; h: height; f: which way the blow went */
   FX.hit = (e, pow, x, h, f) => {
-    const mv = e.mv, sw = SW[mv.n], blunt = mv.k === "bash", dir = f > 0 ? 0 : Math.PI, ang = sw ? sw[0] : 0, z = e.d.z + 2, tilt = f > 0 ? ang : Math.PI - ang;
+    const mv = e.mv, sw = SW[mv.n], blunt = mv.k === "bash" || mv.k === "punch", dir = f > 0 ? 0 : Math.PI, ang = sw ? sw[0] : 0, z = e.d.z + 2, tilt = f > 0 ? ang : Math.PI - ang;
     add({ k: blunt ? "thump" : "slash", x, z, h, vx: 0, vh: 0, life: blunt ? 0.2 : 0.15 + pow * 0.05, sz: (sw ? 44 * sw[1] : 34) * (0.75 + pow * 0.7), a: tilt, gold: e.rip || e.counter, thin: !sw });
     if (blunt) FX.dust(x, z, 4, { h, d: f * 0.4, k: 0.7, up: 0.5 });
     if (blood && !blunt) {

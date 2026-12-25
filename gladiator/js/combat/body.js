@@ -14,14 +14,15 @@
     hoplomachus: { ac: 1250, br: 1600, back: 0.92, side: 0.7, guard: 0.62, mass: 1, circ: 0.35, gap: 12, burst: 0.3, knack: "The set spear", tip: "Thrust as they walk in. Their own weight drives them onto the point." },
     dimachaerus: { ac: 2100, br: 2100, back: 0.82, side: 0.98, guard: 0.55, mass: 0.88, circ: 0.8, gap: 10, burst: 0.4, knack: "Finds a rhythm", tip: "Every blow that lands makes the next one faster. A miss, or a wound, breaks the rhythm." },
     crupellarius: { ac: 430, br: 560, back: 0.6, side: 0.58, guard: 0.55, mass: 1.45, circ: 0.05, gap: 0, burst: 0, knack: "The ground shakes", tip: "Slow to start and hard to stop. A heavy blow that misses still shakes everyone standing close." },
+    fist: { ac: 1700, br: 1700, back: 0.88, side: 0.92, guard: 0.55, mass: 1, circ: 0.55, gap: 8, burst: 0.3 },
     beast: { ac: 1100, br: 1000, back: 0.76, side: 0.72, guard: 0.5, mass: 1.5, circ: 0, gap: 0, burst: 0 },
   };
   /* m: how much of the body goes with the weapon. a, b: the part of the reach where it does its best work, and what that is worth */
   B.FEEL = {
     sword: { m: 0.3, a: 0.2, b: 1.2, k: 1.03 }, long: { m: 0.5, a: 0.62, b: 1.2, k: 1.1 }, sica: { m: 0.28, a: 0.3, b: 0.95, k: 1.05 }, pole: { m: 0.42, a: 0.64, b: 1.3, k: 1.1 },
-    dagger: { m: 0.2, a: 0, b: 0.92, k: 1.08 }, maul: { m: 0.85, a: 0.55, b: 1.2, k: 1.12 }, beast: { m: 0.5, a: 0, b: 2, k: 1 },
+    dagger: { m: 0.2, a: 0, b: 0.92, k: 1.08 }, maul: { m: 0.85, a: 0.55, b: 1.2, k: 1.12 }, beast: { m: 0.5, a: 0, b: 2, k: 1 }, fist: { m: 0.36, a: 0.45, b: 1.15, k: 1.06 },
   };
-  B.way = (c) => B.WAY[c.beast ? "beast" : c.st.cls] || B.WAY.beast;
+  B.way = (c) => B.WAY[c.beast ? "beast" : c.st.mv === "fist" ? "fist" : c.st.cls] || B.WAY.beast;
   B.feel = (c) => B.FEEL[c.st.mv] || B.FEEL.sword;
   B.init = (c) => { const w = B.way(c); c.ux = c.uz = 0; c.tilt = c.tiltV = 0; c.mass = w.mass * (c.beast ? 1 : 0.86 + c.st.weight / 90); c.way = w; c.flow = 0; c.flowT = 0; c.ansT = 0; c.angT = 0; c.chase = 0; c.pin = 0; c.pinT = -9; c.bumpT = 0; c.fell = 1; };
 

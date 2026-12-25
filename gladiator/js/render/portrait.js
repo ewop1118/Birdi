@@ -12,6 +12,7 @@
   Po.look = lookOf;
   /* data URL for <img>, cached */
   Po.url = (id, L) => { L = L || lookOf(id); const key = JSON.stringify(L); let u = cache.get(key); if (!u) { const cv = P.canvas(176, 176); Po.paint(cv.getContext("2d"), L, 176); u = cv.toDataURL("image/webp", 0.86); cache.set(key, u); if (cache.size > 160) cache.delete(cache.keys().next().value); } return u; };
+  Po.has = (L) => cache.has(JSON.stringify(L));
   /* the same face, with a feeling on it */
   Po.felt = (id, feel, cls = "") => { const L = lookOf(id); return Po.img(id, cls, { ...L, feel: feel || L.feel }); };
   Po.img = (id, cls = "", L) => `<img class="por ${cls}" alt="" src="${Po.url(id, L)}">`;
