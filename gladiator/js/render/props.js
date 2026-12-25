@@ -59,7 +59,7 @@
   /* ---- boards: the name of a place, cut into a plank and hung from an iron bar on its own wall ---- */
   const B = (GL.Boards = {}), made = new Map(); let fonts = 0; if (globalThis.document && document.fonts) document.fonts.ready.then(() => { made.clear(); fonts++; });
   /* where on each house there is room for one: [dx, y, how it hangs] */
-  const AT = { gate: [0, 224], cells: [0, 236], kitchen: [0, 334], yard: [0, 398, "rope"], armoury: [0, 309], office: [0, 318], clinic: [40, 330], baths: [0, 348], shrine: [0, 388], fire: [92, 548, "post", 652], road: [-14, 232], ludus: [0, 314], square: [150, 404, "post"], arena: [0, 224], forum: [0, 340, "rope"], smith: [0, 318], tavern: [0, 350], temple: [0, 306], curia: [0, 292], villa: [0, 322], port: [120, 420, "post"], slaves: [0, 352], bathhouse: [0, 352] };
+  const AT = { gate: [0, 224], cells: [0, 236], kitchen: [0, 334], yard: [0, 398, "rope"], armoury: [0, 309], office: [0, 318], clinic: [40, 330], baths: [0, 348], shrine: [0, 388], fire: [84, 584, "post", 690], road: [-14, 232], ludus: [0, 314], square: [150, 404, "post"], arena: [0, 224], forum: [0, 340, "rope"], smith: [0, 318], tavern: [0, 350], temple: [0, 306], curia: [0, 292], villa: [0, 322], port: [120, 420, "post"], slaves: [0, 352], bathhouse: [0, 352] };
   B.at = (id) => AT[id] || [0, 0];
   const WOOD = "#7a4c26"; const make2 = (q, f) => {
     const key = [q.n, q.sub || "", q.ic, q.lk ? 1 : 0, q.flip ? 1 : 0, f, fonts, GL.Scenes.ss].join("|"); let e = made.get(key); if (e) return e; if (made.size > 60) made.clear();

@@ -9,7 +9,9 @@
 
   /* bodies need room. The engine lets two fighters stand chest to chest; on screen they are eased apart so that the space between
      them, where the blows land, stays readable. Reach and hits are untouched */
-  const at = (f) => f.x + (f.ox || 0);
+  const at = (f) => f.x + (f.ox || 0) + (f.inx || 0);
+  /* they walk in from the gates while the horn is raised. Only what you see: the bout itself starts where it always did */
+  const WALK = 1.25, enter = (dt) => { if (!(g.intro > 0) || g.ring || calm) { g.list.forEach((f) => { f.inx = 0; }); return; } const u = Math.min(1, (2.2 - g.intro) / WALK); g.list.forEach((f) => { f.inx = -f.face * 205 * (1 - u) * (f.beast ? 1.2 : 1); f.come = u < 1; if (u < 1 && !f.beast) f.ph = (f.ph || 0) + ((205 / WALK) * dt * Math.PI) / (2.5 * Rig.gait(f.st.cls).sw * 0.85); if (u < 1 && f.beast) f.walk += (240 / WALK) * dt; }); };
   function spread(dt) { const L = g.list.filter(E.alive), k = 1 - Math.pow(0.0006, dt); g.list.forEach((f) => { f.want = 0; }); for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j]; if (Math.abs(a.z - b.z) > 46) continue; const foe = a.team !== b.team, need = foe ? (a.beast || b.beast ? 118 : 112) : 46, d = b.x - a.x, m = need - Math.abs(d); if (m <= 0) continue; const s1 = Math.abs(d) > 1 ? Math.sign(d) : a.face, w = m / 2 / (L.length > 3 ? 1.6 : 1); a.want -= s1 * w; b.want += s1 * w; } g.list.forEach((f) => { if (E.alive(f)) f.ox = lerp(f.ox || 0, clamp(f.want, -60, 60), k); }); }
 
   /* ---- weight: the camera, the pauses and the crowd ---- */
@@ -96,7 +98,7 @@
     if (f.out) { f.sink = Math.min(1, (f.sink || 0) + fdt * 2.2); if (f.sink > 0.98) f.wet = 1; } const x = wx(at(f), f.z) + (f.out || 0) * 58 * (f.sink || 0), y = gy(f.z) + (f.sink || 0) ** 2 * 62, s = gs(f.z), t = T + f.uid; f.spec = f.spec || (f.beast ? null : { ...Rig.spec({ ...f.src, wood: meta.blunt }, f.team) });
     if (f.spec && meta.theme === "myth" && !f.myth) { f.myth = 1; f.spec.col = f.team ? "#30455a" : "#7b1f3a"; f.spec.col2 = "#f0d080"; f.spec.hq = Math.max(f.spec.hq, 4); }
     if (human && g.list.length > 3 && f !== human && !f.end && !f.out && (((x - cam.x) * cam.z) < -W / 2 - 240 || ((x - cam.x) * cam.z) > W / 2 + 240)) { trails.delete(f); return; } /* out of the picture */
-    const st = f.end || f.state, base = { st, t: f.end ? f.endT : f.t, time: t, moving: f.moving, walk: f.walk, back: f.vx * f.face < 0, dur: f.dur, flinch: f.flinch, why: f.why, react: f.re, cls: f.beast ? "" : f.st.cls, temper: f.mood_, quirk: f.quirk || 0, tilt: (f.tilt || 0) * f.face, fell: f.fell, ph: f.ph, pace: f.pace, wind: 1 - f.stam / f.st.maxSt, breath: f.br, drag: clamp((f.kx || 0) * f.face * 0.05, -18, 18) };
+    const st = f.end || f.state, base = { st, t: f.end ? f.endT : f.t, time: t, moving: f.moving || (g.intro > 0 && f.come), walk: f.walk, back: f.vx * f.face < 0, dur: f.dur, flinch: f.flinch, why: f.why, react: f.re, cls: f.beast ? "" : f.st.cls, temper: f.mood_, quirk: f.quirk || 0, tilt: (f.tilt || 0) * f.face, fell: f.fell, ph: f.ph, pace: f.pace, wind: 1 - f.stam / f.st.maxSt, breath: f.br, drag: clamp((f.kx || 0) * f.face * 0.05, -18, 18) };
     Wr.now = T; Wr.lite = GL.Fight.low; if (f.spec && f.spec.wr && !meta.blunt) Wr.hurt(f.spec.wr, 1 - f.hp / f.st.maxHp, fdt);
     const S = f.spec; let pose = null; if (!f.beast) { f.gk = lerp(f.gk || 0, f.guard ? 1 : 0, 0.35); if (f.mv) { base.mv = f.mv.n; base.w = f.mv.w; base.a = f.mv.a; base.r = f.mv.r; } pose = Rig.pose({ ...base, stance: S.stance, sty: S.sty, idle: T < 2.2 ? S.idle : 0, twin: S.twin, pole: S.pole, guard: f.gk > 0.05, guardK: f.gk, tired: f.stam < f.st.maxSt * 0.2 && f.state === "idle", seed: f.uid });
       /* leave the last pose instead of jumping out of it */
@@ -253,7 +255,7 @@
       /* heavy swings and lunges drag the sand along */
       if (f.state === "attack" && f.mv && f.mv.hv && f.t > f.mv.w && f.swept !== f.mv) { f.swept = f.mv; FX.dust(at(f) + f.face * 30, f.z, 3, { d: f.face * 0.7, k: 0.9 }); } if ((f.y || 0) > 6) f.air = 1; else if (f.air) { f.air = 0; FX.quake(at(f), f.z, 0.8); shake(0.2, 0, 1); }
       if (f.end) f.endT += dt; if (!fz) gait(f, dt * k); const sn = f.beast ? Math.floor(f.walk / 60) : Math.floor(f.ph / Math.PI + 0.5); if (f.moving && E.alive(f) && sn !== f.lastStep) { f.lastStep = sn; const hw = f.beast || f.st.weight > 13; FX.step_(at(f), f.z + (f.lastStep % 2 ? 3 : -3), f); if (R() < (hw ? 0.9 : 0.55)) FX.dust(at(f) - f.face * 8, f.z, 1, { k: hw ? 0.85 : 0.65, s: 20 }); if (f.spec && f.spec.wr) f.spec.wr.dust = Math.min(1, f.spec.wr.dust + 0.0035); GL.Audio.play(g.ring ? "plank" : /rain|mud/.test(meta.wet || "") ? "wetstep" : f.beast || f.st.weight < 12 ? "sandstep" : f.st.weight > 21 ? "ironstep" : "jingle", clamp(((at(f) - cam.x) * cam.z) / (W / 2), -0.8, 0.8)); } });
-    manner(dt); drama();
+    enter(dt); manner(dt); drama();
     if (human) { const q = human.hp / human.st.maxHp, z = el.foe ? el.foe.hp / el.foe.st.maxHp : 1; GL.Audio.heat(clamp(1.1 - Math.min(q, z) * 1.3, 0, 1)); }
     feel(); camera(dt); draw(dt); updHud(); tutorial();
   }
