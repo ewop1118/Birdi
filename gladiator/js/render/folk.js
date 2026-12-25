@@ -65,7 +65,7 @@
   };
   const BACK = ["sack"], LOAD = ["crate", "jar", "basket"];
 
-  Po.stand = (c, L, t, o = {}) => {
+  const stand = (c, L, t, o) => {
     const s = spec(L), id = s.id, rb = s.rb, long = rb === "toga" || rb === "stola", old = L.age > 50, kid = L.kid ? 0.66 : 1, act = o.act || "", mv = o.moving ? 1 : 0, w = (o.walk || 0) * 0.102, tk = o.talk || 0;
     c.save(); c.scale(kid * (L.f ? 0.96 : 1) * (1 + ((id % 5) - 2) * 0.018), kid * (L.f ? 0.96 : 1) * (1 + ((id % 7) - 3) * 0.013)); c.lineJoin = "round"; Kin.on(c);
     /* the body: shifting weight when still, a rise and fall when walking */
@@ -94,6 +94,20 @@
     /* the near arm, and the load */
     if (BACK.includes(act)) HOLD[act](c, na[0], na[1], L); if (act === "crate") HOLD.crate(c, na[0], na[1]); arm(sx + 9, sy + 6, na, act === "jar" || act === "sack" || act === "hips" ? -1 : 1, false); if (act === "basket") HOLD.basket(c, sx + 4, sy - 47, L); else if (HOLD[act] && !BACK.includes(act) && !LOAD.includes(act)) HOLD[act](c, na[0], na[1], L, ham); if (act === "sweep") HOLD.broom(c, na[0], na[1]);
     c.restore();
+  };
+
+  /* a street is a dozen people who mostly breathe. Each keeps a finished picture of themselves and is painted again a few times a second, more often on the move, and never many in one frame; somebody who talks is painted live */
+  const kept = new WeakMap(), BX = [-74, -240, 152, 260], STEP = [135, 52]; let tick = 0, done = 0;
+  Po.stand = (c, L, t, o = {}) => {
+    if (o.talk || !L || typeof L !== "object") return stand(c, L, t, o); const m = c.getTransform(), z = Math.hypot(m.a, m.b); if (!(z > 0.05) || z > 3.2) return stand(c, L, t, o);
+    const now = performance.now(), key = (o.act || "") + "|" + (o.moving ? 1 : 0) + "|" + (o.feel || ""); let k = kept.get(L); if (now - tick > 7) { tick = now; done = 0; }
+    const W = Math.ceil(BX[2] * z), H = Math.ceil(BX[3] * z), same = k && k.key === key && Math.abs(z / k.z - 1) < 0.04, late = same ? now - k.at : 1e9;
+    /* a crowd that has only just come in arrives over a few frames, behind the curtain, and not all in one long one */ if (!k && done > 0 && GL.Relief.live) return;
+    if (!same || late > STEP[o.moving ? 1 : 0] * (done > 1 ? 5 : done ? 2 : 1)) {
+      if (!k) kept.set(L, (k = { cv: document.createElement("canvas") })); if (k.W !== W || k.H !== H) { k.cv.width = W; k.cv.height = H; } const x = k.cv.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.setTransform(z, 0, 0, z, -BX[0] * z, -BX[1] * z); stand(x, L, t, o); done++;
+      /* a small difference in age keeps them from all falling due together */ k.at = now - (same ? 0 : Math.random() * 90); k.key = key; k.z = z; k.W = W; k.H = H;
+    }
+    c.drawImage(k.cv, BX[0], BX[1], k.W / k.z, k.H / k.z);
   };
 
   /* animals */

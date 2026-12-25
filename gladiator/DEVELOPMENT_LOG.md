@@ -2,6 +2,30 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
+## Character art, equipment and the way up from rags
+
+### Done
+
+- **One way of painting** (`js/render/relief.js`). Every part of a body and everything on it is painted twice: once in color, once as height. The light is worked out from the height, by material. A strap presses into the chest, a scar is a groove in the skin, mail is made of rings, and wear sits in the surface. Each part is painted once, kept, and moved by the skeleton.
+- **Bodies and faces** (`anatomy.js`, `figure.js`). Neck, shoulders, hips and hands join under the skin. Faces have a brow, eyelids, a nose, lips and ears, and they talk. Hair and beards are combed from strands along the skull.
+- **Portraits** (`bust.js`) replace `face.js`, and **townspeople** (`folk.js`) are built from the same parts as fighters. Each keeps a finished picture and is painted again a few times a second.
+- **Equipment** (`js/data/arms.js`). Ten places: weapon, off hand, helmet, body, arm guard, hands, belt, greaves, footwear, charm. 120 pieces in all, 32 of them weapons, each with a shape of its own.
+- **From rags.** A slave starts in a torn tunic with foot rags and a poor blade. Each win while owned brings one real piece from the school's armorer (`B.issue`), with a word. Temper and level decide what other fighters put on (`GL.gearFor`, `GL.tasteOf`).
+- **Trade-offs.** Layers of armor each stop part of what is left. Weight costs footwork, breath, dodging and pace. What sits on shoulders and hips weighs less than what hangs on an arm. Better work is lighter.
+- **Balance.** Classes win 46 to 55 percent at levels 1, 6, 13 and 20 (`HARDY` in `js/combat/stats.js`, fitted to simulated bouts). The dagger was far too strong; the long sword, the rhomphaia and the long spears too weak.
+- **Equipment screen** (`js/ui/kit.js`). Ten places around the figure, what a piece gives and costs in percent, a mirror to try things on standing, striking, guarding and turned, and "Wear the best I own".
+- **Old saves** open dressed: whatever is missing is filled in once with something plain (`GL.dressOld`), and nothing is taken away.
+
+### Not tested
+
+- Real Safari, iPhone, iPad and Chromebook. Checks ran in Chromium at the sizes of those screens, and partly in WebKit on Linux.
+
+### Next
+
+- Opening a bout is slower than before on one core without graphics hardware: about 5 seconds for the first 60 frames against 3.7. The bout itself runs as fast as before.
+- The crowd in the seats is still flat, and so are animals and the things townspeople carry.
+- Within a class some weapons are still clearly better than others: the plain trident is weak, the short sword is strong for a murmillo.
+
 ## The big overhaul: one world, weight, ten arenas
 
 ### Done

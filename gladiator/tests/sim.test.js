@@ -492,6 +492,10 @@ test("a save from before the new places opens dressed, with nothing lost", () =>
 test("the best of what you own is what you put on, and nothing goes missing", () => {
   const G = GL.newGame({ seed: 9, cls: "murmillo", origin: "gaul", name: "Rag" }), M = G.me, D = GL.Deeds; G.inv = [["falcata", 2], ["b_mail", 2], ["h_fin", 3], ["sica", 4], ["c_disc", 1]].map(([b, q]) => GL.makeItem(b, q)); const all = () => [...G.inv, ...Object.values(M.gear)].filter(Boolean).map((x) => x.id).sort().join(), was = all(), p = GL.power(M), n = D.dressBest(M); assert(n >= 2, "changed " + n); assert(GL.power(M) > p); assert.strictEqual(all(), was); assert(G.inv.some((x) => x.base === "sica"), "a murmillo leaves the sica alone"); assert.strictEqual(D.dressBest(M), 0, "and then it is done");
 });
+test("a slave who wins is given one real thing at a time, and freedom ends it", () => {
+  for (const cls of GL.CLASS_IDS) { const G = GL.newGame({ seed: 4, cls, origin: "gaul", name: "Rag" }), M = G.me, got = []; for (let i = 0; i < 12; i++) { const g = GL.Bouts.issue(M); if (!g) break; got.push(g.it.base); assert(g.say.length > 20 && GL.canUse(cls, g.it)); } assert(got.length >= 6 && got.length <= 8, cls + " " + got); for (const [s] of GL.SLOTS) if (M.gear[s]) assert(!GL.BASES[M.gear[s].base].poor, cls + " still in " + M.gear[s].base); assert(G.inv.length >= 5, "the rags are kept"); }
+  const G = GL.newGame({ seed: 4, cls: "thraex", origin: "gaul", name: "Rag" }); G.phase = "free"; assert.strictEqual(GL.Bouts.issue(G.me), null);
+});
 function endings() { GL.G = GL.newGame({ seed: 3 }); const G = GL.G; G.phase = "free"; G.human = 50; G.inf = 200; GL.School.found("capua", "X"); const c = GL.SCENES.legend.s.find((x) => x.c).c; assert(c.every((x) => !x.if || x.if(G))); c.forEach(() => { delete G.flags.ended; playScene("legend"); assert(G.flags.ended); }); }
 const RUNS = [["murmillo", 11], ["retiarius", 22], ["dimachaerus", 33], ["thraex", 44], ["hoplomachus", 55], ["secutor", 66]];
 const DAYS = 480, arg = process.argv.indexOf("--career");
