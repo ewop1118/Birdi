@@ -231,6 +231,8 @@ export class World {
   /** A dry, walkable point near (x,z). */
   land(x, z, r = 60, rng = Math) { for (let i = 0; i < 50; i++) { const a = (rng.random ? rng.random() : rng.next()) * 6.283, d = r * Math.sqrt(rng.random ? rng.random() : rng.next()), px = clamp(x + Math.sin(a) * d, -1380, 1380), pz = clamp(z + Math.cos(a) * d, -1380, 1380); if (this.depth(px, pz) < 0.1 && this.height(px, pz) > 0.4 && this.slope(px, pz) < 0.6 && this.caveAt(px, pz, 4) < 0) return { x: px, z: pz }; } return { x, z }; }
   /** Rock density around a cave: >0 inside solid rock, <0 in the open (tunnel or outside). y optional. */
+  /** Metres in from the nearest mouth when (x, z) lies on the floor of a cave passage, else 0. */
+  tunnel(x, z, pad = 0) { for (const c of this.caves) { if (Math.abs(x - c.x) > c.len / 2 + 20 || Math.abs(z - c.z) > c.len / 2 + 20) continue; const q = this.lineAt(c.line, x, z); if (q.d < c.w * 1.45 + pad) return Math.max(0, Math.min(q.s, c.len - q.s)); } return 0; }
   caveAt(x, z, pad = 0, y = null) {
     for (const c of this.caves) {
       if (Math.abs(x - c.x) > c.len / 2 + c.rock + 10 || Math.abs(z - c.z) > c.len / 2 + c.rock + 10) continue;

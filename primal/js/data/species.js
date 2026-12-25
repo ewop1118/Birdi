@@ -34,7 +34,7 @@ export const PLAYABLE = Object.keys(SPECIES).filter((k) => SPECIES[k].play);
 export const isHunter = (s) => s.diet === "meat" || s.diet === "fish";
 
 export const ABILITIES = {
-  bite: { name: "Bite", icon: "bite", cd: 1.1, cost: 7 }, gore: { name: "Gore", icon: "horn", cd: 1.3, cost: 9 }, tail: { name: "Tail strike", icon: "tail", cd: 1.6, cost: 13 }, stomp: { name: "Stomp", icon: "stomp", cd: 2.2, cost: 14 }, kick: { name: "Kick", icon: "kick", cd: 0.9, cost: 7 },
+  bite: { name: "Bite", icon: "bite", cd: 1.1, cost: 7 }, claw: { name: "Slash", icon: "claw", cd: 0.8, cost: 6 }, gore: { name: "Gore", icon: "horn", cd: 1.3, cost: 9 }, tail: { name: "Tail strike", icon: "tail", cd: 1.6, cost: 13 }, stomp: { name: "Stomp", icon: "stomp", cd: 2.2, cost: 14 }, kick: { name: "Kick", icon: "kick", cd: 0.9, cost: 7 },
   roar: { name: "Roar", icon: "roar", cd: 9, cost: 12 }, call: { name: "Call the group", icon: "roar", cd: 6, cost: 3 }, bellow: { name: "Bellow", icon: "roar", cd: 9, cost: 8 }, flush: { name: "Flush display", icon: "display", cd: 14, cost: 10 },
   charge: { name: "Charge", icon: "charge", cd: 8, cost: 26 }, pounce: { name: "Pounce", icon: "pounce", cd: 3.5, cost: 20 }, dash: { name: "Burst", icon: "charge", cd: 10, cost: 18 }, guard: { name: "Stand guard", icon: "shield", cd: 0.5, cost: 0, hold: 1 }, hunker: { name: "Hunker down", icon: "shield", cd: 0.5, cost: 0, hold: 1 }, browse: { name: "Rear and browse", icon: "leaf", cd: 6, cost: 6 }, sense: { name: "Scent", icon: "nose", cd: 1, cost: 0 },
 };

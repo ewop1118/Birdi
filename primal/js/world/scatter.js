@@ -86,7 +86,7 @@ export class Scatter {
     for (let i = 0; i < 13; i++) {
       const x = cx + r.next() * CS, z = cz + r.next() * CS, u = r.next(), v = r.next(), s = 0.8 + r.next() * 0.5, ro = r.next() * 6.283, id = c * 64 + 50 + i;
       const b = w.biomeAt(x, z), mix = NMIX[b]; if (!mix || u > 0.7) continue;
-      const t = pickW(mix, v), y = w.height(x, z), lv = w.waterLevel(x, z);
+      const tn = w.tunnel(x, z), t = tn > 3 ? (v < 0.4 ? ND.flint : v < 0.8 ? ND.stone : ND.boulder) : pickW(mix, v), y = w.height(x, z), lv = w.waterLevel(x, z);
       if (lv > DRY && lv - y > (t === ND.reed || t === ND.shell ? 0.5 : 0.02)) continue;
       if (w.slope(x, z) > 0.8 || w.caveAt(x, z, 1) > 0) continue;
       nodes.push({ id, t, x, y, z, s, r: ro, node: 1 });

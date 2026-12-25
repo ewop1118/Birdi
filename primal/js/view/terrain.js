@@ -26,6 +26,7 @@ export class Terrain {
       let L = 0, G = 0, M = 0, S = 0; const v = w.noise.n2(i / 7, j / 7) * 0.5 + 0.5;
       switch (w.biome[k]) { case B.FOREST: L = 0.75; G = 0.28 * v; break; case B.DEEP: L = 0.9; G = 0.12 * v; M = 0.1; break; case B.GRASS: G = 1; M = v > 0.8 ? 0.3 : 0; break; case B.SWAMP: M = 0.7; L = 0.3; G = 0.25 * v; break; case B.HIGHLAND: G = 0.72; L = 0.22; break; case B.PEAK: G = 0.12; break; case B.BANK: G = 0.55; L = 0.25; M = 0.4 * v; break; case B.CLEARING: G = 0.95; L = 0.1; break; case B.VALLEY: G = 0.8; L = 0.25; break; case B.BEACH: S = 1; break; case B.OCEAN: S = 1; break; }
       if (under && w.biome[k] !== B.OCEAN) { M = 0.85; G = 0; L = 0.05; S = lv === 0 ? 0.5 : 0.25; } else if (wet > 0.86 && w.biome[k] !== B.BEACH) { M += 0.9; G *= 0.35; L *= 0.4; }
+      const tn = w.tunnel(i * CELL - HALF, j * CELL - HALF); if (tn > 2 && !under) { const f = 1 - smooth(2, 12, tn); G *= f; L *= f * 0.8; M = 0.12 + 0.2 * v * (1 - f); } else
       if (w.biome[k] !== B.PEAK) { const s = L + G + M + S || 1; L /= s; G /= s; M /= s; S /= s; }
       A[q] = L * 255; A[q + 1] = G * 255; A[q + 2] = M * 255; A[q + 3] = S * 255;
     }
