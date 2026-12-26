@@ -3,10 +3,14 @@
 A medieval story game in the look of Gladiator. You begin with nothing, or nearly, and somebody has to sit in the chair.
 
 - **Three beginnings**: a farmhand, a hired sword, a king's bastard. Each has its own opening, and all of them meet at Ravenhall.
+- **A summer before the castle.** You walk about in a vale of nine places, work, trade, learn, and get to know two dozen people who have days and opinions of their own. Eighty days of quarrels between two houses lead, by several roads, to Ravenhall. You can also leave the ring on the table, and live another life.
+- **Three keys.** The crown lies in a box with three locks. Between being a lord and being a king there are years, a dying king, and people who hold the other two keys and remember what you did that summer.
 - **Decisions that come back.** People come to your door with small and terrible things. Some answers return years later, with a gift or with a knife.
 - **Duels** use Gladiator's own fighting. **Sieges, field battles and dragon hunts** are new: you fight among your men and shout orders at the same time.
 - **Five kingdoms and six dragons.** Some crowns own several, one owns none and sells great bows instead. Learn a dragon's legend and you learn how to hurt it. Raise your own from an egg, and ride it. It has five ages, a temper, a history, and a yard to live in.
 - **A town that shows what you built**, with books that say where every coin goes. A council whose lords help you, or plot. Envoys, marriages, tribute, claims, and crowns that quarrel with each other.
+- **Laws.** Your lords vote on them, for reasons of their own. Influence buys a conversation, not a hand.
+- **A battle has a place that matters**, a ford or a well or their wagons, and an evening afterwards: prisoners, the wounded, the dead.
 - **Sieges go week by week.** Walls, bread and courage run down on both sides, until you storm the city or it opens the gate. A city you take has to be fed, rebuilt and governed, or it rises.
 - **People stay dead.** If you die, a child of yours goes on. Without one, a nobody begins again in the same country, which remembers. On *Kinder* you may fight a lost fight again; everybody else still dies.
 
@@ -16,7 +20,8 @@ Play at https://ewop1118.github.io/Birdi/wyrmcrown/ or run `npm start` and open 
 
 | | Touch | Keys |
 |---|---|---|
-| Walk | stick, bottom left | WASD or arrows |
+| In the vale and your town | tap the ground to walk, tap a person to talk, drag to look, pinch to look closer | |
+| Walk in a battle | stick, bottom left | WASD or arrows |
 | Strike, heavy, block, roll | buttons, bottom right | J, K, L, Space |
 | Orders in a battle | buttons, bottom middle | 1 to 9 and 0, in the order on the screen |
 | On horseback | up and down to steer, forward to gallop, Jump, Strike | the same, with Space and J |
@@ -31,6 +36,7 @@ Plain scripts, no build step. `index.html` loads what it borrows from `../gladia
 - `js/heraldry.js`, `js/gear.js`, `js/dragon.js`, `js/paint.js`: arms, armour, dragons, places.
 - `js/battle.js` (rules, no screen) and `js/battleview.js` (the screen). `js/ride.js` has both halves.
 - `js/lore.js`: kingdoms, dragons, people. `js/world.js`: a life, its half years, its heirs. `js/story.js`: the story, one node after another. `js/court.js`: who comes to the door, and what comes back.
+- `js/road.js` (rules of the summer: days, places, work, trade, journal), `js/voices.js` (what people say, and think of you), `js/tale.js` (its story), `js/vale.js` (its places, painted), `js/roam.js` (walking about in it). `js/crown.js`: the keys, the laws, other endings, the field after a battle.
 - `js/realm.js` (town, books, council, cities, envoys, dragon care), `js/siege.js` (the weeks outside a city), `js/events.js` (what happens because of them). No screen in any of them.
 - `js/cities.js`: how each kingdom builds, whole and broken, and the ground battles stand on. `js/town.js`: your own hill, the siege camp, and a dragon with nothing to do. `js/sound.js`: what it all sounds like.
 - `js/rule.js`: the windows you rule from, the plan before a battle, the siege screen.
