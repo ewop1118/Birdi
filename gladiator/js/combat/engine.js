@@ -76,7 +76,7 @@
       furor: s.furor || 0, favor: 35 + (s.team === 0 ? g.cfg.warm || 0 : 0), bleedT: 0, bleedD: 0, cutT: 0, cutD: 0, netCd: 0, rip: 0, wounds: {}, lastMoves: [], walk: 0, moving: 0, idleT: 0, buf: null, bufT: 0,
       stats: { hits: 0, thrown: 0, parry: 0, block: 0, dealt: 0, taken: 0, crit: 0, dodge: 0, specials: 0, big: 0 }, ai: GL.AI.make(s, g), gift: 0, downT: 0, hab: {}, run: 0, slipT: 0, sly: 0, held: 0, sandCd: 0, wt: beast ? 1.5 : 1, low: 1, used: {}, stunN: 0, stunT: -9, safe: 0, lieT: -9, sig: beast || g.cfg.fists ? null : GL.signOf(s.f), sigCd: 7 + g.rnd() * 5,
     };
-    Bo.init(c); g.list.push(c); GL.Six.init(g, c); GL.Feats.init(g, c);
+    Bo.init(c); g.list.push(c); GL.Six.init(g, c); GL.Feats.init(g, c); if (g.cfg.aim) GL.Aim.init(g, c);
     return c;
   };
   const beastStats = (b) => {
@@ -127,6 +127,8 @@
     if (c.state === "floor") { if (want.press && c.ctrl === "human" && c.dur - c.t > 0.18) { c.buf = null; if (want.press === "dodge" && c.t > 0.3 && c.stam > 6) { c.state = "idle"; tryAct(g, c, "dodge", want); c.stam = Math.max(0, c.stam - 4); ev(g, "roll", { c }); } else c.dur = Math.max(0.62, c.dur - 0.12); }
       /* the last part of getting up is already a step, and a blow asked for now comes the moment you stand */
       c.up = c.state === "floor" && c.t > c.dur * 0.66 ? 1 : 0; if (c.up) { const sp = s.speed * 0.42; c.vx = (want.mx || 0) * sp; c.vz = (want.mz || 0) * sp * 0.7; } return; }
+    /* the aimed duel has hands of its own */
+    if (g.cfg.aim) return GL.Aim.act(g, c, want, dt);
     /* a feint: begin the heavy blow, then change your mind. Whoever has already answered it is left open */
     const tap = want.cancel || (want.block && !c.held); c.held = want.block ? 1 : 0;
     if (tap && c.state === "attack" && c.mv.hv && !c.sp && c.t < c.mv.w * 0.82) {
@@ -242,6 +244,7 @@
       if (!d.dodged) { d.dodged = 1; d.stats.dodge++; favor(g, d, 3); granted(g, d, "dodge"); furor(d, 7); ev(g, "evade", { c: d }); d.rip = Math.max(d.rip, 0.7); if (d.st.mods.stride) d.stam = Math.min(d.capSt, d.stam + 14); }
       return;
     }
+    if (g.cfg.aim) return GL.Aim.resolve(g, a, d, mv);
     const s = a.st, front = d.face * (a.x - d.x) >= -4, dist = Math.abs(a.x - d.x);
     /* steel meets steel: two blows of the same weight cancel out */
     const edge = (m) => (m.k === "slash" || m.k === "thrust" || m.k === "punch") && !m.armor && !m.shot, X = GL.Six;
@@ -369,7 +372,7 @@
       if (c.bleedT > 0) { c.bleedT -= dt; hurt(g, null, c, c.bleedD * dt, {}); if (!alive(c)) { c.by = pickTarget(g, c); continue; } }
       else if (c.cutT > 0) { hurt(g, null, c, c.cutD * dt, {}); if (!alive(c)) { c.by = pickTarget(g, c); continue; } }
       c.cutT = Math.max(0, c.cutT - dt); if (c.cutT <= 0) c.cutD = 0; if (c.bleedT <= 0) c.bleedD = 0; if (c.st.mods.spring && c.favor > 60 && alive(c)) c.hp = Math.min(c.st.maxHp, c.hp + c.st.maxHp * 0.006 * dt);
-      const human = c.ctrl === "human", want = human ? input || {} : GL.AI.think(g, c, dt);
+      const human = c.ctrl === "human", want = human ? input || {} : g.cfg.aim ? GL.Aim.think(g, c, dt) : GL.AI.think(g, c, dt);
       c.vx = c.vz = 0; c.moving = 0; c.up = 0; c.stride = 0;
       const f0 = c.face; act(g, c, want, dt); if (c.lost > 0 && c.state !== "dodge") c.face = f0;
       if (human && c.idleT > 4 && g.t > 8) favor(g, c, -dt * 3);
@@ -391,7 +394,7 @@
           if (c.state === "attack" && c.t >= m.w + m.a + m.r) {
             c.y = 0;
             if (!c.hits.size && m.hv && g.cond === "slick" && !m.slid) { m.slid = 1; m.r += c.prep ? 0.14 : 0.3; break; }
-            if (!c.hits.size && (m.k === "slash" || m.k === "thrust" || m.k === "bash" || m.k === "punch")) { ev(g, "miss", { c }); c.flow = 0; c.full = 0; if (c.ctrl === "human") favor(g, c, -0.8); }
+            if (!c.hits.size && (m.k === "slash" || m.k === "thrust" || m.k === "bash" || m.k === "punch")) { ev(g, "miss", { c }); if (g.cfg.aim) GL.Aim.missed(g, c, m); c.flow = 0; c.full = 0; if (c.ctrl === "human") favor(g, c, -0.8); }
             if (c.seq && c.seqI < c.seq.length - 1) { c.seqI++; const t = c.tgt; if (t && c.seq[c.seqI].n !== "spin") c.face = t.x >= c.x ? 1 : -1; begin(g, c, c.seq[c.seqI], true); } else { c.state = "idle"; c.mv = null; c.seq = null; c.sp = false; }
           }
           break;
@@ -404,7 +407,7 @@
           break;
         case "netted": c.netT -= dt; if (c.netT <= 0) { c.state = "idle"; ev(g, "free", { c }); } break;
       }
-      if (c.state !== "attack") c.y = 0; if (c.beast) GL.Wild.after(g, c); GL.Feats.after(g, c, dt);
+      if (c.state !== "attack") c.y = 0; if (c.beast) GL.Wild.after(g, c); GL.Feats.after(g, c, dt); if (g.cfg.aim) GL.Aim.stop(c);
       /* the blade has gone by and met nothing: the body follows it. An iron club shakes the ground anyway */
       if (c.state === "attack" && c.mv.sw === 1 && c.t >= c.mv.w + c.mv.a) { c.mv.sw = 2; if (!c.hits.size && !(c.mv.k in GL.Six.FLY) && c.mv.k !== "feat") { Bo.whiff(c, c.mv); if (s.cls === "crupellarius" && c.mv.hv) { ev(g, "thud", { c }); for (const o of E.foes(g, c)) if (Math.abs(o.x - c.x) < 170 && Math.abs(o.z - c.z) < 70 && o.state !== "floor" && o.state !== "dodge") { o.poise = Math.max(1, o.poise - 8); Bo.push(o, Math.sign(o.x - c.x) * 0.8); if (o.state === "idle") o.ux *= 0.2; } } } }
       Bo.tick(c, dt); Bo.feet(c, dt, wx(g, c, "slick")); c.moving = (c.state === "idle" || c.up) && Math.hypot(c.vx, c.vz) > 14 ? 1 : 0;
@@ -466,7 +469,7 @@
   }
   function end(g, w, time) { g.over = true; g.winner = w; g.byTime = !!time; ev(g, "end", { w }); }
 
-  E.kit = { ev, stagger, favor, furor, spend, resolve, begin, floor, alive };
+  E.kit = { ev, stagger, favor, furor, spend, resolve, begin, floor, alive, hurt, dodge: (g, c, want) => tryAct(g, c, "dodge", want) };
   /* run to the end without a screen */
   E.auto = (cfg) => {
     const g = E.create({ ...cfg, intro: 0 });

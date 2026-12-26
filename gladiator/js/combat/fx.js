@@ -65,7 +65,7 @@
   FX.petals = (x, z, n, w = 240) => { n = Math.round(n * lod()); for (let i = 0; i < n; i++) add({ k: "petal", x: x + rr(-w, w), z: rr(20, z + 60), h: rr(240, 420), vx: rr(-26, 26), vh: -rr(70, 130), life: 4, sz: rr(3.5, 7), c: ["#c3301f", "#a82317", "#f0d6c0", "#e0a83a"][(R() * 4) | 0], a: rr(0, 6) }); };
 
   /* where a blow of each kind travels, as seen from the one who strikes: angle (down is positive), length of the mark */
-  const SW = { slash: [0.85, 1], back: [-0.7, 1], over: [1.25, 1.2], hook: [0.6, 1], off: [0.7, 0.9], cross: [0.8, 1.2], spin: [0.05, 1.2], leap: [1.1, 1.2], slip: [-0.5, 1], chop: [1.05, 1.1], fell: [1.2, 1.3], reap: [0.4, 1.1], sweep: [0.05, 1.3], twist: [-0.3, 0.8], whip: [0.7, 1.1], whip2: [-0.6, 1], lash: [0.3, 1.1], lash2: [-0.4, 1], coil: [0.9, 1.1], scythe: [0.5, 1.2], carve: [0.3, 1], snip: [0.7, 1.2], ridecut: [1, 1.2], ridecut2: [-0.6, 1], vault: [1.2, 1.2] };
+  const SW = { cutmid: [0.12, 1.1], cutlow: [0.2, 1.1], slash: [0.85, 1], back: [-0.7, 1], over: [1.25, 1.2], hook: [0.6, 1], off: [0.7, 0.9], cross: [0.8, 1.2], spin: [0.05, 1.2], leap: [1.1, 1.2], slip: [-0.5, 1], chop: [1.05, 1.1], fell: [1.2, 1.3], reap: [0.4, 1.1], sweep: [0.05, 1.3], twist: [-0.3, 0.8], whip: [0.7, 1.1], whip2: [-0.6, 1], lash: [0.3, 1.1], lash2: [-0.4, 1], coil: [0.9, 1.1], scythe: [0.5, 1.2], carve: [0.3, 1], snip: [0.7, 1.2], ridecut: [1, 1.2], ridecut2: [-0.6, 1], vault: [1.2, 1.2] };
   FX.SW = SW;
   const TALL = { head: 152, torso: 112, arm: 118, legs: 46 };
   FX.height = (z) => TALL[z] || 108;

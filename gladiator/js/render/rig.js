@@ -44,6 +44,9 @@
     slash: [k({ hwx: -16, hwy: -154, aw: -2.5, lean: -0.1, hx: -6 }), k({ hwx: 42, hwy: -94, aw: 0.7, lean: 0.3, hx: 6, ffx: 30, hsx: 14 })],
     back: [k({ hwx: 26, hwy: -82, aw: 2.2, lean: 0.24, hx: 0 }), k({ hwx: 34, hwy: -140, aw: -0.7, lean: 0.12, hx: 6, ffx: 28 })],
     over: [k({ hwx: -14, hwy: -176, aw: -2.9, lean: -0.2, hx: -8, hsx: 34, hsy: -116 }), k({ hwx: 48, hwy: -82, aw: 0.95, lean: 0.5, hx: 10, hy: -72, ffx: 40, hsx: 8, hsy: -92 })],
+    /* the aimed duel: round and low, at the knees */
+    cutmid: [k({ hwx: -34, hwy: -116, aw: -3.05, lean: 0, hx: -9, hsx: 32, hsy: -106 }), k({ hwx: 50, hwy: -112, aw: 0.12, lean: 0.34, hx: 8, ffx: 34, hsx: 10 })],
+    cutlow: [k({ hwx: -30, hwy: -92, aw: -3.5, lean: 0.12, hx: -8, hy: -70, hsx: 30, hsy: -118 }), k({ hwx: 46, hwy: -58, aw: 0.28, lean: 0.62, hx: 9, hy: -60, ffx: 42, fbx: -34, hsx: 6, hsy: -112 })],
     hook: [k({ hwx: -22, hwy: -140, aw: -2.2, lean: -0.08, hx: -8 }), k({ hwx: 50, hwy: -120, aw: 0.55, lean: 0.36, hx: 8, ffx: 36, hsx: 10 })],
     off: [k({ hsx: -4, hsy: -150, as: -2.3, hwx: -8, hwy: -88 }), k({ hsx: 52, hsy: -98, as: 0.6, lean: 0.3, hx: 6, ffx: 30, hwx: -16 })],
     cross: [k({ hwx: -20, hwy: -156, aw: -2.6, hsx: 0, hsy: -158, as: -2.4, lean: -0.15 }), k({ hwx: 44, hwy: -88, aw: 0.8, hsx: 48, hsy: -92, as: 0.5, lean: 0.42, hx: 10, ffx: 38 })],
