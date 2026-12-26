@@ -2,24 +2,22 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
-## The aimed duel
+## The wild duel
 
-A practice fight that asks whether combat is more fun when you aim every blow yourself. It is kept apart: ordinary bouts, saves and the career do not use it.
+A practice fight that asks whether combat is more fun when the sword is in your hand. It is kept apart: ordinary bouts, saves and the career do not use it.
 
 ### Done
 
-- **Strikes** go high, middle or low, and are drawn back as far as you like. Pull on the sand and let go, use the mouse the same way, or hold J with W or S. The line can be changed until the moment you let go.
-- **The shield** covers the line it is held in. A big one half covers the line next to it. Getting there late is a parry. A kick opens any guard.
-- **Armor** comes off piece by piece, and is seen to be gone. What was under it can be hurt: a bad arm is slower, bad legs move less, a bare head rings.
-- **Three opponents.** The better ones watch for a favorite line, change their own late, and interrupt long swings.
-- **Eight lessons**, and one line of advice after every duel.
-- Reached from the title screen and from Fighters, Train, Sparring.
+- **It replaces the aimed duel**, which was tried by a person and found slow. There you chose a line and then watched a swing. Here nothing is an animation.
+- **The sword follows the right thumb.** The hand is on a spring, the blade lags behind the hand, and only the speed of the blade does harm. Heavier weapons swing slower and hit harder. Swinging tires the arm.
+- **The left thumb** walks, jumps and crouches. Both rings follow a thumb that runs out of room. Mouse and keys work too.
+- **Bodies are thrown about.** Blows knock people over, blades clash, shields split, armor flies off, and you can land on somebody.
+- **One after another.** Each opponent is better than the last, some health comes back in between, and the next try is one tap away. The best count is kept in the settings, not in the save.
 
 ### Known problems
 
-- Arrows, ropes, nets and horses are left out. Those classes duel as a murmillo.
-- A big shield is worth more than anything else here: a murmillo beats a secutor about three times in four.
-- The balance was measured with simple computer players, not with people. Not tried on a real iPad.
+- Bows, nets, ropes and horses are left out. Those classes duel as a murmillo. The essedarius has no javelins or chariot here.
+- Speed, weight and difficulty were set with simple computer players. Not tried on a real iPad.
 
 ### Next
 
