@@ -31,7 +31,7 @@ body.wyst :is(#top,#nav,#here,#side){display:none!important}
 .gv span{display:block;padding:4px 0;border-bottom:1px solid #0001}.chron p{margin:5px 0;padding-bottom:5px;border-bottom:1px solid #0001}.chron small{display:inline-block;min-width:130px;color:#7b2118;font-weight:700}
 .create.dead{align-self:center;margin:auto}.logo p{max-width:18em}
 .alone .fmid .crowd{display:none}
-.word:has(button:nth-child(7)) button{flex:1 0 66px;padding:5px 3px;font-size:14px}
+.word:has(button:nth-child(7)) button{flex:1 0 66px;padding:5px 3px;font-size:14px}@media (min-width:901px){.word:has(button:nth-child(7)){width:min(790px,calc(100vw - 410px))}.word:has(button:nth-child(8)) button{flex:1 1 58px;font-size:13px}}.wmo small.bad{color:#ff9a6a}
 .outs .so{color:inherit;background:none}
 @media (max-height:500px){.word button.sp{flex:0 1 74px}.word:has(.sp){flex-wrap:nowrap}.word:has(.sp) button{flex:1 1 40px;font-size:12px;padding:3px 1px}#wy{max-height:46vh;width:auto;margin-inline:auto}}
 @media (max-width:600px){#top .me>span:last-of-type{display:none}#top .day b{font-size:13px}.win .six{grid-template-columns:1fr}#mef{width:150px}.kg{gap:4px}.kg canvas{width:62px;height:80px}}
