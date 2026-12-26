@@ -2,26 +2,10 @@
 
 The working list for this game. Newest work first. Update it at the end of every round.
 
-## The wild duel
+## The duels are gone, and a neighbour has moved in
 
-A practice fight that asks whether combat is more fun when the sword is in your hand. It is kept apart: ordinary bouts, saves and the career do not use it.
-
-### Done
-
-- **It replaces the aimed duel**, which was tried by a person and found slow. There you chose a line and then watched a swing. Here nothing is an animation.
-- **The sword follows the right thumb.** The hand is on a spring, the blade lags behind the hand, and only the speed of the blade does harm. Heavier weapons swing slower and hit harder. Swinging tires the arm.
-- **The left thumb** walks, jumps and crouches. Both rings follow a thumb that runs out of room. Mouse and keys work too.
-- **Bodies are thrown about.** Blows knock people over, blades clash, shields split, armor flies off, and you can land on somebody.
-- **One after another.** Each opponent is better than the last, some health comes back in between, and the next try is one tap away. The best count is kept in the settings, not in the save.
-
-### Known problems
-
-- Bows, nets, ropes and horses are left out. Those classes duel as a murmillo. The essedarius has no javelins or chariot here.
-- Speed, weight and difficulty were set with simple computer players. Not tried on a real iPad.
-
-### Next
-
-1. Find out whether it is more fun. If it is, decide how much of it belongs in ordinary bouts.
+- **The aimed duel and the wild duel were taken out.** Both were tried by a person, and neither was fun. Ordinary bouts were never changed by them.
+- **Wyrmcrown** (`../wyrmcrown/`) loads this game's files for drawing, sound and duels. Two small doors were opened for it: `meta.words` in `combat/view.js` (what is said at the end of a duel) and `hose` in `render/figure.js` (long trousers). Both do nothing here. Raise the `?v=` stamp in both `index.html` files together; its tests check that.
 
 ## Animals
 

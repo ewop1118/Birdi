@@ -76,7 +76,7 @@
       furor: s.furor || 0, favor: 35 + (s.team === 0 ? g.cfg.warm || 0 : 0), bleedT: 0, bleedD: 0, cutT: 0, cutD: 0, netCd: 0, rip: 0, wounds: {}, lastMoves: [], walk: 0, moving: 0, idleT: 0, buf: null, bufT: 0,
       stats: { hits: 0, thrown: 0, parry: 0, block: 0, dealt: 0, taken: 0, crit: 0, dodge: 0, specials: 0, big: 0 }, ai: GL.AI.make(s, g), gift: 0, downT: 0, hab: {}, run: 0, slipT: 0, sly: 0, held: 0, sandCd: 0, wt: beast ? 1.5 : 1, low: 1, used: {}, stunN: 0, stunT: -9, safe: 0, lieT: -9, sig: beast || g.cfg.fists ? null : GL.signOf(s.f), sigCd: 7 + g.rnd() * 5,
     };
-    Bo.init(c); g.list.push(c); GL.Six.init(g, c); GL.Feats.init(g, c); if (g.cfg.brawl) GL.Brawl.init(g, c);
+    Bo.init(c); g.list.push(c); GL.Six.init(g, c); GL.Feats.init(g, c);
     return c;
   };
   const beastStats = (b) => {
@@ -353,7 +353,6 @@
     const k = ok[Math.floor(g.rnd() * ok.length)]; g.lastWish = k; g.wish = { k, t: 13, max: 13 }; ev(g, "wish", { k });
   }
   E.step = (g, dt, input) => {
-    if (g.cfg.brawl) return GL.Brawl.step(g, dt, input);
     if (g.stop > 0) { g.stop -= dt; return; }
     g.t += dt; GL.Six.world(g, dt); GL.Feats.world(g, dt);
     if (g.intro > 0) { g.intro -= dt; if (g.intro <= 0) ev(g, "begin", {}); return; }

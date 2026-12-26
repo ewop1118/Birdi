@@ -45,6 +45,19 @@ module.exports = [
     },
   },
   {
+    // Wyrmcrown (separate game in wyrmcrown/): plain <script> files sharing window.GL with Gladiator, and window.WY
+    files: ["wyrmcrown/js/**/*.js"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "script",
+      globals: { ...globals.browser, GL: "writable", WY: "writable", module: "readonly", globalThis: "readonly" },
+    },
+    rules: {
+      "no-unused-vars": ["error", { args: "none", caughtErrors: "none", ignoreRestSiblings: true }],
+      "no-empty": ["error", { allowEmptyCatch: true }],
+    },
+  },
+  {
     // Sovereign (medieval kingdom sandbox in kingdom/): ES modules, three.js vendored
     files: ["kingdom/**/*.js"],
     languageOptions: { ecmaVersion: 2023, sourceType: "module", globals: { ...globals.browser, ...globals.node } },
@@ -63,7 +76,7 @@ module.exports = [
     },
   },
   {
-    files: ["tools/**/*.js", "tests/**/*.js", "lucky-city/tests/**/*.js", "lucky-city/server/**/*.js", "eslint.config.js", "gladiator/tests/**/*.js"],
+    files: ["tools/**/*.js", "tests/**/*.js", "lucky-city/tests/**/*.js", "lucky-city/server/**/*.js", "eslint.config.js", "gladiator/tests/**/*.js", "wyrmcrown/tests/**/*.js"],
     languageOptions: { ecmaVersion: 2022, sourceType: "commonjs", globals: { ...globals.node } },
     rules: { "no-unused-vars": ["error", { args: "none", caughtErrors: "none", ignoreRestSiblings: true }] },
   },
