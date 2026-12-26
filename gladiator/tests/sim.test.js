@@ -101,6 +101,25 @@ function career(seed, days, cls, log) {
 const setup = (seed, cls = "murmillo") => { const G = GL.newGame({ seed, cls, origin: "dacia", name: "T" }); G.flags.oath = 1; G.phase = "free"; GL.addXp(G.me, 5000); GL.autoSkill(G.me); G.me.gear = { ...G.me.gear, ...GL.gearFor(cls, G.me.lvl) }; return G; };
 if (!process.argv.includes("--career")) {
 const pair = (o = {}, a = {}, b = {}) => GL.Engine.create({ fighters: [{ f: GL.makeFighter({ lvl: 8, ...a }), team: 0, ctrl: "human" }, { f: GL.makeFighter({ lvl: 8, ...b }), team: 1, ctrl: "x" }], seed: 5, intro: 0, ...o });
+/* ---- the aimed duel ---- */
+const duel = (skill, seed, plan, foe = "thraex") => { const mk = (k) => { const f = GL.makeFighter({ cls: k, lvl: 1, origin: "dacia", f: 0, traits: [], w: 0, l: 0 }); f.lvl = 8; GL.ATTR_IDS.forEach((q, i) => { f.attr[q] = 14 + GL.LEAN[k][i] * 2; }); f.gear = GL.fullKit(k, 1); return f; }, g = GL.Engine.create({ fighters: [{ f: mk("murmillo"), team: 0, ctrl: plan ? "human" : "ai" }, { f: mk(foe), team: 1 }], aim: { skill }, limit: 120, seed }); let i = 0; while (!g.over && i++ < 9000) { const [h, o] = g.list; GL.Engine.step(g, 1 / 60, plan ? plan(h, o, Math.abs(o.x - h.x)) : null); g.ev.length = 0; assert(Number.isFinite(h.hp + o.hp + h.x + o.x + h.stam + o.stam), "bad number in a duel"); } assert(g.over, "a duel that never ends"); return g; };
+test("aimed duel: a blow goes where it was aimed, the shield only covers its own line, and armor comes off", () => {
+  const set = (gl, block) => { const g = duel(0, 3); void g; const q = GL.Engine.create({ fighters: [0, 1].map((t) => { const f = GL.makeFighter({ cls: "thraex", lvl: 1, origin: "dacia", f: 0, traits: [], w: 0, l: 0 }); f.gear = GL.fullKit("thraex", 1); return { f, team: t, ctrl: t ? "ai" : "human" }; }), aim: { skill: 0 }, seed: 5 }), [a, d] = q.list; d.guard = block; d.gl = gl; d.glT = 1; d.guardT = 9; a.x = d.x - 70; a.face = 1; d.face = -1; return [q, a, d]; };
+  const blow = (line, pow = 0.6) => ({ n: "over", k: "slash", line, pow, d: GL.Aim.worth(pow), p: 20 });
+  for (const [line, z] of [[0, "head"], [1, "torso"], [2, "legs"]]) { const [g, a, d] = set(0, 0); GL.Aim.resolve(g, a, d, blow(line)); assert.equal(g.ev.find((e) => e.n === "hit").zone, z); }
+  { const [g, a, d] = set(2, 1); GL.Aim.resolve(g, a, d, blow(2)); assert(g.ev.some((e) => e.n === "block"), "the shield was there"); } { const [g, a, d] = set(2, 1); GL.Aim.resolve(g, a, d, blow(0)); assert(g.ev.some((e) => e.n === "hit"), "the shield was elsewhere"); }
+  { const [g, a, d] = set(1, 1); d.guardT = 0.05; GL.Aim.resolve(g, a, d, blow(1)); assert(g.ev.some((e) => e.n === "parry") && a.state === "stagger"); }
+  { const [g, a, d] = set(0, 0); let i = 0; while (d.plates.head > 0 && i++ < 9) { d.state = "idle"; d.hp = d.st.maxHp; GL.Aim.resolve(g, a, d, blow(0)); } assert(i > 0 && i < 7 && g.ev.some((e) => e.n === "strip" && e.zone === "head")); }
+});
+test("aimed duel: letting go keeps the line, and changing it late is a lie", () => {
+  for (const line of [0, 1, 2]) { const g = duel(0, 1, (h) => ({ line: h.dr || !h.aimed.all.some(Boolean) ? line : 1, draw: !(h.dr && h.dr.pow > 0.5) && !h.aimed.all.some(Boolean), pow: 1 })); assert(g.list[0].aimed.all[line] >= 1); }
+  let t = 0; const q = duel(0, 2, (h) => { t++; return t < 40 ? { line: 0, draw: 1, pow: 1 } : t < 50 ? { line: 2, draw: 1, pow: 1 } : { line: 1 }; }); assert.deepEqual(q.list[0].aimed.all, [0, 0, 1]);
+});
+test("aimed duel: every class ends it, and one key again and again does not win", () => {
+  GL.Aim.CLASSES.forEach((k, i) => { for (const s of [0.12, 0.92]) duel(s, 20 + i, null, k); });
+  let w = 0; for (let i = 0; i < 16; i++) w += duel(0.5, 50 + i, (h, o, gap) => ({ mx: gap > h.st.reach ? Math.sign(o.x - h.x) : 0, line: 1, flick: h.state === "idle" ? { line: 1, pow: 0.1 } : null })).winner === 0 ? 1 : 0; assert(w <= 4, "mashing wins " + w + " of 16");
+});
+
 test("knockdowns: tapping gets you up sooner, a dodge rolls clear, nobody is felled twice in a row", () => {
   setup(3); const up = (tap) => { const g = pair(), h = g.list[0]; h.state = "floor"; h.t = 0; h.dur = 1.15; h.lieT = 0; let n = 0; while (h.state === "floor" && n++ < 200) GL.Engine.step(g, 1 / 60, tap && n % 8 === 0 ? { mx: 0, mz: 0, press: tap } : { mx: 0, mz: 0 }); return [n / 60, h.state, h.safe]; };
   const slow = up(), fast = up("light"), roll = up("dodge"); assert(slow[0] > 1.1 && slow[0] < 1.2, "slow " + slow); assert(fast[0] < 0.75, "fast " + fast); assert(fast[2] > 0, "no protection on rising"); assert.strictEqual(roll[1], "dodge"); assert(roll[0] < 0.5);
