@@ -112,7 +112,7 @@
     bed.b.frequency.setTargetAtTime(f, ac.currentTime, 0.5); bed.b.Q.value = q; bed.g.gain.setTargetAtTime(v, ac.currentTime, 0.6); soon = ac.currentTime + 0.8; const b = A.stands.bed(); if (b && !folk) { const s = ac.createBufferSource(); folk = ac.createGain(); folk.gain.value = 0; s.buffer = b; s.loop = true; s.playbackRate.value = 1.04; s.connect(folk); folk.connect(amb); s.start(); } if (folk) folk.gain.setTargetAtTime(people, ac.currentTime, 0.7);
   };
   /* another game on the same page brings its own sounds and places: add((k) => ({ fx, bits, places })) with the same tools as here */
-  A.add = (f) => { const o = f({ tone, hiss, far, wind, clip, r, FX }); Object.assign(FX, o.fx); Object.assign(BIT, o.bits); Object.assign(PLACE, o.places); A.places = Object.keys(PLACE); };
+  A.add = (f) => { const o = f({ tone, hiss, far, wind, clip, r, FX }); Object.assign(FX, o.fx); Object.assign(BIT, o.bits); Object.assign(PLACE, o.places); Object.assign(SCORE, o.scores); A.places = Object.keys(PLACE); };
   function world() {
     if (!ac || ac.state !== "running" || (GL.set.amb ?? 0.6) <= 0 || !bed || document.hidden) return; const P = PLACE[where], [, , v, sw] = P.bed, t = ac.currentTime; if (v) bed.g.gain.setTargetAtTime(v * (1 + Math.sin(t * 0.5) * sw), t, 0.5);
     if (t < soon) return; if (town) for (const k in town) if (Math.random() < town[k] * 0.16) { try { BIT[k](); } catch { /* audio is optional */ } break; } for (const k in P.bits) if (Math.random() < P.bits[k] * 0.26) { try { BIT[k](); } catch { /* audio is optional */ } if (k !== "fire") break; }
@@ -133,9 +133,17 @@
     if (k === "triumph") { if (f) { brass(f, len * sl * 0.9, 0.055, at); if (turn % 2) brass(f * 1.5, len * sl * 0.9, 0.026, at); } if (n % 4 === 0) boom(0.4, at); if (n % 4 === 2 || n % 16 === 15) boom(0.2, at); if (n % 2) hiss(5600, 1.4, 0.03, 0.05, { out: mus, at }); if (n % 4 === 2) pluck(root * 2 * Math.pow(2, M[(n >> 2) % 5] / 12), 0.07, at); }
     if (k === "defeat") { if (f) flute(f * 2, 0.07, at, len * sl); if (n % 16 === 0) boom(0.34, at); if (n % 16 === 1) boom(0.18, at); if (n % 8 === 4 && turn % 2) pluck(root * Math.pow(2, M[(n >> 2) % 5] / 12), 0.09, at); }
   }
+  /* whole tunes for another game: { root, s: seconds a step, mode, tune: steps, 0 to hold, lead, bass, drum: beats of the bar that are struck }. A tune is played twice, and then the players have a drink */
+  const SCORE = {}; const score = (o, at, sl) => {
+    const L = o.tune.length, n = bar % L, turn = Math.floor(bar / L) % 4, f = (d, q = 1) => o.root * q * Math.pow(2, (o.mode[(d - 1) % 7] + 12 * Math.floor((d - 1) / 7)) / 12), d = o.tune[n]; let len = 1; while (len < 8 && !o.tune[(n + len) % L]) len++;
+    if (d && turn < 2) { if (o.lead === "flute" || (o.lead === "both" && turn)) flute(f(d, 2), 0.055, at, len * sl * 0.92); else if (o.lead === "voice") { for (const [q, v] of [[1, 0.05], [1.5, 0.018], [2, 0.012]]) tone(f(d) * q, len * sl * 1.05, v, "triangle", { out: mus, at, a: 0.12 }); } else pluck(f(d, 2), 0.1, at); }
+    if (o.bass && n % o.bar === 0 && turn < 3) pluck(f(o.bass[(n / o.bar) % o.bass.length], 0.5), 0.12, at); if (o.bass && turn > 0 && turn < 3 && n % o.bar === o.bar / 2) pluck(f(o.bass[Math.floor(n / o.bar) % o.bass.length] + 4, 0.5), 0.07, at); if (o.drum && turn === 1 && o.drum.includes(n % o.bar)) boom(n % o.bar ? 0.09 : 0.18, at);
+    if (n % (o.bar * 4) === 0 && turn < 3) { tone(o.root / 2, sl * o.bar * 3.6, 0.07, "triangle", { out: mus, a: 0.9, at }); tone(o.root * 0.75, sl * o.bar * 3.6, 0.035, "sine", { out: mus, a: 1.2, at }); }
+  };
   function tick() {
     if (!ac || ac.state !== "running" || GL.set.music <= 0) return; if (next < ac.currentTime) next = ac.currentTime + 0.1;
     while (next < ac.currentTime + 0.5) {
+      if (SCORE[mood]) { score(SCORE[mood], next, SCORE[mood].s); bar++; next += SCORE[mood].s; continue; }
       const k = TUNE[mood] ? mood : "calm", fight = k === "fight", [root, s0] = TUNE[k], M = MODES[k], sl = fight ? s0 * (1 - heat * 0.16) : s0, b = bar % 16, step = (n) => { deg = Math.max(0, Math.min(9, deg + Math.round(r(-n, n)))); return root * Math.pow(2, M[deg] / 12); };
       /* a phrase of eight notes that is repeated, then bent, so there is something to remember */
       if (bar % 64 === 0) motif = Array.from({ length: 8 }, () => (Math.random() < 0.7 ? step(2.4) : 0));

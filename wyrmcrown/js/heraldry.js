@@ -10,8 +10,9 @@
     tree: "M-1.4 10 L-1.4 4 Q-9 5 -8 -1 Q-11 -5 -5 -7 Q-3 -12 2 -9.4 Q8 -10 8 -4 Q11 1 5 3.6 L1.4 4 L1.4 10 Z",
     crown: "M-9 7 L-10 -5 L-5 0 L0 -8 L5 0 L10 -5 L9 7 Z", skull: "M-7 -3 Q-7 -10 0 -10 Q7 -10 7 -3 Q7 1 4 3 L4 8 L-4 8 L-4 3 Q-7 1 -7 -3 Z M-4.6 -3 L-1.4 -3 L-1.4 0.6 L-4.6 0.6 Z M4.6 -3 L1.4 -3 L1.4 0.6 L4.6 0.6 Z",
     wolf: "M-9 -9 L-5 -4 Q0 -7 5 -4 L9 -9 L8 1 L3 5 L1.6 9 L-1.6 9 L-3 5 L-8 1 Z M-5 -1 L-2 1 L-5 1.4 Z M5 -1 L2 1 L5 1.4 Z", plough: "M-10 4 L-2 0 L4 -8 L6 -7 L2 1 L10 2 L9 5 L0 4 L-4 9 L-7 9 L-4 4 Z",
+    boar: "M-10 3 Q-11 -3 -6 -5 L-5 -8 L-2 -5.6 Q4 -8 9 -3 L10 -5 L10.4 -2 Q10 2 8 3 L8 8 L5.6 8 L5 4 L-1 4 L-1.6 8 L-4 8 L-4.4 3.6 L-7 3 L-8 5.4 L-9 3.4 Z",
   }, made = {};
-  WY.ARMS = Object.keys(A);
+  WY.ARMS = Object.keys(A).filter((k) => k !== "boar");
   WY.arms = (c, id, x, y, r, col) => { const p = made[id] || (made[id] = new Path2D(A[id] || A.sword)); c.save(); c.translate(x, y); c.scale(r / 10, r / 10); c.fillStyle = col; c.fill(p, "evenodd"); c.restore(); };
   /* a banner that moves: x, y is the top of the pole's cloth */
   WY.banner = (c, x, y, w, h, a, b, emb, t = 0, hang = 1) => { c.save(); c.translate(x, y); if (hang) { const s = Math.sin(t * 1.3 + x) * w * 0.05; c.fillStyle = "rgba(10,6,4,.35)"; c.fillRect(-w / 2 + 6, 6, w, h); c.beginPath(); c.moveTo(-w / 2, 0); c.lineTo(w / 2, 0); c.quadraticCurveTo(w / 2 + s, h * 0.5, w / 2 + s, h * 0.86); c.lineTo(s, h); c.lineTo(-w / 2 + s, h * 0.86); c.quadraticCurveTo(-w / 2 + s, h * 0.5, -w / 2, 0); c.fillStyle = a; c.fill(); c.strokeStyle = b; c.lineWidth = w * 0.05; c.stroke(); const g = c.createLinearGradient(-w / 2, 0, w / 2, 0); g.addColorStop(0, "rgba(0,0,0,.3)"); g.addColorStop(0.35, "rgba(255,255,255,.1)"); g.addColorStop(0.7, "rgba(0,0,0,.22)"); g.addColorStop(1, "rgba(255,255,255,.05)"); c.fillStyle = g; c.fill(); WY.arms(c, emb, s * 0.6, h * 0.42, w * 0.33, b); }
