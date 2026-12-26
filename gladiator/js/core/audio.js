@@ -111,6 +111,8 @@
     if (!bed) { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; b.type = "bandpass"; g.gain.value = 0; s.connect(b); b.connect(g); g.connect(amb); s.start(); bed = { b, g }; }
     bed.b.frequency.setTargetAtTime(f, ac.currentTime, 0.5); bed.b.Q.value = q; bed.g.gain.setTargetAtTime(v, ac.currentTime, 0.6); soon = ac.currentTime + 0.8; const b = A.stands.bed(); if (b && !folk) { const s = ac.createBufferSource(); folk = ac.createGain(); folk.gain.value = 0; s.buffer = b; s.loop = true; s.playbackRate.value = 1.04; s.connect(folk); folk.connect(amb); s.start(); } if (folk) folk.gain.setTargetAtTime(people, ac.currentTime, 0.7);
   };
+  /* another game on the same page brings its own sounds and places: add((k) => ({ fx, bits, places })) with the same tools as here */
+  A.add = (f) => { const o = f({ tone, hiss, far, wind, clip, r, FX }); Object.assign(FX, o.fx); Object.assign(BIT, o.bits); Object.assign(PLACE, o.places); A.places = Object.keys(PLACE); };
   function world() {
     if (!ac || ac.state !== "running" || (GL.set.amb ?? 0.6) <= 0 || !bed || document.hidden) return; const P = PLACE[where], [, , v, sw] = P.bed, t = ac.currentTime; if (v) bed.g.gain.setTargetAtTime(v * (1 + Math.sin(t * 0.5) * sw), t, 0.5);
     if (t < soon) return; if (town) for (const k in town) if (Math.random() < town[k] * 0.16) { try { BIT[k](); } catch { /* audio is optional */ } break; } for (const k in P.bits) if (Math.random() < P.bits[k] * 0.26) { try { BIT[k](); } catch { /* audio is optional */ } if (k !== "fire") break; }
