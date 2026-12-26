@@ -27,7 +27,6 @@ All scripts share one global, `GL`. `index.html` loads them in this order.
 - `js/data/`: gear, skills, cities, people, story scenes and events
 - `js/data/marks.js`: the signature moves of the famous fighters and of your rival, and the bonuses for fighting well
 - `js/combat/`: fighter numbers, AI, the fight engine, fighting styles (`arts.js`), `body.js`, which gives fighters weight and each class its way of fighting, `arena.js` and `setting.js`, which paint the ten arenas, `view.js`, which draws the fight, and `fx.js`, which draws blood, dust, sparks and marks on the sand (the number on screen is capped)
-- `js/combat/brawl.js`, `js/combat/brawlview.js`, `js/ui/duel.js`: the wild duel, a practice fight apart from everything else. The sword is a weight on a spring that follows the thumb, and only its speed does harm. The rules, the screen with its own loop and controls, and the way in. The engine hands over to it when `cfg.brawl` is set; no other bout uses it
 - `js/sim/`: the game state, matchmaking and pay, schools, the daily tick, things you can do in a day, and `life.js`: next steps, visitors, chatter
 - `js/sim/season.js`: the school league, yard ranks and quarrels, town days, hidden places and the lifelong rival
 - `js/data/voices.js`, `js/data/nooks.js`, `js/data/hearth.js`, `js/data/yard.js`: what everybody says. A voice for each of the 24 traits, 41 corners to look into, the wall, the dog, evenings by the fire, the song, the shelf and the trainers

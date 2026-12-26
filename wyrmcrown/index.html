@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Wyrmcrown</title>
+<meta name="description" content="A dragon burns your village. Take up a sword, take a castle, take a crown, and live with what you did to get it.">
+<meta name="theme-color" content="#1b100a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wyrmcrown">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-180.png" type="image/png">
+<!-- the drawing, the sound and the fighting are Gladiator's own files, so one stamp covers both games -->
+<link rel="stylesheet" href="../gladiator/css/style.css?v=20270420">
+<link rel="stylesheet" href="css/style.css?v=20270420">
+</head>
+<body data-mode="title">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="shade"></div>
+<div id="folk"></div>
+<div id="here"></div>
+<header id="top"></header>
+<aside id="side"></aside>
+<main id="panel"></main>
+<footer id="nav"></footer>
+<div id="title"></div>
+<div id="talk" role="region" aria-label="Conversation"></div>
+<canvas id="fight" aria-label="The fight"></canvas>
+<div id="fhud"></div>
+<div id="modals"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="curtain" aria-hidden="true"><div></div></div>
+<noscript>This game needs JavaScript.</noscript>
+<script src="../gladiator/js/core/util.js?v=20270420"></script>
+<script src="../gladiator/js/data/gear.js?v=20270420"></script>
+<script src="../gladiator/js/data/arms.js?v=20270420"></script>
+<script src="../gladiator/js/data/skills.js?v=20270420"></script>
+<script src="../gladiator/js/data/arts.js?v=20270420"></script>
+<script src="../gladiator/js/data/marks.js?v=20270420"></script>
+<script src="../gladiator/js/data/six.js?v=20270420"></script>
+<script src="../gladiator/js/data/feats.js?v=20270420"></script>
+<script src="../gladiator/js/data/world.js?v=20270420"></script>
+<script src="../gladiator/js/data/people.js?v=20270420"></script>
+<script src="../gladiator/js/data/style.js?v=20270420"></script>
+<script src="../gladiator/js/data/voices.js?v=20270420"></script>
+<script src="../gladiator/js/combat/stats.js?v=20270420"></script>
+<script src="../gladiator/js/combat/ai.js?v=20270420"></script>
+<script src="../gladiator/js/combat/body.js?v=20270420"></script>
+<script src="../gladiator/js/combat/wild.js?v=20270420"></script>
+<script src="../gladiator/js/combat/engine.js?v=20270420"></script>
+<script src="../gladiator/js/combat/six.js?v=20270420"></script>
+<script src="../gladiator/js/combat/feats.js?v=20270420"></script>
+<script src="../gladiator/js/sim/fighters.js?v=20270420"></script>
+<script src="../gladiator/js/sim/style.js?v=20270420"></script>
+<script src="js/shim.js?v=20270420"></script>
+<script src="../gladiator/js/render/rig.js?v=20270420"></script>
+<script src="../gladiator/js/render/dress.js?v=20270420"></script>
+<script src="../gladiator/js/render/scars.js?v=20270420"></script>
+<script src="../gladiator/js/render/relief.js?v=20270420"></script>
+<script src="../gladiator/js/render/anatomy.js?v=20270420"></script>
+<script src="../gladiator/js/render/hair.js?v=20270420"></script>
+<script src="../gladiator/js/render/gore.js?v=20270420"></script>
+<script src="../gladiator/js/render/wear.js?v=20270420"></script>
+<script src="../gladiator/js/render/armory.js?v=20270420"></script>
+<script src="../gladiator/js/render/armor.js?v=20270420"></script>
+<script src="../gladiator/js/render/helms.js?v=20270420"></script>
+<script src="../gladiator/js/render/arsenal.js?v=20270420"></script>
+<script src="../gladiator/js/render/six.js?v=20270420"></script>
+<script src="../gladiator/js/render/steed.js?v=20270420"></script>
+<script src="../gladiator/js/render/fauna.js?v=20270420"></script>
+<script src="../gladiator/js/render/figure.js?v=20270420"></script>
+<script src="../gladiator/js/render/paint.js?v=20270420"></script>
+<script src="../gladiator/js/render/scenes.js?v=20270420"></script>
+<script src="../gladiator/js/render/places.js?v=20270420"></script>
+<script src="../gladiator/js/render/feel.js?v=20270420"></script>
+<script src="../gladiator/js/render/mien.js?v=20270420"></script>
+<script src="../gladiator/js/render/portrait.js?v=20270420"></script>
+<script src="../gladiator/js/render/bust.js?v=20270420"></script>
+<script src="../gladiator/js/render/folk.js?v=20270420"></script>
+<script src="../gladiator/js/render/air.js?v=20270420"></script>
+<script src="../gladiator/js/render/habits.js?v=20270420"></script>
+<script src="../gladiator/js/render/wildart.js?v=20270420"></script>
+<script src="../gladiator/js/core/crowd.js?v=20270420"></script>
+<script src="../gladiator/js/core/audio.js?v=20270420"></script>
+<script src="../gladiator/js/combat/setting.js?v=20270420"></script>
+<script src="../gladiator/js/combat/arena.js?v=20270420"></script>
+<script src="../gladiator/js/combat/fx.js?v=20270420"></script>
+<script src="../gladiator/js/combat/chat.js?v=20270420"></script>
+<script src="../gladiator/js/combat/sixview.js?v=20270420"></script>
+<script src="../gladiator/js/combat/featview.js?v=20270420"></script>
+<script src="../gladiator/js/combat/wildview.js?v=20270420"></script>
+<script src="../gladiator/js/combat/view.js?v=20270420"></script>
+<script src="../gladiator/js/ui/core.js?v=20270420"></script>
+<script src="js/heraldry.js?v=20270420"></script>
+<script src="js/gear.js?v=20270420"></script>
+<script src="js/dragon.js?v=20270420"></script>
+<script src="js/battle.js?v=20270420"></script>
+<script src="js/battleview.js?v=20270420"></script>
+<script src="js/ride.js?v=20270420"></script>
+<script src="js/lore.js?v=20270420"></script>
+<script src="js/world.js?v=20270420"></script>
+<script src="js/story.js?v=20270420"></script>
+<script src="js/court.js?v=20270420"></script>
+<script src="js/paint.js?v=20270420"></script>
+<script src="js/ui.js?v=20270420"></script>
+<script>WY.boot();</script>
+</body>
+</html>
