@@ -58,7 +58,7 @@
       const b = near ? B.wing : B.wing + 2; CUR[b] = F.frame(at, sub(e, at), ax); CUR[b + 1] = F.frame(e, sub(w, e), ax); const a0 = CUR[b], a1 = CUR[b + 1]; const bl = norm(add([a0[3], a0[4], a0[5]], [a1[3], a1[4], a1[5]])); void bl; }
     /* bones into numbers: three rows each, and one more that does nothing */
     const M = new Float32Array((B.n + 1) * 12); for (let i = 0; i < B.n; i++) { const c = CUR[i], r = R[i], o = i * 12; for (let a = 0; a < 3; a++) { const m0 = c[a] * r[0] + c[3 + a] * r[3] + c[6 + a] * r[6], m1 = c[a] * r[1] + c[3 + a] * r[4] + c[6 + a] * r[7], m2 = c[a] * r[2] + c[3 + a] * r[5] + c[6 + a] * r[8]; M[o + a * 4] = m0; M[o + a * 4 + 1] = m1; M[o + a * 4 + 2] = m2; M[o + a * 4 + 3] = c[9 + a] - m0 * r[9] - m1 * r[10] - m2 * r[11]; } } const o = B.n * 12; M[o] = M[o + 5] = M[o + 10] = 1; if (mem) mem.t0 = T;
-    const sn = sk.X(96); return { M, wings, feet, CUR, mouth: put(HF, [(sn + 4) * hz, -14 * hz, 0]), dir: fwd, throat: neck.map((q) => q), head: HD, neck: neck[4], back: add(TR[3], up0, 52 * th), chest: go(B.chest, [140 * bx, H - 10, 0]), belly: TR[2], tip: tail[0], go };
+    const sn = sk.X(96), op = clamp((jw - 0.15) * 2.4, 0, 1), dn = jw * 0.36 * op; /* open wide, what comes out comes from between the jaws and not from the nose */ return { M, wings, feet, CUR, mouth: put(HF, [lerp(sn + 4, sn * 0.62, op) * hz, (-14 - op * sn * 0.62 * S(jw * 0.5)) * hz, 0]), dir: add([fwd[0] * C(dn), fwd[1] * C(dn), fwd[2] * C(dn)], HU, -S(dn)), throat: neck.map((q) => q), head: HD, neck: neck[4], back: add(TR[3], up0, 52 * th), chest: go(B.chest, [140 * bx, H - 10, 0]), belly: TR[2], tip: tail[0], go };
   };
 
   /* ---- the skin of the wings, made new every moment. Same numbers for each corner as the rest of the body has ---- */
