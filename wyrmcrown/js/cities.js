@@ -2,7 +2,7 @@
    A city is painted once and kept. dmg from 0 to 1 is how much of it you have knocked down. */
 (function (GL, WY) {
   "use strict";
-  const P = GL.P, Rig = GL.Rig, sh = Rig.sh, mix = Rig.mixc, r = (a, b) => P.r(a, b), PI = Math.PI, lerp = GL.U.lerp, clamp = GL.U.clamp, S = Math.sin, V = WY.View, City = (WY.City = {}), Land = (WY.Land = {});
+  const P = GL.P, Rig = GL.Rig, sh = Rig.sh, mix = Rig.mixc, r = (a, b) => P.r(a, b), PI = Math.PI, lerp = GL.U.lerp, clamp = GL.U.clamp, S = Math.sin, V = WY.View, City = (WY.City = {}), Land = (WY.Land = WY.Land || {});
   /* top: what a tower wears. house: walls of a house, roofs: what is on it. glow: what is behind the windows */
   const ST = (City.STYLE = {
     ald: { stone: "#8f887a", roof: "#4c4a5e", top: "cone", house: ["#cdb88e", "#b9a27c", "#d8c9a4"], roofs: ["#7a4a34", "#6a3f30", "#8a5a3c", "#5a4a4a"], glow: "#ffcf7a", keep: "royal", th: 1, wh: 1 },

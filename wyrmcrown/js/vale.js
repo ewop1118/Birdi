@@ -141,7 +141,7 @@
     harrow: (c) => Na.put(c, [["flowers", 860, 584], ["flowers", 930, 588], ["flowers", 1630, 584], ["flowers", 1700, 588], ["barrel", 420, 586], ["trough", 520, 590], ["hay", 340, 584]]),
     quay: (c) => Na.put(c, [["anchor", 520, 588], ["nets", 1500, 594], ["nets", 1660, 598], ["cooper", 1010, 590], ["barrel", 1060, 592], ["crate", 1096, 594], ["crate", 1130, 596], ["barrel", 420, 590], ["basket", 640, 594], ["pots", 690, 592]])
   };
-  Vale.kit = { house, tree, bush, fence, sack, well, wagon, stall, stack, doorway, pane, thatch, tiles, shade, line, poly, jit };
+  Vale.free = (f) => { const keep = A, B = (A = { win: [], smoke: [], fire: [], flags: [] }); try { f(B); } finally { A = keep; } return B; }; Vale.kit = { house, tree, bush, fence, sack, well, wagon, stall, stack, doorway, pane, thatch, tiles, shade, line, poly, jit };
   /* every small house on every horizon is a house now: same carpenter, further away */
   V.hut = (c, x, y, s, i = 0) => { c.save(); c.translate(x, y); c.scale(s * 0.62, s * 0.62); const keep = A; A = { win: [], smoke: [], fire: [], flags: [] }; house(c, 0, 0, 190, { h: 92, rh: 104, seed: i, chim: i % 3 === 0 ? 0.74 : undefined, wall: ["#d2be96", "#c8b088", "#dccaa2"][i % 3], col: ["#a9894c", "#98793e", "#b0904e"][i % 3], door: i % 2 ? 0.2 : -0.2, win: [i % 2 ? -0.22 : 0.24] }); A = keep; c.restore(); };
   /* ---- what each picture left behind for the live parts ---- */
