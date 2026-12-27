@@ -9,6 +9,7 @@
   const brazier = (c, x, y, s = 1) => { shade(c, x, y + 2, 34 * s, 7 * s); for (const q of [-1, 0, 1]) line(c, [[x + q * 22 * s, y], [x + q * 8 * s, y - 62 * s]], "#1c1816", 4 * s); poly(c, [[x - 28 * s, y - 78 * s], [x + 28 * s, y - 78 * s], [x + 18 * s, y - 52 * s], [x - 18 * s, y - 52 * s]], "#2a2420"); for (let i = 0; i < 5; i++) line(c, [[x + (i - 2) * 12 * s, y - 80 * s], [x + (i - 2) * 9 * s, y - 52 * s]], "#120e0c", 2 * s); blaze(c, x, y - 74 * s, 44 * s, 58 * s); }, spatter = (c, x, y, w, n, a = 0.5) => { for (let i = 0; i < n; i++) { const d = P.rnd() ** 2 * w, t = r(0, 7); ell(c, x + C(t) * d, y + S(t) * d * 0.5, r(1, 7), r(1, 5), `rgba(${r(70, 110) | 0},12,8,${r(0.2, a).toFixed(2)})`); } };
   const crow = (c, x, y, s, f = 1) => { c.save(); c.translate(x, y); c.scale(s * f, s); ell(c, 0, 0, 13, 7, "#0e0c0e", 0.3); ell(c, -11, -6, 5, 5, "#0e0c0e"); poly(c, [[-15, -7], [-24, -4], [-15, -3]], "#1c1a1a"); poly(c, [[8, 2], [26, 12], [10, 8]], "#0e0c0e"); line(c, [[0, 6], [1, 14]], "#0e0c0e", 1.6); c.restore(); }, skull = (c, x, y, s) => { ell(c, x, y, 9 * s, 9 * s, "#c8bca0"); c.fillStyle = "#b8ab90"; c.fillRect(x - 5 * s, y + 5 * s, 10 * s, 7 * s); ell(c, x - 3.4 * s, y + s, 2.6 * s, 3 * s, "#1a1210"); ell(c, x + 3.6 * s, y + s, 2.6 * s, 3 * s, "#1a1210"); };
 
+  WY.Dress = { poly, line, ell, shade, chain, blaze, brazier, spatter, crow, skull };
   const D = {
     /* a pit where people are paid to be hit: the gate that he comes out of, the hooks, the score */
     "w-pit": (c) => {
@@ -74,5 +75,5 @@
       for (const [x, a, b] of [[208, "#6a1f24", "#c9a24a"], [1118, "#2a4a6e", "#e0b24a"]]) { line(c, [[x, 60], [x, 78]], "#3a2616", 3); poly(c, [[x - 26, 78], [x + 26, 78], [x + 25, 190], [x, 166], [x - 25, 190]], P.lin(c, x - 26, 0, x + 26, 0, [sh(a, 0.12), a, sh(a, -0.24)])); c.fillStyle = b; c.fillRect(x - 26, 90, 52, 6); ell(c, x, 126, 13, 13, b); }
     },
   };
-  for (const id in D) { const base = Sc[id]; if (base) Sc[id] = (c) => { const m = base(c); try { WY.Vale.free(() => { c.save(); D[id](c); c.restore(); }); } catch (e) { WY.dressErr = id + ": " + e.message; } return m; }; } WY.Dressed = Object.keys(D);
+  WY.Dress.on = (D) => { for (const id in D) { const base = Sc[id]; if (base) Sc[id] = (c) => { const m = base(c); try { WY.Vale.free(() => { c.save(); D[id](c); c.restore(); }); } catch (e) { WY.dressErr = id + ": " + e.message; } return m; }; } }; WY.Dress.on(D);
 })(globalThis.GL, globalThis.WY);
