@@ -2,13 +2,16 @@
 
 A medieval story game in the look of Gladiator. You begin with nothing, or nearly, and somebody has to sit in the chair.
 
-- **Three beginnings**: a farmhand, a hired sword, a king's bastard. Each has its own opening, and all of them meet at Ravenhall.
+- **Three beginnings**: a farmhand, a hired sword, a king's bastard. Each has its own opening, then four days in Thornwick in three chapters, with a home to lose.
 - **A summer before the castle.** You walk about in a vale of nine places, work, trade, learn, and get to know two dozen people who have days and opinions of their own. Eighty days of quarrels between two houses lead, by several roads, to Ravenhall. You can also leave the ring on the table, and live another life.
+- **Six ways of fighting**: knight, berserker, archer, rogue, spearman, man-at-arms. Six trainers teach them, you can change, and you keep what you learned in each.
+- **A journal** says what each task is, why, where, and what came of it, and pins it on the map.
 - **Three keys.** The crown lies in a box with three locks. Between being a lord and being a king there are years, a dying king, and people who hold the other two keys and remember what you did that summer.
 - **Decisions that come back.** People come to your door with small and terrible things. Some answers return years later, with a gift or with a knife.
 - **Duels** use Gladiator's own fighting. **Sieges, field battles and dragon hunts** are new: you fight among your men and shout orders at the same time.
 - **Five kingdoms and six dragons.** Some crowns own several, one owns none and sells great bows instead. Learn a dragon's legend and you learn how to hurt it. Raise your own from an egg, and ride it. It has five ages, a temper, a history, and a yard to live in.
 - **A town that shows what you built**, with books that say where every coin goes. A council whose lords help you, or plot. Envoys, marriages, tribute, claims, and crowns that quarrel with each other.
+- **A castle you walk through**: throne room, chamber, kitchen, armoury, yard, stables and cells, with people in them who change how they speak as you rise, and prisoners waiting for your judgement.
 - **Laws.** Your lords vote on them, for reasons of their own. Influence buys a conversation, not a hand.
 - **A battle has a place that matters**, a ford or a well or their wagons, and an evening afterwards: prisoners, the wounded, the dead.
 - **Sieges go week by week.** Walls, bread and courage run down on both sides, until you storm the city or it opens the gate. A city you take has to be fed, rebuilt and governed, or it rises.
@@ -33,12 +36,13 @@ In a battle, answer what you see: arrows with **Shields**, stones or fire with *
 Plain scripts, no build step. `index.html` loads what it borrows from `../gladiator/` and then its own files, which share `window.WY`.
 
 - `js/shim.js`: what the borrowed files expect to find. Own saves and settings; nothing of Gladiator's is read or written.
-- `js/heraldry.js`, `js/gear.js`, `js/dragon.js`, `js/paint.js`: arms, armour, dragons, places.
+- `js/heraldry.js`, `js/gear.js`, `js/dragon.js`, `js/paint.js`: arms, armour, dragons, the places behind a duel. `js/nature.js`: trees, peaks, ground, light. `js/rooms.js`: every room, painted.
 - `js/battle.js` (rules, no screen) and `js/battleview.js` (the screen). `js/ride.js` has both halves.
 - `js/lore.js`: kingdoms, dragons, people. `js/world.js`: a life, its half years, its heirs. `js/story.js`: the story, one node after another. `js/court.js`: who comes to the door, and what comes back.
 - `js/road.js` (rules of the summer: days, places, work, trade, journal), `js/voices.js` (what people say, and think of you), `js/tale.js` (its story), `js/vale.js` (its places, painted), `js/roam.js` (walking about in it). `js/crown.js`: the keys, the laws, other endings, the field after a battle.
 - `js/realm.js` (town, books, council, cities, envoys, dragon care), `js/siege.js` (the weeks outside a city), `js/events.js` (what happens because of them). No screen in any of them.
 - `js/cities.js`: how each kingdom builds, whole and broken, and the ground battles stand on. `js/town.js`: your own hill, the siege camp, and a dragon with nothing to do. `js/sound.js`: what it all sounds like.
 - `js/rule.js`: the windows you rule from, the plan before a battle, the siege screen.
+- `js/craft.js`: the six classes. `js/quests.js`: journal and errands. `js/hearth.js`: the opening. `js/keep.js` (rules) and `js/castle.js` (screen): the castle inside.
 - `js/ui.js`: talk, windows, the hall, the title.
 - `tests/sim.test.js`: battles, rides, whole lives and every link in the story, without a screen.
