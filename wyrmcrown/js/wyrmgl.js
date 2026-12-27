@@ -48,7 +48,7 @@ if(kind<.5){
  else if(m<4.5&&m>3.5){pt=smoothstep(.44,.66,N1.w*.7+N2.y*.34);}
  else if(m>4.5){pt=0.;hide=mix(hide,vec3(.34,.42,.5),smoothstep(.62,1.1,up+N2.x*.6-.3)*.6);spec+=.05;}
  hide=mix(hide,uMark*(.8+id*.3),pt*.82);
- vec3 bl=mix(uBelly,uHide,.5)*(.78+id*.28)*(.85+N2.x*.3);col=mix(hide,bl,smoothstep(.12,.55,belly));
+ vec3 bl=mix(uBelly,uHide,.62)*(.78+id*.28)*(.85+N2.x*.3);col=mix(hide,bl,smoothstep(.12,.55,belly));
  if(uEx.w>.0){/* something is still burning under there */float q=(1.-smoothstep(.12,.5,cav))*smoothstep(.42,.72,N1.z*.6+N2.x*.45)*(1.-far)*(.55+.45*sin(uTime*1.3+vR.x*.02+N1.x*6.));em+=mix(uF0,uF1,q)*q*uEx.w;}
  col=mix(col,col*mix(.3,.8,soft),(1.-smoothstep(.1,.75,cav))*sk);col=mix(col,col*1.2+vec3(.008,.007,.006),smoothstep(.72,.95,cav)*sk);
  /* dust in the joints, old age round the edges */
