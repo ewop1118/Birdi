@@ -96,3 +96,4 @@ body:has(#qn.on) #toasts{top:calc(186px + var(--st))}
 body[data-castle="1"] .doit.off{opacity:.8}@media (max-width:1000px){.cway{justify-content:flex-start}.cway button{padding:5px 11px 5px 8px;font-size:15px}}@media (max-height:520px){.cway{top:calc(54px + var(--st))}.cway button{min-height:44px}}.talking .cway{display:none}
 body[data-castle="1"] .dow{width:270px}@media (max-width:600px){body[data-castle="1"] .dow{width:200px}}@media (max-height:520px){body[data-castle="1"] .dow{width:auto}}
 .vinf .wnt.er{border-color:#3f6a86}
+@media (max-height:520px){body[data-castle="1"] .endw{bottom:calc(var(--nav) + 66px)}}
