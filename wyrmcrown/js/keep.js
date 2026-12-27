@@ -49,7 +49,9 @@
     gaoler: { n: "Old Marrow", age: 63, kit: "arms", say: (s) => [s.cells.length ? `“${["", "One", "Two", "Three"][s.cells.length]} in,” says Marrow. “They would like a window. I have told them that everybody would like a window.”` : "“Empty,” says Marrow. “I sit in one myself, some nights, so that it does not feel left out.”", s.karma < -15 ? "“It has been busy, since you came,” says Marrow. He does not look at you when he says it." : "“You come down yourself,” says Marrow. “The last one never did. He used to send a list.”"] },
   };
   K.staff = (k) => { const w = K.STAFF[k]; return WY.rec({ id: "st" + k, name: w.n, kit: w.kit, age: w.age, f: w.f || 0, bare: 1, ...(w.a ? { a: w.a } : {}), ...(w.bs ? { bs: w.bs, hs: w.hs } : {}) }); };
-  K.line = (k, i) => { const L = K.STAFF[k].say(K.fix(s$()), K.style()); return L[i % L.length]; };
+  /* the small words of the people who live here and are nobody in particular */
+  K.SMALL = { fight: ["“Hah!” says the recruit, and misses.", "“Is that them? Is that them watching?”"], guard: ["“All quiet.”", "The guard stands up a little straighter.", "“Cold morning for it.”"], child: ["“Look,” and it is a tooth.", "“Can I have a sword?”", "“I can count to forty. Do you want to hear?”"], kin: ["“You came up,” they say. “I was beginning to think that I had married a chair.”", "“Sit down for a minute. It will all still be there.”"] };
+  K.ear = (k) => WY.Cast.body({ ...K.STAFF[k], id: "k" + k }); K.line = (k, i) => { const L = K.STAFF[k].say(K.fix(s$()), K.style()); return L[i % L.length]; };
 
   const fix = Sim.fix, half = Sim.half; Sim.fix = (S) => K.fix(fix(S) || S); Sim.half = () => { const out = half(); if (K.home()) K.half((t, g) => out.push([t, g])); return out; };
 })(globalThis.WY);
