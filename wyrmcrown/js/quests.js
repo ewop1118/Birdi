@@ -38,8 +38,9 @@
   Rd.errands = () => (R().err ? R().err.on : []);
   Rd.accept = (e) => { const r = R(); if (r.err.on.length > 2) return false; const b = r.err.b[e.from]; b.l = b.l.filter((x) => x !== e); r.err.on.push({ ...e, by: r.day + e.days }); return true; };
   /* the ones you can do something about where you are standing */
-  Rd.errHere = () => { const r = R(); return r.in ? [] : Rd.errands().filter((e) => (e.k === "lost" && e.got ? e.back : e.to) === r.at && (e.k !== "want" || (r.goods[e.g] || 0) >= e.q)); };
+  Rd.errHere = () => { const r = R(); return r.in ? [] : Rd.errands().filter((e) => Rd.errAt(e) === r.at && (e.k !== "want" || (r.goods[e.g] || 0) >= e.q)); };
   Rd.errDo = (e, won) => { const r = R(), late = r.day > e.by, drop = () => { r.err.on = r.err.on.filter((x) => x !== e); }; if (e.k === "lost" && !e.got) { e.got = 1; return { t: `You find it. ${e.f} Now it has to go home to ${Rd.PLACES[e.back].n}.`, out: [] }; } drop(); if (e.k === "man" && !won) return { t: "He has gone by the time you can stand up. So has your purse, but he left the string.", out: Sim.apply({ gold: -Math.min(4, S().gold) }) }; if (e.k === "want") r.goods[e.g] -= e.q; r.err.done = (r.err.done || 0) + 1; const pay = Math.round(e.pay * (late ? 0.5 : 1)); return { t: late ? "It is late, and they say so, and they pay for about half of it." : { carry: "They look at it, and at you, and they pay. It is a very good feeling, and it lasts until you are hungry.", lost: "They had given up. You can tell, because of what they do with their faces.", man: "Somebody comes out from behind a door, and then somebody else. They had been watching. They pay you together.", want: "They count it. You count it. Everybody is happy, and nobody believes it." }[e.k], out: Sim.apply({ gold: pay, sk: e.k === "man" ? { arms: 1 } : e.k === "want" ? { trade: 1 } : { wild: 1 }, way: { village: 0.5 }, xp: e.k === "man" ? 8 : 3 }) }; };
+  /* where an errand wants you, for the map */ Rd.errAt = (e) => (e.k === "lost" && e.got ? e.back : e.to);
   Rd.tidy = () => { const r = R(); if (r.err) r.err.on = r.err.on.filter((e) => r.day - e.by < 6); };
 
   /* ======== nine odd things ======== */
