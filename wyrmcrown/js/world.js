@@ -5,7 +5,7 @@
   const rnd = () => { const S = WY.S; S.rs = (Math.imul(S.rs ^ (S.rs >>> 15), 0x2c1b3c6d) + 0x9e3779b9) >>> 0; let x = S.rs; x = Math.imul(x ^ (x >>> 13), 0x5bd1e995) >>> 0; return ((x ^ (x >>> 15)) >>> 0) / 4294967296; }; Sim.rnd = rnd;
   const pick = (L) => L[Math.floor(rnd() * L.length)]; Sim.pick = pick; Sim.SEASON = ["Spring", "Autumn"];
   Sim.STARTS = {
-    peasant: { name: "The farmhand", node: "p1", kit: "peasant", a: "#6b5a3a", b: "#a89060", line: "You own a rake. Tonight the sky takes everything else.", gold: 6, lvl: 1 },
+    peasant: { name: "The farmhand", node: "h_a1", kit: "peasant", a: "#6b5a3a", b: "#a89060", line: "You own a rake. Tonight the sky takes everything else.", gold: 6, lvl: 1 },
     sword: { name: "The hired sword", node: "s1", kit: "sergeant", a: "#4a4a4a", b: "#8a2f22", emb: "wolf", line: "The Grey Dogs pay on Fridays and do not ask questions. This week there is a question.", gold: 34, lvl: 3, karma: -8 },
     bastard: { name: "The king's bastard", node: "b1", kit: "noble", a: "#3a3a52", b: "#a88a4a", line: "Your father wears a crown and has never said your name out loud. Your brother has. He was paying somebody at the time.", gold: 60, lvl: 2 },
   };

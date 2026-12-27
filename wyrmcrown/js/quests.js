@@ -19,10 +19,10 @@
   };
   const NM = (id) => Sim.name(id).replace(/^(One-Ear|Serjeant Berta) /, "").split(",")[0], IN = (id) => { const w = Rd.where(id); return w ? Rd.PLACES[w.p].n + (w.in ? ", inside" : "") : ""; };
   /* one line: go there, talk to them, at this hour */
-  Rd.todo = (st) => { if (!st) return ""; const L = Object.keys(Rd.by(st)), t = st.t === undefined ? "" : st.t === 1 ? " after noon" : st.t === 2 ? " in the evening" : ""; if (st.do) return val(st.do); if (st.on === "any") return "Go on with your days. This one will find you"; if (st.on) return `Go to ${Rd.PLACES[st.on].n}${t}`; if (L.length > 1) return `Choose who to go to: ${L.map(NM).join(", ").replace(/, ([^,]*)$/, " or $1")}`; return L[0] ? `Talk to ${NM(L[0])}${t}` : ""; };
+  Rd.todo = (st) => { if (!st) return ""; const L = Object.keys(Rd.by(st)), t = st.t === undefined ? "" : st.t === 1 ? " after noon" : st.t === 2 ? " in the evening" : ""; if (st.do) return val(st.do); if (st.on === "any") return "Go on with your days. This one will find you"; if (st.on === R().at) return st.t > R().t ? `Wait until ${Rd.PART[st.t].toLowerCase()}` : "It is about to begin"; if (st.on) return `Go to ${Rd.PLACES[st.on].n}${t}`; if (L.length > 1) return `Choose who to go to: ${L.map(NM).join(", ").replace(/, ([^,]*)$/, " or $1")}`; return L[0] ? `Talk to ${NM(L[0])}${t}` : ""; };
   Rd.steps = (q) => { const T = WY.TALE[q], p = R().q[q]; return { at: Math.min(p.s, T.steps.length), of: T.steps.length }; };
   /* a page of the journal, with every question answered on it */
-  Rd.page = (j) => { const st = Rd.step(j.q), I = Rd.INFO[j.q] || { k: "side" }, L = st ? Object.keys(Rd.by(st)) : []; return { ...j, k: I.k, what: val(I.what), why: val(I.why), stake: val(I.stake), gets: val(I.gets), todo: j.end ? "" : j.ready ? Rd.todo(st) : "Nothing yet. Work, sleep, go about. It takes days", who: j.end || !j.ready ? [] : L.filter((id) => R().met[id] || L.length > 1).map((id) => ({ id, n: Sim.name(id), at: IN(id) })), ...Rd.steps(j.q) }; };
+  Rd.page = (j) => { const st = Rd.step(j.q), I = Rd.INFO[j.q] || { k: "side" }, L = st ? Object.keys(Rd.by(st)) : []; return { ...j, k: I.k, what: val(I.what), why: val(I.why), stake: val(I.stake), gets: val(I.gets), todo: j.end ? "" : j.ready ? Rd.todo(st) : (st && st.hint) || "Nothing yet. Work, sleep, go about. It takes days", who: j.end || !j.ready ? [] : L.filter((id) => R().met[id] || L.length > 1).map((id) => ({ id, n: Sim.name(id), at: IN(id) })), ...Rd.steps(j.q) }; };
   /* the one that is written on the glass */
   Rd.tracked = () => { const L = Rd.journal().filter((j) => !j.end), t = R().track, m = L.find((j) => j.main); const q = L.find((j) => j.q === t) || (m && m.ready ? m : L.find((j) => j.ready) || m); return q ? Rd.page(q) : null; };
 
@@ -54,6 +54,6 @@
     harrow: { x: 1590, y: 574, n: "A bench facing the wrong way", t: "The gardens are behind it, and the lake. It faces the road to Ravenhall. There is a letter H on it, and there was another letter, and somebody has cut it out." },
     quay: { x: 1980, y: 576, n: "A bottle with a letter in it", t: "It has come a long way. You cannot read it. Captain Stroud's cook can. “It says, please send my brother home,” he tells you. “It does not say what he is called.”" },
   };
-  Rd.find = () => { const r = R(); if (r.in) return null; r.found = r.found || []; const f = WY.FINDS[r.at]; return f && !r.found.includes(r.at) && (r.at !== "wood" || F("maudMet")) && r.t < 3 ? f : null; };
+  Rd.find = () => { const r = R(); if (r.in || r.pro) return null; r.found = r.found || []; const f = WY.FINDS[r.at]; return f && !r.found.includes(r.at) && (r.at !== "wood" || F("maudMet")) && r.t < 3 ? f : null; };
   Rd.took = () => { const r = R(), all = Object.keys(WY.FINDS); r.found.push(r.at); return r.found.length === all.length ? [...Sim.apply({ xp: 40, sk: { wild: 6, words: 4 }, gold: 15 }), ["You have seen everything there is in the vale that nobody talks about", 1]] : Sim.apply({ xp: 5, sk: { wild: 1 } }); };
 })(globalThis.GL, globalThis.WY);
