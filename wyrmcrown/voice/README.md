@@ -16,6 +16,10 @@ Every line is a small MP3 that was made beforehand and is served by GitHub Pages
 
 The file name is made from the voice and the words (`Cast.key`). If the words change, the name changes, and the old recording can never be played over new words. The feeling is not part of the name.
 
+## Is everything there?
+
+`node voice/tools/check.js` compares every line with every recording and writes `voice/REPORT.md`: valid references, missing audio, unused audio, duplicate identifiers, missing subtitles, broken speaker references, playback errors. It takes a second. `--decode` also plays every file through from beginning to end. It ends with an error if there is anything to repair.
+
 ## Adding a line
 
 1. Write it where it belongs: a story page (`js/story.js`, `tale.js`, `crown.js`, `quests.js`), a person (`js/voices.js`), a petition (`js/troubles.js`, `court.js`), a stranger (`js/hearsay.js`), a battle (`js/warcry.js`). On a page, what stands between curly quotes “ ” is spoken, and the rest is only read.

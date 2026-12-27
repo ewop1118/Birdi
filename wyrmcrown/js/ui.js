@@ -1,6 +1,7 @@
 /* Wyrmcrown · js/ui.js: the talking, the choosing, the chair and the half year. Uses Gladiator's windows, buttons and living pictures. */
 (function (GL, WY) {
   "use strict";
+  GL.ui.SECTIONS = GL.ui.SECTIONS || []; /* Gladiator's number keys open rooms that are not here */
   const { Sim, STORY: N, COURT: C, Cast: C0 } = WY, ui = GL.ui, act = GL.act, U = GL.U, esc = U.esc, $ = ui.$, body = document.body, play = (n) => GL.Audio.play(n), S = () => WY.S, clamp = U.clamp, X = (WY.UI = {});
   const ic = (n) => GL.icon(n) || "", cap = (t) => t[0].toUpperCase() + t.slice(1), outs = (L) => (L.length ? `<ul class="outs">${L.map(([t, g]) => `<li class="${g ? "good" : g === null || g === undefined ? "so" : "bad neg"}">${esc(t)}</li>`).join("")}</ul>` : ""), tell = (L) => L.slice(0, 5).forEach(([t, g]) => GL.toast(t, g ? "good" : g === null ? "" : "bad"));
   /* what a choice did comes as [words, good]; the borrowed window only knows words */ { const say = ui.say; ui.say = (h, t, out = [], o) => say(h, t, out.map((x) => (Array.isArray(x) ? x[0] : x)), o); }
