@@ -45,5 +45,7 @@ Plain scripts, no build step. `index.html` loads what it borrows from `../gladia
 - `js/cities.js`: how each kingdom builds, whole and broken, and the ground battles stand on. `js/town.js`: your own hill, the siege camp, and a dragon with nothing to do. `js/sound.js`: what it all sounds like.
 - `js/rule.js`: the windows you rule from, the plan before a battle, the siege screen.
 - `js/craft.js`: the six classes. `js/quests.js`: journal and errands. `js/hearth.js`: the opening. `js/keep.js` (rules) and `js/castle.js` (screen): the castle inside.
+- What people say: `js/cast.js` (whose voice, which feeling, and how a page is cut into spoken pieces), `js/hearsay.js` (strangers, and what they know about the war), `js/memory.js` (what each person and each group remembers about you), `js/warcry.js` (a battle, and speeches), `js/troubles.js` (people at the door because of something true).
+- How it is heard: `js/speech.js` is the only thing that plays a voice (queue, rank, mouths, words on the glass). `js/street.js`: talk that nobody stops for, and which tune goes with which place. The recordings, and how to add to them: `voice/README.md`.
 - `js/ui.js`: talk, windows, the hall, the title.
 - `tests/sim.test.js`: battles, rides, whole lives and every link in the story, without a screen.

@@ -4,7 +4,7 @@
 
 MODEL_DIR holds kokoro-v1.0.onnx and voices-v1.0.bin (Kokoro-82M, Apache 2.0). Needs: pip install kokoro-onnx, and ffmpeg.
 The voices are described in js/cast.js and nowhere else. A recording by a real actor wins: put NAME.mp3 where the file would
-go, add its name to voice/keep.txt, and this never touches it again.
+go and run --index. A file that is there is never touched again; to have one made again, delete it.
 """
 import argparse, json, multiprocessing as mp, os, re, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")); OUT = os.path.join(ROOT, "voice")
