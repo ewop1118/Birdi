@@ -3,12 +3,13 @@
 (function (GL, WY) {
   "use strict";
   const B = GL.BASES; B.o_plank = { price: 40, slot: "off", name: "Painted shield", block: 0.72, stab: 0.8, wt: 4, shape: "plank", desc: "Planks, an iron boss, and the colours of whoever pays you." }; B.o_kite = { price: 80, slot: "off", name: "Kite shield", block: 0.78, stab: 0.7, wt: 6, shape: "kite", desc: "Long enough for your leg as well." };
+  B.arcus_cross = { ...B.arcus, name: "Crossbow", desc: "Any fool can learn it in a week, which is what knights have against it." };
   const V = (WY.Livery = {});
   /* w weapon, o off hand, h head, c what is under the cloth, l the cloth itself, s what is painted on the shield. The rest is somebody's own */
   const L = (V.LOOKS = {
     spear: [{ o: "o_plank", h: "h_kettle", c: "padded", l: "jupon", s: "emblem" }, { o: "o_kite", h: "h_coif", c: "leather", l: "tabard", s: "chev" }, { o: "o_plank", h: "h_nasal", c: "padded", l: "sash", s: "quarter", w: { hose: "#4a4038" } }, { o: "o_plank", hood: 1, c: "leather", l: "bib", s: "cross", w: { hose: "#6a5a44" } }],
     sword: [{ o: "o_heater", h: "h_kettle", c: "mail", l: "tabard", s: "emblem" }, { o: "o_kite", w1: "w_axe", h: "h_nasal", c: "mail", l: "half", s: "pale" }, { o: "o_plank", h: "h_coif", c: "leather", l: "jupon", s: "cross", w: { cape: "short" } }, { o: "o_heater", w1: "w_mace", h: "h_basc", c: "scale", l: "sash", s: "quarter" }],
-    bow: [{ hood: 1, c: "leather", l: "bib" }, { h: "h_kettle", c: "padded", l: "jupon", w: { hose: "#5a4a3a" } }, { bare: 1, c: "padded", l: "sash", w: { hose: "#3e4438" } }, { h: "h_coif", c: "leather", l: "tabard" }],
+    bow: [{ hood: 1, c: "leather", l: "bib" }, { w1: "arcus_cross", h: "h_kettle", c: "padded", l: "jupon", w: { hose: "#5a4a3a" } }, { bare: 1, c: "padded", l: "sash", w: { hose: "#3e4438" } }, { w1: "arcus_cross", h: "h_coif", c: "leather", l: "tabard" }],
     knight: [{ o: "o_heater", h: "h_great", c: "cuir", l: "tabard", s: "emblem", w: { cape: "long" } }, { o: "o_kite", w1: "w_mace", h: "h_basc", c: "cuir", l: "half", s: "chev" }, { o: "o_heater", h: "h_nasal", c: "scale", l: "sash", s: "quarter", w: { cape: "long" } }],
     raider: [{ o: "o_plank", h: "h_nasal", c: "leather", l: "sash", s: "emblem", w: { cape: "fur" } }, { o: "o_plank", hood: 1, w1: "w_mace", c: "padded", l: "jupon", s: "cross" }, { o: "o_plank", bare: 1, c: "leather", l: "bib", s: "pale", w: { cape: "short", hose: "#4a3a2c" } }, { o: "o_kite", w1: "w_arming", h: "h_coif", c: "mail", l: "half", s: "quarter" }],
     rider: [{ o: "o_heater", h: "h_nasal", c: "mail", l: "tabard", s: "emblem", w: { cape: "short" } }, { o: "o_kite", h: "h_kettle", c: "mail", l: "half", s: "quarter" }],
@@ -30,6 +31,9 @@
 
   /* ================= painting ================= */
   const Ar = GL.Armory, M = GL.Relief.M, { tone, mix } = GL.Anatomy, chest = Ar.chest;
+  /* a crossbow: a bow that lies down, on a piece of furniture. The hand is under the middle of it, so the string is where a string would be */
+  Ar.tips.arcus_cross = 40; const bow = Ar.bow, wb = Ar.WBOX; const X6 = GL.SixArt, str = X6.string; X6.string = (c, id, ...a) => (id === "arcus_cross" ? 0 : str(c, id, ...a)); /* it has its own */ Ar.WBOX = (id, mv) => (id === "arcus_cross" ? [-50, -40, 100, 80] : wb(id, mv));
+  Ar.bow = (K, id, W, wood) => { if (id !== "arcus_cross") return bow(K, id, W, wood); K.fill("M-46 -1 Q-42 -6 -30 -4.6 L-8 -4 L30 -3.4 L31 1.6 L-6 2.4 L-26 3.4 Q-36 9 -45 8 Z", "#6d4526", { m: M.wood, l: 2, b: 1.8 }); K.ink("M-38 0 L26 -1.4", "#3a2012", 0.9, 0.5); K.fill("M-10 2 L-6 2 L-9 11 L-12 10 Z", "#5c6166", { m: M.metal, l: 2.4, b: 0.8 }); /* the bow of it, seen from a little to one side */ for (const k of [-1, 1]) { K.strand(`M27 ${k * 1} Q30 ${k * 14} 19 ${k * 27}`, 5, 2.4, 0.8, "#4e555b", 1, M.metal); K.strand(`M19 ${k * 27} L-9 -2`, 1.5, 3, 0.8, "#e0d4b4", 1, M.cloth); } K.fill("M23 -6 L30 -6 L30 5 L23 5 Z", "#8a3a22", { m: M.leather, l: 3.4, b: 1.2 }); K.strand("M30 -4 Q41 -4 41 0 Q41 4 30 3", 2.2, 3, 0.8, "#70777d", 1, M.metal); K.strand("M-8 -4 L33 -4.4", 2, 4, 0.8, "#c39a62", 1, M.wood); K.fill("M31 -7 L41 -4.4 L31 -1.8 Z", "#d3dade", { m: M.metal, l: 4, b: 0.8 }); };
   /* the cloth over whatever a man has on, in body space: shoulders at -54, belt at 0 */
   const CLOTH = {
     tabard: "M-9.6 1 Q-11.6 -18 -14 -34 Q-15 -46 -11 -53 L-6.4 -54 Q-3 -48.4 1.6 -48 Q5.6 -48.4 8 -54.6 L13 -52.6 Q16 -44 15.6 -36 Q14 -24 11.6 -16 Q10.4 -8 11.6 1 Z",
