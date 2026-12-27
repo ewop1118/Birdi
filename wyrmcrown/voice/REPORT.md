@@ -1,6 +1,6 @@
 # The voices of Wyrmcrown: a check
 
-Written by `node voice/tools/check.js`. Nothing is wrong.
+Written by `node voice/tools/check.js --decode`. Nothing is wrong.
 
 | | Number | |
 |---|---|---|
@@ -10,6 +10,6 @@ Written by `node voice/tools/check.js`. Nothing is wrong.
 | Duplicate identifiers | 0 | Two lines with one name, or one recording under two names |
 | Missing subtitles | 0 | A voice with no words for it |
 | Broken speaker references | 0 | A line given to somebody who does not exist or has no voice |
-| Playback errors | 0 | Every file's frames were read. --decode plays them all through |
+| Playback errors | 0 | Every file was decoded from beginning to end |
 
 76 voices, 3819 lines, 174 minutes.
