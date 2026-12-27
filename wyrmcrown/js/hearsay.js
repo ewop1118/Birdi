@@ -56,6 +56,11 @@
   E("nice", (S) => fac("commons") > 20, [["v_f1", "That's the one who helped at Millbrook."], ["v_f2", "Smaller than I thought.", "joy"], ["v_f1", "They always are, the good ones.", "warm"]], ["mill", "crow", "kings", "abbey"], 3);
   E("nasty", (S) => fac("commons") < -15, [["v_m1", "Don't look round. That's the one.", "hush"], ["v_f3", "I'm not looking. I'm remembering.", "cold"]], ["mill", "crow", "kings"], 3);
   /* Thornwick, in the days when there was one */
+  E("cut1", (S, r) => r.pro === 2 && r.t < 2, [["v_m3", "How many have you got?", "hush"], ["v_f1", "Two. And my hands have stopped.", "hush"], ["v_m3", "Take one of mine. Go on. Before he looks.", "warm"]], ["cut"], 2);
+  E("cut2", (S, r) => r.pro === 2 && r.day > 2, [["s_m1", "Twenty for the carts.", "plain"], ["s_m3", "Don't tell me who. I'd rather not know who.", "sad"]], ["cut"], 3);
+  E("cut3", (S, r) => r.pro === 2 && r.t === 2, [["v_f3", "There's a star.", "hush"], ["v_m1", "Where?", "hush"], ["v_f3", "It's gone in. It was there, though.", "warm"]], ["cut"], 2);
+  E("cut4", (S) => S.start === "thrall" && S.flags.free === "rose", [["v_m2", "That quarry, over the hill. They all just walked out."], ["v_f1", "Good.", "hush"], ["v_m2", "I never said it wasn't. I said it quietly, though.", "dry"]], VALE, 2);
+  E("cut5", (S) => S.flags.cutLaw === "free", [["v_f1", "She used to be from the Cut. She's got a shop now."], ["old_f", "I'd not have known.", "warm"], ["v_f1", "She counts the change three times.", "sad"]], VALE.concat("town"), 2);
   E("old1", (S, r) => r.pro, [["v_f1", "Two silver a house, for engines against dragons."], ["v_m1", "Can we see the engine?"], ["v_f1", "That's what Marget said. He wrote it down.", "dry"]], ["thorn"], 2);
   E("old2", (S, r) => r.pro, [["v_m2", "Fair on Sunday. I'm entering the pig."], ["v_f2", "For running, or for looks?", "joy"], ["v_m2", "She does both. Not at once."]], ["thorn"], 2);
   E("old3", (S, r) => r.pro, [["old_m", "Smells of smoke, this morning."], ["v_m3", "Somebody's stubble."], ["old_m", "In June?", "doubt"]], ["thorn"], 2);
@@ -134,7 +139,7 @@
     const c = A.filter((x) => x.k === (k === "here" ? "here:" + p : k) && val(x.on)).map((x) => [kin(x.v, v) * 2 + rnd() * 1.4 + (x.on.length ? 1 : 0), x]).filter((x) => x[0] > 1.5 || k !== "you").sort((a, b) => b[0] - a[0])[0]; return c ? c[1] : { id: "none", v, t: "" };
   };
   /* the old jokes, in two voices. The ones with nobody talking in them stay on the page */
-  const OLD2 = { crow: ["v_m2", "v_m1"], kings: ["v_f3", "v_m3"], mill: ["v_f1", "old_f"], hall: ["s_m1", "s_f1"], abbey: ["monk", "v_m1"], harrow: ["s_m2", "v_f2"], quay: ["q_m", "v_m2"], old: ["v_m3", "v_f1"], wood: ["v_m1", "v_f1"], thorn: ["v_m1", "v_f1"] }; H.QUIET = {};
+  const OLD2 = { crow: ["v_m2", "v_m1"], kings: ["v_f3", "v_m3"], mill: ["v_f1", "old_f"], hall: ["s_m1", "s_f1"], abbey: ["monk", "v_m1"], harrow: ["s_m2", "v_f2"], quay: ["q_m", "v_m2"], old: ["v_m3", "v_f1"], cut: ["v_m1", "v_f3"], wood: ["v_m1", "v_f1"], thorn: ["v_m1", "v_f1"] }; H.QUIET = {};
   for (const p in WY.CHAT || {}) WY.CHAT[p].forEach((t, i) => { const q = t.match(/“[^”]+”/g) || []; if (q.length && q.join(" ").length > t.length - 3) L.push({ id: `chat:${p}${i}`, on: () => 1, at: p, w: 1, say: q.map((x, j) => ({ v: (OLD2[p] || OLD2.mill)[j % 2], t: x.slice(1, -1), m: "dry" })) }); else (H.QUIET[p] = H.QUIET[p] || []).push(t); });
   /* for the recording tool */
   H.all = () => [...L.flatMap((e) => e.say.map((s) => ({ id: e.id, ...s }))), ...A.map((x) => ({ id: x.id, v: x.v, t: x.t, m: x.m })), ...H.NO];
