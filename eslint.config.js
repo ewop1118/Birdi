@@ -76,7 +76,7 @@ module.exports = [
     },
   },
   {
-    files: ["tools/**/*.js", "tests/**/*.js", "lucky-city/tests/**/*.js", "lucky-city/server/**/*.js", "eslint.config.js", "gladiator/tests/**/*.js", "wyrmcrown/tests/**/*.js"],
+    files: ["tools/**/*.js", "tests/**/*.js", "lucky-city/tests/**/*.js", "lucky-city/server/**/*.js", "eslint.config.js", "gladiator/tests/**/*.js", "wyrmcrown/tests/**/*.js", "wyrmcrown/voice/tools/**/*.js"],
     languageOptions: { ecmaVersion: 2022, sourceType: "commonjs", globals: { ...globals.node } },
     rules: { "no-unused-vars": ["error", { args: "none", caughtErrors: "none", ignoreRestSiblings: true }] },
   },

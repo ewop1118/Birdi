@@ -14,7 +14,10 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden) ac.suspend(); else ac.resume(); });
     A.vol(); setInterval(tick, 200); setInterval(world, 260); if (where) A.place(where);
   };
-  A.vol = () => { if (!ac) return; sfx.gain.value = GL.set.sfx; mus.gain.value = GL.set.music * 0.5; amb.gain.value = (GL.set.amb ?? 0.6) * 0.9; A.stands.vol(); };
+  /* everything at once, how much the music and the place step back while somebody talks, and how far the music has faded between two tunes */
+  let low = 1, turn = 1; const glide = (g, v, s) => g.gain.setTargetAtTime(v, ac.currentTime, s);
+  A.vol = (s = 0.02) => { if (!ac) return; glide(master, GL.set.mute ? 0 : 1.1 * (GL.set.master ?? 1), 0.03); glide(sfx, GL.set.sfx * (0.55 + low * 0.45), s); glide(mus, GL.set.music * 0.5 * low * turn, s); glide(amb, (GL.set.amb ?? 0.6) * 0.9 * (0.3 + low * 0.7), s); A.stands.vol(); };
+  A.duck = (k) => { if (Math.abs(k - low) < 0.01) return; const down = k < low; low = k; A.vol(down ? 0.12 : 0.6); };
   /* a phone call or a locked screen stops the sound; the next touch brings it back. Safari only allows it inside a touch */
   ["touchend", "pointerup", "keydown"].forEach((n) => addEventListener(n, () => { if (!ac || ac.state !== "running") A.start(); }, { passive: true, capture: true }));
   /* how many sounds are in the air. Past the limit the newest is dropped: nobody would have heard it */
@@ -71,7 +74,8 @@
   const TUNED = /^(horn|win|lose|level|coin|click|bad|swell|seat|ding|open|seal|scroll)$/, last = {};
   const MID = /^(horn|win|lose|level|coin|click|drum|bad|swell)$/;
   A.play = (n, p = 0) => { if (!ac || GL.set.sfx <= 0 || !FX[n]) return; const t = ac.currentTime; if (t - (when[n] ?? -1) < 0.045) return; when[n] = t; if (LOUD[n]) A.stands.dip(LOUD[n]); to = p && !MID.test(n) ? side(p) : null; if (!TUNED.test(n)) { let k = r(0.9, 1.12); if (last[n] && Math.abs(k - last[n]) < 0.045) k += k < 1 ? 0.07 : -0.07; last[n] = vary = k; soft = r(0.86, 1.06); } try { FX[n](); } catch { /* audio is optional */ } to = null; vary = soft = 1; };
-  A.mood = (m) => { if (m !== mood) bar = 0; mood = m; };
+  /* one tune goes out before the next one comes in. A fight does not wait for that */
+  let want = "", wait = 0; A.mood = (m) => { if (m === want) return; want = m; if (!ac || ac.state !== "running" || !mood || GL.set.music <= 0) { if (m !== mood) bar = 0; mood = m; return; } clearTimeout(wait); const q = m === "fight" ? 160 : 620; turn = 0.02; A.vol(q / 3600); wait = setTimeout(() => { if (mood !== want) { bar = 0; next = ac.currentTime + 0.25; } mood = want; turn = 1; A.vol(m === "fight" ? 0.1 : 0.7); }, q); }; A.tune = () => want;
   /* ---- where you are: a bed of filtered noise that never stops, and small sounds that come and go ---- */
   let where = "", bed = null, folk = null, soon = 0; A.stands.onbed = () => A.place(where);
   /* bed: [filter hz, q, level, slow swell, people talking]; bits: [how often a second, sound] */
