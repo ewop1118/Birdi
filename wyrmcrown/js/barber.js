@@ -1,0 +1,40 @@
+/* Wyrmcrown · js/barber.js: hair. Every cut the engine can grow, a few more that belong to this century, and a chair to sit in while you choose.
+   The same panel makes a new face at the start of a life and changes an old one later. */
+(function (GL, WY) {
+  "use strict";
+  const D = 180 / Math.PI, A = (a) => Math.abs(a) * D, ST = GL.Hair.ST, both = (f) => [f(1), f(-1)];
+  /* ---- cuts of this country. The words are those of hair.js: n locks, w how wide, L how long, vol how far out, g how heavy, mess how unruly ---- */
+  Object.assign(ST, {
+    page: { n: 345, w: 1.2, L: (a, y) => (A(a) < 62 ? 6.2 : 13 + y * 0.6), vol: 1.7, flow: "fwd", mess: 0.05, g: 0.55, cut: 1 },
+    wild: { n: 300, w: 1.6, L: (a, y) => 24 + y * 0.4, vol: 3, flow: "part", at: 1.6, mess: 0.75, g: 0.42, wave: 1.7, turns: 10, hang: 1, fly: 40 },
+    coilp: { n: 300, w: 1.12, L: () => 30, ends: 1, vol: 0.9, flow: () => "tie", TT: (p) => [-2, 0.6, p[2] >= 0 ? 8.8 : -8.8], mess: 0.05, gap: 1, extra: both((s) => ["swirl", [-2.2, 0.8, s * 9.6], 4]) },
+    sideb: { n: 315, w: 1.2, L: () => 30, ends: 1, vol: 1.2, flow: "tie", T: [-4.6, 3.4, 8], mess: 0.1, fly: 14, extra: [["plait", [[-4.4, 2.6, 8], [-3.6, 8, 9.6], [-1, 15, 9.8], [1.4, 23, 9], [2.4, 31, 8.4]], 3]] },
+    halfp: { n: 330, w: 1.44, L: (a, y) => (y < -7.4 ? 12 : 25), flow: (p) => (p[1] < -6.6 ? "tie" : "down"), T: [-10.8, -6.4, 0], vol: 1.2, mess: 0.12, g: 0.45, wave: 0.8, turns: 6, hang: 1, ends: 1, extra: [["plait", [[6, -9.6, 5.4], [0, -8.6, 8.8], [-6, -7.4, 8], [-10.8, -6.4, 2]], 1.7], ["plait", [[6, -9.6, -5.4], [0, -8.6, -8.8], [-6, -7.4, -8], [-10.8, -6.4, -2]], 1.7], ["plait", [[-11, -6, 0], [-13, 2, 1], [-14, 11, 2], [-14.4, 20, 2]], 2.3]] },
+    raider: { stub: 0.46, only: (a, y) => y < -8.4 - Math.max(0, A(a) - 90) * 0.01, n: 240, w: 1.3, L: () => 30, ends: 1, vol: 0.9, flow: "tie", T: [-10.6, -8.6, 0], mess: 0.05, extra: [["band", [-11, -8.8, 0], 1.7], ["plait", [[-11, -8.6, 0], [-14, -2, 0.6], [-15.6, 7, 1.4], [-16, 16, 1.6], [-15.6, 25, 1.6]], 2.6]] },
+    temple: { n: 285, w: 1.4, L: (a, y) => 16 + y * 0.35, vol: 1.6, flow: "part", at: 0.6, mess: 0.16, g: 0.42, wave: 0.6, turns: 5, extra: both((s) => ["plait", [[6.4, -8, s * 6.6], [6, -2, s * 9.4], [5, 5, s * 9.6], [4.6, 13, s * 9]], 1.5]) },
+  });
+  const N = [["short", "Short"], ["crop", "Cropped"], ["page", "Page's bowl"], ["caesar", "Combed forward"], ["side", "Parted"], ["swept", "Swept back"], ["messy", "Slept on it"], ["textured", "Rough cut"], ["wavy", "Wavy"], ["curly", "Curly"], ["coils", "Tight coils"], ["cloud", "Full curls"], ["bob", "Straight bob"], ["medium", "To the jaw"], ["temple", "Temple braids"], ["long", "Long"], ["waves", "Long waves"], ["wild", "Wild and long"], ["ringlets", "Ringlets"], ["mane", "Lion's mane"], ["half", "Half tied"], ["halfp", "Court braids"], ["tail", "Tied high"], ["nape", "Tied low"], ["topknot", "Topknot"], ["bun", "Bun and pin"], ["lowbun", "Low bun"], ["braid", "Long braid"], ["sideb", "Over the shoulder"], ["twin", "Two braids"], ["coilp", "Coiled braids"], ["crownb", "Braided crown"], ["war", "Braids and loose"], ["rows", "Braided rows"], ["locks", "Dreadlocks"], ["knot", "Side knot"], ["raider", "Raider's braid"], ["undercut", "Shaved sides"], ["crest", "Crest"], ["lock", "One long lock"], ["cirrus", "Shaved, with a tail"], ["buzz", "Stubble"], ["shaved", "Shaved"], ["ring", "Thin on top"], ["bald", "Bald"]];
+  const B = [["none", "Clean-shaven"], ["stubble", "Stubble"], ["heavy", "Three days"], ["short", "Short"], ["box", "Trimmed"], ["full", "Full"], ["long", "Long"], ["wild", "Wild"], ["sage", "Hermit's"], ["goatee", "Goatee"], ["tuft", "Tuft"], ["stache", "Mustache"], ["walrus", "Heavy mustache"], ["gaul", "Drooping mustache"], ["burns", "Sideburns"], ["chops", "Whiskers"], ["mutton", "Whiskers and lip"], ["strap", "Chin strap"], ["curled", "Curled"], ["square", "Squared"], ["fork", "Forked"], ["plait", "Plaited"]];
+  const C = ["#17110d", "#33241a", "#46301f", "#5a3d24", "#7b5836", "#9a7748", "#c98a3c", "#e0c07a", "#eadcae", "#a35a2a", "#c0562a", "#8a3a1c", "#5c2a18", "#5f5a55", "#8f8a84", "#d9d5cc"], L = [["even", "Even"], ["low", "Low"], ["high", "High"], ["peak", "Peaked"], ["square", "Square"], ["recede", "Receding"], ["thin", "Far back"]];
+  const TAB = { hs: ["Cut", N], hair: ["Colour", C], hl: ["Hairline", L], bs: ["Beard", B] }, Bb = (WY.Barber = { CUTS: N, BEARDS: B, COLOURS: C, LINES: L });
+  const { ui } = GL, act = GL.act; if (!ui || !act) return;
+
+  /* o: { f: the person, on: (key, value) after each choice, tab }. Nobody is changed until the caller says so */
+  let st = null; const list = (t) => (t === "bs" && st.f.f ? [] : TAB[t][1]);
+  const thumb = (k, v) => WY.face({ ...st.f, gear: { ...st.f.gear, head: null }, wear: { ...st.f.wear, helm: { s: "none" } }, look: { ...st.f.look, [k]: v } }), draw = () => {
+    /* a face takes a moment to paint, so they arrive a few at a time, the ones you can see first */
+    const run = (st.run = {}), Q = [...document.querySelectorAll(".barber .hc i[data-v]")], go = () => { if (!st || st.run !== run) return; const t0 = performance.now(); while (Q.length && performance.now() - t0 < 14) { const i = Q.shift(); if (!i.isConnected) return; i.outerHTML = GL.Portrait.img("me", "", thumb(st.tab, i.dataset.v)); } if (Q.length) requestAnimationFrame(go); }; requestAnimationFrame(go);
+  };
+  Bb.html = (f, o = {}) => { st = { ...(st || { tab: "hs" }), ...o, f }; if (f.f && st.tab === "bs") st.tab = "hs"; const t = st.tab, q = f.look[t], tabs = Object.keys(TAB).filter((k) => k !== "bs" || !f.f); setTimeout(draw, 0);
+    return `<div class="barber"><div class="btop"><i class="bnow">${GL.Portrait.img("me", "", thumb(t, q))}</i><div class="btabs" role="tablist">${tabs.map((k) => `<button role="tab" aria-selected="${k === t}" class="${k === t ? "on" : ""}" data-a="w_btab:${k}">${TAB[k][0]}</button>`).join("")}</div></div>${t === "hair" ? `<div class="pk sw">${C.map((c, i) => `<button data-a="w_bset:${i}" class="${c === q ? "on" : ""}" style="background:${c}" aria-label="Hair colour ${i + 1}"></button>`).join("")}</div>` : `<div class="hgrid">${list(t).map(([v, n], i) => { const T = thumb(t, v); return `<button class="hc ${v === q ? "on" : ""}" data-a="w_bset:${i}">${GL.Portrait.has(T) ? GL.Portrait.img("me", "", T) : `<i data-v="${v}"></i>`}<small>${n}</small></button>`; }).join("")}</div>`}</div>`; };
+  const again = () => { const e = document.querySelector(".barber"); if (!e) return; const g = e.querySelector(".hgrid"), y = g ? g.scrollTop : 0; e.outerHTML = Bb.html(st.f); const n = document.querySelector(".hgrid"); if (n) n.scrollTop = y; };
+  act.w_btab = (k) => { if (!st) return; st.tab = k; again(); const n = document.querySelector(".hgrid"); if (n) n.scrollTop = 0; };
+  act.w_bset = (i) => { if (!st) return; const x = TAB[st.tab][1][+i], v = Array.isArray(x) ? x[0] : x; st.f = { ...st.f, look: { ...st.f.look, [st.tab]: v } }; if (st.on) st.on(st.tab, v); again(); };
+
+  /* later in life: somebody with scissors, and opinions */
+  Bb.sit = async () => {
+    const s = WY.S, was = { ...s.me.look }, f = { ...s.me, look: was }, fig = (e) => { const old = e.querySelector("#mef"); if (!old) return; const cv = old.cloneNode(); old.replaceWith(cv); ui.figure(cv, { ...st.f, gear: { ...st.f.gear, head: null }, wear: { ...st.f.wear, helm: { s: "none" } } }, { span: 92, y: -1.36, x: 0.46 }); }; let el = null; st = { tab: "hs" };
+    const v = await ui.modal(`<h2>Your hair</h2><div class="bchair"><canvas id="mef" width="300" height="400"></canvas>${Bb.html(f, { on: () => el && fig(el) })}</div><div class="row end"><button class="btn" data-m="no">Leave it</button><button class="btn gold" data-m="ok">Done</button></div>`, { cls: "wide", on: (e) => { el = e; fig(e); } });
+    const L = st && st.f.look; st = null; if (v !== "ok" || !L) return false; const ch = ["hs", "hair", "hl", "bs"].some((k) => L[k] !== was[k]); if (!ch) return false; for (const k of ["hs", "hair", "hl", "bs"]) s.me.look[k] = L[k]; WY.Sim.save(); return true;
+  };
+})(globalThis.GL, globalThis.WY);

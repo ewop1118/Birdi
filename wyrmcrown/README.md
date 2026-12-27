@@ -38,6 +38,7 @@ Plain scripts, no build step. `index.html` loads what it borrows from `../gladia
 - `js/shim.js`: what the borrowed files expect to find. Own saves and settings; nothing of Gladiator's is read or written.
 - `js/heraldry.js`, `js/gear.js`, `js/dragon.js`, `js/paint.js`: arms, armour, dragons, the places behind a duel. `js/nature.js`: trees, peaks, ground, light. `js/rooms.js`: every room, painted.
 - `js/battle.js` (rules, no screen) and `js/battleview.js` (the screen). `js/ride.js` has both halves.
+- Dragons are solid. `js/wyrmform.js` sculpts one (every age and every blood its own shape), `js/wyrmpose.js` holds its bones, `js/wyrmgl.js` lights it on a hidden WebGL canvas and copies it into the painting, `js/wyrmlife.js` decides what it does and what it sounds like. Where WebGL2 is missing, `js/dragon.js` still draws the flat one.
 - `js/lore.js`: kingdoms, dragons, people. `js/world.js`: a life, its half years, its heirs. `js/story.js`: the story, one node after another. `js/court.js`: who comes to the door, and what comes back.
 - `js/road.js` (rules of the summer: days, places, work, trade, journal), `js/voices.js` (what people say, and think of you), `js/tale.js` (its story), `js/vale.js` (its places, painted), `js/roam.js` (walking about in it). `js/crown.js`: the keys, the laws, other endings, the field after a battle.
 - `js/realm.js` (town, books, council, cities, envoys, dragon care), `js/siege.js` (the weeks outside a city), `js/events.js` (what happens because of them). No screen in any of them.
