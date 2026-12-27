@@ -27,10 +27,10 @@ void sc(vec2 uv,float z,out vec4 t){t=texture(uT,uv/z);t.xy=t.xy*2.-1.;}
 float sh(){vec3 q=vS.xyz/vS.w*.5+.5;if(q.x<.0||q.x>1.||q.y<0.||q.y>1.||q.z>1.)return 1.;float s=0.,e=1./${SHM}.;for(int i=0;i<8;i++){float a=float(i)*2.4+vP.x*.7;s+=texture(uD,vec3(q.xy+vec2(cos(a),sin(a))*e*(.8+float(i)*.36),q.z-.0024));}return s/8.;}
 void main(){float kind=floor(vD+.5);vec3 n=normalize(vN),V=uV,rn=normalize(vRN);bool back=dot(n,V)<0.;
 if(uMode.x>.5){if(kind>1.5)discard;o=vec4(.012,.005,.003,1.);return;}
-float ao=vA.x,big=vA.y,belly=vA.z,limb=vK.y,rough=.9,spec=.15,thru=0.;vec3 col=uHide,em=vec3(0.);vec2 q=vR.xy;vec4 N1=no(vec2(vR.x+vR.z*.6,vR.y-vR.z*.35)/420.),N2=no(vec2(vR.x-vR.z*.8,vR.y+vR.z*.5)/96.);
+float ao=vA.x,big=vA.y,belly=vA.z,limb=vK.y,rough=.95,spec=.09,thru=0.;vec3 col=uHide,em=vec3(0.);vec2 q=vR.xy;vec4 N1=no(vec2(vR.x+vR.z*.6,vR.y-vR.z*.35)/420.),N2=no(vec2(vR.x-vR.z*.8,vR.y+vR.z*.5)/96.);
 if(kind<.5){
  /* scales: two sizes of them, laid the way the wind goes, never quite the same twice */
- float zb=180.*uAge.x,zs=84.*uAge.x;vec3 w=pow(abs(rn),vec3(4.));w/=w.x+w.y+w.z;vec4 a,b,t;vec3 d=vec3(0.);float cav=0.,id=0.,B1=smoothstep(.34,.62,big+N2.x*.24-.12);
+ float zb=124.*uAge.x,zs=58.*uAge.x;vec3 w=pow(abs(rn),vec3(4.));w/=w.x+w.y+w.z;vec4 a,b,t;vec3 d=vec3(0.);float cav=0.,id=0.,B1=smoothstep(.34,.62,big+N2.x*.24-.12);
  vec2 wr=(N1.xy-.5)*16.;vec2 uz=vec2(-vR.x,vR.y)+wr,ul=vec2(-vR.y,vR.x)+wr;
  float L=smoothstep(.35,.65,limb);
  sc(uz,zb,a);sc(uz,zs,b);t=mix(b,a,B1);vec3 dz=vec3(-t.x,t.y,0.);float cz=t.z,iz=t.w;if(L>.01){vec4 l;sc(ul,zs*1.25,l);dz=mix(dz,vec3(l.y,-l.x,0.),L);cz=mix(cz,l.z,L);iz=mix(iz,l.w,L);}
@@ -46,30 +46,30 @@ if(kind<.5){
  else if(m<2.5&&m>1.5){pt=smoothstep(.58,.64,N2.x*.6+N2.z*.5+up*.1-.02);}
  else if(m<3.5&&m>2.5){pt=smoothstep(.5,.86,up+N1.x*.36-.14);}
  else if(m<4.5&&m>3.5){pt=smoothstep(.44,.66,N1.w*.7+N2.y*.34);}
- else if(m>4.5){pt=0.;hide=mix(hide,vec3(.42,.52,.62),smoothstep(.6,1.05,up+N2.x*.5-.25)*.7);spec+=.12;}
+ else if(m>4.5){pt=0.;hide=mix(hide,vec3(.34,.42,.5),smoothstep(.62,1.1,up+N2.x*.6-.3)*.6);spec+=.05;}
  hide=mix(hide,uMark*(.8+id*.3),pt*.82);
- vec3 bl=uBelly*(.78+id*.28)*(.85+N2.x*.3);col=mix(hide,bl,smoothstep(.12,.55,belly));
+ vec3 bl=mix(uBelly,uHide,.5)*(.78+id*.28)*(.85+N2.x*.3);col=mix(hide,bl,smoothstep(.12,.55,belly));
  if(uEx.w>.0){/* something is still burning under there */float q=(1.-smoothstep(.12,.5,cav))*smoothstep(.42,.72,N1.z*.6+N2.x*.45)*(1.-far)*(.55+.45*sin(uTime*1.3+vR.x*.02+N1.x*6.));em+=mix(uF0,uF1,q)*q*uEx.w;}
  col=mix(col,col*mix(.3,.8,soft),(1.-smoothstep(.1,.75,cav))*sk);col=mix(col,col*1.2+vec3(.008,.007,.006),smoothstep(.72,.95,cav)*sk);
  /* dust in the joints, old age round the edges */
- col=mix(col,vec3(.2,.14,.09),limb*smoothstep(60.,0.,vR.y)*.45);col=mix(col,mix(col,vec3(dot(col,vec3(.33)))*1.35,.5),smoothstep(3.3,4.,uAge.z)*smoothstep(.45,.8,N1.w)*.6);
+ col=mix(col,vec3(.2,.14,.09),limb*smoothstep(60.,0.,abs(vR.y))*.4);col=mix(col,mix(col,vec3(dot(col,vec3(.33)))*1.35,.5),smoothstep(3.3,4.,uAge.z)*smoothstep(.45,.8,N1.w)*.6);
  for(int i=0;i<4;i++){vec4 s=uScar[i];if(s.w<.5||limb>.9)continue;vec2 v=vR.xy-s.xy;float an=s.z;v=vec2(v.x*cos(an)+v.y*sin(an),-v.x*sin(an)+v.y*cos(an));v.y+=sin(v.x*.09+s.x)*3.;float l=1.-smoothstep(s.w*.6,s.w,abs(v.x)),e=(1.-smoothstep(1.4,3.4+N2.x*2.,abs(v.y)))*l;col=mix(col,mix(col*1.5,vec3(.34,.17,.13),.5),e*.7);d+=vec3(0.,sign(v.y)*e*.8*step(1.2,abs(v.y)),0.);cav=mix(cav,.8,e);spec=mix(spec,.3,e);}
  if(uGl.w>.01){float g=smoothstep(1.-uGl.w*.5,1.-uGl.w*.5+.1,N2.z*.7+N1.x*.36);col=mix(col,vec3(.16,.004,.004),g*.9);rough=mix(rough,.2,g);spec=mix(spec,1.1,g);float dr=smoothstep(.62,.7,no(vec2(vR.x/46.,vR.y/600.)).x)*uGl.w*.8;col=mix(col,vec3(.12,.003,.003),dr);}
- n=normalize(n+(vX*d.x+vY*d.y+vZ*d.z)*(1.25*sk));rough=mix(rough,.92,N2.y)-.2*smoothstep(.6,.95,cav)*(1.-soft);spec*=mix(.55,1.25,cav)*(1.-bm*.4);
+ n=normalize(n+(vX*d.x+vY*d.y+vZ*d.z)*(1.75*sk)+(N2.xyz-.5)*.34*(1.-far));rough=mix(rough,.95,N2.y)-.2*smoothstep(.6,.95,cav)*(1.-soft);spec*=mix(.55,1.25,cav)*(1.-bm*.4);
  /* fire on its way up shows between the scales */
  if(uGl.x>.01){float g=smoothstep(uGl.y,uGl.y+60.,vA.w)*(1.-smoothstep(uGl.z-40.,uGl.z+50.,vA.w));em+=(uF1*1.6+uF2*.5)*g*uGl.x*(pow(1.-cav,2.)*2.6+smoothstep(.0,.7,belly)*.9)*(1.-limb)*(.82+.18*sin(uTime*23.+vA.w*.1));}
-}else if(kind<1.5){float u=vK.z,r=.5+.5*sin(u*70.+N2.x*5.);col=mix(uHorn*.42+uHide*.12,uHorn,smoothstep(.02,.55,u))*(.74+N2.x*.42);col*=mix(.8,1.,r);col=mix(col,uHorn*.28,smoothstep(.74,1.,u)*.7);if(vK.w>.7)col=mix(vec3(.035,.026,.02),uHorn*.5,.32+.3*N2.y)*(.7+u*.5);if(vK.w>.3&&vK.w<.7)col=mix(uHide*.8,uHorn*.62,.3+.5*smoothstep(.3,.9,u))*(.7+.5*N2.x);n=normalize(n+vX*(r-.5)*.24+(N2.xyz-.5)*.22);rough=.46;spec=.5;}
-else if(kind<2.5){col=mix(vec3(.42,.27,.12),vec3(.84,.77,.6),smoothstep(0.,.5,vK.z));rough=.22;spec=.8;em+=uF1*uGl.x*step(uGl.y,900.)*.12;}
+}else if(kind<1.5){float u=vK.z,r=.5+.5*sin(u*70.+N2.x*5.);col=mix(uHorn*.42+uHide*.12,uHorn,smoothstep(.02,.55,u))*(.74+N2.x*.42);col*=mix(.8,1.,r);col=mix(col,uHorn*.28,smoothstep(.74,1.,u)*.7);if(vK.w>.7)col=mix(vec3(.035,.026,.02),uHorn*.5,.32+.3*N2.y)*(.7+u*.5);if(vK.w>.3&&vK.w<.7)col=mix(uHide*.8,uHorn*.62,.3+.5*smoothstep(.3,.9,u))*(.7+.5*N2.x);n=normalize(n+vX*(r-.5)*.24+(N2.xyz-.5)*.5);rough=.78;spec=.14;}
+else if(kind<2.5){/* old ivory: black at the gum, brown up the side, and never white */float g0=smoothstep(.12,.95,vK.z+(N2.y-.5)*.5);col=mix(vec3(.055,.03,.018),mix(vec3(.30,.20,.09),vec3(.42,.33,.19),fract(vK.w*7.3)),g0);col*=.62+N2.x*.6;col=mix(col,vec3(.1,.02,.014),smoothstep(.62,.8,N2.z)*.5);rough=.5;spec=.3;em+=uF1*uGl.x*step(uGl.y,900.)*.12;}
 else if(kind<3.5){/* an eye: a wet ball with a burning ring in it, and something behind that */vec2 e=vec2(vK.z,vK.w)-uEx.xy*.42;float r=length(e),y=uAge.z,ir=mix(.86,.76,clamp(y/3.,0.,1.)),sl=mix(.42,.1,clamp(y/2.4,0.,1.)),fi=no(vec2(atan(e.y,e.x)*.7,r*.12)).x;vec3 I=uEye*mix(.5,1.5,smoothstep(ir,.12,r))*(.62+fi*.8);I=mix(I,uEye*vec3(1.1,.62,.25),smoothstep(.3,.1,r)*.6);float pu=length(vec2(e.x/sl,e.y/(ir*.94)));col=mix(vec3(.004),I,smoothstep(.9,1.12,pu));col=mix(col,uHide*.35+vec3(.03,.012,.008),smoothstep(ir-.08,ir+.03,r));if(uEx.z>.5){col=mix(vec3(.62,.7,.74),vec3(.3,.38,.42),smoothstep(.2,.7,r));}em+=col*mix(.1,.62,clamp((y-1.)/3.,0.,1.));rough=.05;spec=1.6;ao=mix(ao,1.,.5)*smoothstep(1.15,.2,vK.w);}
 else if(kind<4.5){col=mix(vec3(.3,.05,.05),vec3(.46,.13,.11),N2.x)*.9;float g=uGl.x;em+=mix(uF1,uF2,.4)*g*g*1.7*(.6+.4*N2.y);rough=.18;spec=.9;ao*=.62;}
 else{/* wing skin. Thin at the edge, thick by the bone, and the light comes through it */float u=vK.z,v=vK.w,id=vA.w;vec4 h1=no(vec2(u*.42+id*.23,v*.5+id*.11)),h2=no(vec2(u*1.7+id*.31,v*1.1));float ve=min(abs(h1.x-.5),abs(h2.y-.5)*1.4+.015);ve=1.-smoothstep(.008,.034,ve);float fin=id>8.?.5:id<3.5?min(u,1.-u):min(1.-u,.5);
 if(uMode.z>.5&&id<4.5){float rg=no(vec2(u*.8+id*.37,v*.6+.3)).z*.8+h2.z*.3;if(v>.38&&fin>.09&&rg*(.4+v*.72)>mix(.8,.68,uMode.z-1.))discard;if(v>.9-h2.x*.3&&fin>.05&&h2.y>.6)discard;}
 col=uMem*(.4+h1.y*.5);col=mix(col,uHide*.7,(1.-smoothstep(0.,.2,fin))*.45+(id>3.5&&id<4.5?(1.-smoothstep(0.,.4,min(u,v)))*.55:0.));col=mix(col,uMem*.32+vec3(.02,.002,0.),ve*.62);col*=mix(1.,.72,smoothstep(.72,1.,v)*(id<4.5?1.:0.));col=mix(col,col*.72,smoothstep(.46,.6,h2.z)*.5);if(uMode.y>.5&&uMode.y<1.5)col=mix(col,uMark,smoothstep(.55,.7,.5+.5*sin(v*17.+h1.x*4.))*.3);
-n=normalize(n+(vec3(h1.z,h1.y,h1.w)-.5)*.4+(ve*.3)*vec3(h1.x-.5,h1.y-.5,0.));thru=mix(.95,.34,ve)*mix(.55,1.,smoothstep(0.,.25,fin));rough=.6;spec=.16;}
+n=normalize(n+(vec3(h1.z,h1.y,h1.w)-.5)*.4+(ve*.3)*vec3(h1.x-.5,h1.y-.5,0.));thru=mix(.95,.34,ve)*mix(.55,1.,smoothstep(0.,.25,fin));rough=.8;spec=.05;}
 {float f=dot(n,V);if(kind>4.5){if(f<-.02)n=-n;}else if(f<.0)n=normalize(n-V*f*1.7);}
 /* light */
 float s=sh(),nl=dot(n,uL),w=kind>4.5?.1:.16,df=clamp((nl+w)/(1.+w),0.,1.);df*=df*.35+.65;vec3 H=normalize(uL+V);float nh=max(dot(n,H),0.),nv=max(dot(n,V),.0),pw=exp2(mix(10.,3.2,rough)),sp=pow(nh,pw)*(pw+8.)/42.*spec*step(0.,nl),fz=pow(1.-nv,4.);
-vec3 am=mix(uGnd,uSky,n.y*.5+.5)*ao,lit=am+uSun*df*s*mix(.6,1.,ao);vec3 c=col*lit+uSun*sp*s*mix(ao,1.,.3)*mix(vec3(1.),col*2.,.25)+uSky*(fz*.26*clamp(n.y+.45,0.,1.)+(rough<.3?.25*fz+.06:0.))*ao*(kind>2.5&&kind<3.5?.7:1.);
+vec3 am=mix(uGnd,uSky,n.y*.5+.5)*ao,lit=am+uSun*df*s*mix(.6,1.,ao);vec3 c=col*lit+uSun*sp*s*mix(ao,1.,.3)*mix(vec3(1.),col*2.,.25)+uSky*(fz*(kind>4.5?.03:.2)*clamp(n.y+.45,0.,1.)+(rough<.3?.25*fz+.06:0.))*ao*(kind>2.5&&kind<3.5?.7:1.);
 if(thru>0.){float bk=max(-dot(n,uL),0.);c+=col*vec3(1.5,.92,.66)*uSun*(bk*.95+.1)*thru*mix(.35,1.,s);}
 if(kind>2.5&&kind<3.5){float g=pow(max(dot(n,normalize(uL+V+vec3(.12,.2,0.))),0.),240.)*3.;c+=vec3(g)+vec3(.35)*pow(max(dot(n,normalize(V+vec3(-.35,-.25,0.))),0.),60.)*.25;}
 if(uFire.w>.01){vec3 f=uFire.xyz-vP;float d2=dot(f,f),fl=max(dot(n,f)/sqrt(d2+1.),0.)*.86+.14;c+=(col*1.4+.03)*mix(uF1,uF2,.25)*fl*uFire.w*52000./(d2+26000.)*mix(.5,1.,ao);if(thru>0.)c+=col*uF1*uFire.w*thru*20000./(d2+26000.);}
@@ -106,7 +106,7 @@ precision mediump float;out vec4 o;void main(){o=vec4(1.);}`;
   Gx.ready = () => Gx.on && !lost && start() && !!P;
 
   /* a dragon, ready to be drawn. The oldest one in the drawer is thrown away */
-  const key = (L) => [L.id || L.kind, L.age, L.hide, L.wing, L.head, L.scars].join(), get = (L) => { const k = key(L); let e = kept.get(k); if (!e) { const G = F.make(L, 1), g2 = F.make(L, 2); G.A2 = F.AGE[L.age] || F.AGE.adult; e = { G, m: mesh(G), l: mesh(g2), c: { hide: grim(rgb(L.hide), L.pat === "frost" ? 0.46 : 0.7), belly: rgb(L.belly).map((v) => v * (L.pat === "frost" ? 0.56 : 0.7)), mem: grim(rgb(L.mem), 0.62), horn: rgb(L.horn), eye: rgb(L.eye), mark: rgb(L.mark || L.hide).map((v) => v * (L.mark ? 1 : 0.4)), f: L.fire.map(rgb) }, sc: scars(L, G) }; if (kept.size >= 9) { const [o, v] = kept.entries().next().value; for (const m of [v.m, v.l]) { gl.deleteVertexArray(m.v); gl.deleteBuffer(m.b); gl.deleteBuffer(m.i); } kept.delete(o); } } else kept.delete(k); kept.set(k, e); return e; };
+  const key = (L) => [L.id || L.kind, L.age, L.hide, L.wing, L.head, L.scars].join(), get = (L) => { const k = key(L); let e = kept.get(k); if (!e) { const G = F.make(L, 1), g2 = F.make(L, 2); G.A2 = F.AGE[L.age] || F.AGE.adult; e = { G, m: mesh(G), l: mesh(g2), c: { hide: grim(rgb(L.hide), L.pat === "frost" ? 0.24 : 0.6), belly: rgb(L.belly).map((v) => v * (L.pat === "frost" ? 0.34 : 0.62)), mem: grim(rgb(L.mem), 0.62), horn: rgb(L.horn).map((v) => v * 0.3), eye: rgb(L.eye), mark: rgb(L.mark || L.hide).map((v) => v * (L.mark ? 1 : 0.4)), f: L.fire.map(rgb) }, sc: scars(L, G) }; if (kept.size >= 9) { const [o, v] = kept.entries().next().value; for (const m of [v.m, v.l]) { gl.deleteVertexArray(m.v); gl.deleteBuffer(m.b); gl.deleteBuffer(m.i); } kept.delete(o); } } else kept.delete(k); kept.set(k, e); return e; };
   /* the brighter a hide is, the more dirt there is on it */
   const grim = (c, k) => { const m = max(...c), g = (c[0] + c[1] + c[2]) / 3, q = k * lerp(1, 0.6, clamp((m - 0.03) * 8, 0, 1)); return c.map((v) => lerp(v, g, 0.16) * q); };
   const scars = (L, G) => { const o = new Float32Array(16); if (!L.scars && G.A.n < 4) return o; const s = (L.id || "x").length * 3.7 + (L.id || "x").charCodeAt(0), r = (i) => { const v = S(s + i * 12.9) * 4371.5; return v - Math.floor(v); }; for (let i = 0; i < 4; i++) { o[i * 4] = i === 3 ? G.head[0] + 22 : lerp(-90, 130, r(i)) * G.A.len; o[i * 4 + 1] = i === 3 ? G.head[1] + 10 : G.H + lerp(-26, 46, r(i + 4)); o[i * 4 + 2] = i === 3 ? 1.1 : lerp(-1.1, 1.3, r(i + 8)); o[i * 4 + 3] = i === 3 ? 22 : 30 + r(i + 9) * 34; } return o; };
@@ -142,7 +142,7 @@ precision mediump float;out vec4 o;void main(){o=vec4(1.);}`;
     const gw = p.glow || 0; gl.uniform4f(u.uAge, A.scale, A.soft, A.n, A.gaunt || 0); const s0 = G.neckS, g1 = s0[0] + (s0[1] - s0[0]) * clamp(gw * 1.9, 0, 1.2); gl.uniform4f(u.uGl, min(1.4, gw), s0[0] + (s0[1] - s0[0]) * clamp(gw * 1.5 - 0.9, -0.2, 0.7), g1, p.hurt || 0); gl.uniform4f(u.uEx, p.gx || 0, p.gy || 0, L.eye === "#ffffff" ? 1 : 0, L.ember || 0); wound.set(e.sc); gl.uniform4fv(u.uScar, wound); gl.uniform1f(u.uTime, T);
     let fire = [0, 0, 0, 0]; if (p.fireAt) { const q = p.fireAt; fire = [q[0], q[1], q[2] || 60, p.fireLit ?? 1]; } else if (gw > 0.25 && (p.jaw || 0) > 0.3) { const q = view(F.v.add(po.mouth, po.dir, 60 * A.head)); fire = [q[2], q[3] - 10, q[4] + 26, clamp(gw - 0.2, 0, 1.2) * 1.25]; } gl.uniform4f(u.uFire, ...fire); gl.uniform4f(u.uMode, 0, PAT[L.pat] || 0, L.holes ? 2 : L.rag ? 1.4 : 0, p.haze || 0);
     gl.uniform1f(u.uOut, 0); gl.disable(gl.CULL_FACE); parts(body);
-    if (p.line !== 0) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); gl.uniform1f(u.uOut, clamp(0.95 / k, 0.7, 5)); gl.uniform4f(u.uMode, 1, 0, 0, 0); parts(body, 0); gl.disable(gl.CULL_FACE); } gl.bindVertexArray(null); gl.disable(gl.SCISSOR_TEST);
+    if (p.line !== 0) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); gl.uniform1f(u.uOut, clamp(0.7 / k, 0.5, 5)); gl.uniform4f(u.uMode, 1, 0, 0, 0); parts(body, 0); gl.disable(gl.CULL_FACE); } gl.bindVertexArray(null); gl.disable(gl.SCISSOR_TEST);
     ctx.save(); ctx.imageSmoothingEnabled = true; ctx.drawImage(cv, 0, cv.height - ph, pw, ph, x0 * L.size, -y1 * L.size, (x1 - x0) * L.size, (y1 - y0) * L.size); ctx.restore(); return pts(L, po, view, G);
   };
   /* its shadow, travelling over the ground far below it: softer and paler the higher it goes, and pushed aside by a low sun */
