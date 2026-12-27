@@ -1,6 +1,7 @@
 /* Wyrmcrown · js/ui.js: the talking, the choosing, the chair and the half year. Uses Gladiator's windows, buttons and living pictures. */
 (function (GL, WY) {
   "use strict";
+  GL.ui.SECTIONS = GL.ui.SECTIONS || []; /* Gladiator's number keys open rooms that are not here */
   const { Sim, STORY: N, COURT: C, Cast: C0 } = WY, ui = GL.ui, act = GL.act, U = GL.U, esc = U.esc, $ = ui.$, body = document.body, play = (n) => GL.Audio.play(n), S = () => WY.S, clamp = U.clamp, X = (WY.UI = {});
   const ic = (n) => GL.icon(n) || "", cap = (t) => t[0].toUpperCase() + t.slice(1), outs = (L) => (L.length ? `<ul class="outs">${L.map(([t, g]) => `<li class="${g ? "good" : g === null || g === undefined ? "so" : "bad neg"}">${esc(t)}</li>`).join("")}</ul>` : ""), tell = (L) => L.slice(0, 5).forEach(([t, g]) => GL.toast(t, g ? "good" : g === null ? "" : "bad"));
   /* what a choice did comes as [words, good]; the borrowed window only knows words */ { const say = ui.say; ui.say = (h, t, out = [], o) => say(h, t, out.map((x) => (Array.isArray(x) ? x[0] : x)), o); }
@@ -143,9 +144,9 @@
   /* she crosses the sky behind the name, now and then */
   X.sky = (c, t) => { const u = (t % 26) / 15; if (u > 1) return; const x = 1500 - u * 1900, y = 210 + Math.sin(t * 0.9) * 24; c.save(); c.translate(x, y); c.scale(-1, 1); WY.Gl.light = "dusk"; const L = { ...WY.DRAGONS.morvagh.look, size: 0.36 }, gl = clamp(Math.sin(t * 0.7) * 3, 0, 1); X.sky.f = (X.sky.f || 0) + clamp(t - (X.sky.t || t), 0, 0.1) * WY.Life.beat(L) * (1 - gl * 0.6); X.sky.t = t; WY.Dragon.draw(c, L, { t, fly: 1, sp: 1, flap: X.sky.f, glide: gl, hx: 250, hy: -10, ha: 0.12, tx: -520, ty: 24, look: 0.3, bank: Math.sin(t * 0.5) * 0.24, pitch: -Math.cos(t * 0.9) * 0.06, glow: 0.3, haze: 0.2, hazeCol: "#a08a86" }); c.restore(); };
   let cr = null; const SK = [0, 1, 2, 3, 4, 5, 6];
-  X.create = async (old) => { if (!old && Sim.peek() && !(await ui.ask("A new life?", "This writes over the life you have.", "Begin", "Go back", "red"))) return; cr = { step: 0, start: "peasant", name: "", f: 0, skin: 1, hair: "#46301f", hs: "messy", bs: "stubble", hl: "even", mode: "brutal", old: old || null }; ui.mode = "create"; body.dataset.mode = "create"; X.form(); };
+  X.create = async (old) => { if (!old && Sim.peek() && !(await ui.ask("A new life?", "This writes over the life you have.", "Begin", "Go back", "red"))) return; cr = { step: 0, start: "thrall", name: "", f: 0, skin: 1, hair: "#46301f", hs: "messy", bs: "stubble", hl: "even", mode: "brutal", old: old || null }; ui.mode = "create"; body.dataset.mode = "create"; X.form(); };
   X.crec = () => { const st = Sim.STARTS[cr.start], r = WY.rec({ id: "me", name: cr.name || "You", kit: st.kit, a: st.a, b: st.b, emb: st.emb, f: cr.f, skin: cr.skin, hair: cr.hair, hs: cr.hs, bs: cr.bs, age: 19, lvl: st.lvl, build: "athletic", height: "m", bare: st.kit === "sergeant" }); r.look.hl = cr.hl; return r; };
-  X.stand = () => ui.setScene({ peasant: "w-village", sword: "w-camp", bastard: "w-throne" }[cr.start], [{ f: X.crec(), x: 330, y: 640, s: cr.step === 2 ? 2.5 : 2, face: 1, st: { bare: 1 } }], { close: 1.02 });
+  X.stand = () => ui.setScene({ thrall: "w-r-cut", peasant: "w-village", sword: "w-camp", bastard: "w-throne" }[cr.start], [{ f: X.crec(), x: 330, y: 640, s: cr.step === 2 ? 2.5 : 2, face: 1, st: { bare: 1 } }], { close: 1.02 });
   X.form = () => {
     const row = (k, L, f) => `<div class="pk ${f ? "sw" : ""}">${L.map((x, i) => `<button data-a="w_set1:${k}:${i}" class="${cr[k] === (f ? x : Array.isArray(x) ? x[0] : x) ? "on" : ""}" ${f ? `style="background:${f(x)}" aria-label="${k} ${i + 1}"` : ""}>${f ? "" : Array.isArray(x) ? x[1] : cap(String(x))}</button>`).join("")}</div>`; X.stand();
     X.F = { f: [[0, "Man"], [1, "Woman"]], skin: SK, mode: [["brutal", "Brutal"], ["kind", "Kinder"]], start: Object.keys(Sim.STARTS) };

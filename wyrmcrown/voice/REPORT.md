@@ -1,0 +1,15 @@
+# The voices of Wyrmcrown: a check
+
+Written by `node voice/tools/check.js --decode`. Nothing is wrong.
+
+| | Number | |
+|---|---|---|
+| Valid references | 3819 | Lines in the game with a recording that is there, whole, and the length that it says |
+| Missing audio | 0 | The words are shown for as long as it would take to say them. Nothing stops |
+| Unused audio | 0 | Recordings that nobody can say any more |
+| Duplicate identifiers | 0 | Two lines with one name, or one recording under two names |
+| Missing subtitles | 0 | A voice with no words for it |
+| Broken speaker references | 0 | A line given to somebody who does not exist or has no voice |
+| Playback errors | 0 | Every file was decoded from beginning to end |
+
+76 voices, 3819 lines, 174 minutes.
