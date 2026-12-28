@@ -425,6 +425,80 @@ shape("ball", new T.SphereGeometry(0.5, 10, 7));
 }
 shape("block", new T.BoxGeometry());
 const outline = new T.MeshBasicMaterial({ color: 0x97b3b9, side: T.BackSide });
+// Neck-length locs, parted to frame the face. Roots stay dark and the color
+// warms toward the ends. Each loc hangs from its own hinge so it can swing.
+const locTones = [0x1c1416, 0x33201d, 0x5f3324, 0x82472d, 0x99583a];
+function addLocs(head, part) {
+  const hinges = [];
+  let roll = 41;
+  const vary = (n) => ((roll = (roll * 16807) % 2147483647) / 2147483647 - 0.5) * n;
+  const up = new T.Vector3(0, 1, 0);
+  function strand(parent, a, b, thick, c) {
+    const along = b.clone().sub(a),
+      mid = a.clone().add(b).multiplyScalar(0.5),
+      m = part(parent, "limb", mid.x, mid.y, mid.z, thick, along.length() * 1.14, thick, c, true);
+    m.quaternion.setFromUnitVectors(up, along.normalize());
+  }
+  // The scalp and the grown-in roots either side of the parting.
+  part(head, "ball", 0, 0.232, 0.026, 0.268, 0.215, 0.285, locTones[0]);
+  part(head, "ball", 0, 0.15, 0.07, 0.236, 0.27, 0.175, locTones[1], true);
+  for (const [count, spread, top, low, open] of [
+    [21, 1, 0.326, -0.045, 0.66],
+    [16, 0.84, 0.29, -0.085, 1.02],
+  ])
+    for (let i = 0; i < count; i++) {
+      const turn = open + ((2 * PI - 2 * open) * i) / (count - 1) + vary(0.12),
+        x = sin(turn),
+        z = -cos(turn),
+        side = Math.sign(x) || 1,
+        front = clamp(-z),
+        thick = 0.037 + vary(0.011),
+        at = (r, y) =>
+          new T.Vector3(x * r * 1.03, y, z * r * (z < 0 ? 0.88 : 1.04) + 0.012);
+      const root = at(0.05, top);
+      root.x += side * 0.012;
+      const crown = at(0.122 * spread, top - 0.035 + vary(0.012)),
+        bend = at(0.163 * spread + vary(0.014), 0.232 + vary(0.018));
+      strand(head, root, crown, thick, locTones[0]);
+      strand(head, crown, bend, thick, locTones[1]);
+      const hinge = new T.Group();
+      hinge.position.copy(bend);
+      hinge.userData.lag = i * 0.7 + spread;
+      head.add(hinge);
+      hinges.push(hinge);
+      let from = new T.Vector3();
+      const length = bend.y - low + 0.045 * front + vary(0.11),
+        steps = 4;
+      for (let k = 1; k <= steps; k++) {
+        const to = new T.Vector3(
+          x * 0.012 * k * (k < 3 ? 1 : 0.55) + vary(0.022),
+          (-length * k) / steps,
+          z * 0.007 * k + vary(0.02),
+        );
+        strand(hinge, from, to, thick * (k === steps ? 0.8 : 1), locTones[Math.min(4, k + (vary(1) > 0.16 ? 1 : 0))]);
+        from = to;
+      }
+    }
+  return hinges;
+}
+// Let locs fall straight down when the head tips, and trail behind movement.
+function swingLocs(rig, speed, air) {
+  if (!rig.locs) return;
+  const tip = rig.body.rotation.x + rig.spine.rotation.x + rig.head.rotation.x,
+    hang = clamp(-tip * 0.85, -0.7, 0.95),
+    sway = Math.min(0.17, speed * 0.034);
+  for (const h of rig.locs) {
+    const lag = h.userData.lag;
+    // Hair on the face side stops at the cheek instead of passing through it.
+    const inward = h.position.z < 0 ? 0.35 : 1;
+    h.rotation.x =
+      (hang > 0 ? hang : hang * inward) -
+      speed * 0.03 -
+      air * 0.75 +
+      sway * sin(rig.phase * 2 + lag * 0.4);
+    h.rotation.z = sway * 0.8 * sin(rig.phase + lag * 0.3);
+  }
+}
 // Height, build, shoulders, waist, hips, then hair, skin and trouser colors.
 const builds = [
   [0.96, 0.97, 0.89, 0.83, 1.02, 0x3d2833, 0xd5a181, 0x292237],
@@ -487,9 +561,13 @@ function person(color, hero = false, style = -1) {
       part(head, "block", 0.05 * s, 0.174, -0.134, 0.019, 0.024, 0.012, 0x17131a, true);
     part(head, "block", 0.052 * s, 0.207, -0.127, 0.058, 0.013, 0.019, hair, true);
   }
-  // Every scalp starts as a cap, set back from the brow.
-  part(head, "ball", 0, 0.238, 0.024, 0.262, 0.205, 0.28, hair);
-  part(head, "ball", 0, 0.155, 0.076, 0.238, 0.23, 0.16, hair, true);
+  // The bartender keeps the same locs after the bite.
+  const locs = hero || style === 5 ? addLocs(head, part) : null;
+  if (!locs) {
+    // Every other scalp starts as a cap, set back from the brow.
+    part(head, "ball", 0, 0.238, 0.024, 0.262, 0.205, 0.28, hair);
+    part(head, "ball", 0, 0.155, 0.076, 0.238, 0.23, 0.16, hair, true);
+  }
   if (style === 0) {
     // Burgundy peacoat, tied hair and a woven scarf.
     part(head, "ball", 0, 0.23, 0.17, 0.13, 0.13, 0.13, hair);
@@ -533,7 +611,6 @@ function person(color, hero = false, style = -1) {
     part(spine, "limb", 0, 0.27, 0, 0.405, 0.42, 0.292, 0x2a3440);
     part(spine, "skirt", 0, -0.06, -0.015, 0.415, 0.36, 0.33, 0x2a3440);
     part(spine, "limb", 0, 0.655, 0.008, 0.18, 0.065, 0.19, color);
-    part(head, "ball", 0.03, 0.31, -0.045, 0.23, 0.11, 0.17, hair).rotation.z = -0.2;
   } else if (style === 6) {
     // The hunter: brimmed hat, heavy beard and a long coat.
     part(spine, "skirt", 0, -0.17, 0, 0.6, 0.72, 0.46, color);
@@ -555,13 +632,6 @@ function person(color, hero = false, style = -1) {
       wing.rotation.y = -s * 0.75;
       wing.rotation.z = -s * 0.22;
     }
-    // Hair swept back off the brow in long, uneven locks.
-    for (let i = -2; i <= 2; i++) {
-      let lock = part(head, "ball", i * 0.049, 0.29 - Math.abs(i) * 0.022, 0.075, 0.09, 0.115, 0.3 + random() * 0.07, 0x151c29);
-      lock.rotation.x = 0.3 + random() * 0.16;
-      lock.rotation.y = i * 0.16;
-    }
-    part(head, "ball", 0, 0.1, 0.13, 0.21, 0.24, 0.13, 0x151c29);
   }
   for (let s of [-1, 1]) {
     let leg = joint(body, 0.103 * s * hip, 0.9, 0),
@@ -591,7 +661,7 @@ function person(color, hero = false, style = -1) {
   shadow.rotation.x = -PI / 2;
   shadow.position.y = 0.078;
   root.add(shadow);
-  return { root, body, spine, legs, arms, head, phase: 0 };
+  return { root, body, spine, legs, arms, head, locs, phase: 0 };
 }
 function pose(a, dt) {
   if (a.dead && elapsed - a.fallTime >= 0.46) {
@@ -670,6 +740,7 @@ function pose(a, dt) {
     spine.rotation.x = 0;
     head.rotation.x = 0;
   }
+  swingLocs(rig, g, air);
   legs.forEach(([leg, knee, foot], i) => {
     let s = i ? 1 : -1;
     // Solve the two leg segments to put the planted boot on the road.
@@ -772,7 +843,7 @@ gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
 });
 const batches = {};
 for (let [name, geometry] of Object.entries(shapes)) {
-  const cloth = new T.InstancedMesh(geometry, clothMaterial, 320),
+  const cloth = new T.InstancedMesh(geometry, clothMaterial, name === "limb" ? 760 : 320),
     rim = new T.InstancedMesh(geometry, outline, 24);
   cloth.setColorAt(0, new T.Color());
   cloth.instanceColor.setUsage(T.DynamicDrawUsage);
