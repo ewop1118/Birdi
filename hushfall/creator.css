@@ -1,0 +1,110 @@
+#creator {
+  position: fixed;
+  inset: 0;
+  display: flex;
+}
+#spin {
+  flex: 1;
+}
+#looks {
+  width: 56%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px var(--edge) 0 16px;
+  background: linear-gradient(90deg, #08111ee0, #060f19f7 12%);
+}
+#looks header {
+  gap: 8px;
+  letter-spacing: 1px;
+}
+#looks header span {
+  flex: 1;
+  font: 20px Georgia, serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #ffe3b8;
+  white-space: nowrap;
+}
+#looks button {
+  height: 40px;
+  padding: 0 12px;
+  letter-spacing: 0.3px;
+  text-transform: none;
+  font: 600 13px Arial;
+  border-color: #e4d5b73d;
+  flex: none;
+}
+#looks button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: #3a3122;
+  color: #ffe9c6;
+}
+#looks #lookDone {
+  background: var(--gold);
+  color: #17202b;
+  border-color: var(--gold);
+}
+#lookTabs {
+  display: flex;
+  gap: 4px;
+  margin: 10px 0 0;
+  overflow-x: auto;
+  touch-action: pan-x;
+  border-bottom: 1px solid #e4d5b73d;
+}
+#lookTabs button {
+  border: 0;
+  background: none;
+  flex: 1;
+  color: #bbc5c8;
+}
+#looks #lookTabs button[aria-pressed="true"] {
+  background: none;
+  color: #ffe3b8;
+  box-shadow: inset 0 -3px var(--gold);
+}
+#lookList {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding-bottom: 26px;
+}
+#lookList *,
+#lookTabs * {
+  touch-action: inherit;
+}
+#lookList h3 {
+  font: bold 13px Arial;
+  color: #c9d1d2;
+  margin: 13px 0 7px;
+}
+#lookList div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#looks .swatch {
+  width: 42px;
+  padding: 0;
+}
+#looks .swatch[aria-pressed="true"] {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+@media (max-width: 740px) {
+  #looks header span {
+    display: none;
+  }
+  #looks header {
+    justify-content: flex-end;
+  }
+}
+/* Safari checks every ancestor before it lets a list scroll. */
+#creator,
+#looks {
+  touch-action: pan-x pan-y;
+}
+#spin {
+  touch-action: none;
+}

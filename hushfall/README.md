@@ -27,6 +27,7 @@ Three.js r160 (0.160.1) is included as three.min.js with its MIT license in LICE
 - index.html contains the game shell and script order. style.css handles hunt controls, phone safe areas and rotation. story.css handles dialogue, objectives and the pouring meter.
 - interiors.js builds the bar, apartment and pets. story.js runs the chapter menus, saves, service and pet care.
 - walks.js controls the three walks, sightings, calls and trust. trail.js handles the silent apartment, pursuit, lair and transformation.
+- look.js holds every appearance option and builds faces, hair, beards, details and outfits from the shared shapes. The saved look lives in local storage under hushfall.look.1. creator.js and creator.css run the character screen and the wardrobe. To add an option, extend its list in look.js and handle it in the matching build function.
 - carry.js handles grabbing, pulling, smears, dropping and hiding bodies.
 - manifest.webmanifest defines the standalone launch. hushfall-180.png is the Apple touch icon. hushfall-192.png and hushfall-512.png supply launcher sizes.
 

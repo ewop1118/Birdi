@@ -3,7 +3,8 @@ const T = THREE,
   cam = new T.PerspectiveCamera(59, 1, 0.055, 110),
   renderer = new T.WebGLRenderer({ antialias: false, alpha: false });
 document.body.prepend(renderer.domElement);
-let detail = 1;
+let detail = 1,
+  creating = false;
 function resize() {
   cam.aspect = innerWidth / (renderer.domElement.clientHeight || innerHeight);
   cam.updateProjectionMatrix();
@@ -425,62 +426,6 @@ shape("ball", new T.SphereGeometry(0.5, 10, 7));
 }
 shape("block", new T.BoxGeometry());
 const outline = new T.MeshBasicMaterial({ color: 0x97b3b9, side: T.BackSide });
-// Neck-length locs, parted to frame the face. Roots stay dark and the color
-// warms toward the ends. Each loc hangs from its own hinge so it can swing.
-const locTones = [0x1c1416, 0x33201d, 0x5f3324, 0x82472d, 0x99583a];
-function addLocs(head, part) {
-  const hinges = [];
-  let roll = 41;
-  const vary = (n) => ((roll = (roll * 16807) % 2147483647) / 2147483647 - 0.5) * n;
-  const up = new T.Vector3(0, 1, 0);
-  function strand(parent, a, b, thick, c) {
-    const along = b.clone().sub(a),
-      mid = a.clone().add(b).multiplyScalar(0.5),
-      m = part(parent, "limb", mid.x, mid.y, mid.z, thick, along.length() * 1.14, thick, c, true);
-    m.quaternion.setFromUnitVectors(up, along.normalize());
-  }
-  // The scalp and the grown-in roots either side of the parting.
-  part(head, "ball", 0, 0.232, 0.026, 0.268, 0.215, 0.285, locTones[0]);
-  part(head, "ball", 0, 0.15, 0.07, 0.236, 0.27, 0.175, locTones[1], true);
-  for (const [count, spread, top, low, open] of [
-    [21, 1, 0.326, -0.045, 0.66],
-    [16, 0.84, 0.29, -0.085, 1.02],
-  ])
-    for (let i = 0; i < count; i++) {
-      const turn = open + ((2 * PI - 2 * open) * i) / (count - 1) + vary(0.12),
-        x = sin(turn),
-        z = -cos(turn),
-        side = Math.sign(x) || 1,
-        front = clamp(-z),
-        thick = 0.037 + vary(0.011),
-        at = (r, y) =>
-          new T.Vector3(x * r * 1.03, y, z * r * (z < 0 ? 0.88 : 1.04) + 0.012);
-      const root = at(0.05, top);
-      root.x += side * 0.012;
-      const crown = at(0.122 * spread, top - 0.035 + vary(0.012)),
-        bend = at(0.163 * spread + vary(0.014), 0.232 + vary(0.018));
-      strand(head, root, crown, thick, locTones[0]);
-      strand(head, crown, bend, thick, locTones[1]);
-      const hinge = new T.Group();
-      hinge.position.copy(bend);
-      hinge.userData.lag = i * 0.7 + spread;
-      head.add(hinge);
-      hinges.push(hinge);
-      let from = new T.Vector3();
-      const length = bend.y - low + 0.045 * front + vary(0.11),
-        steps = 4;
-      for (let k = 1; k <= steps; k++) {
-        const to = new T.Vector3(
-          x * 0.012 * k * (k < 3 ? 1 : 0.55) + vary(0.022),
-          (-length * k) / steps,
-          z * 0.007 * k + vary(0.02),
-        );
-        strand(hinge, from, to, thick * (k === steps ? 0.8 : 1), locTones[Math.min(4, k + (vary(1) > 0.16 ? 1 : 0))]);
-        from = to;
-      }
-    }
-  return hinges;
-}
 // Let locs fall straight down when the head tips, and trail behind movement.
 function swingLocs(rig, speed, air) {
   if (!rig.locs) return;
@@ -488,15 +433,16 @@ function swingLocs(rig, speed, air) {
     hang = clamp(-tip * 0.85, -0.7, 0.95),
     sway = Math.min(0.17, speed * 0.034);
   for (const h of rig.locs) {
-    const lag = h.userData.lag;
+    const lag = h.userData.lag,
+      stiff = h.userData.stiff || 1;
     // Hair on the face side stops at the cheek instead of passing through it.
     const inward = h.position.z < 0 ? 0.35 : 1;
     h.rotation.x =
       (hang > 0 ? hang : hang * inward) -
       speed * 0.03 -
       air * 0.75 +
-      sway * sin(rig.phase * 2 + lag * 0.4);
-    h.rotation.z = sway * 0.8 * sin(rig.phase + lag * 0.3);
+      sway * stiff * sin(rig.phase * 2 + lag * 0.4);
+    h.rotation.z = sway * stiff * 0.8 * sin(rig.phase + lag * 0.3);
   }
 }
 // Height, build, shoulders, waist, hips, then hair, skin and trouser colors.
@@ -509,10 +455,29 @@ const builds = [
   [1.01, 0.98, 1, 0.9, 0.91, 0x1d1a20, 0xc29074, 0x1b2430],
   [1.08, 1.09, 1.14, 1.07, 1, 0x4a3b30, 0xc08a68, 0x231f1e],
 ];
+// Everyone in town has a face of their own: brows, eyes, nose and mouth.
+const faces = [
+  { brow: 3, eye: 9, nose: 3, mouth: 0, eyeColor: 1 },
+  { brow: 1, eye: 4, nose: 1, mouth: 0, eyeColor: 0 },
+  { brow: 4, eye: 7, nose: 4, mouth: 2, eyeColor: 6 },
+  { brow: 7, eye: 1, nose: 8, mouth: 3, eyeColor: 4 },
+  { brow: 8, eye: 6, nose: 6, mouth: 0, eyeColor: 2 },
+  null,
+  { brow: 5, eye: 2, nose: 7, mouth: 2, eyeColor: 6 },
+];
 function person(color, hero = false, style = -1) {
-  const [height, width, broad, waist, hip, hair, skin, pants] = builds[
-    style
-  ] || [1.02, 0.98, 1.05, 0.9, 0.91, 0x121a24, hero ? 0xb9b4bd : 0xc29074, 0x151e29];
+  // The player, before and after the bite, wears the saved look.
+  const own = hero || style === 5 ? look : null;
+  let [height, width, broad, waist, hip, hair, skin, pants] = builds[style] || [
+    1.02, 0.98, 1.05, 0.9, 0.91, 0x121a24, 0xc29074, 0x151e29,
+  ];
+  if (own) {
+    [height, width, broad, waist, hip] = bodyTypes[own.body][1];
+    hair = hairColors[own.hairColor][1][1];
+    skin = hero ? bittenSkin(skinTones[own.skin]) : skinTones[own.skin];
+    color = hero ? Object.values(coatColors)[own.coat] : cloths[own.cloth];
+  }
+  let sleeve = color;
 
   let root = new T.Group(),
     body = new T.Group(),
@@ -524,6 +489,8 @@ function person(color, hero = false, style = -1) {
   function part(parent, kind, x, y, z, w, h, d, c, bare = false) {
     let m = new T.Mesh(shapes[kind], new T.MeshBasicMaterial({ color: c }));
     m.userData.part = kind;
+    // renderNight() draws parts in batches, never one by one.
+    m.visible = false;
     parent.add(m);
     m.position.set(x, y, z);
     m.scale.set(w, h, d);
@@ -552,18 +519,20 @@ function person(color, hero = false, style = -1) {
   part(spine, "limb", 0, 0.68, 0.012, 0.125, 0.17, 0.135, skin, true);
   let head = joint(spine, 0, 0.72, 0);
   part(head, "skull", 0, 0.16, -0.012, 0.236, 0.31, 0.27, skin);
-  part(head, "block", 0, 0.142, -0.142, 0.036, 0.062, 0.042, shade(skin, 0.86), true);
-  part(head, "block", 0, 0.073, -0.127, 0.073, 0.013, 0.014, shade(skin, 0.5), true);
-  for (let s of [-1, 1]) {
-    part(head, "ball", 0.119 * s, 0.15, 0.006, 0.035, 0.072, 0.052, shade(skin, 0.9), true);
-    part(head, "block", 0.05 * s, 0.174, -0.128, 0.042, 0.024, 0.018, hero ? 0xff3428 : 0xeee6da, true);
-    if (!hero)
-      part(head, "block", 0.05 * s, 0.174, -0.134, 0.019, 0.024, 0.012, 0x17131a, true);
-    part(head, "block", 0.052 * s, 0.207, -0.127, 0.058, 0.013, 0.019, hair, true);
-  }
-  // The bartender keeps the same locs after the bite.
-  const locs = hero || style === 5 ? addLocs(head, part) : null;
-  if (!locs) {
+  buildFace(
+    head,
+    part,
+    own || faces[style] || faces[0],
+    skin,
+    own ? mixColor(hairColors[own.hairColor][1][0], 0x1a1412, 0.35) : dim(hair, 0.8),
+    hero,
+  );
+  let locs = null;
+  if (own) {
+    locs = buildHair(head, part, own, skin);
+    buildBeard(head, part, own, skin);
+    buildExtra(head, spine, part, own, skin);
+  } else {
     // Every other scalp starts as a cap, set back from the brow.
     part(head, "ball", 0, 0.238, 0.024, 0.262, 0.205, 0.28, hair);
     part(head, "ball", 0, 0.155, 0.076, 0.238, 0.23, 0.16, hair, true);
@@ -607,10 +576,7 @@ function person(color, hero = false, style = -1) {
     part(spine, "block", 0, 0.28, 0.3, 0.24, 0.17, 0.06, 0x3a4053);
     part(spine, "limb", 0, 0.115, 0, 0.41, 0.15, 0.3, color);
   } else if (style === 5) {
-    // The bartender: rolled shirt, dark waistcoat and apron.
-    part(spine, "limb", 0, 0.27, 0, 0.405, 0.42, 0.292, 0x2a3440);
-    part(spine, "skirt", 0, -0.06, -0.015, 0.415, 0.36, 0.33, 0x2a3440);
-    part(spine, "limb", 0, 0.655, 0.008, 0.18, 0.065, 0.19, color);
+    sleeve = buildOutfit(spine, head, part, own, skin, hip, waist, broad);
   } else if (style === 6) {
     // The hunter: brimmed hat, heavy beard and a long coat.
     part(spine, "skirt", 0, -0.17, 0, 0.6, 0.72, 0.46, color);
@@ -618,7 +584,7 @@ function person(color, hero = false, style = -1) {
     part(spine, "limb", 0, 0.645, 0.018, 0.27, 0.13, 0.28, shade(color, 0.75));
     part(head, "limb", 0, 0.262, 0, 0.47, 0.028, 0.5, 0x2b2420);
     part(head, "limb", 0, 0.335, 0.004, 0.27, 0.15, 0.29, 0x332a25);
-    part(head, "ball", 0, 0.05, -0.052, 0.205, 0.17, 0.19, hair);
+    part(head, "ball", 0, 0.03, -0.045, 0.2, 0.13, 0.18, hair);
   }
   if (hero) {
     // Raised collar, swept hair and split coat tails.
@@ -641,8 +607,8 @@ function person(color, hero = false, style = -1) {
     part(leg, "thigh", 0, -0.2, 0, 0.196 * hip, 0.5, 0.215, pants);
     part(shin, "calf", 0, -0.185, 0.008, 0.146, 0.43, 0.165, hero ? 0x101923 : pants);
     const foot = part(shin, "boot", 0, -0.4, -0.047, 0.125, 0.14, 0.29, 0x0c151f);
-    part(arm, "upper", 0, -0.15, 0, 0.158 * broad, 0.42, 0.18, color);
-    part(hand, "fore", 0, -0.14, 0, 0.122, 0.34, 0.137, color);
+    part(arm, "upper", 0, -0.15, 0, 0.158 * broad, 0.42, 0.18, sleeve === skin ? color : sleeve);
+    part(hand, "fore", 0, -0.14, 0, 0.122, 0.34, 0.137, sleeve);
     part(hand, "ball", 0, -0.355, -0.008, 0.074, 0.145, 0.1, skin);
     part(hand, "limb", -0.034 * s, -0.33, -0.045, 0.03, 0.085, 0.034, skin, true).rotation.x = 0.4;
     legs.push([leg, shin, foot]);
@@ -829,7 +795,7 @@ vec3 warm=vec3(0.);
 for(int i=0;i<8;i++){
 vec3 l=vec3(lightsXZ[i].x,4.6,lightsXZ[i].y)-w.xyz;
 warm+=vec3(1.,.66,.38)*exp(-dot(l.xz,l.xz)*.05)*(.16+.84*max(0.,dot(normalize(l),n)));}
-warm=mix(warm*.62,vec3(1.,.72,.45)*(.13+.3*max(0.,dot(n,normalize(vec3(.35,.9,.55))))),inside);
+warm=mix(warm*.62,vec3(1.,.72,.45)*(.05+.21*max(0.,dot(n,normalize(vec3(.35,.9,.55))))),inside);
 C=base*mix(form,1.,bright*.6)+(base+.035)*warm;
 F=(1.-exp(-pow(d*mist,1.72)))*.62*(1.-inside);
 gl_Position=projectionMatrix*viewMatrix*w;}`,
@@ -843,7 +809,7 @@ gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
 });
 const batches = {};
 for (let [name, geometry] of Object.entries(shapes)) {
-  const cloth = new T.InstancedMesh(geometry, clothMaterial, name === "limb" ? 760 : 320),
+  const cloth = new T.InstancedMesh(geometry, clothMaterial, 1400),
     rim = new T.InstancedMesh(geometry, outline, 24);
   cloth.setColorAt(0, new T.Color());
   cloth.instanceColor.setUsage(T.DynamicDrawUsage);
@@ -858,7 +824,6 @@ for (let [name, geometry] of Object.entries(shapes)) {
 function addPart(o) {
   const kind = o.userData.part;
   if (!kind) return;
-  o.visible = false;
   const isRim = o.material === outline,
     batch = batches[kind][isRim ? "rim" : "cloth"];
   if (batch.count >= batch.instanceMatrix.count) return;
@@ -882,6 +847,6 @@ function renderNight() {
     rim.instanceMatrix.needsUpdate = true;
   }
   clothMaterial.uniforms.inside.value =
-    typeof indoors === "function" && indoors() ? 1 : 0;
+    creating || (typeof indoors === "function" && indoors()) ? 1 : 0;
   renderer.render(scene, cam);
 }
