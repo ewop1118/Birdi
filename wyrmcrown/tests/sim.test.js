@@ -152,6 +152,10 @@ test("troubles come to the door only when they are true", () => {
 test("the front door can read the date of a life that nobody has picked up yet", () => {
   for (const [pro, want] of [[0, "30 June"], [1, "24 June"], [2, "9 June"]]) { const S = born("peasant", 3); WY.Road.start(S); S.road.pro = pro; WY.S = null; assert.equal(WY.Road.date(2, S.road), want); }
 });
+test("wounds from the burning mend on the way to the pit and to the wall", () => {
+  const N = WY.STORY, walk = (ids, hp) => { const S = born("peasant", 3); S.hp = hp; for (const id of ids) { const f = N[id].fx; Sim.apply(typeof f === "function" ? f(S) : f); } return S.hp; };
+  assert(walk(["m1", "m5", "m7"], 0.25) > 0.99); assert(walk(["m2l", "m5", "m7"], 0.3) > 0.85, "beaten in the ashes"); assert(walk(["m7h"], 0.3) >= 0.5, "sewn up at the inn"); assert(walk(["m11l", "m12", "r1", "r5"], 0.4) > 0.99);
+});
 test("a promise is remembered, whichever way it goes", () => {
   const S = born("peasant", 21); WY.Road.start(S); S.road.pro = 0; S.road.day = 10; const M = WY.Memory, v = () => S.mind.vows[0]; S.road.met.nan = 1; M.act("nan", "vow"); assert(v() && !v().end); const w = M.of("nan").w; assert.equal(M.ways("nan").filter((x) => !x.no && x.k !== "give").length, 0, "once a day"); S.road.day = 30; WY.Road.dawn([]); assert.equal(v().end, 2); assert(M.of("nan").w < w, "less trust"); assert(M.recall("nan").t.length > 4, "and Nan says so"); assert(M.story("nan").some((x) => /never brought/.test(x[1]))); /* an old save has none of this */ const old = JSON.parse(JSON.stringify(S)); delete old.mind; Sim.fix(old); assert(old.mind && old.mind.fac.commons === 0);
 });
