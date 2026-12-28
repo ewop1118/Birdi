@@ -1,0 +1,486 @@
+const $ = (id) => document.getElementById(id),
+  keys = {},
+  stick = { x: 0, z: 0 };
+let homeWaypoint = home,
+  repath = 0;
+let mode = "title",
+  elapsed = 0,
+  muted = false,
+  msgUntil = 0,
+  controls = false,
+  original = $("copy").innerHTML,
+  held = {},
+  previous = performance.now();
+const tutorial =
+  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to crates. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Esc pause.";
+let notice = "";
+function notify(m) {
+  notice = m;
+  msgUntil = elapsed + 2;
+}
+function resetInput() {
+  for (let k in keys) delete keys[k];
+  held = {};
+  stick.x = stick.z = 0;
+  $("nub").style.transform = "";
+  feeding = false;
+}
+function menu(title, content, button) {
+  resetInput();
+  document.body.classList.remove("hunting");
+  resize();
+  $("menu").hidden = false;
+  $("hud").hidden = true;
+  $("title").textContent = title;
+  original = content;
+  $("copy").innerHTML = content;
+  controls = false;
+  $("help").textContent = "Controls";
+  $("play").textContent = button;
+  $("restart").hidden = mode !== "pause";
+  sound.ctx?.suspend();
+}
+function pause() {
+  if (mode === "story") {
+    storyPause();
+    return;
+  }
+  if (mode === "play") {
+    mode = "pause";
+    menu(
+      "Paused",
+      "Drink 150 blood and return home before dawn.<p>Spared " +
+        spared +
+        " &nbsp; · &nbsp; Killed " +
+        killed +
+        " &nbsp; · &nbsp; Blood " +
+        blood +
+        "</p>Past the pale mark you get more blood and risk killing them. After 150, another feed alerts the hunter and earns bonus points.",
+      "Resume",
+    );
+  }
+}
+function end(reason) {
+  if (mode !== "play") return;
+  mode = "end";
+  let left = evidence.filter((e) => !e.hidden).length,
+    rank =
+      reason !== "Home"
+        ? "Lost"
+        : suspicion < 25 && !killed
+          ? "Ghost"
+          : suspicion < 60
+            ? "Nightstalker"
+            : "Ravager";
+  menu(
+    reason,
+    "Hunter rank &nbsp; <strong>" +
+      rank +
+      "</strong><p>Spared " +
+      spared +
+      " &nbsp; · &nbsp; Killed " +
+      killed +
+      " &nbsp; · &nbsp; Evidence left " +
+      left +
+      "</p>Blood " +
+      blood +
+      " &nbsp; · &nbsp; Suspicion " +
+      Math.ceil(suspicion) +
+      " / 100" +
+      "<br>Bonus score &nbsp; <strong>" +
+      bonus +
+      "</strong>",
+    "Hunt again",
+  );
+}
+function restart() {
+  leaveStory();
+  for (let a of [...people, hunter]) removeActor(a);
+  lastAlarm = -Infinity;
+  concealed = 0;
+  resetCarry();
+  alarmGroup = null;
+  warningGlow = 0;
+  bonus = 0;
+  $("tags").replaceChildren(door);
+  for (let m of stains.children) m.dispose();
+  stains.clear();
+  blood =
+    killed =
+    spared =
+    elapsed =
+    suspicion =
+    exposure =
+    progress =
+    beat =
+    stepClock =
+    msgUntil =
+    repath =
+      0;
+  hunter = report = dragging = leap = victim = target = null;
+  evidence = [];
+  hunger = S.hunger;
+  Object.assign(p, {
+    ...S.spawn,
+    dir: 0,
+    yaw: 0,
+    pitch: 0.12,
+    low: 0,
+    speed: 0,
+    jump: 0,
+    impact: -1,
+    land: 0,
+    air: 0,
+    load: 0,
+    lit: 0,
+    crouch: false,
+    wet: false,
+    reach: 0,
+  });
+  resetView();
+  spawnPeople();
+  mode = "title";
+  start();
+}
+function start() {
+  if (mode === "title") hideFront();
+  if (mode === "end") {
+    restart();
+    return;
+  }
+  document.body.classList.add("hunting");
+  resize();
+  sound.start();
+  mode = "play";
+  $("menu").hidden = true;
+  $("hud").hidden = false;
+  previous = performance.now();
+  resetInput();
+}
+$("play").onclick = start;
+$("pause").onclick = pause;
+$("restart").onclick = restart;
+$("help").onclick = () => {
+  controls = !controls;
+  $("copy").innerHTML = controls ? tutorial : original;
+  $("help").textContent = controls ? "Back" : "Controls";
+};
+$("audio").onclick = () => {
+  muted = !muted;
+  $("audio").textContent = muted ? "Sound off" : "Sound on";
+};
+$("gore").onclick = () => {
+  reduced = !reduced;
+  $("gore").textContent = "Reduced blood " + (reduced ? "on" : "off");
+  for (let e of evidence) if (e.mesh) e.mesh.scale.setScalar(reduced ? 0.3 : 1);
+};
+function joystick(e) {
+  let r = $("stick").getBoundingClientRect(),
+    x = (e.clientX - r.left - r.width / 2) / (r.width * 0.4),
+    z = (r.top + r.height / 2 - e.clientY) / (r.width * 0.4),
+    f = Math.max(1, hypot(x, z));
+  stick.x = x / f;
+  stick.z = z / f;
+  $("nub").style.transform =
+    "translate(" +
+    stick.x * r.width * 0.36 +
+    "px," +
+    -stick.z * r.width * 0.36 +
+    "px)";
+}
+for (let id of ["stick", "look", "action", "drag"]) {
+  let el = $(id);
+  el.onpointerdown = (e) => {
+    if (!["story", "play"].includes(mode) || held[id] || storyLocked()) return;
+    e.preventDefault();
+    el.setPointerCapture(e.pointerId);
+    held[id] = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    if (id === "stick") joystick(e);
+    if (id === "action") mode === "story" ? storyAct() : press();
+    if (id === "drag") grab();
+  };
+  el.onpointermove = (e) => {
+    let h = held[id];
+    if (!h || h.id !== e.pointerId) return;
+    if (id === "stick") joystick(e);
+    if (id === "look" && (victim || leap || (mode === "story" && indoors()))) {
+      h.x = e.clientX;
+      h.y = e.clientY;
+      return;
+    }
+    if (id === "look" && !victim && !leap) {
+      p.yaw += ((e.clientX - h.x) * 4.1) / innerWidth;
+      p.pitch = clamp(
+        p.pitch + ((e.clientY - h.y) * 1.5) / innerHeight,
+        -0.47,
+        0.58,
+      );
+      h.x = e.clientX;
+      h.y = e.clientY;
+    }
+  };
+  el.onpointerup =
+    el.onpointercancel =
+    el.onlostpointercapture =
+      (e) => {
+        if (held[id]?.id !== e.pointerId) return;
+        delete held[id];
+        if (id === "stick") {
+          stick.x = stick.z = 0;
+          $("nub").style.transform = "";
+        }
+        if (id === "action" && mode === "play") release();
+      };
+}
+onkeydown = (e) => {
+  if (e.repeat || e.target.tagName === "INPUT") return;
+  if (mode === "story") {
+    if (e.code === "Escape") {
+      storyPause();
+      return;
+    }
+    if (storyLocked()) return;
+    keys[e.code] = true;
+    if (e.code === "Space" || e.code === "KeyE") {
+      e.preventDefault();
+      storyAct();
+    }
+    return;
+  }
+  if (e.code === "Escape") {
+    if (mode === "pause") start();
+    else pause();
+    return;
+  }
+  if (mode !== "play") return;
+  keys[e.code] = true;
+  if (e.code === "Space") {
+    e.preventDefault();
+    press();
+  }
+  if (e.code === "KeyE") grab();
+};
+onkeyup = (e) => {
+  delete keys[e.code];
+  if (e.code === "Space") release();
+};
+oncontextmenu = (e) => e.preventDefault();
+addEventListener("gesturestart", (e) => e.preventDefault());
+addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+onblur = pause;
+document.onvisibilitychange = () => {
+  if (document.hidden) pause();
+};
+addEventListener("resize", () => {
+  if (innerWidth < innerHeight) pause();
+});
+function label(a) {
+  let v = new T.Vector3(a.x, 2.19 * a.model.body.scale.y, a.z).project(cam),
+    show =
+      (1 - v.y) * innerHeight * 0.5 > barBottom + 26 &&
+      !a.dead &&
+      !a.spared &&
+      a !== victim &&
+      v.z < 1 &&
+      v.z > 0 &&
+      Math.abs(v.x) < 1 &&
+      dist(p, a) < 20 &&
+      clear(p, a, 0.01, 1.55);
+  a.tag.hidden = !show;
+  if (!show) return;
+  a.tag.style.left = (v.x + 1) * 50 + "%";
+  a.tag.style.top = (1 - v.y) * 50 + "%";
+  a.tag.textContent =
+    (saveData.met?.[a.i] && dist(a, p) < 9 ? locals[a.i].name + " " : "") +
+    { Calm: "◇", Uneasy: "?", Searching: "⌕", Fleeing: "!" }[a.state] +
+    (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : "");
+  a.tag.style.color =
+    a.fear > 0 ? "#ff544e" : a.alert > 0.26 ? "#ffbe68" : "#f1f2dc";
+}
+let barBottom = 45;
+function ui() {
+  barBottom = $("strip").getBoundingClientRect().bottom;
+  target = victim || dragging || leap ? null : choose();
+  let ready = target && target.d <= pounceRange(),
+    full = blood >= S.goal,
+    t = Math.max(0, Math.ceil(S.night - elapsed));
+  $("h").textContent = Math.floor(hunger);
+  $("s").textContent = Math.ceil(suspicion);
+  $("hm").style.width = hunger + "%";
+  $("sm").style.width = suspicion + "%";
+  $("time").textContent =
+    Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  $("goal").textContent = full
+    ? bonus
+      ? "Home · +" + bonus + " pts"
+      : "Return home"
+    : "Blood  " + blood + " / " + S.goal;
+  $("action").textContent = victim
+    ? "Feed"
+    : ready || leap
+      ? "Pounce"
+      : p.crouch
+        ? "Stand"
+        : "Crouch";
+  $("action").hidden = !!dragging;
+  $("action").className = victim ? "bite" : ready || leap ? "hot" : "";
+  $("drag").hidden = !!(victim || leap || (!dragging && !nearestBody()));
+  dragUI();
+  $("drink").hidden = !victim;
+  $("fill").style.width = clamp(progress) * 100 + "%";
+  if (victim) {
+    const extra = blood >= S.goal;
+    let gain = yieldBlood(progress);
+    $("take").textContent = extra
+      ? "+" + gain * S.bonusRate + " pts"
+      : "+" + gain + " blood";
+    $("odds").textContent =
+      progress > S.spareMark
+        ? Math.min(99, Math.ceil(fatalRisk(progress) * 100)) + "% death risk"
+        : "Safe to spare";
+    $("odds").classList.toggle("unsafe", progress > S.spareMark);
+  }
+  $("alarm").style.opacity = warningGlow.toFixed(2);
+  $("alarm").classList.toggle("lit", !!hunter?.tracking);
+  $("stance").textContent = dragging
+    ? "Pulling"
+    : victim
+      ? ""
+      : p.wet && p.speed
+        ? "Splash"
+        : p.low > 0.5
+          ? "Creeping"
+          : p.speed > 4
+            ? "Running"
+            : p.lit > 0.38
+              ? "In light"
+              : "Shadow";
+  if (full && elapsed >= repath) {
+    homeWaypoint = route(p, home)[0] || home;
+    repath = elapsed + 0.34;
+  }
+  let dest = full
+    ? homeWaypoint
+    : people
+        .filter((a) => !a.dead && !a.spared && a.safe <= 0)
+        .sort((a, b) => dist(p, a) - dist(p, b))[0];
+  const showDirection =
+    !exposure && dest && !victim && !dragging && (full || (!target && !ready));
+  $("bearing").style.display = showDirection ? "block" : "none";
+  if (showDirection)
+    $("bearing").style.transform =
+      "rotate(" + delta(angle(p, dest), p.yaw) + "rad)";
+  $("catch").hidden = !hunter;
+  $("caught").style.width = clamp(exposure / S.catchTime) * 100 + "%";
+  $("message").classList.toggle("warning", exposure > 0);
+  let hint = victim
+    ? feeding
+      ? progress > S.spareMark
+        ? "Release now"
+        : "Release to spare"
+      : full
+        ? "Bonus · alerts hunter"
+        : "Hold Feed"
+    : dragging
+      ? dragHint()
+      : full
+        ? "Home  " + Math.ceil(dist(p, home)) + " m"
+        : ready
+          ? target.clean
+            ? "Clean strike"
+            : "Risky strike"
+          : target
+            ? "Close to " + pounceRange() + " m"
+            : dest
+              ? "Heartbeat"
+              : "Wait for a heartbeat";
+  $("hintText").textContent = exposure ? "Get behind cover" : hint;
+  $("hint").style.color = exposure || (ready && !target.clean) ? "#ff6861" : "";
+  $("message").textContent =
+    exposure > 0
+      ? "Break sight · " +
+        Math.ceil((exposure * 100) / S.catchTime) +
+        "% caught"
+      : elapsed < msgUntil
+        ? notice
+        : hunter
+          ? hunter.scanning
+            ? "Hunter searching"
+            : "Hunter approaching"
+          : "";
+  people.forEach(label);
+}
+function tick(dt) {
+  elapsed += dt;
+  hunger += dt * S.rise;
+  if (elapsed >= S.night) return end("Sunrise");
+  if (hunger >= 100) return end("Starved");
+  player(dt);
+  for (let a of people) {
+    if (a !== leap?.a) pedestrian(a, dt);
+    pose(a, dt);
+  }
+  if (dragging) connectHands();
+  for (let e of evidence)
+    if (e.mesh && elapsed - e.time < 0.45)
+      e.mesh.scale.y =
+        1 + (reduced ? 0 : 30) * Math.max(0, 1 - (elapsed - e.time) / 0.45);
+  search(dt);
+  heartbeat(dt);
+  if (blood >= S.goal && !victim && !leap && dist(p, home) < S.home)
+    end("Home");
+  if (blood < S.goal && people.every((a) => a.dead || a.gone)) end("Starved");
+}
+// Project the actual doorway separately from the pathfinding arrow.
+const door = document.createElement("span");
+door.className = "tag";
+door.style.color = "#ffda9b";
+door.textContent = "⌂ HOME";
+$("tags").append(door);
+function homeMarker() {
+  let v = new T.Vector3(home.x, 2.25, home.z).project(cam);
+  door.hidden =
+    blood < S.goal || v.z >= 1 || v.z <= 0 || !clear(p, home, 0.02, 1.3);
+  door.style.left = (v.x + 1) * 50 + "%";
+  door.style.top = (1 - v.y) * 50 + "%";
+}
+function frame(now) {
+  let dt = Math.min(0.5, (now - previous) / 1000);
+  previous = now;
+  if (mode === "story") storyFrame(dt);
+  else if (mode === "play") {
+    while (dt > 0 && mode === "play") {
+      let t = Math.min(dt, 1 / 30);
+      tick(t);
+      dt -= t;
+    }
+    camera();
+    ui();
+    homeMarker();
+    renderNight();
+  }
+  requestAnimationFrame(frame);
+}
+function intro() {
+  // Frame the title on the street. Gameplay begins deeper in the alley.
+  Object.assign(p, { x: 0, z: 14 });
+  p.low = 0.58;
+  p.speed = 1;
+  pose(p, 0.31);
+  p.speed = 0;
+  for (let a of people) {
+    a.speed = 1;
+    pose(a, 0.24);
+  }
+  cam.position.set(-1.46, 1.65, 17.5);
+  cam.lookAt(-1.46, 1.02, 10);
+  Object.assign(p, S.spawn);
+  renderNight();
+}
+spawnPeople();
+intro();
+addEventListener("resize", () => {
+  if (mode === "title") intro();
+  else if (mode !== "story") renderNight();
+});
+requestAnimationFrame(frame);

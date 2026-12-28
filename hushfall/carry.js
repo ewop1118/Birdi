@@ -1,0 +1,354 @@
+// The pelvis follows the path of the shoulders. A sweep tests the full length
+// of the passenger, including the trailing boots, before accepting a step.
+const plus = (o, f, d) => ({ x: o.x + sin(f) * d, z: o.z - cos(f) * d });
+const smooth = (t) => ((t = clamp(t)), t * t * (3 - 2 * t));
+let carry = null;
+function resetCarry() {
+  carry = null;
+  for (const c of hides) {
+    c.used = false;
+    c.hinge.rotation.x = 0;
+  }
+}
+function fits(a, f, length = 1) {
+  const start = plus(a, f, -1.04 * length),
+    end = plus(a, f, 1.04 * length);
+  return clear(start, end, 0.32);
+}
+function layOut(a) {
+  let base = angle(a, p);
+  for (let i = 0; i < 32; i++) {
+    let f = base + ((i % 2 ? 1 : -1) * Math.ceil(i / 2) * PI) / 16;
+    if (fits(a, f)) {
+      a.dir = f;
+      return;
+    }
+  }
+  // A tight corner needs a curled pose.
+  for (let r = 0.08; r < 1.2; r += 0.1)
+    for (let i = 0; i < 24; i++) {
+      const f = (i * PI) / 12,
+        q = plus(a, f, r);
+      if (clear(a, q, 0.32) && fits(q, f)) {
+        Object.assign(a, q);
+        a.dir = f;
+        return;
+      }
+    }
+  a.folded = true;
+}
+function bodyPose(a) {
+  const { root, body, legs, arms, head, spine } = a.model;
+  const k = a === dragging ? carry : null,
+    lift = k?.lift || 0,
+    fold = k?.fold || 0;
+  root.position.set(a.x, 0.06 + (k?.height || 0), a.z);
+  root.rotation.y = -a.dir;
+  body.position.set(0, 0.18 + 0.1 * lift - 0.85 * body.scale.y, 0);
+  body.rotation.set(0, 0, 0);
+  spine.rotation.set(-PI / 2 + lift * 0.76 + fold * 0.54, 0, 0);
+  head.rotation.set(
+    0.16 + lift * (0.48 + 0.075 * sin(elapsed * 5)),
+    0.24,
+    0.19 * lift,
+  );
+  for (let i = 0; i < 2; i++) {
+    let s = i ? 1 : -1,
+      w = lift * (0.09 * sin(6 * elapsed + i * 2) + 0.04);
+    let [l, j, f] = legs[i];
+    l.rotation.set(
+      -PI / 2 + 0.14 + lift * 0.14 + fold * 1.6 + w * 0.45,
+      0,
+      s * 0.09,
+    );
+    j.rotation.x = -0.14 - lift * 0.24 - fold * 1.6;
+    f.rotation.x = 0.82;
+    let [arm, h] = arms[i];
+    arm.rotation.set(0.18 + lift * 0.5 + w, 0, s * (0.12 + 0.08 * lift));
+    h.rotation.set(-0.18 - w, 0, 0);
+  }
+}
+function usable() {
+  return hides
+    .filter((c) => !c.used)
+    .sort((a, b) => dist(p, a) - dist(p, b))[0];
+}
+function atCrate() {
+  let c = usable();
+  if (!c || dist(p, c) > 2.18) return null;
+  let toward = angle(c, p),
+    edge = plus(
+      c,
+      toward,
+      0.98 / Math.max(Math.abs(sin(toward)), Math.abs(cos(toward))),
+    );
+  return clear(p, edge, 0.01) ? c : null;
+}
+function grab() {
+  if (mode !== "play" || victim || leap) return;
+  if (dragging) {
+    if (carry.stage === "approach") {
+      carry = dragging = null;
+      return;
+    }
+    if (carry.stage !== "pull") return;
+    carry.c = atCrate();
+    carry.stage = carry.c ? "hide" : "drop";
+    carry.t = 0;
+    carry.start = { x: dragging.x, z: dragging.z, dir: dragging.dir };
+    if (carry.c) {
+      let c = carry.c,
+        axis = Math.round(angle(c, p) / (PI / 2)) * (PI / 2);
+      c.hinge.position.set(
+        c.x - sin(axis) * 0.93,
+        1.68,
+        c.z + cos(axis) * 0.93,
+      );
+      c.hinge.rotation.order = "YXZ";
+      c.hinge.rotation.y = PI - axis;
+    }
+    return;
+  }
+  const a = nearestBody();
+  if (!a) return;
+  let goal;
+  for (let offset of [0, 0.25, -0.25, 0.5, -0.5, 0.8, -0.8, 1.2, -1.2]) {
+    let q = plus(a, a.dir + offset, 1.25);
+    if (!blocked(q.x, q.z) && clear(p, q, 0.31) && clear(q, a, 0.31)) {
+      goal = q;
+      break;
+    }
+  }
+  if (!goal) {
+    notify("Move beside the shoulders");
+    return;
+  }
+  dragging = a;
+  carry = {
+    stage: "approach",
+    goal,
+    t: 0,
+    lift: 0,
+    fold: 0,
+    height: 0,
+    smear: 0,
+    step: 0,
+    reach: 0,
+  };
+}
+function smear(a) {
+  let e = { x: a.x, z: a.z, incident: a.incident, time: -2 };
+  let m = new T.InstancedMesh(cube, red, 3);
+  for (let i = 0; i < 3; i++) {
+    let mat = new T.Matrix4().makeRotationY(-a.dir);
+    mat.scale(new T.Vector3(i ? 0.04 : 0.085, 0.006, 0.21 + i * 0.045));
+    mat.setPosition((i - 1) * 0.083, 0, (i - 1) * 0.12);
+    m.setMatrixAt(i, mat);
+  }
+  m.position.set(a.x, 0.086, a.z);
+  m.scale.setScalar(reduced ? 0.3 : 1);
+  e.mesh = m;
+  stains.add(m);
+  evidence.push(e);
+}
+function pullStep(dt) {
+  let a = dragging,
+    k = carry;
+  k.t += dt;
+  p.speed = 0;
+  p.low = 0;
+  p.wet = false;
+  if (k.stage === "approach") {
+    let d = dist(p, k.goal),
+      f = angle(p, k.goal);
+    p.dir += delta(angle(p, a), p.dir) * Math.min(1, dt * 11);
+    if (d > 0.038) {
+      Object.assign(p, plus(p, f, Math.min(d, dt * 2.3)));
+      p.speed = 1.4;
+    } else if (elapsed - a.fallTime >= 0.46) {
+      k.stage = "grip";
+      k.t = 0;
+    }
+  } else if (k.stage === "grip") {
+    k.reach = smooth(k.t / 0.4);
+    k.lift = smooth((k.t - 0.37) / 0.47);
+    if (k.t > 0.85) {
+      k.stage = "pull";
+      k.t = 0;
+    }
+  } else if (k.stage === "pull") {
+    let x = stick.x + +!!keys.KeyD - !!keys.KeyA,
+      z = stick.z + +!!keys.KeyW - !!keys.KeyS,
+      m = clamp(hypot(x, z));
+    if (m > 0.07) {
+      let wish = p.yaw + atan2(x, z),
+        axis = angle(a, p);
+      let diff = delta(wish, axis),
+        turn = clamp(diff, -dt * 1.42, dt * 1.42);
+      let step =
+        S.drag *
+        m *
+        dt *
+        (0.78 + 0.22 * cos(6 * elapsed)) *
+        clamp(cos(diff) + 0.1);
+      for (const [da, ds] of [
+        [turn, step],
+        [turn, 0],
+        [0, step],
+      ]) {
+        let f = axis + da,
+          q = plus(a, f, ds),
+          r = plus(q, f, 1.25);
+        if (
+          !clear(q, r, 0.32) ||
+          !fits(q, f) ||
+          !clear(p, r, 0.32) ||
+          !clear(a, q, 0.31)
+        )
+          continue;
+        k.smear += ds;
+        k.step += dist(p, r);
+        p.speed = dist(p, r) / dt;
+        Object.assign(p, r);
+        p.dir = f + PI;
+        Object.assign(a, q);
+        a.dir = f;
+        if (k.smear > 0.56 && a.messy) {
+          smear(a);
+          k.smear = 0;
+        }
+        if (k.step > 0.55) {
+          sound.scrape();
+          sound.step(false, 0);
+          k.step = 0;
+        }
+        break;
+      }
+    }
+  } else if (k.stage === "drop") {
+    k.lift = 1 - smooth(k.t / 0.47);
+    k.reach = 1 - smooth((k.t - 0.47) / 0.35);
+    if (k.t > 0.85) {
+      dragging = carry = null;
+    }
+  } else {
+    const c = k.c,
+      t = k.t,
+      q = smooth((t - 0.74) / 0.74);
+    c.hinge.rotation.x = -1.86 * (smooth(t / 0.48) - smooth((t - 1.91) / 0.43));
+    p.dir += delta(angle(p, c), p.dir) * Math.min(1, dt * 6);
+    const from = k.start;
+    const approach = angle(p, c);
+    if (t < 0.54 && dist(c, p) > 1.4) {
+      const q = plus(p, approach, dt * 1.6);
+      if (clear(p, q, 0.32)) Object.assign(p, q);
+    }
+    k.height = 1.81 * (smooth((t - 0.22) / 0.58) - smooth((t - 1.48) / 0.43));
+    k.fold = smooth((t - 0.24) / 0.53);
+    k.reach = 1 - smooth((t - 1.15) / 0.32);
+    let start = smooth(t / 0.75);
+    let middle = plus(p, approach, 0.25);
+    a.x = (from.x + (middle.x - from.x) * start) * (1 - q) + c.x * q;
+    a.z = (from.z + (middle.z - from.z) * start) * (1 - q) + c.z * q;
+    if (t > 1.85) {
+      a.hidden = true;
+      c.used = true;
+      a.model.root.visible = false;
+    }
+    if (t > 2.36) {
+      c.hinge.rotation.x = 0;
+      notify("Body concealed");
+      dragging = carry = null;
+    }
+  }
+  p.lit = lightAt(p);
+  pose(p, dt);
+  if (!dragging) return;
+  const b = p.model;
+  b.body.position.y -= k.reach * (0.29 - 0.13 * k.lift);
+  b.spine.rotation.x = -k.reach * (1.28 - 0.58 * k.lift);
+  b.head.rotation.x = 0.4 * k.reach;
+  b.phase += dt * p.speed * 2;
+  b.legs.forEach(([l, j, f], i) => {
+    const s = i ? 1 : -1;
+    l.rotation.x =
+      k.reach * (0.76 - 0.28 * k.lift) +
+      sin(b.phase) * s * clamp(p.speed) * 0.34;
+    j.rotation.x =
+      -k.reach * (1.46 - 0.5 * k.lift) - 0.18 * Math.max(0, s * cos(b.phase));
+    f.rotation.x = -l.rotation.x - j.rotation.x;
+  });
+}
+// Solve elbows in the shoulder frame and attach the palms to the ribs.
+function connectHands() {
+  const k = carry,
+    a = dragging;
+  if (!k || k.reach === 0) return;
+  const b = p.model;
+  a.model.root.updateMatrixWorld(true);
+  p.model.root.updateMatrixWorld(true);
+  b.arms.forEach(([u, h], i) => {
+    let s = i ? 1 : -1;
+    let pt = a.model.spine.localToWorld(new T.Vector3(-s * 0.238, 0.544, 0));
+    if (k.stage === "hide" && i === 1 && k.t < 0.66) {
+      let c = k.c;
+      pt.set(c.x, 1.58 + 0.43 * sin(k.t * 5), c.z);
+    }
+    let v = b.spine.worldToLocal(pt).sub(u.position);
+    if (k.stage === "hide") v.clampLength(0.01, 0.93);
+    let d = Math.max(0.01, v.length()),
+      len = Math.max(0.36, d * 0.5 + 0.0001);
+    let perp = new T.Vector3(s, -0.35, 0.4).projectOnPlane(v).normalize();
+    let elbow = v
+      .clone()
+      .multiplyScalar(0.5)
+      .addScaledVector(perp, Math.sqrt(Math.max(0, len * len - (d * d) / 4)));
+    const down = new T.Vector3(0, -1, 0),
+      q = new T.Quaternion().setFromUnitVectors(
+        down,
+        elbow.clone().normalize(),
+      );
+    u.quaternion.slerp(q, k.reach);
+    let lower = v.sub(elbow).normalize().applyQuaternion(q.invert());
+    h.quaternion.slerp(
+      new T.Quaternion().setFromUnitVectors(down, lower),
+      k.reach,
+    );
+    let stretch = 1 + k.reach * (len / 0.34 - 1);
+    h.position.y = -0.34 * stretch;
+    h.scale.set(1, (0.34 * stretch) / 0.36, 1);
+    for (let m of u.children)
+      if (m.isMesh) {
+        m.userData.initial ??= m.scale.y;
+        m.scale.y = m.userData.initial * stretch;
+        m.position.y = -0.15 * stretch;
+      }
+  });
+}
+function dragHint() {
+  return {
+    approach: "Getting into position",
+    grip: "Taking hold",
+    pull: atCrate() ? "Hide in crate" : "Pull toward crate",
+    drop: "Lowering body",
+    hide: "Concealing body",
+  }[carry.stage];
+}
+function dragUI() {
+  let tag = $("crateMark"),
+    c = usable();
+  tag.hidden = !dragging || !c || carry.stage === "hide";
+  $("drag").textContent = dragging ? (atCrate() ? "Hide" : "Drop") : "Drag";
+  if (tag.hidden) return;
+  let v = new T.Vector3(c.x, 2, c.z).project(cam),
+    x = v.x,
+    y = v.y;
+  if (v.z > 1 || Math.abs(x) > 0.8) {
+    x = sin(angle(p, c) - p.yaw) > 0 ? 0.82 : -0.82;
+    y = 0.06;
+  }
+  tag.style.left = (x + 1) * 50 + "%";
+  tag.style.top =
+    clamp((1 - y) * 50, (100 * (barBottom + 30)) / innerHeight, 63) + "%";
+  tag.textContent = "▣ " + Math.ceil(dist(c, p)) + " m";
+}

@@ -1,0 +1,698 @@
+const locals = [
+  {
+    name: "Nell",
+    order: "Ginger ale",
+    line: "I walk home alone past the cathedral. Mum thinks I take a cab. Let’s leave it that way.",
+    reply: "Your secret’s safe.",
+  },
+  {
+    name: "Oren",
+    reply: "Coffee’s on me.",
+    order: "Coffee",
+    line: "I cut through the alley after the last bus. I’ve been sleeping in the print shop. Just till payday.",
+  },
+  {
+    name: "Bea",
+    reply: "I bet she keeps them.",
+    order: "Lemon soda",
+    line: "My sister still gets a letter from me every Friday. I drop it off myself. She lives next door.",
+  },
+  {
+    name: "Ivo",
+    reply: "Stay for one more song.",
+    order: "Tonic",
+    line: "I take the long way round the square. The florist leaves his radio on. I miss having someone to listen to.",
+  },
+];
+const chapters = [
+  { n: 1, name: "Normal Life", start: "bar" },
+  { n: 4, name: "The Hunt", start: "hunt" },
+];
+const slot = "hushfall.quay.1";
+let saveData = {},
+  story = null,
+  human = null,
+  originalPlayer = null,
+  storyActors = [],
+  pet = null,
+  marks = [],
+  pour = null,
+  canSave = true;
+try {
+  saveData = JSON.parse(localStorage.getItem(slot) || "{}");
+} catch (e) {
+  canSave = false;
+}
+function persist() {
+  if (!story) return;
+  saveData = story;
+  try {
+    localStorage.setItem(slot, JSON.stringify(saveData));
+  } catch (e) {
+    canSave = false;
+  }
+}
+function front() {
+  $("menu").classList.add("front");
+  $("begin").hidden = false;
+  $("begin").textContent = saveData.ch ? "Continue" : "New story";
+  $("play").textContent = "The Hunt";
+  $("copy").textContent =
+    "Four regulars. One last round. And every night, on the walk home, footsteps that stop when yours do.";
+  $("begin").onclick = () =>
+    saveData.ch ? launch(saveData.ch, true) : launch(1);
+  $("select").onclick = chapterSelect;
+}
+function hideFront() {
+  $("begin").hidden = true;
+  $("menu").classList.remove("front");
+  $("eyebrow").textContent = "Chapter IV · The Hunt";
+}
+function storyLocked() {
+  return !$("overlay").hidden;
+}
+function indoors() {
+  return !!story && ["bar", "flat"].includes(story.room);
+}
+function dismiss() {
+  $("overlay").hidden = true;
+  $("choices").replaceChildren();
+  $("extra").replaceChildren();
+  pour = null;
+  resetInput();
+}
+function panel(who, text, buttons, center = false) {
+  dismiss();
+  $("overlay").hidden = false;
+  $("overlay").className = center ? "center" : "";
+  $("speaker").textContent = who;
+  $("line").textContent = text;
+  for (let [label, act] of buttons) {
+    let el = document.createElement("button");
+    el.textContent = label;
+    el.onclick = () => {
+      dismiss();
+      act();
+    };
+    $("choices").append(el);
+  }
+}
+function chapterSelect() {
+  let options = chapters.map((o) => [
+    ["", "I", "II", "III", "IV"][o.n] + " · " + o.name,
+    () => launch(o.n),
+  ]);
+  panel(
+    "Hushfall",
+    "Choose a chapter",
+    options.concat([
+      [
+        "Back",
+        () => {
+          if (mode === "story") storyPause();
+        },
+      ],
+    ]),
+    true,
+  );
+}
+function storyPause() {
+  if (storyLocked()) return;
+  resetInput();
+  sound.ctx?.suspend();
+  panel(
+    "Paused",
+    canSave
+      ? "Your progress is saved on this device."
+      : "This browser can’t store saves.",
+    [
+      ["Resume", () => sound.start()],
+      ["Chapters", chapterSelect],
+      ["Restart chapter", () => launch(story.ch)],
+      ["Title", () => location.reload()],
+    ],
+    true,
+  );
+}
+function leaveStory() {
+  clearWalk();
+  if (!story) return;
+  if (pet) {
+    destroyPet();
+    pet = null;
+  }
+  if (human) human.root.visible = false;
+  for (let a of storyActors) a.model.root.visible = false;
+  for (let room of Object.values(rooms)) room.visible = false;
+  city.visible = true;
+  castOverride = null;
+  p.model = originalPlayer;
+  p.model.root.visible = true;
+  for (let a of people) a.model.root.visible = !a.hidden;
+  stains.visible = true;
+  $("storyLayer").hidden = true;
+  document.body.classList.remove("human");
+  $("storyLabel")?.remove();
+  $("waymarks").replaceChildren();
+  $("action").hidden = false;
+  $("action").className = "";
+  $("dread").style.cssText = "";
+  $("pulse").style.opacity = 0;
+  story = null;
+}
+function launch(n, resume = false) {
+  dismiss();
+  hideFront();
+  if (n === 4) {
+    restart();
+    return;
+  }
+  if (mode !== "story") restart();
+  if (!human) {
+    originalPlayer = p.model;
+    human = person(0xe1c99c);
+    storyActors = locals.map((o, i) => ({
+      x: -3 + i * 2,
+      z: -1.91,
+      dir: PI,
+      model: person(routes[i][0], false, i),
+      speed: 0,
+    }));
+  }
+  story = resume
+    ? saveData
+    : {
+        ch: n,
+        room: chapters.find((c) => c.n === n).start,
+        night: 1,
+        met: n > 1 ? [true, true, true, true] : [],
+        pet: n === 1 ? null : saveData.pet || "cat",
+        name: n === 1 ? "" : saveData.name || "Pip",
+        bond: n > 1 ? 2 : 0,
+        served: [],
+        sanity: 100,
+        trust: [2, 2, 2, 2, 2, 2],
+        reports: [],
+      };
+  originalPlayer.root.visible = false;
+  human.root.visible = true;
+  p.model = human;
+  people.forEach((a) => (a.model.root.visible = false));
+  stains.visible = false;
+  $("storyLayer").hidden = false;
+  $("menu").hidden = true;
+  $("hud").hidden = false;
+  document.body.classList.add("hunting", "human");
+  $("action").hidden = false;
+  $("action").className = "";
+  $("pulse").style.opacity = 0;
+  if (!$("storyLabel")) {
+    let e = document.createElement("span");
+    e.id = "storyLabel";
+    $("alerts").append(e);
+  }
+  mode = "story";
+  sound.start();
+  setupRoom(resume);
+  previous = performance.now();
+}
+let roomTime = 0,
+  walkTo = null,
+  asideEnd = 0,
+  effect = "",
+  effectTime = 0,
+  current = null;
+function say(line, time = 3) {
+  $("aside").textContent = line;
+  asideEnd = roomTime + time;
+}
+function setupRoom(resume = false) {
+  clearWalk();
+  resetInput();
+  resetView();
+  walkTo = current = null;
+  roomTime = 0;
+  story.lastWrite = 0;
+  effect = "";
+  effectTime = 0;
+  $("aside").textContent = "";
+  $("waymarks").replaceChildren();
+  marks = [];
+  $("dread").style.cssText = "";
+  for (let group of Object.values(rooms)) group.visible = false;
+  storyActors.forEach((a) => (a.model.root.visible = false));
+  if (pet) pet.root.visible = false;
+  city.visible = !indoors();
+  let bar = story.room === "bar";
+  castOverride = [p];
+  Object.assign(p, {
+    x: bar ? -2.85 : 0,
+    z: bar ? 1.57 : 2.72,
+    dir: 0,
+    yaw: 0,
+    speed: 0,
+    low: 0,
+    reach: 0,
+    land: 0,
+    jump: 0,
+    load: 0,
+    air: 0,
+    pitch: 0.12,
+  });
+  if (indoors()) {
+    rooms[story.room] ??= makeRoom(bar);
+    rooms[story.room].visible = true;
+    if (bar) {
+      if (!story.served.some(Boolean))
+        say("Tap a name or walk up to the bar.", 4);
+      for (let a of storyActors) {
+        a.model.root.visible = true;
+        castOverride.push(a);
+      }
+    } else if (!story.pet) pickPet();
+    else showPet();
+  } else outsideSetup(resume);
+  if (resume && story.position) Object.assign(p, story.position);
+  persist();
+  storyFrame(0);
+}
+function room(name) {
+  story.room = name;
+  story.position = null;
+  setupRoom();
+}
+function destroyPet() {
+  scene.remove(pet.root);
+  pet.root.traverse((o) => o.material?.dispose());
+}
+function showPet() {
+  if (pet) destroyPet();
+  pet = animal(story.pet);
+  pet.root.position.set(-1.62, 0.052, -0.78);
+  if (story.ch === 3) {
+    silence();
+    return;
+  }
+  say(story.name + " hears the key and comes running.");
+  if (story.ch === 2)
+    say(
+      story.name +
+        (story.night === 1
+          ? " stares past me at the window."
+          : " won’t turn away from the empty chair."),
+      6,
+    );
+}
+function pickPet() {
+  panel(
+    "The upstairs flat",
+    "The shelter calls. Both need a home. Who’s coming upstairs?",
+    [
+      ["Cat", () => namePet("cat")],
+      ["Dog", () => namePet("dog")],
+    ],
+  );
+}
+function namePet(kind) {
+  if (pet) destroyPet();
+  pet = animal(kind);
+  pet.root.position.set(0, 0.06, 0.5);
+  pet.root.rotation.y = PI;
+  panel("A new flatmate", "What should I call you?", [
+    [
+      "Bring home",
+      () => {
+        story.pet = kind;
+        story.name = input.value.trim().slice(0, 16) || "Pip";
+        showPet();
+        persist();
+      },
+    ],
+    ["Choose again", pickPet],
+  ]);
+  const input = document.createElement("input");
+  input.maxLength = 16;
+  input.placeholder = "Pip";
+  input.setAttribute("aria-label", "Pet name");
+  $("extra").append(input);
+}
+function petTick(dt) {
+  if (story.ch === 3) return;
+  if (!pet?.root.visible) return;
+  const v = pet.root.position;
+  let bowl = effect === "food" && roomTime < effectTime;
+  const side = p.x > 3 ? -1 : 1;
+  let goal = bowl
+    ? { x: 2.6, z: -0.1 }
+    : { x: p.x + 0.79 * side, z: p.z + 0.11 };
+  let d = dist(v, goal),
+    f = angle(v, goal);
+  let step = Math.min(
+    Math.max(0, d - (bowl ? 0.08 : 0.04)),
+    dt * (story.pet === "cat" ? 2.42 : 2.99),
+  );
+  if (step > 0.001) {
+    v.x += sin(f) * step;
+    v.z -= cos(f) * step;
+  }
+  pet.root.rotation.y = step > 0.001 ? -f : -angle(v, p);
+  pet.tail.rotation.z = sin(roomTime * 10) * 0.67;
+  if (story.ch === 2 && roomTime > 1.4) {
+    pet.root.rotation.y = 0;
+    pet.tail.rotation.z = 0.2;
+    pet.head.rotation.x = 0.44;
+    return;
+  }
+  pet.legs.forEach(
+    (m, i) =>
+      (m.rotation.x =
+        step > 0 ? sin(roomTime * 14 + (i % 3 ? PI : 0)) * 0.49 : 0),
+  );
+  pet.head.rotation.x =
+    bowl && d < 0.4
+      ? -0.95 + 0.08 * sin(roomTime * 12)
+      : 0.21 + 0.11 * cos(roomTime * 3);
+  pet.body.position.y =
+    effect === "pet" && effectTime > roomTime
+      ? 0.07 * Math.abs(sin(roomTime * 10))
+      : 0;
+}
+function afterShift() {
+  if (story.ch === 1) room("flat");
+}
+function rest() {
+  if (story.ch === 1) {
+    story.ch = 2;
+    room("walk");
+    return;
+  }
+  if (chapters.some((c) => c.n === story.ch + 1)) launch(story.ch + 1);
+  else
+    panel(
+      "Shift complete",
+      story.name + " falls asleep on your sleeve. The city goes quiet.",
+      [
+        ["The Hunt", () => launch(4)],
+        ["Chapters", chapterSelect],
+      ],
+    );
+}
+function serve(i) {
+  const o = locals[i];
+  panel(
+    o.name + " · " + o.order,
+    "Tap Pour, then stop between the pale lines.",
+    [
+      ["Pour", () => {}],
+      ["Back", () => {}],
+    ],
+  );
+  const meter = document.createElement("div");
+  meter.id = "liquid";
+  meter.append(document.createElement("div"));
+  let at = 0.39 + 0.07 * i;
+  meter.style.setProperty("--at", at * 100 + "%");
+  $("extra").append(meter);
+  const button = $("choices").firstChild;
+  pour = { v: 0, i, bar: meter.firstChild, running: false };
+  button.onclick = () => {
+    if (!pour.running) {
+      button.textContent = "Stop";
+      pour.running = true;
+      sound.tone(183, 288, 0.23, 0.08);
+      return;
+    }
+    if (pour.v < at || pour.v > at + 0.25) {
+      pour.v = 0;
+      pour.running = false;
+      button.textContent = "Pour";
+      $("line").textContent = "Easy does it. Try another pour.";
+      return;
+    }
+    dismiss();
+    sound.tone(740, 570, 0.18, 0.07);
+    panel(o.name, o.line, [
+      [
+        o.reply,
+        () => {
+          story.served[i] = story.met[i] = true;
+          persist();
+          say(o.name + " · " + o.order + " served", 1.7);
+        },
+      ],
+    ]);
+  };
+}
+function objectives() {
+  if (story.ch === 3) return trailGoals();
+  if (story.ch === 2) return walkGoals();
+  if (story.room === "bar") {
+    let list = [];
+    locals.forEach((o, i) => {
+      if (!story.served[i])
+        list.push({
+          label: o.name,
+          action: "Serve",
+          x: -3 + i * 2,
+          z: 0.15,
+          y: 2.25,
+          pz: -1.92,
+          r: 1.52,
+          act: () => serve(i),
+        });
+    });
+    if (!list.length)
+      list.push({
+        label: "Home",
+        action: "Leave",
+        x: 4.87,
+        z: 1.54,
+        y: 2.3,
+        r: 1.5,
+        act: afterShift,
+      });
+    return [
+      list,
+      list.length && list[0].label === "Home"
+        ? "Clock out at the side door"
+        : "Serve the regulars · " +
+          story.served.filter(Boolean).length +
+          " / 4",
+    ];
+  }
+  if (story.room === "flat") {
+    let o = {
+      x: 2.47,
+      z: 0.04,
+      y: 0.74,
+      r: 1.48,
+      label: "Bowl",
+      action: "Fill bowl",
+      act: () => {
+        story.fed = true;
+        story.bond++;
+        effect = "food";
+        effectTime = roomTime + 3.2;
+        sound.tone(570, 245, 0.23, 0.14);
+        say(story.name + " always saves the last bite.");
+        persist();
+      },
+    };
+    if (story.fed) {
+      let v = pet?.root.position || p;
+      o = {
+        x: v.x,
+        z: v.z,
+        r: 1.28,
+        y: 1.07,
+        label: story.name,
+        action: "Pet",
+        act: () => {
+          story.petted = true;
+          story.bond++;
+          effect = "pet";
+          effectTime = roomTime + 2.45;
+          say(
+            story.name +
+              (story.pet === "cat"
+                ? " presses a warm forehead into my hand."
+                : " drops a paw into my palm."),
+          );
+          sound.tone(story.pet === "cat" ? 88 : 211, 63, 0.75, 0.22);
+          persist();
+        },
+      };
+    }
+    if (story.petted)
+      o = {
+        x: -3.53,
+        z: -0.48,
+        r: 1.55,
+        y: 1.43,
+        pz: -2.15,
+        label: "Bed",
+        action: "Sleep",
+        act: rest,
+      };
+    return [
+      [o],
+      !story.fed
+        ? "Fill the bowl for " + story.name
+        : !story.petted
+          ? "Give " + story.name + " some attention"
+          : "Get some sleep",
+    ];
+  }
+  return outsideGoals();
+}
+function storyAct() {
+  if (storyLocked() || !current) return;
+  if (dist(current, p) <= current.r) {
+    walkTo = null;
+    current.act();
+  } else walkTo = current;
+}
+function markerUI() {
+  let [list, text] = objectives();
+  $("task").textContent = text;
+  current = list.slice().sort((a, b) => dist(p, a) - dist(p, b))[0];
+  const btn = $("action");
+  btn.hidden = !current;
+  if (current)
+    btn.textContent =
+      dist(current, p) <= current.r ? current.action : "Approach";
+  while (marks.length < list.length) {
+    let tag = document.createElement("button");
+    $("waymarks").append(tag);
+    marks.push(tag);
+  }
+  marks.forEach((el, i) => {
+    let o = list[i];
+    el.hidden = !o;
+    if (!o) return;
+    el.textContent = o.label;
+    let v = new T.Vector3(o.x, o.y, o.pz ?? o.z).project(cam);
+    let x = (1 + v.x) * 50,
+      y = (1 - v.y) * 50;
+    if (v.z > 1) {
+      x = sin(angle(p, o) - p.yaw) > 0 ? 91 : 9;
+      y = 44;
+    }
+    el.style.left = clamp(x, 9, 91) + "%";
+    el.style.top =
+      clamp(y, (100 * ($("strip").offsetHeight + 37)) / innerHeight, 65) + "%";
+    el.onclick = () => {
+      current = o;
+      storyAct();
+    };
+  });
+}
+function storyStep(dt) {
+  roomTime += dt;
+  const inputX = stick.x + +!!keys.KeyD - !!keys.KeyA,
+    inputZ = stick.z + +!!keys.KeyW - !!keys.KeyS;
+  let m = clamp(hypot(inputX, inputZ)),
+    f = p.yaw + atan2(inputX, inputZ);
+  if (glance || biting()) m = 0;
+  else if (m > 0.08) walkTo = null;
+  if (walkTo && !glance && !biting()) {
+    if (dist(p, walkTo) < Math.min(0.47, walkTo.r * 0.8)) {
+      let a = walkTo;
+      walkTo = null;
+      a.act();
+      return;
+    }
+    const waypoint = indoors()
+      ? walkTo
+      : route(p, walkTo).find((o) => dist(o, p) > 0.15) || walkTo;
+    f = angle(p, waypoint);
+    m = 0.76;
+  }
+  let start = { x: p.x, z: p.z },
+    step = 2.65 * m * dt;
+  if (m > 0.06) {
+    if (indoors()) {
+      let q = plus(p, f, step);
+      p.x = clamp(q.x, -5.22, 5.25);
+      p.z = clamp(
+        q.z,
+        story.room === "bar"
+          ? -0.03
+          : p.x < -2.37
+            ? -0.78
+            : p.x > 1.72
+              ? -1.45
+              : -2.64,
+        3.7,
+      );
+    } else humanStreetMove(dt, f, m);
+    p.dir += clamp(delta(f, p.dir), -dt * 9, dt * 9);
+  }
+  p.speed = dt ? dist(p, start) / dt : 0;
+  if (indoors()) {
+    p.yaw = 0;
+    p.low = 0;
+    if (effect === "pet" && roomTime < effectTime && m < 0.06) {
+      p.dir = angle(p, pet.root.position);
+      p.low = 0.8;
+    }
+    if (story.room === "flat") petTick(dt);
+  } else outsideStep(dt);
+  if (roomTime > asideEnd) $("aside").textContent = "";
+  if (story && roomTime - (story.lastWrite || 0) > 1) {
+    savePlace();
+  }
+}
+function savePlace() {
+  story.position = { x: p.x, z: p.z, dir: p.dir, yaw: p.yaw };
+  story.lastWrite = roomTime;
+  persist();
+}
+function storyFrame(dt) {
+  const animDt = storyLocked() ? 0 : dt;
+  if (pour) {
+    if (pour.running) {
+      pour.v += dt * 0.48;
+      if (pour.v > 1) pour.v = 0;
+    }
+    pour.bar.style.width = pour.v * 100 + "%";
+  }
+  if (!storyLocked()) {
+    while (dt > 0.00001 && mode === "story" && !storyLocked()) {
+      let step = Math.min(dt, 1 / 30);
+      storyStep(step);
+      dt -= step;
+    }
+  }
+  if (mode !== "story") return;
+  if (!indoors()) elapsed = roomTime;
+  const roomIn = indoors(),
+    bar = story.room === "bar";
+  sound.city.gain.value = story.ch === 3 && roomIn ? 0 : roomIn ? 0.023 : 0.13;
+  for (let a of castOverride) pose(a, animDt);
+  if (roomIn) {
+    if (effect === "pet" && roomTime < effectTime && p.speed < 0.1) {
+      p.model.spine.rotation.x = -0.96;
+      p.model.arms[1][0].rotation.x = 0.92 + 0.13 * sin(roomTime * 12);
+    }
+    cam.fov = 51;
+    cam.position.set(p.x * 0.65, 3.38, p.z * 0.65 + 5.21);
+    cam.lookAt(p.x * 0.65, 1.08, p.z * 0.65 - 1.45);
+    cam.updateProjectionMatrix();
+    cam.updateMatrixWorld();
+  } else streetCamera();
+  $("storyLabel").textContent = [
+    "",
+    "I · Normal Life",
+    "II · Am I going crazy?",
+    "III · The blood trail",
+  ][story.ch];
+  $("time").textContent = bar
+    ? "Last call"
+    : story.room === "flat"
+      ? "Home"
+      : "";
+  $("goal").textContent = story.ch === 2 ? "Night " + story.night + " / 3" : "";
+  markerUI();
+  renderNight();
+}
