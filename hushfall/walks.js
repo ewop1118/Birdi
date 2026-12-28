@@ -69,7 +69,7 @@ function outsideStep(dt) {
     steps += (dt * p.speed) / 1.5;
     if (Math.floor(steps) > Math.floor(old)) sound.step(p.wet, 0);
     if (Math.floor(steps + 0.49) > Math.floor(old + 0.49))
-      sound.tone(154, 37, 0.22, 0.12 + story.night * 0.035, 0, "triangle");
+      sound.follow(story.night);
   }
   let n = story.night;
   let events = [[-15, "fog"]];

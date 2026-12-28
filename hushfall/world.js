@@ -3,10 +3,11 @@ const T = THREE,
   cam = new T.PerspectiveCamera(59, 1, 0.055, 110),
   renderer = new T.WebGLRenderer({ antialias: false, alpha: false });
 document.body.prepend(renderer.domElement);
+let detail = 1;
 function resize() {
   cam.aspect = innerWidth / (renderer.domElement.clientHeight || innerHeight);
   cam.updateProjectionMatrix();
-  let h = Math.min(300, Math.round(548 / cam.aspect));
+  let h = Math.round(Math.min(300, 548 / cam.aspect) * detail);
   renderer.setSize(Math.round(h * cam.aspect), h, false);
 }
 resize();
@@ -366,22 +367,78 @@ float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
 });
 scene.add(new T.Mesh(geo, street));
-// Tapered eight-sided limbs give the silhouette readable shoulders and hands.
 const city=new T.Group()
 city.add(...scene.children.slice());scene.add(city)
 let castOverride=null
-const figure = new T.CylinderGeometry(0.52, 0.47, 1, 8);
-figure.rotateY(Math.PI / 8);
+// Body parts are unit-sized shapes, scaled per person and drawn in batches.
+const shapes = {};
+function shape(name, geometry) {
+  geometry.userData.shared = true;
+  shapes[name] = geometry;
+}
+// Profiles run from bottom to top as [radius, height].
+function turned(name, profile, sides = 10) {
+  const g = new T.LatheGeometry(
+    [[0, profile[0][1]], ...profile, [0, profile.at(-1)[1]]].map(
+      ([r, y]) => new T.Vector2(r, y),
+    ),
+    sides,
+  );
+  g.rotateY(PI / sides);
+  shape(name, g);
+}
+turned("limb", [[0.47, -0.5], [0.52, 0.5]], 8);
+turned("ribs", [[0.37, -0.5], [0.42, -0.24], [0.48, 0.06], [0.5, 0.26], [0.42, 0.4], [0.2, 0.5]]);
+turned("hips", [[0.36, -0.5], [0.48, -0.22], [0.48, 0.08], [0.38, 0.5]]);
+turned("skirt", [[0.5, -0.5], [0.47, -0.3], [0.41, 0.1], [0.35, 0.5]], 12);
+turned("upper", [[0.33, -0.5], [0.4, -0.1], [0.47, 0.2], [0.46, 0.36], [0.26, 0.5]], 8);
+turned("fore", [[0.31, -0.5], [0.42, -0.05], [0.48, 0.24], [0.4, 0.5]], 8);
+turned("thigh", [[0.35, -0.5], [0.43, -0.12], [0.5, 0.24], [0.47, 0.5]], 8);
+turned("calf", [[0.29, -0.5], [0.37, -0.24], [0.5, 0.16], [0.37, 0.5]], 8);
+shape("ball", new T.SphereGeometry(0.5, 10, 7));
+{
+  // A cranium that narrows to a jaw, with a flatter face.
+  const g = new T.SphereGeometry(0.5, 12, 9),
+    v = g.attributes.position;
+  for (let i = 0; i < v.count; i++) {
+    const y = v.getY(i),
+      jaw = Math.max(0, -y * 2),
+      z = v.getZ(i);
+    v.setX(i, v.getX(i) * (1.06 - 0.12 * jaw));
+    v.setZ(i, z < 0 ? Math.max(z, -0.42) : z * (1 - 0.3 * jaw));
+  }
+  g.computeVertexNormals();
+  shape("skull", g);
+}
+{
+  // Boot: high ankle, low toe. The toe points along -z.
+  const g = new T.BoxGeometry(1, 1, 1, 1, 1, 3),
+    v = g.attributes.position;
+  for (let i = 0; i < v.count; i++) {
+    const z = v.getZ(i),
+      front = clamp(0.5 - z);
+    if (v.getY(i) > 0) v.setY(i, 0.5 - 0.62 * front ** 1.4);
+    v.setX(i, v.getX(i) * (z < -0.4 ? 0.7 : z < -0.1 ? 1 : 0.84));
+  }
+  g.computeVertexNormals();
+  shape("boot", g);
+}
+shape("block", new T.BoxGeometry());
 const outline = new T.MeshBasicMaterial({ color: 0x97b3b9, side: T.BackSide });
+// Height, build, shoulders, waist, hips, then hair, skin and trouser colors.
+const builds = [
+  [0.96, 0.97, 0.89, 0.83, 1.02, 0x3d2833, 0xd5a181, 0x292237],
+  [1.07, 1.07, 1.12, 1.05, 0.98, 0x171b20, 0x9b6449, 0x1c2830],
+  [0.92, 1.08, 0.94, 1.14, 1.14, 0xb2ac99, 0xdab092, 0x39332a],
+  [1.03, 0.93, 0.97, 0.89, 0.9, 0x9c5338, 0xe2ab85, 0x243646],
+  [1.02, 0.98, 0.93, 0.83, 1, 0x382927, 0x875039, 0x232336],
+  [1.01, 0.98, 1, 0.9, 0.91, 0x1d1a20, 0xc29074, 0x1b2430],
+  [1.08, 1.09, 1.14, 1.07, 1, 0x4a3b30, 0xc08a68, 0x231f1e],
+];
 function person(color, hero = false, style = -1) {
-  // height, build, hair, skin and trousers
-  const [height, width, hair, skin, pants] = [
-    [0.97, 0.94, 0x31212a, 0xd5a181, 0x292237],
-    [1.09, 1.13, 0x171b20, 0x9b6449, 0x1c2830],
-    [0.92, 1.18, 0xb2ac99, 0xdab092, 0x39332a],
-    [1.025, 0.88, 0x9c5338, 0xe2ab85, 0x243646],
-    [1.04, 1.025, 0x382927, 0x875039, 0x232336],
-  ][style] || [1, 1, 0x121a24, 0xc29074, 0x151e29];
+  const [height, width, broad, waist, hip, hair, skin, pants] = builds[
+    style
+  ] || [1.02, 0.98, 1.05, 0.9, 0.91, 0x121a24, hero ? 0xb9b4bd : 0xc29074, 0x151e29];
 
   let root = new T.Group(),
     body = new T.Group(),
@@ -390,14 +447,16 @@ function person(color, hero = false, style = -1) {
   root.add(body);
   body.scale.set(width, height, width);
   scene.add(root);
-  function part(parent, x, y, z, w, h, d, c) {
-    let m = new T.Mesh(figure, new T.MeshBasicMaterial({ color: c }));
+  function part(parent, kind, x, y, z, w, h, d, c, bare = false) {
+    let m = new T.Mesh(shapes[kind], new T.MeshBasicMaterial({ color: c }));
+    m.userData.part = kind;
     parent.add(m);
     m.position.set(x, y, z);
     m.scale.set(w, h, d);
-    if (hero) {
-      let rim = new T.Mesh(figure, outline);
-      rim.scale.set(1 + 0.014 / w, 1 + 0.014 / h, 1 + 0.014 / d);
+    if (hero && !bare) {
+      let rim = new T.Mesh(shapes[kind], outline);
+      rim.userData.part = kind;
+      rim.scale.set(1 + 0.022 / w, 1 + 0.022 / h, 1 + 0.022 / d);
       m.add(rim);
     }
     return m;
@@ -408,82 +467,114 @@ function person(color, hero = false, style = -1) {
     g.position.set(x, y, z);
     return g;
   }
+  const shade = (c, k) => new T.Color(c).multiplyScalar(k).getHex();
   let spine = joint(body, 0, 0.85, 0);
-  part(spine, 0, 0.34, 0, 0.51, 0.67, 0.36, color);
-  part(spine, 0, 0.58, 0, 0.58, 0.22, 0.35, color);
-  part(spine, 0, 0.06, 0, 0.5, 0.29, 0.39, color);
-  if (hero) {
-    for (let s of [-1, 1]) {
-      let tail = part(spine, 0.133 * s, -0.1, 0.16, 0.32, 0.6, 0.125, 0x121b29);
-      tail.rotation.z = s * 0.16;
-      tail.rotation.x = -0.29;
-    }
-    part(spine, 0, 0.19, 0, 0.51, 0.055, 0.385, 0x273547);
-  }
+  const chest = 0.52 * broad,
+    belly = 0.39 * waist,
+    seat = 0.4 * hip;
+  part(spine, "hips", 0, 0.03, 0, seat, 0.3, 0.29 * hip, style === 0 || style === 2 ? color : pants);
+  part(spine, "limb", 0, 0.19, 0, belly, 0.26, 0.26 * waist, color);
+  part(spine, "ribs", 0, 0.42, 0, chest, 0.5, 0.31, color);
+  part(spine, "limb", 0, 0.68, 0.012, 0.125, 0.17, 0.135, skin, true);
   let head = joint(spine, 0, 0.72, 0);
-  part(head, 0, 0.15, -0.03, 0.31, 0.36, 0.31, hero ? 0x263243 : skin);
-  part(head, 0, 0.28, 0, 0.35, 0.2, 0.37, hair);
-  part(head, 0, 0.15, 0.12, 0.33, 0.21, 0.13, hair);
+  part(head, "skull", 0, 0.16, -0.012, 0.236, 0.31, 0.27, skin);
+  part(head, "block", 0, 0.142, -0.142, 0.036, 0.062, 0.042, shade(skin, 0.86), true);
+  part(head, "block", 0, 0.073, -0.127, 0.073, 0.013, 0.014, shade(skin, 0.5), true);
+  for (let s of [-1, 1]) {
+    part(head, "ball", 0.119 * s, 0.15, 0.006, 0.035, 0.072, 0.052, shade(skin, 0.9), true);
+    part(head, "block", 0.05 * s, 0.174, -0.128, 0.042, 0.024, 0.018, hero ? 0xff3428 : 0xeee6da, true);
+    if (!hero)
+      part(head, "block", 0.05 * s, 0.174, -0.134, 0.019, 0.024, 0.012, 0x17131a, true);
+    part(head, "block", 0.052 * s, 0.207, -0.127, 0.058, 0.013, 0.019, hair, true);
+  }
+  // Every scalp starts as a cap, set back from the brow.
+  part(head, "ball", 0, 0.238, 0.024, 0.262, 0.205, 0.28, hair);
+  part(head, "ball", 0, 0.155, 0.076, 0.238, 0.23, 0.16, hair, true);
   if (style === 0) {
     // Burgundy peacoat, tied hair and a woven scarf.
-    part(head, 0, 0.33, 0.19, 0.21, 0.21, 0.21, hair);
-    part(head, 0, 0.08, 0.21, 0.13, 0.38, 0.14, hair).rotation.x = -0.21;
-    part(spine, 0, 0.68, 0, 0.5, 0.14, 0.42, 0xc49464);
-    part(spine, -0.16, 0.44, 0.192, 0.105, 0.48, 0.061, 0xb78051);
-    part(spine, 0, -0.068, 0, 0.58, 0.43, 0.43, color);
+    part(head, "ball", 0, 0.23, 0.17, 0.13, 0.13, 0.13, hair);
+    part(head, "limb", 0, 0.08, 0.207, 0.085, 0.31, 0.085, hair).rotation.x = -0.2;
+    part(spine, "limb", 0, 0.665, 0.004, 0.225, 0.105, 0.235, 0xc49464);
+    part(spine, "limb", -0.1, 0.46, 0.158, 0.085, 0.42, 0.05, 0xb78051);
+    part(spine, "skirt", 0, -0.035, 0, 0.55, 0.46, 0.43, color);
+    part(spine, "limb", 0, 0.185, 0, 0.375, 0.05, 0.268, shade(color, 0.6));
   } else if (style === 1) {
-    // Close curls and a padded work jacket with cream shoulder panels.
-    for (let x of [-0.12, 0, 0.12])
-      part(head, x, 0.36, 0, 0.18, 0.18, 0.3, hair);
-    for (let y of [0.17, 0.34, 0.51])
-      part(spine, 0, y, 0, 0.565, 0.155, 0.43, 0x385e72);
-    part(spine, 0, 0.59, 0, 0.62, 0.1, 0.44, 0xd2c4a6);
-    part(head, 0, 0.02, -0.12, 0.32, 0.13, 0.19, hair);
+    // Rounded coils, a beard and a padded work jacket.
+    part(head, "ball", 0, 0.25, 0.022, 0.335, 0.27, 0.34, hair);
+    for (let y of [0.14, 0.29, 0.44])
+      part(spine, "limb", 0, y, 0, 0.475 + y * 0.16, 0.125, 0.33 + y * 0.05, 0x385e72);
+    part(spine, "limb", 0, 0.555, 0, 0.5, 0.07, 0.31, 0xd2c4a6);
+    part(spine, "limb", 0, 0.655, 0.01, 0.22, 0.09, 0.225, 0x2b4a5b);
+    part(head, "ball", 0, 0.055, -0.052, 0.2, 0.13, 0.19, hair);
   } else if (style === 2) {
     // Grey bob, ochre raincoat and belt.
-    part(head, 0, 0.106, 0.1, 0.395, 0.4, 0.26, hair);
-    part(spine, 0, -0.14, 0, 0.62, 0.55, 0.465, color);
-    part(spine, 0, 0.1, 0, 0.596, 0.065, 0.455, 0x49342b);
-    part(spine, 0, 0.635, 0.17, 0.59, 0.23, 0.18, 0x68502f);
+    part(head, "ball", 0, 0.17, 0.048, 0.33, 0.33, 0.27, hair);
+    part(spine, "skirt", 0, -0.07, 0, 0.66, 0.56, 0.5, color);
+    part(spine, "limb", 0, 0.185, 0, 0.475, 0.055, 0.325, 0x49342b);
+    part(spine, "ball", 0, 0.615, 0.085, 0.4, 0.17, 0.25, 0x68502f);
   } else if (style === 3) {
     // Copper hair under a knitted cap, canvas satchel.
-    part(head, 0, 0.364, 0, 0.423, 0.24, 0.435, 0x293639);
-    part(head, 0, 0.25, 0, 0.445, 0.09, 0.458, 0x62766c);
-    part(head, 0, 0.055, 0.145, 0.34, 0.26, 0.132, hair);
-    part(spine, 0, 0.385, 0.2, 0.09, 0.797, 0.07, 0x98684b).rotation.z = -0.66;
-    part(spine, -0.21, 0.054, 0.238, 0.35, 0.29, 0.13, 0x835239);
+    part(head, "ball", 0, 0.285, 0.014, 0.302, 0.21, 0.32, 0x293639);
+    part(head, "limb", 0, 0.236, 0.01, 0.295, 0.055, 0.315, 0x62766c);
+    part(head, "ball", 0, 0.108, 0.075, 0.262, 0.19, 0.165, hair);
+    part(spine, "limb", 0, 0.37, 0.158, 0.055, 0.62, 0.035, 0x98684b).rotation.z = -0.62;
+    part(spine, "limb", 0, 0.37, -0.155, 0.055, 0.62, 0.035, 0x98684b).rotation.z = 0.62;
+    part(spine, "block", -0.235, 0.05, 0.1, 0.12, 0.24, 0.28, 0x835239);
+    part(spine, "limb", 0, 0.11, 0, 0.385, 0.17, 0.29, color);
   } else if (style === 4) {
     // High bun, violet hood and a charcoal backpack.
-    part(head, 0.02, 0.48, 0.067, 0.24, 0.263, 0.253, hair);
-    part(spine, 0, 0.619, 0.16, 0.58, 0.22, 0.29, 0x745e8e);
-    part(spine, 0, 0.28, 0.23, 0.44, 0.488, 0.24, 0x202133);
-    part(spine, 0, 0.18, 0.327, 0.36, 0.196, 0.146, 0x3a4053);
+    part(head, "ball", 0, 0.39, 0.052, 0.185, 0.175, 0.185, hair);
+    part(spine, "ball", 0, 0.62, 0.1, 0.35, 0.17, 0.24, 0x745e8e);
+    part(spine, "block", 0, 0.36, 0.215, 0.31, 0.4, 0.15, 0x202133);
+    part(spine, "block", 0, 0.28, 0.3, 0.24, 0.17, 0.06, 0x3a4053);
+    part(spine, "limb", 0, 0.115, 0, 0.41, 0.15, 0.3, color);
+  } else if (style === 5) {
+    // The bartender: rolled shirt, dark waistcoat and apron.
+    part(spine, "limb", 0, 0.27, 0, 0.405, 0.42, 0.292, 0x2a3440);
+    part(spine, "skirt", 0, -0.06, -0.015, 0.415, 0.36, 0.33, 0x2a3440);
+    part(spine, "limb", 0, 0.655, 0.008, 0.18, 0.065, 0.19, color);
+    part(head, "ball", 0.03, 0.31, -0.045, 0.23, 0.11, 0.17, hair).rotation.z = -0.2;
+  } else if (style === 6) {
+    // The hunter: brimmed hat, heavy beard and a long coat.
+    part(spine, "skirt", 0, -0.17, 0, 0.6, 0.72, 0.46, color);
+    part(spine, "limb", 0, 0.185, 0, 0.44, 0.06, 0.305, 0x2b211b);
+    part(spine, "limb", 0, 0.645, 0.018, 0.27, 0.13, 0.28, shade(color, 0.75));
+    part(head, "limb", 0, 0.262, 0, 0.47, 0.028, 0.5, 0x2b2420);
+    part(head, "limb", 0, 0.335, 0.004, 0.27, 0.15, 0.29, 0x332a25);
+    part(head, "ball", 0, 0.05, -0.052, 0.205, 0.17, 0.19, hair);
   }
   if (hero) {
-    part(spine, 0, 0.68, 0.09, 0.59, 0.19, 0.29, 0x1e2b3b);
-    for (let i = -2; i <= 2; i++)
-      part(
-        head,
-        i * 0.067,
-        0.39,
-        0,
-        0.085,
-        random() * 0.15,
-        0.23,
-        0x101825,
-      ).rotation.z = -i * 0.26;
+    // Raised collar, swept hair and split coat tails.
+    part(spine, "limb", 0, 0.185, 0, 0.375, 0.045, 0.275, 0x35485e);
+    part(spine, "skirt", 0, 0.02, 0, 0.47, 0.32, 0.37, color);
+    for (let s of [-1, 1]) {
+      let tail = part(spine, "skirt", 0.108 * s, -0.24, 0.115, 0.25, 0.54, 0.115, 0x121b29);
+      tail.rotation.z = s * 0.13;
+      tail.rotation.x = -0.27;
+      let wing = part(spine, "block", 0.105 * s, 0.7, 0.055, 0.115, 0.17, 0.035, 0x1e2b3b);
+      wing.rotation.y = -s * 0.75;
+      wing.rotation.z = -s * 0.22;
+    }
+    // Hair swept back off the brow in long, uneven locks.
+    for (let i = -2; i <= 2; i++) {
+      let lock = part(head, "ball", i * 0.049, 0.29 - Math.abs(i) * 0.022, 0.075, 0.09, 0.115, 0.3 + random() * 0.07, 0x151c29);
+      lock.rotation.x = 0.3 + random() * 0.16;
+      lock.rotation.y = i * 0.16;
+    }
+    part(head, "ball", 0, 0.1, 0.13, 0.21, 0.24, 0.13, 0x151c29);
   }
   for (let s of [-1, 1]) {
-    let leg = joint(body, 0.132 * s, 0.9, 0),
+    let leg = joint(body, 0.103 * s * hip, 0.9, 0),
       shin = joint(leg, 0, -0.43, 0),
-      arm = joint(spine, 0.32 * s, 0.59, 0),
+      arm = joint(spine, (0.246 * broad + 0.012) * s, 0.565, 0),
       hand = joint(arm, 0, -0.34, 0);
-    part(leg, 0, -0.21, 0, 0.207, 0.47, 0.24, pants);
-    part(shin, 0, -0.2, 0, 0.172, 0.43, 0.2, hero ? 0x101923 : pants);
-    const foot = part(shin, 0, -0.4, -0.053, 0.2, 0.13, 0.32, 0x0c151f);
-    part(arm, 0, -0.15, 0, 0.173, 0.42, 0.21, color);
-    part(hand, 0, -0.16, 0, 0.14, 0.36, 0.16, color);
-    part(hand, 0, -0.36, 0, 0.125, 0.15, 0.14, hero ? 0x192435 : skin);
+    part(leg, "thigh", 0, -0.2, 0, 0.196 * hip, 0.5, 0.215, pants);
+    part(shin, "calf", 0, -0.185, 0.008, 0.146, 0.43, 0.165, hero ? 0x101923 : pants);
+    const foot = part(shin, "boot", 0, -0.4, -0.047, 0.125, 0.14, 0.29, 0x0c151f);
+    part(arm, "upper", 0, -0.15, 0, 0.158 * broad, 0.42, 0.18, color);
+    part(hand, "fore", 0, -0.14, 0, 0.122, 0.34, 0.137, color);
+    part(hand, "ball", 0, -0.355, -0.008, 0.074, 0.145, 0.1, skin);
+    part(hand, "limb", -0.034 * s, -0.33, -0.045, 0.03, 0.085, 0.034, skin, true).rotation.x = 0.4;
     legs.push([leg, shin, foot]);
     arms.push([arm, hand]);
   }
@@ -646,30 +737,80 @@ function pose(a, dt) {
     elbow.rotation.set(lower, 0, clutch ? -s * 0.85 : 0);
   });
 }
-// Batch animated limbs into two draw calls. Keep the rig for posing and attachments.
-const figures = new T.InstancedMesh(figure, new T.MeshBasicMaterial(), 240);
-const rims = new T.InstancedMesh(figure, outline, 48);
-for (let batch of [figures, rims]) {
-  batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
-  batch.frustumCulled = false;
-  scene.add(batch);
+// Batch animated parts by shape. Keep the rig for posing and attachments.
+// People share the street's lamps, fog and dither so they belong to the scene.
+const clothMaterial = new T.ShaderMaterial({
+  uniforms: {
+    lightsXZ: { value: lamps },
+    mist: { value: S.fog },
+    inside: { value: 0 },
+  },
+  vertexShader: `
+uniform vec2 lightsXZ[8];uniform float mist,inside;varying vec3 C;varying float F;
+void main(){
+mat3 m=mat3(instanceMatrix);
+vec3 n=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
+vec4 w=instanceMatrix*vec4(position,1.);vec3 v=cameraPosition-w.xyz;float d=length(v);v/=d;
+vec3 base=pow(instanceColor,vec3(.4545));
+float bright=step(.9,max(base.r,base.g));
+float form=.77+.21*n.y+.1*n.x+.1*dot(n,v);
+vec3 warm=vec3(0.);
+for(int i=0;i<8;i++){
+vec3 l=vec3(lightsXZ[i].x,4.6,lightsXZ[i].y)-w.xyz;
+warm+=vec3(1.,.66,.38)*exp(-dot(l.xz,l.xz)*.05)*(.16+.84*max(0.,dot(normalize(l),n)));}
+warm=mix(warm*.62,vec3(1.,.72,.45)*(.13+.3*max(0.,dot(n,normalize(vec3(.35,.9,.55))))),inside);
+C=base*mix(form,1.,bright*.6)+(base+.035)*warm;
+F=(1.-exp(-pow(d*mist,1.72)))*.62*(1.-inside);
+gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader: `
+varying vec3 C;varying float F;
+void main(){
+vec3 c=mix(C,vec3(.4,.49,.48),F);
+vec2 q=mod(gl_FragCoord.xy-.5,2.);
+float t=mod(q.x+q.y,2.)*.5+q.y*.25;
+gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
+});
+const batches = {};
+for (let [name, geometry] of Object.entries(shapes)) {
+  const cloth = new T.InstancedMesh(geometry, clothMaterial, 320),
+    rim = new T.InstancedMesh(geometry, outline, 24);
+  cloth.setColorAt(0, new T.Color());
+  cloth.instanceColor.setUsage(T.DynamicDrawUsage);
+  for (let batch of [cloth, rim]) {
+    batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    batch.frustumCulled = false;
+    batch.count = 0;
+    scene.add(batch);
+  }
+  batches[name] = { cloth, rim };
+}
+function addPart(o) {
+  const kind = o.userData.part;
+  if (!kind) return;
+  o.visible = false;
+  const isRim = o.material === outline,
+    batch = batches[kind][isRim ? "rim" : "cloth"];
+  if (batch.count >= batch.instanceMatrix.count) return;
+  batch.setMatrixAt(batch.count, o.matrixWorld);
+  if (!isRim) batch.setColorAt(batch.count, o.material.color);
+  batch.count++;
 }
 function renderNight() {
   if (hunter) pointBeam(hunter);
-  figures.count = rims.count = 0;
-  for (let a of castOverride||[p, ...people, hunter]) {
+  for (let k in batches) batches[k].cloth.count = batches[k].rim.count = 0;
+  for (let a of castOverride || [p, ...people, hunter]) {
     if (!a || !a.model.root.visible) continue;
     a.model.root.updateMatrixWorld(true);
-    a.model.body.traverse((o) => {
-      if (o.geometry !== figure) return;
-      o.visible = false;
-      let batch = o.material === outline ? rims : figures;
-      batch.setMatrixAt(batch.count, o.matrixWorld);
-      if (batch === figures) batch.setColorAt(batch.count, o.material.color);
-      batch.count++;
-    });
+    a.model.body.traverse(addPart);
   }
-  figures.instanceMatrix.needsUpdate = rims.instanceMatrix.needsUpdate = true;
-  if (figures.instanceColor) figures.instanceColor.needsUpdate = true;
+  for (let k in batches) {
+    const { cloth, rim } = batches[k];
+    cloth.visible = cloth.count > 0;
+    rim.visible = rim.count > 0;
+    cloth.instanceMatrix.needsUpdate = cloth.instanceColor.needsUpdate = true;
+    rim.instanceMatrix.needsUpdate = true;
+  }
+  clothMaterial.uniforms.inside.value =
+    typeof indoors === "function" && indoors() ? 1 : 0;
   renderer.render(scene, cam);
 }

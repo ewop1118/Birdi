@@ -124,7 +124,36 @@ const routes = [
   ],
 ];
 function spawnPeople() {
-  people = routes.map(([color, pace, path], i) => {
+  arrivalTimer = strangers = 0;
+  people = routes.map(([color, pace, path], i) =>
+    makePerson(color, pace, path, i, i),
+  );
+}
+// Late walkers keep the block alive, so sparing everyone can still be a win.
+let arrivalTimer = 0,
+  strangers = 0;
+const coats = [0x4a5a3c, 0x6b3a35, 0x3c4668, 0x70573a, 0x545059];
+function arrivals(dt) {
+  if (strangers >= coats.length) return;
+  const around = people.filter((a) => !a.dead && !a.spared).length;
+  arrivalTimer = around < 2 ? arrivalTimer + dt : 0;
+  if (arrivalTimer < 7) return;
+  const door = exits
+    .filter((e) => dist(e, p) > 14 && !clear(e, p, 0.02))
+    .sort((a, b) => dist(a, p) - dist(b, p))[0];
+  if (!door) return;
+  arrivalTimer = 0;
+  const k = strangers++,
+    style = (k * 2 + 1) % 5,
+    [, pace, path] = routes[(k * 3 + 1) % 5];
+  const a = makePerson(coats[k], pace, path, people.length, style);
+  a.x = door.x;
+  a.z = door.z;
+  a.next = 0;
+  people.push(a);
+  notify("Someone is out late");
+}
+function makePerson(color, pace, path, i, style) {
     let points = path.map(([x, z]) => ({ x, z })),
       a = {
         ...points[0],
@@ -133,7 +162,7 @@ function spawnPeople() {
         points,
         next: 1,
         pace,
-        model: person(color, false, i),
+        model: person(color, false, style),
         alert: 0,
         fear: 0,
         safe: 0,
@@ -153,7 +182,6 @@ function spawnPeople() {
     a.device = phone;
     phone.visible = false;
     return a;
-  });
 }
 // A pedestrian can cry out only on a sighting, once in the entire night.
 function cry(a, visible) {
@@ -299,8 +327,8 @@ function pedestrian(a, dt) {
       a.state = a.alert > 0.26 ? "Uneasy" : "Calm";
       a.habit -= dt;
       if (a.habit < 0) {
-        a.wait = [3, 1.5, 2.4, 2, 1.8][a.i];
-        a.habit = 8 + 3 * a.i;
+        a.wait = [3, 1.5, 2.4, 2, 1.8][a.i % 5];
+        a.habit = 8 + 3 * (a.i % 5);
       }
       if (a.wait > 0 && a.alert < 0.26) {
         a.wait -= dt;

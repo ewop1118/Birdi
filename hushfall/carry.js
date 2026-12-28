@@ -75,7 +75,7 @@ function usable() {
 }
 function atCrate() {
   let c = usable();
-  if (!c || dist(p, c) > 2.18) return null;
+  if (!c || dist(p, c) > 3.1) return null;
   let toward = angle(c, p),
     edge = plus(
       c,
@@ -191,22 +191,39 @@ function pullStep(dt) {
         dt *
         (0.78 + 0.22 * cos(6 * elapsed)) *
         clamp(cos(diff) + 0.1);
-      for (const [da, ds] of [
+      // Pull, or pivot, or swing the body around the player when a wall is close.
+      // If nothing fits for a moment, let the legs fold to clear the corner.
+      const away = -turn || dt * 1.42,
+        back = S.drag * m * dt * 0.7;
+      const tries = [
         [turn, step],
         [turn, 0],
         [0, step],
-      ]) {
+        [turn * 0.4, step * 0.6],
+      ];
+      if (k.stuck > 0.2)
+        tries.push(
+          [turn, 0, 1],
+          [turn, back, 1],
+          [turn, -back],
+          [away, step],
+          [0, -back],
+          [away, 0, 1],
+        );
+      k.stuck = (k.stuck || 0) + dt;
+      for (const [da, ds, swing] of tries) {
         let f = axis + da,
-          q = plus(a, f, ds),
+          q = swing ? plus(plus(p, f, ds), f, -1.25) : plus(a, f, ds),
           r = plus(q, f, 1.25);
         if (
           !clear(q, r, 0.32) ||
-          !fits(q, f) ||
+          !fits(q, f, k.stuck > 0.5 ? 0.35 : 1) ||
           !clear(p, r, 0.32) ||
           !clear(a, q, 0.31)
         )
           continue;
-        k.smear += ds;
+        if (ds > 0 && ds >= step * 0.5) k.stuck = Math.max(0, k.stuck - dt * 3);
+        k.smear += Math.abs(ds);
         k.step += dist(p, r);
         p.speed = dist(p, r) / dt;
         Object.assign(p, r);
@@ -239,8 +256,8 @@ function pullStep(dt) {
     p.dir += delta(angle(p, c), p.dir) * Math.min(1, dt * 6);
     const from = k.start;
     const approach = angle(p, c);
-    if (t < 0.54 && dist(c, p) > 1.4) {
-      const q = plus(p, approach, dt * 1.6);
+    if (t < 0.7 && dist(c, p) > 1.4) {
+      const q = plus(p, approach, dt * 2.6);
       if (clear(p, q, 0.32)) Object.assign(p, q);
     }
     k.height = 1.81 * (smooth((t - 0.22) / 0.58) - smooth((t - 1.48) / 0.43));
@@ -337,8 +354,8 @@ function dragHint() {
 function dragUI() {
   let tag = $("crateMark"),
     c = usable();
-  tag.hidden = !dragging || !c || carry.stage === "hide";
-  $("drag").textContent = dragging ? (atCrate() ? "Hide" : "Drop") : "Drag";
+  hide(tag, !dragging || !c || carry.stage === "hide");
+  show($("drag"), "text", dragging ? (atCrate() ? "Hide" : "Drop") : "Drag");
   if (tag.hidden) return;
   let v = new T.Vector3(c.x, 2, c.z).project(cam),
     x = v.x,
@@ -347,8 +364,11 @@ function dragUI() {
     x = sin(angle(p, c) - p.yaw) > 0 ? 0.82 : -0.82;
     y = 0.06;
   }
-  tag.style.left = (x + 1) * 50 + "%";
-  tag.style.top =
-    clamp((1 - y) * 50, (100 * (barBottom + 30)) / innerHeight, 63) + "%";
-  tag.textContent = "▣ " + Math.ceil(dist(c, p)) + " m";
+  show(tag, "left", (x + 1) * 50 + "%");
+  show(
+    tag,
+    "top",
+    clamp((1 - y) * 50, (100 * (barBottom + 30)) / innerHeight, 63) + "%",
+  );
+  show(tag, "text", "▣ " + Math.ceil(dist(c, p)) + " m");
 }
