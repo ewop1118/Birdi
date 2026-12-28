@@ -523,3 +523,14 @@ small {
   }
 }
 #tags{clip-path:inset(calc(var(--bar) + 3px) 0 0 0)}
+.speech {
+  font: 14px/1.25 Georgia, serif;
+  color: #f8f0de;
+  background: #0b1621e6;
+  border: 1px solid #e4d5b74d;
+  border-radius: 4px;
+  padding: 5px 9px;
+  max-width: 230px;
+  width: max-content;
+  text-align: center;
+}

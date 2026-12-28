@@ -128,6 +128,8 @@ function leaveStory() {
     pet = null;
   }
   if (human) human.root.visible = false;
+  posters.visible = true;
+  dropMesh.visible = spotMesh.visible = true;
   for (let a of storyActors) a.model.root.visible = false;
   for (let room of Object.values(rooms)) room.visible = false;
   city.visible = true;
@@ -186,7 +188,9 @@ function launch(n, resume = false) {
   human.root.visible = true;
   p.model = human;
   people.forEach((a) => (a.model.root.visible = false));
-  stains.visible = false;
+  stains.visible = posters.visible = false;
+  dropMesh.visible = spotMesh.visible = false;
+  if (dogRig) dogRig.root.visible = false;
   $("storyLayer").hidden = false;
   $("menu").hidden = true;
   $("hud").hidden = false;

@@ -15,21 +15,21 @@ scene.add(stains);
 function stain(a, messy) {
   let e = { x: a.x, z: a.z, incident: incidentFor(a) };
   evidence.push(e);
-  let group = new T.InstancedMesh(cube, red, messy ? 33 : 9);
+  let group = new T.InstancedMesh(cube, red, messy ? 60 : 14);
   stains.add(group);
   group.position.set(a.x, 0.081, a.z);
-  for (let i = 0; i < (messy ? 33 : 9); i++) {
+  for (let i = 0; i < (messy ? 60 : 14); i++) {
     let m = new T.Mesh(cube, red),
-      r = (messy ? 0.88 : 0.43) * Math.random(),
+      r = (messy ? 1.02 : 0.45) * Math.random() ** 0.8,
       f = Math.random() * 6.28;
     let w = (messy ? 0.44 : 0.23) * (1 - r) * (0.6 + Math.random());
     m.scale.set(w, 0.012, w * 0.84);
     m.position.set(sin(f) * r, 0, cos(f) * r);
-    if (i >= 24) {
+    if (i >= 48) {
       m.position.set(
-        sin(p.dir) * (i - 23) * 0.28 + Math.random() * 0.34,
+        sin(p.dir) * (i - 47) * 0.28 + Math.random() * 0.34,
         0,
-        -cos(p.dir) * (i - 23) * 0.28,
+        -cos(p.dir) * (i - 47) * 0.28,
       );
       m.scale.set(0.14, 0.012, 0.16);
     }
@@ -44,6 +44,8 @@ function strike(l) {
   let a = l.a;
   cleanHit = l.clean;
   stain(a, !l.clean);
+  impactBlood(a, l.clean);
+  stopLife(a);
   sound.tone(95, 38, 0.25, 0.45);
   if (!l.clean) {
     raise(22, cry(a, l.seen) ? "Scream" : "Struggle", a);
@@ -137,6 +139,7 @@ function finishFeed(full) {
 }
 function drink(dt) {
   if (feeding) {
+    if (progress > 0.22) lastThought(victim);
     progress += dt / (S.drink * (1 - (0.53 * hunger) / 100));
     if (progress >= 1) finishFeed(true);
   } else if ((grip -= dt) <= 0) finishFeed(false);

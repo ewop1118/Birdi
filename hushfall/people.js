@@ -179,8 +179,15 @@ function strangerLook(n) {
 function spawnPeople() {
   arrivalTimer = strangers = 0;
   people = routes.map(([color, pace, path], i) =>
-    makePerson(color, pace, path, i, i < 5 ? i : strangerLook(i)),
+    makePerson(
+      color,
+      pace,
+      path,
+      i,
+      i < 5 ? i : { ...defaultLook, ...townsfolk[i].look },
+    ),
   );
+  settleTown();
 }
 // Late walkers keep the block alive, so sparing everyone can still be a win.
 let arrivalTimer = 0,
@@ -203,6 +210,7 @@ function arrivals(dt) {
   a.x = door.x;
   a.z = door.z;
   a.next = 0;
+  a.who = passerby(k + 5 + town().night);
   people.push(a);
   notify("Someone is out late");
 }
@@ -301,7 +309,10 @@ function pedestrian(a, dt) {
   let { d, seen, noise, strength } = sense(a);
   if (a.fear <= 0) {
     let source = victim || dragging || leap?.a;
-    if (seen && source) panic(a, 18, "Witness", incidentFor(source));
+    if (seen && source) panic(a, 13, "Witness", incidentFor(source));
+    else if (a.chatting || a.meet || a.sit > 0) {
+      if (a.alert >= 0.26) stopLife(a);
+    }
     for (let e of evidence)
       if (
         !e.hidden &&
@@ -313,7 +324,7 @@ function pedestrian(a, dt) {
         a.found.add(e);
         panic(
           a,
-          hasPerk(3) ? 10 : 17,
+          hasPerk(3) ? 9 : 14,
           e.dead ? "Body discovered" : "Blood discovered",
           e.incident,
         );
@@ -338,9 +349,11 @@ function pedestrian(a, dt) {
     a.turn = 0;
     panic(a, 14, "Startled", nearbyIncident(a));
   }
-  a.phone = false;
+  a.phone = a.smoke = a.stretch = a.gesture = false;
+  if (!(a.sit > 0)) a.sitting = 0;
   a.look = 0;
   if (a.fear > 0) {
+    stopLife(a);
     if (!a.escape || dist(a, a.escape) < 0.3) {
       let choices = nodes.filter(
         (n) => dist(n, a) > 8 && dist(n, a) < 16 && dist(n, p) > d + 3,
@@ -353,10 +366,14 @@ function pedestrian(a, dt) {
     if (a.fear <= dt) a.alert = 0.35;
   } else {
     let gain =
-      (seen ? (0.29 + strength * 0.89) * (a.memory ? 1.8 : 1) : 0) +
+      (seen
+        ? (0.29 + strength * 0.89) * (a.memory ? 1.8 : 1) * bloodLook()
+        : 0) +
       noise * 1.08;
     // Familiar faces take longer to worry about.
     if (hasPerk(0) && a.i < 4) gain *= 0.62;
+    // Company, a phone or a comfortable bench is a distraction.
+    if (a.chatting || a.sit > 0 || a.phone) gain *= 0.6;
     if (d < 0.82) gain += 1.8;
     // A quiet passer-by in shadow should not cause repeated alarms.
     if (
@@ -380,22 +397,33 @@ function pedestrian(a, dt) {
       a.look = sin(elapsed * 4) * 0.24;
     } else {
       a.state = a.alert > 0.26 ? "Uneasy" : "Calm";
-      a.habit -= dt;
+      const busy = a.alert < 0.26 && lifeStep(a, dt);
+      if (!busy) a.habit -= dt;
       if (a.habit < 0) {
+        pickAct(a);
         a.wait = [3, 1.5, 2.4, 2, 1.8][a.i % 5];
         a.habit = 8 + 3 * (a.i % 5);
       }
-      if (a.wait > 0 && a.alert < 0.26) {
-        a.wait -= dt;
-        a.phone = a.i === 0 || a.i === 2;
-        a.look = a.phone ? 0 : sin(a.wait * 1.7) * 1.7;
+      if (busy) a.device.visible = false;
+      else if (a.wait > 0 && a.alert < 0.26) {
+        a.wait -= a.act === "smoke" || a.act === "rest" ? dt * 0.5 : dt;
+        a.phone = a.act === "phone";
+        a.smoke = a.act === "smoke";
+        a.stretch = a.act === "stretch";
+        a.look = a.phone ? 0 : sin(a.wait * 1.7) * (a.smoke ? 0.5 : 1.7);
       } else if (
         walk(a, a.points[a.next], a.pace * (a.alert > 0.26 ? 0.56 : 1), dt)
-      )
+      ) {
+        reachPoint(a, a.points[a.next]);
         a.next = (a.next + 1) % a.points.length;
+      }
       if (a.alert > 0.26)
         a.look = clamp(-delta(angle(a, p), a.dir), -1.22, 1.22);
     }
   }
-  a.device.visible = a.phone;
+  a.device.visible = a.phone || a.smoke;
+  if (a.device.visible) {
+    a.device.material.color.setHex(a.smoke ? 0xff8a3c : 0x9bd2ef);
+    a.device.scale.set(...(a.smoke ? [0.035, 0.05, 0.035] : [0.105, 0.17, 0.04]));
+  }
 }

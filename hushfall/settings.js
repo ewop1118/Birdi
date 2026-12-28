@@ -27,7 +27,7 @@ const S = {
   drink: 3.6,
   dazed: 15,
   stumble: 1.58,
-  incidentCap: 30,
+  incidentCap: 25,
   hideDelay: 3,
   decay: 0.58,
   hunter: 60,

@@ -368,6 +368,12 @@ for (let [x, z] of [
 }
 box(-6.78, 1.5, 15, 0.2, 3, 2, 0x09121c);
 box(-6.62, 3, 15, 0.2, 0.16, 2.1, 0xffda88);
+// Benches. The seats match benches in town.js.
+for (const [x, z, side] of [[5.4, 9.5, -1], [16.6, -9, 1], [28.4, 14.5, -1], [54.4, -11, -1]]) {
+  box(x - side * 0.12, 0.46, z, 0.44, 0.07, 1.5, 0x5a4232);
+  box(x - side * 0.36, 0.78, z, 0.07, 0.42, 1.5, 0x5a4232);
+  for (const e of [-0.62, 0.62]) box(x - side * 0.14, 0.23, z + e, 0.4, 0.44, 0.07, 0x161f27);
+}
 // Side doors at the ends of escape routes.
 const exits = [];
 for (const side of [-1, 1])
@@ -723,7 +729,26 @@ function person(color, hero = false, style = -1) {
   shadow.rotation.x = -PI / 2;
   shadow.position.y = 0.078;
   root.add(shadow);
-  return { root, body, spine, legs, arms, head, locs, phase: 0 };
+  // Parts that show blood: [part, how soaked before it shows, how strongly].
+  const stainable = hero
+    ? [
+        ...arms.flatMap(([, hand]) =>
+          hand.children
+            .filter((m) => m.userData.part)
+            .map((m) => [m, m.userData.part === "fore" ? 0.2 : 0.02, 0.85]),
+        ),
+        ...head.children
+          .filter((m) => m.userData.part === "ball" && m.position.y < 0.075 && m.position.z < -0.1)
+          .map((m) => [m, 0.08, 0.95]),
+        ...head.children
+          .filter((m) => m.userData.part === "skull")
+          .map((m) => [m, 0.35, 0.3]),
+        ...spine.children
+          .filter((m) => m.userData.part === "ribs")
+          .map((m) => [m, 0.42, 0.55]),
+      ]
+    : null;
+  return { root, body, spine, legs, arms, head, locs, stainable, phase: 0 };
 }
 function pose(a, dt) {
   if (a.dead && elapsed - a.fallTime >= 0.46) {
@@ -856,9 +881,17 @@ function pose(a, dt) {
       upper += 0.47;
       lower = 1.06;
       out = 0.31;
-    } else if (a.phone && i) {
-      upper = 0.86;
-      lower = 1.76;
+    } else if ((a.phone || a.smoke) && i) {
+      upper = a.smoke ? 1.02 : 0.86;
+      lower = a.smoke ? 2.02 : 1.76;
+    } else if (a.stretch) {
+      upper = 2.7;
+      lower = 0.5;
+      out = 0.3;
+    } else if (a.gesture && i) {
+      upper = 0.62;
+      lower = 1.32;
+      out = 0.3;
     } else if (a.state === "Searching") {
       upper += 0.46;
       lower = 0.91;
@@ -868,7 +901,19 @@ function pose(a, dt) {
     }
     arm.rotation.set(upper, 0, s * out);
     elbow.rotation.set(lower, 0, clutch ? -s * 0.85 : 0);
+    if (a.sitting) {
+      const k = a.sitting;
+      leg.rotation.set(1.42 * k, 0, s * 0.06);
+      knee.rotation.x = -1.42 * k;
+      foot.rotation.x = 0;
+      arm.rotation.set(0.5, 0, s * 0.1);
+      elbow.rotation.x = 0.75;
+    }
   });
+  if (a.sitting) {
+    body.position.y = -0.4 * a.sitting;
+    spine.rotation.x = 0.05;
+  }
 }
 // Batch animated parts by shape. Keep the rig for posing and attachments.
 // People share the street's lamps, fog and dither so they belong to the scene.

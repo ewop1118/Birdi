@@ -73,6 +73,7 @@ function end(reason) {
           : suspicion < 60
             ? "Nightstalker"
             : "Ravager";
+  const names = morning(reason);
   menu(
     reason,
     "Hunter rank &nbsp; <strong>" +
@@ -90,13 +91,15 @@ function end(reason) {
       " / 100" +
       "<br>Bonus score &nbsp; <strong>" +
       bonus +
-      "</strong>",
-    "Hunt again",
+      "</strong>" +
+      names,
+    reason === "Home" ? "Night " + town().night : "Try again",
   );
 }
 function restart() {
   leaveStory();
   for (let a of [...people, hunter]) removeActor(a);
+  if (dogRig) dogRig.root.visible = false;
   lastAlarm = -Infinity;
   concealed = 0;
   resetCarry();
@@ -140,9 +143,13 @@ function restart() {
   });
   resetView();
   spawnPeople();
+  clearBlood();
   mode = "title";
   start();
-  notice = jobs[jobIndex()].name + " · " + jobs[jobIndex()].brief;
+  notice =
+    town().night > 1
+      ? "Night " + town().night + (town().missing.length ? " · People are missing" : "")
+      : jobs[jobIndex()].name + " · " + jobs[jobIndex()].brief;
   msgUntil = 6;
 }
 function start() {
@@ -317,7 +324,7 @@ function label(a) {
   if (!visible) return;
   show(a.tag, "left", (v.x + 1) * 50 + "%");
   show(a.tag, "top", (1 - v.y) * 50 + "%");
-  show(a.tag, "text", (saveData.met?.[a.i] && dist(a, p) < 9 ? locals[a.i].name + " " : "") +
+  show(a.tag, "text", (isKnown(a) && dist(a, p) < 14 ? firstName(a.who.name) + " " : "") +
     { Calm: "◇", Uneasy: "?", Searching: "⌕", Fleeing: "!" }[a.state] +
     (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : ""));
   show(a.tag, "color", a.fear > 0 ? "#ff544e" : a.alert > 0.26 ? "#ffbe68" : "#f1f2dc");
@@ -449,6 +456,7 @@ function ui() {
             : "Hunter approaching"
           : "");
   people.forEach(label);
+  speechUI();
 }
 function tick(dt) {
   elapsed += dt;
@@ -460,6 +468,8 @@ function tick(dt) {
     if (a !== leap?.a) pedestrian(a, dt);
     pose(a, dt);
   }
+  townTick(dt);
+  bloodTick(dt);
   if (dragging) connectHands();
   for (let e of evidence)
     if (e.mesh && elapsed - e.time < 0.45)
