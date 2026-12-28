@@ -272,11 +272,12 @@ function nightGoals() {
             : a[2],
         [
           [
-            "Walk home",
-            () => {
-              story.night++;
-              room("walk");
-            },
+            "Start the shift",
+            () =>
+              lateShift(() => {
+                story.night++;
+                room("walk");
+              }),
           ],
         ],
       );

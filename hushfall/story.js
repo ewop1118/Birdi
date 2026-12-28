@@ -1,28 +1,8 @@
 const locals = [
-  {
-    name: "Nell",
-    order: "Ginger ale",
-    line: "I walk home alone past the cathedral. Mum thinks I take a cab. Let’s leave it that way.",
-    reply: "Your secret’s safe.",
-  },
-  {
-    name: "Oren",
-    reply: "Coffee’s on me.",
-    order: "Coffee",
-    line: "I cut through the alley after the last bus. I’ve been sleeping in the print shop. Just till payday.",
-  },
-  {
-    name: "Bea",
-    reply: "I bet she keeps them.",
-    order: "Lemon soda",
-    line: "My sister still gets a letter from me every Friday. I drop it off myself. She lives next door.",
-  },
-  {
-    name: "Ivo",
-    reply: "Stay for one more song.",
-    order: "Tonic",
-    line: "I take the long way round the square. The florist leaves his radio on. I miss having someone to listen to.",
-  },
+  { name: "Nell", order: "Ginger ale" },
+  { name: "Oren", order: "Coffee" },
+  { name: "Bea", order: "Lemon soda" },
+  { name: "Ivo", order: "Tonic" },
 ];
 const chapters = [
   { n: 1, name: "Normal Life", start: "bar" },
@@ -437,16 +417,10 @@ function serve(i) {
     }
     dismiss();
     sound.tone(740, 570, 0.18, 0.07);
-    panel(o.name, o.line, [
-      [
-        o.reply,
-        () => {
-          story.served[i] = story.met[i] = true;
-          persist();
-          say(o.name + " · " + o.order + " served", 1.7);
-        },
-      ],
-    ]);
+    firstTalk(i, () => {
+      story.served[i] = story.met[i] = true;
+      persist();
+    });
   };
 }
 function objectives() {
