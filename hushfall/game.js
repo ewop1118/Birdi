@@ -490,7 +490,8 @@ function homeMarker() {
 function frame(now) {
   let dt = Math.min(0.5, (now - previous) / 1000);
   previous = now;
-  if (mode === "story") storyFrame(dt);
+  if (mode === "create") creatorFrame(dt);
+  else if (mode === "story") storyFrame(dt);
   else if (mode === "play") {
     while (dt > 0 && mode === "play") {
       let t = Math.min(dt, 1 / 30);
@@ -550,6 +551,6 @@ spawnPeople();
 intro();
 addEventListener("resize", () => {
   if (mode === "title") intro();
-  else if (mode !== "story") renderNight();
+  else if (!["story", "create"].includes(mode)) renderNight();
 });
 requestAnimationFrame(frame);
