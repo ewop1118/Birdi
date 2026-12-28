@@ -19,6 +19,8 @@
   V.far = (a, b) => { const p = HEX(a), q = HEX(b); return Math.hypot((p[0] - q[0]) * 1, (p[1] - q[1]) * 1.2, (p[2] - q[2]) * 0.9); };
   /* two armies that dress alike kill their own friends, so the second one turns its coats inside out */
   V.pair = (mine, foe) => { if (V.far(mine[0], foe[0]) > 58) return foe; if (V.far(mine[0], foe[1]) > 58) return [foe[1], foe[0], foe[2]]; return [V.far(mine[0], "#8a2018") > 58 ? "#8a2018" : "#e8dcc0", foe[1], foe[2]]; };
+  /* a farmhand's brown is a good colour for a farmhand. Across a field it is the colour of the field: an army has the same cloth, dyed twice */
+  V.dyed = (c) => { let [r, g, b] = HEX(c); const hi = Math.max(r, g, b), lo = Math.min(r, g, b), s = (hi - lo) / (hi || 1); if (s < 0.12 || s > 0.58) return c; const k = 0.6 / s, up = Math.max(1, 138 / hi); [r, g, b] = [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round((hi - (hi - v) * k) * up)))); return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join(""); };
   V.many = (t) => (L[t] || []).length;
   /* one of them. side, type, which look, the colours; kit: when the story says what they are, they are that, in somebody else's hat */
   V.man = (side, t, i, col, kit) => {
