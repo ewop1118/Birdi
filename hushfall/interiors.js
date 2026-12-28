@@ -1,6 +1,6 @@
 // Two small interiors. Bake the timber, tile and glass into one mesh per room.
 const rooms = {};
-function makeRoom(isBar) {
+function makeRoom(isBar, job = 0) {
   let group = new T.Group(),
     first = positions.length;
   const wood = 0x633a29,
@@ -76,7 +76,7 @@ function makeRoom(isBar) {
       0.33,
       [0x935d3b, 0x805034, 0x855638, 0x895334][j % 4],
     );
-  b(0, 2.5, -3.87, 12, 5, 0.3, isBar ? 0x335552 : 0x995444);
+  b(0, 2.5, -3.87, 12, 5, 0.3, isBar ? [0x335552, 0x3b4c66, 0x54604f, 0x7c7468, 0x343c49][job] : 0x995444);
   for (let s of [-1, 1]) {
     b(s * 5.97, 2.5, 0, 0.23, 5, 8, 0x604034);
     for (let i = 0; i < 10; i++)
@@ -89,6 +89,8 @@ function makeRoom(isBar) {
     windowPane(-4.51, 1.93);
     windowPane(4.62, 1.86);
     b(0, 1.94, -3.57, 6.58, 2.85, 0.19, trim);
+    if (job) workWall(job, b, { wood, trim, brass, teal, cream, wine });
+    else {
     for (let j = 0; j < 3; j++) {
       let y = 0.92 + 0.76 * j;
       b(0, y, -3.28, 6.58, 0.082, 0.59, wood);
@@ -115,10 +117,12 @@ function makeRoom(isBar) {
     }
     for (let i of [-3.35, -1.61, 0, 1.61, 3.35])
       b(i, 2.04, -3.29, 0.095, 2.65, 0.54, wood);
+    }
     b(0, 0.5, -1.08, 8.45, 1, 1, wood);
     for (let i = -4; i <= 4; i++) b(i, 0.54, -0.56, 0.83, 0.67, 0.09, trim);
     b(0, 1.07, -1.08, 8.76, 0.16, 1.26, 0x9d6237);
     b(0, 0.96, -0.47, 8.7, 0.052, 0.1, brass);
+    if (!job)
     for (let x of [-3, -1, 1, 3]) {
       b(x, 1.163, -1.04, 0.45, 0.018, 0.42, teal);
       b(x + 0.46, 1.31, -1, 0.105, 0.32, 0.09, 0xffd788);
@@ -265,4 +269,84 @@ function animal(kind) {
   part(tail, 0, 0.392, 0.254, 0.082, 0.109, 0.096, pale);
   root.scale.setScalar(cat ? 0.82 : 1.04);
   return { root, head, body, tail, legs };
+}
+
+// What hangs behind the counter tells you which job this is.
+function workWall(job, b, c) {
+  if (job === 1) {
+    // Cab office: a street map, a key board and the radio.
+    b(-0.9, 2, -3.42, 4.5, 2.5, 0.08, 0x1d3a36);
+    for (let i = -5; i <= 5; i++) b(-0.9 + i * 0.4, 2, -3.36, 0.035, 2.3, 0.03, 0x6d8f7c);
+    for (let i = -3; i <= 3; i++) b(-0.9, 2 + i * 0.33, -3.35, 4.3, 0.035, 0.03, 0x6d8f7c);
+    b(-0.9, 1.72, -3.34, 4.3, 0.09, 0.03, 0xd9a852);
+    b(-1.72, 2, -3.34, 0.09, 2.3, 0.03, 0xd9a852);
+    for (let i = 0; i < 9; i++) b(-2.8 + ((i * 1.7) % 3.9), 1.1 + ((i * 0.83) % 1.9), -3.3, 0.1, 0.1, 0.06, i % 3 ? 0xd65342 : 0xffdf8c);
+    b(2.45, 2.1, -3.42, 1.7, 2.1, 0.08, c.wood);
+    for (let i = 0; i < 12; i++) {
+      const x = 1.85 + (i % 4) * 0.4, y = 2.85 - Math.floor(i / 4) * 0.62;
+      b(x, y, -3.35, 0.06, 0.06, 0.07, c.brass);
+      if (i !== 6) b(x, y - 0.17, -3.33, 0.075, 0.26, 0.04, i % 2 ? 0xd8c79a : 0xa9b2b4);
+    }
+    b(1.9, 1.32, -1.1, 0.85, 0.36, 0.5, 0x2b3138);
+    b(1.72, 1.34, -0.83, 0.34, 0.2, 0.05, 0xffb45c);
+    b(2.18, 1.34, -0.83, 0.14, 0.14, 0.06, c.brass);
+    for (const x of [-2.6, -0.6]) b(x, 1.17, -0.95, 0.6, 0.03, 0.42, 0xe6dcc4);
+  } else if (job === 2) {
+    // Sorting office: pigeonholes, parcels and a scale.
+    for (let r = 0; r < 5; r++)
+      for (let k = 0; k < 10; k++) {
+        const x = -2.93 + k * 0.65, y = 0.95 + r * 0.55;
+        b(x, y, -3.4, 0.56, 0.46, 0.1, 0x241c1d);
+        for (let n = 0; n < (k * 7 + r * 5) % 4; n++) b(x - 0.15 + n * 0.12, y - 0.05, -3.26, 0.05, 0.3, 0.22, [0xe9dfc6, 0xcfd8da, 0xe3b98a][(n + k) % 3]);
+      }
+    for (let k = 0; k <= 10; k++) b(-3.26 + k * 0.65, 2.05, -3.24, 0.06, 2.85, 0.36, c.wood);
+    for (let r = 0; r <= 5; r++) b(0, 0.67 + r * 0.55, -3.24, 6.56, 0.06, 0.36, c.wood);
+    for (const [x, w, h] of [[-2.7, 0.8, 0.44], [-1.9, 0.5, 0.3], [2.75, 0.6, 0.5]]) {
+      b(x, 1.15 + h / 2, -1.1, w, h, 0.56, 0xa87a4c);
+      b(x, 1.152 + h / 2, -1.1, 0.07, h + 0.02, 0.58, 0xe6d7b4);
+    }
+    b(0.9, 1.3, -1.1, 0.5, 0.3, 0.44, 0x43636a);
+    b(0.9, 1.47, -1.1, 0.66, 0.05, 0.55, 0xb9bdb8);
+  } else if (job === 3) {
+    // Butcher: white tile, a rail of hooks, and trays on the counter.
+    b(0, 1.94, -3.44, 6.5, 2.8, 0.08, 0xb9b3a6);
+    for (let k = 0; k <= 13; k++) b(-3.25 + k * 0.5, 1.94, -3.39, 0.022, 2.8, 0.02, 0x8b877f);
+    for (let r = 0; r <= 6; r++) b(0, 0.6 + r * 0.46, -3.39, 6.5, 0.022, 0.02, 0x8b877f);
+    b(0, 3.02, -3.05, 6.3, 0.07, 0.07, 0x9da3a6);
+    for (let k = 0; k < 8; k++) {
+      const x = -2.8 + k * 0.8, long = k % 3 === 1;
+      b(x, 2.88, -3.05, 0.03, 0.24, 0.03, 0xc9cdcf);
+      if (long) for (let n = 0; n < 5; n++) b(x + 0.05 * (n % 2), 2.68 - n * 0.23, -3.05, 0.15, 0.21, 0.15, 0x9c4a3d);
+      else {
+        b(x, 2.45, -3.05, 0.4, 0.66, 0.3, 0x8d3436);
+        b(x, 2.45, -2.89, 0.12, 0.56, 0.03, 0xe0c6b0);
+        b(x, 2.02, -3.05, 0.12, 0.3, 0.12, 0xe6dccb);
+      }
+    }
+    for (const x of [-2.9, -0.95, 1, 2.9]) {
+      b(x, 1.18, -1.1, 1.2, 0.05, 0.66, 0xaeb4b4);
+      for (let n = 0; n < 4; n++) b(x - 0.4 + n * 0.27, 1.25, -1.1, 0.21, 0.1, 0.44, n % 2 ? 0xa4413f : 0x7e2f31);
+    }
+  } else {
+    // Security desk: a wall of cameras and a ring of keys.
+    b(0, 2.05, -3.45, 6.4, 2.6, 0.08, 0x1b2129);
+    for (let r = 0; r < 2; r++)
+      for (let k = 0; k < 4; k++) {
+        const x = -2.3 + k * 1.5, y = 1.5 + r * 1.12;
+        b(x, y, -3.32, 1.34, 0.98, 0.24, 0x0f141a);
+        b(x, y, -3.18, 1.18, 0.82, 0.03, 0x4c7282);
+        b(x, y - 0.27, -3.16, 1.18, 0.26, 0.02, 0x2f4b58);
+        b(x - 0.3 + (k % 3) * 0.25, y + 0.02, -3.15, 0.12, 0.5, 0.02, 0x1f333d);
+        if (k + r !== 3) b(x + 0.36, y + 0.22, -3.15, 0.08, 0.08, 0.02, 0xffe9b0);
+      }
+    b(-2.2, 1.27, -1.1, 0.7, 0.24, 0.5, 0x2b3138);
+    b(-2.2, 1.4, -1.06, 0.5, 0.03, 0.3, 0x59656c);
+    b(2.3, 1.22, -1, 0.5, 0.12, 0.36, 0xe6dcc4);
+    for (let n = 0; n < 5; n++) b(0.5 + n * 0.12, 1.2, -1, 0.05, 0.05, 0.26, c.brass);
+  }
+}
+// The counter room depends on the job. The flat is always the same.
+function roomMesh(name) {
+  const job = name === "bar" ? jobIndex() : 0;
+  return (rooms[name + (job || "")] ??= makeRoom(name === "bar", job));
 }

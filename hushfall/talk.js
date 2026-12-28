@@ -17,7 +17,7 @@ const talks = [
       "Mum again. “Are you in the cab yet?” I’m literally still sitting here.",
       [
         ["There’s no cab, is there?", "It’s a nice walk! Don’t give me that look.", 1],
-        ["I never heard a thing.", "See, this is why I tip you.", 1],
+        ["I never heard a thing.", "See, this is why I like you.", 1],
         ["You should listen to her.", "Wow. Okay, Mum.", -1],
       ],
     ],
@@ -136,7 +136,7 @@ function firstTalk(i, done) {
     story.close = [0, 0, 0, 0];
     story.heard = [0, 0, 0, 0];
   }
-  exchange(i, talks[i].first, () => {
+  exchange(i, jobTalk[jobIndex()]?.[i] || talks[i].first, () => {
     story.heard[i] = 1;
     done();
     say(talks[i].notice, 5);
@@ -146,10 +146,12 @@ function firstTalk(i, done) {
 function lateShift(done) {
   panel(
     "The last hour",
-    "It’s slow. I could lean on the bar and keep someone company.",
+    jobIndex()
+      ? "The bar’s still open after work. I could keep someone company."
+      : "It’s slow. I could lean on the bar and keep someone company.",
     locals
       .map((o, i) => [o.name, () => sitWith(i, done)])
-      .concat([["Wipe down tables", done]]),
+      .concat([[jobIndex() ? "Drink alone" : "Wipe down tables", done]]),
     true,
   );
 }

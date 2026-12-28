@@ -6,7 +6,12 @@ const tracks = [
   [0, 12],
   [0, 0],
   [11, 0],
-  [22, 0],
+  [11, -18.5],
+  [22, -20],
+  [23, -3],
+  [35, -3],
+  [35, 10],
+  [23, 10],
   [22, 20],
   [12, 18.8],
   [0.5, 20],
@@ -112,6 +117,7 @@ function buildTrail() {
     m.position.set(x, y, z);
     trailGroup.add(m);
   }
+  const drops = [];
   for (let i = 1; i < tracks.length; i++) {
     let a = tracks[i - 1];
     for (let b of route(a, tracks[i])) {
@@ -120,13 +126,19 @@ function buildTrail() {
         let t = k / n,
           x = a.x + (b.x - a.x) * t,
           z = a.z + (b.z - a.z) * t;
-        block(x + 0.095 * sin(k * 27), 0.065, z, 0.092, 0.014, 0.17, stain);
-        if (!(k % 3))
-          block(x + 0.16, 0.063, z + 0.06, 0.06, 0.013, 0.06, stain);
+        drops.push([x + 0.095 * sin(k * 27), z, 0.092, 0.17]);
+        if (!(k % 3)) drops.push([x + 0.16, z + 0.06, 0.06, 0.06]);
       }
       a = b;
     }
   }
+  const spill = new T.InstancedMesh(cube, stain, drops.length),
+    at = new T.Matrix4();
+  drops.forEach(([x, z, w, d], i) =>
+    spill.setMatrixAt(i, at.makeScale(w, 0.014, d).setPosition(x, 0.065, z)),
+  );
+  spill.frustumCulled = false;
+  trailGroup.add(spill);
   for (let s of [-1, 1]) {
     for (let z of [33, 36, 39]) {
       block(0.5 + s * 1.95, 2.2, z, 0.36, 4.4, 0.54, stone);
@@ -176,7 +188,7 @@ function startTrail() {
   lastSeen = null;
   alertness = 0;
   ambush = 0;
-  Object.assign(shadeActor, tracks[Math.min(9, story.track + 1)], {
+  Object.assign(shadeActor, tracks[Math.min(tracks.length - 1, story.track + 1)], {
     dir: PI,
     speed: 0,
     path: [],
@@ -224,7 +236,7 @@ function stalk(dt) {
   p.wet = puddles.some((o) => dist(p, o) < 1.42);
   p.low += ((p.speed < 1.7 ? 0.8 : 0) - p.low) * dt * 6;
   let d = dist(p, a);
-  if (d > 17 && story.track < 9) {
+  if (d > 17 && story.track < tracks.length - 1) {
     let point = tracks[story.track];
     if (dist(p, point) > 6) Object.assign(a, point);
   }
@@ -241,7 +253,7 @@ function stalk(dt) {
     a.speed = 0;
     a.model.root.visible = false;
     if (ambush <= 0) {
-      Object.assign(a, tracks[Math.min(9, story.track + 1)]);
+      Object.assign(a, tracks[Math.min(tracks.length - 1, story.track + 1)]);
       a.model.root.visible = true;
     }
   } else if (s.d < S.pounce && found && alertness > 0.54) {

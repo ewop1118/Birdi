@@ -42,7 +42,7 @@ function front() {
   $("begin").onclick = () =>
     saveData.ch
       ? launch(saveData.ch, true)
-      : openCreator(() => launch(1));
+      : openCreator(chooseJob);
   $("select").onclick = chapterSelect;
   $("character").onclick = () => openCreator();
 }
@@ -85,7 +85,7 @@ function chapterSelect() {
     ["", "I", "II", "III", "IV"][o.n] + " · " + o.name,
     () =>
       o.n === 1 && mode === "title"
-        ? openCreator(() => launch(1))
+        ? openCreator(chooseJob)
         : launch(o.n),
   ]);
   panel(
@@ -179,7 +179,9 @@ function launch(n, resume = false) {
         sanity: 100,
         trust: [2, 2, 2, 2, 2, 2],
         reports: [],
+        job: nextJob ?? saveData.job ?? 0,
       };
+  nextJob = null;
   originalPlayer.root.visible = false;
   human.root.visible = true;
   p.model = human;
@@ -246,11 +248,10 @@ function setupRoom(resume = false) {
     pitch: 0.12,
   });
   if (indoors()) {
-    rooms[story.room] ??= makeRoom(bar);
-    rooms[story.room].visible = true;
+    roomMesh(story.room).visible = true;
     if (bar) {
       if (!story.served.some(Boolean))
-        say("Tap a name or walk up to the bar.", 4);
+        say("Tap a name or walk up to the counter.", 4);
       for (let a of storyActors) {
         a.model.root.visible = true;
         castOverride.push(a);
@@ -364,7 +365,9 @@ function petTick(dt) {
       : 0;
 }
 function afterShift() {
-  if (story.ch === 1) room("flat");
+  // Chapter one ends its shift with an ordinary walk home. Mostly ordinary.
+  story.event = 0;
+  room("walk");
 }
 function rest() {
   if (story.ch === 1) {
@@ -383,64 +386,27 @@ function rest() {
       ],
     );
 }
-function serve(i) {
-  const o = locals[i];
-  panel(
-    o.name + " · " + o.order,
-    "Tap Pour, then stop between the pale lines.",
-    [
-      ["Pour", () => {}],
-      ["Back", () => {}],
-    ],
-  );
-  const meter = document.createElement("div");
-  meter.id = "liquid";
-  meter.append(document.createElement("div"));
-  let at = 0.39 + 0.07 * i;
-  meter.style.setProperty("--at", at * 100 + "%");
-  $("extra").append(meter);
-  const button = $("choices").firstChild;
-  pour = { v: 0, i, bar: meter.firstChild, running: false };
-  button.onclick = () => {
-    if (!pour.running) {
-      button.textContent = "Stop";
-      pour.running = true;
-      sound.tone(183, 288, 0.23, 0.08);
-      return;
-    }
-    if (pour.v < at || pour.v > at + 0.25) {
-      pour.v = 0;
-      pour.running = false;
-      button.textContent = "Pour";
-      $("line").textContent = "Easy does it. Try another pour.";
-      return;
-    }
-    dismiss();
-    sound.tone(740, 570, 0.18, 0.07);
-    firstTalk(i, () => {
-      story.served[i] = story.met[i] = true;
-      persist();
-    });
-  };
-}
 function objectives() {
   if (story.ch === 3) return trailGoals();
-  if (story.ch === 2) return walkGoals();
+  if (story.ch === 2 || story.room === "walk") return walkGoals();
   if (story.room === "bar") {
     let list = [];
     locals.forEach((o, i) => {
       if (!story.served[i])
         list.push({
           label: o.name,
-          action: "Serve",
+          action: jobs[jobIndex()].verb,
           x: -3 + i * 2,
           z: 0.15,
           y: 2.25,
           pz: -1.92,
           r: 1.52,
-          act: () => serve(i),
+          act: () => workWith(i),
         });
     });
+    // Hold the door for a moment, long enough to notice the window.
+    if (!list.length && story.ch === 1 && !story.peeked && (story.peek || 0) < 2.8)
+      return [[], "That’s everyone"];
     if (!list.length)
       list.push({
         label: "Home",
@@ -455,7 +421,7 @@ function objectives() {
       list,
       list.length && list[0].label === "Home"
         ? "Clock out at the side door"
-        : "Serve the regulars · " +
+        : jobs[jobIndex()].task + " · " +
           story.served.filter(Boolean).length +
           " / 4",
     ];
@@ -580,10 +546,12 @@ function markerUI() {
 }
 function storyStep(dt) {
   roomTime += dt;
+  const bar_ = story.room === "bar";
   const inputX = stick.x + +!!keys.KeyD - !!keys.KeyA,
     inputZ = stick.z + +!!keys.KeyW - !!keys.KeyS;
   let m = clamp(hypot(inputX, inputZ)),
     f = p.yaw + atan2(inputX, inputZ);
+  if (bar_ && !biting()) windowWatcher(dt);
   if (glance || biting()) m = 0;
   else if (m > 0.08) walkTo = null;
   if (walkTo && !glance && !biting()) {
@@ -641,12 +609,13 @@ function savePlace() {
 }
 function storyFrame(dt) {
   const animDt = storyLocked() ? 0 : dt;
-  if (pour) {
+  if (pour && pour.tick) pour.tick(dt);
+  else if (pour) {
     if (pour.running) {
       pour.v += dt * 0.48;
       if (pour.v > 1) pour.v = 0;
     }
-    pour.bar.style.width = pour.v * 100 + "%";
+    if (pour.bar) pour.bar.style.width = pour.v * 100 + "%";
   }
   if (!storyLocked()) {
     while (dt > 0.00001 && mode === "story" && !storyLocked()) {
@@ -681,7 +650,7 @@ function storyFrame(dt) {
   show(
     $("time"),
     "text",
-    bar ? "Last call" : story.room === "flat" ? "Home" : "",
+    bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : "",
   );
   show($("goal"), "text", story.ch === 2 ? "Night " + story.night + " / 3" : "");
   markerUI();
