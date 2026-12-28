@@ -1,0 +1,352 @@
+{
+"me_m": {
+"ref": "p232",
+"from": "vctk/p232_023_enhanced.wav"
+},
+"me_f": {
+"ref": "p250",
+"from": "vctk/p250_023_enhanced.wav"
+},
+"elsie": {
+"ref": "p236",
+"from": "vctk/p236_023_enhanced.wav",
+"p": 2.0
+},
+"wat": {
+"ref": "p270",
+"from": "vctk/p270_023_enhanced.wav"
+},
+"hild": {
+"ref": "caro_davy",
+"from": "voice-zero/caro_davy.wav",
+"p": -0.5,
+"s": 0.92
+},
+"marget": {
+"ref": "p230",
+"from": "vctk/p230_023_enhanced.wav",
+"p": -0.8
+},
+"tam": {
+"ref": "p287",
+"from": "vctk/p287_023_enhanced.wav",
+"p": -1.5,
+"s": 0.95
+},
+"ambrose": {
+"ref": "p364",
+"from": "vctk/p364_023_enhanced.wav",
+"p": -0.5,
+"s": 0.95
+},
+"brother": {
+"ref": "p298",
+"from": "vctk/p298_023_enhanced.wav"
+},
+"monk": {
+"ref": "p304",
+"from": "vctk/p304_023_enhanced.wav"
+},
+"aldous": {
+"ref": "peter_yearsley",
+"from": "voice-zero/peter_yearsley.wav",
+"s": 0.97
+},
+"edric": {
+"ref": "p227",
+"from": "vctk/p227_023_enhanced.wav",
+"p": -1.5,
+"s": 0.9
+},
+"aldric": {
+"ref": "stuart_bell",
+"from": "voice-zero/stuart_bell.wav",
+"p": -1.5,
+"s": 0.88
+},
+"osric": {
+"ref": "p254",
+"from": "vctk/p254_023_enhanced.wav"
+},
+"corvin": {
+"ref": "p258",
+"from": "vctk/p258_023_enhanced.wav",
+"s": 0.95
+},
+"roderick": {
+"ref": "p243",
+"from": "vctk/p243_023_enhanced.wav",
+"p": -1.5,
+"s": 0.95
+},
+"hugh": {
+"ref": "p273",
+"from": "vctk/p273_023_enhanced.wav"
+},
+"isolde": {
+"ref": "p225",
+"from": "vctk/p225_023_enhanced.wav"
+},
+"ysolde": {
+"ref": "p229",
+"from": "vctk/p229_023_enhanced.wav",
+"p": -0.8,
+"s": 0.92
+},
+"oriel": {
+"ref": "p276",
+"from": "vctk/p276_023_enhanced.wav",
+"p": -0.8
+},
+"agnes": {
+"ref": "p257",
+"from": "vctk/p257_023_enhanced.wav",
+"p": -2.0,
+"s": 0.88
+},
+"sabine": {
+"ref": "p313",
+"from": "vctk/p313_023_enhanced.wav",
+"p": -0.5
+},
+"tess": {
+"ref": "p234",
+"from": "vctk/p234_023_enhanced.wav"
+},
+"thorne": {
+"ref": "p233",
+"from": "vctk/p233_023_enhanced.wav",
+"p": -0.8
+},
+"hawise": {
+"ref": "p282",
+"from": "vctk/p282_023_enhanced.wav"
+},
+"maud": {
+"ref": "p238",
+"from": "vctk/p238_023_enhanced.wav",
+"p": -0.5
+},
+"bet": {
+"ref": "p266",
+"from": "vctk/p266_023_enhanced.wav",
+"p": -1.2,
+"s": 0.95
+},
+"rook": {
+"ref": "p262",
+"from": "vctk/p262_023_enhanced.wav"
+},
+"marrek": {
+"ref": "p281",
+"from": "vctk/p281_023_enhanced.wav"
+},
+"jory": {
+"ref": "p245",
+"from": "vctk/p245_023_enhanced.wav"
+},
+"smith": {
+"ref": "p263",
+"from": "vctk/p263_023_enhanced.wav",
+"p": -1.0
+},
+"brann": {
+"ref": "p237",
+"from": "vctk/p237_023_enhanced.wav",
+"p": -0.5
+},
+"godwin": {
+"ref": "p256",
+"from": "vctk/p256_023_enhanced.wav"
+},
+"teller": {
+"ref": "p259",
+"from": "vctk/p259_023_enhanced.wav"
+},
+"piers": {
+"ref": "p226",
+"from": "vctk/p226_023_enhanced.wav"
+},
+"lovel": {
+"ref": "p272",
+"from": "vctk/p272_023_enhanced.wav"
+},
+"corm": {
+"ref": "p286",
+"from": "vctk/p286_023_enhanced.wav",
+"p": -0.5
+},
+"strake": {
+"ref": "p347",
+"from": "vctk/p347_023_enhanced.wav",
+"p": -0.5,
+"s": 0.93
+},
+"joss": {
+"ref": "p246",
+"from": "vctk/p246_023_enhanced.wav"
+},
+"wick": {
+"ref": "p269",
+"from": "vctk/p269_023_enhanced.wav",
+"p": 2.5
+},
+"pip": {
+"ref": "p261",
+"from": "vctk/p261_023_enhanced.wav",
+"p": 1.8
+},
+"nun": {
+"ref": "p239",
+"from": "vctk/p239_023_enhanced.wav"
+},
+"nan": {
+"ref": "p267",
+"from": "vctk/p267_023_enhanced.wav",
+"p": -1.0
+},
+"keeper": {
+"ref": "p351",
+"from": "vctk/p351_023_enhanced.wav"
+},
+"cassian": {
+"ref": "p374",
+"from": "vctk/p374_023_enhanced.wav"
+},
+"maren": {
+"ref": "p335",
+"from": "vctk/p335_023_enhanced.wav"
+},
+"wil": {
+"ref": "p285",
+"from": "vctk/p285_023_enhanced.wav"
+},
+"boy": {
+"ref": "p239",
+"from": "vctk/p239_023_enhanced.wav",
+"p": 3.0
+},
+"girl": {
+"ref": "p240",
+"from": "vctk/p240_023_enhanced.wav",
+"p": 2.5
+},
+"old_m": {
+"ref": "p255",
+"from": "vctk/p255_023_enhanced.wav",
+"p": -2.0,
+"s": 0.88
+},
+"old_f": {
+"ref": "p265",
+"from": "vctk/p265_023_enhanced.wav",
+"p": -2.0,
+"s": 0.9
+},
+"v_m1": {
+"ref": "p278",
+"from": "vctk/p278_023_enhanced.wav"
+},
+"v_m2": {
+"ref": "p292",
+"from": "vctk/p292_023_enhanced.wav"
+},
+"v_m3": {
+"ref": "p247",
+"from": "vctk/p247_023_enhanced.wav"
+},
+"v_f1": {
+"ref": "p244",
+"from": "vctk/p244_023_enhanced.wav"
+},
+"v_f2": {
+"ref": "p277",
+"from": "vctk/p277_023_enhanced.wav"
+},
+"v_f3": {
+"ref": "p253",
+"from": "vctk/p253_023_enhanced.wav"
+},
+"s_m1": {
+"ref": "p260",
+"from": "vctk/p260_023_enhanced.wav",
+"p": -0.5
+},
+"s_m2": {
+"ref": "p304",
+"from": "vctk/p304_023_enhanced.wav"
+},
+"s_m3": {
+"ref": "p326",
+"from": "vctk/p326_023_enhanced.wav"
+},
+"s_f1": {
+"ref": "p264",
+"from": "vctk/p264_023_enhanced.wav"
+},
+"n_m1": {
+"ref": "p274",
+"from": "vctk/p274_023_enhanced.wav",
+"p": -0.8
+},
+"n_m2": {
+"ref": "p279",
+"from": "vctk/p279_023_enhanced.wav"
+},
+"n_f1": {
+"ref": "p228",
+"from": "vctk/p228_023_enhanced.wav"
+},
+"n_f2": {
+"ref": "p231",
+"from": "vctk/p231_023_enhanced.wav"
+},
+"q_m": {
+"ref": "p364",
+"from": "vctk/p364_023_enhanced.wav",
+"p": 0.5
+},
+"q_f": {
+"ref": "p288",
+"from": "vctk/p288_023_enhanced.wav"
+},
+"d_m": {
+"ref": "p284",
+"from": "vctk/p284_023_enhanced.wav",
+"p": -0.5
+},
+"d_f": {
+"ref": "p249",
+"from": "vctk/p249_023_enhanced.wav"
+},
+"r_m": {
+"ref": "p251",
+"from": "vctk/p251_023_enhanced.wav"
+},
+"r_f": {
+"ref": "p248",
+"from": "vctk/p248_023_enhanced.wav"
+},
+"t_m": {
+"ref": "Enrique_(Spanish)",
+"from": "voice-donations/Enrique_(Spanish)_enhanced.wav"
+},
+"t_f": {
+"ref": "Andrea_(Spanish)",
+"from": "voice-donations/Andrea_(Spanish)_enhanced.wav"
+},
+"h_m": {
+"ref": "p241",
+"from": "vctk/p241_023_enhanced.wav"
+},
+"h_f": {
+"ref": "p293",
+"from": "vctk/p293_023_enhanced.wav"
+},
+"morvagh": {
+"ref": "p262",
+"from": "vctk/p262_023_enhanced.wav",
+"p": -4.0,
+"s": 0.85
+}
+}
