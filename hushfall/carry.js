@@ -68,10 +68,39 @@ function bodyPose(a) {
     h.rotation.set(-0.18 - w, 0, 0);
   }
 }
+// Prefer the crate with the shortest walk, not the one behind a building.
+let crateChoice = { time: -9, crate: null };
 function usable() {
-  return hides
+  const free = hides
     .filter((c) => !c.used)
-    .sort((a, b) => dist(p, a) - dist(p, b))[0];
+    .sort((a, b) => dist(p, a) - dist(p, b));
+  if (!dragging || !free.length) return free[0];
+  const near = free[0];
+  if (dist(p, near) < 3.1 && clear(p, plus(near, angle(near, p), 1.3), 0.01)) return near;
+  const last = crateChoice;
+  if (last.crate && !last.crate.used && elapsed >= last.time && elapsed - last.time < 0.6)
+    return last.crate;
+  let best = near,
+    top = Infinity;
+  for (const c of free.slice(0, 5)) {
+    const side = nodes
+      .filter((n) => dist(n, c) < 2.7 && clear(n, plus(c, angle(c, n), 1.3), 0.01))
+      .sort((a, b) => dist(p, a) - dist(p, b))[0];
+    if (!side) continue;
+    let l = 0,
+      q = p;
+    const way = route(p, side);
+    for (const v of way) {
+      l += dist(q, v);
+      q = v;
+    }
+    if (way.length && l < top) {
+      top = l;
+      best = c;
+    }
+  }
+  crateChoice = { time: elapsed, crate: best };
+  return best;
 }
 function atCrate() {
   let c = usable();

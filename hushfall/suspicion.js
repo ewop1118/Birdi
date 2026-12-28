@@ -78,7 +78,7 @@ function raise(points, msg, where, incident = incidentFor(where)) {
   suspicion = Math.min(100, suspicion + n);
   report = { x: where.x, z: where.z };
   notify(msg + "  +" + n);
-  if (suspicion >= S.hunter && !hunter) deployHunter();
+  if (suspicion >= S.hunter + (hasPerk(4) ? 14 : 0) && !hunter) deployHunter();
 }
 function removeActor(a) {
   if (!a) return;
@@ -228,7 +228,7 @@ function search(dt) {
     a.sweep += dt;
     a.dir = a.center + Math.PI * sin(a.sweep * 0.72);
     if (
-      (a.sweep >= S.searchTime && concealed > 2) ||
+      (a.sweep >= S.searchTime * (hasPerk(4) ? 0.65 : 1) && concealed > 2) ||
       a.sweep > S.searchTime * 2
     ) {
       removeActor(a);

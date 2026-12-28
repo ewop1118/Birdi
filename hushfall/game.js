@@ -120,7 +120,7 @@ function restart() {
       0;
   hunter = report = dragging = leap = victim = target = null;
   evidence = [];
-  hunger = S.hunger;
+  hunger = hasPerk(3) ? S.hunger - 12 : S.hunger;
   Object.assign(p, {
     ...S.spawn,
     dir: 0,
@@ -142,6 +142,8 @@ function restart() {
   spawnPeople();
   mode = "title";
   start();
+  notice = jobs[jobIndex()].name + " · " + jobs[jobIndex()].brief;
+  msgUntil = 6;
 }
 function start() {
   if (mode === "title") hideFront();
@@ -309,7 +311,7 @@ function label(a) {
       v.z < 1 &&
       v.z > 0 &&
       Math.abs(v.x) < 1 &&
-      dist(p, a) < 20 &&
+      dist(p, a) < (hasPerk(2) ? 32 : 20) &&
       clear(p, a, 0.01, 1.55);
   hide(a.tag, !visible);
   if (!visible) return;
@@ -430,7 +432,8 @@ function ui() {
           : target
             ? "Close to " + pounceRange() + " m"
             : dest
-              ? "Heartbeat"
+              ? "Heartbeat" +
+                (hasPerk(2) ? "  " + Math.ceil(dist(p, dest)) + " m" : "")
               : "Wait for a heartbeat";
   show($("hintText"), "text", exposure ? "Get behind cover" : hint);
   show($("hint"), "color", exposure || (ready && !target.clean) ? "#ff6861" : "");

@@ -74,8 +74,8 @@ function box(x, y, z, w, h, d, c, ry = 0) {
     colors.push((c >> 16) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255);
   }
 }
-box(11, -0.11, 0, 80, 0.2, 100, 0x263441);
-function building(x, z, w, d, h) {
+box(24, -0.11, 0, 112, 0.2, 100, 0x263441);
+function building(x, z, w, d, h, awake = 1) {
   wall(x, z, w, d);
   box(
     x,
@@ -108,7 +108,7 @@ function building(x, z, w, d, h) {
       facade(u, 1.8, 0.1, 0.35, 3.5, 0.32, 0x27303a);
       for (let y = 1.85; y < h - 1; y += 3.25) {
         if (u + 2.4 > L / 2) continue;
-        let lit = random() < (y < 2 ? 0.49 : 0.21),
+        let lit = random() < (y < 2 ? 0.49 : 0.21) * awake,
           W = y < 2 ? 2 : 1.3;
         facade(
           u + 1.45,
@@ -126,14 +126,48 @@ function building(x, z, w, d, h) {
     }
   }
 }
-for (let x of [-11, 33])
+for (let x of [-11, 59])
   for (let z = -20; z <= 20; z += 10)
     building(x, z, 8, 10, 10 + Math.floor(random() * 4) * 3);
 for (let z of [-30, 30])
-  for (let x = -10; x <= 32; x += 7) {
+  for (let x = -10; x <= 60; x += 7) {
     if (z > 0 && (x === -3 || x === 4)) continue;
     building(x, z, 7, 10, 6 + random() * 4);
   }
+// The Shambles: a knot of narrow alleys between the second and third streets.
+// Side passages are staggered, so nobody can see straight through.
+for (const [x, cuts] of [
+  [31.4, [-16, -3, 10]],
+  [38.6, [-9, 5, 17]],
+]) {
+  let from = -25;
+  for (const cut of [...cuts, 26.1]) {
+    const to = cut - 1.1;
+    building(x, (from + to) / 2, 4.8, to - from, 8 + Math.floor(random() * 3) * 3, 0.3);
+    from = cut + 1.1;
+  }
+}
+// Clutter that makes the alleys feel tight without closing them off.
+const clutter = [
+  [34.05, -12, 0], [36.0, -1.5, 1], [34.05, 3.4, 0], [35.95, 12.6, 1], [34.05, 20, 1],
+  [36.0, -19.5, 0], [10.05, -12.4, 1], [11.98, 7.2, 0], [10.05, 14, 0], [11.95, -6.5, 1],
+];
+for (const [x, z, bin] of clutter) {
+  wall(x, z, 0.5, 0.62, 1.15);
+  if (bin) {
+    box(x, 0.5, z, 0.48, 1, 0.56, 0x26373a);
+    box(x, 1.05, z, 0.54, 0.1, 0.64, 0x35494b);
+  } else {
+    box(x, 0.32, z, 0.5, 0.62, 0.6, 0x4a3a2e);
+    box(x, 0.84, z + 0.04, 0.42, 0.4, 0.46, 0x5a4636);
+  }
+}
+// Pipes, washing lines and overhead beams.
+for (const [x, z] of [[35, -14], [35, -6], [35, 2], [35, 8], [35, 15], [11, -14], [11, -7], [11, 6], [11, 13]]) {
+  box(x, 4.7, z, 2.6, 0.1, 0.12, 0x141d26);
+  if (z % 2) for (let i = -1; i <= 1; i++) box(x + i * 0.62, 4.25, z, 0.42, 0.75, 0.03, [0x4c5560, 0x5a4a44, 0x3e4d4a][i + 1]);
+  box(x - 1.12, 3, z + 1.2, 0.1, 6, 0.1, 0x111a22);
+}
 // Unlit service passage opening onto the south end of the block.
 for (const side of [-1, 1]) {
   const x = 0.5 + side * 4.6;
@@ -161,8 +195,10 @@ for (const side of [-1, 1]) {
 wall(0.5, 41, 6, 1);
 box(0.5, 5, 41, 6, 10, 1, 0x111b25);
 
-for (let z of [-10, 10]) building(11, z, 10, 14, 13);
-for (let x of [0, 22])
+// The middle blocks are split by an alley too.
+for (let z of [-10, 10])
+  for (let x of [7.9, 14.1]) building(x, z, 3.8, 14, 13, 0.45);
+for (let x of [0, 22, 48])
   for (let s of [-1, 1]) {
     box(x + s * 5.65, 0.005, 0, 3.3, 0.07, 36, 0x45505a);
     for (let z = -17; z < 18; z += 2)
@@ -200,7 +236,26 @@ function glowTexture() {
   return new T.CanvasTexture(c);
 }
 const halo = glowTexture();
-for (let x of [0, 22])
+// Small wall lamps leave most of each alley dark.
+for (const [x, z] of [[34.0, -7], [36.0, 13.5], [12.0, 10.5]]) {
+  lamps.push(new T.Vector2(x, z));
+  const side = x === 34 ? -1 : 1;
+  box(x + side * 0.08, 3.5, z, 0.34, 0.08, 0.08, 0x101c24);
+  box(x, 3.3, z, 0.24, 0.34, 0.24, 0xffeda5);
+  const glow = new T.Sprite(
+    new T.SpriteMaterial({
+      map: halo,
+      color: 0xffa455,
+      blending: T.AdditiveBlending,
+      transparent: true,
+      depthWrite: false,
+    }),
+  );
+  glow.scale.setScalar(3.4);
+  glow.position.set(x, 3.3, z);
+  scene.add(glow);
+}
+for (let x of [0, 22, 48])
   for (let [s, z] of [
     [1, 8],
     [-1, -5],
@@ -234,6 +289,9 @@ for (let [x, z] of [
   [25, -5],
   [2.7, 16],
   [19, -14],
+  [45.3, -8],
+  [50.7, 9],
+  [45.3, 18],
 ]) {
   wall(x, z, 1.9, 4.1, 1.48);
   box(x, 0.63, z, 1.9, 0.76, 4.1, 0x23303a);
@@ -252,11 +310,15 @@ for (let [x, z] of [
   [8, 1.8],
   [14, -1.8],
   [17, 14],
-  [27, -16],
+  [27, -19.6],
   [12, 21],
   [-4, 22],
   [9, -21],
   [26, 4],
+  [43, -13],
+  [53, -2],
+  [43, 12],
+  [35, 23.4],
 ]) {
   wall(x, z, 1.8, 1.8, 1.7);
   const hinge = new T.Group(),
@@ -288,6 +350,9 @@ for (let [x, z] of [
   [24, -12],
   [7, 19],
   [14, -20],
+  [35, -4.4],
+  [48, 3],
+  [38.6, 5],
 ]) {
   puddles.push({ x, z });
   for (let i = 0; i < 32; i++)
@@ -306,30 +371,47 @@ box(-6.62, 3, 15, 0.2, 0.16, 2.1, 0xffda88);
 // Side doors at the ends of escape routes.
 const exits = [];
 for (const side of [-1, 1])
-  for (const z of [-21, -3, 20]) {
-    const x = 11 + 18 * side;
+  for (const z of [-21, side < 0 ? -3 : 4, 20]) {
+    const x = side < 0 ? -7 : 55;
     exits.push({ x: x - 0.54 * side, z });
     box(x - 0.21 * side, 1.35, z, 0.15, 2.7, 1.5, 0x0a121c);
     box(x - 0.28 * side, 2.7, z, 0.13, 0.08, 1.55, 0x92815f);
   }
-let geo = new T.BufferGeometry();
-for (let [k, a] of Object.entries({
-  position: positions,
-  color: colors,
-  normal: normals,
-}))
-  geo.setAttribute(k, new T.Float32BufferAttribute(a, 3));
+// Split the town into tiles so the camera only pays for what it can see.
+const tiles = new Map();
+for (let i = 0; i < positions.length; i += 9) {
+  const x = (positions[i] + positions[i + 3] + positions[i + 6]) / 3,
+    z = (positions[i + 2] + positions[i + 5] + positions[i + 8]) / 3,
+    key = Math.floor((x + 40) / 19) + "," + Math.floor((z + 50) / 20);
+  if (!tiles.has(key)) tiles.set(key, []);
+  tiles.get(key).push(i);
+}
+// Shaders light with the ten lamps that matter most from here.
+const nearLamps = Array.from({ length: 10 }, (_, i) => lamps[i]);
+function chooseLamps() {
+  const e = cam.matrixWorld.elements,
+    fx = -e[8],
+    fz = -e[10];
+  for (const l of lamps) {
+    const dx = l.x - cam.position.x,
+      dz = l.y - cam.position.z,
+      ahead = dx * fx + dz * fz;
+    l.rank = hypot(dx, dz) + (ahead < -4 ? 30 : 0);
+  }
+  const best = lamps.slice().sort((a, b) => a.rank - b.rank);
+  for (let i = 0; i < 10; i++) nearLamps[i] = best[i];
+}
 let street = new T.ShaderMaterial({
   uniforms: {
     focus: { value: new T.Vector4() },
-    lightsXZ: { value: lamps },
+    lightsXZ: { value: nearLamps },
     mist: { value: S.fog },
   },
   vertexShader: `
 attribute vec3 color; varying vec3 C,P,N;
 void main(){C=color;P=position;N=normal;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
   fragmentShader: `
-varying vec3 C,P,N;uniform vec2 lightsXZ[8];uniform float mist; uniform vec4 focus;
+varying vec3 C,P,N;uniform vec2 lightsXZ[10];uniform float mist; uniform vec4 focus;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
 void main(){
 vec3 v=cameraPosition-P;float d=length(v);v/=d;
@@ -340,8 +422,9 @@ if(focus.w>0. && P.y>.11){
  float ahead=dot(cameraPosition.xz-P.xz,axis);
  if(ahead>=0. && ahead<focus.z-.06){
    float side=abs(dot(cameraPosition.xz-P.xz,vec2(-axis.y,axis.x)));
-   float aperture=mix(.64,.95,ahead/focus.z)+3.5*(focus.w-1.);
-   float alpha=smoothstep(aperture,aperture+.35,side);
+   float narrow=min(1.,focus.w);
+   float aperture=mix(.64,.95,ahead/focus.z)*narrow+3.5*max(0.,focus.w-1.);
+   float alpha=smoothstep(aperture,aperture+.35*narrow,side);
    if(alpha<=hash(floor(gl_FragCoord.xy)))discard;
  }
 }
@@ -354,7 +437,7 @@ if(N.y>.9 && P.y<.1){
 }
 vec3 c=C*(.79+.15*N.y+.11*N.x+grain*.14);
 if(C.r>.7)c=C;
-for(int i=0;i<8;i++){
+for(int i=0;i<10;i++){
 vec3 l=vec3(lightsXZ[i].x,4.6,lightsXZ[i].y)-P;
 float a=exp(-dot(l.xz,l.xz)*.044-max(0.,P.y-5.)*.4);
 float b=max(0.,dot(normalize(l),N));
@@ -367,7 +450,17 @@ vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
 });
-scene.add(new T.Mesh(geo, street));
+for (const list of tiles.values()) {
+  const g = new T.BufferGeometry();
+  for (const [name, source] of [["position", positions], ["color", colors], ["normal", normals]]) {
+    const out = new Float32Array(list.length * 9);
+    list.forEach((from, n) => {
+      for (let k = 0; k < 9; k++) out[n * 9 + k] = source[from + k];
+    });
+    g.setAttribute(name, new T.BufferAttribute(out, 3));
+  }
+  scene.add(new T.Mesh(g, street));
+}
 const city=new T.Group()
 city.add(...scene.children.slice());scene.add(city)
 let castOverride=null
@@ -467,7 +560,9 @@ const faces = [
 ];
 function person(color, hero = false, style = -1) {
   // The player, before and after the bite, wears the saved look.
-  const own = hero || style === 5 ? look : null;
+  // Strangers can carry a look of their own.
+  const own =
+    typeof style === "object" ? style : hero || style === 5 ? look : null;
   let [height, width, broad, waist, hip, hair, skin, pants] = builds[style] || [
     1.02, 0.98, 1.05, 0.9, 0.91, 0x121a24, 0xc29074, 0x151e29,
   ];
@@ -476,6 +571,7 @@ function person(color, hero = false, style = -1) {
     hair = hairColors[own.hairColor][1][1];
     skin = hero ? bittenSkin(skinTones[own.skin]) : skinTones[own.skin];
     color = hero ? Object.values(coatColors)[own.coat] : cloths[own.cloth];
+    if (!hero) style = 5;
   }
   let sleeve = color;
 
@@ -778,12 +874,12 @@ function pose(a, dt) {
 // People share the street's lamps, fog and dither so they belong to the scene.
 const clothMaterial = new T.ShaderMaterial({
   uniforms: {
-    lightsXZ: { value: lamps },
+    lightsXZ: { value: nearLamps },
     mist: { value: S.fog },
     inside: { value: 0 },
   },
   vertexShader: `
-uniform vec2 lightsXZ[8];uniform float mist,inside;varying vec3 C;varying float F;
+uniform vec2 lightsXZ[10];uniform float mist,inside;varying vec3 C;varying float F;
 void main(){
 mat3 m=mat3(instanceMatrix);
 vec3 n=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
@@ -792,7 +888,7 @@ vec3 base=pow(instanceColor,vec3(.4545));
 float bright=step(.9,max(base.r,base.g));
 float form=.77+.21*n.y+.1*n.x+.1*dot(n,v);
 vec3 warm=vec3(0.);
-for(int i=0;i<8;i++){
+for(int i=0;i<10;i++){
 vec3 l=vec3(lightsXZ[i].x,4.6,lightsXZ[i].y)-w.xyz;
 warm+=vec3(1.,.66,.38)*exp(-dot(l.xz,l.xz)*.05)*(.16+.84*max(0.,dot(normalize(l),n)));}
 warm=mix(warm*.62,vec3(1.,.72,.45)*(.05+.21*max(0.,dot(n,normalize(vec3(.35,.9,.55))))),inside);
@@ -832,6 +928,7 @@ function addPart(o) {
   batch.count++;
 }
 function renderNight() {
+  if (city.visible) chooseLamps();
   if (hunter) pointBeam(hunter);
   for (let k in batches) batches[k].cloth.count = batches[k].rim.count = 0;
   for (let a of castOverride || [p, ...people, hunter]) {

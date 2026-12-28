@@ -10,7 +10,7 @@ This directory belongs at `Birdi/hushfall/` on branch `hushfall-v1`. From the re
 
 ## Chapter IV
 
-Your bar shift ended. You need 150 blood before you can go home. Follow the heartbeat and keep the person in view. Their icon shows calm (◇), uneasy (?), searching (⌕) or fleeing (!). Freeze if someone gets nervous. A partial push creeps, a stronger push walks and a full push runs. Tap Crouch outside pounce range to stay low. Swipe on the right to aim. Water splashes, even when creeping.
+Your shift ended. You need 150 blood before you can go home. Follow the heartbeat and keep the person in view. Their icon shows calm (◇), uneasy (?), searching (⌕) or fleeing (!). Freeze if someone gets nervous. A partial push creeps, a stronger push walks and a full push runs. Tap Crouch outside pounce range to stay low. Swipe on the right to aim. Water splashes, even when creeping.
 
 The first pedestrian is 27 metres from the dark alley. Close to 3.5 metres, or 2.5 metres at a run. Running makes people turn and flee. Wait for Clean strike behind the person, then tap Pounce. Press again and hold Feed. Release when the meter reaches the pale mark for 26 blood and a living witness. Releasing earlier gives less. Past the mark, the display shows your current blood yield and the chance that releasing will still kill your victim. At 80% full you get 34 blood with a 25% chance of death. The risk is rolled once when you let go. Reaching the end kills for 42. Hunger makes the meter faster. Spared pedestrians collapse for 15 seconds, stumble away and leave through a side door. They cannot be targeted again. They can scream once if they see you. Three full feeds and one at the mark give 152. If fewer than two people are left before you reach 150, up to five late walkers arrive one at a time, so sparing everyone can still win.
 
@@ -26,6 +26,9 @@ Three.js r160 (0.160.1) is included as three.min.js with its MIT license in LICE
 
 - index.html contains the game shell and script order. style.css handles hunt controls, phone safe areas and rotation. story.css handles dialogue, objectives and the pouring meter.
 - interiors.js builds the bar, apartment and pets. story.js runs the chapter menus, saves, service and pet care.
+- jobs.js holds the five jobs, their touch games, first conversations and hunting perks (hasPerk). workWall() in interiors.js draws each workplace.
+- haunt.js places the vampire along your actual walk home. Edit plans to change what happens on each night and how far from home it happens.
+- The town has three streets. Alleys and their walking nodes are in world.js and people.js, so add nodes for any new narrow passage.
 - talk.js holds what the regulars say. Nobody gives away a routine or a secret on a first meeting. Players get small talk and one thing to notice, then earn the rest over later shifts.
 - walks.js controls the three walks, sightings, calls and trust. trail.js handles the silent apartment, pursuit, lair and transformation.
 - look.js holds every appearance option and builds faces, hair, beards, details and outfits from the shared shapes. The saved look lives in local storage under hushfall.look.1. creator.js and creator.css run the character screen and the wardrobe. To add an option, extend its list in look.js and handle it in the matching build function.

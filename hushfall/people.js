@@ -1,11 +1,22 @@
 // Sparse visibility graph shared by all walkers and the hunter
 let nodes = [];
-for (let x = -6; x <= 28; x += 2)
+function addNode(x, z) {
+  if (!blocked(x, z, 0.42)) nodes.push({ x, z });
+}
+for (let x = -6; x <= 54; x += 2)
   for (let z = -24; z <= 40; z += 2)
-    if ((z <= 24 || x === 0 || x === 2) && !blocked(x, z, 0.42))
-      nodes.push({ x, z });
+    if (z <= 24 || x === 0 || x === 2) addNode(x, z);
+// The alleys are narrower than the grid, so give them their own centre lines.
+for (let z = -23; z <= 23; z += 1.5) {
+  addNode(35, z);
+  if (Math.abs(z) < 18) addNode(11, z);
+}
+for (const z of [-16, -3, 10]) for (let x = 28.4; x < 35; x += 1.6) addNode(x, z);
+for (const z of [-9, 5, 17]) for (let x = 35.8; x < 42; x += 1.6) addNode(x, z);
 for (let n of nodes)
-  n.links = nodes.filter((o) => n !== o && dist(n, o) < 5 && clear(n, o, 0.4));
+  n.links = nodes.filter(
+    (o) => n !== o && Math.abs(n.x - o.x) < 5 && dist(n, o) < 5 && clear(n, o, 0.36),
+  );
 function route(a, b) {
   if (clear(a, b, 0.32)) return [b];
   let open = new Set(),
@@ -122,11 +133,53 @@ const routes = [
       [2, 19],
     ],
   ],
+  [
+    0x4a5a3c,
+    1.12,
+    [
+      [44, 21],
+      [44, -20],
+      [52, -20],
+      [52, 14],
+    ],
+  ],
+  [
+    0x6b3a35,
+    0.9,
+    [
+      [35, -9],
+      [35, 10],
+      [28.4, 10],
+      [28.4, -3],
+      [35, -3],
+    ],
+  ],
+  [
+    0x3c4668,
+    1.2,
+    [
+      [52, -8],
+      [35, -9],
+      [35, 5],
+      [44, 5],
+      [52, 20],
+    ],
+  ],
 ];
+// Anyone who is not a regular gets a face, hair and clothes of their own.
+function strangerLook(n) {
+  const roll = (k) => Math.floor(((sin(n * 91.7 + k * 37.3) + 1) * 4999) % 1000);
+  const out = {};
+  Object.keys(lookSizes).forEach((k, i) => (out[k] = roll(i) % lookSizes[k]));
+  if (roll(20) % 3) out.wear = 0;
+  if (roll(21) % 2) out.beard = 0;
+  if (roll(22) % 2) out.extra = 0;
+  return out;
+}
 function spawnPeople() {
   arrivalTimer = strangers = 0;
   people = routes.map(([color, pace, path], i) =>
-    makePerson(color, pace, path, i, i),
+    makePerson(color, pace, path, i, i < 5 ? i : strangerLook(i)),
   );
 }
 // Late walkers keep the block alive, so sparing everyone can still be a win.
@@ -144,8 +197,8 @@ function arrivals(dt) {
   if (!door) return;
   arrivalTimer = 0;
   const k = strangers++,
-    style = (k * 2 + 1) % 5,
-    [, pace, path] = routes[(k * 3 + 1) % 5];
+    style = strangerLook(k + 11 + killed * 5),
+    [, pace, path] = routes[(k * 3 + 1) % routes.length];
   const a = makePerson(coats[k], pace, path, people.length, style);
   a.x = door.x;
   a.z = door.z;
@@ -260,7 +313,7 @@ function pedestrian(a, dt) {
         a.found.add(e);
         panic(
           a,
-          17,
+          hasPerk(3) ? 10 : 17,
           e.dead ? "Body discovered" : "Blood discovered",
           e.incident,
         );
@@ -302,6 +355,8 @@ function pedestrian(a, dt) {
     let gain =
       (seen ? (0.29 + strength * 0.89) * (a.memory ? 1.8 : 1) : 0) +
       noise * 1.08;
+    // Familiar faces take longer to worry about.
+    if (hasPerk(0) && a.i < 4) gain *= 0.62;
     if (d < 0.82) gain += 1.8;
     // A quiet passer-by in shadow should not cause repeated alarms.
     if (

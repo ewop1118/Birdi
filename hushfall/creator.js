@@ -53,7 +53,7 @@ function openCreator(next) {
   city.visible = stains.visible = false;
   if (pet) pet.root.visible = false;
   for (const r of Object.values(rooms)) r.visible = false;
-  (rooms.flat ??= makeRoom(false)).visible = true;
+  roomMesh("flat").visible = true;
   for (const a of [p, ...people, ...storyActors]) a.model.root.visible = false;
   street.uniforms.focus.value.set(0, 0, 0, 0);
   creator.bitten = false;
@@ -78,7 +78,7 @@ function closeCreator() {
   mode = was;
   if (was === "story") {
     castOverride = cast;
-    rooms[creator.back.room].visible = true;
+    roomMesh(creator.back.room).visible = true;
     if (pet) pet.root.visible = creator.pet;
     p.model.root.visible = true;
     $("hud").hidden = $("storyLayer").hidden = false;

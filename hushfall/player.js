@@ -67,6 +67,7 @@ function player(dt) {
                   hypot(stick.x, stick.z) > 0.88)
               ? S.run
               : S.walk;
+      if (hasPerk(1) && !low) s *= 1.1;
       let before = { x: p.x, z: p.z };
       move(p, sin(dir) * s * dt, -cos(dir) * s * dt);
       p.speed = dist(before, p) / dt;
@@ -125,7 +126,12 @@ function camera() {
   view.blend += clamp(grasp - view.blend, -dt * 3.4, dt * 3.4);
   let u = view.blend,
     b = u * u * (3 - 2 * u);
-  let offset = clamp(cam.aspect * 0.57, 0.82, 1.5),
+  // In a tight alley, tuck in behind the player instead of clipping the wall.
+  const wide = clamp(cam.aspect * 0.57, 0.82, 1.5),
+    seat = (o) => viewClear(p.x, p.z, p.yaw - atan2(o, 2.65), hypot(2.65, o), p);
+  const tight = !seat(wide) && seat(0.22) ? 1 : 0;
+  view.tight = (view.tight || 0) + (tight - (view.tight || 0)) * (1 - Math.exp(-dt * 7));
+  let offset = wide + (0.22 - wide) * view.tight,
     shoulder = atan2(offset, 2.65);
   let radius = hypot(2.65, offset) * (1 - b) + 3.56 * b;
   let x = p.x + sin(p.dir) * b * 0.265,
@@ -181,7 +187,7 @@ function camera() {
   cam.updateMatrixWorld();
   const cut = !viewClear(x, z, yaw, radius, p);
   view.fade = clamp((view.fade || 0) + (cut ? 1 : -1) * dt * 8);
-  street.uniforms.focus.value.set(x, z, radius, 1 + view.fade);
+  street.uniforms.focus.value.set(x, z, radius, 1 - 0.75 * view.tight + view.fade * (1 + 0.75 * view.tight));
 }
 function press() {
   if (mode !== "play" || leap || dragging) return;

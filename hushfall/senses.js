@@ -6,7 +6,7 @@ function lightAt(a) {
     // Crates and cars block direct lamplight on the crouched player.
     const lamp = { x: l.x, z: l.y };
     let strength = Math.exp(-0.044 * dist(a, lamp) ** 2);
-    if (strength <= v) continue;
+    if (strength <= v || strength < 0.003) continue;
     let d = dist(a, lamp),
       q = Math.max(0, 1 - 0.19 / Math.max(d, 0.01));
     const near = { x: a.x + (lamp.x - a.x) * q, z: a.z + (lamp.z - a.z) * q };
