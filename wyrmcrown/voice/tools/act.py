@@ -5,7 +5,8 @@
 POCKET_DIR: sherpa-onnx-pocket-tts-int8. LISTEN_DIR: sherpa-onnx-moonshine-base-en-int8, which writes down what it hears.
 REFS_DIR: one wav for each name in voice/tools/refs.json. Needs: pip install sherpa-onnx soundfile numpy, and ffmpeg.
 Nobody trusts a take: each one is listened to, and said again if the words are not the words. The best of them is kept,
-and what was heard is written to act-report.json. Afterwards: python voice/tools/record.py x --index
+and what was heard is written to act-report.json.
+TRIES=30 SEED=5000 in front tries harder, for the few that would not come right. Afterwards: python voice/tools/record.py x --index
 """
 import argparse, difflib, json, os, re, subprocess, sys, time
 import multiprocessing as mp
@@ -53,10 +54,10 @@ def after(w, v, m, seed, i):
 def one(line):
     k, v, m, t, _ = line; P = TAB[v]; M = C["MOOD"].get(m) or C["MOOD"]["plain"]; w = words(t); f = os.path.join(DST, k[:2], k + ".mp3"); best = None
     try:
-        for i in range(11 if len(w) < 30 else 6):
-            seed = 100 + i * 7 + sum(map(ord, k)) % 97; a, sr = after(w, v, m, seed, i) if len(w) < 30 and i % 2 == (0 if len(w) < 16 else 1) else take(w, v, m, seed); d = len(a) / sr
+        for i in range(int(os.environ.get("TRIES", 11 if len(w) < 30 else 6))):
+            seed = int(os.environ.get("SEED", 100)) + i * 7 + sum(map(ord, k)) % 97; a, sr = after(w, v, m, seed, i) if len(w) < 30 and i % 2 == (0 if len(w) < 16 else 1) else take(w, v, m, seed); d = len(a) / sr
             if d < .15: continue
-            h = hear(a, sr); s = near(w, h); lim = .9 + len(w) * .115
+            h = hear(a, sr); s = near(w, h); lim = (.55 if len(w) < 12 else .9) + len(w) * .115
             if d > lim: s -= min(.5, (d - lim) * .3)
             if best is None or s > best[0]: best = (s, a, sr, h, d)
             if s >= (.93 if len(w) > 25 else .9): break
