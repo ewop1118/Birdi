@@ -60,8 +60,11 @@ function front() {
   $("copy").textContent =
     "Four regulars. One last round. And every night, on the walk home, footsteps that stop when yours do.";
   $("begin").onclick = () =>
-    saveData.ch ? launch(saveData.ch, true) : launch(1);
+    saveData.ch
+      ? launch(saveData.ch, true)
+      : openCreator(() => launch(1));
   $("select").onclick = chapterSelect;
+  $("character").onclick = () => openCreator();
 }
 function hideFront() {
   $("begin").hidden = true;
@@ -100,7 +103,10 @@ function panel(who, text, buttons, center = false) {
 function chapterSelect() {
   let options = chapters.map((o) => [
     ["", "I", "II", "III", "IV"][o.n] + " · " + o.name,
-    () => launch(o.n),
+    () =>
+      o.n === 1 && mode === "title"
+        ? openCreator(() => launch(1))
+        : launch(o.n),
   ]);
   panel(
     "Hushfall",
@@ -535,7 +541,7 @@ function objectives() {
         act: rest,
       };
     return [
-      [o],
+      [o, wardrobe()],
       !story.fed
         ? "Fill the bowl for " + story.name
         : !story.petted
@@ -556,7 +562,11 @@ function markerUI() {
   measureBar();
   let [list, text] = objectives();
   show($("task"), "text", text);
-  current = list.slice().sort((a, b) => dist(p, a) - dist(p, b))[0];
+  // The wardrobe only takes the button when nothing in the story is in reach.
+  const near = (a, b) => dist(p, a) - dist(p, b),
+    main = list.filter((o) => !o.extra).sort(near)[0],
+    aside = list.find((o) => o.extra && dist(p, o) <= o.r);
+  current = aside && !(main && dist(p, main) <= main.r) ? aside : main;
   const btn = $("action");
   hide(btn, !current);
   if (current)

@@ -232,6 +232,10 @@ function goal(x, z, label, act, text, y = 1.6) {
   return [[{ x, z, y, r: 1.35, label, action: label, act }], text];
 }
 function walkGoals() {
+  const [list, text] = nightGoals();
+  return [story.room === "flat" ? [...list, wardrobe()] : list, text];
+}
+function nightGoals() {
   if (story.room === "walk") {
     if (glance) return [[], "Watch the street"];
     return goal(home.x, home.z, "Home", callHome, "Walk home · Stop to listen");

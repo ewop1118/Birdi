@@ -20,6 +20,7 @@
     <title>Hushfall</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="story.css" />
+    <link rel="stylesheet" href="creator.css" />
   </head>
   <body>
     <div id="shade"></div>
@@ -105,6 +106,7 @@
         </div>
         <footer>
           <button id="select">Chapters</button>
+          <button id="character">Character</button>
           <button id="audio">Sound on</button
           ><button id="gore">Reduced blood off</button>
         </footer>
@@ -118,12 +120,26 @@
         <div id="choices"></div>
       </div>
     </div>
+    <div id="creator" hidden>
+      <div id="spin"></div>
+      <div id="looks">
+        <header>
+          <span>Who are you?</span>
+          <button id="bitten" aria-pressed="false">After the bite</button>
+          <button id="surprise">Surprise me</button>
+          <button id="lookDone">Done</button>
+        </header>
+        <nav id="lookTabs"></nav>
+        <div id="lookList"></div>
+      </div>
+    </div>
     <div id="rotate">
       ↻
       <p>Rotate your device to landscape</p>
     </div>
     <script src="three.min.js"></script>
     <script src="settings.js"></script>
+    <script src="look.js"></script>
     <script src="world.js"></script>
     <script src="audio.js"></script>
     <script src="senses.js"></script>
@@ -138,6 +154,7 @@
     <script src="walks.js"></script>
     <script src="trail.js"></script>
     <script src="game.js"></script>
+    <script src="creator.js"></script>
     <script>
       front();
     </script>
