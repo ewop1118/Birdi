@@ -1,0 +1,35 @@
+# Hushfall
+
+Playable chapters I–III lead to one six-minute hunt in Chapter IV. Start New story or use Chapters to test a section. Tap a name or objective to walk there, or move manually and press the action button. Tap Pour and stop inside the marked zone. Choose and name a pet, then fill its bowl and pet it. Over three nights decide who to trust. Follow the drops to the lair and tap Rise to enter the hunt. Story progress saves locally in this browser. Chapter selection starts a fresh checkpoint. Reloading during the hunt starts that night again.
+
+## Play
+
+Open the hosted page in landscape Safari with WebGL enabled. For a full-screen launch on iPhone or iPad, use Safari’s Share menu, choose Add to Home Screen, enable Open as Web App if shown, then launch Hushfall from its icon. Tap The Hunt to start the clock and unlock sound. On a computer, open index.html directly or run `python3 -m http.server 8000` in this directory and open http://localhost:8000 in a browser. There is no build step or CDN.
+
+This directory belongs at `Birdi/hushfall/` on branch `hushfall-v1`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
+
+## Chapter IV
+
+Your bar shift ended. You need 150 blood before you can go home. Follow the heartbeat and keep the person in view. Their icon shows calm (◇), uneasy (?), searching (⌕) or fleeing (!). Freeze if someone gets nervous. A partial push creeps, a stronger push walks and a full push runs. Tap Crouch outside pounce range to stay low. Swipe on the right to aim. Water splashes, even when creeping.
+
+The first pedestrian is 27 metres from the dark alley. Close to 3.5 metres, or 2.5 metres at a run. Running makes people turn and flee. Wait for Clean strike behind the person, then tap Pounce. Press again and hold Feed. Release when the meter reaches the pale mark for 26 blood and a living witness. Releasing earlier gives less. Past the mark, the display shows your current blood yield and the chance that releasing will still kill your victim. At 80% full you get 34 blood with a 25% chance of death. The risk is rolled once when you let go. Reaching the end kills for 42. Hunger makes the meter faster. Spared pedestrians collapse for 15 seconds, stumble away and leave through a side door. They cannot be targeted again. They can scream once if they see you. Three full feeds and one at the mark give 152. Sparing everyone requires drinking beyond the mark and taking a risk.
+
+Tap Drag near a body. Move toward the marked crate to pull it backward. Tap Drop to lower it or Hide to close it inside. Each crate holds one body. Dragging after a messy attack leaves additional evidence. Blood remains. Reduced blood shrinks the visuals and leaves detection unchanged. An incident adds at most 30 suspicion, including its screams, witnesses and evidence. Stay quiet and hidden to lose suspicion. At 60, the hunter arrives. An amber glow and a double warning sound signal the approaching beam. His flashlight marks the area he can see. Capture takes about four seconds up close and longer at a distance. Let go of Feed to move immediately. Escape his beam before the capture meter fills and hide while he searches your last known location. After collecting 150 blood, follow the arrow around buildings to the marked door. Reaching it ends the night. Each new feed started after reaching 150 awards 10 bonus points per blood. It alerts the hunter to your location and can add up to 20 suspicion within the incident cap. The rank rewards quiet play and mercy. Starvation, sunrise or capture ends the run.
+
+On desktop use WASD, Shift to run, C to creep, mouse drag to look, Space for the main action, E to drag or drop and Escape to pause. Restart is in the pause menu. Portrait or leaving the tab pauses play.
+
+## Source
+
+The labeled settings.js section controls movement, vision, fog, pounce, feeding, suspicion thresholds and night length. world.js builds the city, materials, camera renderer and articulated figures. player.js handles movement and the grab. people.js handles routes and reactions. senses.js determines sight, noise and strike quality. hunger.js handles blood and evidence. suspicion.js runs the hunter. upgrades.js contains level-one heartbeat sense. audio.js synthesizes wind, steps, splashes, screams and pulse. game.js coordinates input, clock, HUD and outcomes. Scripts load in the order in index.html.
+
+Three.js r160 (0.160.1) is included as three.min.js with its MIT license in LICENSE. All models, geometry, textures and sounds are generated locally in code. The web manifest and three PNG icons support Home Screen launch. No analytics, downloads or external requests are needed during play.
+
+- index.html contains the game shell and script order. style.css handles hunt controls, phone safe areas and rotation. story.css handles dialogue, objectives and the pouring meter.
+- interiors.js builds the bar, apartment and pets. story.js runs the chapter menus, saves, service and pet care.
+- walks.js controls the three walks, sightings, calls and trust. trail.js handles the silent apartment, pursuit, lair and transformation.
+- carry.js handles grabbing, pulling, smears, dropping and hiding bodies.
+- manifest.webmanifest defines the standalone launch. hushfall-180.png is the Apple touch icon. hushfall-192.png and hushfall-512.png supply launcher sizes.
+
+## Remaining work
+
+Chapter IV currently covers the human hunt. Animal feeding, historical flashbacks, city escalation, further powers, the confrontation and the empire endings are future work. The pursuer can scare you off on the trail, with the unavoidable bite reserved for the lair. Test sound, touch, performance and Home Screen launch on physical iPhones and iPads.

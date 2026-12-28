@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Hushfall" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#0a131c" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./hushfall-180.png" />
+    <link rel="icon" href="./hushfall-192.png" />
+    <title>Hushfall</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="story.css" />
+  </head>
+  <body>
+    <div id="shade"></div>
+    <div id="pulse"></div>
+    <main id="hud" hidden>
+      <div id="alarm"></div>
+      <div id="look"></div>
+      <div id="tags"></div>
+      <span class="tag" id="crateMark" hidden></span>
+      <div id="strip">
+        <div id="stats">
+          <div>Hunger <b id="h"></b></div>
+          <i><u id="hm"></u></i>
+          <div>Suspicion <b id="s"></b></div>
+          <i><u id="sm"></u></i>
+        </div>
+        <div id="clock"><span id="time"></span><small id="goal"></small></div>
+        <button id="pause" aria-label="Pause">Ⅱ</button>
+        <div id="alerts">
+          <div id="message"></div>
+          <i id="catch" hidden><u id="caught"></u></i>
+        </div>
+      </div>
+      <div id="hint">
+        <svg
+          id="bearing"
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+        >
+          <path
+            fill="currentColor"
+            d="M9 1h2v3h2v3h2v3h2v4h-2v-2h-2v-1h-2v8H9v-8H7v1H5v2H3v-4h2V7h2V4h2z"
+          /></svg
+        ><span id="hintText"></span>
+      </div>
+      <div id="stick"><div id="nub"></div></div>
+      <div id="stance"></div>
+      <button id="drag" hidden>Drag</button>
+      <button id="action">Crouch</button>
+      <div id="drink" hidden>
+        <span id="take"></span><b id="odds"></b><i><u id="fill"></u></i>
+      </div>
+    </main>
+    <div id="storyLayer" hidden>
+      <div id="waymarks"></div>
+      <div id="task"></div>
+      <div id="aside"></div>
+      <div id="dread"></div>
+    </div>
+    <section id="menu">
+      <article>
+        <header>
+          <svg width="49" height="27" viewBox="0 0 60 32">
+            <path
+              fill="currentColor"
+              d="M0 1L23 7 30 16 37 7 60 1 46 14 38 15 30 31 22 15 14 14Z"
+            />
+            <path
+              fill="#101922"
+              d="M13 6L24 10 30 22 36 10 47 6 38 13 30 26 22 13Z"
+            />
+          </svg>
+          <span id="eyebrow">A NIGHT IN BRACKEN QUAY</span>
+        </header>
+        <h1 id="title">Hushfall</h1>
+        <div id="copy">
+          Your shift at the bar is over. Before dawn, drink
+          <strong>150 blood</strong> and reach your door.
+          <p>
+            Move gently to creep. Swipe on the right to look. Approach from
+            behind within <strong>3.5 m</strong> (2.5 m running) and tap Pounce.
+          </p>
+          Hold Feed. Release at the mark to spare. Drinking longer gives more
+          blood and risks a kill. Feeding again after 150 earns bonus points and
+          alerts the hunter.
+        </div>
+        <div class="row">
+          <button id="begin">New story</button
+          ><button id="play">The hunt</button><button id="help">Controls</button
+          ><button id="restart" hidden>Restart</button>
+        </div>
+        <footer>
+          <button id="select">Chapters</button>
+          <button id="audio">Sound on</button
+          ><button id="gore">Reduced blood off</button>
+        </footer>
+      </article>
+    </section>
+    <div id="overlay" hidden>
+      <div id="panel">
+        <small id="speaker"></small>
+        <div id="line"></div>
+        <div id="extra"></div>
+        <div id="choices"></div>
+      </div>
+    </div>
+    <div id="rotate">
+      ↻
+      <p>Rotate your device to landscape</p>
+    </div>
+    <script src="three.min.js"></script>
+    <script src="settings.js"></script>
+    <script src="world.js"></script>
+    <script src="audio.js"></script>
+    <script src="senses.js"></script>
+    <script src="people.js"></script>
+    <script src="player.js"></script>
+    <script src="suspicion.js"></script>
+    <script src="hunger.js"></script>
+    <script src="upgrades.js"></script>
+    <script src="carry.js"></script>
+    <script src="interiors.js"></script>
+    <script src="story.js"></script>
+    <script src="walks.js"></script>
+    <script src="trail.js"></script>
+    <script src="game.js"></script>
+    <script>
+      front();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,318 @@
+// Sparse visibility graph shared by all walkers and the hunter
+let nodes = [];
+for (let x = -6; x <= 28; x += 2)
+  for (let z = -24; z <= 40; z += 2)
+    if ((z <= 24 || x === 0 || x === 2) && !blocked(x, z, 0.42))
+      nodes.push({ x, z });
+for (let n of nodes)
+  n.links = nodes.filter((o) => n !== o && dist(n, o) < 5 && clear(n, o, 0.4));
+function route(a, b) {
+  if (clear(a, b, 0.32)) return [b];
+  let open = new Set(),
+    cost = new Map(),
+    prev = new Map();
+  for (let n of nodes)
+    if (dist(a, n) < 6 && clear(a, n, 0.32)) {
+      open.add(n);
+      cost.set(n, dist(a, n));
+    }
+  while (open.size) {
+    let v,
+      low = Infinity;
+    for (let n of open) {
+      let f = cost.get(n) + dist(n, b);
+      if (f < low) {
+        v = n;
+        low = f;
+      }
+    }
+    open.delete(v);
+    if (clear(v, b, 0.32)) {
+      let path = [b];
+      while (v) {
+        path.unshift(v);
+        v = prev.get(v);
+      }
+      return path;
+    }
+    for (let n of v.links) {
+      let f = cost.get(v) + dist(v, n);
+      if (f < (cost.get(n) ?? Infinity)) {
+        cost.set(n, f);
+        prev.set(n, v);
+        open.add(n);
+      }
+    }
+  }
+  return [];
+}
+function walk(a, b, s, dt) {
+  if (a.dest !== b || !a.path?.length) {
+    a.dest = b;
+    a.path = route(a, b);
+  }
+  let v = a.path[0];
+  if (!v) return true;
+  let d = dist(a, v),
+    step = Math.min(d, s * dt);
+  a.dir = angle(a, v);
+  a.speed = s;
+  move(a, sin(a.dir) * step, -cos(a.dir) * step);
+  if (d <= step + 0.001) a.path.shift();
+  return !a.path.length;
+}
+let people = [];
+const routes = [
+  [
+    0x613f49,
+    1.02,
+    [
+      [0.7, 8.5],
+      [0.7, -19],
+      [4, -22],
+      [4, 1],
+      [1, 19],
+    ],
+  ],
+  [
+    0x355467,
+    1.38,
+    [
+      [18, -8],
+      [23, -20],
+      [21, -7],
+      [18, 0],
+      [-1, 0],
+      [-1, 18],
+      [16, 19],
+      [18, 6],
+    ],
+  ],
+  [
+    0x806342,
+    0.94,
+    [
+      [24, 12],
+      [23, -19],
+      [17, -19],
+      [17, 9],
+      [23, 21],
+    ],
+  ],
+  [
+    0x39544f,
+    1.24,
+    [
+      [-5, -16],
+      [-4, -22],
+      [21, -22],
+      [22, 1],
+      [0, 1],
+    ],
+  ],
+  [
+    0x514768,
+    1.14,
+    [
+      [20, 16],
+      [25, 19],
+      [27, -8],
+      [21, -18],
+      [2, -18],
+      [2, 19],
+    ],
+  ],
+];
+function spawnPeople() {
+  people = routes.map(([color, pace, path], i) => {
+    let points = path.map(([x, z]) => ({ x, z })),
+      a = {
+        ...points[0],
+        dir: angle(points[0], points[1]),
+        i,
+        points,
+        next: 1,
+        pace,
+        model: person(color, false, i),
+        alert: 0,
+        fear: 0,
+        safe: 0,
+        state: "Calm",
+        habit: i ? 3 + i : 1,
+        wait: 0,
+        memory: false,
+        found: new Set(),
+      };
+    a.tag = document.createElement("span");
+    a.tag.className = "tag";
+    $("tags").append(a.tag);
+    let phone = new T.Mesh(cube, new T.MeshBasicMaterial({ color: 0x9bd2ef }));
+    phone.scale.set(0.105, 0.17, 0.04);
+    phone.position.set(0, -0.42, 0);
+    a.model.arms[1][1].add(phone);
+    a.device = phone;
+    phone.visible = false;
+    return a;
+  });
+}
+// A pedestrian can cry out only on a sighting, once in the entire night.
+function cry(a, visible) {
+  if (!visible || a.cried) return false;
+  a.cried = true;
+  sound.scream();
+  return true;
+}
+function leaveBlock(a, dt) {
+  a.speed = 0;
+  if (a.gone) return;
+  if (a.dazed > 0) {
+    a.dazed = Math.max(0, a.dazed - dt);
+    if (a.dazed > 0) return;
+    a.risingAt = elapsed;
+    a.state = "Leaving";
+    // Choose once. Prefer a first step away from the player, then the shortest exit.
+    let best = Infinity;
+    for (let exit of exits) {
+      let path = route(a, exit);
+      if (!path.length) continue;
+      let first = path.find((n) => dist(a, n) > 0.4) || exit;
+      let towards = cos(angle(a, p) - angle(a, first));
+      let length = path.reduce(
+        (l, n, i) => l + dist(i ? path[i - 1] : a, n),
+        0,
+      );
+      let score = length + 48 * towards - 0.34 * dist(exit, p);
+      if (score < best) {
+        best = score;
+        a.exit = exit;
+      }
+    }
+  }
+  if (!a.exit) return;
+  if (cry(a, sense(a).seen)) {
+    a.memory = true;
+    raise(8, "Recognized", a, a.incident);
+  }
+  let pace = S.stumble * (0.86 + 0.14 * sin(elapsed * 5 + a.i));
+  if (walk(a, a.exit, pace, dt) && dist(a, a.exit) < 0.3) {
+    a.gone = true;
+    a.model.root.visible = false;
+    a.tag.hidden = true;
+  }
+}
+function panic(a, points, msg, incident = incidentFor(a)) {
+  if (a.fear <= 0) {
+    raise(points, msg, a, incident);
+    cry(a, sense(a).seen);
+  }
+  a.fear = 6;
+  a.alert = 1;
+  a.state = "Fleeing";
+  a.escape = null;
+  a.wait = 0;
+}
+function pedestrian(a, dt) {
+  if (a.dead || a === victim) return;
+  if (a.spared) return leaveBlock(a, dt);
+  a.safe -= dt;
+  a.fear -= dt;
+  a.speed = 0;
+  let { d, seen, noise, strength } = sense(a);
+  if (a.fear <= 0) {
+    let source = victim || dragging || leap?.a;
+    if (seen && source) panic(a, 18, "Witness", incidentFor(source));
+    for (let e of evidence)
+      if (
+        !e.hidden &&
+        !a.found.has(e) &&
+        dist(a, e) < (e.dead ? 8 : 5) &&
+        cos(a.dir - angle(a, e)) > 0 &&
+        clear(a, e)
+      ) {
+        a.found.add(e);
+        panic(
+          a,
+          17,
+          e.dead ? "Body discovered" : "Blood discovered",
+          e.incident,
+        );
+        break;
+      }
+  }
+  // Loud steps turn the head first, then the feet. Give a runner away before contact.
+  if (
+    a.fear <= 0 &&
+    (a.turn > 0 || (running() && noise > 0.15 && clear(a, p, 0.02, 1.3)))
+  ) {
+    if (!a.turn) a.turn = S.turnTime;
+    a.alert = 0.82;
+    a.wait = 0;
+    a.phone = false;
+    a.device.visible = false;
+    a.state = "Searching";
+    a.dir += clamp(delta(angle(a, p), a.dir), -dt * 13, dt * 13);
+    a.look = 0;
+    a.turn -= dt;
+    if (a.turn > 0) return;
+    a.turn = 0;
+    panic(a, 14, "Startled", nearbyIncident(a));
+  }
+  a.phone = false;
+  a.look = 0;
+  if (a.fear > 0) {
+    if (!a.escape || dist(a, a.escape) < 0.3) {
+      let choices = nodes.filter(
+        (n) => dist(n, a) > 8 && dist(n, a) < 16 && dist(n, p) > d + 3,
+      );
+      a.escape =
+        choices[Math.floor(Math.random() * choices.length)] ||
+        nodes.reduce((v, n) => (dist(n, p) > dist(v, p) ? n : v));
+    }
+    walk(a, a.escape, S.fleeSpeed, dt);
+    if (a.fear <= dt) a.alert = 0.35;
+  } else {
+    let gain =
+      (seen ? (0.29 + strength * 0.89) * (a.memory ? 1.8 : 1) : 0) +
+      noise * 1.08;
+    if (d < 0.82) gain += 1.8;
+    // A quiet passer-by in shadow should not cause repeated alarms.
+    if (
+      !p.speed &&
+      !victim &&
+      !dragging &&
+      p.low > 0.7 &&
+      d > 1.45 &&
+      a.alert < 0.62
+    )
+      gain = 0;
+    if (!p.speed && d > 2.2 && a.alert < 0.62 && !a.memory) gain *= 0.09;
+    a.alert = clamp(
+      a.alert + (gain - (gain < 0.15 ? (p.speed ? 0.12 : 0.29) : 0)) * dt,
+    );
+    if (a.alert >= 1)
+      panic(a, 16, seen ? "Scream" : "Alarm", nearbyIncident(a));
+    else if (a.alert >= 0.62) {
+      a.state = "Searching";
+      a.dir += clamp(delta(angle(a, p), a.dir), -dt * 3, dt * 3);
+      a.look = sin(elapsed * 4) * 0.24;
+    } else {
+      a.state = a.alert > 0.26 ? "Uneasy" : "Calm";
+      a.habit -= dt;
+      if (a.habit < 0) {
+        a.wait = [3, 1.5, 2.4, 2, 1.8][a.i];
+        a.habit = 8 + 3 * a.i;
+      }
+      if (a.wait > 0 && a.alert < 0.26) {
+        a.wait -= dt;
+        a.phone = a.i === 0 || a.i === 2;
+        a.look = a.phone ? 0 : sin(a.wait * 1.7) * 1.7;
+      } else if (
+        walk(a, a.points[a.next], a.pace * (a.alert > 0.26 ? 0.56 : 1), dt)
+      )
+        a.next = (a.next + 1) % a.points.length;
+      if (a.alert > 0.26)
+        a.look = clamp(-delta(angle(a, p), a.dir), -1.22, 1.22);
+    }
+  }
+  a.device.visible = a.phone;
+}

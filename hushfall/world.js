@@ -1,0 +1,675 @@
+const T = THREE,
+  scene = new T.Scene(),
+  cam = new T.PerspectiveCamera(59, 1, 0.055, 110),
+  renderer = new T.WebGLRenderer({ antialias: false, alpha: false });
+document.body.prepend(renderer.domElement);
+function resize() {
+  cam.aspect = innerWidth / (renderer.domElement.clientHeight || innerHeight);
+  cam.updateProjectionMatrix();
+  let h = Math.min(300, Math.round(548 / cam.aspect));
+  renderer.setSize(Math.round(h * cam.aspect), h, false);
+}
+resize();
+addEventListener("resize", resize);
+scene.background = new T.Color(0x839594);
+const PI = Math.PI,
+  { sin, cos, hypot, atan2 } = Math,
+  clamp = (a, b = 0, c = 1) => Math.max(b, Math.min(a, c)),
+  dist = (a, b) => hypot(a.x - b.x, a.z - b.z);
+let seed = 115;
+function random() {
+  return (seed = (seed * 16807) % 2147483647) / 2147483647;
+}
+const walls = [],
+  lamps = [],
+  puddles = [],
+  hides = [],
+  home = { x: -5.7, z: 15 },
+  cube = new T.BoxGeometry(),
+  positions = [],
+  colors = [],
+  normals = [];
+function wall(x, z, w, d, h = 20) {
+  walls.push({ x, z, w: w / 2, d: d / 2, h });
+}
+function blocked(x, z, r = 0.32, y = 0) {
+  return walls.some(
+    (b) =>
+      b.h > y && Math.abs(x - b.x) < b.w + r && Math.abs(z - b.z) < b.d + r,
+  );
+}
+function clear(a, b, r = 0.01, y = 0) {
+  let dx = b.x - a.x || 1e-8,
+    dz = b.z - a.z || 1e-8;
+  for (let o of walls) {
+    if (o.h <= y) continue;
+    let x = (o.x - a.x) / dx,
+      z = (o.z - a.z) / dz,
+      u = (o.w + r) / Math.abs(dx),
+      v = (o.d + r) / Math.abs(dz);
+    if (Math.max(0, x - u, z - v) < Math.min(1, x + u, z + v)) return false;
+  }
+  return true;
+}
+function move(a, x, z) {
+  if (!blocked(a.x + x, a.z)) a.x += x;
+  if (!blocked(a.x, a.z + z)) a.z += z;
+}
+function box(x, y, z, w, h, d, c, ry = 0) {
+  let a = cube.attributes.position,
+    n = cube.attributes.normal,
+    co = cos(ry),
+    si = sin(ry);
+  for (let i of cube.index.array) {
+    let u = a.getX(i) * w,
+      v = a.getZ(i) * d;
+    positions.push(x + co * u + si * v, y + h * a.getY(i), z + co * v - si * u);
+    normals.push(
+      co * n.getX(i) + si * n.getZ(i),
+      n.getY(i),
+      co * n.getZ(i) - si * n.getX(i),
+    );
+    colors.push((c >> 16) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255);
+  }
+}
+box(11, -0.11, 0, 80, 0.2, 100, 0x263441);
+function building(x, z, w, d, h) {
+  wall(x, z, w, d);
+  box(
+    x,
+    h / 2,
+    z,
+    w,
+    h,
+    d,
+    [0x26323c, 0x202e38, 0x364049, 0x2f343e][Math.floor(random() * 4)],
+  );
+  for (let y of [0.24, 3.6, 3.85, h - 0.4, h])
+    box(x, y, z, w + 0.26, 0.16, d + 0.26, 0x18232c);
+  box(x + 1, h + 1, z, 1, 2, 1, 0x25333b);
+  for (let k = 0; k < 4; k++) {
+    let s = k % 2 ? -1 : 1,
+      side = k < 2,
+      L = side ? d : w;
+    function facade(u, y, t, W, H, D, c) {
+      box(
+        x + (side ? s * (w / 2 + t) : u),
+        y,
+        z + (side ? u : s * (d / 2 + t)),
+        side ? D : W,
+        H,
+        side ? W : D,
+        c,
+      );
+    }
+    for (let u = -L / 2 + 0.35; u < L / 2; u += 3) {
+      facade(u, 1.8, 0.1, 0.35, 3.5, 0.32, 0x27303a);
+      for (let y = 1.85; y < h - 1; y += 3.25) {
+        if (u + 2.4 > L / 2) continue;
+        let lit = random() < (y < 2 ? 0.49 : 0.21),
+          W = y < 2 ? 2 : 1.3;
+        facade(
+          u + 1.45,
+          y,
+          0.04,
+          W,
+          2,
+          0.09,
+          lit ? (random() > 0.5 ? 0xf9c881 : 0xcf9962) : 0x101c28,
+        );
+        facade(u + 1.45, y, 0.11, 0.095, 2, 0.1, 0x26303a);
+        facade(u + 1.45, y + 0.4, 0.11, W, 0.09, 0.1, 0x26303a);
+        facade(u + 1.45, y - 1, 0.14, W + 0.22, 0.14, 0.26, 0x182631);
+      }
+    }
+  }
+}
+for (let x of [-11, 33])
+  for (let z = -20; z <= 20; z += 10)
+    building(x, z, 8, 10, 10 + Math.floor(random() * 4) * 3);
+for (let z of [-30, 30])
+  for (let x = -10; x <= 32; x += 7) {
+    if (z > 0 && (x === -3 || x === 4)) continue;
+    building(x, z, 7, 10, 6 + random() * 4);
+  }
+// Unlit service passage opening onto the south end of the block.
+for (const side of [-1, 1]) {
+  const x = 0.5 + side * 4.6;
+  wall(x, 33, 4.8, 16);
+  box(x, 7, 33, 4.8, 14, 16, 0x17222e);
+  const edge = 0.5 + side * 2.18;
+  for (let z = 25.4; z < 41; z += 3.75) {
+    box(edge, 4, z, 0.2, 8, 0.22, 0x0f1b27);
+    box(edge, 1.35, z + 1.66, 0.14, 2.7, 1.62, 0x0e1722);
+    for (let i = 0; i < 6; i++)
+      box(
+        edge - side * 0.09,
+        2.2 + i * 0.063,
+        z + 1.66,
+        0.09,
+        0.027,
+        1.22,
+        0x31404b,
+      );
+    box(edge, 4.8, z + 1.65, 0.16, 1.7, 1.5, z < 28 ? 0xac845a : 0x101b24);
+    box(edge - side * 0.08, 4.8, z + 1.65, 0.08, 1.7, 0.1, 0x121e2c);
+  }
+  for (let y of [0.2, 3.15, 3.4, 6]) box(edge, y, 33, 0.24, 0.09, 16, 0x2b3941);
+}
+wall(0.5, 41, 6, 1);
+box(0.5, 5, 41, 6, 10, 1, 0x111b25);
+
+for (let z of [-10, 10]) building(11, z, 10, 14, 13);
+for (let x of [0, 22])
+  for (let s of [-1, 1]) {
+    box(x + s * 5.65, 0.005, 0, 3.3, 0.07, 36, 0x45505a);
+    for (let z = -17; z < 18; z += 2)
+      box(x + s * 4, 0.045, z, 0.18, 0.1, 1.96, 0x667077);
+    for (let z = -24; z <= 24; z += 4)
+      box(x + s * 3.58, 0.003, z, 0.08, 0.01, 2, 0x807c64);
+  }
+for (let s of [-1, 1]) {
+  box(11, 11, -36, 15, 22, 9, 0x172737);
+  box(6 * s, 14, -35, 4, 28, 5, 0x101e2c);
+  for (let i = 0; i < 20; i++)
+    box(6 * s, 28 + i * 0.48, -35, 4 - i * 0.19, 0.5, 4 - i * 0.19, 0x101e2c);
+  box(6 * s, 38, -35, 0.22, 2, 0.22, 0x101e2c);
+  box(6 * s, 38, -35, 1.4, 0.2, 0.2, 0x101e2c);
+  for (let u of [-1, 0, 1]) box(6 * s + u, 24, -32.45, 0.36, 4, 0.1, 0xf3c495);
+}
+box(0, 9, -36, 10, 18, 6, 0x152131);
+for (let i = 0; i < 12; i++)
+  box(0, 18 + i * 0.5, -36, 10 - i * 0.8, 0.54, 6, 0x152131);
+function glowTexture() {
+  let c = document.createElement("canvas");
+  c.width = c.height = 128;
+  let g = c.getContext("2d"),
+    f = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  for (let [r, v] of [
+    [0, 1],
+    [0.1, 0.65],
+    [0.27, 0.29],
+    [0.6, 0.08],
+    [1, 0],
+  ])
+    f.addColorStop(r, "rgba(255,255,255," + v + ")");
+  g.fillStyle = f;
+  g.fillRect(0, 0, 128, 128);
+  return new T.CanvasTexture(c);
+}
+const halo = glowTexture();
+for (let x of [0, 22])
+  for (let [s, z] of [
+    [1, 8],
+    [-1, -5],
+    [1, -16],
+    [-1, 19],
+  ]) {
+    let X = x + 4.1 * s;
+    lamps.push(new T.Vector2(X, z));
+    wall(X, z, 0.18, 0.18, 5);
+    box(X, 2.3, z, 0.13, 4.6, 0.13, 0x101c24);
+    box(X, 0.4, z, 0.32, 0.8, 0.32, 0x17222c);
+    box(X, 4.6, z, 0.51, 0.7, 0.51, 0xffeda5);
+    box(X, 5, z, 0.73, 0.16, 0.73, 0x14212a);
+    let sp = new T.Sprite(
+      new T.SpriteMaterial({
+        map: halo,
+        color: 0xffa455,
+        blending: T.AdditiveBlending,
+        transparent: true,
+        depthWrite: false,
+      }),
+    );
+    sp.scale.setScalar(6);
+    sp.position.set(X, 4.6, z);
+    scene.add(sp);
+  }
+for (let [x, z] of [
+  [-2.7, 5],
+  [2.7, -10],
+  [19, 10],
+  [25, -5],
+  [2.7, 16],
+  [19, -14],
+]) {
+  wall(x, z, 1.9, 4.1, 1.48);
+  box(x, 0.63, z, 1.9, 0.76, 4.1, 0x23303a);
+  box(x, 1.15, z, 1.6, 0.6, 2.3, 0x101d29);
+  box(x, 1.46, z, 1.67, 0.1, 2.37, 0x374452);
+  for (let s of [-1, 1]) {
+    box(x + s * 0.81, 1.2, z, 0.06, 0.55, 0.14, 0x394754);
+    box(x + s * 0.64, 0.76, z + 2.06, 0.46, 0.18, 0.05, 0xb55d36);
+    for (let j of [-1, 1])
+      box(x + s * 0.92, 0.32, z + j * 1.36, 0.22, 0.63, 0.68, 0x0c151d);
+  }
+}
+for (let [x, z] of [
+  [5, 4],
+  [-5, -11],
+  [8, 1.8],
+  [14, -1.8],
+  [17, 14],
+  [27, -16],
+  [12, 21],
+  [-4, 22],
+  [9, -21],
+  [26, 4],
+]) {
+  wall(x, z, 1.8, 1.8, 1.7);
+  const hinge = new T.Group(),
+    lid = new T.Mesh(cube, new T.MeshBasicMaterial({ color: 0x70503a }));
+  hinge.position.set(x, 1.68, z - 0.93);
+  lid.scale.set(1.9, 0.12, 1.9);
+  lid.position.z = 0.93;
+  hinge.add(lid);
+  scene.add(hinge);
+  hides.push({ x, z, hinge, wall: walls.at(-1) });
+  for (let i of [-1, 1]) {
+    box(x, 0.81, z + 0.84 * i, 1.8, 1.62, 0.12, 0x493c32);
+    box(x + 0.84 * i, 0.81, z, 0.12, 1.62, 1.8, 0x493c32);
+    for (let j of [-0.79, 0, 0.79]) {
+      box(x + 0.9 * i, 0.81, z + j, 0.08, 1.6, 0.12, 0x231f22);
+      box(x + j, 0.81, z + 0.9 * i, 0.12, 1.6, 0.08, 0x231f22);
+    }
+    for (let y of [0.08, 0.85, 1.56]) {
+      box(x, y, z + 0.9 * i, 1.9, 0.12, 0.1, 0x69523c);
+      box(x + 0.9 * i, y, z, 0.1, 0.12, 1.9, 0x69523c);
+    }
+  }
+}
+for (let [x, z] of [
+  [1.97, 8],
+  [-1.92, -5],
+  [11, 0],
+  [20, 4],
+  [24, -12],
+  [7, 19],
+  [14, -20],
+]) {
+  puddles.push({ x, z });
+  for (let i = 0; i < 32; i++)
+    box(
+      x + random() * 0.5,
+      0.059,
+      z - 1.6 + i * 0.1,
+      1 + random() * 1.6,
+      0.01,
+      0.11,
+      0x466477,
+    );
+}
+box(-6.78, 1.5, 15, 0.2, 3, 2, 0x09121c);
+box(-6.62, 3, 15, 0.2, 0.16, 2.1, 0xffda88);
+// Side doors at the ends of escape routes.
+const exits = [];
+for (const side of [-1, 1])
+  for (const z of [-21, -3, 20]) {
+    const x = 11 + 18 * side;
+    exits.push({ x: x - 0.54 * side, z });
+    box(x - 0.21 * side, 1.35, z, 0.15, 2.7, 1.5, 0x0a121c);
+    box(x - 0.28 * side, 2.7, z, 0.13, 0.08, 1.55, 0x92815f);
+  }
+let geo = new T.BufferGeometry();
+for (let [k, a] of Object.entries({
+  position: positions,
+  color: colors,
+  normal: normals,
+}))
+  geo.setAttribute(k, new T.Float32BufferAttribute(a, 3));
+let street = new T.ShaderMaterial({
+  uniforms: {
+    focus: { value: new T.Vector4() },
+    lightsXZ: { value: lamps },
+    mist: { value: S.fog },
+  },
+  vertexShader: `
+attribute vec3 color; varying vec3 C,P,N;
+void main(){C=color;P=position;N=normal;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
+  fragmentShader: `
+varying vec3 C,P,N;uniform vec2 lightsXZ[8];uniform float mist; uniform vec4 focus;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
+void main(){
+vec3 v=cameraPosition-P;float d=length(v);v/=d;
+// Dither just the part of an obstruction between the lens and the actors.
+// Leave the ground plane intact, including puddles and curbs.
+if(focus.w>0. && P.y>.11){
+ vec2 axis=(cameraPosition.xz-focus.xy)/focus.z;
+ float ahead=dot(cameraPosition.xz-P.xz,axis);
+ if(ahead>=0. && ahead<focus.z-.06){
+   float side=abs(dot(cameraPosition.xz-P.xz,vec2(-axis.y,axis.x)));
+   float aperture=mix(.64,.95,ahead/focus.z)+3.5*(focus.w-1.);
+   float alpha=smoothstep(aperture,aperture+.35,side);
+   if(alpha<=hash(floor(gl_FragCoord.xy)))discard;
+ }
+}
+// Square world-space texels. Fade high frequencies as the road recedes.
+float grain=hash(floor(P.xz*15.)+floor(P.y*15.));
+if(N.y>.9 && P.y<.1){
+  float grit=hash(floor(P.xz*39.));
+  float damp=hash(floor(P.xz*4.));
+  grain=mix(.5,.50*grit+.34*grain+.16*damp,1.-smoothstep(4.,17.,d));
+}
+vec3 c=C*(.79+.15*N.y+.11*N.x+grain*.14);
+if(C.r>.7)c=C;
+for(int i=0;i<8;i++){
+vec3 l=vec3(lightsXZ[i].x,4.6,lightsXZ[i].y)-P;
+float a=exp(-dot(l.xz,l.xz)*.044-max(0.,P.y-5.)*.4);
+float b=max(0.,dot(normalize(l),N));
+float spec=N.y>.9?pow(max(0.,dot(reflect(-normalize(l),N),v)),22.+grain*70.):0.;
+if(C.r<.7)c+=vec3(1.,.57,.25)*((.12+.36*b)*a+spec*grain*.57);}
+if(P.y<.1)c+=vec3(.08,.095,.104)*grain*(1.-v.y);
+float f=1.-exp(-pow(d*mist,1.72));
+c=mix(c,mix(vec3(.4,.49,.48),vec3(.52,.59,.59),smoothstep(14.,40.,P.y)),f*.94);
+vec2 q=mod(gl_FragCoord.xy-.5,2.);
+float t=mod(q.x+q.y,2.)*.5+q.y*.25;
+gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
+});
+scene.add(new T.Mesh(geo, street));
+// Tapered eight-sided limbs give the silhouette readable shoulders and hands.
+const city=new T.Group()
+city.add(...scene.children.slice());scene.add(city)
+let castOverride=null
+const figure = new T.CylinderGeometry(0.52, 0.47, 1, 8);
+figure.rotateY(Math.PI / 8);
+const outline = new T.MeshBasicMaterial({ color: 0x97b3b9, side: T.BackSide });
+function person(color, hero = false, style = -1) {
+  // height, build, hair, skin and trousers
+  const [height, width, hair, skin, pants] = [
+    [0.97, 0.94, 0x31212a, 0xd5a181, 0x292237],
+    [1.09, 1.13, 0x171b20, 0x9b6449, 0x1c2830],
+    [0.92, 1.18, 0xb2ac99, 0xdab092, 0x39332a],
+    [1.025, 0.88, 0x9c5338, 0xe2ab85, 0x243646],
+    [1.04, 1.025, 0x382927, 0x875039, 0x232336],
+  ][style] || [1, 1, 0x121a24, 0xc29074, 0x151e29];
+
+  let root = new T.Group(),
+    body = new T.Group(),
+    legs = [],
+    arms = [];
+  root.add(body);
+  body.scale.set(width, height, width);
+  scene.add(root);
+  function part(parent, x, y, z, w, h, d, c) {
+    let m = new T.Mesh(figure, new T.MeshBasicMaterial({ color: c }));
+    parent.add(m);
+    m.position.set(x, y, z);
+    m.scale.set(w, h, d);
+    if (hero) {
+      let rim = new T.Mesh(figure, outline);
+      rim.scale.set(1 + 0.014 / w, 1 + 0.014 / h, 1 + 0.014 / d);
+      m.add(rim);
+    }
+    return m;
+  }
+  function joint(parent, x, y, z) {
+    let g = new T.Group();
+    parent.add(g);
+    g.position.set(x, y, z);
+    return g;
+  }
+  let spine = joint(body, 0, 0.85, 0);
+  part(spine, 0, 0.34, 0, 0.51, 0.67, 0.36, color);
+  part(spine, 0, 0.58, 0, 0.58, 0.22, 0.35, color);
+  part(spine, 0, 0.06, 0, 0.5, 0.29, 0.39, color);
+  if (hero) {
+    for (let s of [-1, 1]) {
+      let tail = part(spine, 0.133 * s, -0.1, 0.16, 0.32, 0.6, 0.125, 0x121b29);
+      tail.rotation.z = s * 0.16;
+      tail.rotation.x = -0.29;
+    }
+    part(spine, 0, 0.19, 0, 0.51, 0.055, 0.385, 0x273547);
+  }
+  let head = joint(spine, 0, 0.72, 0);
+  part(head, 0, 0.15, -0.03, 0.31, 0.36, 0.31, hero ? 0x263243 : skin);
+  part(head, 0, 0.28, 0, 0.35, 0.2, 0.37, hair);
+  part(head, 0, 0.15, 0.12, 0.33, 0.21, 0.13, hair);
+  if (style === 0) {
+    // Burgundy peacoat, tied hair and a woven scarf.
+    part(head, 0, 0.33, 0.19, 0.21, 0.21, 0.21, hair);
+    part(head, 0, 0.08, 0.21, 0.13, 0.38, 0.14, hair).rotation.x = -0.21;
+    part(spine, 0, 0.68, 0, 0.5, 0.14, 0.42, 0xc49464);
+    part(spine, -0.16, 0.44, 0.192, 0.105, 0.48, 0.061, 0xb78051);
+    part(spine, 0, -0.068, 0, 0.58, 0.43, 0.43, color);
+  } else if (style === 1) {
+    // Close curls and a padded work jacket with cream shoulder panels.
+    for (let x of [-0.12, 0, 0.12])
+      part(head, x, 0.36, 0, 0.18, 0.18, 0.3, hair);
+    for (let y of [0.17, 0.34, 0.51])
+      part(spine, 0, y, 0, 0.565, 0.155, 0.43, 0x385e72);
+    part(spine, 0, 0.59, 0, 0.62, 0.1, 0.44, 0xd2c4a6);
+    part(head, 0, 0.02, -0.12, 0.32, 0.13, 0.19, hair);
+  } else if (style === 2) {
+    // Grey bob, ochre raincoat and belt.
+    part(head, 0, 0.106, 0.1, 0.395, 0.4, 0.26, hair);
+    part(spine, 0, -0.14, 0, 0.62, 0.55, 0.465, color);
+    part(spine, 0, 0.1, 0, 0.596, 0.065, 0.455, 0x49342b);
+    part(spine, 0, 0.635, 0.17, 0.59, 0.23, 0.18, 0x68502f);
+  } else if (style === 3) {
+    // Copper hair under a knitted cap, canvas satchel.
+    part(head, 0, 0.364, 0, 0.423, 0.24, 0.435, 0x293639);
+    part(head, 0, 0.25, 0, 0.445, 0.09, 0.458, 0x62766c);
+    part(head, 0, 0.055, 0.145, 0.34, 0.26, 0.132, hair);
+    part(spine, 0, 0.385, 0.2, 0.09, 0.797, 0.07, 0x98684b).rotation.z = -0.66;
+    part(spine, -0.21, 0.054, 0.238, 0.35, 0.29, 0.13, 0x835239);
+  } else if (style === 4) {
+    // High bun, violet hood and a charcoal backpack.
+    part(head, 0.02, 0.48, 0.067, 0.24, 0.263, 0.253, hair);
+    part(spine, 0, 0.619, 0.16, 0.58, 0.22, 0.29, 0x745e8e);
+    part(spine, 0, 0.28, 0.23, 0.44, 0.488, 0.24, 0x202133);
+    part(spine, 0, 0.18, 0.327, 0.36, 0.196, 0.146, 0x3a4053);
+  }
+  if (hero) {
+    part(spine, 0, 0.68, 0.09, 0.59, 0.19, 0.29, 0x1e2b3b);
+    for (let i = -2; i <= 2; i++)
+      part(
+        head,
+        i * 0.067,
+        0.39,
+        0,
+        0.085,
+        random() * 0.15,
+        0.23,
+        0x101825,
+      ).rotation.z = -i * 0.26;
+  }
+  for (let s of [-1, 1]) {
+    let leg = joint(body, 0.132 * s, 0.9, 0),
+      shin = joint(leg, 0, -0.43, 0),
+      arm = joint(spine, 0.32 * s, 0.59, 0),
+      hand = joint(arm, 0, -0.34, 0);
+    part(leg, 0, -0.21, 0, 0.207, 0.47, 0.24, pants);
+    part(shin, 0, -0.2, 0, 0.172, 0.43, 0.2, hero ? 0x101923 : pants);
+    const foot = part(shin, 0, -0.4, -0.053, 0.2, 0.13, 0.32, 0x0c151f);
+    part(arm, 0, -0.15, 0, 0.173, 0.42, 0.21, color);
+    part(hand, 0, -0.16, 0, 0.14, 0.36, 0.16, color);
+    part(hand, 0, -0.36, 0, 0.125, 0.15, 0.14, hero ? 0x192435 : skin);
+    legs.push([leg, shin, foot]);
+    arms.push([arm, hand]);
+  }
+  let shadow = new T.Mesh(
+    new T.PlaneGeometry(2.4, 1.5),
+    new T.MeshBasicMaterial({
+      map: halo,
+      color: 0x000000,
+      transparent: true,
+      opacity: 0.96,
+      depthWrite: false,
+    }),
+  );
+  shadow.rotation.x = -PI / 2;
+  shadow.position.y = 0.078;
+  root.add(shadow);
+  return { root, body, spine, legs, arms, head, phase: 0 };
+}
+function pose(a, dt) {
+  if (a.dead && elapsed - a.fallTime >= 0.46) {
+    bodyPose(a);
+    return;
+  }
+  if (a === p)
+    for (let [arm, h] of a.model.arms) {
+      h.position.y = -0.34;
+      for (let m of arm.children)
+        if (m.isMesh && m.userData.initial) {
+          m.scale.y = m.userData.initial;
+          m.position.y = -0.15;
+        }
+      h.scale.setScalar(1);
+    }
+
+  const rig = a.model,
+    { root, body, spine, legs, arms, head } = rig;
+  const hero = a === p,
+    held = a === victim,
+    clutch = hero && victim,
+    leaping = hero && leap;
+  const g = a.speed || 0,
+    down = a.dead || a.dazed > 0,
+    leaving = a.state === "Leaving",
+    flee = a.state === "Fleeing" && !held && !down;
+  const load = a.load || 0,
+    air = a.air || 0,
+    land = a.land || 0;
+  let c = hero ? clamp((a.low || 0) * (1 - air) + load + land * 0.64) : 0;
+  if (clutch) c = 0.09 + 0.27 * land;
+  const facing = a.dir;
+  root.position.set(a.x, 0.055 + (a.jump || 0), a.z);
+  root.rotation.set(0, -facing, 0);
+  // Keep yaw on the root. Pitch is local to the hips, spine and individual limbs.
+  rig.phase += dt * g * (2.65 + 0.34 * c);
+  let gait = sin(rig.phase),
+    weight = Math.min(1, g * 0.85),
+    stride = weight * gait;
+  const flinch = held || clutch ? (cleanHit ? 0.54 : 1) * sin(elapsed * 16) : 0;
+  const sinking = down ? clamp((elapsed - (a.fallTime ?? elapsed)) / 0.46) : 0;
+  const rise = leaving ? clamp(1 - (elapsed - a.risingAt) / 0.88) : 0;
+  let fall = Math.max(sinking, rise);
+  const bob = Math.abs(stride) * (0.045 - 0.026 * c);
+  body.position.set(0, -0.36 * c - 0.07 * load - 0.03 * land + bob, 0);
+  body.rotation.set(0, 0, 0);
+  if (fall) {
+    body.rotation.x = -1.57 * fall;
+    body.position.y = 0.205 * fall;
+    body.position.z = 0.62 * fall;
+  }
+  const sway = leaving ? 0.14 * sin(elapsed * 4 + a.i) : 0;
+  spine.rotation.set(
+    -1.08 * c -
+      0.045 * g * (1 - c) -
+      0.68 * air -
+      (clutch ? 0.19 + 0.036 * flinch : 0) -
+      (a.phone ? 0.18 : 0) -
+      (leaving ? 0.28 : 0),
+    0,
+    sway + (held ? 0.09 * flinch : 0),
+  );
+  head.rotation.set(
+    0.79 * c + 0.38 * air - (a.phone ? 0.44 : 0) - (clutch ? 0.39 : 0),
+    a.look || 0,
+    clutch ? -0.25 : held ? 0.17 : 0,
+  );
+  if (clutch) head.position.x = -0.119;
+  else head.position.x = 0;
+  if (held) {
+    spine.rotation.x = -0.12 + 0.04 * flinch;
+    body.position.y = -0.08 + 0.025 * flinch;
+  }
+  if (fall) {
+    spine.rotation.x = 0;
+    head.rotation.x = 0;
+  }
+  legs.forEach(([leg, knee, foot], i) => {
+    let s = i ? 1 : -1;
+    // Solve the two leg segments to put the planted boot on the road.
+    let swing = Math.max(0, s * cos(rig.phase)) * weight;
+    let dz = s * stride * (0.302 - 0.107 * c);
+    let dy = 0.813 + body.position.y - swing * (0.112 - 0.042 * c);
+    let bend = Math.acos(clamp(hypot(dz, dy) / 0.83, -1, 1));
+    let pitch = atan2(dz, dy) + bend;
+    if (fall) {
+      pitch = 0.14 * s * fall;
+      bend = 0.08 * fall;
+    }
+    if (air) {
+      pitch += air * (i ? 1.02 : -0.48);
+      bend += air * (i ? 0.64 : 0.22);
+    }
+    leg.rotation.set(pitch, 0, s * 0.12 * c);
+    knee.rotation.x = -2 * bend;
+    foot.rotation.x = -pitch + 2 * bend;
+    let [arm, elbow] = arms[i];
+    let upper = -0.52 * s * stride + 0.12,
+      lower = 0.21,
+      out = 0.12;
+    if (c > 0) {
+      upper += (0.98 - 0.36 * s * stride - upper) * c;
+      lower += (0.41 + 0.14 * s * stride - lower) * c;
+      out += 0.24 * c;
+    }
+    if (air) {
+      upper += (2.08 - upper) * air;
+      lower = 0.19;
+      out = 0.32;
+    }
+    if (clutch) {
+      upper = i ? 1.65 : 1.12;
+      lower = i ? 0.72 : 1.11;
+      out = -0.24;
+    } else if (held) {
+      upper = 0.82 + 0.19 * s * flinch;
+      lower = 1.66;
+      out = 0.49 + 0.1 * flinch;
+    } else if (fall) {
+      upper = 0.06;
+      lower = 0.13;
+      out = 0.28;
+    } else if (leaving) {
+      upper = 0.35 + 0.22 * s * stride;
+      lower = i ? 1.48 : 0.35;
+      out = 0.34;
+    } else if (flee) {
+      upper += 0.47;
+      lower = 1.06;
+      out = 0.31;
+    } else if (a.phone && i) {
+      upper = 0.86;
+      lower = 1.76;
+    } else if (a.state === "Searching") {
+      upper += 0.46;
+      lower = 0.91;
+    } else if (a.state === "Uneasy") {
+      upper += 0.21;
+      lower = 0.74;
+    }
+    arm.rotation.set(upper, 0, s * out);
+    elbow.rotation.set(lower, 0, clutch ? -s * 0.85 : 0);
+  });
+}
+// Batch animated limbs into two draw calls. Keep the rig for posing and attachments.
+const figures = new T.InstancedMesh(figure, new T.MeshBasicMaterial(), 240);
+const rims = new T.InstancedMesh(figure, outline, 48);
+for (let batch of [figures, rims]) {
+  batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  batch.frustumCulled = false;
+  scene.add(batch);
+}
+function renderNight() {
+  if (hunter) pointBeam(hunter);
+  figures.count = rims.count = 0;
+  for (let a of castOverride||[p, ...people, hunter]) {
+    if (!a || !a.model.root.visible) continue;
+    a.model.root.updateMatrixWorld(true);
+    a.model.body.traverse((o) => {
+      if (o.geometry !== figure) return;
+      o.visible = false;
+      let batch = o.material === outline ? rims : figures;
+      batch.setMatrixAt(batch.count, o.matrixWorld);
+      if (batch === figures) batch.setColorAt(batch.count, o.material.color);
+      batch.count++;
+    });
+  }
+  figures.instanceMatrix.needsUpdate = rims.instanceMatrix.needsUpdate = true;
+  if (figures.instanceColor) figures.instanceColor.needsUpdate = true;
+  renderer.render(scene, cam);
+}
