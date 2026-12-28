@@ -191,10 +191,22 @@ function joystick(e) {
 for (let id of ["stick", "look", "action", "drag"]) {
   let el = $(id);
   el.onpointerdown = (e) => {
-    if (!["story", "play"].includes(mode) || held[id] || storyLocked()) return;
+    if (!["story", "play"].includes(mode) || storyLocked()) return;
+    // A new thumb always takes over the stick or camera. If iOS dropped the
+    // old finger's lift event, refusing it would leave the stick jammed.
+    if (held[id] && id !== "stick" && id !== "look") return;
     e.preventDefault();
-    el.setPointerCapture(e.pointerId);
-    held[id] = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    held[id] = {
+      id: e.pointerId,
+      touch: e.pointerType === "touch",
+      x: e.clientX,
+      y: e.clientY,
+    };
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch {
+      // The finger already lifted. The touch check below clears it.
+    }
     if (id === "stick") joystick(e);
     if (id === "action") mode === "story" ? storyAct() : press();
     if (id === "drag") grab();
@@ -223,15 +235,27 @@ for (let id of ["stick", "look", "action", "drag"]) {
     el.onpointercancel =
     el.onlostpointercapture =
       (e) => {
-        if (held[id]?.id !== e.pointerId) return;
-        delete held[id];
-        if (id === "stick") {
-          stick.x = stick.z = 0;
-          $("nub").style.transform = "";
-        }
-        if (id === "action" && mode === "play") release();
+        if (held[id]?.id === e.pointerId) letGo(id);
       };
 }
+function letGo(id) {
+  if (!held[id]) return;
+  delete held[id];
+  if (id === "stick") {
+    stick.x = stick.z = 0;
+    $("nub").style.transform = "";
+  }
+  if (id === "action" && mode === "play") release();
+}
+// Safety net for missed pointer events. Each touch keeps the element it began
+// on, so a control with no remaining touch must be released.
+function checkTouches(e) {
+  for (let id in held)
+    if (held[id].touch && ![...e.touches].some((t) => $(id).contains(t.target)))
+      letGo(id);
+}
+for (let type of ["touchstart", "touchend", "touchcancel"])
+  addEventListener(type, checkTouches, { capture: true, passive: true });
 onkeydown = (e) => {
   if (e.repeat || e.target.tagName === "INPUT") return;
   if (mode === "story") {
