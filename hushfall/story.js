@@ -170,7 +170,7 @@ function launch(n, resume = false) {
   if (mode !== "story") restart();
   if (!human) {
     originalPlayer = p.model;
-    human = person(0xe1c99c);
+    human = person(0xe1c99c, false, 5);
     storyActors = locals.map((o, i) => ({
       x: -3 + i * 2,
       z: -1.91,
@@ -553,14 +553,18 @@ function storyAct() {
   } else walkTo = current;
 }
 function markerUI() {
+  measureBar();
   let [list, text] = objectives();
-  $("task").textContent = text;
+  show($("task"), "text", text);
   current = list.slice().sort((a, b) => dist(p, a) - dist(p, b))[0];
   const btn = $("action");
-  btn.hidden = !current;
+  hide(btn, !current);
   if (current)
-    btn.textContent =
-      dist(current, p) <= current.r ? current.action : "Approach";
+    show(
+      btn,
+      "text",
+      dist(current, p) <= current.r ? current.action : "Approach",
+    );
   while (marks.length < list.length) {
     let tag = document.createElement("button");
     $("waymarks").append(tag);
@@ -568,9 +572,9 @@ function markerUI() {
   }
   marks.forEach((el, i) => {
     let o = list[i];
-    el.hidden = !o;
+    hide(el, !o);
     if (!o) return;
-    el.textContent = o.label;
+    show(el, "text", o.label);
     let v = new T.Vector3(o.x, o.y, o.pz ?? o.z).project(cam);
     let x = (1 + v.x) * 50,
       y = (1 - v.y) * 50;
@@ -578,9 +582,12 @@ function markerUI() {
       x = sin(angle(p, o) - p.yaw) > 0 ? 91 : 9;
       y = 44;
     }
-    el.style.left = clamp(x, 9, 91) + "%";
-    el.style.top =
-      clamp(y, (100 * ($("strip").offsetHeight + 37)) / innerHeight, 65) + "%";
+    show(el, "left", clamp(x, 9, 91).toFixed(1) + "%");
+    show(
+      el,
+      "top",
+      clamp(y, (100 * (barBottom + 37)) / innerHeight, 65).toFixed(1) + "%",
+    );
     el.onclick = () => {
       current = o;
       storyAct();
@@ -681,18 +688,18 @@ function storyFrame(dt) {
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
   } else streetCamera();
-  $("storyLabel").textContent = [
+  show($("storyLabel"), "text", [
     "",
     "I · Normal Life",
     "II · Am I going crazy?",
     "III · The blood trail",
-  ][story.ch];
-  $("time").textContent = bar
-    ? "Last call"
-    : story.room === "flat"
-      ? "Home"
-      : "";
-  $("goal").textContent = story.ch === 2 ? "Night " + story.night + " / 3" : "";
+  ][story.ch]);
+  show(
+    $("time"),
+    "text",
+    bar ? "Last call" : story.room === "flat" ? "Home" : "",
+  );
+  show($("goal"), "text", story.ch === 2 ? "Night " + story.night + " / 3" : "");
   markerUI();
   renderNight();
 }

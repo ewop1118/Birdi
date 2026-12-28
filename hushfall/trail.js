@@ -13,7 +13,8 @@ const tracks = [
   [0.5, 29],
   [0.5, 37],
 ].map(([x, z]) => ({ x, z }));
-let bite = -1,
+let hunted = false,
+  bite = -1,
   alertness = 0,
   lastSeen = null,
   ambush = 0;
@@ -96,7 +97,7 @@ function trailGoals() {
     },
     last
       ? "The lair · Step into the dark"
-      : alertness > 0.38
+      : hunted
         ? "It’s close · Break sight or run"
         : "Follow the blood · Freeze in shadow",
     0.83,
@@ -231,6 +232,8 @@ function stalk(dt) {
   let s = sense(a),
     found = s.seen || s.noise > 0.1;
   alertness = clamp(alertness + dt * (found ? 0.48 + s.strength : -0.68));
+  // Two thresholds keep the warning from flickering.
+  hunted = alertness > (hunted ? 0.12 : 0.42);
   if (found && (!lastSeen || dist(lastSeen, p) > 0.45))
     lastSeen = { x: p.x, z: p.z };
   if (ambush > 0) {

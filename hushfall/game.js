@@ -19,6 +19,7 @@ function notify(m) {
   msgUntil = elapsed + 2;
 }
 function resetInput() {
+  for (let el of document.querySelectorAll("#hud *")) el.shown = null;
   for (let k in keys) delete keys[k];
   held = {};
   stick.x = stick.z = 0;
@@ -300,7 +301,7 @@ addEventListener("resize", () => {
 });
 function label(a) {
   let v = new T.Vector3(a.x, 2.19 * a.model.body.scale.y, a.z).project(cam),
-    show =
+    visible =
       (1 - v.y) * innerHeight * 0.5 > barBottom + 26 &&
       !a.dead &&
       !a.spared &&
@@ -310,63 +311,77 @@ function label(a) {
       Math.abs(v.x) < 1 &&
       dist(p, a) < 20 &&
       clear(p, a, 0.01, 1.55);
-  a.tag.hidden = !show;
-  if (!show) return;
-  a.tag.style.left = (v.x + 1) * 50 + "%";
-  a.tag.style.top = (1 - v.y) * 50 + "%";
-  a.tag.textContent =
-    (saveData.met?.[a.i] && dist(a, p) < 9 ? locals[a.i].name + " " : "") +
+  hide(a.tag, !visible);
+  if (!visible) return;
+  show(a.tag, "left", (v.x + 1) * 50 + "%");
+  show(a.tag, "top", (1 - v.y) * 50 + "%");
+  show(a.tag, "text", (saveData.met?.[a.i] && dist(a, p) < 9 ? locals[a.i].name + " " : "") +
     { Calm: "◇", Uneasy: "?", Searching: "⌕", Fleeing: "!" }[a.state] +
-    (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : "");
-  a.tag.style.color =
-    a.fear > 0 ? "#ff544e" : a.alert > 0.26 ? "#ffbe68" : "#f1f2dc";
+    (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : ""));
+  show(a.tag, "color", a.fear > 0 ? "#ff544e" : a.alert > 0.26 ? "#ffbe68" : "#f1f2dc");
 }
-let barBottom = 45;
+// Write to the page only when a value changes. Phones pay for every write.
+function show(el, key, value) {
+  const seen = (el.shown ??= {});
+  if (seen[key] === value) return;
+  seen[key] = value;
+  if (key === "text") el.textContent = value;
+  else el.style[key] = value;
+}
+function hide(el, value) {
+  if (el.hidden !== value) el.hidden = value;
+}
+let barBottom = 45,
+  barCheck = 0;
+function measureBar() {
+  if (barCheck-- > 0) return;
+  barCheck = 45;
+  barBottom = $("strip").getBoundingClientRect().bottom || barBottom;
+}
 function ui() {
-  barBottom = $("strip").getBoundingClientRect().bottom;
+  measureBar();
   target = victim || dragging || leap ? null : choose();
   let ready = target && target.d <= pounceRange(),
     full = blood >= S.goal,
     t = Math.max(0, Math.ceil(S.night - elapsed));
-  $("h").textContent = Math.floor(hunger);
-  $("s").textContent = Math.ceil(suspicion);
-  $("hm").style.width = hunger + "%";
-  $("sm").style.width = suspicion + "%";
-  $("time").textContent =
-    Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
-  $("goal").textContent = full
+  show($("h"), "text", Math.floor(hunger));
+  show($("s"), "text", Math.ceil(suspicion));
+  show($("hm"), "width", hunger + "%");
+  show($("sm"), "width", suspicion + "%");
+  show($("time"), "text", Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"));
+  show($("goal"), "text", full
     ? bonus
       ? "Home · +" + bonus + " pts"
       : "Return home"
-    : "Blood  " + blood + " / " + S.goal;
-  $("action").textContent = victim
+    : "Blood  " + blood + " / " + S.goal);
+  show($("action"), "text", victim
     ? "Feed"
     : ready || leap
       ? "Pounce"
       : p.crouch
         ? "Stand"
-        : "Crouch";
-  $("action").hidden = !!dragging;
-  $("action").className = victim ? "bite" : ready || leap ? "hot" : "";
-  $("drag").hidden = !!(victim || leap || (!dragging && !nearestBody()));
+        : "Crouch");
+  hide($("action"), !!dragging);
+  const look = victim ? "bite" : ready || leap ? "hot" : "";
+  if ($("action").className !== look) $("action").className = look;
+  hide($("drag"), !!(victim || leap || (!dragging && !nearestBody())));
   dragUI();
-  $("drink").hidden = !victim;
-  $("fill").style.width = clamp(progress) * 100 + "%";
+  hide($("drink"), !victim);
+  show($("fill"), "width", clamp(progress) * 100 + "%");
   if (victim) {
     const extra = blood >= S.goal;
     let gain = yieldBlood(progress);
-    $("take").textContent = extra
+    show($("take"), "text", extra
       ? "+" + gain * S.bonusRate + " pts"
-      : "+" + gain + " blood";
-    $("odds").textContent =
-      progress > S.spareMark
+      : "+" + gain + " blood");
+    show($("odds"), "text", progress > S.spareMark
         ? Math.min(99, Math.ceil(fatalRisk(progress) * 100)) + "% death risk"
-        : "Safe to spare";
+        : "Safe to spare");
     $("odds").classList.toggle("unsafe", progress > S.spareMark);
   }
-  $("alarm").style.opacity = warningGlow.toFixed(2);
+  show($("alarm"), "opacity", warningGlow.toFixed(2));
   $("alarm").classList.toggle("lit", !!hunter?.tracking);
-  $("stance").textContent = dragging
+  show($("stance"), "text", dragging
     ? "Pulling"
     : victim
       ? ""
@@ -378,7 +393,7 @@ function ui() {
             ? "Running"
             : p.lit > 0.38
               ? "In light"
-              : "Shadow";
+              : "Shadow");
   if (full && elapsed >= repath) {
     homeWaypoint = route(p, home)[0] || home;
     repath = elapsed + 0.34;
@@ -390,12 +405,11 @@ function ui() {
         .sort((a, b) => dist(p, a) - dist(p, b))[0];
   const showDirection =
     !exposure && dest && !victim && !dragging && (full || (!target && !ready));
-  $("bearing").style.display = showDirection ? "block" : "none";
+  show($("bearing"), "display", showDirection ? "block" : "none");
   if (showDirection)
-    $("bearing").style.transform =
-      "rotate(" + delta(angle(p, dest), p.yaw) + "rad)";
-  $("catch").hidden = !hunter;
-  $("caught").style.width = clamp(exposure / S.catchTime) * 100 + "%";
+    show($("bearing"), "transform", "rotate(" + delta(angle(p, dest), p.yaw) + "rad)");
+  hide($("catch"), !hunter);
+  show($("caught"), "width", clamp(exposure / S.catchTime) * 100 + "%");
   $("message").classList.toggle("warning", exposure > 0);
   let hint = victim
     ? feeding
@@ -418,10 +432,9 @@ function ui() {
             : dest
               ? "Heartbeat"
               : "Wait for a heartbeat";
-  $("hintText").textContent = exposure ? "Get behind cover" : hint;
-  $("hint").style.color = exposure || (ready && !target.clean) ? "#ff6861" : "";
-  $("message").textContent =
-    exposure > 0
+  show($("hintText"), "text", exposure ? "Get behind cover" : hint);
+  show($("hint"), "color", exposure || (ready && !target.clean) ? "#ff6861" : "");
+  show($("message"), "text", exposure > 0
       ? "Break sight · " +
         Math.ceil((exposure * 100) / S.catchTime) +
         "% caught"
@@ -431,7 +444,7 @@ function ui() {
           ? hunter.scanning
             ? "Hunter searching"
             : "Hunter approaching"
-          : "";
+          : "");
   people.forEach(label);
 }
 function tick(dt) {
@@ -453,7 +466,13 @@ function tick(dt) {
   heartbeat(dt);
   if (blood >= S.goal && !victim && !leap && dist(p, home) < S.home)
     end("Home");
-  if (blood < S.goal && people.every((a) => a.dead || a.gone)) end("Starved");
+  if (blood < S.goal) arrivals(dt);
+  if (
+    blood < S.goal &&
+    strangers >= coats.length &&
+    people.every((a) => a.dead || a.gone)
+  )
+    end("Starved");
 }
 // Project the actual doorway separately from the pathfinding arrow.
 const door = document.createElement("span");
@@ -483,8 +502,34 @@ function frame(now) {
     homeMarker();
     renderNight();
   }
+  sound.update();
+  watchSpeed(now);
   requestAnimationFrame(frame);
 }
+// If a device cannot hold about 40 frames a second, draw fewer pixels.
+let speedFrames = 0,
+  speedStart = 0;
+function watchSpeed(now) {
+  if (!["story", "play"].includes(mode) || document.hidden) {
+    speedFrames = 0;
+    return;
+  }
+  if (!speedFrames++) speedStart = now;
+  if (speedFrames < 121) return;
+  const each = (now - speedStart) / 120;
+  speedFrames = 0;
+  if (each > 25 && each < 200 && detail > 0.7) {
+    detail -= 0.15;
+    resize();
+  }
+}
+// iOS can suspend audio after a call, a lock or a tab switch.
+function wakeSound() {
+  if (["story", "play"].includes(mode) && sound.ctx?.state !== "running")
+    sound.ctx?.resume();
+}
+addEventListener("pointerdown", wakeSound, true);
+addEventListener("focus", wakeSound);
 function intro() {
   // Frame the title on the street. Gameplay begins deeper in the alley.
   Object.assign(p, { x: 0, z: 14 });

@@ -88,7 +88,7 @@ function removeActor(a) {
     if (
       m.geometry &&
       m.geometry !== cube &&
-      m.geometry !== figure &&
+      !m.geometry.userData.shared &&
       !m.isSprite
     )
       m.geometry.dispose();
@@ -169,7 +169,7 @@ function deployHunter() {
     x: spawn.x,
     z: spawn.z,
     dir: angle(spawn, report),
-    model: person(0x544734),
+    model: person(0x544734, false, 6),
     noticeTime: null,
     clearTime: 0,
     nextTone: 0,
