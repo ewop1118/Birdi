@@ -777,3 +777,10 @@ check("Follow home",function(){
   assert.equal(mode,"play");
  }
 });
+
+check("Grey arrival",function(){
+ saveData={ch:5,memories:6};launch(5,true);
+ for(let i=0;i<185;i++){tick(1/30);if(i%15===0){camera();renderNight();assert(Number.isFinite(cam.position.y))}}
+ assert(!nave.opening && cathedral.phase===0);
+ cathedral.clearRoom();assert(city.visible);
+});
