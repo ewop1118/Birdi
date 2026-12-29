@@ -110,13 +110,18 @@ const humanity = (() => {
     ]);
   }
   function leaveService() {
-    record().services.shift();
-    if (!record().services.length) finish();
-    else persist();
+    const c=record();
+    c.services.shift();
+    c.vigilAt=town().night;
+    story.leftAt=town().night;
+    finish();
   }
   function finish() {
-    if (record().services.length) return room("vigil");
-    if (echoes.offer() || cathedral.offer()) return;
+    const c=record();
+    if (story.leftAt!==town().night && story.lastMemory!==town().night) {
+      if(c.services.length && (c.vigilAt===undefined || town().night-c.vigilAt>=4)) return room("vigil");
+      if (longNight.offer() || cathedral.offer()) return;
+    }
     story.ch=4;
     story.room="hunt";
     story.position=null;

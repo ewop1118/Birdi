@@ -86,6 +86,7 @@ const predator = (() => {
       hunger+=price;
     }
     if (!down) {
+      longNight.used(r===wallHold?"Wall climb":"Jaguar");
       foot.x = p.x;
       foot.z = p.z;
       roof = r;

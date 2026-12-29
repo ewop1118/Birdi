@@ -157,14 +157,16 @@ function restart() {
   resetView();
   spawnPeople();
   humanity.shiftEffect();
+  if(!saveData.ending && saveData.ch!==5 && !evolution.knows("Pulse")) hunger=Math.max(0,hunger-8);
   clearBlood();
   resetLife();
   mode = "title";
   start();
   notice =
     town().night > 1
-      ? "Night " + town().night + (town().missing.length ? " · People are missing" : "")
+      ? "Night " + (town().night+10) + (town().missing.length ? " · People are missing" : "")
       : jobs[jobIndex()].name + " · " + jobs[jobIndex()].brief;
+  if(town().night===1) notice="Night 11 · Approach from behind in shadow. Pounce within 3.5 m.";
   if (saveData.watch?.heat>=20) notice=cityWatch.headline;
   msgUntil = 6;
   if(saveData.ch===5 && !story) cathedral.begin();
@@ -519,6 +521,7 @@ function tick(dt) {
     pose(a, dt);
   }
   townTick(dt);
+  longNight.explore();
   humanity.support();
   cityWatch.tick(dt);
   empire.tick(dt);

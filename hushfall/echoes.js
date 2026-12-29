@@ -10,8 +10,7 @@ const echoes=(()=>{
     ["1893","Ward book","Tamsin Okoye","Bracken Quay, the smallpox beds"],
     ["1898","Pocket watch","Ivo Lind","Bracken Quay, a clockmaker’s"]
   ];
-  // At least one ordinary night in between. Nobody learns this in a week.
-  const REST=2;
+
   const cart=new T.Group(), wheels=[], legs=[];
   cart.visible=false;extraGroups.push(cart);
   let oldStreet, winter, walker, maker, beatAt=0, cartZ=-2, bellAt=0, ride=-1, spoke=0;
@@ -101,9 +100,9 @@ const echoes=(()=>{
   }
   // Saves from when there were three memories keep the first, and see the rest.
   const index=()=>saveData.memories ??= saveData.recalled ? 1 : 0;
-  const due=()=>index()<tales.length && (!index() || saveData.lastMemory===undefined || town().night-saveData.lastMemory>=REST);
+  const due=()=>index()<tales.length;
   function taste(a){
-    if(due() && a.who?.name===tales[index()][2]){
+    if(due() && !saveData.longNight?.step && a.who?.name===tales[index()][2]){
       saveData.echoSource=a.who.name;
       notify("An older memory · return home");
     }
@@ -140,8 +139,8 @@ const echoes=(()=>{
       ["Leave it in the coat",leave]
     ]);
   }
-  function enter(){
-    story.echoStep=0;
+  function enter(step=0){
+    story.echoStep=step;
     room("echo");
     showDay(tales[index()][0],tales[index()][3]);
   }
@@ -184,6 +183,7 @@ const echoes=(()=>{
   }
   // Back to the side door, with the thing still in my hand.
   function wakeUp(name,lines){
+    longNight.complete(index());
     story.memories=index()+1;
     story.lastMemory=town().night;
     story.echoSource=null;
@@ -330,6 +330,6 @@ const echoes=(()=>{
     p.x=clamp(p.x+sin(f)*d,-5.1,5.1);
     p.z=clamp(p.z-cos(f)*d,-22,21);
   }
-  return {offer,taste,start,clearLayer,goals,tick,moveOld,view,wakeUp,
+  return {offer,resume:enter,get source(){return tales[index()]?.[2]},taste,start,clearLayer,goals,tick,moveOld,view,wakeUp,
     get count(){return index()}, total:tales.length, soot};
 })();
