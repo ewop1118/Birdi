@@ -711,3 +711,19 @@ check("Shift conversations",function(){
   assert.equal(humanity.record().guests[k].visits,12);
  }
 });
+
+check("Safe starts",function(){
+ saveData={ch:4,watch:{heat:90,leads:[],status:"active"}};
+ restart();
+ let last=null;
+ const seen=new Set();
+ for(let i=0;i<36;i++){
+   if(i%6===0)restart();else huntStart.choose();
+   assert(!blocked(p.x,p.z,.55)&&!cityWatch.exposedStart(p));
+   assert(people.every(a=>dist(a,p)>=8&&!sense(a).seen));
+   if(last)assert(dist(last,p)>=7);
+   seen.add(p.x+","+p.z);
+   last={x:p.x,z:p.z};
+ }
+ assert(seen.size>=2);
+});
