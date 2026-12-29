@@ -35,8 +35,9 @@ function check(label,scenario) {
   const ctx = Object.assign(global,{
     console, performance, assert, innerWidth:844, innerHeight:390,
     addEventListener(){}, requestAnimationFrame(){},
+    getComputedStyle:()=>({getPropertyValue:()=>"0px"}),
     document:{
-      body:element(), documentElement:element(), createElement:element,
+      fonts:{load:()=>Promise.resolve([])}, body:element(), documentElement:element(), createElement:element,
       getElementById:id=>els[id]??=element(), querySelectorAll:()=>[],
     },
     localStorage:{
@@ -419,7 +420,7 @@ check("shift",function(){
 
 check("watch",function(){
   for(let i=0;i<4;i++){
-   saveData={watch:{status:"active",leads:[],heat:85}}; restart();
+   saveData={watch:{status:"active",leads:[],heat:85},town:{night:8,missing:[],spared:[],known:[]}}; restart();
    for(let j=0;j<60;j++)tick(1/30);
    Object.assign(p,{x:0,z:-8.2});tick(.02);if(!cityWatch.snared)throw Error("trap");
    Object.assign(p,{x:48,z:11});cityWatch.clue(p,"blood"); tick(.02);camera();ui();renderNight();
@@ -500,6 +501,61 @@ check("Learning by watching",function(){
   // A save from before keeps its powers and sees the new memories.
   saveData={ch:4,recalled:2,lastMemory:1,town:{night:5,missing:[],spared:[],known:[]},evolution:{blood:9,levels:[2,1,0]}};
   assert.equal(echoes.count,1);assert(evolution.knows("Bound")&&!evolution.knows("Snake"));
+});
+
+check("Watchers by night",function(){
+  const at=(night,heat)=>{saveData={ch:4,watch:{heat,leads:[],status:"active"},town:{night,missing:[],spared:[],known:[]}};restart();return cityWatch.patrols};
+  assert.deepEqual([1,2,3,5,6,9,13,30].map(n=>at(n,0)),[1,1,2,2,3,4,5,5]);
+  assert.equal(at(5,100),3);assert.equal(at(30,100),5);
+  at(2,100);assert(!/Ultraviolet/.test(cityWatch.headline));
+  at(8,100);assert(/Ultraviolet/.test(cityWatch.headline));
+});
+check("Memory streets",function(){
+  const pick=(i=0)=>$("choices").children[i].onclick();
+  const enter=(memories,echoStep,extra={})=>{
+    saveData={ch:4.5,memories,echoStep,room:"echo",met:[],served:[true,true,true,true],trust:[2,2,2,2,2,2],notes:{},town:{night:12,missing:[],spared:[],known:[]},longNight:{scene:20,flags:{},used:{}},...extra};
+    launch(4.5,true);
+  };
+  assert.equal(haze.value.w,0);
+  // Tonight's walls don't push the camera about in an old street.
+  enter(3,0);for(let i=0;i<20;i++)storyFrame(1/30);
+  assert(cam.position.distanceTo(new T.Vector3(p.x,1.5,p.z))>2);
+  enter(0,4);storyFrame(1/30);
+  // Steering moves the carriage, traffic never stops it, and every door is called at.
+  enter(0,4);
+  storyFrame(1/30);
+  const x=p.x;keys.KeyD=true;for(let i=0;i<20;i++)storyFrame(1/30);keys.KeyD=false;
+  assert(p.x>x+.3,"steers");assert.equal(haze.value.w,1);
+  let calls=0;
+  for(let i=0;i<6000&&story.echoStep<8;i++){
+    keys.KeyD=i%200<100;keys.KeyA=!keys.KeyD;
+    if(storyLocked()){calls++;pick(calls%2)}else storyFrame(1/30);
+    assert(Math.abs(p.x)<=3.51);
+  }
+  keys.KeyD=keys.KeyA=false;
+  assert.equal(story.echoStep,8);assert(calls>=8);
+  enter(0,6);storyFrame(1/30);assert(p.z<-90,"picks the drive up where it was");
+  // Standing in the lantern light sends me back. Standing behind a crate doesn't.
+  for(const [memory,step,stops] of [[2,5,3],[5,1,3]]){
+    enter(memory,step);
+    const s=witness.step.sneak, home_={x:p.x,z:p.z}, g=s.guards[0].who;
+    assert.equal(s.stops.length,stops);
+    let sent=0;
+    for(let i=0;i<900;i++){
+      Object.assign(p,{x:g.x+3*sin(g.dir),z:g.z-3*cos(g.dir)});
+      storyStep(1/30);
+      if(dist(p,home_)<.01){sent++;break}
+    }
+    assert(sent,"caught in the open");
+    const [cx,cz]=s.covers[0];
+    for(let i=0;i<900;i++){Object.assign(p,{x:cx,z:cz+.75,speed:0});storyStep(1/30);assert(dist(p,home_)>.01,"hidden")}
+    assert(p.low>s.duck-.05);
+    // Progress between stops survives a reload.
+    enter(memory,step,{echoPart:{memory,step,stop:1}});
+    assert(hypot(p.x-s.stops[0].go[0],p.z-s.stops[0].go[1])<.01);
+  }
+  enter(1,0);leaveStory();echoes.clearLayer();restart();
+  assert.equal(haze.value.w,0);assert.equal(cam.far,110);
 });
 
 check("cathedral",function(){
@@ -729,29 +785,28 @@ check("Safe starts",function(){
    last={x:p.x,z:p.z};
  }
  assert(seen.size>=2);
- const start={x:p.x,z:p.z};
  p.z+=-cos(p.dir);p.x+=sin(p.dir);
  const moved={x:p.x,z:p.z};
  huntStart.checkpoint(true);
  saveData=JSON.parse(localStorage.getItem(slot));
  launch(4,true);
  assert(dist(moved,p)<.001);
- restart();
- assert(dist(start,p)<.001);
- saveData={ch:4,memories:6};restart();
- const all=huntStart.candidates();
- assert(all.length>=8);
- assert.equal(all.length,NIGHT.starts.length,JSON.stringify(all));
- for(const o of all){
-   assert(route(o,home).length, o.label);
-   assert(!roadway(o.x,o.z) && !cityWatch.exposedStart(o));
+ // A retry begins somewhere else, clear of the last few.
+ saveData={ch:4,memories:6};
+ const recent=[];
+ for(let i=0;i<20;i++){
+   restart();
+   assert(recent.slice(-3).every(o=>dist(o,p)>=14),"a new spot each try");
+   assert(route(p,home).length);
+   assert(!roadway(p.x,p.z) && !cityWatch.exposedStart(p));
+   recent.push({x:p.x,z:p.z});
  }
 });
 
 check("Hunt checkpoint",function(){
  saveData={ch:4,watch:{heat:90,leads:[],status:"active"}};
  $("play").onclick();
- assert(NIGHT.starts.some(([x,z])=>x===p.x && z===p.z));
+ assert(nodes.some(n=>n.x===p.x && n.z===p.z));
  function reload(){
    const {x,z,yaw,dir,jump}=p;
    pause();

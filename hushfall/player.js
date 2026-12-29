@@ -132,6 +132,8 @@ function sweepCamera(origin,ray,limit,grid,includeWalls) {
     if (b.x+b.w<left || b.x-b.w>right || b.z+b.d<back || b.z-b.d>front) continue;
     limit=sphereLimit(x-b.x,y-b.h/2,z-b.z,dx,dy,dz,b.w,b.h/2,b.d,limit);
   }
+  // The old streets are straight, and none of tonight's walls stand in them.
+  if (!grid && !includeWalls && dx) return clamp((Math.sign(dx)*5.5-x)/dx,0,limit);
   if (!grid || !limit) return limit;
   sweepId++;
   for(let i=Math.floor(left/4);i<=Math.floor(right/4);i++)
@@ -303,7 +305,7 @@ function camera() {
   }
   cam.fov = 59 + 7 * p.air + 4*hit;
   cam.updateProjectionMatrix();
-  constrainCamera(dt,city.visible ? townGrid : cathedral.active ? hallGrid : null);
+  constrainCamera(dt,city.visible ? townGrid : cathedral.active ? hallGrid : null,city.visible || cathedral.active);
   if(cathedral.active)nave.view();
   street.uniforms.focus.value.set(p.x,p.z,dist(cam.position,p),1);
 }
