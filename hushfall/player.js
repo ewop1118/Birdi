@@ -21,6 +21,7 @@ function player(dt) {
   p.load = p.air = 0;
   p.land = clamp((p.impact + S.landing - elapsed) / S.landing);
   p.reach = 0;
+  if (predator.traverse(dt)) return;
   if (dragging) {
     pullStep(dt);
     return;
@@ -28,19 +29,20 @@ function player(dt) {
   if (leap) {
     const l = leap,
       t = elapsed - l.time;
-    const flight = clamp((t - S.windup) / S.leap),
+    const flight = clamp((t - l.wind) / l.duration),
       q = flight * (1.6 - 0.6 * flight);
-    p.load = clamp(t / S.windup) * (1 - flight);
+    p.load = clamp(t / l.wind) * (1 - flight);
     p.air = sin(flight * PI);
     p.x = l.x + (l.tx - l.x) * q;
     p.z = l.z + (l.tz - l.z) * q;
-    p.jump = 0.48 * p.air;
+    p.jump = l.height * (1-flight*flight) + (l.snake ? .08 : .48) * p.air;
     p.reach = flight;
     if (flight >= 1) {
       p.jump = p.load = p.air = 0;
       p.impact = elapsed;
       p.land = 1;
       leap = null;
+      predator.impact(l);
       strike(l);
     }
   } else if (victim) {
@@ -54,7 +56,7 @@ function player(dt) {
       z = stick.z + +!!keys.KeyW - !!keys.KeyS,
       m = clamp(hypot(x, z));
     let low = p.crouch || keys.KeyC || (m > 0.06 && m < 0.58);
-    p.low += ((low ? 1 : 0) - p.low) * Math.min(1, dt * 10);
+    p.low += ((low ? 1 : predator.snake ? .9 : .36) - p.low) * Math.min(1, dt * 10);
     if (m > 0.06) {
       let dir = p.yaw + atan2(x, z),
         s = dragging
@@ -68,22 +70,25 @@ function player(dt) {
               ? S.run
               : S.walk;
       if (hasPerk(1) && !low) s *= 1.1;
-      let before = { x: p.x, z: p.z };
-      move(p, sin(dir) * s * dt, -cos(dir) * s * dt);
-      p.speed = dist(before, p) / dt;
+      if (predator.snake) s = Math.min(s,low ? .86 : 1.65);
+      if (predator.high) s = Math.min(s,1.85);
+      const ox = p.x, oz = p.z;
+      predator.travel(sin(dir)*s*dt,-cos(dir)*s*dt);
+      p.speed = hypot(p.x-ox,p.z-oz) / dt;
       p.dir += clamp(delta(dir, p.dir), -dt * 7.8, dt * 7.8);
-      p.wet = puddles.some((v) => dist(p, v) < 1.42);
+      p.wet = !predator.high && puddles.some((v) => dist(p, v) < 1.42);
       stepClock -= p.speed * dt;
       if (stepClock < 0) {
         stepClock = 1.45;
-        sound.step(p.wet, p.low);
+        if (!predator.snake) sound.step(p.wet, p.low);
       }
     } else p.dir += clamp(delta(p.yaw, p.dir), -dt * 5, dt * 5);
   }
-  if (!victim && !leap) giveRoom(people);
-  if (!victim && !leap && !dragging) giveRoom(strollers);
+  if (!predator.high && !victim && !leap) giveRoom(people);
+  if (!predator.high && !victim && !leap && !dragging) giveRoom(strollers);
   p.lit = lightAt(p);
   pose(p, dt);
+  predator.animate(dt);
 }
 // People are solid. Step around them instead of standing inside them.
 function giveRoom(crowd) {
@@ -134,7 +139,7 @@ function camera() {
   let grasp = victim
     ? 1
     : leap?.a
-      ? clamp((elapsed - leap.time - S.windup) / S.leap) * 0.68
+      ? clamp((elapsed - leap.time - leap.wind) / leap.duration) * 0.68
       : 0;
   view.blend += clamp(grasp - view.blend, -dt * 3.4, dt * 3.4);
   let u = view.blend,
@@ -176,11 +181,12 @@ function camera() {
     radius = 3.95;
     height = 2.08;
   }
+  height += predator.height;
   cam.position.set(x - sin(yaw) * radius, height, z + cos(yaw) * radius);
   cam.rotation.order = "YXZ";
   const pitch = clamp(p.pitch, -0.12, 0.4) * (1 - b) + 0.175 * b;
   cam.rotation.set(
-    -pitch + 0.03 * hit * sin(elapsed * 81),
+    -pitch - .103*predator.height + .086*hit*cos((elapsed-p.impact)*45),
     -yaw - (shoulder - 0.1) * (1 - b) + 0.014 * hit * sin(72 * elapsed),
     0,
   );
@@ -195,7 +201,7 @@ function camera() {
       radius = 4.6;
     } else cam.lookAt(x, 0.72, z);
   }
-  cam.fov = 59 + 7 * p.jump;
+  cam.fov = 59 + 7 * p.air + 4*hit;
   cam.updateProjectionMatrix();
   cam.updateMatrixWorld();
   const cut = !viewClear(x, z, yaw, radius, p);
@@ -203,7 +209,7 @@ function camera() {
   street.uniforms.focus.value.set(x, z, radius, 1 - 0.75 * view.tight + view.fade * (1 + 0.75 * view.tight));
 }
 function press() {
-  if (mode !== "play" || leap || dragging) return;
+  if (mode !== "play" || leap || dragging || predator.moving) return;
   if (victim) {
     if (!feeding && progress === 0 && blood >= S.goal) bonusDanger(victim);
     feeding = true;
@@ -229,10 +235,11 @@ function press() {
     };
     prepareGrip(a, leap.tx, leap.tz);
     a.device.visible = false;
-    sound.tone(165, 28, 0.29, 0.32);
+    predator.launch(leap);
   } else p.crouch = !p.crouch;
 }
 function nearestBody() {
+  if (!predator.canGrab) return;
   return people
     .filter((a) => a.dead && !a.hidden && dist(a, p) < 2.7 && clear(p, a, 0.02))
     .sort((a, b) => dist(a, p) - dist(b, p))[0];

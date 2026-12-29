@@ -84,6 +84,7 @@ function tower(x, z, w, d, h, faces, n) {
   }
 }
 function fireEscape(x, z, side, h) {
+  escapeRoof(x,z,side);
   const iron = 0x121b23,
     X = x + side * 0.55;
   for (let y = 4.1; y < h - 1.5; y += 3.25) {
@@ -252,3 +253,19 @@ function furnishCity() {
   }
 }
 const signals = [];
+
+// The same coordinates drive the baked platforms and the climbing controls.
+const huntPerches = [];
+function escapeRoof(x, z, side) {
+  const center = x + side * 1.45;
+  huntPerches.push({x:center,z,h:4.14,w:1.1,d:2.45,side});
+  box(center,3.99,z,2.86,.22,5.6,0x283d48);
+  box(center + side*1.4,4.07,z,.08,.14,5.6,0x998064);
+  for (const end of [-1,1]) {
+    box(center,3.78,z + end*2.68,2.8,.26,.15,0x162631);
+    box(center + side*1.33,4.22,z + end*2.65,.1,.18,.1,0xffbc68);
+  }
+  // Brass rungs over the pavement, clear of the traffic below.
+  for (let j=0;j<6;j++)
+    box(center+side*1.44,2.36+j*.31,z,.09,.06,.68,0xb79867);
+}

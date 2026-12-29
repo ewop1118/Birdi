@@ -49,7 +49,7 @@ function strike(l) {
   sound.tone(95, 38, 0.25, 0.45);
   if (!l.clean) {
     raise(22, cry(a, l.seen) ? "Scream" : "Struggle", a);
-    if (a.fear > 0 && a.safe < -2 && Math.random() < 0.48) {
+    if (!l.height && a.fear > 0 && a.safe < -2 && Math.random() < 0.48) {
       a.safe = 2;
       panic(a, 0, "Escape");
       notify("Escaped • follow quietly");
@@ -75,7 +75,7 @@ function strike(l) {
   a.look = 0;
   a.phone = false;
   a.low = 0;
-  grip = l.clean ? 5 : 2.2;
+  grip = (l.clean ? 5 : 2.2) + (l.snake ? 0 : 1);
   progress = 0;
   feeding = false;
   notify(l.clean ? "Unseen • hold Feed" : "Struggling • hold Feed");

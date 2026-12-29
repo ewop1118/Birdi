@@ -24,6 +24,12 @@ Tap Drag near a body. Walk where you like and the body trails behind you. A mark
 
 On desktop use WASD, Shift to run, C to creep, mouse drag to look, Space for the main action, E to drag or drop and Escape to pause. Restart is in the pause menu. Portrait or leaving the tab pauses play.
 
+### Hunting styles
+
+Tap Jaguar or Snake (Q) to switch on open ground. Jaguar moves low and makes more noise. Near a crate or brass ladder, tap Climb (F). Walk along the roof, face the street and drop on a target within six metres. Down (F) returns to the spot you climbed from. The seven fire escapes have new roof decks with amber corner lights.
+
+Snake slips silently along walls and squeezes through smaller gaps. Stand still in shadow for 0.8 seconds until Coiled appears. Strike within four metres before moving. An uncoiled strike is risky and needs 1.65 metres. Slide clear of narrow gaps before switching or dragging. predator.js handles both styles, traversal, and impact timing.
+
 ## Source
 
 The labeled settings.js section controls movement, vision, fog, pounce, feeding, suspicion thresholds and night length. world.js builds the city, materials, camera renderer and articulated figures. player.js handles movement and the grab. people.js handles routes and reactions. senses.js determines sight, noise and strike quality. hunger.js handles blood and evidence. suspicion.js runs the hunter. upgrades.js contains level-one heartbeat sense. audio.js synthesizes the street, bar and flat, a slow piano, footsteps for you, passers-by and the hunter, screams and the heartbeat. Bodies are built in person() in world.js from the named shapes above it, and drawn in one batch per shape. In game.js, use show() and hide() for anything updated every frame. game.js coordinates input, clock, HUD and outcomes. Scripts load in the order in index.html.

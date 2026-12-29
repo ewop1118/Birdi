@@ -1,0 +1,21 @@
+#predatorControls {
+  position:absolute;
+  bottom:calc(max(7vh, env(safe-area-inset-bottom)) + var(--size) + 12px);
+  right:calc(var(--edge) + 3vw);
+  display:flex;
+  flex-direction:row-reverse;
+  gap:8px;
+  pointer-events:auto;
+}
+.human #predatorControls { display:none }
+#predatorControls button {
+  height:44px;
+  min-width:72px;
+  padding:0 9px;
+  border:1px solid #c59c69;
+  background:#101c26ec;
+  color:#ffe1ac;
+  font:600 12px Arial;
+  letter-spacing:.6px;
+}
+#predatorControls .silent {color:#a8efd6;border-color:#75b9ac}

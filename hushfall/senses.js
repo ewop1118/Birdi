@@ -26,6 +26,7 @@ function sense(a) {
     (1 - 0.41 * p.low) *
     (1 + 0.075 * p.speed) *
     fog;
+  if (mode === "play" && predator.high) sight *= .28;
   let seen =
     d < sight &&
     facing > (a.phone ? 0.73 : 0.37) &&
@@ -33,6 +34,10 @@ function sense(a) {
   let sound =
     S.hearing * (p.speed / S.run) ** 0.82 * (1 - 0.68 * p.low) +
     (p.wet && p.speed > 0.2 ? 4 : 0);
+  if (mode === "play" && !dragging) {
+    if (predator.snake) sound = 0;
+    else sound = predator.loud ? 9 : sound * 1.32;
+  }
   if (!clear(a, p)) sound *= 0.36;
   return {
     seen,
@@ -45,6 +50,8 @@ function running() {
   return p.speed > S.walk + 0.5;
 }
 function pounceRange() {
+  if (predator.high) return 6;
+  if (predator.snake) return predator.coiled ? 4 : 1.65;
   return running() ? S.runningPounce : S.pounce;
 }
 function choose() {
@@ -53,7 +60,7 @@ function choose() {
     if (a.dead || a.spared || a.safe > 0 || a === victim) continue;
     let d = dist(p, a),
       off = Math.abs(delta(angle(p, a), p.yaw));
-    if (d > S.pounce + 6 || (off > 1.06 && d > 1.15) || !clear(p, a, 0.32))
+    if (d > S.pounce + 6 || (off > 1.06 && d > 1.15) || !predator.path(a,d))
       continue;
     if (!best || d + off * 3 < best.score)
       best = {
@@ -61,11 +68,11 @@ function choose() {
         d,
         score: d + off * 3,
         clean:
-          cos(a.dir - (a.look || 0) - angle(a, p)) < -0.38 &&
+          (predator.high || predator.coiled || (!predator.snake && cos(a.dir - (a.look || 0) - angle(a, p)) < -0.38)) &&
           !running() &&
           a.alert < 0.62 &&
           a.fear <= 0 &&
-          !sense(a).seen &&
+          (predator.coiled || !sense(a).seen) &&
           sense(a).noise < 0.24,
       };
   }

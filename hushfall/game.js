@@ -12,7 +12,7 @@ let mode = "title",
   held = {},
   previous = performance.now();
 const tutorial =
-  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Esc pause.";
+  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or descend, Esc pause.";
 let notice = "";
 function notify(m) {
   notice = m;
@@ -98,6 +98,7 @@ function end(reason) {
   );
 }
 function restart() {
+  predator.reset();
   leaveStory();
   for (let a of [...people, hunter]) removeActor(a);
   if (dogRig) dogRig.root.visible = false;
@@ -312,6 +313,8 @@ onkeydown = (e) => {
     press();
   }
   if (e.code === "KeyE") grab();
+  if (e.code === "KeyQ") predator.toggle();
+  if (e.code === "KeyF") predator.climb();
 };
 onkeyup = (e) => {
   delete keys[e.code];
@@ -478,8 +481,11 @@ function ui() {
           : "");
   people.forEach(label);
   speechUI();
+  predator.ui(ready);
 }
 function tick(dt) {
+  dt = predator.freeze(dt);
+  if (!dt) return;
   elapsed += dt;
   hunger += dt * S.rise;
   if (elapsed >= S.night) return end("Sunrise");
@@ -499,7 +505,7 @@ function tick(dt) {
         1 + (reduced ? 0 : 30) * Math.max(0, 1 - (elapsed - e.time) / 0.45);
   search(dt);
   heartbeat(dt);
-  if (blood >= S.goal && !victim && !leap && dist(p, home) < S.home)
+  if (!predator.high && blood >= S.goal && !victim && !leap && dist(p, home) < S.home)
     end("Home");
   if (blood < S.goal) arrivals(dt);
   if (
