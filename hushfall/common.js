@@ -19,11 +19,12 @@ const common = (() => {
     }
     return best;
   };
-  const P = [], C = [], N = [];
+  const P = [], C = [], N = [], foliage=[];
   function tri(a, b, c, col, n) {
     for (const v of [a, b, c]) {
       P.push(v[0], v[1], v[2] + OZ);
       N.push(...n);
+      foliage.push(0);
       C.push(((col >> 16) & 255) / 255, ((col >> 8) & 255) / 255, (col & 255) / 255);
     }
   }
@@ -63,6 +64,7 @@ const common = (() => {
     const s = [cos(f) * w, 0, sin(f) * w], m = [x + sin(f) * l * 0.55, y + h, z - cos(f) * l * 0.55], e = [x + sin(f) * l, y + h * 0.62, z - cos(f) * l], n = [sin(f) * 0.3, 0.9, -cos(f) * 0.3];
     tri([x - s[0] * 0.4, y, z - s[2] * 0.4], [m[0] + s[0], m[1], m[2] + s[2]], [m[0] - s[0], m[1], m[2] - s[2]], col, n);
     tri([m[0] - s[0], m[1], m[2] - s[2]], [m[0] + s[0], m[1], m[2] + s[2]], e, tint(col, 1.16), n);
+    foliage.fill(1,foliage.length-6);
   }
   function fern(x, z, k) {
     const c = [0x35503a, 0x41583a, 0x5c5a34, 0x2f4a40][Math.floor(rnd() * 4)];
@@ -173,28 +175,34 @@ const common = (() => {
     }
     const geo = new T.BufferGeometry();
     for (const [name, v] of [["position", P], ["normal", N], ["color", C]]) geo.setAttribute(name, new T.Float32BufferAttribute(v, 3));
+    geo.setAttribute("leaf",new T.Uint8BufferAttribute(foliage,1));
+    foliage.length=0;
     P.length = N.length = C.length = 0;
     material = new T.ShaderMaterial({
       side: T.DoubleSide,
       uniforms: { glades: { value: glades.map(([x, z, r]) => new T.Vector3(x, z + OZ, r)) }, tick: { value: 0 }, focus: street.uniforms.focus },
       vertexShader: `
-attribute vec3 color;varying vec3 C,P,N;uniform float tick;
-void main(){C=color;P=position;N=normal;
+attribute float leaf;varying float smallLeaf;attribute vec3 color;varying vec3 C,P,N;uniform float tick;
+void main(){smallLeaf=leaf;C=color;P=position;N=normal;
 vec3 q=position;
 // Everything above head height moves a little, and never together.
 float up=smoothstep(2.6,9.,q.y)*step(q.y,20.);
 q.x+=up*.13*sin(tick*.9+q.z*.4+q.y*.3);q.z+=up*.09*cos(tick*.7+q.x*.5);
 gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
       fragmentShader: `
-varying vec3 C,P,N;uniform vec3 glades[4];uniform float tick;uniform vec4 focus;
+varying float smallLeaf;varying vec3 C,P,N;uniform vec3 glades[4];uniform float tick;uniform vec4 focus;
 float hash(vec2 q){return fract(sin(dot(q,vec2(31.43,54.31)))*8356.3);}
 void main(){
 float grain=hash(floor((P.xz+vec2(P.y*.14,P.y))*26.));
 if(C.r>.95){gl_FragColor=vec4(C*(.86+.14*hash(floor(P.xy*1.6))),1.);return;}
 vec3 v=cameraPosition-P;float d=length(v);
-// A trunk or fern between the camera and the player thins out instead of hiding them.
-if(focus.w>0.&&P.y>.12&&d<focus.z*.93&&mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<.5)discard;
-if(d<.9)discard;
+// Only individual blades between the lens and the player may thin out.
+if(smallLeaf>.5 && focus.w>0. && focus.z>.01){
+ vec2 axis=(cameraPosition.xz-focus.xy)/focus.z;
+ float along=dot(v.xz,axis);
+ if(along>0. && along<focus.z && abs(dot(v.xz,vec2(-axis.y,axis.x)))<.45
+    && mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<.5)discard;
+}
 float moon=0.;
 for(int i=0;i<4;i++)moon=max(moon,1.-smoothstep(glades[i].z*.62,glades[i].z*1.04,distance(P.xz,glades[i].xy)));
 // Between the glades it comes down in coins.

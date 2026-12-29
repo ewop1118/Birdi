@@ -27,6 +27,7 @@ const cathedral=(()=>{
   }
   const outcomes=["Ash in the choir","Two names in iron","The unbound"];
   function bake(){
+    cameraGrid=hallGrid;
     const from=positions.length;
     extraGroups.push(flames,flock);
     box(0,-.12,5.25,16,.24,29.5,0x353442);
@@ -82,6 +83,7 @@ const cathedral=(()=>{
     for(let j=0;j<6;j++)box(0,6-j*.26,-21,1.02+j*.19,.28,1.02+j*.19,0x99734e);
     for(let j=0;j<12;j++)box(sin(j*PI/6),.06,-20+cos(j*PI/6),.22,.04,.22,0x87edcb);
     nave.build(flames);
+    cameraGrid=null;
     const geo=new T.BufferGeometry();
     for(const [key,src] of [["position",positions],["normal",normals],["color",colors]]){
       geo.setAttribute(key,new T.Float32BufferAttribute(src.slice(from),3));src.length=from;

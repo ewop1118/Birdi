@@ -59,11 +59,25 @@ function move(a, x, z) {
   if (!blocked(a.x + x, a.z)) a.x += x;
   if (!blocked(a.x, a.z + z)) a.z += z;
 }
+// Index the actual boxes before batching destroys object boundaries.
+const townGrid=new Map(), hallGrid=new Map();
+let cameraGrid=townGrid;
+function indexCameraBox(x,y,z,w,h,d,co,si) {
+  const X=Math.abs(co)*w+Math.abs(si)*d, Z=Math.abs(co)*d+Math.abs(si)*w;
+  const b={x,y,z,w,h,d,co,si,seen:0};
+  for(let i=Math.floor((x-X)/4);i<=Math.floor((x+X)/4);i++)
+    for(let j=Math.floor((z-Z)/4);j<=Math.floor((z+Z)/4);j++) {
+      const key=i*4096+j;
+      if (!cameraGrid.has(key)) cameraGrid.set(key,[]);
+      cameraGrid.get(key).push(b);
+    }
+}
 function box(x, y, z, w, h, d, c, ry = 0) {
   let a = cube.attributes.position,
     n = cube.attributes.normal,
     co = cos(ry),
     si = sin(ry);
+  if (cameraGrid && y+h/2>.12) indexCameraBox(x,y,z,w/2,h/2,d/2,co,si);
   for (let i of cube.index.array) {
     let u = a.getX(i) * w,
       v = a.getZ(i) * d;
@@ -418,6 +432,7 @@ for (const side of [-1, 1])
   }
 furnishCity();
 eastQuay.build();
+cameraGrid=null;
 // Split the town into tiles so the camera only pays for what it can see.
 const tiles = new Map(), fineTiles=[];
 for (let i = 0; i < positions.length; i += 9) {
@@ -473,19 +488,6 @@ varying vec3 C,P,N;uniform vec2 moonlight,lightsXZ[10];uniform float mist,baked,
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
 void main(){
 vec3 v=cameraPosition-P;float d=length(v);v/=d;
-// Dither just the part of an obstruction between the lens and the actors.
-// Leave the ground plane intact, including puddles and curbs.
-if(focus.w>0. && P.y>.11){
- vec2 axis=(cameraPosition.xz-focus.xy)/focus.z;
- float ahead=dot(cameraPosition.xz-P.xz,axis);
- if(ahead>=0. && ahead<focus.z-.06){
-   float side=abs(dot(cameraPosition.xz-P.xz,vec2(-axis.y,axis.x)));
-   float narrow=min(1.,focus.w);
-   float aperture=mix(.64,.95,ahead/focus.z)*narrow+3.5*max(0.,focus.w-1.);
-   float alpha=smoothstep(aperture,aperture+.35*narrow,side);
-   if(alpha<=hash(floor(gl_FragCoord.xy)))discard;
- }
-}
 // Square world-space texels. Fade high frequencies as the road recedes.
 float grain=hash(floor(P.xz*15.)+floor(P.y*15.));
 if(N.y>.9 && P.y<.1){
@@ -997,6 +999,7 @@ function pose(a, dt) {
 // People share the street's lamps, fog and dither so they belong to the scene.
 const clothMaterial = new T.ShaderMaterial({
   uniforms: {
+    heroFade: {value:0},
     lightsXZ: { value: nearLamps },
     moonlight,
     mist: { value: S.fog },
@@ -1010,12 +1013,16 @@ const clothMaterial = new T.ShaderMaterial({
     glades: { value: Array.from({ length: 4 }, () => new T.Vector3()) },
   },
   vertexShader: `
-uniform vec2 moonlight,lightsXZ[10];uniform float mist,inside,baked,dusk;uniform float wood;uniform vec3 glades[4];uniform vec4 field;uniform sampler2D pavement,chest;varying vec3 C;varying float F;
+uniform vec2 moonlight,lightsXZ[10];uniform float mist,inside,baked,dusk,heroFade;uniform float wood;uniform vec3 glades[4];uniform vec4 field;uniform sampler2D pavement,chest;varying vec3 C;varying float F,fade;
 void main(){
 mat3 m=mat3(instanceMatrix);
 vec3 n=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
 vec4 w=instanceMatrix*vec4(position,1.);vec3 v=cameraPosition-w.xyz;float d=length(v);v/=d;
-vec3 base=pow(instanceColor,vec3(.4545));
+// A negative green channel tags the player in the shared NPC batch.
+vec3 tint=instanceColor;
+fade=tint.g<0.?heroFade:0.;
+if(tint.g<0.)tint.g=-1.-tint.g;
+vec3 base=pow(tint,vec3(.4545));
 float bright=step(.9,max(base.r,base.g));
 float form=.77+.21*n.y+.1*n.x+.1*dot(n,v);
 vec3 warm=vec3(0.);float toward=0.,total=.0001;
@@ -1044,8 +1051,9 @@ if(base.r<base.g*2. || base.r<.45)C*=1.-moonlight.x*vec3(.46,.26,.06);
 F=(1.-exp(-pow(d*(mist+moonlight.y),1.72)))*.62*(1.-inside);
 gl_Position=projectionMatrix*viewMatrix*w;}`,
   fragmentShader: `
-varying vec3 C;varying float F;uniform float dusk;uniform vec2 moonlight;
+varying vec3 C;varying float F,fade;uniform float dusk;uniform vec2 moonlight;
 void main(){
+if(fade>0. && fract(dot(floor(gl_FragCoord.xy),vec2(.3125,.1875)))<fade)discard;
 vec3 c=mix(C,mix(vec3(.4,.49,.48)-moonlight.x*vec3(1.,1.,.36),vec3(.56,.45,.5),dusk),F);
 vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
@@ -1067,14 +1075,17 @@ for (let [name, geometry] of Object.entries(shapes)) {
   }
   batches[name] = { cloth, rim };
 }
+let drawingHero=false;
 function addPart(o) {
   const kind = o.userData.part;
   if (!kind) return;
   const isRim = o.material === outline,
     batch = batches[kind][isRim ? "rim" : "cloth"];
+  if (drawingHero && isRim) return;
   if (batch.count >= batch.instanceMatrix.count) return;
   batch.setMatrixAt(batch.count, o.matrixWorld);
   if (!isRim) batch.setColorAt(batch.count, o.material.color);
+  if (drawingHero) batch.instanceColor.array[batch.count*3+1]=-1-o.material.color.g;
   batch.count++;
 }
 const viewVolume=new T.Frustum(), viewMatrix=new T.Matrix4(), actorBounds=new T.Sphere();
@@ -1104,7 +1115,9 @@ function renderNight() {
       if(!viewVolume.intersectsSphere(actorBounds) || dist(a,p)>45)continue;
     }
     a.model.root.updateMatrixWorld(true);
+    drawingHero=a===p && clothMaterial.uniforms.heroFade.value>0;
     a.model.body.traverse(addPart);
+    drawingHero=false;
   }
   for (const g of extraGroups) {
     if (!g.visible) continue;
@@ -1131,6 +1144,7 @@ function renderNight() {
   const sky = scene.background;
   if (night) scene.background = coldSky;
   renderer.render(scene, cam);
+  clothMaterial.uniforms.heroFade.value=0;
   scene.background = sky;
 }
 
