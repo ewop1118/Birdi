@@ -234,7 +234,7 @@
 /* Somebody else's night: the colour drained to lamp oil, the frame closed in. */
 body.memory > main canvas,
 body.memory > canvas {
-  filter: sepia(0.62) saturate(1.15) contrast(1.06) brightness(0.96);
+  filter: sepia(0.07) saturate(1.14) contrast(1.06) brightness(0.96);
 }
 body.memory #hud::before,
 body.memory #hud::after {
@@ -256,5 +256,5 @@ body.memory #hud::after { bottom: 0; }
 /* While somebody is being made to forget, the picture goes with it. */
 body.memory > main canvas,
 body.memory > canvas {
-  filter: sepia(0.62) saturate(1.15) contrast(1.06) brightness(calc(0.96 + 0.5 * var(--forget, 0) - 0.36 * var(--gloom, 0))) blur(calc(3px * var(--forget, 0)));
+  filter: sepia(0.07) saturate(1.14) contrast(1.06) brightness(calc(0.96 + 0.5 * var(--forget, 0) - 0.36 * var(--gloom, 0))) blur(calc(3px * var(--forget, 0)));
 }

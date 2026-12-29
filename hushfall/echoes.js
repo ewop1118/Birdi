@@ -13,7 +13,7 @@ const echoes=(()=>{
 
   const cart=new T.Group(), wheels=[], legs=[];
   cart.visible=false;extraGroups.push(cart);
-  let oldStreet, winter, walker, maker, beatAt=0, cartZ=-2, bellAt=0, ride=-1, spoke=0;
+  let winter, walker, maker, beatAt=0, cartZ=-2, bellAt=0, ride=-1, spoke=0;
   const soot=new T.Group();
   soot.visible=false;extraGroups.push(soot);
   function layer(from){
@@ -29,23 +29,6 @@ const echoes=(()=>{
   function build(){
     // Bake a separate historical layer with the shared city geometry builder.
     const from=positions.length;
-    box(0,-.11,0,24,.2,70,0x363b3e);
-    for(const s of [-1,1]){
-      for(let z=-27;z<29;z+=5){
-        const h=7+2*cos(z);
-        box(s*9,h/2,z,5,h,5,0x493b37);
-        box(s*9,h,z,5.4,.31,5,0x191d24);
-        box(s*6.42,1,z,.15,2,1.26,0x291f21);
-        for(let j=0;j<2;j++) for(const k of [-1,1])
-          box(s*6.4,3+j*2,z+k*1.3,.14,1.14,.71,sin(j+z*k)>.27?0xffbd67:0x122130);
-      }
-      for(let z=-20;z<24;z+=8) {
-        box(s*5.7,1.55,z,.1,3.1,.1,0x121720);
-        box(s*5.7,3.26,z,.32,.44,.32,0xffc175);
-        box(s*5.7,3.55,z,.51,.12,.51,0x1f2427);
-      }
-    }
-    oldStreet=layer(from);
     // The cholera winter: straw laid to quieten the wheels, a cart nobody looks
     // at, and a chalk cross on every door that has it inside.
     for(let i=0;i<46;i++) box(2.6*sin(i*7.1),.012,-24+i*1.05,.5+.4*sin(i),.012,.16,i%2?0x7d6c45:0x655739,i*1.3);
@@ -68,7 +51,13 @@ const echoes=(()=>{
       for(const e of [-1,1]){
         const hub=new T.Group();hub.position.set(s*.83,.49,e*.8);
         cart.add(hub);wheels.push(hub);
-        for(let j=0;j<6;j++)prop(hub,"block",0,0,0,.09,.95,.08,0x151418).rotation.x=j*PI/6;
+        for(let j=0;j<20;j++){
+          const f=j*PI/10;
+          prop(hub,"block",0,.448*cos(f),.448*sin(f),.145,.1,.155,0x17151a).rotation.x=f;
+          prop(hub,"block",s*.075,.425*cos(f),.425*sin(f),.026,.048,.14,0x986f4b).rotation.x=f;
+        }
+        for(let j=0;j<5;j++)prop(hub,"block",0,0,0,.062,.85,.044,0x724c32).rotation.x=j*PI/5;
+        prop(hub,"limb",0,0,0,.2,.26,.2,0xbc8b55).rotation.z=PI/2;
         legs.push(prop(cart,"limb",s*.21,.49,-2.52+e*.54,.13,.96,.15,0x493021));
       }
     }
@@ -145,14 +134,14 @@ const echoes=(()=>{
     showDay(tales[index()][0],tales[index()][3]);
   }
   function start(){
-    if(!oldStreet)build();
+    if(!winter)build();
     humanity.clear();
     city.visible=false;
     street.uniforms.mist.value=clothMaterial.uniforms.mist.value=.086;
-    oldStreet.visible=true;winter.visible=index()===0;
+    duskLight(0);
+    periods.enter(index(),layer);winter.visible=index()===0;
     human.root.visible=false;
     document.body.classList.add("memory");
-    duskLight(0);
     ride=-1;spoke=0;bellAt=3;
     if(index()>0) return witness.begin(index());
     p.model=walker.model;
@@ -174,10 +163,12 @@ const echoes=(()=>{
   function clearLayer(){
     document.body.classList.remove("memory");
     p.sitting=0;
-    if(!oldStreet)return;
+    if(!winter)return;
     witness.clear();
     soot.visible=false;ride=-1;p.jump=0;
-    oldStreet.visible=winter.visible=cart.visible=walker.model.root.visible=maker.model.root.visible=false;
+    periods.clear();
+    firstUse.reset();
+    winter.visible=cart.visible=walker.model.root.visible=maker.model.root.visible=false;
     street.uniforms.mist.value=clothMaterial.uniforms.mist.value=S.fog;
     if(human && p.model!==human && !human.root.visible){p.model=human;human.root.visible=true;}
   }
@@ -270,7 +261,7 @@ const echoes=(()=>{
     if(index()){tick.at=roomTime;return witness.tick(clamp(dt,0,.1))}
     const going=night1849(dt);
     tick.at=roomTime;
-    if(going) for(const w of wheels)w.rotation.x=-roomTime*6;
+    if(going) for(const w of wheels)w.rotation.x=cartZ/.49;
     for(let i=0;i<legs.length;i++)legs[i].rotation.x=going?.47*sin(roomTime*9+i*PI):0;
     if(going && roomTime>beatAt){
       beatAt=roomTime+.48;
@@ -310,6 +301,7 @@ const echoes=(()=>{
   }
   // Faces are seen in close-up, and the ride from in front, where he can't look.
   function view(){
+    periods.update();
     if(index()) return witness.view();
     p.model.root.visible=true;
     if(ride>=0){

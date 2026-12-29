@@ -245,7 +245,7 @@ const cityWatch = (() => {
     hide($("detective"),!approach());
   }
   document.getElementById("detective").onclick=meet;
-  return {failedNight,
+  return {exposedStart:o=>stations.some(a=>dist(a,o)<S.beamRange+1 && clear(a,o,.02,1.2)) || hideSpots.sewer.some(([x,z])=>hypot(x-o.x,z-o.z)<2),failedNight,
     get warning(){return active && recognition>0 ? "Rook watching · hide now · "+Math.ceil(3-recognition)+"s" : ""},
     startNight,clearAll,closeCase,clue,tick,meet,
     get snared(){return active && elapsed<caughtUntil},

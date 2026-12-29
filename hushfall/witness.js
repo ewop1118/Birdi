@@ -136,7 +136,9 @@ const witness = (() => {
       prop(g, "ball", 0, 0.78, 0, 0.26, 0.3, 0.26, 0x0a0910);
     }
   }
+  let practice=-1;
   function begin(i) {
+    practice=-1;
     build();
     wasLit ??= nearLamps.slice();
     set.visible = true;
@@ -196,7 +198,10 @@ const witness = (() => {
     sound.heart(1, 0);
     sound.tone(196, 392, 1.6, 0.09);
     sound.tone(294, 588, 1.9, 0.05, 0.12);
-    panel(s.learn.join(" and "), s.text + "\n\n" + s.how, [["I know how that’s done", next]]);
+    panel(s.learn.join(" and "), s.text + "\n\n" + s.how, [["Try "+s.learn[0], ()=>{
+      if(steps[at+1]?.mine)return next();
+      firstUse.start(s.learn[0],true);practice=0;
+    }]]);
   }
   function goals() {
     const s = steps[at];
@@ -205,11 +210,16 @@ const witness = (() => {
       if (s.say) talk(typeof s.say === "function" ? s.say() : s.say, next);
       else { s.act?.(); next(); }
     }, s.hint, s.y);
-    if (s?.mine && !running) return [[{ x: p.x, z: p.z, y: 2, r: Infinity, quiet: true, label: s.mine, action: s.mine, act() { running = true; t = 0; } }], s.hint];
+    if (s?.mine && !running) return [[{ x: p.x, z: p.z, y: 2, r: Infinity, quiet: true, label: s.mine, action: s.mine, act() { firstUse.start(steps[at-1].learn[0],true); running = true; t = 0; } }], s.hint];
     return [[], s?.hint || ""];
   }
   function tick(d) {
     dt = d;
+    if(practice>=0){
+      practice+=dt;
+      if(practice>=1.6){practice=-1;next()}
+      return;
+    }
     const s = steps[at];
     if (!s) return;
     for (const a of on) if (a.model !== p.model && !s.run) a.speed = 0;
@@ -227,6 +237,7 @@ const witness = (() => {
     if (t >= s.secs) next();
   }
   function view() {
+    if(practice>=0)return firstUse.closeup(practice);
     const s = steps[at];
     if (!s) return;
     const k = s.run ? t / s.secs : 1;
@@ -761,5 +772,5 @@ const witness = (() => {
   const puff = () => { sound.tone(420, 110, 0.22, 0.08); sound.tone(70, 44, 0.4, 0.12, 0.04); };
 
   const scenes = [lamplighter, ringer, gentleman, ward, clockmaker];
-  return { begin, clear, goals, tick, view, get busy() { return !!(steps[at]?.run); }, get step() { return steps[at]; } };
+  return { begin, clear, goals, tick, view, get busy() { return practice>=0 || !!(steps[at]?.run); }, get step() { return steps[at]; } };
 })();

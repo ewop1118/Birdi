@@ -285,7 +285,7 @@ check("predator",function(){
   for(const style of ["roof","crate","snake","ground"]){
    restart();
    let a=people[0];
-   const r=huntPerches[style==="crate"?8:6];
+   const r=style==="crate"?huntPerches.find(o=>o.x===-5&&o.z===-11):huntPerches[6];
    Object.assign(p,{x:r.x+1.7,z:r.z,dir:PI/2,yaw:PI/2});
    if(style==="roof"||style==="crate"){predator.climb();advance(40)}
    if(style==="snake"){Object.assign(p,S.spawn,{x:-.6});predator.toggle();advance(30);assert(predator.coiled,"coil")}
@@ -325,7 +325,7 @@ check("hide",function(){
    }
    if(!ok)throw Error("unreachable "+c.kind+" "+c.x+" "+c.z);
   }
-  assert.equal(count,48);assert.equal(count,hides.length);
+  assert.equal(count,52);assert.equal(count,hides.length);
 });
 
 check("win",function(){
@@ -669,4 +669,150 @@ check("Lost leads",function(){
   pick(0);pick(0);pick(1);
   assert.equal(saveData.memories,0);
   assert.equal(saveData.longNight.scene,13);
+});
+
+check("Replacement regulars",function(){
+ for(let job=0;job<5;job++){
+  saveData={ch:4,job};restart();
+  for(let n=0;n<5;n++){
+   for(const a of people)if(a.who)a.dead=true;
+   end("Home");$("play").onclick();
+   const seats=humanity.record().seats;
+   assert(seats.some(k=>k>=10));
+   assert.equal(new Set(seats.filter(k=>k!==null)).size,seats.filter(k=>k!==null).length);
+   const i=seats.findIndex(k=>k>=10), k=who(i);
+   assert(!town().missing.includes(locals[k].name));
+   assert(orderOf(i)&&cutOf(i)&&rideTalk(i));
+   serveTalk(i,()=>story.served[i]=true);
+   $("choices").children[0].onclick();$("choices").children[0].onclick();
+   assert(humanity.record().guests[k].trust>0);
+   story.ch=4;story.room="hunt";persist();launch(4,true);
+   assert(people.some(a=>a.who.name===locals[k].name));
+   assert(!people.some(a=>town().missing.includes(a.who.name)));
+  }
+ }
+});
+
+check("Shift conversations",function(){
+ saveData={ch:4};restart();end("Home");$("play").onclick();
+ for(const k of [0,1,2,3,10,11,12,13,14,15,16,17,18,19,20,21]){
+  let last="";
+  for(let j=0;j<12;j++){
+   const c=humanity.record(), i=k<4?k:0;
+   c.seats[i]=k;
+   c.rain=j%2===1;
+   story.job=j%5;
+   humanity.talk(i,()=>{});
+   const line=$("line").textContent;
+   assert(line&&line!==last);last=line;
+   $("choices").children[0].onclick();$("choices").children[0].onclick();
+   town().night++;
+  }
+  assert.equal(humanity.record().guests[k].visits,12);
+ }
+});
+
+check("Safe starts",function(){
+ saveData={ch:4,watch:{heat:90,leads:[],status:"active"}};
+ restart();
+ let last=null;
+ const seen=new Set();
+ for(let i=0;i<36;i++){
+   if(i%6===0)restart();else huntStart.choose();
+   assert(!blocked(p.x,p.z,.55)&&!cityWatch.exposedStart(p));
+   assert(people.every(a=>dist(a,p)>=8&&!sense(a).seen));
+   if(last)assert(dist(last,p)>=7);
+   seen.add(p.x+","+p.z);
+   last={x:p.x,z:p.z};
+ }
+ assert(seen.size>=2);
+});
+
+check("East quay",function(){
+ for(const [stage,count] of [[12,0],[16,1],[22,2],[29,3],[36,4]]){
+  saveData={ch:4,longNight:{scene:stage,flags:{},used:{}}};restart();
+  assert.equal(eastQuay.open,count);
+  for(let i=0;i<4;i++){
+    const to={x:65+i*12,z:10};
+    assert.equal(route(home,to).length>0,i<count,"route "+stage+" "+i);
+    if(i<count)assert.equal(blocked(to.x,to.z),false);
+  }
+ }
+ assert(lightAt({x:98.8,z:4})>.36);
+ for(let j=0;j<450;j++){
+  tick(1/30);
+  for(let i=0;i<people.length;i++)for(let k=0;k<i;k++)
+   assert(dist(people[i],people[k])>.62,"walkers "+i+","+k);
+ }
+ camera();ui();renderNight();
+});
+
+check("Doorways",function(){
+ saveData={ch:4,memories:6};restart();
+ assert(people.every(a=>a.trip.reason && a.trip.door));
+ const a=people[0],t=a.trip;
+ Object.assign(a,t.door);t.leave=0;journeys.update();
+ assert(people.includes(a)&&journeys.label(a).includes("soon"));
+ elapsed+=7;journeys.update();assert(!people.includes(a));
+ assert.equal(journeys.arrivals[0].who.name,a.who.name);
+ for(let i=0;i<12;i++){
+  let outside=people.filter(o=>!o.dead);
+  if(outside.length>6)outside[0].dead=true;
+  journeys.replenish(4);
+  assert(people.filter(o=>!o.dead).length>=6);
+ }
+});
+
+check("Follow home",function(){
+ saveData={ch:4};restart();
+ for(let i=0;i<3;i++){
+  const a=people[0];a.trip={door:exits[1],leave:0};
+  Object.assign(a,exits[1],{dir:-PI/2,alert:0,fear:0});
+  Object.assign(p,{x:a.x+1.6,z:a.z,crouch:true});
+  journeys.update(2);elapsed+=7;journeys.update(.1);
+  assert(refuge.enter());suspicion=40;
+  if(!i){refuge.key("KeyH");refuge.draw(4);assert(suspicion<40);refuge.key("KeyE")}
+  else if(i===1){refuge.draw(12);assert(suspicion>=65)}
+  else {refuge.key("KeyF");assert.equal(blood,26);assert(suspicion>=65)}
+  assert.equal(mode,"play");
+ }
+});
+
+check("Grey arrival",function(){
+ saveData={ch:5,memories:6};launch(5,true);
+ for(let i=0;i<185;i++){tick(1/30);if(i%15===0){camera();renderNight();assert(Number.isFinite(cam.position.y))}}
+ assert(!nave.opening && cathedral.phase===0);
+ cathedral.clearRoom();assert(city.visible);
+});
+
+check("First use effects",function(){
+ saveData={ch:4,memories:6};restart();
+ for(const name of ["Snake","Jaguar","Claws","Bound","Wall climb","Wings","Pulse","Slip","Bats","Calm","Forget","Blackout"]){
+  firstUse.start(name);
+  assert(firstUse.tip().startsWith(name));
+  elapsed+=.45;camera();renderNight();
+  elapsed+=4;firstUse.start(name);
+  assert(!firstUse.tip(),"only once in a hunt save");
+  assert(saveData.evolution.firstUse[name]);
+ }
+});
+
+check("Hunt starts across work",function(){
+ saveData={ch:4};restart();
+ for(let n=0;n<6;n++){
+  const before={x:p.x,z:p.z};
+  end("Home");$("play").onclick();
+  story.leftAt=town().night;humanity.finish();
+  assert(dist(before,p)>=7);
+ }
+});
+
+check("Street discovery",function(){
+ saveData={ch:4,memories:2,longNight:{scene:22,flags:{},used:{}}};
+ restart();Object.assign(p,storefronts.tailor.door,{crouch:true});longNight.explore();
+ assert(saveData.longNight.discovery.includes("Marlow"));
+ end("Home");$("play").onclick();story.served.fill(true);afterShift();
+ const pick=()=>$("choices").children[0].onclick();
+ pick();pick();pick();
+ assert.equal(story.room,"echo");assert.equal(echoes.count,2);
 });

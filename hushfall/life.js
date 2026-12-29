@@ -8,6 +8,7 @@ const streetLive = () => mode !== "create" && (mode !== "story" || !(indoors() |
 // ------------------------------------------------------------------ Traffic
 // Routes start and end inside the road tunnels.
 const lanes = [
+  {slot:2,pts:[[77,-29],[77,29]]},
   { slot: 0, pts: [[0, -30], [0, -4], [1, -1.2], [3.6, 0], [18.4, 0], [21, -1.2], [22, -4], [22, -30]] },
   { slot: 0, pts: [[22, -30], [22, 30]] },
   { slot: 0, pts: [[22, 30], [22, -30]] },
@@ -86,8 +87,10 @@ function vehicle(kind, paint) {
 const garage = [
     [vehicle("car", 0x7d3431), vehicle("taxi", 0xd9a32c), vehicle("van", 0x4d6a70)],
     [vehicle("bus", 0x8f2f2c), vehicle("car", 0x3d5a78), vehicle("car", 0xa9a18c)],
+    [vehicle("van",0x375967)],
   ],
   traffic = [
+    {car:null,wait:9,turn:0},
     { car: null, wait: 5, turn: 0 },
     { car: null, wait: 2, turn: 0 },
   ];
@@ -106,6 +109,7 @@ function headlight(a) {
 }
 function trafficStep(dt) {
   traffic.forEach((t, slot) => {
+    if(slot===2 && eastQuay.open<2)return;
     // The player's own cab has streets one and two to itself.
     if (cab && slot === 0) {
       if (t.car) t.car.g.visible = false;

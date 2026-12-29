@@ -106,7 +106,8 @@ function end(reason) {
     reason === "Home" ? "Work · Night " + town().night : "Try again",
   );
 }
-function restart() {
+function restart(preparingStory=false) {
+  firstUse.reset();
   cathedral.clearRoom();
   evolution.reset();
   predator.reset();
@@ -155,7 +156,9 @@ function restart() {
     reach: 0,
   });
   resetView();
+  eastQuay.sync();
   spawnPeople();
+  journeys.reset();
   humanity.shiftEffect();
   if(!saveData.ending && saveData.ch!==5 && !evolution.knows("Pulse")) hunger=Math.max(0,hunger-8);
   clearBlood();
@@ -169,7 +172,12 @@ function restart() {
   if(town().night===1) notice="Night 11 · Approach from behind in shadow. Pounce within 3.5 m.";
   if (saveData.watch?.heat>=20) notice=cityWatch.headline;
   msgUntil = 6;
+  if(preparingStory===true)return;
   if(saveData.ch===5 && !story) cathedral.begin();
+  else {
+    const startName=huntStart.choose();
+    if(town().night>1 && saveData.watch?.heat<20)notice+=" · "+startName;
+  }
 }
 function start() {
   $("evolve").hidden=true;
@@ -305,6 +313,8 @@ for (let type of ["touchstart", "touchend", "touchcancel"])
 }
 onkeydown = (e) => {
   if (e.repeat || e.target.tagName === "INPUT") return;
+  if(mode==="refuge"){e.preventDefault();return refuge.key(e.code)}
+  if(e.code==="KeyE" && refuge.enter())return;
   if (mode === "story") {
     if (e.code === "Escape") {
       storyPause();
@@ -368,7 +378,7 @@ function label(a) {
   show(a.tag, "top", (1 - v.y) * 50 + "%");
   show(a.tag, "text", (evolution.pulse ? "♥ " : "") + (isKnown(a) && dist(a, p) < 14 ? firstName(a.who.name) + " " : "") +
     { Calm: "◇", Uneasy: "?", Searching: "⌕", Fleeing: "!" }[a.state] +
-    (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : ""));
+    (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : "")+journeys.label(a));
   show(a.tag, "color", a.fear > 0 ? "#ff544e" : a.alert > 0.26 ? "#ffbe68" : "#f1f2dc");
 }
 // Write to the page only when a value changes. Phones pay for every write.
@@ -492,19 +502,23 @@ function ui() {
       ? "Break sight · " +
         Math.ceil((exposure * 100) / S.catchTime) +
         "% caught"
-      : elapsed < msgUntil
+      : firstUse.tip() || (elapsed < msgUntil
         ? notice
         : hunter
           ? hunter.scanning
             ? "Hunter searching"
             : "Hunter approaching"
-          : ""));
+          : "")));
   people.forEach(label);
   speechUI();
   predator.ui(ready);
   hide($("powers"),!(evolution.level(1)||evolution.level(2)||evolution.level(0)>=4));
   if(cathedral.active)cathedral.ui();
   empire.ui();
+  if(refuge.door()){
+    show($("action"),"text","Enter");
+    show($("hintText"),"text","Slip inside · E");
+  }
 }
 function tick(dt) {
   dt = predator.freeze(dt);
@@ -518,8 +532,9 @@ function tick(dt) {
   evolution.update();
   for (let a of people) {
     if (a !== leap?.a) pedestrian(a, dt);
-    pose(a, dt);
   }
+  makeSpace();
+  for(const a of people)if(dist(a,p)<46)pose(a,dt);
   townTick(dt);
   longNight.explore();
   humanity.support();
@@ -536,13 +551,8 @@ function tick(dt) {
   heartbeat(dt);
   if (!predator.high && blood >= S.goal && !victim && !leap && dist(p, home) < S.home)
     end("Home");
-  if (blood < S.goal) arrivals(dt);
-  if (
-    blood < S.goal &&
-    strangers >= coats.length &&
-    people.every((a) => a.dead || a.gone)
-  )
-    end("Starved");
+  journeys.update(dt);
+  if(blood<S.goal)journeys.replenish(dt);
 }
 // Project the actual doorway separately from the pathfinding arrow.
 const door = document.createElement("span");
@@ -560,7 +570,8 @@ function homeMarker() {
 function frame(now) {
   let dt = Math.min(0.5, (now - previous) / 1000);
   previous = now;
-  if (mode === "create") creatorFrame(dt);
+  if(mode==="refuge")refuge.draw(dt);
+  else if (mode === "create") creatorFrame(dt);
   else if (mode === "story") storyFrame(dt);
   else if (mode === "play") {
     while (dt > 0 && mode === "play") {

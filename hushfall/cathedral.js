@@ -35,7 +35,7 @@ const cathedral=(()=>{
       box(side*7,5,5,.4,10,30,0x253339);
       for(let z=-9;z<19;z+=4){
         box(side*5.35,4,z,.65,8,.65,0x515164);
-        for(let j=0;j<7;j++)box(side*(5.1-j*.8),7+j*.47,z,.89,.65,.58,0x63566a);
+
         for(let j=0;j<3;j++)box(side*6.68,4,z+1+j*.6,.16,4+j%2,.52,j%2?0xc96154:0x50558b);
         box(side*4.8,1.65,z,.24,.3,.3,0xbe8158);
         prop(flames,"ball",side*4.8,1.95,z,.19,.45,.19,0xffb34a);
@@ -64,7 +64,7 @@ const cathedral=(()=>{
       box(s*7,6,-18,.44,12,17,0x22333d);
       for(let z=-24;z< -10;z+=3){
         box(s*6.78,4,z,.52,8,.54,0x49505b);
-        for(let i=0;i<9;i++)box(s*(6.46-i*.73),7+i*.47,z,.81,.63,.44,0x4e5361);
+
         for(let j=-2;j<=2;j++)box(s*6.71,4,z+1.45+j*.37,.12,5-Math.abs(j)*.61,.3,j%2?0x634871:0x396077);
       }
       for(let j=0;j<19;j++){
@@ -81,15 +81,18 @@ const cathedral=(()=>{
     for(let j=0;j<10;j++)box(-4.11,.38+j*.39,loft.z,.11,.09,.88,0xc49658);
     for(let j=0;j<6;j++)box(0,6-j*.26,-21,1.02+j*.19,.28,1.02+j*.19,0x99734e);
     for(let j=0;j<12;j++)box(sin(j*PI/6),.06,-20+cos(j*PI/6),.22,.04,.22,0x87edcb);
+    nave.build(flames);
     const geo=new T.BufferGeometry();
     for(const [key,src] of [["position",positions],["normal",normals],["color",colors]]){
       geo.setAttribute(key,new T.Float32BufferAttribute(src.slice(from),3));src.length=from;
     }
     hall=new T.Mesh(geo,street);scene.add(hall);
-    maker={x:-1,z:-21,dir:PI,speed:0,model:person(0x401831,false,3)};
+    maker={x:-1,z:-21,dir:PI,speed:0,model:person(0x401831,false,{...defaultLook,...guestLooks[GREY]})};
     prop(maker.model.spine,"hips",0,-.22,.14,.72,1.13,.43,0x371426);
     for(let i=-2;i<=2;i++)prop(maker.model.head,"block",i*.054,.342,0,.032,.16-.02*Math.abs(i),.033,0xe4b06a);
     lampFan(maker);
+    // Keep the gaze cone, remove the patrol lamp from her chest.
+    for(const child of maker.model.root.children)if(child.isSprite)child.visible=false;
     ally={x:2,z:7,dir:0,speed:0,model:person(0xd38e56,false,1)};
     ghost={x:-2,z:16,dir:0,speed:0,model:person(0x709998,false,2)};
     extraGroups.push(ally.model.root,ghost.model.root);
@@ -97,6 +100,7 @@ const cathedral=(()=>{
   }
   function clearRoom(){
     if(!active)return;
+    nave.clear();
     walls.splice(0,walls.length,...streetWalls);
     for(const [a,hidden] of crowd)a.hidden=hidden;
     ally.model.root.visible=ghost.model.root.visible=flames.visible=flock.visible=false;
@@ -126,7 +130,7 @@ const cathedral=(()=>{
     Object.assign(p,{x:0,z:13,yaw:0,dir:0});
     maker.fan.visible=maker.beam.visible=true;
     maker.x=-1;maker.z=-21;
-    notify("Sabine · You brought me my voice.");
+    nave.enter();nextCall=13;notify("The doors close behind me.");
   }
   function offer(){
     if((echoes.count<echoes.total && story.recalled!==3) || story.ending || story.invitation===town().night || story.lastMemory===town().night)return false;
@@ -141,6 +145,7 @@ const cathedral=(()=>{
   }
   function tick(dt){
     if(ending>=0) return curtain(dt);
+    if(nave.animate(dt,flames,flock,maker,elapsed<blind,deadName))return;
     stageTime+=dt;
     if(hunger>=100 || elapsed>=S.night) {restart();return}
     player(dt);evolution.update();
@@ -163,6 +168,7 @@ const cathedral=(()=>{
     flock.visible=elapsed<swarmTime && elapsed>=calm;
     if(flock.visible)for(let j=0;j<flock.children.length;j++){
       const m=flock.children[j], f=elapsed*4+j*2.4;
+      m.scale.x=.37;
       m.position.set(p.x+1.4*sin(f),1+.68*sin(j+elapsed*5),p.z+1.4*cos(f));
       m.rotation.set(0,f,.75*sin(f*5));
     }
@@ -310,6 +316,10 @@ const cathedral=(()=>{
     show($("bearing"),"transform","rotate("+delta(angle(p,dest),p.yaw)+"rad)");
     show($("action"),"text",phase===5 && predator.high && dist(p,loft)<3?"Drop":p.crouch?"Stand":"Crouch");
     hide($("powers"),ending>=0);
+    if(nave.opening){
+      show($("hintText"),"text","Move to skip");
+      show($("bearing"),"display","none");
+    }
     hide($("drag"),true);
     for(const a of people)hide(a.tag,true);
   }

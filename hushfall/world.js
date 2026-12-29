@@ -155,7 +155,7 @@ function building(x, z, w, d, h, awake = 1) {
 }
 for (let x of [-11, 59])
   for (let z = -20; z <= 20; z += 10)
-    building(x, z, 8, 10, 14 + Math.floor(random() * 5) * 4);
+    if(x!==59 || Math.abs(z)!==10) building(x, z, 8, 10, 14 + Math.floor(random() * 5) * 4);
 for (let z of [-30, 30])
   for (let x = -10; x <= 60; x += 7) {
     if (z > 0 && (x === -3 || x === 4)) continue;
@@ -358,6 +358,7 @@ for (let [x, z] of [
   [53, -2],
   [43, 12],
   [35, 23.4],
+  [64, 2],[75, -7],[90, 8],[100, 6],
 ]) {
   wall(x, z, 1.8, 1.8, 1.7);
   addHide("crate", x, z);
@@ -416,12 +417,17 @@ for (const side of [-1, 1])
     box(x - 0.28 * side, 2.7, z, 0.13, 0.08, 1.55, 0x92815f);
   }
 furnishCity();
+eastQuay.build();
 // Split the town into tiles so the camera only pays for what it can see.
-const tiles = new Map();
+const tiles = new Map(), fineTiles=[];
 for (let i = 0; i < positions.length; i += 9) {
   const x = (positions[i] + positions[i + 3] + positions[i + 6]) / 3,
     z = (positions[i + 2] + positions[i + 5] + positions[i + 8]) / 3,
-    key = Math.floor((x + 40) / 19) + "," + Math.floor((z + 50) / 20);
+    // Keep the skyline, large surfaces and glowing windows at full range.
+    fine = colors[i]<.68 && Math.max(...[0,1,2].map(j=>Math.max(
+      Math.abs(positions[i+j]-positions[i+3+j]),Math.abs(positions[i+j]-positions[i+6+j]),
+      Math.abs(positions[i+3+j]-positions[i+6+j]))))<2.8,
+    key = (fine?"trim":"shell")+Math.floor(x/12)+","+Math.floor(z/12);
   if (!tiles.has(key)) tiles.set(key, []);
   tiles.get(key).push(i);
 }
@@ -512,7 +518,7 @@ vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
 });
-for (const list of tiles.values()) {
+for (const [key,list] of tiles) {
   const g = new T.BufferGeometry();
   for (const [name, source] of [["position", positions], ["color", colors], ["normal", normals]]) {
     const out = new Float32Array(list.length * 9);
@@ -521,7 +527,11 @@ for (const list of tiles.values()) {
     });
     g.setAttribute(name, new T.BufferAttribute(out, 3));
   }
-  scene.add(new T.Mesh(g, street));
+  const tile=new T.Mesh(g,street);
+  tile.matrixAutoUpdate=false;
+  g.computeBoundingBox();
+  if(key.startsWith("trim"))fineTiles.push(tile);
+  scene.add(tile);
 }
 const city=new T.Group()
 city.add(...scene.children.slice());scene.add(city)
@@ -1055,7 +1065,12 @@ function addPart(o) {
   if (!isRim) batch.setColorAt(batch.count, o.material.color);
   batch.count++;
 }
+const viewVolume=new T.Frustum(), viewMatrix=new T.Matrix4(), actorBounds=new T.Sphere();
 function renderNight() {
+  firstUse.draw();
+  cam.updateMatrixWorld();
+  viewVolume.setFromProjectionMatrix(viewMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+  if(city.visible)for(const tile of fineTiles)tile.visible=tile.geometry.boundingBox.distanceToPoint(cam.position)<26;
   if (city.visible) {
     chooseLamps();
     lightField.keep();
@@ -1067,6 +1082,12 @@ function renderNight() {
   for (let k in batches) batches[k].cloth.count = batches[k].rim.count = 0;
   for (let a of castOverride || [p, ...people, hunter]) {
     if (!a || !a.model.root.visible) continue;
+    if(!castOverride && a!==p){
+      actorBounds.center.copy(a.model.root.position);
+      actorBounds.center.y+=1;
+      actorBounds.radius=2.1;
+      if(!viewVolume.intersectsSphere(actorBounds) || dist(a,p)>45)continue;
+    }
     a.model.root.updateMatrixWorld(true);
     a.model.body.traverse(addPart);
   }
@@ -1079,8 +1100,12 @@ function renderNight() {
     const { cloth, rim } = batches[k];
     cloth.visible = cloth.count > 0;
     rim.visible = rim.count > 0;
-    cloth.instanceMatrix.needsUpdate = cloth.instanceColor.needsUpdate = true;
-    rim.instanceMatrix.needsUpdate = true;
+    if(cloth.count){
+      cloth.instanceMatrix.clearUpdateRanges();cloth.instanceMatrix.addUpdateRange(0,cloth.count*16);
+      cloth.instanceColor.clearUpdateRanges();cloth.instanceColor.addUpdateRange(0,cloth.count*3);
+      cloth.instanceMatrix.needsUpdate=cloth.instanceColor.needsUpdate=true;
+    }
+    if(rim.count)rim.instanceMatrix.needsUpdate=true;
   }
   clothMaterial.uniforms.inside.value =
     creating || (typeof indoors === "function" && indoors())

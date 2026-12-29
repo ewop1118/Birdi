@@ -3,7 +3,7 @@ let nodes = [];
 function addNode(x, z) {
   if (!blocked(x, z, 0.42)) nodes.push({ x, z });
 }
-for (let x = -6; x <= 54; x += 2)
+for (let x = -6; x <= 104; x += 2)
   for (let z = -24; z <= 40; z += 2)
     if (z <= 24 || x === 0 || x === 2) addNode(x, z);
 // The alleys are narrower than the grid, so give them their own centre lines.
@@ -15,7 +15,7 @@ for (const z of [-16, -3, 10]) for (let x = 28.4; x < 35; x += 1.6) addNode(x, z
 for (const z of [-9, 5, 17]) for (let x = 35.8; x < 42; x += 1.6) addNode(x, z);
 for (let n of nodes)
   n.links = nodes.filter(
-    (o) => n !== o && Math.abs(n.x - o.x) < 5 && dist(n, o) < 5 && clear(n, o, 0.36),
+    (o) => n !== o && Math.abs(n.x - o.x) < 5 && Math.abs(n.z-o.z)<5 && dist(n, o) < 5 && clear(n, o, 0.36),
   );
 function route(a, b) {
   if (clear(a, b, 0.32)) return [b];
@@ -58,7 +58,7 @@ function route(a, b) {
   return [];
 }
 // People with somewhere to be keep to the pavement and cross when they must.
-const roadway = (x, z) => (Math.abs(x) < 3.5 && z < 25) || Math.abs(x - 22) < 3.4 || Math.abs(x - 48) < 3.4 || (Math.abs(z) < 2.6 && x > -4 && x < 25);
+const roadway = (x, z) => Math.abs(x-77)<2 || (Math.abs(x) < 3.5 && z < 25) || Math.abs(x - 22) < 3.4 || Math.abs(x - 48) < 3.4 || (Math.abs(z) < 2.6 && x > -4 && x < 25);
 function pavement(a, b) {
   const near = nodes.filter((n) => dist(a, n) < 5 && clear(a, n, 0.32));
   if (dist(a, b) < 5 && clear(a, b, 0.32)) return [b];
@@ -150,32 +150,12 @@ function spawnPeople() {
     ),
   );
   settleTown();
+  eastQuay.spread();
 }
 // Late walkers keep the block alive, so sparing everyone can still be a win.
 let arrivalTimer = 0,
   strangers = 0;
 const coats = [0x4a5a3c, 0x6b3a35, 0x3c4668, 0x70573a, 0x545059];
-function arrivals(dt) {
-  if (strangers >= coats.length) return;
-  const around = people.filter((a) => !a.dead && !a.spared).length;
-  arrivalTimer = around < 2 ? arrivalTimer + dt : 0;
-  if (arrivalTimer < 7) return;
-  const door = exits
-    .filter((e) => dist(e, p) > 14 && !clear(e, p, 0.02))
-    .sort((a, b) => dist(a, p) - dist(b, p))[0];
-  if (!door) return;
-  arrivalTimer = 0;
-  const k = strangers++,
-    style = strangerLook(k + 11 + killed * 5),
-    [, pace, path] = routes[(k * 3 + 1) % routes.length];
-  const a = makePerson(coats[k], pace, path, people.length, style);
-  a.x = door.x;
-  a.z = door.z;
-  a.next = 0;
-  a.who = passerby(k + 5 + town().night);
-  people.push(a);
-  notify("Someone is out late");
-}
 function makePerson(color, pace, path, i, style) {
     let points = path.map(([x, z]) => {
         // Street furniture moves. Stand beside it, not in it.
@@ -189,7 +169,7 @@ function makePerson(color, pace, path, i, style) {
         points,
         next: 1,
         pace,
-        model: person(color, false, style),
+        style, model: person(color, false, style),
         alert: 0,
         fear: 0,
         safe: 0,
@@ -227,7 +207,7 @@ function leaveBlock(a, dt) {
     a.state = "Leaving";
     // Choose once. Prefer a first step away from the player, then the shortest exit.
     let best = Infinity;
-    for (let exit of exits) {
+    for (let exit of exits.filter(eastQuay.accessible).sort((u,v)=>dist(a,u)-dist(a,v)).slice(0,6)) {
       let path = route(a, exit);
       if (!path.length) continue;
       let first = path.find((n) => dist(a, n) > 0.4) || exit;
@@ -401,5 +381,30 @@ function pedestrian(a, dt) {
   if (a.device.visible) {
     a.device.material.color.setHex(a.smoke ? 0xff8a3c : 0x9bd2ef);
     a.device.scale.set(...(a.smoke ? [0.035, 0.05, 0.035] : [0.105, 0.17, 0.04]));
+  }
+}
+
+// Resolve pairs after everyone moves, before posing. If a wall takes up one
+// walker's share, the other yields the full distance.
+function makeSpace(){
+  for(let pass=0;pass<4;pass++){
+    let changed=false;
+    for(let i=0;i<people.length;i++){
+      const a=people[i];
+      if(a.dead||a.gone||a.hidden||a.spared)continue;
+      for(let j=0;j<i;j++){
+        const b=people[j];
+        if(b.dead||b.gone||b.hidden||b.spared||Math.abs(b.x-a.x)>1||Math.abs(b.z-a.z)>1)continue;
+        const d=dist(a,b), gap=(a.mate===b||b.mate===a) ? .73 : .87;
+        if(d>=gap-.001)continue;
+        const x=d?(a.x-b.x)/d:1,z=d?(a.z-b.z)/d:0;
+        const free=o=>o!==victim&&o!==leap?.a&&!o.sitting;
+        if(free(a))move(a,x*(gap-d)*.5,z*(gap-d)*.5);
+        if(free(b)){const r=Math.max(0,gap-dist(a,b));move(b,-x*r,-z*r)}
+        if(free(a)){const r=Math.max(0,gap-dist(a,b));move(a,x*r,z*r)}
+        changed=true;
+      }
+    }
+    if(!changed)break;
   }
 }

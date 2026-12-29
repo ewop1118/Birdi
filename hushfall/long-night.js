@@ -41,6 +41,7 @@ const longNight = (() => {
   };
   function used(name) {
     if(!cathedral.active && saveData.longNight) state().used[name]=true;
+    firstUse.start(name);
   }
   function card(n) {
     const f=state().flags, missing=town().missing;
@@ -65,10 +66,12 @@ const longNight = (() => {
     const s=saveData.longNight;
     if(!s || s.lead || s.step || s.scene>=48 || !p.crouch) return;
     const i=echoes.count;
-    if(i===1 && nearLamps.some(l=>hypot(l.x-p.x,l.y-p.z)<1.8)){
-      s.lead=true;
-      notify("T. Ashby · A name cut into the lamp post");
-    }
+    const found=i===1 && nearLamps.some(l=>hypot(l.x-p.x,l.y-p.z)<1.8) ? "T. Ashby · A name cut into the lamp post" :
+      i===2 && dist(p,storefronts.tailor.door)<2 ? "A. Marlow · A black ribbon under the sill" :
+      i===3 && p.x>86 && p.x<92 && Math.abs(p.z)<6 ? "Alhambra · The playbill caught on a stall" :
+      i===4 && p.x>98 && Math.abs(p.z-11)<3 ? "Sister Okoye · A ward tag on the lock" :
+      i===5 && dist(p,home)<2 ? "E. Lind · A watch in the letterbox" : "";
+    if(found){s.lead=true;s.discovery=found;notify(found);keepTown()}
   }
   function offer() {
     if(story.ending || story.recalled===3 || story.lastMemory===town().night || story.leftAt===town().night) return false;
@@ -76,6 +79,19 @@ const longNight = (() => {
     if(n>=50) return false;
     const finish=()=>{story.leftAt=town().night;humanity.finish()};
     const advance=()=>{s.scene++;finish()};
+    if(s.afterDiscovery && s.step){
+      const lines=[
+        "", "I hear the upstairs family laying the table. One heartbeat is missing. The little chair is folded away.",
+        "There’s a dusty handprint on my roof. The fingers are as long as mine when I climb.",
+        "A stagehand swears he saw me in two doorways at once. He’s put my name on the guest list.",
+        "The lock keeper has saved every number from the flowers. We match them to the ward book.",
+        "The kitchen light has gone. When I unscrew the bulb, there’s a feather sealed inside the glass."
+      ];
+      panel("An evening of my own",lines[i],[
+        ["Write it down",()=>{s.flags["note"+i]=true;delete s.afterDiscovery;finish()}],
+        ["Leave it alone",()=>{delete s.afterDiscovery;finish()}]]);
+      return true;
+    }
     if(lessons[n]) {
       const name=lessons[n];
       const resume=()=>echoes.resume(s.step);
@@ -104,7 +120,12 @@ const longNight = (() => {
       const source=townsfolk.findIndex(a=>a.name===echoes.source);
       const ally=humanity.record().relations[echoes.source]==="ally" && !town().missing.includes(echoes.source);
       const close=source>=0 && story.trust?.[source]>=5 && !town().missing.includes(echoes.source);
-      if(n===starts[i]-1 && street[n]) {
+      // A lead found on the street lets the player investigate immediately.
+      // Keep the very first memory and the finale anchored.
+      if(n===starts[i]-1 && i>0 && s.discovery){
+        panel("A thread in the lining",s.discovery+". The metal has started to warm against my ribs.",[
+          ["Follow the lead",()=>{s.afterDiscovery=true;echoes.offer()}],["Keep tonight for myself",()=>{delete s.discovery;delete s.afterDiscovery;offer()}]]);
+      } else if(n===starts[i]-1 && street[n]) {
         const [who,line,ask,answer,flag,skip,other]=card(n);
         panel(who,line,[[ask,()=>{
           s.flags[flag]=true;
@@ -148,6 +169,7 @@ const longNight = (() => {
     s.scene=ends[i]+1;
     delete s.step;
     delete s.lead;
+    delete s.discovery;
   }
   return {offer,explore,used,pause,complete,state};
 })();

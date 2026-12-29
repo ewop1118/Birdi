@@ -145,14 +145,23 @@ function settleTown() {
       a.wary = true;
     }
   });
+  const waiting=regulars.walkers(), reserved=new Set(townsfolk.map(o=>o.name));
+  function visitor(seed){
+    let who=waiting.shift()||passerby(seed);
+    let next=4000+seed;
+    while(reserved.has(who.name)||t.missing.includes(who.name))who=regulars.get(next++);
+    reserved.add(who.name);
+    return who;
+  }
   // Someone new has taken over the route of anyone missing.
   people.forEach((a, i) => {
     if (!t.missing.includes(a.who.name) && !empire.turned(a.who.name)) return;
     removeActor(a);
     a.tag.remove();
     const [, pace, path] = routes[i],
-      n = makePerson(0, pace, path, 100 + i, strangerLook(i + t.night * 9));
-    n.who = passerby(i + t.night);
+      guest=visitor(i+t.night), n = makePerson(0, pace, path, 100 + i, guest?.look || strangerLook(i + t.night * 9));
+    n.who = guest;
+    n.memory=n.wary=t.spared.includes(n.who.name);
     people[i] = n;
   });
   // Friends of the missing go looking.
@@ -167,8 +176,9 @@ function settleTown() {
     walk_ = [[52.8, 11], [52.8, -3], [43.6, -3], [43.6, 19]];
   if (night % 3 === 2) walk_.push(...walk_.splice(0, 2));
   const add = (k, pace, path) => {
-    const a = makePerson(0, pace, path, 90 + k, strangerLook(k * 7 + night * 5 + 3));
-    a.who = passerby(k * 3 + night + 2);
+    const guest=visitor(k*3+night+2), a = makePerson(0, pace, path, 90 + k, guest?.look || strangerLook(k * 7 + night * 5 + 3));
+    a.who = guest;
+    a.memory=a.wary=t.spared.includes(a.who.name);
     people.push(a);
     return a;
   };
@@ -197,7 +207,13 @@ function settleTown() {
 function passerby(n) {
   const t = town(),
     pool = passersby.filter(([name]) => !t.missing.includes(name)),
-    [name, job, worry] = pool[n % pool.length] || passersby[0];
+    chosen=pool[n % pool.length];
+  if(!chosen){
+    let id=10000+n;
+    while(t.missing.includes(regulars.get(id).name))id++;
+    return regulars.get(id);
+  }
+  const [name,job,worry]=chosen;
   return { name, job, worry, age: 20 + ((n * 13) % 45), acts: ["phone", "look", "smoke"] };
 }
 const atEase = (a) =>
@@ -268,7 +284,7 @@ function townTick(dt) {
   if (!chat && (chatPause -= dt) <= 0) {
     chatPause = 3;
     let best = 15;
-    const calm = people.filter((a) => atEase(a) && !(a.sit > 0) && dist(a, p) > 7);
+    const calm = people.filter((a) => atEase(a) && !a.trip?.last && !(a.sit > 0) && dist(a, p) > 7);
     let pair = null;
     for (const a of calm)
       for (const b of calm) {

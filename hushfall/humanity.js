@@ -1,18 +1,6 @@
 // The ledger remembers deeds separately from what a witness still recalls.
 const humanity = (() => {
-  const absent = i => town().missing.includes(townsfolk[i].name);
-  const lines = [
-    "The candle went out when you leaned in. I never felt you breathe.",
-    "Your photograph came off the press all wrong. Your eyes caught the flash like a cat’s.",
-    "You snagged my sleeve. Let me see those nails, dear.",
-    "I used to hear your pulse when you leaned on the piano. Tonight I hear the pipes."
-  ];
-  const favors = [
-    "I’ll leave the side gate open. Come before the bells.",
-    "I can lose one photograph before the morning edition.",
-    "Give me that coat. We’ll turn the cuffs inside out.",
-    "I’ll play loud enough to cover your footsteps."
-  ];
+  const absent = i => saveData.conscience?.seats ? saveData.conscience.seats[i]===null : town().missing.includes(townsfolk[i].name);
   function record() {
     return saveData.conscience ??= {score:75,relations:{},history:[],services:[],strain:0};
   }
@@ -28,12 +16,14 @@ const humanity = (() => {
   function morningReport() {
     const c=record();
     for (const a of people) if (a.who && (a.dead || a.spared)) deed(a.who.name,!!a.dead);
+    c.rain=sin(elapsed*.098)>.35;
     c.due=true;
     c.strain=0;
     return "<p>Humanity "+c.score+" / 100 · Next shift at "+jobs[jobIndex()].name+"</p>";
   }
   function begin(retry=false) {
     const c=record();
+    regulars.assign();
     c.due=false;
     if (retry) c.strain=0;
     Object.assign(saveData,{
@@ -44,33 +34,9 @@ const humanity = (() => {
     });
     launch(4.5,true);
     const missing=locals.slice(0,4).filter((_,i)=>absent(i)).map(o=>o.name);
-    say(missing.length?"No orders tonight from "+missing.join(", ")+". Their doors are locked.":"Four familiar hearts. Keep my hands steady.",5);
+    say(missing.length?"No orders tonight from "+missing.join(", ")+". Their doors are locked.":"The door goes again. Keep my hands steady.",5);
   }
-  function talk(i,done) {
-    const c=record(), name=townsfolk[i].name, old=c.relations[name];
-    const difficulty=Math.min(8,town().night+evolution.level(0)+evolution.level(1)+evolution.level(2));
-    const bond=(story.trust[i]||0)+(story.close?.[i]||0);
-    const wary=old==="victim" && town().spared.includes(name);
-    function answer(relation,reply,cost) {
-      c.strain+=cost;
-      c.relations[name]=relation;
-      panel(locals[i].name,reply,[["Finish the order",done]]);
-    }
-    panel(locals[i].name,wary?"I remember your mouth on my neck. Give me a reason to stay.":lines[i],[
-      ["Tell the truth",()=>{
-        const friend=old==="ally" || (!wary && bond+c.score/25>=difficulty*.55 && old!=="enemy");
-        answer(friend?"ally":"enemy",friend?favors[i]:"I’m writing this down. Someone has to believe me.",friend?0:4);
-      }],
-      ["Hide the change · +"+difficulty+" hunger",()=>{
-        story.trust[i]=Math.min(6,(story.trust[i]||0)+1);
-        answer(old==="enemy"?"enemy":"guarded","All right. I’ll wait until you’re ready.",difficulty);
-      }],
-      ["Threaten them",()=>{
-        c.score=Math.max(0,c.score-4);
-        answer("enemy","If I don’t get home, someone knows where to look.",0);
-      }]
-    ]);
-  }
+  const talk=shiftTalk.talk;
   const vigil=new T.Group(), flames=[];
   extraGroups.push(vigil);
   vigil.visible=false;
@@ -140,7 +106,7 @@ const humanity = (() => {
     return g;
   });
   function locks() {
-    doors.forEach((g,i)=>g.visible=absent(i));
+    doors.forEach((g,i)=>g.visible=town().missing.includes(townsfolk[i].name) && !(story?.ch===4.5 && story.room==="shift" && !absent(i)));
   }
   function support() {
     for(const a of people) {
