@@ -253,3 +253,8 @@ body.memory #hud::after { bottom: 0; }
 #detective {
   top: calc(var(--bar) + 18px + clamp(84px, 23vh, 124px));
 }
+/* While somebody is being made to forget, the picture goes with it. */
+body.memory > main canvas,
+body.memory > canvas {
+  filter: sepia(0.62) saturate(1.15) contrast(1.06) brightness(calc(0.96 + 0.5 * var(--forget, 0) - 0.36 * var(--gloom, 0))) blur(calc(3px * var(--forget, 0)));
+}

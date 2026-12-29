@@ -226,7 +226,7 @@ function press() {
       d = Math.max(0, t.d - 0.62);
     if (evolution.level(0)>=2 && t.d>(predator.high?6:predator.snake?(predator.coiled?4:1.65):running()?S.runningPounce:S.pounce)) {
       if (hunger>=96) return notify("Too hungry to bound");
-      hunger+=4;
+      hunger+=evolution.practised("Bound")?2:4;
     }
     incidentFor(a).strike = true;
     p.dir = f;

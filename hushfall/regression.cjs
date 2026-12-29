@@ -265,7 +265,7 @@ check("first hunger",function(){
 check("predator",function(){
   function assert(ok,label){if(!ok)throw Error(label)}
   function advance(n){for(let i=0;i<n;i++){elapsed+=1/30;player(1/30);camera()}}
-  restart();
+  evolution.learn("Snake");evolution.learn("Jaguar");restart();
   let count=0;
   for(const r of huntPerches){
    let found=false;
@@ -358,13 +358,18 @@ check("powers",function(){
   function power(n){let h=hunger;evolution.list();pick(n);test(mode==="play"&&hunger>h,n);console.log(n,hunger-h)}
   function runTicks(n){for(let k=0;k<n;k++) tick(1/30);ui();camera();renderNight()}
   restart();blood=150;end("Home");test(evolution.bank().blood===150,"bank");evolution.bank().blood+=1000;
+  // No amount of blood teaches anything, and nothing works before it's seen.
   evolution.screen();
-  for(const [path,count] of [["Body",4],["Shadow",3],["Mind",3]]){
-   pick(path);
-   for(let j=0;j<count;j++)pick("Learn");
-   pick("Back")
+  for(const path of ["Movement","Body","Shadow","Mind"]){
+   pick(path);test($("choices").children.length===1,"nothing to buy in "+path);pick("Back");
   }
   pick("Back");
+  restart();predator.toggle();test(!predator.snake,"no snake yet");
+  ui();test($("form").hidden&&$("climb").hidden&&$("powers").hidden,"no buttons yet");
+  {const r=huntPerches.find(r=>!blocked(r.x+r.side*1.3,r.z));Object.assign(p,{x:r.x+r.side*1.3,z:r.z});predator.climb();runTicks(40);test(!predator.high,"no climbing yet");}
+  for(const n of ["Forget","Wings","Blackout"])evolution.learn(n);
+  const saved=evolution.bank().blood;
+  evolution.screen();pick("Mind");pick("Practise Pulse");test(evolution.practised("Pulse")&&evolution.bank().blood===saved-40,"practice");pick("Back");pick("Back");
   restart();runTicks(2);test(p.model.growth.length===6,"growth");
   power("Pulse");test(evolution.pulse,"pulse");
   power("Slip");power("Bats");runTicks(10);test(!p.model.root.visible,"bats");
@@ -373,6 +378,7 @@ check("powers",function(){
   let a=people[0];Object.assign(a,{x:2,z:7,fear:3,memory:true});power("Calm");power("Forget");
   test(!a.fear&&!a.memory,"memory");
   restart();test(lamps.every(o=>o.x!==9000),"reset");
+  evolution.learn("Jaguar");
   Object.assign(p,{x:-6.4,z:12});predator.climb();runTicks(40);test(p.jump===4,"scale");predator.climb();runTicks(20);
   let glides=0;
   for(let i=0;i<7;i++){
@@ -425,16 +431,13 @@ check("watch",function(){
 });
 
 check("echo",function(){
-  function pick(){ $("choices").children[0].onclick() }
+  const pick=(i=0)=>$("choices").children[i].onclick();
   for(const look of [false,true]){
   saveData={};restart();
-  for(let i=0;i<3;i++){
-   if(i!==1)echoes.taste(people[i===0?1:3]);
-   end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
-   if(storyLocked())pick();
-   if(story.room!=="echo")throw Error("memory");
-   if(i===0){
-    // Reload halfway: the memory carries on from the same place.
+    echoes.taste(people[0]);assert(!story);
+    echoes.taste(people[1]);
+    end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
+    assert(storyLocked());pick();assert.equal(story.room,"echo");
     let rode=0,loaded=false;
     for(let j=0;j<9000&&story?.room==="echo";j++){
      if(story.echoStep===2&&!loaded){loaded=true;while(storyLocked())pick();saveData=JSON.parse(JSON.stringify(story));launch(4.5,true);assert.equal(story.room,"echo");continue}
@@ -449,18 +452,64 @@ check("echo",function(){
     const cash=story.cash;
     while(storyLocked())pick();
     assert.equal(saveData.cash,cash,"paid once");
-   }else{
-   for(let k=0;k<2;k++){
-    storyFrame(0);storyAct();
-    for(let j=0;j<600&&!storyLocked();j++)storyStep(1/30);
-    if(!storyLocked())throw Error("stuck");
-    pick();
-   }
-   }
-   if(storyLocked())$("choices").children[1].onclick();
-   if(mode!=="play"||saveData.recalled!==i+1||!city.visible)throw Error("exit "+i+mode+saveData.recalled+$("line").textContent)
+    assert.equal(mode,"play");assert.equal(saveData.memories,1);assert(city.visible);
+    assert(!evolution.knows("Snake")&&!evolution.level(2),"the first teaches nothing");
   }
+});
+check("Learning by watching",function(){
+  // Play whatever memory is on screen until it lets go.
+  function relive(o={}){
+    const pick=(i=0)=>$("choices").children[Math.min(i,$("choices").children.length-1)].onclick();
+    let last=-1,reloaded=-1,quiet=0;
+    for(let j=0;j<30000&&story?.room==="echo";j++){
+      if(o.reload&&story.echoStep!==reloaded&&!storyLocked()){
+        reloaded=story.echoStep;
+        saveData=JSON.parse(JSON.stringify(story));launch(4.5,true);
+        assert.equal(story.room,"echo");assert.equal(story.echoStep,reloaded);
+        continue;
+      }
+      if(storyLocked()){storyFrame(1/30);pick(o.pick);continue}
+      storyFrame(1/30);
+      for(const v of [p.x,p.z,p.jump,p.dir,cam.position.x])assert(Number.isFinite(v),"lost at step "+story.echoStep);
+      if(story.room==="echo"&&current&&!storyLocked()){
+        if(current.quiet){quiet++;if(quiet>(o.wait||20)){quiet=0;current.act()}}
+        else if(!walkTo)storyAct();
+      }
+    }
+    assert.notEqual(story?.room,"echo","stuck in "+echoes.count+" at "+story?.echoStep);
   }
+  const pick=(i=0)=>$("choices").children[i].onclick();
+  const lessons=[["Pulse","Snake"],["Jaguar","Claws"],["Slip","Bound","Bats"],["Calm","Forget"],["Blackout","Wall climb","Wings"]];
+  saveData={memories:1,lastMemory:1};restart();
+  const mine=p.model;
+  for(let m=0;m<lessons.length;m++){
+    // One whole night with nothing in it, and then the coat gets warm.
+    let nights=0;
+    for(;;){
+      for(const n of lessons[m])assert(!evolution.knows(n),n+" before its memory");
+      if(mode!=="play")restart();
+      end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
+      while(story?.room==="vigil"){for(let j=0;j<400&&!storyLocked();j++){if(!walkTo)storyAct();storyStep(1/30)}pick()}
+      nights++;
+      if(storyLocked())break;
+      assert(nights<4,"nothing came back");
+    }
+    assert.equal(nights,2,"nights between");
+    pick();assert.equal(story.room,"echo");
+    relive({reload:m%2===0,pick:m%2});
+    while(storyLocked()&&story.ch===4.5)pick();
+    for(const n of lessons[m])assert(evolution.knows(n),n+" after its memory");
+    assert.equal(saveData.memories,m+2);
+    assert.equal(mode,"play");assert(p.model===mine&&mine.root.visible&&city.visible,"myself again");
+    assert(!nearLamps.some(l=>l.x===9000),"lamps back");
+  }
+  // Only then does she ask, and never on the same night.
+  assert.equal(story,null);
+  end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
+  assert(storyLocked()&&/tongue/.test($("speaker").textContent),"the invitation");
+  // A save from before keeps its powers and sees the new memories.
+  saveData={ch:4,recalled:2,lastMemory:1,town:{night:5,missing:[],spared:[],known:[]},evolution:{blood:9,levels:[2,1,0]}};
+  assert.equal(echoes.count,1);assert(evolution.knows("Bound")&&!evolution.knows("Snake"));
 });
 
 check("cathedral",function(){
@@ -541,7 +590,7 @@ check("Noise and heat recovery",function(){
   const observer={x:0,z:30,dir:PI};
   const expected=1-2/(S.hearing*(S.walk/S.run)**.82);
   assert.ok(Math.abs(sense(observer).noise-expected)<1e-8);
-  predator.toggle();assert.equal(sense(observer).noise,0);
+  evolution.learn("Snake");predator.toggle();assert.equal(sense(observer).noise,0);
   predator.toggle();predator.impact({snake:false});
   assert.ok(sense(observer).noise>expected);
   elapsed+=.12;assert.ok(Math.abs(sense(observer).noise-expected)<1e-8);

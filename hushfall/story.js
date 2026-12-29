@@ -805,7 +805,7 @@ function storyFrame(dt) {
   } else streetCamera();
   if (story.room==="echo") echoes.view();
   if(story.ch===3.5 && !roomIn) firstHunger.portrait();
-  show($("storyLabel"), "text", story.room==="echo" ? "Memory · "+((story.recalled||0)+1)+" / 3" : story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? firstHunger.label() + " · First hunger" : [
+  show($("storyLabel"), "text", story.room==="echo" ? "Memory · "+(echoes.count+1)+" / "+echoes.total : story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? firstHunger.label() + " · First hunger" : [
     "",
     "I · Normal Life",
     "II · Am I going crazy?",
