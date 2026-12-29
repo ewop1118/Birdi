@@ -15,7 +15,7 @@ const predator = (() => {
   }
 
   function free() {
-    return mode === "play" && !evolution.bats && !motion && !victim && !leap && !dragging;
+    return mode === "play" && !cathedral.cinematic && !evolution.bats && !motion && !victim && !leap && !dragging;
   }
   function toggle() {
     if (!free()) return;
@@ -27,7 +27,7 @@ const predator = (() => {
     notify(snake ? "Snake · wait in shadow to coil" : "Jaguar · climb crates and brass ladders");
   }
   function closest() {
-    if(cathedral.active)return dist(p,cathedral.loft)<2.65?cathedral.loft:null;
+    if(cathedral.active)return cathedral.nearRoof();
     let best = null, near = 2.65;
     for (const r of huntPerches) {
       const d = dist(r,p);
@@ -56,7 +56,7 @@ const predator = (() => {
   function glide() {
     if (!roof || motion) return false;
     let next=null, score=26;
-    for (const r of huntPerches) {
+    for (const r of cathedral.active ? cathedral.roofs : huntPerches) {
       if (r===roof || !r.side) continue;
       const d=dist(p,r), turn=Math.abs(delta(angle(p,r),p.yaw));
       if (turn>.96 || d+turn*4>=score || !clear(p,r,.25,4.15)) continue;
@@ -142,7 +142,7 @@ const predator = (() => {
     const rig = p.model;
     if (snake) {
       const old = coil;
-      coil = p.speed<.06 && p.lit<.34 ? clamp(coil+dt*1.25) : 0;
+      coil = p.speed<.06 && (cathedral.active ? cathedral.shadow() : p.lit<.34) ? clamp(coil+dt*1.25) : 0;
       if (old<1 && coil===1) sound.tone(480,310,.18,.045);
       rig.spine.rotation.z = .14*sin(elapsed*5)+coil*.32;
       rig.spine.rotation.y += .55*coil + (blocked(p.x,p.z,.57) ? .65 : 0);
@@ -206,7 +206,7 @@ const predator = (() => {
     hide(up,snake || (!roof && !closest()));
     show(up,"text",roof ? "Down" : "Climb");
     if (free() && (snake || roof))
-      show($("stance"),"text",roof?"Perched":coil===1?"Coiled":p.lit>=.34?"Exposed":"Silent");
+      show($("stance"),"text",roof?"Perched":coil===1?"Coiled":(cathedral.active ? !cathedral.shadow() : p.lit>=.34)?"Exposed":"Silent");
     if (ready && (roof || snake)) show($("action"),"text",roof?"Drop strike":"Strike");
   }
   reset();

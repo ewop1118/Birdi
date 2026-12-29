@@ -170,11 +170,31 @@ check("first hunger",function(){
   function pick(j=0){$("choices").children[j].onclick()}
   pick();pick();
   for(let i=0;i<4;i++){
+   if(choice===2){
+     markerUI();
+     const animal=current, start={x:animal.x,z:animal.z};
+     Object.assign(p,{x:start.x,z:start.z+2,yaw:0});
+     keys.KeyW=true;
+     for(let t=0;t<10;t++)storyStep(1/30);
+     keys.KeyW=false;
+     markerUI();assert.equal(current,undefined);
+     for(let t=0;t<24;t++)storyStep(1/30);
+     assert.ok(dist(animal,start)>.7,animal.label+" escape");
+     if(i===2)assert.ok(story.warned);
+     for(let t=0;t<100;t++)storyStep(1/30);
+   }
    storyFrame(0);storyAct();storyFrame(0);storyAct();
-   for(let k=0;k<2400;k++){
-    storyStep(1/30);
-    if(k%8===0)markerUI();
+   assert.equal(walkTo,null);
+   for(let k=0;k<3600;k++){
+    markerUI();
     if(current?.action==="Hold Feed")break;
+    keys.KeyW=false;
+    if(current?.action==="Pounce")storyAct();
+    else if(current?.action==="Stalk"){
+      const v=route(p,current).find(v=>dist(v,p)>.15)||current;
+      p.yaw=angle(p,v);keys.KeyW=true;
+    }
+    storyStep(1/30);
    }
    storyFrame(0);
    if(current?.action!=="Hold Feed")throw Error("stuck");
@@ -184,6 +204,14 @@ check("first hunger",function(){
    if(story.prey===i)throw Error("hide failed");
   }
   storyFrame(0);storyAct();for(let k=0;k<1600&&!storyLocked();k++)storyStep(1/30);
+  pick();
+  for(let k=0;k<900&&!storyLocked();k++){
+    markerUI();keys.KeyW=false;
+    if(current.action==="Stay close"){p.yaw=angle(p,current);keys.KeyW=dist(p,current)>.6}
+    else storyAct();
+    storyStep(1/30);
+  }
+  assert.equal(story.escort,3);assert.ok(storyLocked());
   pick(choice);assert.equal(saveData.firstHuman,["resisted","spared","killed"][choice]);}
 });
 
@@ -371,13 +399,36 @@ check("echo",function(){
 check("cathedral",function(){
   function step(n){for(let i=0;i<n;i++)tick(.033);camera();ui();renderNight()}
   function pick(s){const b=$("choices").children.find(x=>x.textContent.startsWith(s));if(!b)throw Error("No "+s);b.onclick()}
+  const originalWalls=walls.slice();
   for(let endChoice of ["Join","Kill","Break","Escape"]){
    saveData={ch:5,watch:{heat:0,leads:[],status:"active"}};humanity.record().relations.Bea=endChoice==="Escape"?"enemy":"ally";launch(5,true);
+   function go(x,z){
+     const target={x,z};
+     keys.KeyW=true;
+     for(let j=0;j<1200 && dist(p,target)>.32;j++){
+       p.yaw=angle(p,target);tick(.033);
+     }
+     delete keys.KeyW;
+     assert.ok(dist(p,target)<.4,JSON.stringify([cathedral.phase,p.x,p.z,x,z,suspicion]));
+   }
    predator.toggle();
-   keys.KeyW=true;step(108);delete keys.KeyW;step(31);
-   evolution.list();pick("Pulse");step(2);predator.toggle();
-   p.yaw=angle(p,cathedral.loft);keys.KeyW=true;step(46);delete keys.KeyW;
-   predator.climb();step(42);press();step(23);pick(endChoice);assert.equal(!!saveData.ending,endChoice!=="Escape");
+   go(-3,10);step(85);assert.equal(cathedral.phase,1);
+   go(3,0);step(85);assert.equal(cathedral.phase,2);
+   predator.toggle();
+   go(0,17);evolution.list();pick("Pulse");step(55);assert.equal(cathedral.phase,3);
+   predator.toggle();go(-3,11);go(-3,-18);go(0,-20);predator.toggle();evolution.list();pick("Pulse");step(55);assert.equal(cathedral.phase,4);
+   go(3.3,-8.6);predator.climb();step(92);assert.equal(cathedral.phase,5);
+   if(endChoice==="Break"){
+     evolution.bank().levels=[4,3,3];
+     p.yaw=angle(p,cathedral.loft);evolution.list();pick("Wings");step(80);
+     assert.ok(predator.high && dist(p,cathedral.loft)<.1);
+   }else{
+     predator.climb();step(22);
+     go(-4,-17.4);predator.climb();step(42);
+   }
+   press();step(32);pick(endChoice);
+   if(endChoice!=="Escape")step(185);
+   assert.equal(!!saveData.ending,endChoice!=="Escape");
   }
 });
 

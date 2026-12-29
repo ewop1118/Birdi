@@ -743,6 +743,7 @@ function storyFrame(dt) {
     cam.updateMatrixWorld();
     }
   } else streetCamera();
+  if(story.ch===3.5) firstHunger.portrait();
   show($("storyLabel"), "text", story.room==="echo" ? "Memory · "+((story.recalled||0)+1)+" / 3" : story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? "First Hunger" : [
     "",
     "I · Normal Life",
