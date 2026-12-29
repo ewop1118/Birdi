@@ -15,7 +15,7 @@
   border:1px solid #c59c69;
   background:#101c26ec;
   color:#ffe1ac;
-  font:600 12px Arial;
+  font: 600 12px var(--ui-font);
   letter-spacing:.6px;
 }
 #predatorControls .silent {color:#a8efd6;border-color:#75b9ac}

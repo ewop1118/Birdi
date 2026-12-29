@@ -19,7 +19,7 @@
 }
 #looks header span {
   flex: 1;
-  font: 20px Georgia, serif;
+  font: 20px var(--story-font);
   letter-spacing: 0;
   text-transform: none;
   color: #ffe3b8;
@@ -30,7 +30,7 @@
   padding: 0 12px;
   letter-spacing: 0.3px;
   text-transform: none;
-  font: 600 13px Arial;
+  font: 600 13px var(--ui-font);
   border-color: #e4d5b73d;
   flex: none;
 }
@@ -75,7 +75,7 @@
   touch-action: inherit;
 }
 #lookList h3 {
-  font: bold 13px Arial;
+  font: 600 13px var(--ui-font);
   color: #c9d1d2;
   margin: 13px 0 7px;
 }

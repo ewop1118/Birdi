@@ -88,22 +88,26 @@ function posterTexture(name) {
   g.fillStyle = "#d9cfb4";
   g.fillRect(0, 0, 128, 168);
   g.fillStyle = "#7d1f22";
-  g.font = "bold 25px Georgia";
-  g.textAlign = "center";
-  g.fillText("MISSING", 64, 29);
-  g.fillStyle = "#59544a";
-  g.fillRect(29, 40, 70, 78);
-  g.fillStyle = "#1f1d1b";
-  g.beginPath();
-  g.ellipse(64, 74, 16, 20, 0, 0, 7);
-  g.fill();
-  g.fillRect(38, 97, 52, 21);
-  g.fillStyle = "#28231f";
-  g.font = "bold 19px Georgia";
-  g.fillText(firstName(name), 64, 142);
-  g.font = "13px Georgia";
-  g.fillText("Please call", 64, 159);
-  return new T.CanvasTexture(c);
+  const texture = new T.CanvasTexture(c);
+  typefaces.ready.then(() => {
+    g.font = "25px " + typefaces.story;
+    g.textAlign = "center";
+    g.fillText("MISSING", 64, 29, 120);
+    g.fillStyle = "#59544a";
+    g.fillRect(29, 40, 70, 78);
+    g.fillStyle = "#1f1d1b";
+    g.beginPath();
+    g.ellipse(64, 74, 16, 20, 0, 0, 7);
+    g.fill();
+    g.fillRect(38, 97, 52, 21);
+    g.fillStyle = "#28231f";
+    g.font = "19px " + typefaces.story;
+    g.fillText(firstName(name), 64, 142, 120);
+    g.font = "600 14px " + typefaces.ui;
+    g.fillText("Please call", 64, 159);
+    texture.needsUpdate = true;
+  });
+  return texture;
 }
 function hangPosters() {
   for (const m of posters.children) {

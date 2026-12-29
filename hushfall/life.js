@@ -319,10 +319,13 @@ const neon = [
   q.strokeStyle = q.fillStyle = color;
   q.lineWidth = 3;
   q.strokeRect(3, 3, c.width - 6, c.height - 6);
-  q.font = "bold 30px Arial";
-  q.textAlign = "center";
-  q.textBaseline = "middle";
-  [...text].forEach((l, i) => (tall ? q.fillText(l, 20, 26 + i * 34) : q.fillText(l, 22 + i * 24, 24)));
+  typefaces.ready.then(() => {
+    q.font = "30px " + typefaces.story;
+    q.textAlign = "center";
+    q.textBaseline = "middle";
+    [...text].forEach((l, i) => (tall ? q.fillText(l, 20, 26 + i * 34, 29) : q.fillText(l, 22 + i * 24, 24, 23)));
+    m.material.map.needsUpdate = true;
+  });
   const m = new T.Mesh(new T.PlaneGeometry(c.width / 46, c.height / 46), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), side: T.DoubleSide, transparent: true }));
   if (tall) m.position.set(x + s * 0.62, y, z);
   else {
