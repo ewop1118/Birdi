@@ -746,3 +746,19 @@ check("East quay",function(){
  }
  camera();ui();renderNight();
 });
+
+check("Doorways",function(){
+ saveData={ch:4,memories:6};restart();
+ assert(people.every(a=>a.trip.reason && a.trip.door));
+ const a=people[0],t=a.trip;
+ Object.assign(a,t.door);t.leave=0;journeys.update();
+ assert(people.includes(a)&&journeys.label(a).includes("soon"));
+ elapsed+=7;journeys.update();assert(!people.includes(a));
+ assert.equal(journeys.arrivals[0].who.name,a.who.name);
+ for(let i=0;i<12;i++){
+  let outside=people.filter(o=>!o.dead);
+  if(outside.length>6)outside[0].dead=true;
+  journeys.replenish(4);
+  assert(people.filter(o=>!o.dead).length>=6);
+ }
+});

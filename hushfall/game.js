@@ -157,6 +157,7 @@ function restart() {
   resetView();
   eastQuay.sync();
   spawnPeople();
+  journeys.reset();
   humanity.shiftEffect();
   if(!saveData.ending && saveData.ch!==5 && !evolution.knows("Pulse")) hunger=Math.max(0,hunger-8);
   clearBlood();
@@ -373,7 +374,7 @@ function label(a) {
   show(a.tag, "top", (1 - v.y) * 50 + "%");
   show(a.tag, "text", (evolution.pulse ? "♥ " : "") + (isKnown(a) && dist(a, p) < 14 ? firstName(a.who.name) + " " : "") +
     { Calm: "◇", Uneasy: "?", Searching: "⌕", Fleeing: "!" }[a.state] +
-    (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : ""));
+    (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : "")+journeys.label(a));
   show(a.tag, "color", a.fear > 0 ? "#ff544e" : a.alert > 0.26 ? "#ffbe68" : "#f1f2dc");
 }
 // Write to the page only when a value changes. Phones pay for every write.
@@ -542,13 +543,8 @@ function tick(dt) {
   heartbeat(dt);
   if (!predator.high && blood >= S.goal && !victim && !leap && dist(p, home) < S.home)
     end("Home");
-  if (blood < S.goal) arrivals(dt);
-  if (
-    blood < S.goal &&
-    strangers >= coats.length &&
-    people.every((a) => a.dead || a.gone)
-  )
-    end("Starved");
+  journeys.update();
+  if(blood<S.goal)journeys.replenish(dt);
 }
 // Project the actual doorway separately from the pathfinding arrow.
 const door = document.createElement("span");
