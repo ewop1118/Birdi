@@ -67,6 +67,20 @@ Knock on a wall, whistle or drop a coin, and someone wanders over to look. Meant
 
 Smallest of the new ideas, and useful to every hunt.
 
+### Borrow a voice
+
+Call out as the last person you fed on. Someone who knew them comes running. Builds on luring, so do that first.
+
+- **Stronger than a lure:** they come from farther away, straight to you, with their guard down.
+- **The cost:** humanity every time, and more if the person whose voice it is died. The price is shown before you use it.
+- **One voice at a time:** it lasts for that night, or until you feed on somebody else.
+- **It can go wrong:** if the real person is alive and nearby, or the body has been found, the listener knows something is wrong and runs. Friends talk about it afterwards.
+- **How it feels:** your mouth moves, the words are theirs, and the sound is slightly off. Show what is said as a short line, since the game has no recorded speech.
+
+Where it connects: Sabine already borrows familiar voices in the cathedral (cathedral.js), so she could be where you learn it. Humanity costs go through humanity.js, and regulars.js knows who people are.
+
+Watch for: strangers with no friends in the street. Let the nearest person come out of ordinary concern, at a shorter range.
+
 ### Hungry shifts
 
 Come to work starving and you hear customers' heartbeats over what they are saying.
