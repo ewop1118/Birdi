@@ -56,7 +56,7 @@ function check(label,scenario) {
       sound.city={gain:{}};
     `);
   }
-  vm.runInThisContext("front();frame(0);("+scenario.toString()+")()",{filename:label});
+  vm.runInThisContext(shiftHands.toString()+";front();frame(0);("+scenario.toString()+")()",{filename:label});
   console.log("PASS",label);
 }
 
@@ -71,7 +71,7 @@ check("Saved looks and evolved avatar",function(){
 });
 // Scenarios
 
-check("jobs",function(){
+function shiftHands(){
   const pick=(i=0)=>$("choices").children[i].onclick();
   function step(n){for(let j=0;j<n&&!storyLocked();j++)storyStep(.033)}
   function hold(it,x,y,n=15){bench.held={it,x,y};step(n)}
@@ -98,6 +98,10 @@ check("jobs",function(){
    }
    step(120);if(bench)throw Error("bench "+k+" "+i+" "+bench.hint())
   }
+  return {pick,step,task};
+}
+check("jobs",function(){
+  const {pick,step,task}=shiftHands();
   function shift(k){
    if(streetJob())room("shift");
    for(let i=0;i<4;i++){
@@ -1208,4 +1212,212 @@ check("Climbing upgrades and roof",function(){
  predator.climb();
  for(let i=0;i<110;i++)player(1/30);
  assert(!predator.high && !blocked(p.x,p.z));
+});
+
+check("rotas",function(){
+  const {pick,step,task}=shiftHands();
+  for(let k=0;k<5;k++){
+    nextJob=k;launch(1);
+    let previous="";
+    for(let day=1;day<=4;day++){
+      if(day<=2){
+        story.day=day;story.served=[];room("bar");
+        if(day===1){
+          saveData=JSON.parse(JSON.stringify(story));
+          delete saveData.rota;delete saveData.choreBook;
+          saveData.served=[true,true,false,false];
+          launch(1,true);
+          assert.deepEqual(story.served,[true,true,false,false]);
+        }
+      }else{
+        town().night=day-2;
+        humanity.begin();
+      }
+      const stops=story.rota.stops, signature=stops.map(o=>o.id).sort().join("/");
+      assert(stops.length===1||stops.length===2);
+      assert.notEqual(previous,signature);previous=signature;
+      const before=wallet.cash;
+      let paid=false;
+      for(let j=0;j<20&&!paid;j++){
+        const goal=objectives()[0][0];
+        if(story.room==="bar"&&goal.action==="Start"){
+          goal.act();if(storyLocked())pick();
+          assert(bench.chore);
+          step(1214);assert(!bench);
+        }else if(story.room==="bar"&&goal.label==="Home"){
+          assert(shiftDone()&&stops.every(s=>s.done));
+          assert.equal(story.chorePay,-stops.length);
+          const wage=wages[k]+(story.tips||0)-stops.length;
+          goal.act();assert.equal(wallet.cash,before+wage);
+          paid=true;pick();
+        }else if(story.room==="bar"&&streetJob())goal.act();
+        else if(shiftDone()){
+          if(cab){Object.assign(cab,cabTarget());step(19)}
+          else goal.act();
+        }else{
+          const i=[0,1,2,3].find(i=>!story.served[i]);
+          if(cab){
+            for(let r=0;r<2;r++){Object.assign(cab,cabTarget(),{v:0});step(18)}
+          }else{
+            goal.act();if(bench)task(k,i);
+          }
+          for(let t=0;t<6&&storyLocked();t++)pick();
+          assert(story.served[i],"customer "+i+" job "+k);
+        }
+      }
+      assert(paid,"job "+k+" day "+day);
+      if(mode==="story")dismiss();
+    }
+  }
+});
+
+check("hands-on chores",function(){
+  nextJob=3;launch(1);room("bar");
+  const {pick}=shiftHands();
+  const find=name=>bench?.items.find(it=>it.name===name);
+  const move=(it,x,y,n=7)=>{
+    assert(it&&it.grab&&!it.tap,"can grab "+it?.name);
+    bench.held={it,x,y};
+    while(bench&&n-->0)benchStep(1/30);
+  };
+  const drop=(it,x,y)=>{move(it,x,y);benchUp()};
+  const tap=name=>find(name).tap();
+  for(const id of "mop stock edge crates ice glasses barrel tables seat fuel tyre letters stamp dog camera fuse noise".split(" ")){
+    const stop={id,at:0,seed:42307};
+    story.rota.stops=[stop];
+    objectives()[0][0].act();assert(storyLocked());pick();
+    const b=bench,field=benchGroup.children[0];
+    benchCamera();
+    const groups=()=>field.children.filter(m=>m.isGroup);
+    const wait=n=>{while(bench&&n-->0)benchStep(1/30)};
+    for(let round=0;bench&&round<48;round++){
+      const it=b.items[0];
+      switch(id){
+        case "mop":{
+          const s=groups().find(m=>m.scale.x>0);
+          const {x,y}=s.position;
+          for(let j=0;j<10&&bench&&s.scale.x>0;j++)move(it,x+(j%2?.17:-.17),y,6);
+          if(bench)move(it,1.16,-.32);
+          break;
+        }
+        case "stock":{
+          const c=b.items.find(o=>o.age>1)||it;
+          drop(c,(c.bin-1)*.91,.25);break;
+        }
+        case "edge":{
+          const x=-1+round%2*2;
+          for(let j=0;j<38&&bench;j++){
+            const u=x*(1-2*j/38);move(it,u,-u*it.home[1],1);
+          }
+          break;
+        }
+        case "crates":{
+          const want=Number(b.hint().match(/List · (\d+)/)[1]);
+          const count=field.children.filter(m=>m.scale.x===.48).length;
+          tap(field.children.some(m=>m.scale.x===.12)?"Spoiled":count<want?"Missing":"Accept");break;
+        }
+        case "ice":{
+          const slot=field.children.filter(m=>m.position.z===.08&&m.scale.x>0)[0];
+          for(let j=0;j<12&&slot.scale.x>0;j++)move(it,slot.position.x,j%2?.55:.13,7);
+          benchUp();
+          const joint=b.items.find(o=>o.name==="joint"&&o.grab);
+          drop(joint,joint.slot.x,.26);break;
+        }
+        case "glasses":
+          for(let j=0;j<12;j++)move(it,-1.05,j%2?.32:-.32,8);
+          move(it,-.05,0);drop(it,1.09,0);break;
+        case "barrel":
+          tap("valve");drop(find("coupler"),-1,.4);drop(it,0,-.21);
+          drop(find("coupler"),0,.27);tap("valve");move(find("bleed"),1,-.42,106);break;
+        case "tables":
+          while(find("coaster"))tap("coaster");
+          for(const x of [-1,0,1]){
+            const y=field.children.find(m=>m.position.x===x&&m.scale.x===.53).position.y;
+            for(let j=0;j<58&&bench;j++)move(find("cloth"),x+.28*Math.cos(j*.25),y+.28*sin(j*.25),1);
+          }
+          break;
+        case "seat":
+          if(it.tap)it.tap();else drop(it,it.keep?1:-1,-.49);break;
+        case "fuel":{
+          drop(it,.64,-.22);
+          const target=field.children.find(m=>m.scale.x===.24).position.x;
+          move(find("trigger"),-.12,-.23,Math.round((target+.5)/1.8/.127*30));benchUp();
+          drop(it,-1,-.21);break;
+        }
+        case "tyre":{
+          const nut=b.items.find(o=>o.name==="nut"&&!o.tap);
+          if(nut)move(nut,nut.x,nut.y,42);
+          else{drop(it,-1,.07);drop(find("spare"),0,.06)}
+          break;
+        }
+        case "letters":drop(it,it.slot,.32);break;
+        case "stamp":move(it,-1.12,.32);move(it,...it.target,36);break;
+        case "dog":
+          if(it.tap){it.tap();break}
+          for(let j=0;j<950&&find("latch");j++){
+            if(/Ears|Alert/.test(b.hint())){benchUp();wait(1)}
+            else move(it,1.18,-.4,1);
+          }
+          break;
+        case "camera":
+          wait(77);
+          const screen=b.items.find(o=>o.g.children.some(m=>m.isGroup));
+          const time=screen.g.children.find(m=>m.name).name;
+          screen.tap();tap(time);break;
+        case "fuse":{
+          tap("main");const x=find("blown").x;drop(find("blown"),x,-.21);drop(find("fresh"),x,.4);
+          for(let j=0;j<4;j++)b.items[Number(b.hint().match(/\d/)[0])-1].tap();
+          break;
+        }
+        case "noise":{const {x,y}=groups()[0].position;move(it,x,y,68);break}
+      }
+    }
+    assert(stop.done&&story.choreBook.learned[id]&&b.t<40,id+" "+b.hint());
+    if(id==="edge")assert.equal(story.rota.sharp,2);
+    story.rota.stops=[{id,at:0,seed:15}];
+    objectives()[0][0].act();assert.equal(bench.chore,id);closeBench();
+  }
+});
+
+check("Chore markers and touch",function(){
+  nextJob=3;launch(1);room("bar");
+  const {pick,step}=shiftHands();
+  story.rota.stops=[{id:"stock",at:0,seed:878}];
+  const station=objectives()[0][0];
+  p.x=-4;p.z=3;
+  current=station;storyAct();step(230);
+  assert(storyLocked()&&dist(p,station)<station.r);
+  pick();
+  for(const [width,height] of [[667,375],[1024,768]]){
+    renderer.domElement.getBoundingClientRect=()=>({left:0,top:0,width,height});
+    cam.aspect=width/height;benchCamera();benchStep(.033);
+    const event=(x,y,z)=>{
+      const v=benchGroup.localToWorld(new T.Vector3(x,y,z)).project(cam);
+      assert(Math.abs(v.x)<1&&Math.abs(v.y)<1);
+      return {pointerId:1,clientX:(v.x+1)*width/2,clientY:(1-v.y)*height/2};
+    };
+    for(const it of bench.items){
+      benchDown(event(it.x,it.y,it.lift));
+      assert.equal(bench.held?.it===it,true,"touch selects the right parcel");
+      bench.held=null;
+    }
+    const c=bench.items.find(it=>it.age>1),count=bench.items.length;
+    benchDown(event(c.x,c.y,c.lift));
+    benchMove(event((c.bin-1)*.91,.14,0));step(10);benchUp();
+    assert.equal(bench.items.length,count-1);
+  }
+  closeBench();
+  story.rota.stops=[{id:"crates",at:0,seed:48}];
+  objectives()[0][0].act();pick();
+  while(bench){
+    const field=benchGroup.children[0],want=Number(bench.hint().match(/List · (\d+)/)[1]);
+    const actual=field.children.filter(m=>m.scale.x===.48).length;
+    const choice=field.children.some(m=>m.scale.x===.12)?"Spoiled":actual<want?"Missing":"Accept";
+    bench.items.find(it=>it.name===choice).tap();
+  }
+  assert.equal(story.chorePay,3);
+  saveData=JSON.parse(JSON.stringify(story));launch(1,true);
+  assert.equal(chores.goal(),undefined);
+  assert.equal(story.chorePay,3);
+  assert(story.choreBook.learned.crates);
 });

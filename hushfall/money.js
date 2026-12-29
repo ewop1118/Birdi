@@ -60,7 +60,9 @@ function paySlip(done) {
     base = wages[jobIndex()],
     tips = s.tips || 0,
     slips = s.slips || 0,
-    total = base + tips;
+    adjustment = s.chorePay || 0,
+    total = base + tips + adjustment;
+  s.chorePay = 0;
   s.earned = (s.earned || 0) + total;
   s.tips = s.slips = 0;
   wallet.earn(total);
@@ -68,7 +70,8 @@ function paySlip(done) {
     : slips > 3 ? "“We’ll call the breakages a learning cost.”"
     : ["“Mind how you go.”", "“Same time tomorrow.”", "“Lock the side door, would you?”"][(s.day || 0) % 3];
   panel(jobIndex() ? "End of shift · " + jobs[jobIndex()].name : "End of shift · Dolores, behind the till",
-    word + "\nWage " + wallet.money(base) + "   ·   Tips " + wallet.money(tips) + "\nIn my pocket: " + wallet.money(wallet.cash),
+    word + "\nWage " + wallet.money(base) + "   ·   Tips " + wallet.money(tips) +
+    (adjustment ? "   ·   Chores " + (adjustment < 0 ? "−" : "+") + wallet.money(Math.abs(adjustment)) : "") + "\nIn my pocket: " + wallet.money(wallet.cash),
     [["Clock out", done]]);
 }
 

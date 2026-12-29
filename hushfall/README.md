@@ -16,6 +16,20 @@ Five shops open off the pavement: The Late Shop, Second Skin, Crown & Coil, Quil
 
 The corner map follows you. Tap it, or press N, for the whole quay. It is drawn from the walls you walk into, marks shops once you have passed their windows, and only shows people you can see. B opens your bag.
 
+## Working a shift
+
+Before and after the bite, each shift has one or two chores. Tap the named marker to walk over, or use the stick and press Start. A short explanation appears until you finish that chore yourself. Use one finger to tap, hold or drag the objects in the close-up. The green line tracks progress and the clock counts down. Pause stops the clock.
+
+- **Butcher** — scrub blood and water off the tiles and rinse the mop in the bucket. Stock the cabinet by cut, with the larger number of days at the front first. Follow the stone at a steady speed to sharpen the blade. Check incoming crates against the list and reject green spots. Scrape frost up and down and drag each joint back to its hook before the freezer warms.
+- **Bartender** — scrub glasses in the suds, rinse and rack them. Shut the valve, disconnect the hose, swap kegs, reconnect, reopen and bleed the line. Pick up coasters and rub the rings away in circles.
+- **Taxi driver** — separate litter from lost property and lift the cushions. Fit the nozzle and release Fill in the gold band. Hold each highlighted nut, pull the flat onto the mat, fit the spare and tighten in sequence.
+- **Mail carrier** — sort letters by street, ink and press the stamp on parcel labels, and ease the latch right while the dog rests. Release when it stirs and tap the bolt at the end.
+- **Night guard** — spot movement and log the feed’s time, isolate the supply and replace a fuse before restoring circuits in order, or follow the sound reading and hold the torch on its source.
+
+Street jobs keep chores at the office before or after the route. The bar and butcher can also have chores between customers. The same set cannot occur on consecutive shifts. The butcher has up to one prepacked order per chore. Choose Hand over to serve it and talk as usual. Sharpening gives 65% more margin for error on the next two cutting orders that shift.
+
+A clean chore adds £3 at clock-out. Mistakes reduce that by £1 apiece, down to a £1 deduction. At 40 seconds the next shift takes over for the same £1 deduction. Customer tips stay separate. Continuing a save keeps finished chores, pay and customers. An interrupted chore restarts with the same arrangement.
+
 ## First Hunger
 
 Four nights, one animal at a time, with a day at home between them. Lamplight stings and raises hunger, which carries into the next hunt.
@@ -118,6 +132,7 @@ Three.js r160 (0.160.1) is included as three.min.js with its MIT license in LICE
 - interiors.js builds the bar, apartment and pets. story.js runs the chapter menus, saves, service and pet care.
 - town.js holds everyone's name, age, job and worry, their routines, conversations, the dog, and what the town remembers between nights (saveData.town). blood.js draws flying, landing and worn blood.
 - city.js furnishes the streets (towers, shops, hideKinds and hideSpots). hides.js draws and opens the lids. life.js runs traffic, the night bus, pedestrians, animals, neon and what passes the windows.
+- chores.js schedules each shift, keeps the rota and learned chores in the story save, and uses the work.js bench and items. money.js settles the adjustment at clock-out.
 - jobs.js holds the five jobs, first conversations and hunting perks (hasPerk). work.js is the work: openBench() sets up a close-up with items you pick up and drop, and drive() runs the taxi. workWall() in interiors.js draws each workplace.
 - haunt.js places the vampire along your actual walk home. Edit plans to change what happens on each night and how far from home it happens.
 - east-quay.js adds the harbour, Net Row, the night market and the canal beyond Third Street. They open in that order as the campaign advances. Shaded parts of the map are still closed. The two archways on Third Street connect to the new streets.

@@ -67,8 +67,9 @@ function chooseJob() {
   );
   $("overlay").classList.add("jobs");
 }
-function workWith(i) {
-  [workBar, null, null, workButcher, null][jobIndex()](i, () => {
+function workWith(i, ready = false) {
+  const serve = ready ? (index, done) => done() : [workBar, null, null, workButcher, null][jobIndex()];
+  serve(i, () => {
     serveTalk(i, () => {
       story.served[i] = true;
       if (who(i) < 4) story.met[i] = true;
