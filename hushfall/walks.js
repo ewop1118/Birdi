@@ -42,6 +42,7 @@ function outsideSetup() {
   leftToWalk = 80;
   measureWalk = 0;
   story.event ??= 0;
+  if (story.room === "shift") return;
   say(
     [
       "Third street’s quiet tonight.",
@@ -75,7 +76,8 @@ function outsideStep(dt) {
     if (walkNight() && Math.floor(steps + 0.49) > Math.floor(old + 0.49))
       sound.follow(walkNight());
   }
-  stepHaunt(dt);
+  if (story.room === "shift") shiftStep(dt);
+  else stepHaunt(dt);
   if (glance) {
     let t = roomTime - glance.start;
     if (glance.kind === "cross" && t > 1.05) walk(shadeActor, glance.away, 4.3, dt);
@@ -94,6 +96,14 @@ function outsideStep(dt) {
     "inset 0 0 90px rgba(6,10,27," + (1 - story.sanity / 110) + ")";
 }
 function streetCamera() {
+  if (bench) {
+    benchCamera();
+    return;
+  }
+  if (cab) {
+    cabCamera();
+    return;
+  }
   if (story.ch === 3) {
     trailCamera();
     return;

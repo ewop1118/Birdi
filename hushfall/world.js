@@ -110,6 +110,19 @@ function building(x, z, w, d, h, awake = 1) {
         if (u + 2.4 > L / 2) continue;
         let lit = random() < (y < 2 ? 0.49 : 0.21) * awake,
           W = y < 2 ? 2 : 1.3;
+        if (y > 9) {
+          // Too high to see the frames.
+          pane(
+            x + (side ? s * (w / 2 + 0.03) : u + 1.45),
+            y,
+            z + (side ? u + 1.45 : s * (d / 2 + 0.03)),
+            W,
+            2,
+            side ? [s, 0] : [0, s],
+            lit ? (random() > 0.5 ? 0xf9c881 : 0xcf9962) : 0x101c28,
+          );
+          continue;
+        }
         facade(
           u + 1.45,
           y,
@@ -128,11 +141,11 @@ function building(x, z, w, d, h, awake = 1) {
 }
 for (let x of [-11, 59])
   for (let z = -20; z <= 20; z += 10)
-    building(x, z, 8, 10, 10 + Math.floor(random() * 4) * 3);
+    building(x, z, 8, 10, 14 + Math.floor(random() * 5) * 4);
 for (let z of [-30, 30])
   for (let x = -10; x <= 60; x += 7) {
     if (z > 0 && (x === -3 || x === 4)) continue;
-    building(x, z, 7, 10, 6 + random() * 4);
+    building(x, z, 7, 10, 7 + random() * 4);
   }
 // The Shambles: a knot of narrow alleys between the second and third streets.
 // Side passages are staggered, so nobody can see straight through.
@@ -143,7 +156,7 @@ for (const [x, cuts] of [
   let from = -25;
   for (const cut of [...cuts, 26.1]) {
     const to = cut - 1.1;
-    building(x, (from + to) / 2, 4.8, to - from, 8 + Math.floor(random() * 3) * 3, 0.3);
+    building(x, (from + to) / 2, 4.8, to - from, 11 + Math.floor(random() * 4) * 3, 0.3);
     from = cut + 1.1;
   }
 }
@@ -197,7 +210,7 @@ box(0.5, 5, 41, 6, 10, 1, 0x111b25);
 
 // The middle blocks are split by an alley too.
 for (let z of [-10, 10])
-  for (let x of [7.9, 14.1]) building(x, z, 3.8, 14, 13, 0.45);
+  for (let x of [7.9, 14.1]) building(x, z, 3.8, 14, 15 + Math.floor(random() * 3) * 4, 0.45);
 for (let x of [0, 22, 48])
   for (let s of [-1, 1]) {
     box(x + s * 5.65, 0.005, 0, 3.3, 0.07, 36, 0x45505a);
@@ -282,6 +295,7 @@ for (let x of [0, 22, 48])
     sp.position.set(X, 4.6, z);
     scene.add(sp);
   }
+let parked = 0;
 for (let [x, z] of [
   [-2.7, 5],
   [2.7, -10],
@@ -294,7 +308,17 @@ for (let [x, z] of [
   [45.3, 18],
 ]) {
   wall(x, z, 1.9, 4.1, 1.48);
-  box(x, 0.63, z, 1.9, 0.76, 4.1, 0x23303a);
+  const paint = cabRank[parked++ % cabRank.length];
+  box(x, 0.61, z, 1.9, 0.72, 4.1, paint);
+  box(x, 0.99, z - 1.5, 1.8, 0.05, 1.04, dim(paint, 1.2));
+  box(x, 0.98, z + 1.62, 1.5, 0.02, 0.72, 0x06090c);
+  for (const s of [-1, 1]) {
+    box(x + s * 0.62, 0.72, z - 2.06, 0.4, 0.18, 0.04, 0x9aa39f);
+    box(x + s * 0.96, 0.78, z + 0.1, 0.02, 0.03, 0.9, dim(paint, 1.5));
+  }
+  box(x, 0.36, z - 2.07, 1.84, 0.13, 0.08, 0x7f898c);
+  box(x, 0.36, z + 2.07, 1.84, 0.13, 0.08, 0x7f898c);
+  addHide("trunk", x, z + 1.6, { mouth: { x, z: z + 2.44 }, paint });
   box(x, 1.15, z, 1.6, 0.6, 2.3, 0x101d29);
   box(x, 1.46, z, 1.67, 0.1, 2.37, 0x374452);
   for (let s of [-1, 1]) {
@@ -307,8 +331,8 @@ for (let [x, z] of [
 for (let [x, z] of [
   [5, 4],
   [-5, -11],
-  [8, 1.8],
-  [14, -1.8],
+  [8, 2.1],
+  [14, -2.1],
   [17, 14],
   [27, -19.6],
   [12, 21],
@@ -321,14 +345,7 @@ for (let [x, z] of [
   [35, 23.4],
 ]) {
   wall(x, z, 1.8, 1.8, 1.7);
-  const hinge = new T.Group(),
-    lid = new T.Mesh(cube, new T.MeshBasicMaterial({ color: 0x70503a }));
-  hinge.position.set(x, 1.68, z - 0.93);
-  lid.scale.set(1.9, 0.12, 1.9);
-  lid.position.z = 0.93;
-  hinge.add(lid);
-  scene.add(hinge);
-  hides.push({ x, z, hinge, wall: walls.at(-1) });
+  addHide("crate", x, z);
   for (let i of [-1, 1]) {
     box(x, 0.81, z + 0.84 * i, 1.8, 1.62, 0.12, 0x493c32);
     box(x + 0.84 * i, 0.81, z, 0.12, 1.62, 1.8, 0x493c32);
@@ -383,6 +400,7 @@ for (const side of [-1, 1])
     box(x - 0.21 * side, 1.35, z, 0.15, 2.7, 1.5, 0x0a121c);
     box(x - 0.28 * side, 2.7, z, 0.13, 0.08, 1.55, 0x92815f);
   }
+furnishCity();
 // Split the town into tiles so the camera only pays for what it can see.
 const tiles = new Map();
 for (let i = 0; i < positions.length; i += 9) {
@@ -442,16 +460,17 @@ if(N.y>.9 && P.y<.1){
   grain=mix(.5,.50*grit+.34*grain+.16*damp,1.-smoothstep(4.,17.,d));
 }
 vec3 c=C*(.79+.15*N.y+.11*N.x+grain*.14);
-if(C.r>.7)c=C;
+float lamp=max(step(.7,C.r),max(step(.87,C.g),step(.9,C.b)));
+if(lamp>.5)c=C;
 for(int i=0;i<10;i++){
 vec3 l=vec3(lightsXZ[i].x,4.6,lightsXZ[i].y)-P;
 float a=exp(-dot(l.xz,l.xz)*.044-max(0.,P.y-5.)*.4);
 float b=max(0.,dot(normalize(l),N));
 float spec=N.y>.9?pow(max(0.,dot(reflect(-normalize(l),N),v)),22.+grain*70.):0.;
-if(C.r<.7)c+=vec3(1.,.57,.25)*((.12+.36*b)*a+spec*grain*.57);}
+if(lamp<.5)c+=vec3(1.,.57,.25)*((.12+.36*b)*a+spec*grain*.57);}
 if(P.y<.1)c+=vec3(.08,.095,.104)*grain*(1.-v.y);
 float f=1.-exp(-pow(d*mist,1.72));
-c=mix(c,mix(vec3(.4,.49,.48),vec3(.52,.59,.59),smoothstep(14.,40.,P.y)),f*.94);
+c=mix(c,mix(vec3(.4,.49,.48),vec3(.52,.59,.59),smoothstep(14.,40.,P.y)),f*(.94-lamp*.52*smoothstep(3.,16.,P.y)-(1.-lamp)*.2*smoothstep(12.,30.,P.y)));
 vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
@@ -948,6 +967,8 @@ vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
 });
+// Anything else built from shared parts: work benches and the cab.
+const extraGroups = [];
 const batches = {};
 for (let [name, geometry] of Object.entries(shapes)) {
   const cloth = new T.InstancedMesh(geometry, clothMaterial, 1400),
@@ -974,12 +995,19 @@ function addPart(o) {
 }
 function renderNight() {
   if (city.visible) chooseLamps();
+  swingLids();
+  drawLife();
   if (hunter) pointBeam(hunter);
   for (let k in batches) batches[k].cloth.count = batches[k].rim.count = 0;
   for (let a of castOverride || [p, ...people, hunter]) {
     if (!a || !a.model.root.visible) continue;
     a.model.root.updateMatrixWorld(true);
     a.model.body.traverse(addPart);
+  }
+  for (const g of extraGroups) {
+    if (!g.visible) continue;
+    g.updateMatrixWorld(true);
+    g.traverse(addPart);
   }
   for (let k in batches) {
     const { cloth, rim } = batches[k];
@@ -989,6 +1017,10 @@ function renderNight() {
     rim.instanceMatrix.needsUpdate = true;
   }
   clothMaterial.uniforms.inside.value =
-    creating || (typeof indoors === "function" && indoors()) ? 1 : 0;
+    creating || (typeof indoors === "function" && indoors())
+      ? 1
+      : typeof bench !== "undefined" && bench
+        ? 0.55
+        : 0;
   renderer.render(scene, cam);
 }

@@ -12,7 +12,7 @@ let mode = "title",
   held = {},
   previous = performance.now();
 const tutorial =
-  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to crates. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Esc pause.";
+  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Esc pause.";
 let notice = "";
 function notify(m) {
   notice = m;
@@ -25,6 +25,7 @@ function resetInput() {
   stick.x = stick.z = 0;
   $("nub").style.transform = "";
   feeding = false;
+  if (typeof bench !== "undefined" && bench?.held) benchUp();
 }
 function menu(title, content, button) {
   resetInput();
@@ -144,6 +145,7 @@ function restart() {
   resetView();
   spawnPeople();
   clearBlood();
+  resetLife();
   mode = "title";
   start();
   notice =
@@ -266,6 +268,23 @@ function checkTouches(e) {
 }
 for (let type of ["touchstart", "touchend", "touchcancel"])
   addEventListener(type, checkTouches, { capture: true, passive: true });
+// Hands on the work: one finger picks things up and moves them.
+{
+  const el = $("work");
+  el.onpointerdown = (e) => {
+    if (mode !== "story" || !bench) return;
+    e.preventDefault();
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch {
+      // Already lifted.
+    }
+    bench.pick?.();
+    benchDown(e);
+  };
+  el.onpointermove = benchMove;
+  el.onpointerup = el.onpointercancel = el.onlostpointercapture = benchUp;
+}
 onkeydown = (e) => {
   if (e.repeat || e.target.tagName === "INPUT") return;
   if (mode === "story") {
@@ -436,6 +455,8 @@ function ui() {
           ? target.clean
             ? "Clean strike"
             : "Risky strike"
+          : nearestBody()
+            ? "Tap Drag to move the body"
           : target
             ? "Close to " + pounceRange() + " m"
             : dest
@@ -469,6 +490,7 @@ function tick(dt) {
     pose(a, dt);
   }
   townTick(dt);
+  lifeTick(dt);
   bloodTick(dt);
   if (dragging) connectHands();
   for (let e of evidence)

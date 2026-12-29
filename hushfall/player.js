@@ -81,6 +81,7 @@ function player(dt) {
     } else p.dir += clamp(delta(p.yaw, p.dir), -dt * 5, dt * 5);
   }
   if (!victim && !leap) giveRoom(people);
+  if (!victim && !leap && !dragging) giveRoom(strollers);
   p.lit = lightAt(p);
   pose(p, dt);
 }
@@ -233,6 +234,6 @@ function press() {
 }
 function nearestBody() {
   return people
-    .filter((a) => a.dead && !a.hidden && dist(a, p) < 2.2 && clear(p, a, 0.02))
+    .filter((a) => a.dead && !a.hidden && dist(a, p) < 2.7 && clear(p, a, 0.02))
     .sort((a, b) => dist(a, p) - dist(b, p))[0];
 }

@@ -1,5 +1,5 @@
-// Five ways to know this town. The job changes the workplace, the touch game,
-// the small talk, and what you are good at once you start hunting.
+// Five ways to know this town. The job changes the workplace, the work itself
+// (work.js), the small talk, and what you are good at once you start hunting.
 let nextJob = null;
 const jobs = [
   {
@@ -14,17 +14,19 @@ const jobs = [
     name: "Taxi driver",
     pitch: "Knows every street. You walk and run faster.",
     brief: "you know every shortcut",
-    verb: "Take fare",
-    task: "Book the last fares",
+    verb: "Take keys",
+    pick: "Cab keys",
+    task: "Drive the last fares",
     clock: "Cab office",
   },
   {
     name: "Mail carrier",
     pitch: "Knows everyone’s rounds. You spot people from farther away.",
     brief: "you know their rounds",
-    verb: "Sort",
-    task: "Sort their mail",
-    clock: "Late sort",
+    verb: "Take bag",
+    pick: "Mail bag",
+    task: "Deliver the last letters",
+    clock: "Mail depot",
   },
   {
     name: "Butcher",
@@ -38,8 +40,9 @@ const jobs = [
     name: "Night guard",
     pitch: "Knows how patrols think. Hunters come later and give up sooner.",
     brief: "you know how they search",
-    verb: "Check",
-    task: "Sign them out",
+    verb: "Take torch",
+    pick: "Torch and keys",
+    task: "Walk the last round",
     clock: "Night desk",
   },
 ];
@@ -64,18 +67,8 @@ function chooseJob() {
   );
   $("overlay").classList.add("jobs");
 }
-// Something to say while your hands are busy.
-const chatter = [
-  ["“You’re new. Or I’m old.”", "“Take your time. I’m avoiding my phone.”"],
-  ["“Don’t rush. I’ve got nowhere to be till six.”", "“You ever sleep? No? Good. Me neither.”"],
-  ["“Steady hands. I like that.”", "“My knees say rain.”"],
-  ["“Hear that? No? Quiet street tonight.”", "“You hum when you work. Did you know that?”"],
-];
-const remark = (i) => locals[i].name + ": " + chatter[i][Math.random() < 0.5 ? 0 : 1];
 function workWith(i) {
-  [servePour, serveFare, serveMail, serveCut, serveWatch][jobIndex()](i, () => {
-    dismiss();
-    sound.tone(740, 570, 0.18, 0.07);
+  [workBar, null, null, workButcher, null][jobIndex()](i, () => {
     firstTalk(i, () => {
       story.served[i] = story.met[i] = true;
       persist();
@@ -84,261 +77,6 @@ function workWith(i) {
 }
 const oops = () => sound.tone(190, 120, 0.2, 0.09, 0, "triangle");
 const nice = () => sound.tone(520, 690, 0.12, 0.07);
-function meterBar(at, wide) {
-  const meter = document.createElement("div");
-  meter.id = "liquid";
-  meter.append(document.createElement("div"));
-  meter.style.setProperty("--at", at * 100 + "%");
-  meter.style.setProperty("--wide", wide * 100 + "%");
-  $("extra").append(meter);
-  return meter;
-}
-function servePour(i, done) {
-  const o = locals[i],
-    line = remark(i) + "\nTap Pour, then stop between the pale lines.";
-  panel(o.name + " · " + o.order, line, [
-    ["Pour", () => {}],
-    ["Back", () => {}],
-  ]);
-  const at = 0.39 + 0.07 * i,
-    meter = meterBar(at, 0.25),
-    button = $("choices").firstChild;
-  pour = { v: 0, i, bar: meter.firstChild, running: false };
-  button.onclick = () => {
-    if (!pour.running) {
-      button.textContent = "Stop";
-      pour.running = true;
-      sound.tone(183, 288, 0.23, 0.08);
-    } else if (pour.v < at || pour.v > at + 0.25) {
-      pour.v = 0;
-      pour.running = false;
-      button.textContent = "Pour";
-      oops();
-      $("line").textContent = "Easy does it. Try another pour.";
-    } else done();
-  };
-}
-// Butcher: three cuts, each with a narrower mark.
-function serveCut(i, done) {
-  const orders = ["Two lamb chops", "Bones for soup", "Four slices, thin", "Sausages, a pound"];
-  panel(locals[i].name + " · " + orders[i], remark(i) + "\nCut when the blade is over the mark. Three cuts.", [
-    ["Cut", () => {}],
-    ["Back", () => {}],
-  ]);
-  let cuts = 0,
-    clock = 0,
-    at = 0.4,
-    wide = 0.26;
-  const meter = meterBar(at, wide),
-    button = $("choices").firstChild;
-  meter.classList.add("blade");
-  pour = {
-    v: 0,
-    tick(dt) {
-      clock += dt * (1.5 + cuts * 0.45);
-      this.v = 0.5 - 0.5 * cos(clock);
-      meter.firstChild.style.width = this.v * 100 + "%";
-    },
-    get mark() {
-      return at + wide / 2;
-    },
-  };
-  button.onclick = () => {
-    if (pour.v < at || pour.v > at + wide) {
-      oops();
-      $("line").textContent = "Crooked. Line it up and go again.";
-      return;
-    }
-    sound.puff(1300, 0.09, 0.4);
-    sound.tone(130, 60, 0.1, 0.2);
-    if (++cuts === 3) return done();
-    wide -= 0.05;
-    at = [0.62, 0.17][cuts - 1];
-    meter.style.setProperty("--at", at * 100 + "%");
-    meter.style.setProperty("--wide", wide * 100 + "%");
-    $("line").textContent = cuts === 1 ? "Clean. Two more." : "One more.";
-  };
-}
-// Mail: match three letters to their streets.
-const streetNames = ["Candle Row", "Print Lane", "Friday Street", "Florist Square"];
-function serveMail(i, done) {
-  let sorted = 0,
-    now = i;
-  const text = () => 2 + ((sorted * 13 + i * 7) % 60) + " " + streetNames[now];
-  panel(locals[i].name + " · Collecting mail", remark(i) + "\nPut three letters in the right slots.", [
-    ...streetNames.map((s) => [s, () => {}]),
-  ]);
-  const letter = document.createElement("div");
-  letter.id = "letter";
-  letter.textContent = text();
-  $("extra").append(letter);
-  pour = { tick() {}, get mark() { return now; } };
-  [...$("choices").children].forEach((b, k) => {
-    b.onclick = () => {
-      if (k !== now) {
-        oops();
-        letter.classList.remove("wrong");
-        void letter.offsetWidth;
-        letter.classList.add("wrong");
-        return;
-      }
-      sound.puff(2100, 0.06, 0.2);
-      if (++sorted === 3) return done();
-      now = (now + 1 + ((sorted + i) % 3)) % 4;
-      letter.textContent = text();
-    };
-  });
-}
-// Taxi: hear the route once, then drive it from memory.
-function serveFare(i, done) {
-  const turns = ["Left", "Straight", "Right"],
-    where = ["Cathedral Steps", "the bus depot", "Friday Street", "the florist’s"][i],
-    way = [[0, 1, 2], [2, 2, 0], [1, 0, 0], [2, 0, 1]][i];
-  let step = -1,
-    wait = 0;
-  panel(locals[i].name + " · To " + where, "", turns.map((t) => [t, () => {}]));
-  const buttons = [...$("choices").children];
-  const show_ = () => {
-    step = -1;
-    wait = 2.6;
-    $("line").textContent = remark(i) + "\nRemember the way: " + way.map((t) => turns[t].toLowerCase()).join(", ") + ".";
-    buttons.forEach((b) => (b.disabled = true));
-  };
-  show_();
-  pour = {
-    tick(dt) {
-      if (step >= 0) return;
-      wait -= dt;
-      if (wait > 0) return;
-      step = 0;
-      buttons.forEach((b) => (b.disabled = false));
-      $("line").textContent = "Drive it from memory. First turn?";
-    },
-    get mark() {
-      return step < 0 ? -1 : way[step];
-    },
-  };
-  buttons.forEach((b, k) => {
-    b.onclick = () => {
-      if (step < 0) return;
-      if (k !== way[step]) {
-        oops();
-        show_();
-        return;
-      }
-      nice();
-      if (++step === 3) return done();
-      $("line").textContent = step === 1 ? "Good. Next turn?" : "And the last one?";
-    };
-  });
-}
-// Night guard: find the person on camera. One of these nights it isn't a person.
-function drawCamera(canvas, seed, who) {
-  const g = canvas.getContext("2d"),
-    w = canvas.width,
-    h = canvas.height;
-  g.fillStyle = "#1c3038";
-  g.fillRect(0, 0, w, h);
-  g.fillStyle = "#294550";
-  g.fillRect(0, h * 0.62, w, h);
-  for (let k = 0; k < 5; k++) {
-    g.fillStyle = k % 2 ? "#15242b" : "#1a2b33";
-    g.fillRect(((k * 37 + seed * 23) % 100) * w * 0.01, h * 0.1, w * 0.17, h * 0.55);
-  }
-  g.fillStyle = "#7fa3a5";
-  const lx = w * (0.15 + ((seed * 0.37) % 0.7));
-  g.fillRect(lx, h * 0.2, 2, h * 0.45);
-  g.fillRect(lx - 3, h * 0.16, 8, 4);
-  if (who) {
-    const x = w * (0.3 + ((seed * 0.29) % 0.42)),
-      tall = who === "it" ? 1.42 : 1;
-    const foot = h * 0.86,
-      top = foot - 30 * tall;
-    g.fillStyle = "#060b0e";
-    g.beginPath();
-    g.ellipse(x, top + 4, 3.2, 4.4, 0, 0, 7);
-    g.fill();
-    g.beginPath();
-    g.moveTo(x - 2, top + 7);
-    g.lineTo(x - 6.5, top + 11);
-    g.lineTo(x - 5, foot);
-    g.lineTo(x + 5, foot);
-    g.lineTo(x + 6.5, top + 11);
-    g.lineTo(x + 2, top + 7);
-    g.fill();
-    if (who === "it") {
-      g.strokeStyle = "#060b0e";
-      g.lineWidth = 1.6;
-      for (const s of [-1, 1]) {
-        g.beginPath();
-        g.moveTo(x + 5 * s, top + 11);
-        g.lineTo(x + 10 * s, top + 23);
-        g.lineTo(x + 9 * s, top + 33);
-        g.stroke();
-      }
-      g.fillStyle = "#ff3a30";
-      g.fillRect(x - 2.2, top + 3, 1.4, 1.4);
-      g.fillRect(x + 0.8, top + 3, 1.4, 1.4);
-    }
-  }
-  g.fillStyle = "#ffffff12";
-  for (let y = 0; y < h; y += 3) g.fillRect(0, y, w, 1);
-}
-function serveWatch(i, done) {
-  let found = 0,
-    spot = 0,
-    strange = false;
-  panel(locals[i].name + " · Signing out", remark(i) + "\nFind the person on camera. Two sightings.", [["Back", () => {}]]);
-  const wall = document.createElement("div");
-  wall.id = "cameras";
-  $("extra").append(wall);
-  const deal = () => {
-    spot = (i * 3 + found * 4 + 1) % 6;
-    strange = found === 1 && story.served.filter(Boolean).length === 3;
-    wall.replaceChildren(
-      ...Array.from({ length: 6 }, (_, k) => {
-        const b = document.createElement("button"),
-          c = document.createElement("canvas");
-        c.width = 88;
-        c.height = 52;
-        drawCamera(c, k * 5 + i * 3 + found * 11, k === spot ? (strange ? "it" : "person") : "");
-        b.setAttribute("aria-label", "Camera " + (k + 1));
-        b.append(c);
-        b.onclick = () => pick(k, c);
-        return b;
-      }),
-    );
-  };
-  let leaving = 0;
-  const pick = (k, c) => {
-    if (leaving) return;
-    if (k !== spot) return oops();
-    nice();
-    if (strange) {
-      drawCamera(c, 3, "");
-      sound.scrape();
-      $("line").textContent = "It looked straight at the camera. Now it’s gone.";
-      leaving = 1.7;
-      return;
-    }
-    if (++found === 2) return done();
-    $("line").textContent = "That’s one. Again.";
-    deal();
-  };
-  deal();
-  pour = {
-    tick(dt) {
-      if (leaving && (leaving -= dt) <= 0) {
-        leaving = 0;
-        this.tick = () => {};
-        done();
-      }
-    },
-    get mark() {
-      return leaving ? -1 : spot;
-    },
-  };
-}
 // First words in the other four jobs. The bar's are in talk.js.
 const jobTalk = {
   1: [

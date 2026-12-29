@@ -4,7 +4,7 @@ const S = {
   creep: 1.48,
   walk: 2.85,
   run: 5.7,
-  drag: 0.86,
+  drag: 1.5,
   vision: 14,
   fog: 0.042,
   hearing: 10,

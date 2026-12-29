@@ -211,50 +211,6 @@ body.human:has(#overlay:not([hidden])) #storyLayer {
     font-size: 9px;
   }
 }
-#liquid:after {
-  width: var(--wide, 25%);
-}
-#liquid.blade div {
-  background: none;
-  border-right: 4px solid #f3efe2;
-}
-#letter {
-  width: 230px;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 15px 18px;
-  background: #ebdfc4;
-  color: #2b2320;
-  font: 19px Georgia, serif;
-  border-right: 26px solid #a4473d;
-}
-#letter.wrong {
-  animation: wrong 0.28s;
-}
-@keyframes wrong {
-  25% {
-    transform: translateX(-7px);
-  }
-  75% {
-    transform: translateX(7px);
-  }
-}
-#cameras {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-#cameras button {
-  height: auto;
-  padding: 2px;
-  background: #0b1116;
-}
-#cameras canvas {
-  position: static;
-  display: block;
-  width: 100%;
-  height: clamp(52px, 17vh, 84px);
-}
 #choices button:disabled {
   opacity: 0.35;
 }
@@ -272,4 +228,23 @@ body.human:has(#overlay:not([hidden])) #storyLayer {
 #overlay.jobs #choices button::first-line {
   font: bold 14px Arial;
   color: #ffe3b8;
+}
+#work {
+  position: fixed;
+  inset: 0;
+  display: none;
+}
+.bench #work {
+  display: block;
+}
+.bench #stick,
+.bench #waymarks {
+  display: none;
+}
+.bench #action {
+  height: 44px;
+  width: auto;
+  border-radius: 22px;
+  padding: 0 16px;
+  font-size: 11px;
 }
