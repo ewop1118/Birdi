@@ -254,11 +254,11 @@ check("hide",function(){
 });
 
 check("win",function(){
-  for(let job=0;job<5;job++)for(const kill of [false,true]){
-   saveData={job}; restart();reduced=!kill;
-   const count=kill?4:6;
+  for(let job=0;job<5;job++)for(const heat of [0,100])for(const kills of [0,2,4]){
+   saveData={job,watch:{heat,leads:[],status:"active"}}; restart();reduced=!kills;
+   const count=6-kills/2;
    for(let i=0;i<count;i++){
-   const a=people[i];
+   const a=people[i],kill=i<kills;
    Object.assign(p,{x:0,z:32,yaw:0,dir:0,low:1});
    Object.assign(a,{x:0,z:30,dir:0,look:0,safe:-1,alert:0,fear:0});
    press(); if(!leap)throw Error("strike");
@@ -269,7 +269,7 @@ check("win",function(){
    release();
    }
    Object.assign(p,home);for(let i=0;i<6&&mode==="play";i++)tick(.033);
-   if(mode!=="end"||$("title").textContent!=="Home"||blood<150||killed!==(kill?4:0))throw Error("win "+blood+" "+killed);
+   if(mode!=="end"||$("title").textContent!=="Home"||blood<150||killed!==kills)throw Error("win "+blood+" "+killed);
   }
 });
 
@@ -396,4 +396,52 @@ check("empire",function(){
   elapsed=59;empire.tick(.02);elapsed=105;empire.tick(.02);
   restart();ui();renderNight();
   assert.equal(saveData.empire.crew.length,4);assert.ok(saveData.empire.owned.every(Boolean));
+});
+
+check("Replay isolation and New game",function(){
+  saveData={ch:4,job:1,evolution:{blood:220,levels:[1,2,1]},conscience:{score:65},watch:{heat:92},empire:{cash:55}};
+  keepTown();saveLook();
+  const before=localStorage.getItem(slot),appearance=localStorage.getItem(lookSlot);
+  front();assert.equal($("newGame").hidden,false);
+  $("newGame").onclick();$("choices").children[0].onclick();
+  assert.equal(localStorage.getItem(slot),before);
+  let setup=false;
+  openCreator=next=>{setup=next===chooseJob};
+  $("newGame").onclick();$("choices").children[1].onclick();assert.ok(setup);
+  for(let i of [1,2,3,4]){
+    chapterSelect();$("choices").children[i].onclick();
+    persist();keepTown();look.hair=20;saveLook();
+    assert.equal(localStorage.getItem(slot),before);
+    assert.equal(localStorage.getItem(lookSlot),appearance);
+  }
+});
+
+check("Noise and heat recovery",function(){
+  saveData={ch:4,watch:{heat:100,leads:[],status:"active"}};
+  restart();assert.equal(suspicion,30);
+  Object.assign(p,{x:0,z:32,speed:S.walk,low:0,wet:false});
+  const observer={x:0,z:30,dir:PI};
+  const expected=1-2/(S.hearing*(S.walk/S.run)**.82);
+  assert.ok(Math.abs(sense(observer).noise-expected)<1e-8);
+  predator.toggle();assert.equal(sense(observer).noise,0);
+  predator.toggle();predator.impact({snake:false});
+  assert.ok(sense(observer).noise>expected);
+  elapsed+=.12;assert.ok(Math.abs(sense(observer).noise-expected)<1e-8);
+  end("Caught");assert.equal(saveData.watch.heat,94);
+  restart();concealed=12;cityWatch.tick(.03);assert.equal(saveData.watch.heat,89);
+  Object.assign(people[0],{ally:true,x:p.x,z:p.z});cityWatch.tick(.03);
+  assert.equal(saveData.watch.heat,84);
+  Object.assign(p,{x:48,z:11});cityWatch.clue(p,"blood");cityWatch.tick(.02);
+  cityWatch.meet();$("choices").children[1].onclick();assert.equal(saveData.watch.heat,76);
+});
+
+check("Rook warning and concealment",function(){
+  restart();Object.assign(p,{x:48,z:9,lit:1});soaked=.8;
+  cityWatch.clue({x:48,z:11},"blood");
+  function advance(n){for(let j=0;j<n;j++){elapsed+=.025;cityWatch.tick(.025)}}
+  advance(80);assert.ok(cityWatch.warning);assert.equal(suspicion,0);
+  p.z=16;advance(65);assert.equal(cityWatch.warning,"");
+  p.z=9;advance(90);assert.equal(suspicion,0);
+  advance(34);assert.equal(suspicion,6);
+  p.z=16;advance(64);assert.equal(cityWatch.warning,"");
 });

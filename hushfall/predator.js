@@ -122,7 +122,7 @@ const predator = (() => {
       if (a.down) roof = null;
       else if (roof.side) p.yaw = roof.side * PI/2;
       motion = null;
-      noiseUntil = elapsed+.25;
+      if (a.down) noiseUntil = elapsed+.08;
       sound.tone(133,49,.2,.22);
     }
     return true;
@@ -174,7 +174,7 @@ const predator = (() => {
   function impact(l) {
     stop = l.snake ? .054 : .088;
     if (!l.snake) {
-      noiseUntil = elapsed+.36;
+      noiseUntil = elapsed+.08;
       sound.tone(72,26,.34,.28);
       if (l.height) spray(l.a.x,1.2,l.a.z,p.dir,28,5,3.2);
     }

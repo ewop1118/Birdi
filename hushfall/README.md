@@ -1,6 +1,6 @@
 # Hushfall
 
-Playable chapters I–III lead through First Hunger to repeatable six-minute hunts in Chapter IV. Start New story or use Chapters to test a section. Tap a name or objective to walk there, or move manually and press the action button. Tap Pour and stop inside the marked zone. Choose and name a pet, then fill its bowl and pet it. Over three nights decide who to trust. Follow the drops to the lair and tap Rise to wake up changed. Story progress saves locally in this browser. Chapter selection starts a fresh checkpoint. Reloading during the hunt starts that night again.
+Playable chapters I–III lead through First Hunger to repeatable six-minute hunts in Chapter IV. Start New story or use Chapters to test a section. Tap a name or objective to walk there, or move manually and press the action button. Tap Pour and stop inside the marked zone. Choose and name a pet, then fill its bowl and pet it. Over three nights decide who to trust. Follow the drops to the lair and tap Rise to wake up changed. Story progress saves locally in this browser. Chapters starts a temporary replay. Exit replay or reload to return to the main campaign. New game asks for confirmation before character creation and replaces the campaign on job selection. Reloading during the hunt starts that night again.
 
 ## Play
 
@@ -26,7 +26,7 @@ On desktop use WASD, Shift to run, C to creep, mouse drag to look, Space for the
 
 ### Hunting styles
 
-Tap Jaguar or Snake (Q) to switch on open ground. Jaguar moves low and makes more noise. Near a crate or brass ladder, tap Climb (F). Walk along the roof, face the street and drop on a target within six metres. Down (F) returns to the spot you climbed from. The seven fire escapes have new roof decks with amber corner lights.
+Tap Jaguar or Snake (Q) to switch on open ground. Jaguar uses normal walking noise with a short burst on impact or landing. Near a crate or brass ladder, tap Climb (F). Walk along the roof, face the street and drop on a target within six metres. Down (F) returns to the spot you climbed from. The seven fire escapes have new roof decks with amber corner lights.
 
 Snake slips silently along walls and squeezes through smaller gaps. Stand still in shadow for 0.8 seconds until Coiled appears. Strike within four metres before moving. An uncoiled strike is risky and needs 1.65 metres. Slide clear of narrow gaps before switching or dragging. predator.js handles both styles, traversal, and impact timing.
 
@@ -40,7 +40,7 @@ Returning home records each person spared or killed by name. Evolution → Human
 
 ### City response
 
-The Gazette reports heat after successful hunts. Rumors begin at 20, curfew at 40, police at 60 and UV teams with hounds and silver snares at 80. Avoid running under lamps after curfew. The violet rings around drains slow you briefly. Messy attacks, discoveries, witnesses and exposed bodies raise heat. A clean night lowers it by 16. Detective Ada Rook follows incident locations. Avoid her or get close and tap Detective (T) to misdirect, turn or kill her. watch.js stores case history in the watch field.
+The Gazette reports heat after successful hunts. Rumors begin at 20, curfew at 40, police at 60 and UV teams with hounds and silver snares at 80. Avoid running under lamps after curfew. The violet rings around drains slow you briefly. Messy attacks, discoveries, witnesses and exposed bodies raise heat. A clean night lowers it by 16. Defeat cools heat by 6 and starting suspicion caps at 30. Once each night, hide quietly for 12 seconds or approach an ally for 5 heat relief each. Giving Rook a false address removes 8 heat once per night. Rook warns for three seconds before identification adds 6 suspicion. Break sight for 1.5 seconds to lose pursuit. Detective Ada Rook follows incident locations. Avoid her or get close and tap Detective (T) to misdirect, turn or kill her. watch.js stores case history in the watch field.
 
 ### The old quay
 

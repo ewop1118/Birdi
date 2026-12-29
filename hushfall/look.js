@@ -129,6 +129,7 @@ try {
   // Private browsing. The default look still works.
 }
 function saveLook() {
+  if (chapterReplay) return;
   try {
     localStorage.setItem(lookSlot, JSON.stringify(look));
   } catch (e) {

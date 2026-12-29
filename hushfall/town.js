@@ -45,6 +45,7 @@ function town() {
   return (saveData.town ??= { night: 1, missing: [], spared: [], known: [] });
 }
 function keepTown() {
+  if (chapterReplay) return;
   try {
     localStorage.setItem(slot, JSON.stringify(saveData));
   } catch (e) {
