@@ -44,7 +44,9 @@ The Gazette reports heat after successful hunts. Rumors begin at 20, curfew at 4
 
 ### The old quay
 
-After each returning shift, examine the brass fare, ribbon and watch in order. Feeding on Oren, Bea or Ivo respectively triggers the corresponding memory automatically when the shift ends. Each memory has two playable destinations. echoes.js bakes a gaslit version of the first street and keeps the contemporary streets and traffic out of view.
+After each returning shift, examine the brass fare, ribbon and watch in order. Feeding on Oren, Bea or Ivo respectively triggers the corresponding memory automatically when the shift ends. Each memory checkpoints at every stop. Steer manually with the stick or WASD. In 1849 drive nine fares and clues along the quay. Push forward to trot, steer sideways around stopped coaches, and pull back to reverse. Brake by the marker before interacting. The coach turns toward the next stop.
+
+In 1876 sneak past the bell keepers and free Silas. In 1898 steal the tongue while Sabine patrols, then escape to the ferry. Crouch near the side walls to hide from the red beams. Being spotted returns you to the last checkpoint. In the tower, tap the action during a bell strike to mask the sound. The HUD also shows the timing for silent play. echoes.js bakes a gaslit version of the first street and keeps the contemporary streets and traffic out of view.
 
 ### The cathedral
 

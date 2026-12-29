@@ -385,12 +385,41 @@ check("echo",function(){
    end("Home");$("play").onclick();story.served.fill(true);afterShift();
    if(storyLocked())pick();
    if(story.room!=="echo")throw Error("memory");
-   for(let k=0;k<2;k++){
-    storyFrame(0);storyAct();
-    for(let j=0;j<600&&!storyLocked();j++)storyStep(1/30);
-    if(!storyLocked())throw Error("stuck");
+   const count=[9,9,10][i];
+   const start=roomTime;
+   let beforeReload=0;
+   for(let k=0;k<count;k++){
+    storyFrame(0);
+    assert.equal(story.echoStep,k);
+    if(k===4){
+      beforeReload=roomTime;
+      const x=p.x,z=p.z;
+      setupRoom(true);storyFrame(0);
+      assert.equal(story.echoStep,k);assert.equal(p.x,x);assert.equal(p.z,z);
+    }
+    const dest=current;
+    storyAct();assert.equal(walkTo,null);
+    if(i && !p.low)storyAct();
+    for(let j=0;j<7000 && !storyLocked();j++){
+      const dz=Math.abs(dest.z-p.z), dx=dest.x-p.x;
+      if(!i){
+        const sign=Math.cos(p.yaw)>0?1:-1;
+        const side=(dz>8?3.25:dest.x)-p.x;
+        stick.x=Math.abs(side)>.1?Math.sign(side)*sign:0;
+        stick.z=dz>1.7?1:0;
+      }else{
+        const side=dest.x<0?-4.25:4.25;
+        const target=Math.abs(p.x-side)>.12?{x:side,z:p.z}:dest;
+        p.yaw=angle(p,target);
+        keys.KeyW=dist(p,dest)>1.15;
+      }
+      storyStep(1/30);
+      if(dist(p,dest)<(i?1.4:2.1))storyAct();
+    }
+    if(!storyLocked())throw Error("stuck "+[i,k,p.x,p.z,dest.x,dest.z]);
     pick();
    }
+   console.log("Memory",i,"simulated seconds",Math.round(roomTime+beforeReload-start));
    if(storyLocked())$("choices").children[1].onclick();
    if(mode!=="play"||saveData.recalled!==i+1||!city.visible)throw Error("exit")
   }

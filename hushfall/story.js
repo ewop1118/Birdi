@@ -646,6 +646,13 @@ function storyStep(dt) {
   const bar_ = story.room === "bar";
   const inputX = stick.x + +!!keys.KeyD - !!keys.KeyA,
     inputZ = stick.z + +!!keys.KeyW - !!keys.KeyS;
+  if(story.room==="echo" && echoes.driving()){
+    echoes.drive(dt,inputX,inputZ);
+    echoes.tick(dt);
+    if(roomTime>asideEnd)$("aside").textContent="";
+    if(roomTime-story.lastWrite>1)savePlace();
+    return;
+  }
   let m = clamp(hypot(inputX, inputZ)),
     f = p.yaw + atan2(inputX, inputZ);
   if (bar_ && !biting()) windowWatcher(dt);
@@ -698,7 +705,7 @@ function storyStep(dt) {
       p.low = 0.8;
     }
     if (story.room === "flat") petTick(dt);
-  } else if(story.room==="echo") echoes.tick();
+  } else if(story.room==="echo") echoes.tick(dt);
   else if (story.room==="vigil") humanity.vigilTick();
   else if (story.ch === 3.5) firstHunger.tick(dt);
   else outsideStep(dt);
@@ -742,7 +749,8 @@ function storyFrame(dt) {
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
     }
-  } else streetCamera();
+  } else if(story.room==="echo") echoes.view();
+  else streetCamera();
   if(story.ch===3.5) firstHunger.portrait();
   show($("storyLabel"), "text", story.room==="echo" ? "Memory · "+((story.recalled||0)+1)+" / 3" : story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? "First Hunger" : [
     "",
