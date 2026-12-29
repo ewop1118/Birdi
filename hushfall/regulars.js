@@ -65,22 +65,9 @@ const regulars=(()=>{
     get(k);
     return k;
   }
-  function guest(i,done){
-    const k=seat(i), a=get(k), c=humanity.record();
-    const bond=(c.guests??={})[k]??={visits:0,trust:0};
-    const missing=c.history.slice().reverse().find(o=>o.fate==="killed"&&o.night>=town().night-2);
-    const line=(missing&&!bond.visits?"Did "+missing.name+" come in yesterday? ":"")+a.arc[bond.visits%3];
-    function reply(delta){
-      bond.visits++;bond.trust+=delta;
-      if(!town().known.includes(a.name))town().known.push(a.name);
-      c.relations[a.name]=bond.trust>=2?"ally":bond.trust<0?"enemy":"guarded";
-      panel(a.name,delta>0?(bond.visits>1?"You remembered. That means a lot.":"I’ll let you know how it goes."):"Fine. Just the order, then.",[["Finish the order",done]]);
-    }
-    panel(a.name+" · "+a.job,line,[["Tell me more",()=>reply(1)],["I’m busy",()=>reply(-1)]]);
-  }
   function walkers(){
     const c=saveData.conscience;
     return [...new Set([...(c?.seats||[]),...(c?.pool||[])])].filter(k=>k>=10&&!gone(k)).map(get);
   }
-  return {get,assign,seat,guest,walkers};
+  return {get,assign,seat,walkers};
 })();

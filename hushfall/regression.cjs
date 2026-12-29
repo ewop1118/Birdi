@@ -692,3 +692,22 @@ check("Replacement regulars",function(){
   }
  }
 });
+
+check("Shift conversations",function(){
+ saveData={ch:4};restart();end("Home");$("play").onclick();
+ for(const k of [0,1,2,3,10,11,12,13,14,15,16,17,18,19,20,21]){
+  let last="";
+  for(let j=0;j<12;j++){
+   const c=humanity.record(), i=k<4?k:0;
+   c.seats[i]=k;
+   c.rain=j%2===1;
+   story.job=j%5;
+   humanity.talk(i,()=>{});
+   const line=$("line").textContent;
+   assert(line&&line!==last);last=line;
+   $("choices").children[0].onclick();$("choices").children[0].onclick();
+   town().night++;
+  }
+  assert.equal(humanity.record().guests[k].visits,12);
+ }
+});
