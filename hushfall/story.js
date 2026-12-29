@@ -32,6 +32,7 @@ function persist() {
   }
 }
 function front() {
+  $("evolve").hidden = !saveData.evolution;
   $("menu").classList.add("front");
   $("begin").hidden = false;
   $("begin").textContent = saveData.ch ? "Continue" : "New story";
@@ -46,6 +47,7 @@ function front() {
   $("character").onclick = () => openCreator();
 }
 function hideFront() {
+  $("evolve").hidden = true;
   $("begin").hidden = true;
   $("menu").classList.remove("front");
   $("eyebrow").textContent = "Chapter IV · The Hunt";

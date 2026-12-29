@@ -15,7 +15,7 @@ const predator = (() => {
   }
 
   function free() {
-    return mode === "play" && !motion && !victim && !leap && !dragging;
+    return mode === "play" && !evolution.bats && !motion && !victim && !leap && !dragging;
   }
   function toggle() {
     if (!free()) return;
@@ -35,12 +35,53 @@ const predator = (() => {
         near = d;
       }
     }
+    if (!best && evolution.level(0)>=3) {
+      for (const b of walls) {
+        if (b.h<6) continue;
+        const x=clamp(p.x,b.x-b.w,b.x+b.w), z=clamp(p.z,b.z-b.d,b.z+b.d);
+        const d=hypot(x-p.x,z-p.z);
+        if (d>.3 && d<1.12) {
+          const tx=x+.38*(p.x-x)/d, tz=z+.38*(p.z-z)/d;
+          if (!blocked(tx,tz,.32,4)) {
+            Object.assign(wallHold,{x:tx,z:tz});
+            return wallHold;
+          }
+        }
+      }
+    }
     return best;
+  }
+  const wallHold={h:4,w:0,d:0,side:0};
+  function glide() {
+    if (!roof || motion) return false;
+    let next=null, score=26;
+    for (const r of huntPerches) {
+      if (r===roof || !r.side) continue;
+      const d=dist(p,r), turn=Math.abs(delta(angle(p,r),p.yaw));
+      if (turn>.96 || d+turn*4>=score || !clear(p,r,.25,4.15)) continue;
+      next=r;
+      score=d+turn*4;
+    }
+    if (!next) return false;
+    for (let i=0;i<12;i++) {
+      const x=next.x+next.side*1.52,z=next.z+sin(i*2.4)*2;
+      if (blocked(x,z)) continue;
+      foot.x=x; foot.z=z;
+      motion={fly:true,t:0,x:p.x,z:p.z,h:p.jump,to:next,duration:dist(p,next)/8+.42};
+      p.dir=p.yaw=angle(p,next);
+      roof=next;
+      return true;
+    }
+    return false;
   }
   function climb() {
     if (!free() || snake) return;
     const down = !!roof, r = roof || closest();
     if (!r) return;
+    if (!down && r===wallHold) {
+      if (hunger>94) return notify("Too hungry to scale this wall");
+      hunger+=5;
+    }
     if (!down) {
       foot.x = p.x;
       foot.z = p.z;
@@ -55,6 +96,16 @@ const predator = (() => {
   function traverse(dt) {
     const a = motion;
     if (!a) return false;
+    if (a.fly) {
+      a.t=clamp(a.t+dt/a.duration);
+      p.x=a.x+(a.to.x-a.x)*a.t;
+      p.z=a.z+(a.to.z-a.z)*a.t;
+      p.jump=a.h+(a.to.h-a.h)*a.t+1.35*sin(PI*a.t);
+      p.air=sin(PI*a.t);
+      pose(p,dt);
+      if (a.t===1) motion=null;
+      return true;
+    }
     a.t = clamp(a.t + dt / (a.down ? .48 : roof.h*.19+.22));
     const u = a.t, t = u*u*(3-2*u);
     // Pull vertically first. Reverse the arc to clear the rim on descent.
@@ -160,10 +211,10 @@ const predator = (() => {
   reset();
   document.getElementById("form").onclick = toggle;
   document.getElementById("climb").onclick = climb;
-  return {reset,toggle,climb,traverse,travel,animate,path,launch,impact,freeze,ui,
+  return {glide,get flying(){return !!motion?.fly},reset,toggle,climb,traverse,travel,animate,path,launch,impact,freeze,ui,
     get snake(){return snake}, get high(){return !!roof}, get moving(){return !!motion},
     get height(){return roof ? p.jump : leap?.height ? p.jump : 0},
     get coiled(){return coil===1}, get loud(){return elapsed<noiseUntil},
-    get canGrab(){return !roof && !motion && !blocked(p.x,p.z)}
+    get canGrab(){return !evolution.bats && !roof && !motion && !blocked(p.x,p.z)}
   };
 })();

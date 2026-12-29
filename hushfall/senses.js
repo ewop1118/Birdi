@@ -38,6 +38,7 @@ function sense(a) {
     if (predator.snake) sound = 0;
     else sound = predator.loud ? 9 : sound * 1.32;
   }
+  if (evolution.bats) {seen=false;sound=0;}
   if (!clear(a, p)) sound *= 0.36;
   return {
     seen,
@@ -50,9 +51,10 @@ function running() {
   return p.speed > S.walk + 0.5;
 }
 function pounceRange() {
-  if (predator.high) return 6;
-  if (predator.snake) return predator.coiled ? 4 : 1.65;
-  return running() ? S.runningPounce : S.pounce;
+  const extra=evolution.level(0)>=2 ? 2 : 0;
+  if (predator.high) return 6+extra;
+  if (predator.snake) return (predator.coiled ? 4 : 1.65)+extra;
+  return (running() ? S.runningPounce : S.pounce)+extra;
 }
 function choose() {
   let best = null;

@@ -76,6 +76,10 @@ function strike(l) {
   a.phone = false;
   a.low = 0;
   grip = (l.clean ? 5 : 2.2) + (l.snake ? 0 : 1);
+  if (evolution.level(0) && hunger<98) {
+    grip += 2;
+    hunger += 2;
+  }
   progress = 0;
   feeding = false;
   notify(l.clean ? "Unseen • hold Feed" : "Struggling • hold Feed");

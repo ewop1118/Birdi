@@ -30,6 +30,10 @@ Tap Jaguar or Snake (Q) to switch on open ground. Jaguar moves low and makes mor
 
 Snake slips silently along walls and squeezes through smaller gaps. Stand still in shadow for 0.8 seconds until Coiled appears. Strike within four metres before moving. An uncoiled strike is risky and needs 1.65 metres. Slide clear of narrow gaps before switching or dragging. predator.js handles both styles, traversal, and impact timing.
 
+### Evolution
+
+Getting home banks the night’s blood. Open Evolution after a win or from the title to spend it. Each path unlocks in order. Body adds claws (+2 hunger on a grip), two extra metres of reach (+4 when needed), wall holds (+5 via Climb), then wings. Face another roof while perched and choose Wings from Powers (R). Shadow grants a forward dash from darkness, four seconds as bats and a lamp blackout lasting until dawn. Mind reveals hearts through walls for twelve seconds, calms frightened people and removes a nearby witness’s memory. The Powers menu shows hunger costs. Changes to fangs, hands, veins, eyes and wings attach to the saved character during hunts. Progress lives under evolution in the story save.
+
 ## Source
 
 The labeled settings.js section controls movement, vision, fog, pounce, feeding, suspicion thresholds and night length. world.js builds the city, materials, camera renderer and articulated figures. player.js handles movement and the grab. people.js handles routes and reactions. senses.js determines sight, noise and strike quality. hunger.js handles blood and evidence. suspicion.js runs the hunter. upgrades.js contains level-one heartbeat sense. audio.js synthesizes the street, bar and flat, a slow piano, footsteps for you, passers-by and the hunter, screams and the heartbeat. Bodies are built in person() in world.js from the named shapes above it, and drawn in one batch per shape. In game.js, use show() and hide() for anything updated every frame. game.js coordinates input, clock, HUD and outcomes. Scripts load in the order in index.html.

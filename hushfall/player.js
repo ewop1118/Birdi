@@ -70,7 +70,8 @@ function player(dt) {
               ? S.run
               : S.walk;
       if (hasPerk(1) && !low) s *= 1.1;
-      if (predator.snake) s = Math.min(s,low ? .86 : 1.65);
+      if (evolution.bats) s=6.8;
+      else if (predator.snake) s = Math.min(s,low ? .86 : 1.65);
       if (predator.high) s = Math.min(s,1.85);
       const ox = p.x, oz = p.z;
       predator.travel(sin(dir)*s*dt,-cos(dir)*s*dt);
@@ -209,7 +210,7 @@ function camera() {
   street.uniforms.focus.value.set(x, z, radius, 1 - 0.75 * view.tight + view.fade * (1 + 0.75 * view.tight));
 }
 function press() {
-  if (mode !== "play" || leap || dragging || predator.moving) return;
+  if (evolution.bats || mode !== "play" || leap || dragging || predator.moving) return;
   if (victim) {
     if (!feeding && progress === 0 && blood >= S.goal) bonusDanger(victim);
     feeding = true;
@@ -220,6 +221,10 @@ function press() {
     let a = t.a,
       f = angle(p, a),
       d = Math.max(0, t.d - 0.62);
+    if (evolution.level(0)>=2 && t.d>(predator.high?6:predator.snake?(predator.coiled?4:1.65):running()?S.runningPounce:S.pounce)) {
+      if (hunger>=96) return notify("Too hungry to bound");
+      hunger+=4;
+    }
     incidentFor(a).strike = true;
     p.dir = f;
     p.yaw += delta(f, p.yaw);

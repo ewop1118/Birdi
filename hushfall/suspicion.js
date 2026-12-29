@@ -34,7 +34,7 @@ function hunterSight(a, dt) {
     a.noticeTime += dt;
     a.clearTime = 0;
   } else if ((a.clearTime += dt) > 0.33) a.noticeTime = null;
-  const acquired = lit && a.noticeTime >= S.warningLead;
+  const acquired = !evolution.bats && lit && a.noticeTime >= S.warningLead;
   let strength = fringe
     ? acquired
       ? 0.42

@@ -75,6 +75,8 @@ function end(reason) {
             ? "Nightstalker"
             : "Ravager";
   const names = morning(reason);
+  $("evolve").hidden = reason !== "Home";
+  if (reason === "Home") evolution.reward();
   menu(
     reason,
     "Hunter rank &nbsp; <strong>" +
@@ -98,6 +100,7 @@ function end(reason) {
   );
 }
 function restart() {
+  evolution.reset();
   predator.reset();
   leaveStory();
   for (let a of [...people, hunter]) removeActor(a);
@@ -156,6 +159,7 @@ function restart() {
   msgUntil = 6;
 }
 function start() {
+  $("evolve").hidden=true;
   if (mode === "title") hideFront();
   if (mode === "end") {
     restart();
@@ -313,6 +317,7 @@ onkeydown = (e) => {
     press();
   }
   if (e.code === "KeyE") grab();
+  if (e.code === "KeyR") evolution.list();
   if (e.code === "KeyQ") predator.toggle();
   if (e.code === "KeyF") predator.climb();
 };
@@ -341,12 +346,12 @@ function label(a) {
       v.z > 0 &&
       Math.abs(v.x) < 1 &&
       dist(p, a) < (hasPerk(2) ? 32 : 20) &&
-      clear(p, a, 0.01, 1.55);
+      (evolution.pulse || clear(p, a, 0.01, 1.55));
   hide(a.tag, !visible);
   if (!visible) return;
   show(a.tag, "left", (v.x + 1) * 50 + "%");
   show(a.tag, "top", (1 - v.y) * 50 + "%");
-  show(a.tag, "text", (isKnown(a) && dist(a, p) < 14 ? firstName(a.who.name) + " " : "") +
+  show(a.tag, "text", (evolution.pulse ? "♥ " : "") + (isKnown(a) && dist(a, p) < 14 ? firstName(a.who.name) + " " : "") +
     { Calm: "◇", Uneasy: "?", Searching: "⌕", Fleeing: "!" }[a.state] +
     (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : ""));
   show(a.tag, "color", a.fear > 0 ? "#ff544e" : a.alert > 0.26 ? "#ffbe68" : "#f1f2dc");
@@ -482,6 +487,7 @@ function ui() {
   people.forEach(label);
   speechUI();
   predator.ui(ready);
+  hide($("powers"),!(evolution.level(1)||evolution.level(2)||evolution.level(0)>=4));
 }
 function tick(dt) {
   dt = predator.freeze(dt);
@@ -491,6 +497,7 @@ function tick(dt) {
   if (elapsed >= S.night) return end("Sunrise");
   if (hunger >= 100) return end("Starved");
   player(dt);
+  evolution.update();
   for (let a of people) {
     if (a !== leap?.a) pedestrian(a, dt);
     pose(a, dt);
