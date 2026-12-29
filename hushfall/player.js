@@ -63,7 +63,7 @@ function player(dt) {
         s = dragging
           ? S.drag
           : low
-            ? S.creep * clamp(m * 2, 0.25, 1)
+            ? S.creep * .82 * clamp(m * 2, 0.25, 1)
             : m > 0.88 &&
                 (keys.ShiftLeft ||
                   keys.ShiftRight ||
@@ -90,6 +90,10 @@ function player(dt) {
   if (!predator.high && !victim && !leap) giveRoom(people);
   if (!predator.high && !victim && !leap && !dragging) giveRoom(strollers);
   p.lit = lightAt(p);
+  p.cover = findCover();
+  const car = p.cover?.kind==="trunk";
+  if (car) p.sill = p.cover.x;
+  p.slide = victim || leap || dragging ? 0 : clamp(p.slide+(car?1:-1)*dt*5);
   pose(p, dt);
   predator.animate(dt);
 }
@@ -269,14 +273,15 @@ function camera() {
     b = u * u * (3 - 2 * u);
   // Keep the requested bearing even as the boom retracts.
   const offset=clamp(cam.aspect*.57,.82,1.5), shoulder=atan2(offset,2.65);
-  let radius = hypot(2.65, offset) * (1 - b) + 3.56 * b;
+  const prowl = clamp((p.low-.36)/.64);
+  let radius = hypot(2.65, offset)*(1-.22*prowl) * (1 - b) + 3.56 * b;
   let x = p.x + sin(p.dir) * b * 0.265,
     z = p.z - cos(p.dir) * b * 0.265;
   let desired = p.yaw - shoulder * (1 - b) - view.side * PI * 0.5 * b;
   let yaw = desired,
     hit = p.land * p.land;
   let height =
-    (1.85 - 0.45 * p.low - 0.12 * p.load) * (1 - b) + 1.41 * b - 0.084 * p.land;
+    (1.85 - 0.45 * p.low - .39*prowl - 0.12 * p.load) * (1 - b) + 1.41 * b - 0.084 * p.land;
   if (dragging) {
     x += 0.86 * sin(p.dir);
     z -= 0.86 * cos(p.dir);
@@ -341,6 +346,7 @@ function press() {
       tx: p.x + d * sin(f),
       tz: p.z - d * cos(f),
     };
+    p.cover=null;
     prepareGrip(a, leap.tx, leap.tz);
     a.device.visible = false;
     predator.launch(leap);

@@ -98,3 +98,22 @@ function hideSound(c, opening) {
     if (!opening) sound.puff(380, 0.12, 0.34);
   }
 }
+
+// Keep the collision point at the sill of a parked car, so every exit and
+// pounce starts on reachable pavement. Only the prone rig slides under it.
+const streetDoors = [...cityDoors,...Object.values(storefronts)].map(o=>o.door).concat(exits);
+const cars = hides.filter(o=>o.kind==="trunk");
+function findCover() {
+  if (p.low<.78 || !predator.free() || predator.high || cathedral.active) return null;
+  for (const c of cars)
+    if (Math.abs(p.x-c.x)<1.57 && Math.abs(p.z-c.z+1.6)<.96) return c;
+  if (hedges.some(o=>Math.abs(p.x-o.x)<.65 && Math.abs(p.z-o.z)<1)) return "Bush";
+  if (streetDoors.some(o=>dist(o,p)<.94)) return "Door";
+  if (p.lit<lightField.exposed && walls.some(o=>o.h>2 &&
+      Math.abs(Math.abs(p.x-o.x)-o.w)<1.1 && Math.abs(Math.abs(p.z-o.z)-o.d)<1.1))
+    return "Corner";
+  return null;
+}
+function inCoverFrom(a,d) {
+  return p.cover && d>1.45 && !(a.sawUntil>elapsed);
+}

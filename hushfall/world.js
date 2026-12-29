@@ -433,6 +433,8 @@ for (const side of [-1, 1])
 furnishCity();
 eastQuay.build();
 cameraGrid=null;
+// Soft foliage can surround the camera without retracting the boom.
+plantCover();
 // Split the town into tiles so the camera only pays for what it can see.
 const tiles = new Map(), fineTiles=[];
 for (let i = 0; i < positions.length; i += 9) {
@@ -846,11 +848,42 @@ function person(color, hero = false, style = -1) {
     : null;
   return { root, body, spine, legs, arms, head, locs, stainable, phase: 0 };
 }
+// Solve in the attacker's local frame so different body sizes share a bite point.
+const bitePoint = new T.Vector3(), downArm = new T.Vector3(0,-1,0);
+function lockBite(prey) {
+  const hero = p.model;
+  prey.spine.localToWorld(bitePoint.set(-.055,.69,.045));
+  const mouth = new T.Vector3(0,.056,-.138).multiply(hero.head.scale)
+    .applyQuaternion(hero.head.quaternion);
+  hero.head.position.copy(hero.spine.worldToLocal(bitePoint.clone())).sub(mouth);
+  hero.arms.forEach(([arm,fore],i)=>{
+    // Elbows wrap outside the ribs. The left wrist crosses the chest.
+    const goal = i ? prey.head.localToWorld(new T.Vector3(.09,.17,-.06))
+      : prey.spine.localToWorld(new T.Vector3(.11,.49,-.20));
+    const reach = hero.spine.worldToLocal(goal).sub(arm.position);
+    const length = reach.length(), axis = reach.clone().normalize();
+    const bend = new T.Vector3(i?1:-1,-.18,-.5);
+    bend.addScaledVector(axis,-bend.dot(axis)).normalize();
+    const mid = reach.clone().multiplyScalar(.5)
+      .addScaledVector(bend,Math.sqrt(Math.max(.012,.35**2-(length/2)**2)));
+    fore.position.y = -mid.length();
+    for(const mesh of arm.children) if(mesh.isMesh && mesh.userData.part==="upper") {
+      mesh.userData.initial ??= mesh.scale.y;
+      mesh.scale.y = mesh.userData.initial * mid.length()/.34;
+      mesh.position.y = -.45*mid.length();
+    }
+    const wrist = reach.sub(mid);
+    arm.quaternion.setFromUnitVectors(downArm,mid.normalize());
+    fore.scale.y = wrist.length()/.355;
+    fore.quaternion.setFromUnitVectors(downArm,wrist.normalize().applyQuaternion(arm.quaternion.clone().invert()));
+  });
+}
 function pose(a, dt) {
   if (a.dead && elapsed - a.fallTime >= 0.46) {
     bodyPose(a);
     return;
   }
+  if (a === p) a.model.root.scale.y = 1;
   if (a === p)
     for (let [arm, h] of a.model.arms) {
       h.position.y = -0.34;
@@ -876,16 +909,19 @@ function pose(a, dt) {
     air = a.air || 0,
     land = a.land || 0;
   let c = hero ? clamp((a.low || 0) * (1 - air) + load + land * 0.64) : 0;
-  if (clutch) c = 0.09 + 0.27 * land;
+  if (clutch) c = 0;
+  const paired = held || clutch, weak = paired ? clamp((progress-.38)/.58) : 0;
+  const strain = paired ? fight.lean*(1-weak) : 0;
+  const swallow = paired && feeding ? sin(progress*45) : 0;
   const facing = a.dir;
   root.position.set(a.x, 0.055 + (a.jump || 0), a.z);
   root.rotation.set(0, -facing, 0);
   // Keep yaw on the root. Pitch is local to the hips, spine and individual limbs.
   rig.phase += dt * g * (2.65 + 0.34 * c);
-  let gait = sin(rig.phase),
+  let gait = sin(rig.phase)*(1-.16*c),
     weight = Math.min(1, g * 0.85),
     stride = weight * gait;
-  const flinch = held || clutch ? (cleanHit ? 0.54 : 1) * sin(elapsed * 16) : 0;
+  const flinch = paired ? (1-weak)*sin(elapsed*12) : 0;
   const sinking = down ? clamp((elapsed - (a.fallTime ?? elapsed)) / 0.46) : 0;
   const rise = leaving ? clamp(1 - (elapsed - a.risingAt) / 0.88) : 0;
   let fall = Math.max(sinking, rise);
@@ -913,11 +949,19 @@ function pose(a, dt) {
     a.look || 0,
     clutch ? -0.25 : held ? 0.17 : 0,
   );
-  if (clutch) head.position.x = -0.119;
-  else head.position.x = 0;
-  if (held) {
-    spine.rotation.x = -0.12 + 0.04 * flinch;
-    body.position.y = -0.08 + 0.025 * flinch;
+  head.position.set(0,.725,0);
+  if (paired) {
+    body.position.y = -.31*weak - .04 + (clutch ? .014*swallow : 0);
+    body.position.x = strain*(held ? .09 : -.035);
+    if (held) {
+      spine.rotation.set(.035*flinch,.32*strain+.08*flinch,-.14*strain);
+      head.rotation.set(.28-.83*weak,-.35,-.51);
+    } else {
+      body.position.z = .49-dist(p,victim);
+      body.position.y += 1.47*(victim.model.body.scale.y-body.scale.y);
+      spine.rotation.set(-.29-.038*swallow,.08*strain,.08*strain);
+      head.rotation.set(.48+.10*swallow,-.55,-.23);
+    }
   }
   if (fall) {
     spine.rotation.x = 0;
@@ -930,6 +974,10 @@ function pose(a, dt) {
     let swing = Math.max(0, s * cos(rig.phase)) * weight;
     let dz = s * stride * (0.302 - 0.107 * c);
     let dy = 0.813 + body.position.y - swing * (0.112 - 0.042 * c);
+    if (held) {
+      dz = .25*s*flinch;
+      dy -= .2*Math.max(0,s*flinch);
+    } else if (clutch) dz = s*(.21+.08*strain);
     let bend = Math.acos(clamp(hypot(dz, dy) / 0.83, -1, 1));
     let pitch = atan2(dz, dy) + bend;
     if (fall) {
@@ -962,9 +1010,9 @@ function pose(a, dt) {
       lower = i ? 0.72 : 1.11;
       out = -0.24;
     } else if (held) {
-      upper = 0.82 + 0.19 * s * flinch;
-      lower = 1.66;
-      out = 0.49 + 0.1 * flinch;
+      upper = (1.08 + .37*s*flinch + .31*strain)*(1-weak);
+      lower = (1.98-.36*flinch)*(1-weak);
+      out = .21+.16*flinch;
     } else if (fall) {
       upper = 0.06;
       lower = 0.13;
@@ -996,7 +1044,7 @@ function pose(a, dt) {
       lower = 0.74;
     }
     arm.rotation.set(upper, 0, s * out);
-    elbow.rotation.set(lower, 0, clutch ? -s * 0.85 : 0);
+    elbow.rotation.set(lower, 0, held ? -s*.72*(1-weak) : 0);
     if (a.sitting) {
       const k = a.sitting;
       leg.rotation.set(1.42 * k, 0, s * 0.06);
@@ -1006,6 +1054,7 @@ function pose(a, dt) {
       elbow.rotation.x = 0.75;
     }
   });
+  if (held) lockBite(rig);
   if (a.sitting) {
     body.position.y = -0.4 * a.sitting;
     spine.rotation.x = 0.05;

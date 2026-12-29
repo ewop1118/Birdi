@@ -358,3 +358,18 @@ function escapeRoof(x, z, side) {
   for (let j=0;j<6;j++)
     box(center+side*1.44,2.36+j*.31,z,.09,.06,.68,0xb79867);
 }
+
+// Low hedges share the static street batch and leave the pavement walkable.
+const hedges = [];
+function plantCover() {
+  for (const x of [-4.8,4.8,17.2,26.8,43.2,52.8,68,80,92,104]) {
+    for (const z of [-24,-15,-3,8,21,29]) {
+      if (x>55 && Math.abs(z)>22) continue;
+      if (blocked(x,z,1) || cityDoors.some(o=>dist(o.door,{x,z})<2)) continue;
+      hedges.push({x,z});
+      for(let i=-2;i<=2;i++)
+        box(x+.14*sin(i*5),.51,z+i*.35,.96,1.1+.19*cos(x+i),.68,
+          i%2 ? 0x253e35 : 0x31483c,.12*i);
+    }
+  }
+}

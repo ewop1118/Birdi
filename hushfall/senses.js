@@ -33,9 +33,11 @@ function sense(a) {
     S.hearing * (p.speed / S.run) ** 0.82 * (1 - 0.68 * p.low) +
     (p.wet && p.speed > 0.2 ? 4 : 0);
   if (mode === "play" && !dragging) {
-    if (predator.snake) sound = 0;
+    if (victim && predator.loud) sound=9;
+    else if (predator.snake) sound = 0;
     else if (predator.loud) sound = Math.max(sound, 9);
   }
+  if (mode==="play" && inCoverFrom(a,d)) {seen=false;sound*=.1;}
   if (evolution.bats) {seen=false;sound=0;}
   if (!clear(a, p)) sound *= 0.36;
   return {
@@ -68,7 +70,7 @@ function choose() {
         d,
         score: d + off * 3,
         clean:
-          (predator.high || predator.coiled || (!predator.snake && cos(a.dir - (a.look || 0) - angle(a, p)) < -0.38)) &&
+          (p.cover || predator.high || predator.coiled || (!predator.snake && cos(a.dir - (a.look || 0) - angle(a, p)) < -0.38)) &&
           !running() &&
           a.alert < 0.62 &&
           a.fear <= 0 &&

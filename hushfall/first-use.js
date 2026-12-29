@@ -5,7 +5,7 @@ const firstUse=(()=>{
     Pulse:[0xff4666,96,41,"Hearts show through walls for 12 seconds."],
     Snake:[0x98ffa3,620,140,"Hold still in shade to coil."],
     Jaguar:[0xffc45b,119,38,"Face the street and drop from above."],
-    Claws:[0xff5939,1350,98,"Your grip lasts two seconds longer."],
+    Claws:[0xff5939,1350,98,"You start with stronger grip."],
     Slip:[0xada0ff,266,1050,"Dash from shadow in the direction you face."],
     Bound:[0xe98839,80,411,"A long pounce reaches two metres farther."],
     Bats:[0xb787fe,1080,172,"Four seconds beyond sight and hearing."],

@@ -283,11 +283,12 @@ function leaveBlock(a, dt) {
     a.tag.hidden = true;
   }
 }
-function panic(a, points, msg, incident = incidentFor(a)) {
+function panic(a, points, msg, incident = incidentFor(a), canCry = true) {
   if (a.fear <= 0) {
     raise(points, msg, a, incident);
-    cry(a, sense(a).seen);
+    if (canCry) cry(a, sense(a).seen);
   }
+  a.check = null;
   a.fear = 6;
   a.alert = 1;
   a.state = "Fleeing";
@@ -301,6 +302,8 @@ function pedestrian(a, dt) {
   a.fear -= dt;
   a.speed = 0;
   let { d, seen, noise, strength } = sense(a);
+  if (seen) a.sawUntil = elapsed+3;
+  a.visiblePlayer = seen;
   if (a.fear <= 0) {
     let source = victim || dragging || leap?.a;
     if (seen && source) panic(a, 13, "Witness", incidentFor(source));
@@ -391,6 +394,7 @@ function pedestrian(a, dt) {
       a.look = sin(elapsed * 4) * 0.24;
     } else {
       a.state = a.alert > 0.26 ? "Uneasy" : "Calm";
+      if (inspectStreet(a,d,noise,dt)) return;
       const busy = a.alert < 0.26 && lifeStep(a, dt);
       if (!busy) a.habit -= dt;
       if (a.habit < 0) {
@@ -457,4 +461,28 @@ function makeSpace(){
     }
     if(!changed)break;
   }
+}
+
+// Investigate the last sound, never the player's live position.
+function inspectStreet(a,d,noise,dt) {
+  if (a.meet || a.sit>0 || a.chatting || victim || leap || a.mate) return false;
+  if (!a.check && d<7 && p.speed>.1 && !(elapsed<a.nextCheck) &&
+      (noise>.04 || (p.low>.7 && !p.cover && Math.random()<dt*.16)) && clear(a,p,.32)) {
+    a.check={time:elapsed, x:p.x,z:p.z, kind:noise>.04?"noise":Math.random()<.6?"look":"hurry"};
+    a.nextCheck=elapsed+8+Math.random()*8;
+    notify("Uneasy · freeze");
+  }
+  const q=a.check;
+  if(!q)return false;
+  const t=elapsed-q.time;
+  if(t>2.35){a.check=null;return false}
+  a.device.visible=false;
+  if(t<.72){a.look=.42*sin(t*4);return true}
+  if(q.kind==="noise" && dist(a,q)>1.3) walk(a,q,1.45,dt);
+  else if(q.kind==="hurry") walk(a,a.points[a.next],a.pace*1.55,dt,true);
+  else {
+    a.dir+=clamp(delta(angle(a,q),a.dir),-dt*3,dt*3);
+    a.look=clamp(-delta(angle(a,q),a.dir),-1,1);
+  }
+  return true;
 }
