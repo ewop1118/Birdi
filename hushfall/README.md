@@ -46,6 +46,10 @@ The Gazette reports heat after successful hunts. Rumors begin at 20, curfew at 4
 
 After each returning shift, examine the brass fare, ribbon and watch in order. Feeding on Oren, Bea or Ivo respectively triggers the corresponding memory automatically when the shift ends. Each memory has two playable destinations. echoes.js bakes a gaslit version of the first street and keeps the contemporary streets and traffic out of view.
 
+### The cathedral
+
+After three memories, accept Sabine’s invitation. Avoid her moving red gaze. Hold still in Snake form at the green seal, use Pulse there, then switch to Jaguar and climb the brass ladder. Drop onto Sabine to silence the bell. Killing and joining are always available. Freedom needs at least 50 humanity, one ally and city heat below 75. You can leave and try again after another shift. cathedral.js manages the room and outcomes.
+
 ## Source
 
 The labeled settings.js section controls movement, vision, fog, pounce, feeding, suspicion thresholds and night length. world.js builds the city, materials, camera renderer and articulated figures. player.js handles movement and the grab. people.js handles routes and reactions. senses.js determines sight, noise and strike quality. hunger.js handles blood and evidence. suspicion.js runs the hunter. upgrades.js contains level-one heartbeat sense. audio.js synthesizes the street, bar and flat, a slow piano, footsteps for you, passers-by and the hunter, screams and the heartbeat. Bodies are built in person() in world.js from the named shapes above it, and drawn in one batch per shape. In game.js, use show() and hide() for anything updated every frame. game.js coordinates input, clock, HUD and outcomes. Scripts load in the order in index.html.

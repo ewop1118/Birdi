@@ -116,7 +116,7 @@ const humanity = (() => {
   }
   function finish() {
     if (record().services.length) return room("vigil");
-    if (echoes.offer()) return;
+    if (echoes.offer() || cathedral.offer()) return;
     story.ch=4;
     story.room="hunt";
     story.position=null;

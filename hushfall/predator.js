@@ -27,6 +27,7 @@ const predator = (() => {
     notify(snake ? "Snake · wait in shadow to coil" : "Jaguar · climb crates and brass ladders");
   }
   function closest() {
+    if(cathedral.active)return dist(p,cathedral.loft)<2.65?cathedral.loft:null;
     let best = null, near = 2.65;
     for (const r of huntPerches) {
       const d = dist(r,p);

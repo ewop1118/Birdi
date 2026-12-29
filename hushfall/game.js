@@ -101,6 +101,7 @@ function end(reason) {
   );
 }
 function restart() {
+  cathedral.clearRoom();
   evolution.reset();
   predator.reset();
   leaveStory();
@@ -160,6 +161,7 @@ function restart() {
       : jobs[jobIndex()].name + " · " + jobs[jobIndex()].brief;
   if (saveData.watch?.heat>=20) notice=cityWatch.headline;
   msgUntil = 6;
+  if(saveData.ch===5 && !story) cathedral.begin();
 }
 function start() {
   $("evolve").hidden=true;
@@ -492,12 +494,14 @@ function ui() {
   speechUI();
   predator.ui(ready);
   hide($("powers"),!(evolution.level(1)||evolution.level(2)||evolution.level(0)>=4));
+  if(cathedral.active)cathedral.ui();
 }
 function tick(dt) {
   dt = predator.freeze(dt);
   if (!dt) return;
   elapsed += dt;
   hunger += dt * S.rise;
+  if (cathedral.active) return cathedral.tick(dt);
   if (elapsed >= S.night) return end("Sunrise");
   if (hunger >= 100) return end("Starved");
   player(dt);

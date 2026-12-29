@@ -42,6 +42,7 @@ function player(dt) {
       p.impact = elapsed;
       p.land = 1;
       leap = null;
+      if(cathedral.active){sound.tone(130,30,.6,.42);return}
       predator.impact(l);
       strike(l);
     }
@@ -212,6 +213,7 @@ function camera() {
 }
 function press() {
   if (evolution.bats || mode !== "play" || leap || dragging || predator.moving) return;
+  if(cathedral.active)return cathedral.act();
   if (victim) {
     if (!feeding && progress === 0 && blood >= S.goal) bonusDanger(victim);
     feeding = true;

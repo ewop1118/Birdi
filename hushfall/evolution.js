@@ -198,7 +198,9 @@ const evolution = (() => {
   function list() {
     if(mode!=="play" || victim || leap || dragging || predator.moving || elapsed<until) return;
     const opts=[];
-    for(const path of paths){
+    if(cathedral.active) opts.push(["Pulse +4",()=>{mode="play";use("Pulse")}]);
+    if(cathedral.active && !predator.high && level(1)>=2) opts.push(["Bats +14",()=>{mode="play";use("Bats")}]);
+    if(!cathedral.active) for(const path of paths){
       for(let j=1;j<=level(paths.indexOf(path));j++){
         const name=path[j][0];
         if(!costs[name] || (predator.high && name!=="Wings" && name!=="Pulse") || (!predator.high && name==="Wings")) continue;

@@ -156,12 +156,13 @@ function launch(n, resume = false) {
   if (n===4 && resume && humanity.due) return humanity.begin();
   dismiss();
   hideFront();
+  if (n===5) {restart();return;}
   if (n === 4) {
     restart();
     if (resume && town().night === 1) hunger += saveData.firstCost || 0;
     return;
   }
-  if (mode !== "story") restart();
+  if (mode !== "story") {restart();cathedral.clearRoom();}
   if (!human) {
     originalPlayer = p.model;
     human = person(0xe1c99c, false, 5);
