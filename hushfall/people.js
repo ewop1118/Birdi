@@ -169,7 +169,7 @@ function makePerson(color, pace, path, i, style) {
         points,
         next: 1,
         pace,
-        model: person(color, false, style),
+        style, model: person(color, false, style),
         alert: 0,
         fear: 0,
         safe: 0,

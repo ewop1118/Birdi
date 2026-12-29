@@ -214,6 +214,7 @@ function camera() {
 function press() {
   if (evolution.bats || mode !== "play" || leap || dragging || predator.moving) return;
   if(cathedral.active)return cathedral.act();
+  if(refuge.enter())return;
   if (victim) {
     if (!feeding && progress === 0 && blood >= S.goal) bonusDanger(victim);
     feeding = true;

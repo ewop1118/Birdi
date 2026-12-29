@@ -32,12 +32,16 @@ const journeys=(()=>{
   }
   const needed=()=>Math.ceil(Math.max(0,S.goal-blood)/S.spare);
   const outside=()=>people.filter(o=>!o.dead&&!o.spared&&!o.gone&&o!==victim).length;
-  function update(){
+  function update(dt){
     arrivals=arrivals.filter(o=>o.until>elapsed);
     for(const a of people.slice()){
       if(a.dead||a.spared||a.gone||a===victim||a===leap?.a)continue;
       if(!a.trip)plan(a);
       const t=a.trip,d=dist(a,t.door);
+      if(dist(a,p)<9 && p.crouch && a.alert<.26 && !sense(a).seen && clear(a,p,.08)){
+        t.tail=(t.tail||0)+(dt||0);
+        if(t.tail>=1.5&&!t.followed){t.followed=true;notify("Following "+firstName(a.who.name)+" · stay close to the door")}
+      }else if(a.alert>=.26 || dist(a,p)>14){t.followed=false;t.tail=0}
       if(elapsed<t.leave || a.fear>0 || a.alert>=.26)continue;
       if(!t.last){
         stopLife(a);
@@ -53,13 +57,13 @@ const journeys=(()=>{
       a.gone=true;a.tag.remove();removeActor(a);
       people.splice(people.indexOf(a),1);
       windowAt(t.door);
-      arrivals.push({door:t.door,who:a.who,until:elapsed+9,quiet:t.followed});
+      arrivals.push({door:t.door,who:a.who,style:a.style,until:elapsed+9,quiet:t.followed});
     }
   }
   function label(a){
     const t=a.trip;
     if(!t)return "";
-    if(t.warning)return " · Going in soon";
+    if(t.warning)return t.followed?" · Follow inside":" · Going in soon";
     return target?.a===a?" · "+t.reason:"";
   }
   function replenish(dt){
