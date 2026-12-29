@@ -60,7 +60,7 @@ witness.js holds the five scenes as lists of steps, predator.js both hunting sty
 
 ### Humanity
 
-Returning home records each person spared or killed by name. Evolution → Humanity shows the last six encounters. Kills cost twelve humanity, mercy restores two. Work the next shift with the surviving regulars. Missing customers leave empty seats, locked doors and canceled fares. Trust, your appearance and what they remember affect how they respond to a confession. Covering up costs more hunger as you evolve. An ally can redirect a hunter and lower suspicion once per night. Enemies recognize you. After a death, visit Yew Park for the funeral before hunting again. The existing town posters and searching friends follow the same missing list. Returning shifts use save ID 4.5 and humanity.js.
+Returning home records each person spared or killed by name. Evolution → Humanity shows the last six encounters. Kills cost twelve humanity, mercy restores two. Work the next shift with the surviving regulars. A recent death leaves a vacancy for a shift. Walk-ins can become regulars, with their own orders, faces, trust and routines. Even if every original customer is gone, someone still comes in. These same people can turn up in hunts. Trust, your appearance and what they remember affect how they respond to a confession. Covering up costs more hunger as you evolve. An ally can redirect a hunter and lower suspicion once per night. Enemies recognize you. After a death, visit Yew Park for the funeral before hunting again. The existing town posters and searching friends follow the same missing list. Returning shifts use save ID 4.5 and humanity.js.
 
 ### City response
 

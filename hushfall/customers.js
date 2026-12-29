@@ -21,7 +21,7 @@ const castList = {
   4: [DANTE, SADE, GREY, IVO], 5: [KIT, OREN, BEA, HALL], 6: [NELL, OREN, BEA, IVO],
 };
 const onDays = () => !!story && story.day >= 1 && story.ch < 3;
-const who = (i) => (onDays() ? (castList[story.day] || castList[1])[i] : i);
+const who = (i) => story?.ch===4.5 ? regulars.seat(i) : (onDays() ? (castList[story.day] || castList[1])[i] : i);
 const visitsOf = (w_) => {
   let n = 0;
   for (let d = 1; d <= (story.day || 1); d++) if (castList[d]?.includes(w_)) n++;
@@ -186,6 +186,7 @@ const giftWords = {
   record: "He doesn’t open the sleeve. He puts his thumb on the pencilled name and leaves it there. “Well,” he says. “Well. She’ll be pleased.”",
 };
 function serveTalk(i, done) {
+  if(story.ch===4.5)return humanity.talk(i,()=>tipped(i,done));
   const k = who(i), n = visitsOf(k), v = (jobIndex() && elsewhere[k]?.[n - 1] && { ...visits[k][n - 1], ...elsewhere[k][n - 1] }) || visits[k]?.[n - 1];
   if (!v) return firstTalk(i, () => tipped(i, done));
   warmth();
