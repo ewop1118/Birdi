@@ -42,6 +42,10 @@ Returning home records each person spared or killed by name. Evolution → Human
 
 The Gazette reports heat after successful hunts. Rumors begin at 20, curfew at 40, police at 60 and UV teams with hounds and silver snares at 80. Avoid running under lamps after curfew. The violet rings around drains slow you briefly. Messy attacks, discoveries, witnesses and exposed bodies raise heat. A clean night lowers it by 16. Detective Ada Rook follows incident locations. Avoid her or get close and tap Detective (T) to misdirect, turn or kill her. watch.js stores case history in the watch field.
 
+### The old quay
+
+After each returning shift, examine the brass fare, ribbon and watch in order. Feeding on Oren, Bea or Ivo respectively triggers the corresponding memory automatically when the shift ends. Each memory has two playable destinations. echoes.js bakes a gaslit version of the first street and keeps the contemporary streets and traffic out of view.
+
 ## Source
 
 The labeled settings.js section controls movement, vision, fog, pounce, feeding, suspicion thresholds and night length. world.js builds the city, materials, camera renderer and articulated figures. player.js handles movement and the grab. people.js handles routes and reactions. senses.js determines sight, noise and strike quality. hunger.js handles blood and evidence. suspicion.js runs the hunter. upgrades.js contains level-one heartbeat sense. audio.js synthesizes the street, bar and flat, a slow piano, footsteps for you, passers-by and the hunter, screams and the heartbeat. Bodies are built in person() in world.js from the named shapes above it, and drawn in one batch per shape. In game.js, use show() and hide() for anything updated every frame. game.js coordinates input, clock, HUD and outcomes. Scripts load in the order in index.html.

@@ -123,6 +123,7 @@ function storyPause() {
 function leaveStory() {
   firstHunger.clear();
   humanity.clear();
+  echoes.clearLayer();
   clearShift();
   clearWalk();
   if (!story) return;
@@ -227,6 +228,7 @@ function say(line, time = 3) {
 function setupRoom(resume = false) {
   firstHunger.clear();
   humanity.clear();
+  echoes.clearLayer();
   clearShift();
   clearWalk();
   resetInput();
@@ -261,7 +263,8 @@ function setupRoom(resume = false) {
     air: 0,
     pitch: 0.12,
   });
-  if (story.room==="vigil") humanity.service();
+  if (story.room==="echo") echoes.start();
+  else if (story.room==="vigil") humanity.service();
   else if (story.ch === 3.5) firstHunger.start();
   else if (indoors()) {
     roomMesh(story.room).visible = true;
@@ -409,6 +412,7 @@ function rest() {
     );
 }
 function objectives() {
+  if (story.room==="echo") return echoes.goals();
   if (story.room==="vigil") return humanity.goals();
   if (story.ch === 3.5) return firstHunger.goals();
   if (story.ch === 3) return trailGoals();
@@ -633,7 +637,7 @@ function storyStep(dt) {
       a.act();
       return;
     }
-    const waypoint = indoors()
+    const waypoint = indoors() || story.room==="echo"
       ? walkTo
       : route(p, walkTo).find((o) => dist(o, p) > 0.15) || walkTo;
     f = angle(p, waypoint);
@@ -656,7 +660,8 @@ function storyStep(dt) {
               : -2.64,
         3.7,
       );
-    } else humanStreetMove(dt, f, story.ch === 3.5 && p.low ? 0.38 : m);
+    } else if(story.room==="echo") echoes.moveOld(f,step);
+    else humanStreetMove(dt, f, story.ch === 3.5 && p.low ? 0.38 : m);
     p.dir += clamp(delta(f, p.dir), -dt * 9, dt * 9);
   }
   p.speed = dt ? dist(p, start) / dt : 0;
@@ -668,7 +673,8 @@ function storyStep(dt) {
       p.low = 0.8;
     }
     if (story.room === "flat") petTick(dt);
-  } else if (story.room==="vigil") humanity.vigilTick();
+  } else if(story.room==="echo") echoes.tick();
+  else if (story.room==="vigil") humanity.vigilTick();
   else if (story.ch === 3.5) firstHunger.tick(dt);
   else outsideStep(dt);
   if (roomTime > asideEnd) $("aside").textContent = "";
@@ -687,7 +693,7 @@ function storyFrame(dt) {
     while (dt > 0.00001 && mode === "story" && !storyLocked()) {
       let step = Math.min(dt, 1 / 30);
       storyStep(step);
-      if (mode === "story") lifeTick(step);
+      if (mode === "story" && story.room!=="echo") lifeTick(step);
       dt -= step;
     }
   }
@@ -712,7 +718,7 @@ function storyFrame(dt) {
     cam.updateMatrixWorld();
     }
   } else streetCamera();
-  show($("storyLabel"), "text", story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? "First Hunger" : [
+  show($("storyLabel"), "text", story.room==="echo" ? "Memory · "+((story.recalled||0)+1)+" / 3" : story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? "First Hunger" : [
     "",
     "I · Normal Life",
     "II · Am I going crazy?",

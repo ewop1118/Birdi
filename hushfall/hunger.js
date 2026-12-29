@@ -103,6 +103,7 @@ function finishFeed(full) {
   const dead =
     full || (progress > S.spareMark && Math.random() < fatalRisk(progress));
   const extra = blood >= S.goal ? gain * S.bonusRate : 0;
+  if (gain>0) echoes.taste(a);
   bonus += extra;
   blood += gain;
   hunger = Math.max(0, hunger - gain * 0.62);
