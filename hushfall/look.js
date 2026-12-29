@@ -97,12 +97,12 @@ const hairTypes = [
   "Afro puffs", "High puff", "Twist out", "Curly mohawk", "High top fade",
   "Low fade", "Taper fade", "360 waves", "Silk press", "Curly bob",
   "Buzz cut", "Short sweep", "Side part", "Long straight", "Long waves",
-  "Ponytail", "Top bun", "Bald",
+  "Ponytail", "Top bun", "Bald", "Fulani crown", "Coil hawk with cuffs",
 ];
 const beardTypes = ["None", "Stubble", "Mustache", "Goatee", "Faded beard", "Full beard", "Long beard"];
 const headwear = ["None", "Durag", "Bonnet", "Headwrap", "Beanie", "Cap"];
 const extraTypes = ["None", "Round glasses", "Square glasses", "Shades", "Earrings", "Nose ring", "Cheek scar", "Brow scar", "Wired earbuds"];
-const outfits = ["Waistcoat", "Crewneck", "T-shirt", "Hoodie", "Denim jacket", "Puffer", "Long coat", "Sweater and skirt"];
+const outfits = ["Waistcoat", "Crewneck", "T-shirt", "Hoodie", "Denim jacket", "Puffer", "Long coat", "Sweater and skirt", "Varsity jacket", "Double-breasted pea coat"];
 
 const lookSlot = "hushfall.look.1";
 const defaultLook = {
@@ -345,7 +345,35 @@ function buildHair(head, part, L, skin) {
   const style = hat && !long.includes(name) ? (name === "Bald" ? "Bald" : "Taper fade") : name;
 
   if (style === "Neck locs") hinges = addLocs(head, part, tones);
-  else if (style === "Short locs") {
+  else if (style === "Fulani crown") {
+    cap(mixColor(root,skin,.16));
+    for (let j=-3;j<=3;j++) for(let k=0;k<10;k++) {
+      const u=k/9, a=.52+u*2.19, spread=j*.031;
+      put("ball",spread,.2+(.148-.006*Math.abs(j))*sin(a),.02-(.145-.005*Math.abs(j))*cos(a),
+        .028,.032,.048,tones[(k+j+4)%3]).rotation.x=a;
+    }
+    for(const s of [-1,1]) {
+      for(let j=0;j<3;j++){
+        const x=s*(.132-j*.008), z=-.052+j*.087;
+        hinges.push(tail(x,.24,z,.28+j*.037,.032,"braid",.86));
+        put("limb",x,.206,z,.039,.02,.039,0xdfb25f);
+      }
+    }
+    put("ball",0,.261,-.126,.026,.032,.021,0xf2c477);
+  } else if (style === "Coil hawk with cuffs") {
+    fade([.12,.33,.54]);
+    edge(.263);
+    for(let j=0;j<9;j++){
+      const a=.62+j*.29;
+      for(const s of [-1,0,1]){
+        const y=.22+.167*sin(a), z=.02-.149*cos(a);
+        put("ball",s*.052,y,z,.091,.097,.081,tones[(j+1)%3],false);
+        for(let k=0;k<4;k++)put("ball",s*.055+.027*cos(k*1.57),y+.033*sin(a),z+.026*sin(k*1.57),.039,.05,.041,tones[1+(j+k)%4]);
+      }
+    }
+    for(const s of [-1,1]) for(let j=0;j<3;j++)
+      put("limb",s*.118,.25+j*.011,-.042+j*.036,.019,.029,.018,0xd2a053).rotation.z=s*.3;
+  } else if (style === "Short locs") {
     cap(root);
     hinges = hangStrands(head, part, tones, [[19, 0.97, 0.33, 0.135, 0.78], [14, 0.84, 0.3, 0.085, 1.15]], { thick: 0.036, steps: 2 });
     for (let i = 0; i < 5; i++) put("limb", (i - 2) * 0.042, 0.315, -0.085, 0.032, 0.075, 0.032, mid).rotation.x = 0.9;
@@ -600,7 +628,22 @@ function buildOutfit(spine, head, part, L, skin, hip, waist, broad) {
     name = outfits[L.outfit],
     put = (kind, x, y, z, w, h, d, color) => part(spine, kind, x, y, z, w, h, d, color);
   const hem = (h = 0.17, y = 0.1) => put("limb", 0, y, 0, 0.455 * Math.max(waist, hip), h, 0.335 * Math.max(waist, hip * 0.96), c);
-  if (name === "Waistcoat") {
+  if (name === "Varsity jacket") {
+    hem(.24,.13);
+    put("ribs",0,.41,0,.56*broad,.52,.36,c);
+    for(const y of [.036,.074,.635])put("limb",0,y,0,y>.6?.26:.48*waist,.022,y>.6?.22:.36,0xefe6ce);
+    for(let j=0;j<5;j++)put("ball",0,.18+j*.085,-.175,.022,.022,.014,0xc3a064);
+    for(const s of [-1,1])put("block",.125+s*.019,.46,-.17,.017,.089,.021,0xffd995).rotation.z=-s*.47;
+    return 0xc5b8a2;
+  } else if (name === "Double-breasted pea coat") {
+    put("skirt",0,-.08,0,.565*hip,.46,.436,c);
+    put("ribs",0,.36,0,.56*broad,.59,.365,c);
+    for(const s of [-1,1]){
+      put("block",s*.086,.546,-.158,.097,.25,.056,dim(c,.62)).rotation.z=-s*.46;
+      for(let j=0;j<4;j++)put("ball",s*.067,.06+j*.109,-.187,.027,.028,.023,0xc4a671);
+    }
+    put("limb",0,.64,.015,.28,.14,.26,dim(c,.68));
+  } else if (name === "Waistcoat") {
     put("limb", 0, 0.2, 0, 0.415 * waist * 1.08, 0.3, 0.3 * waist * 1.06, 0x2a3440);
     put("ribs", 0, 0.405, 0.002, 0.537 * broad, 0.49, 0.328, 0x2a3440);
     put("block", 0, 0.47, -0.142, 0.1, 0.25, 0.04, c);

@@ -1,12 +1,12 @@
 # Hushfall
 
-Playable chapters I–III lead through First Hunger to one six-minute hunt in Chapter IV. Start New story or use Chapters to test a section. Tap a name or objective to walk there, or move manually and press the action button. Tap Pour and stop inside the marked zone. Choose and name a pet, then fill its bowl and pet it. Over three nights decide who to trust. Follow the drops to the lair and tap Rise to wake up changed. Story progress saves locally in this browser. Chapter selection starts a fresh checkpoint. Reloading during the hunt starts that night again.
+Playable chapters I–III lead through First Hunger to repeatable six-minute hunts in Chapter IV. Start New story or use Chapters to test a section. Tap a name or objective to walk there, or move manually and press the action button. Tap Pour and stop inside the marked zone. Choose and name a pet, then fill its bowl and pet it. Over three nights decide who to trust. Follow the drops to the lair and tap Rise to wake up changed. Story progress saves locally in this browser. Chapter selection starts a fresh checkpoint. Reloading during the hunt starts that night again.
 
 ## Play
 
 Open the hosted page in landscape Safari with WebGL enabled. For a full-screen launch on iPhone or iPad, use Safari’s Share menu, choose Add to Home Screen, enable Open as Web App if shown, then launch Hushfall from its icon. Tap The Hunt to start the clock and unlock sound. On a computer, open index.html directly or run `python3 -m http.server 8000` in this directory and open http://localhost:8000 in a browser. There is no build step or CDN.
 
-This directory belongs at `Birdi/hushfall/` on branch `hushfall-v1`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
+The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
 
 ## First Hunger
 
@@ -73,6 +73,10 @@ Three.js r160 (0.160.1) is included as three.min.js with its MIT license in LICE
 - carry.js handles grabbing, pulling, smears, dropping and hiding bodies.
 - manifest.webmanifest defines the standalone launch. hushfall-180.png is the Apple touch icon. hushfall-192.png and hushfall-512.png supply launcher sizes.
 
-## Remaining work
+## Night streets and wardrobe
 
-Chapter IV currently covers the human hunt. Historical flashbacks, city escalation, further powers, the confrontation and the empire endings are future work. The pursuer can scare you off on the trail, with the unavoidable bite reserved for the lair. Test sound, touch, performance and Home Screen launch on physical iPhones and iPads.
+A cart on Third Street and a guitarist and arguing neighbors near the flat are in after-hours.js. The guitarist plays a short original phrase on the existing synthesizer. The creator adds a Fulani crown, cuffed coil hawk, varsity jacket and double-breasted pea coat. New choices are appended to preserve existing appearance indices.
+
+## Verification
+
+Run `node regression.cjs` from this folder for game logic checks. This optional development script uses the bundled Three.js with mock DOM, audio and renderer objects. It does not load in the game. It cannot measure layout, touch, WebGL, audio or mobile performance. Verify the landscape safe areas, sound, touch, frame rate and Home Screen launch in Safari on physical iPhones and iPads before release.

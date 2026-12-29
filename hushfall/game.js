@@ -12,7 +12,7 @@ let mode = "title",
   held = {},
   previous = performance.now();
 const tutorial =
-  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or descend, Esc pause.";
+  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or descend, R powers, T detective, M empire, Esc pause.";
 let notice = "";
 function notify(m) {
   notice = m;
@@ -562,6 +562,7 @@ function frame(now) {
     camera();
     ui();
     homeMarker();
+    afterHours.tick();
     renderNight();
   }
   sound.update();
@@ -593,6 +594,7 @@ function wakeSound() {
 addEventListener("pointerdown", wakeSound, true);
 addEventListener("focus", wakeSound);
 function intro() {
+  afterHours.tick();
   // Frame the title on the street. Gameplay begins deeper in the alley.
   Object.assign(p, { x: 0, z: 14 });
   p.low = 0.58;

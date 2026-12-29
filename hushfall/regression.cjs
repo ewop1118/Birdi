@@ -1,0 +1,399 @@
+// Optional Node game-logic suite. No game assets or browser APIs are fetched.
+// These checks do not cover DOM layout, physical touch, WebGL or audio.
+const fs = require("node:fs");
+const vm = require("node:vm");
+const path = require("node:path");
+const assert = require("node:assert/strict");
+const read = name => fs.readFileSync(path.join(__dirname,name),"utf8");
+const scripts = Array.from(read("index.html").matchAll(/src="([^"]+)"/g),
+  ([,name]) => [name,new vm.Script(read(name),{filename:name})]);
+
+function element() {
+  const empty = () => {};
+  return new Proxy({
+    value:"", style:{setProperty:empty}, dataset:{},
+    classList:{add:empty,remove:empty,toggle:empty,contains:()=>false},
+    hidden:true, children:[],
+    append(...items){this.children.push(...items)},
+    replaceChildren(...items){this.children=items},
+    getBoundingClientRect(){return {bottom:50}},
+    getContext(){return this},
+    createRadialGradient(){return this},
+    measureText(){return {width:22}},
+  },{get:(o,k)=>k in o ? o[k] : empty});
+}
+
+function check(label,scenario) {
+  // One process per scenario keeps the shared global script names isolated.
+  if (!process.argv[2]) {
+    const result=require("node:child_process").spawnSync(process.execPath,[__filename,label],{stdio:"inherit"});
+    if (result.status!==0) process.exit(1);
+    return;
+  }
+  if (process.argv[2]!==label) return;
+  const els = {}, data = new Map();
+  const ctx = Object.assign(global,{
+    console, performance, assert, innerWidth:844, innerHeight:390,
+    addEventListener(){}, requestAnimationFrame(){},
+    document:{
+      body:element(), documentElement:element(), createElement:element,
+      getElementById:id=>els[id]??=element(), querySelectorAll:()=>[],
+    },
+    localStorage:{
+      getItem:k=>data.get(k)??null,
+      setItem:(k,v)=>data.set(k,String(v))
+    }
+  });
+  ctx.window=ctx;
+  for(const [name,script] of scripts){
+    script.runInThisContext();
+    if(name==="three.min.js")ctx.THREE.WebGLRenderer=class {
+      domElement={}; setSize(){} render(){}
+    };
+    if(name==="audio.js") vm.runInThisContext(`
+      for(const k in sound) if(typeof sound[k]==="function") sound[k]=()=>{};
+      sound.city={gain:{}};
+    `);
+  }
+  vm.runInThisContext("front();frame(0);("+scenario.toString()+")()",{filename:label});
+  console.log("PASS",label);
+}
+
+check("Saved looks and evolved avatar",function(){
+  for(const hair of [32,33])for(const outfit of [8,9]){
+    look=cleanLook({...defaultLook,hair,outfit});
+    saveLook();
+    assert.equal(JSON.parse(localStorage.getItem(lookSlot)).hair,hair);
+    applyLook();restart();tick(.033);renderNight();
+    assert.equal(look.outfit,outfit);
+  }
+});
+// Scenarios
+
+check("jobs",function(){
+  const pick=(i=0)=>$("choices").children[i].onclick();
+  function step(n){for(let j=0;j<n&&!storyLocked();j++)storyStep(.033)}
+  function hold(it,x,y,n=15){bench.held={it,x,y};step(n)}
+  function drop(it,x,y){hold(it,x,y);benchUp();step(12)}
+  function itemAt(name,j=0){return bench.items.filter(q=>q.name===name)[j]}
+  function task(k,i){
+   if(k===0){
+   const r=recipes[i],glass=itemAt("spare",r.mug?1:0).spawn();
+   drop(glass,0,1.17);
+   for(let j=0;j<r.ice;j++)drop(itemAt("bucket").spawn(),0,1.6);
+   if(r.fruit)drop(itemAt("fruit",r.fruit==="lime"?0:1).spawn(),0,1.6);
+   hold(bench.items.find(q=>q.name==="bottle"&&q.k===r.drink),.31,1.8,84);benchUp();drop(glass,0,1.72);
+   }else if(k===2)drop(bench.items.find(q=>q.k===i),0,1.22);
+   else if(k===4){
+   for(let j=0;j<2;j++)drop(itemAt("handle"),.32,.8);
+   let key=itemAt("key",i%3);drop(key,.43,.95);drop(key,.43,.74);
+   }else if(k===3){
+   for(let j=0;j<cutsOf[i].n;j++){
+   const b=itemAt("blade"),x=bench.debug.next,y=bench.debug.Y;
+   hold(b,x,y+.42);hold(b,x,y);benchUp();
+   drop(bench.items.find(q=>q.name==="piece"&&!q.packed),.94,1.3)
+   }
+   itemAt("fold").tap();itemAt("fold").tap();step(40);drop(itemAt("parcel"),.92,1.8);
+   }
+   step(120);if(bench)throw Error("bench "+k+" "+i+" "+bench.hint())
+  }
+  for(let k of [0,2,3,4,1]){
+   nextJob=k; launch(1);if(streetJob())room("shift");
+   for(let i=0;i<4;i++){
+   if(k===1){
+   for(let j=0;j<2;j++){
+   let dest=cabTarget();let path=roadTo(dest);if(!path.length)throw Error("route");
+   Object.assign(cab,dest,{v:0});step(18)
+   }
+   }else {
+   if(streetJob())shiftGoals()[0][0].act();else workWith(i);
+   task(k,i)
+   }
+   pick();pick();
+   }
+   if(!shiftDone())throw Error("work");
+   if(k===1){Object.assign(cab,cabTarget());step(19)}
+   if(story.room==="shift")room("bar");
+   step(105);afterShift();
+   for(let j=0;j<90&&story.ch<3.5;j++){
+   if(storyLocked()){pick();continue}
+   markerUI(); if(current)storyAct();
+   for(let h=0;h<2400&&!storyLocked()&&walkTo;h++)storyStep(.033);
+   if(biting())step(110);
+   }
+   if(story.ch!==3.5)throw Error("chapter")
+  }
+});
+
+check("taxi",function(){
+  nextJob=1;launch(1);room("shift");
+  function steerTo(x,z,stop=false){
+   const dest={x,z};
+   let best=Infinity, stuck=0;
+   for(let j=0;j<1800&&cab&&!storyLocked();j++){
+   const d=dist(cab,dest);
+   if(!stop&&d<2.1)return;
+   const f=delta(angle(cab,dest),cab.dir);
+   stick.x=clamp(f*1.5,-1,1);
+   stick.z=clamp(d*.18,.18,.62);
+   if(Math.abs(f)>1)stick.z=.24;
+   if(stop&&d<1.7){stick.x=0;stick.z=cab.v>1.1?-.7:0}
+   if(d<best-.05){best=d;stuck=0}else stuck++;
+   if(stuck>240)throw Error("stuck "+[cab.x,cab.z,cab.dir,x,z]);
+   const riding=cab.riding;
+   drive(.033);
+   if(!cab||riding!==cab.riding)return;
+   }
+  }
+  for(let i=0;i<9;i++){
+   let t=cabTarget();
+   const path=roadTo(t);
+   for(const v of path.slice(1,-1))if(dist(v,t)>3.2&&dist(v,cab)>2.1)steerTo(v.x,v.z)
+   steerTo(t.x,t.z,true)
+   while(storyLocked())$("choices").children[0].onclick()
+  }
+  assert.equal(story.room,"bar");assert.ok(shiftDone());
+});
+
+check("transition",function(){
+  launch(3);
+  story.checked=true;room("trail");story.track=tracks.length-1;Object.assign(p,tracks.at(-1));storyFrame(0);storyAct();
+  for(let j=0;j<9;j++)storyFrame(.5);
+  $("choices").children[0].onclick();
+  saveData={ch:4,room:"hunt",job:2};launch(4,true);
+  assert.equal(mode,"play");assert.equal(jobIndex(),2);assert.equal(hunger,38);
+});
+
+check("first hunger",function(){
+  for(let choice=0;choice<3;choice++){
+  launch(3.5);
+  function pick(j=0){$("choices").children[j].onclick()}
+  pick();pick();
+  for(let i=0;i<4;i++){
+   storyFrame(0);storyAct();storyFrame(0);storyAct();
+   for(let k=0;k<2400;k++){
+    storyStep(1/30);
+    if(k%8===0)markerUI();
+    if(current?.action==="Hold Feed")break;
+   }
+   storyFrame(0);
+   if(current?.action!=="Hold Feed")throw Error("stuck");
+   keys.Space=true;storyFrame(.5);storyFrame(.5);delete keys.Space;
+   storyAct();
+   for(let k=0;k<1600 && story.prey===i;k++)storyStep(1/30);
+   if(story.prey===i)throw Error("hide failed");
+  }
+  storyFrame(0);storyAct();for(let k=0;k<1600&&!storyLocked();k++)storyStep(1/30);
+  pick(choice);assert.equal(saveData.firstHuman,["resisted","spared","killed"][choice]);}
+});
+
+check("predator",function(){
+  function assert(ok,label){if(!ok)throw Error(label)}
+  function advance(n){for(let i=0;i<n;i++){elapsed+=1/30;player(1/30);camera()}}
+  restart();
+  let count=0;
+  for(const r of huntPerches){
+   let found=false;
+   for(let i=0;i<16;i++){
+    const x=r.x+1.75*sin(i*PI/8),z=r.z+1.75*cos(i*PI/8);
+    if(blocked(x,z))continue;
+    Object.assign(p,{x,z});
+    predator.climb();advance(40);
+    if(!predator.high)continue;
+    const hit=dist(p,r)<.1;
+    predator.climb();advance(20);
+    assert(dist(p,{x,z})<.05&&!predator.high,"descend");
+    if(hit){found=true;count++;break}
+   }
+   assert(found,"unreachable "+r.x+" "+r.z)
+  }
+  for(const style of ["roof","crate","snake","ground"]){
+   restart();
+   let a=people[0];
+   const r=huntPerches[style==="crate"?8:6];
+   Object.assign(p,{x:r.x+1.7,z:r.z,dir:PI/2,yaw:PI/2});
+   if(style==="roof"||style==="crate"){predator.climb();advance(40)}
+   if(style==="snake"){Object.assign(p,S.spawn,{x:-.6});predator.toggle();advance(30);assert(predator.coiled,"coil")}
+   if(style==="ground")p.z=-16; Object.assign(a,{x:p.x+2,z:p.z,safe:-3,dir:PI/2});
+   p.yaw=PI/2;
+   ui();press();assert(leap,style+" leap");
+   advance(22);
+   assert(victim===a&&!blocked(p.x,p.z),style+" hit");
+   assert(predator.freeze(.03)===0,"pause");
+   press();advance(10);release();assert(a.spared,"spare");
+  }
+  restart();for(let i=0;i<180;i++)tick(1/30);ui();renderNight()
+});
+
+check("hide",function(){
+  restart();
+  const a=people[0];
+  let count=0;
+  for(const c of hides){
+   let ok=false;
+   for(let i=0;i<32;i++){
+   resetCarry();dragging=null;
+   const f=i*PI/16;
+   const v=plus(c,f,1.85),w=plus(c,f,3.1);
+   if(blocked(v.x,v.z)||blocked(w.x,w.z)||!clear(w,v,.33))continue;
+   Object.assign(a,w,{dir:f+PI,dead:true,hidden:false,fallTime:-2,messy:false});
+   a.model.root.visible=true;Object.assign(p,v,{yaw:f+PI});
+   grab();
+   for(let j=0;j<70;j++){elapsed+=.033;player(.033)}
+   if(!dragging || carry.stage!=="pull")continue;
+   keys.KeyW=true;
+   for(let j=0;j<10;j++){elapsed+=.033;player(.033);pose(a,.033);connectHands()}
+   delete keys.KeyW;
+   if(atCrate()!==c)continue;
+   grab();for(let j=0;j<78;j++){elapsed+=.033;player(.033);pose(a,.033);swingLids()}
+   if(c.held===1&&a.hidden&&!dragging){ok=true;count++;break}
+   }
+   if(!ok)throw Error("unreachable "+c.kind+" "+c.x+" "+c.z);
+  }
+  assert.equal(count,48);assert.equal(count,hides.length);
+});
+
+check("win",function(){
+  for(let job=0;job<5;job++)for(const kill of [false,true]){
+   saveData={job}; restart();reduced=!kill;
+   const count=kill?4:6;
+   for(let i=0;i<count;i++){
+   const a=people[i];
+   Object.assign(p,{x:0,z:32,yaw:0,dir:0,low:1});
+   Object.assign(a,{x:0,z:30,dir:0,look:0,safe:-1,alert:0,fear:0});
+   press(); if(!leap)throw Error("strike");
+   for(let t=0;t<14;t++){elapsed+=1/30;player(1/30);bloodTick(1/30)}
+   if(!victim)throw Error("grab");
+   press();
+   for(let j=0;j<150&&victim&&(kill||progress<.59);j++){elapsed+=.033;player(.033);bloodTick(.033)}
+   release();
+   }
+   Object.assign(p,home);for(let i=0;i<6&&mode==="play";i++)tick(.033);
+   if(mode!=="end"||$("title").textContent!=="Home"||blood<150||killed!==(kill?4:0))throw Error("win "+blood+" "+killed);
+  }
+});
+
+check("powers",function(){
+  function test(v,name){if(!v)throw Error(name)}
+  function pick(s){
+   let b=$("choices").children.find(x=>x.textContent.startsWith(s));
+   if(!b)throw Error("No option "+s+" in "+$("choices").children.map(x=>x.textContent))
+   b.onclick()
+  }
+  function power(n){let h=hunger;evolution.list();pick(n);test(mode==="play"&&hunger>h,n);console.log(n,hunger-h)}
+  function runTicks(n){for(let k=0;k<n;k++) tick(1/30);ui();camera();renderNight()}
+  restart();blood=150;end("Home");test(evolution.bank().blood===150,"bank");evolution.bank().blood+=1000;
+  evolution.screen();
+  for(const [path,count] of [["Body",4],["Shadow",3],["Mind",3]]){
+   pick(path);
+   for(let j=0;j<count;j++)pick("Learn");
+   pick("Back")
+  }
+  pick("Back");
+  restart();runTicks(2);test(p.model.growth.length===6,"growth");
+  power("Pulse");test(evolution.pulse,"pulse");
+  power("Slip");power("Bats");runTicks(10);test(!p.model.root.visible,"bats");
+  runTicks(120);test(p.model.root.visible,"return");
+  Object.assign(p,{x:3,z:8});power("Blackout");test(lamps.some(o=>o.x===9000),"lamp");
+  let a=people[0];Object.assign(a,{x:2,z:7,fear:3,memory:true});power("Calm");power("Forget");
+  test(!a.fear&&!a.memory,"memory");
+  restart();test(lamps.every(o=>o.x!==9000),"reset");
+  Object.assign(p,{x:-6.4,z:12});predator.climb();runTicks(40);test(p.jump===4,"scale");predator.climb();runTicks(20);
+  let glides=0;
+  for(let i=0;i<7;i++){
+   for(let j=0;j<7;j++){
+   if(i===j)continue;
+   restart();const r=huntPerches[i]; Object.assign(p,{x:r.x+r.side*1.3,z:r.z});
+   if(blocked(p.x,p.z))continue;
+   predator.climb();runTicks(40);p.yaw=angle(p,huntPerches[j]);
+   if(!predator.high || !predator.glide())continue;
+   glides++;runTicks(120);
+   test(!predator.moving && p.jump===4.14,"land");
+   predator.climb();runTicks(20);test(!blocked(p.x,p.z)&&!predator.high,"down");
+   }
+  }
+  test(glides>0,"flight")
+});
+
+check("shift",function(){
+  function test(ok,s){if(!ok)throw Error(s)}
+  function pick(i=0){$("choices").children[i].onclick()}
+  for(let job=0;job<5;job++){
+   saveData={ch:4,job};restart();
+   people[0].dead=true; people[2].spared=true; blood=150;
+   end("Home");$("play").onclick();
+   test(story.ch===4.5 && story.served[0] && !storyActors[0].model.root.visible,"absent");
+   test(humanity.record().history.length===2,"record");
+   firstTalk(1,()=>story.served[1]=true);pick();pick();
+   test(humanity.record().relations["Oren Pike"]==="ally","ally");
+   if(streetJob()){room("shift");storyFrame(.04);test(cab?cab.i===2:objectives()[0].length===2,"street");}
+   story.served.fill(true);room("bar");afterShift();
+   test(story.room==="vigil","funeral");
+   storyAct();
+   for(let j=0;j<300 && !storyLocked();j++)storyStep(.033);
+   test(storyLocked(),"approach");pick();
+   if(storyLocked())pick(1);test(mode==="play" && !people.some(a=>a.who.name==="Nell Ashby"),"hunt");
+  }
+});
+
+check("watch",function(){
+  for(let i=0;i<4;i++){
+   saveData={watch:{status:"active",leads:[],heat:85}}; restart();
+   for(let j=0;j<60;j++)tick(1/30);
+   Object.assign(p,{x:0,z:-8.2});tick(.02);if(!cityWatch.snared)throw Error("trap");
+   Object.assign(p,{x:48,z:11});cityWatch.clue(p,"blood"); tick(.02);camera();ui();renderNight();
+   cityWatch.meet();if(mode!=="interview")throw Error("detective");
+   $("choices").children[i].onclick();
+   for(let j=0;j<60;j++)tick(1/30);
+   end("Home");assert.equal(saveData.watch.status,["active","active","turned","dead"][i]);
+  }
+});
+
+check("echo",function(){
+  function pick(){ $("choices").children[0].onclick() }
+  restart();
+  for(let i=0;i<3;i++){
+   if(i!==1)echoes.taste(people[i===0?1:3]);
+   end("Home");$("play").onclick();story.served.fill(true);afterShift();
+   if(storyLocked())pick();
+   if(story.room!=="echo")throw Error("memory");
+   for(let k=0;k<2;k++){
+    storyFrame(0);storyAct();
+    for(let j=0;j<600&&!storyLocked();j++)storyStep(1/30);
+    if(!storyLocked())throw Error("stuck");
+    pick();
+   }
+   if(storyLocked())$("choices").children[1].onclick();
+   if(mode!=="play"||saveData.recalled!==i+1||!city.visible)throw Error("exit")
+  }
+});
+
+check("cathedral",function(){
+  function step(n){for(let i=0;i<n;i++)tick(.033);camera();ui();renderNight()}
+  function pick(s){const b=$("choices").children.find(x=>x.textContent.startsWith(s));if(!b)throw Error("No "+s);b.onclick()}
+  for(let endChoice of ["Join","Kill","Break","Escape"]){
+   saveData={ch:5,watch:{heat:0,leads:[],status:"active"}};humanity.record().relations.Bea=endChoice==="Escape"?"enemy":"ally";launch(5,true);
+   predator.toggle();
+   keys.KeyW=true;step(108);delete keys.KeyW;step(31);
+   evolution.list();pick("Pulse");step(2);predator.toggle();
+   p.yaw=angle(p,cathedral.loft);keys.KeyW=true;step(46);delete keys.KeyW;
+   predator.climb();step(42);press();step(23);pick(endChoice);assert.equal(!!saveData.ending,endChoice!=="Escape");
+  }
+});
+
+check("empire",function(){
+  function pick(s){const b=$("choices").children.find(x=>x.textContent.startsWith(s));if(!b)throw Error(s+" / "+$("choices").children.map(x=>x.textContent));b.onclick()}
+  saveData={ch:4,ending:"The unbound"};restart();
+  const spots=[[-5.6,4],[17.4,4],[27.6,15],[53.6,-18]];
+  for(let [x,z] of spots)for(let offset of [-.9,0,.9])assert.ok(!blocked(x,z+offset));
+  saveData.empire.cash=200;hunger=5;
+  for(let i=0;i<4;i++){
+   let a=people[i];p.x=a.x;p.z=a.z;
+   empire.manage();pick("Turn");pick(i?"Broker":"Guard");
+   const [x,z]=spots[i];Object.assign(p,{x,z});
+   empire.manage();pick("Take over");empire.manage();pick("Collect");
+  }
+  elapsed=59;empire.tick(.02);elapsed=105;empire.tick(.02);
+  restart();ui();renderNight();
+  assert.equal(saveData.empire.crew.length,4);assert.ok(saveData.empire.owned.every(Boolean));
+});

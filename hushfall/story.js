@@ -235,7 +235,7 @@ function setupRoom(resume = false) {
   clearWalk();
   resetInput();
   resetView();
-  walkTo = current = null;
+  walkTo = current = streetCorner = streetGoal = null;
   roomTime = 0;
   story.lastWrite = 0;
   effect = "";
@@ -607,6 +607,18 @@ function markerUI() {
     };
   });
 }
+// Keep the next corner until it is reached or a vehicle moves us off course.
+let streetGoal=null, streetCorner=null, cornerUntil=0;
+function nextCorner() {
+  if (clear(p,walkTo,.32)) return walkTo;
+  if (streetGoal!==walkTo || !streetCorner || roomTime>=cornerUntil ||
+      dist(p,streetCorner)<.15 || !clear(p,streetCorner,.32)) {
+    streetGoal=walkTo;
+    streetCorner=route(p,walkTo).find(o=>dist(o,p)>.15) || walkTo;
+    cornerUntil=roomTime+.65;
+  }
+  return streetCorner;
+}
 function storyStep(dt) {
   if (bench) {
     roomTime += dt;
@@ -641,11 +653,11 @@ function storyStep(dt) {
     }
     const waypoint = indoors() || story.room==="echo"
       ? walkTo
-      : route(p, walkTo).find((o) => dist(o, p) > 0.15) || walkTo;
+      : nextCorner();
     f = angle(p, waypoint);
     m = 0.76;
   }
-  let start = { x: p.x, z: p.z },
+  let oldX=p.x, oldZ=p.z,
     step = 2.65 * m * dt;
   if (m > 0.06) {
     if (indoors()) {
@@ -666,7 +678,7 @@ function storyStep(dt) {
     else humanStreetMove(dt, f, story.ch === 3.5 && p.low ? 0.38 : m);
     p.dir += clamp(delta(f, p.dir), -dt * 9, dt * 9);
   }
-  p.speed = dt ? dist(p, start) / dt : 0;
+  p.speed = dt ? hypot(p.x-oldX,p.z-oldZ) / dt : 0;
   if (indoors()) {
     p.yaw = 0;
     p.low = 0;
@@ -733,5 +745,6 @@ function storyFrame(dt) {
   );
   show($("goal"), "text", story.ch === 2 ? "Night " + story.night + " / 3" : "");
   markerUI();
+  afterHours.tick();
   renderNight();
 }
