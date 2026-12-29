@@ -444,7 +444,7 @@ function drawLife() {
   const out = streetLive() && city.visible;
   lifeGroup.visible = out;
   flecks.visible = out;
-  outsideGlass.visible = mode === "story" && !out;
+  outsideGlass.visible = mode === "story" && ["bar", "flat"].includes(story.room);
   for (const k of flocks) k.g.visible = out && near(k) < 26 && !(mode === "story" && daily.still());
   for (const { car } of traffic) {
     if (!car) continue;

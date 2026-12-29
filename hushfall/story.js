@@ -442,7 +442,7 @@ function petTick(dt) {
       : 0;
 }
 function afterShift() {
-  if (story.ch===4.5) return paySlip(() => humanity.finish());
+  if (story.ch===4.5) return story.lastMemory===town().night ? humanity.finish() : paySlip(() => humanity.finish());
   if (daily.on()) return daily.clockOut();
   // Chapter one ends its shift with an ordinary walk home. Mostly ordinary.
   story.event = 0;
@@ -803,6 +803,7 @@ function storyFrame(dt) {
     cam.updateMatrixWorld();
     }
   } else streetCamera();
+  if (story.room==="echo") echoes.view();
   if(story.ch===3.5 && !roomIn) firstHunger.portrait();
   show($("storyLabel"), "text", story.room==="echo" ? "Memory · "+((story.recalled||0)+1)+" / 3" : story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? firstHunger.label() + " · First hunger" : [
     "",

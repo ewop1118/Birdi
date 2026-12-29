@@ -230,3 +230,22 @@
   color: #ffdfab;
   border-color: #e2c28d;
 }
+
+/* Somebody else's night: the colour drained to lamp oil, the frame closed in. */
+body.memory > main canvas,
+body.memory > canvas {
+  filter: sepia(0.62) saturate(1.15) contrast(1.06) brightness(0.96);
+}
+body.memory #hud::before,
+body.memory #hud::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 6.5vh;
+  background: #060504;
+  pointer-events: none;
+  z-index: -1;
+}
+body.memory #hud::before { top: 0; }
+body.memory #hud::after { bottom: 0; }

@@ -426,20 +426,40 @@ check("watch",function(){
 
 check("echo",function(){
   function pick(){ $("choices").children[0].onclick() }
-  restart();
+  for(const look of [false,true]){
+  saveData={};restart();
   for(let i=0;i<3;i++){
    if(i!==1)echoes.taste(people[i===0?1:3]);
    end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
    if(storyLocked())pick();
    if(story.room!=="echo")throw Error("memory");
+   if(i===0){
+    // Reload halfway: the memory carries on from the same place.
+    let rode=0,loaded=false;
+    for(let j=0;j<9000&&story?.room==="echo";j++){
+     if(story.echoStep===2&&!loaded){loaded=true;while(storyLocked())pick();saveData=JSON.parse(JSON.stringify(story));launch(4.5,true);assert.equal(story.room,"echo");continue}
+     if(storyLocked()){pick();continue}
+     storyFrame(1/30);
+     if(story.room==="echo"&&current&&!storyLocked()){
+      if(current.quiet){rode++;if(look&&rode>90)current.act()}
+      else if(!walkTo)storyAct();
+     }
+    }
+    assert.ok(rode>(look?80:300),"the ride "+rode);
+    const cash=story.cash;
+    while(storyLocked())pick();
+    assert.equal(saveData.cash,cash,"paid once");
+   }else{
    for(let k=0;k<2;k++){
     storyFrame(0);storyAct();
     for(let j=0;j<600&&!storyLocked();j++)storyStep(1/30);
     if(!storyLocked())throw Error("stuck");
     pick();
    }
+   }
    if(storyLocked())$("choices").children[1].onclick();
-   if(mode!=="play"||saveData.recalled!==i+1||!city.visible)throw Error("exit")
+   if(mode!=="play"||saveData.recalled!==i+1||!city.visible)throw Error("exit "+i+mode+saveData.recalled+$("line").textContent)
+  }
   }
 });
 
