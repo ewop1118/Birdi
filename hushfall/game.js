@@ -74,7 +74,8 @@ function end(reason) {
           : suspicion < 60
             ? "Nightstalker"
             : "Ravager";
-  const names = morning(reason);
+  const changes = reason==="Home" ? humanity.morningReport() : "";
+  const names = morning(reason)+changes;
   $("evolve").hidden = reason !== "Home";
   if (reason === "Home") evolution.reward();
   menu(
@@ -96,7 +97,7 @@ function end(reason) {
       bonus +
       "</strong>" +
       names,
-    reason === "Home" ? "Night " + town().night : "Try again",
+    reason === "Home" ? "Work · Night " + town().night : "Try again",
   );
 }
 function restart() {
@@ -148,6 +149,7 @@ function restart() {
   });
   resetView();
   spawnPeople();
+  humanity.shiftEffect();
   clearBlood();
   resetLife();
   mode = "title";
@@ -174,7 +176,7 @@ function start() {
   previous = performance.now();
   resetInput();
 }
-$("play").onclick = start;
+$("play").onclick = () => mode==="end" && humanity.due ? humanity.begin() : start();
 $("pause").onclick = pause;
 $("restart").onclick = restart;
 $("help").onclick = () => {
@@ -503,6 +505,7 @@ function tick(dt) {
     pose(a, dt);
   }
   townTick(dt);
+  humanity.support();
   lifeTick(dt);
   bloodTick(dt);
   if (dragging) connectHands();

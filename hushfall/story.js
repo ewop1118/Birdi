@@ -114,7 +114,7 @@ function storyPause() {
     [
       ["Resume", () => sound.start()],
       ["Chapters", chapterSelect],
-      ["Restart chapter", () => launch(story.ch)],
+      ["Restart chapter", () => story.ch===4.5 ? humanity.begin(true) : launch(story.ch)],
       ["Title", () => location.reload()],
     ],
     true,
@@ -122,6 +122,7 @@ function storyPause() {
 }
 function leaveStory() {
   firstHunger.clear();
+  humanity.clear();
   clearShift();
   clearWalk();
   if (!story) return;
@@ -151,6 +152,7 @@ function leaveStory() {
   story = null;
 }
 function launch(n, resume = false) {
+  if (n===4 && resume && humanity.due) return humanity.begin();
   dismiss();
   hideFront();
   if (n === 4) {
@@ -223,6 +225,7 @@ function say(line, time = 3) {
 }
 function setupRoom(resume = false) {
   firstHunger.clear();
+  humanity.clear();
   clearShift();
   clearWalk();
   resetInput();
@@ -240,6 +243,7 @@ function setupRoom(resume = false) {
   storyActors.forEach((a) => (a.model.root.visible = false));
   if (pet) pet.root.visible = false;
   city.visible = !indoors();
+  if (story.ch===4.5 && city.visible) humanity.locks();
   let bar = story.room === "bar";
   castOverride = [p];
   Object.assign(p, {
@@ -256,14 +260,15 @@ function setupRoom(resume = false) {
     air: 0,
     pitch: 0.12,
   });
-  if (story.ch === 3.5) firstHunger.start();
+  if (story.room==="vigil") humanity.service();
+  else if (story.ch === 3.5) firstHunger.start();
   else if (indoors()) {
     roomMesh(story.room).visible = true;
     if (bar) {
       if (!story.served.some(Boolean))
         say("Tap a name or walk up to the counter.", 4);
       storyActors.forEach((a, i) => {
-        if (streetJob()) return;
+        if (streetJob() || (story.ch===4.5 && humanity.absent(i))) return;
         Object.assign(a, { x: -3 + i * 2, z: -1.91, dir: PI, gesture: false });
         a.model.root.visible = true;
         castOverride.push(a);
@@ -380,6 +385,7 @@ function petTick(dt) {
       : 0;
 }
 function afterShift() {
+  if (story.ch===4.5) return humanity.finish();
   // Chapter one ends its shift with an ordinary walk home. Mostly ordinary.
   story.event = 0;
   room("walk");
@@ -402,6 +408,7 @@ function rest() {
     );
 }
 function objectives() {
+  if (story.room==="vigil") return humanity.goals();
   if (story.ch === 3.5) return firstHunger.goals();
   if (story.ch === 3) return trailGoals();
   if (bench) return [[], bench.hint()];
@@ -660,7 +667,8 @@ function storyStep(dt) {
       p.low = 0.8;
     }
     if (story.room === "flat") petTick(dt);
-  } else if (story.ch === 3.5) firstHunger.tick(dt);
+  } else if (story.room==="vigil") humanity.vigilTick();
+  else if (story.ch === 3.5) firstHunger.tick(dt);
   else outsideStep(dt);
   if (roomTime > asideEnd) $("aside").textContent = "";
   if (story && roomTime - (story.lastWrite || 0) > 1) {
@@ -703,7 +711,7 @@ function storyFrame(dt) {
     cam.updateMatrixWorld();
     }
   } else streetCamera();
-  show($("storyLabel"), "text", story.ch === 3.5 ? "First Hunger" : [
+  show($("storyLabel"), "text", story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? "First Hunger" : [
     "",
     "I · Normal Life",
     "II · Am I going crazy?",

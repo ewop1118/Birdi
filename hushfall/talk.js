@@ -132,6 +132,7 @@ function exchange(i, [line, replies], after) {
   );
 }
 function firstTalk(i, done) {
+  if (story.ch===4.5) return humanity.talk(i,done);
   if (!story.close) {
     story.close = [0, 0, 0, 0];
     story.heard = [0, 0, 0, 0];

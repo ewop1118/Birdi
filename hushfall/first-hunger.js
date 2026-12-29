@@ -119,6 +119,7 @@ const firstHunger = (() => {
     story.firstHuman = choice;
     story.firstCost = cost + Math.round((story.ache - 43) / 4);
     if (choice !== "resisted") {
+      humanity.deed(townsfolk[0].name,choice==="killed");
       const t = town(), list = choice === "spared" ? t.spared : t.missing;
       if (!list.includes(townsfolk[0].name)) list.push(townsfolk[0].name);
     }

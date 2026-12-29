@@ -22,6 +22,7 @@ const evolution = (() => {
     const b = bank();
     panel("Home · "+b.blood+" blood", "What will you let the hunger change?", [
       ...paths.map(([name,...list],i)=>[name+" "+level(i)+"/"+list.length,()=>branch(i)]),
+      ["Humanity",humanity.ledger],
       ["Back",()=>{}]
     ],true);
   }
