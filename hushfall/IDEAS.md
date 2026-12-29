@@ -1,8 +1,31 @@
 # Saved ideas
 
-Written after Build 121. Nothing here is built yet. The owner expects to start with the two under Next.
+Written after Build 121. Nothing here is built yet. The owner wants takedowns first, then weather and the hunter.
 
 ## Next
+
+### Takedown animations (first)
+
+Every bite ends in the same hold from behind today, however it began. Let the attack decide the animation:
+
+- **Clean, from behind:** hand over the mouth, head tilted aside.
+- **Snake lunge:** wrap around them and sink down together.
+- **Rooftop drop:** they land underneath, and you drink crouched over them.
+- **Against a wall:** pinned to the bricks. Easier to hold, louder.
+- **From cover:** two hands pull them into the bush or doorway. Hides the feeding.
+- **Risky, from the front:** they grab your coat and you both stumble.
+
+Endings: spared people are lowered gently and sat against a wall, the dead go limp and slide down, and anyone who breaks free shoves you off. High humanity is careful, low humanity is rough, using the same moves.
+
+Start with four: snake wrap, rooftop pin, pull into cover, gentle release.
+
+Rules: no added waiting on ordinary feeds, the lunge arrows and the release mark stay readable, and control is never taken away.
+
+**Short cutscenes for rare moments only**, about three to six seconds: the first kill, the first person spared, the first time each takedown is used, feeding on a regular you know, and the last feed that reaches 150. Closer camera, black bars, street sound drops to a heartbeat. A tap skips it, each plays once per story, a setting turns them off, and the clock, witnesses and hunter pause meanwhile. Reduced blood applies.
+
+Where it connects: `strike`, `drink`, `finishFeed` and `breakGrip` in hunger.js; the paired pose (`held`, `clutch`, `lockBite`) in world.js; `leap` in player.js and predator.js already knows how the attack began. heave.js is the pattern for keyframes, hands that reach a target, and its camera.
+
+Watch for: people of different heights, walls behind either body, and the seated or lying body still being draggable.
 
 ### 3. Weather that changes the hunt
 
