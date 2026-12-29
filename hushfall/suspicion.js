@@ -23,7 +23,7 @@ function hunterSight(a, dt) {
     off = Math.abs(delta(a.dir, angle(a, p)));
   const fringe =
     d < S.warningRange && off < S.halfAngle + 0.46 && clear(a, p, 0.04, 1.2);
-  const lit = !inCoverFrom(a,d) && fringe && d < S.beamRange && off < S.halfAngle;
+  const lit = (!predator.clinging || predator.looksUp(a)) && !inCoverFrom(a,d) && fringe && d < S.beamRange && off < S.halfAngle;
   if (fringe) {
     if (a.noticeTime === null) {
       a.noticeTime = 0;
@@ -203,7 +203,7 @@ function search(dt) {
   if (concealed > S.hideDelay && elapsed - lastAlarm > S.hideDelay)
     suspicion = Math.max(0, suspicion - S.decay * dt);
   if (!a) return;
-  let heard = running() && sense(a).noise > 0.18;
+  let heard = (running() || predator.loud) && sense(a).noise > 0.18;
   exposure = clamp(
     exposure + dt * (seen ? captureRate(dist(a, p)) : -1.5),
     0,

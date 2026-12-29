@@ -37,7 +37,7 @@ const cityWatch = (() => {
     if(active && file().heat>0) cool(6);
   }
   function loseRook(dt,a) {
-    const visible=!predator.high && !evolution.bats && sense(a).seen;
+    const visible=predator.looksUp(a) && !evolution.bats && sense(a).seen;
     if(visible)a.sawUntil=elapsed+3;
     if(!visible) {
       unseen+=dt;
@@ -68,6 +68,7 @@ const cityWatch = (() => {
     }
   }
   function clue(o,kind) {
+    if(refuge.inside)o=refuge.address;
     if(!active || !o || !Number.isFinite(o.x)) return;
     if(leads.some(l=>l.kind===kind && dist(l,o)<1)) return;
     leads.push({x:o.x,z:o.z,kind});
@@ -76,7 +77,7 @@ const cityWatch = (() => {
   function closeCase() {
     const f=file();
     let deaths=0, mess=0, witnesses=0;
-    for(const a of people) {
+    for(const a of people.concat(refuge.results)) {
       if(a.dead && !a.hidden) {deaths++;clue(a,"body")}
       if(!a.dead && a.cried && !a.forgot) {witnesses++;clue(a,"statement")}
       if((a.dead || a.spared) && a.messy) mess++;
@@ -155,7 +156,7 @@ const cityWatch = (() => {
     const uv=level===4,d=dist(a,p);
     a.model.root.visible=d<32;
     if(walk(a,stations[a.next],uv?2:1.56,dt)) a.next=(a.next+1)%stations.length;
-    const lit=!inCoverFrom(a,d) && !evolution.bats && !predator.high && d<S.beamRange &&
+    const lit=!inCoverFrom(a,d) && !evolution.bats && predator.looksUp(a) && d<S.beamRange &&
       Math.abs(delta(angle(a,p),a.dir))<S.halfAngle && clear(a,p,.04,1.2);
     a.visiblePlayer=lit;
     if(lit)a.sawUntil=elapsed+3;

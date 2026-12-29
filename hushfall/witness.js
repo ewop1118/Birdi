@@ -883,7 +883,7 @@ const witness = (() => {
           run: scale, pose: spider,
           cues: [[0.4, "There’s a noise like somebody doing up a great many buttons."], [0.9, () => sound.scrape()], [2.4, "It’s her fingers. It’s bare brick. There’s nothing there to hold."], [3, () => sound.scrape()], [5.2, "She never stopped looking at him, the whole way up."]],
           cam: (k) => [-0.4 + 0.5 * k, 1.5, 2.6, -5.9, 1.2 + (eaves - 1) * smooth(part(k, 0.12, 0.8)), -1.6] },
-        { learn: ["Wall climb"], text: "Down’s only an opinion. She’s got her hands in the gaps where the mortar thinks nobody’s looking, and she goes up a house the way I’d go up to bed.", how: "In a hunt, tap Climb (F) against any tall wall, not only by ladders. It costs 5 hunger." },
+        { learn: ["Wall climb"], text: "Down’s only an opinion. She’s got her hands in the gaps where the mortar thinks nobody’s looking, and she goes up a house the way I’d go up to bed.", how: "Your wall grip is stronger now. Climb faster and hold on longer." },
         { enter() { some(6); put(vey, -6.9, -2, PI / 2); vey.jump = eaves; show_(emil, vey); put(p, 1.6, 3, PI); p.yaw = PI; }, go: [3.9, 11.4], label: "The door", hint: "Twelve yards. The key’s in his hand", y: 1.6, act() { sound.tone(1900, 1500, 0.07, 0.06); } },
         { hint: "The key’s in the wrong hand", secs: 6.6, enter() { some(6); put(p, 3.9, 10.4, 0.2); p.yaw = -0.6; put(vey, -6.9, -2, PI / 2); vey.jump = eaves; show_(emil, vey); },
           run(k) { glide(vey, [-6.9, -2], [1.3, 8.2], eaves, 0)(k); turn(p, vey, 6); },

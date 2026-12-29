@@ -15,7 +15,7 @@ const humanity = (() => {
   }
   function morningReport() {
     const c=record();
-    for (const a of people) if (a.who && (a.dead || a.spared)) deed(a.who.name,!!a.dead);
+    for (const a of people.concat(refuge.results)) if (a.who && (a.dead || a.spared)) deed(a.who.name,!!a.dead);
     c.rain=sin(elapsed*.098)>.35;
     c.due=true;
     c.strain=0;

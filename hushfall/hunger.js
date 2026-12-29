@@ -109,6 +109,7 @@ function finishFeed(full) {
   if (gain>0) echoes.taste(a);
   bonus += extra;
   blood += gain;
+  predator.replenish(.55*gain/S.spare);
   hunger = Math.max(0, hunger - gain * 0.62);
   a.fallTime = elapsed;
   a.messy = !cleanHit;

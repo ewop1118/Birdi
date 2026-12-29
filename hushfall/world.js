@@ -92,7 +92,8 @@ function box(x, y, z, w, h, d, c, ry = 0) {
 }
 box(24, -0.11, 0, 112, 0.2, 100, 0x263441);
 function building(x, z, w, d, h, awake = 1) {
-  wall(x, z, w, d);
+  wall(x, z, w, d,h);
+  walls.at(-1).rooftop=true;
   box(
     x,
     h / 2,
@@ -1156,6 +1157,7 @@ function addPart(o) {
 }
 const viewVolume=new T.Frustum(), viewMatrix=new T.Matrix4(), actorBounds=new T.Sphere();
 function renderNight() {
+  const insideHouse=refuge.inside;
   const night = nightStreet();
   moonlight.value.set(night ? NIGHT.darkness : 0, night ? 1 / NIGHT.fogDistance - S.fog : 0);
   firstUse.draw();
@@ -1168,11 +1170,9 @@ function renderNight() {
     lightField.night(night, lifeTime);
   }
   street.uniforms.baked.value = clothMaterial.uniforms.baked.value = lightField.outdoors() ? 1 : 0;
-  swingLids();
-  drawLife();
-  if (hunter) pointBeam(hunter);
+  if(!insideHouse){swingLids();drawLife();if(hunter)pointBeam(hunter)}
   for (let k in batches) batches[k].cloth.count = batches[k].rim.count = 0;
-  for (let a of castOverride || [p, ...people, hunter]) {
+  for (let a of castOverride || [p, ...people, insideHouse?refuge.guard:hunter]) {
     if (!a || !a.model.root.visible) continue;
     if(!castOverride && a!==p){
       actorBounds.center.copy(a.model.root.position);
@@ -1186,6 +1186,7 @@ function renderNight() {
     drawingHero=false;
   }
   for (const g of extraGroups) {
+    if(insideHouse && !evolution.isSwarm(g))continue;
     if (!g.visible) continue;
     g.updateMatrixWorld(true);
     g.traverse(addPart);
@@ -1202,14 +1203,14 @@ function renderNight() {
     if(rim.count)rim.instanceMatrix.needsUpdate=true;
   }
   clothMaterial.uniforms.inside.value =
-    creating || (typeof indoors === "function" && indoors())
+    insideHouse || creating || (typeof indoors === "function" && indoors())
       ? 1
       : typeof bench !== "undefined" && bench
         ? 0.55
         : 0;
   const sky = scene.background;
   if (night) scene.background = coldSky;
-  renderer.render(scene, cam);
+  renderer.render(insideHouse?refuge.stage:scene, cam);
   clothMaterial.uniforms.heroFade.value=0;
   scene.background = sky;
 }

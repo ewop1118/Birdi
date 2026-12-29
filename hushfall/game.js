@@ -12,7 +12,7 @@ let mode = "title",
   held = {},
   previous = performance.now();
 const tutorial =
-  "Left stick to walk, push fully to run. Tap Crouch to stay low. Crouch in bushes, doors, dark corners or beside cars. Pounce from cover. Hold Feed and push the stick or A/D against each lunge. Release by the mark to spare. Set quick powers in Pause or Evolution. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or descend, 1–3 quick powers, T detective, M empire, Esc pause.";
+  "Left stick to walk, push fully to run. Tap Crouch to stay low. Crouch in bushes, doors, dark corners or beside cars. Pounce from cover. Hold Feed and push the stick or A/D against each lunge. Release by the mark to spare. Set quick powers in Pause or Evolution. Puddles carry sound.<p>Climb (F) at a wall. Steer with the stick or WASD. Drop with F or pounce below. Rest or feed to refill stamina. Enter (E) at a door or marked window. Slide into gold with a finger or A/D, then hold Turn or Space for each pin. Cancel with E. Inside, use E near the lamp, front door or window.</p><p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or drop, 1–3 quick powers, T detective, M empire, Esc pause.";
 let notice = "";
 function notify(m) {
   notice = m;
@@ -54,6 +54,7 @@ function pause() {
     return;
   }
   if (mode === "play") {
+    refuge.stop();
     huntStart.checkpoint(true);
     mode = "pause";
     menu(
@@ -71,6 +72,7 @@ function pause() {
 }
 function end(reason) {
   if (mode !== "play") return;
+  refuge.cancel();refuge.leave(true);
   if(saveData.huntStart?.position){
     delete saveData.huntStart.position;
     if(reason!=="Home")keepTown();
@@ -113,6 +115,7 @@ function end(reason) {
   );
 }
 function restart({preparingStory=false, resume=false, quickHunt=false}={}) {
+  refuge.leave(true);refuge.cancel();
   firstUse.reset();
   cathedral.clearRoom();
   evolution.reset();
@@ -165,12 +168,14 @@ function restart({preparingStory=false, resume=false, quickHunt=false}={}) {
   resetView();
   eastQuay.sync();
   spawnPeople();
+  refuge.reset();
   journeys.reset();
   humanity.shiftEffect();
   if(!saveData.ending && saveData.ch!==5 && !evolution.knows("Pulse")) hunger=Math.max(0,hunger-8);
   clearBlood();
   resetLife();
   const finale = saveData.ch === 5 && !quickHunt;
+  if(!preparingStory && !finale && !evolution.bank().basicClimb){evolution.bank().basicClimb=true;keepTown()}
   const startName = preparingStory || finale ? "" : huntStart.choose(resume);
   mode = "title";
   start();
@@ -323,7 +328,9 @@ for (let type of ["touchstart", "touchend", "touchcancel"])
 }
 onkeydown = (e) => {
   if (e.repeat || e.target.tagName === "INPUT") return;
-  if(mode==="refuge"){e.preventDefault();return refuge.key(e.code)}
+  if(mode==="play" && refuge.lock && e.code!=="Escape"){
+    e.preventDefault();keys[e.code]=true;refuge.key(e.code,true);return;
+  }
   if(e.code==="KeyE" && refuge.enter())return;
   if (mode === "story") {
     if (e.code === "Escape") {
@@ -350,15 +357,16 @@ onkeydown = (e) => {
     e.preventDefault();
     press();
   }
-  if (e.code === "KeyE") grab();
-  if (e.code === "KeyM") empire.manage();
-  if (e.code === "KeyT") cityWatch.meet();
+  if (e.code === "KeyE" && !refuge.inside) grab();
+  if (!refuge.inside && e.code === "KeyM") empire.manage();
+  if (!refuge.inside && e.code === "KeyT") cityWatch.meet();
   if (/^Digit[123]$/.test(e.code)) evolution.quick(Number(e.code[5])-1);
   if (e.code === "KeyQ") predator.toggle();
   if (e.code === "KeyF") predator.climb();
 };
 onkeyup = (e) => {
   delete keys[e.code];
+  if(refuge.lock)refuge.key(e.code,false);
   if (e.code === "Space") release();
 };
 oncontextmenu = (e) => e.preventDefault();
@@ -367,9 +375,10 @@ onblur = pause;
 document.onvisibilitychange = () => {
   if (document.hidden) pause();
 };
-addEventListener("resize", () => {
+function pausePortrait() {
   if (innerWidth < innerHeight) pause();
-});
+}
+addEventListener("resize",pausePortrait);
 function label(a) {
   let v = new T.Vector3(a.x, 2.19 * a.model.body.scale.y, a.z).project(cam),
     visible =
@@ -450,7 +459,7 @@ function ui() {
         : "Safe to spare");
     $("odds").classList.toggle("unsafe", progress > S.spareMark);
   }
-  show($("alarm"), "opacity", warningGlow.toFixed(2));
+  show($("alarm"), "opacity", refuge.inside?"0":warningGlow.toFixed(2));
   $("alarm").classList.toggle("lit", !!hunter?.tracking);
   show($("stance"), "text", dragging
     ? "Pulling"
@@ -465,7 +474,7 @@ function ui() {
             : p.lit > lightField.exposed
               ? "In light"
               : "Shadow");
-  if (full && elapsed >= repath) {
+  if (!refuge.inside && full && elapsed >= repath) {
     homeWaypoint = route(p, home)[0] || home;
     repath = elapsed + 0.34;
   }
@@ -475,7 +484,7 @@ function ui() {
         .filter((a) => !a.dead && !a.spared && a.safe <= 0)
         .sort((a, b) => dist(p, a) - dist(p, b))[0];
   const showDirection =
-    !exposure && dest && !victim && !dragging && (full || (!target && !ready));
+    !refuge.inside && !exposure && dest && !victim && !dragging && (full || (!target && !ready));
   show($("bearing"), "display", showDirection ? "block" : "none");
   if (showDirection)
     show($("bearing"), "transform", "rotate(" + delta(angle(p, dest), p.yaw) + "rad)");
@@ -512,7 +521,7 @@ function ui() {
   }
   show($("hintText"), "text", exposure && !victim ? "Get behind cover" : hint);
   show($("hint"), "color", exposure || (ready && !target.clean) ? "#ff6861" : "");
-  show($("message"), "text", cityWatch.warning || (exposure > 0
+  show($("message"), "text", (!refuge.inside && cityWatch.warning) || (exposure > 0
       ? "Break sight · " +
         Math.ceil((exposure * 100) / S.catchTime) +
         "% caught"
@@ -528,17 +537,14 @@ function ui() {
   predator.ui(ready);
   evolution.drawQuick();
   if (!cathedral.active && !victim && !leap) {
-    const seen = hunter?.tracking || cityWatch.warning || cityWatch.spotted || people.some(a=>!a.dead && !a.gone && !a.spared && a.visiblePlayer);
+    const seen = (refuge.inside ? refuge.guard?.tracking : hunter?.tracking || cityWatch.warning || cityWatch.spotted) || people.some(a=>!a.dead && !a.gone && !a.spared && a.visiblePlayer);
     const wary = people.some(a=>!a.dead && !a.gone && !a.spared && (a.check || a.alert>.26) && dist(a,p)<9);
     if (seen || wary || p.cover)
       show($("stance"),"text",seen?"Seen":wary?"Noticed":"Hidden");
   }
   if(cathedral.active)cathedral.ui();
-  empire.ui();
-  if(refuge.door()){
-    show($("action"),"text","Enter");
-    show($("hintText"),"text","Slip inside · E");
-  }
+  if(!refuge.inside)empire.ui();
+  refuge.ui();
 }
 function tick(dt) {
   dt = predator.freeze(dt);
@@ -548,7 +554,10 @@ function tick(dt) {
   if (cathedral.active) return cathedral.tick(dt);
   if (elapsed >= S.night) return end("Sunrise");
   if (hunger >= 100) return end("Starved");
-  player(dt);
+  if(refuge.lock)refuge.picking(dt);
+  if(refuge.inside)return refuge.tick(dt);
+  if(!refuge.lock)player(dt);
+  else {p.speed=0;pose(p,dt)}
   huntStart.checkpoint();
   evolution.update();
   for (let a of people) {
@@ -591,8 +600,7 @@ function homeMarker() {
 function frame(now) {
   let dt = Math.min(0.5, (now - previous) / 1000);
   previous = now;
-  if(mode==="refuge")refuge.draw(dt);
-  else if (mode === "create") creatorFrame(dt);
+  if (mode === "create") creatorFrame(dt);
   else if (mode === "story") storyFrame(dt);
   else if (mode === "play") {
     while (dt > 0 && mode === "play") {
@@ -604,8 +612,8 @@ function frame(now) {
     ui();
     veilUI();
     atlas.ui();
-    homeMarker();
-    afterHours.tick();
+    if(refuge.inside)door.hidden=true;
+    else {homeMarker();afterHours.tick()}
     renderNight();
   }
   sound.update();

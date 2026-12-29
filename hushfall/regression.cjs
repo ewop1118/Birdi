@@ -366,8 +366,8 @@ check("powers",function(){
   }
   pick("Back");
   restart();predator.toggle();test(!predator.snake,"no snake yet");
-  ui();test($("form").hidden&&$("climb").hidden&&$("powers").hidden,"no buttons yet");
-  {const r=huntPerches.find(r=>!blocked(r.x+r.side*1.3,r.z));Object.assign(p,{x:r.x+r.side*1.3,z:r.z});predator.climb();runTicks(40);test(!predator.high,"no climbing yet");}
+  ui();test($("form").hidden&&$("powers").hidden,"no buttons yet");
+  {const r=huntPerches.find(r=>!blocked(r.x+r.side*1.3,r.z));Object.assign(p,{x:r.x+r.side*1.3,z:r.z});predator.climb();runTicks(40);test(!predator.high || predator.clinging,"no Jaguar vault yet");}
   for(const n of ["Forget","Wings","Blackout"])evolution.learn(n);
   const saved=evolution.bank().blood;
   evolution.screen();pick("Mind");pick("Practise Pulse");test(evolution.practised("Pulse")&&evolution.bank().blood===saved-40,"practice");pick("Back");pick("Back");
@@ -380,7 +380,7 @@ check("powers",function(){
   test(!a.fear&&!a.memory,"memory");
   restart();test(lamps.every(o=>o.x!==9000),"reset");
   evolution.learn("Jaguar");
-  Object.assign(p,{x:-6.4,z:12});predator.climb();runTicks(40);test(p.jump===4,"scale");predator.climb();runTicks(20);
+  Object.assign(p,{x:-6.4,z:12});predator.climb();keys.KeyW=true;runTicks(40);delete keys.KeyW;test(p.jump>3,"scale");predator.climb();runTicks(20);
   let glides=0;
   for(let i=0;i<7;i++){
    for(let j=0;j<7;j++){
@@ -902,17 +902,97 @@ check("Doorways",function(){
 
 check("Follow home",function(){
  saveData={ch:4};restart();
- for(let i=0;i<3;i++){
-  const a=people[0];a.trip={door:exits[1],leave:0};
-  Object.assign(a,exits[1],{dir:-PI/2,alert:0,fear:0});
-  Object.assign(p,{x:a.x+1.6,z:a.z,crouch:true});
-  journeys.update(2);elapsed+=7;journeys.update(.1);
-  assert(refuge.enter());suspicion=40;
-  if(!i){refuge.key("KeyH");refuge.draw(4);assert(suspicion<40);refuge.key("KeyE")}
-  else if(i===1){refuge.draw(12);assert(suspicion>=65)}
-  else {refuge.key("KeyF");assert.equal(blood,26);assert(suspicion>=65)}
-  assert.equal(mode,"play");
+ const a=people[0];a.trip={door:exits[1],leave:0};
+ Object.assign(a,exits[1],{dir:-PI/2,alert:0,fear:0});
+ Object.assign(p,{x:a.x+1.6,z:a.z,crouch:false});
+ const h=refuge.homes.get(exits[1]);h.roll=.68;
+ journeys.update(2);elapsed+=7;journeys.update(.1);elapsed+=18;
+ assert(refuge.enter() && refuge.inside);
+ assert.equal(people[0].who.name,a.who.name);
+ assert(h.open);refuge.leave();
+ assert.equal(mode,"play");
+});
+
+check("Houses",function(){
+ saveData={ch:4};restart();
+ const count=walls.length,cast=people;
+ const list=[...refuge.homes.values()];
+ assert(!list.some(h=>!eastQuay.accessible(h.door)));
+ for(const h of list){
+   Object.assign(p,h.door);h.roll=.01;h.occupancy=0;
+   assert(refuge.enter() && refuge.inside,"door "+h.i);
+   assert.equal(people.length,0);
+   const t=elapsed;for(let i=0;i<700;i++)tick(.033);
+   assert(elapsed>t+21 && refuge.inside);
+   ui();camera();renderNight();
+   Object.assign(p,{x:-3.5,z:2.6});assert(refuge.enter()&&!h.light);
+   Object.assign(p,{x:0,z:4.3});assert(refuge.enter());
+   assert(!refuge.inside && walls.length===count && people===cast && city.visible);
  }
+ for(const o of cityDoors.filter(o=>o.kind==="shop")){
+   Object.assign(p,o.door);assert(!refuge.enter());
+ }
+ restart();
+ const h=[...refuge.homes.values()].find(o=>o.window);
+ Object.assign(p,h.door);h.roll=.99;h.occupancy=.48;
+ predator.climb();assert(predator.clinging);
+ keys.KeyW=true;for(let i=0;i<33;i++)player(.033);delete keys.KeyW;
+ const energy=predator.stamina;
+ assert(refuge.enter() && refuge.inside && predator.stamina<energy);
+ assert.equal(people[0].task,"sleep");
+ tick(.033);camera();ui();renderNight();
+ assert(refuge.enter() && !refuge.inside && predator.clinging);
+ predator.climb();for(let i=0;i<22;i++)player(.033);
+ assert(!predator.high);
+ assert(refuge.enter() && refuge.lock);refuge.cancel();
+ assert(refuge.enter() && refuge.lock);
+ const l=refuge.lock;
+ for(let j=0;j<2;j++){
+   l.position=0;refuge.key("Space",true);tick(.03);
+ }
+ assert(h.noise===2 && suspicion>0 && hunter);
+ while(refuge.lock){
+   l.position=l.center;refuge.key("Space",true);
+   for(let i=0;i<72 && refuge.lock;i++)tick(1/30);
+ }
+ assert(refuge.inside && h.open && people[0].check);
+ refuge.leave();
+ assert(refuge.enter() && refuge.inside);
+});
+
+check("Wall stamina",function(){
+ saveData={ch:4,evolution:{levels:[0,0,0],blood:140}};launch(4,true);
+ assert(evolution.bank().basicClimb && !evolution.knows("Bound") && !evolution.knows("Claws"));
+ Object.assign(p,{x:-6.4,z:12});const old=hunger;
+ predator.climb();assert(predator.clinging);
+ keys.KeyW=true;for(let i=0;i<26;i++)player(.033);delete keys.KeyW;
+ assert(p.jump>2 && hunger===old);
+ const z=p.z,energy=predator.stamina;
+ keys.KeyD=true;for(let i=0;i<10;i++)player(.033);delete keys.KeyD;
+ assert(p.z<z && predator.stamina<energy);
+ const cost=energy-predator.stamina;
+ for(let i=0;i<10;i++)player(.033);
+ assert(energy-predator.stamina<cost*1.5);
+ predator.replenish(.6);assert.equal(predator.stamina,1);
+ predator.replenish(-.83);player(.03);assert(notice.includes("fading"));
+ for(let i=0;i<270 && predator.high;i++){elapsed+=.033;player(.033)}
+ assert(!predator.high && !blocked(p.x,p.z) && suspicion>0);
+ player(.033);assert(predator.stamina>0);
+ saveData={ch:4,evolution:{levels:[3,0,0],blood:12}};launch(4,true);
+ assert(evolution.knows("Wall climb") && evolution.bank().basicClimb);
+});
+
+check("Indoor pursuit",function(){
+ saveData={ch:4};restart();
+ const h=refuge.homes.get(exits[1]);h.roll=.12;h.occupancy=.9;
+ Object.assign(p,h.door);refuge.enter();
+ const a=people[0];Object.assign(a,{x:0,z:2,dir:PI,rest:30,check:null});
+ p.low=0;p.crouch=false;
+ for(let i=0;i<90;i++)tick(.033);
+ assert(h.alarm && hunter && suspicion>=25 && a.cried);
+ Object.assign(p,{x:0,z:3.35});
+ for(let i=0;i<480 && mode==="play";i++)tick(.033);
+ assert.equal(mode,"end");assert(!refuge.inside);
 });
 
 check("Grey arrival",function(){
@@ -1031,4 +1111,101 @@ check("Ambush cover",function(){
   const car=cars[0];
   Object.assign(p,{x:car.x+1.32,z:car.z-1.6});
   assert.equal(findCover(),car);
+});
+
+check("Hunt interruptions",function(){
+ for(const house of [false,true])for(const reason of ["Sunrise","Starved"]){
+   saveData={ch:4};restart();
+   if(house){
+     const h=refuge.homes.get(exits[0]);h.open=true;
+     Object.assign(p,h.door);refuge.enter();
+   }else{
+     Object.assign(p,{x:-6.4,z:12});predator.climb();player(.033);
+   }
+   const t=elapsed,height=p.jump;
+   pause();assert.equal(mode,"pause");frame(100);assert.equal(elapsed,t);
+   start();innerWidth=390;innerHeight=844;pausePortrait();assert.equal(mode,"pause");
+   innerWidth=844;innerHeight=390;start();assert.equal(p.jump,height);
+   assert(house?refuge.inside:predator.clinging);
+   if(reason==="Sunrise")elapsed=S.night-.01;else hunger=100;
+   tick(.033);assert.equal(mode,"end");assert.equal($("title").textContent,reason);
+   assert(!refuge.inside && city.visible);
+ }
+});
+
+check("Wall strike and indoor fight",function(){
+ saveData={ch:4};restart();
+ Object.assign(p,{x:-6.4,z:12});predator.climb();
+ keys.KeyW=true;for(let j=0;j<35;j++){elapsed+=.033;player(.033)}delete keys.KeyW;
+ elapsed+=1;
+ for(const a of people)a.safe=10;
+ const a=people[0];
+ Object.assign(a,{x:-4.4,z:12,dir:PI/2,safe:-1,alert:0,fear:0});
+ press();assert(leap && leap.height>2 && leap.clean);
+ for(let i=0;i<30 && !victim;i++){elapsed+=.033;player(.033)}
+ assert(victim===a && !predator.high && !p.jump);
+ press();progress=.55;const s=predator.stamina;release();
+ assert(predator.stamina>s && a.spared);
+ for(const kill of [true,false]){
+   restart();const h=refuge.homes.get(exits[0]);h.open=true;h.occupancy=.9;
+   Object.assign(p,h.door);refuge.enter();
+   const resident=people[0];Object.assign(resident,{x:0,z:2.3,dir:0,rest:30});
+   press();assert(leap);
+   for(let i=0;i<30 && !victim;i++)tick(.033);
+   assert(victim===resident);press();
+   for(let i=0;i<160 && victim && (kill || progress<.54);i++){
+     stick.x=-fight.side;tick(.033);camera();ui();renderNight();
+   }
+   release();assert(kill?resident.dead:resident.spared);
+   refuge.leave();assert(refuge.results.length===1);
+   if(kill){elapsed+=60;refuge.outside();assert(h.discovered && hunter)}
+   assert(refuge.enter());assert(kill?people[0].dead:people[0].spared);
+   refuge.leave();
+ }
+});
+
+check("Open districts and lock grades",function(){
+ saveData={ch:4,memories:6};restart();
+ const doors=[...refuge.homes.values()];
+ assert.equal(doors.length,exits.length+1);
+ for(const h of doors){
+   assert(!blocked(h.door.x,h.door.z),"blocked door "+h.i);
+   Object.assign(p,h.door);h.roll=.99;
+   assert(refuge.enter() && refuge.lock);
+   refuge.cancel();h.window=true;
+   predator.climb();assert(predator.clinging,"wall "+h.i);
+   predator.detach();
+ }
+ for(const h of doors.slice(0,3)){
+   Object.assign(p,h.door);
+   assert(refuge.enter() && refuge.lock);
+   assert.equal(refuge.lock.left,1+h.difficulty);
+   const t=elapsed;
+   for(let j=0;j<300 && refuge.lock;j++){
+     refuge.lock.position=refuge.lock.center;
+     refuge.key("Space",true);
+     tick(1/30);
+   }
+   assert(refuge.inside && elapsed-t>=4.6 && elapsed-t<10);
+   refuge.leave();
+ }
+});
+
+check("Climbing upgrades and roof",function(){
+ saveData={ch:4,evolution:{levels:[0,0,0],blood:120}};restart();
+ const pick=name=>$("choices").children.find(x=>x.textContent===name).onclick();
+ evolution.screen();pick("Climbing");pick("Endurance");pick("Quiet hands");pick("Back");pick("Back");
+ assert.equal(evolution.bank().blood,0);
+ assert(evolution.practised("Endurance") && evolution.practised("Quiet hands"));
+ const h=refuge.homes.get(exits[1]);Object.assign(p,h.door);
+ predator.climb();keys.KeyW=true;
+ for(let i=0;i<460 && predator.clinging;i++){
+   elapsed+=1/30;player(1/30);assert(!predator.loud);
+ }
+ delete keys.KeyW;
+ for(let i=0;i<20;i++)player(1/30);
+ assert(predator.high && !predator.clinging && !predator.moving);
+ predator.climb();
+ for(let i=0;i<110;i++)player(1/30);
+ assert(!predator.high && !blocked(p.x,p.z));
 });

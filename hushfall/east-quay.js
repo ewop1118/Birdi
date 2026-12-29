@@ -26,6 +26,7 @@ const eastQuay=(()=>{
       if(i)for(const [z,d] of [[-19,12],[0,14],[19,12]]){
         const h=8+(i*7+z+20)%6;
         wall(edge,z,5,d,h);
+        walls.at(-1).rooftop=true;
         box(edge,h/2,z,5,h,d,[0,0x433239,0x41383c,0x29343b][i]);
         box(edge,h,z,5.4,.4,d+.4,0x151e2a);
         for(const side of [-1,1]){
@@ -38,10 +39,13 @@ const eastQuay=(()=>{
               box(face,y,z+u,.09,1.5,.07,0x1a2226);
             }
           }
-          box(face,1.3,z+1,.18,2.6,1.55,0x162029);
-          box(face+side*.14,2.8,z+1,.55,.17,1.9,0xc08c56);
-          shopLights.push({x:face+side*.24,z:z+1,normal:[side,0],half:.7,power:.43,color:0xffca87});
-          exits.push({x:face+side*.62,z:z+1});
+          // Keep the landing clear of the mooring, market stalls and lamp poles.
+          const doorZ=i===1 && side<0 && z<0?-14 : z===19?18.65 :
+            i===3 && side<0 && z===0?-.65:z+1;
+          box(face,1.3,doorZ,.18,2.6,1.55,0x162029);
+          box(face+side*.14,2.8,doorZ,.55,.17,1.9,0xc08c56);
+          shopLights.push({x:face+side*.24,z:doorZ,normal:[side,0],half:.7,power:.43,color:0xffca87});
+          exits.push({x:face+side*.62,z:doorZ});
         }
       }
       for(const z of [-16,4,20]){
