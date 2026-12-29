@@ -21,6 +21,7 @@
   border: 1px solid #dfbd82;
   white-space: nowrap;
 }
+#waymarks button.duty { min-height: 44px; font-size: 13px; }
 #task,
 #aside {
   position: absolute;

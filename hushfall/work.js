@@ -446,7 +446,8 @@ const cutsOf = [
   { name: "Five sausages", n: 5, size: 0.13, slack: 0.045, kind: "links", ask: "Five sausages. No, five’s too many. Five." },
 ];
 function workButcher(i, done) {
-  const o = cutOf(i);
+  const o = { ...cutOf(i) }, sharp = story.rota?.sharp > 0;
+  if (sharp) o.slack *= 1.65;
   let main = null,
     blade = null,
     packed = 0,
@@ -615,6 +616,7 @@ function workButcher(i, done) {
     if (leaving && (leaving -= dt) <= 0) {
       leaving = 0;
       closeBench();
+      if (sharp) story.rota.sharp--;
       done();
     }
   };
@@ -632,7 +634,7 @@ function workButcher(i, done) {
     parcel ? "Hand " + locals[who(i)].name + " the parcel"
     : folds >= 0 ? "Tap the paper to fold each side"
     : bench.items.some((q) => q.name === "piece" && q.good && !q.packed) ? "Drag the cut onto the paper · " + packed + " / " + o.n
-    : "Bring the cleaver down on the mark · " + packed + " / " + o.n;
+    : (sharp ? "Sharp blade · Cut at mark · " : "Bring the cleaver down on the mark · ") + packed + " / " + o.n;
   bench.debug = { get next() { return main.b - o.size; }, Y };
   remarks(i, o.ask, 6);
 }

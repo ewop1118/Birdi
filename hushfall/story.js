@@ -184,7 +184,7 @@ function launch(n, resume = false) {
   // Starting a later chapter over keeps the life that led up to it.
   const kept = {};
   if (n > 1 && !resume)
-    for (const k of ["notes", "close", "heard", "trust", "visits", "found", "told", "praised", "spent", "earned"]) if (saveData[k]) kept[k] = saveData[k];
+    for (const k of ["notes", "close", "heard", "trust", "visits", "found", "told", "praised", "spent", "earned", "choreBook"]) if (saveData[k]) kept[k] = saveData[k];
   story = resume
     ? saveData
     : {
@@ -315,7 +315,8 @@ function setupRoom(resume = false) {
     roomMesh(story.room).visible = true;
     if (story.room === "shop") setupShop(resume);
     else if (bar) {
-      if (!story.served.some(Boolean))
+      chores.plan();
+      if (!story.served.some(Boolean) && !chores.goal())
         say("Tap a name or walk up to the counter.", 4);
       storyActors.forEach((a, i) => {
         if (streetJob() || (story.ch===4.5 && humanity.absent(i))) return;
@@ -481,6 +482,8 @@ function objectives() {
   if (story.room === "shift") return shiftGoals();
   if (story.room === "walk" || (story.ch === 2 && story.room === "flat")) return walkGoals();
   if (story.room === "bar") {
+    const duty = chores.goal();
+    if (duty) return duty;
     let list = [];
     // Some jobs happen out on the streets. Collect what you need first.
     if (streetJob() && !shiftDone())
@@ -507,13 +510,13 @@ function objectives() {
       if (!story.served[i])
         list.push({
           label: locals[who(i)].name,
-          action: jobs[jobIndex()].verb,
+          action: story.rota?.ready.includes(i) ? "Hand over" : jobs[jobIndex()].verb,
           x: -3 + i * 2,
           z: 0.15,
           y: 2.25,
           pz: -1.92,
           r: 1.52,
-          act: () => workWith(i),
+          act: () => workWith(i, story.rota?.ready.includes(i)),
         });
     });
     // Hold the door for a moment, long enough to notice the window.
@@ -647,6 +650,7 @@ function markerUI() {
     let o = list[i];
     hide(el, !o || o.quiet);
     if (!o || o.quiet) return;
+    el.classList.toggle("duty", !!o.duty);
     show(el, "text", o.label);
     let v = new T.Vector3(o.x, o.y, o.pz ?? o.z).project(cam);
     let x = (1 + v.x) * 50,
@@ -660,7 +664,8 @@ function markerUI() {
       map = $("minimap").hidden ? null : $("minimap").getBoundingClientRect();
     if (map && y * innerHeight < (map.bottom + 24) * 100)
       x = Math.max(x, (100 * (map.right + el.offsetWidth / 2 + 8)) / innerWidth);
-    x = clamp(x, 9, 91);
+    const pad = o.duty ? Math.max(9, 50 * (el.offsetWidth + 28) / innerWidth) : 9;
+    x = clamp(x, pad, 100 - pad);
     y = clamp(y, low, 65);
     // Two names in the same place stack instead of covering each other.
     const w = (100 * (el.offsetWidth || 70)) / innerWidth + 0.6, h = (100 * (el.offsetHeight || 40)) / innerHeight + 1;
@@ -709,7 +714,7 @@ function storyStep(dt) {
   let m = clamp(hypot(inputX, inputZ)),
     f = p.yaw + atan2(inputX, inputZ);
   if (bar_ && !biting()) {
-    windowWatcher(dt);
+    if (!chores.goal()) windowWatcher(dt);
     chatterStep(dt);
   }
   if (story.ch === 3.5 && firstHunger.busy()) {
@@ -819,7 +824,7 @@ function storyFrame(dt) {
   show(
     $("time"),
     "text",
-    story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shop" ? storefronts[story.shop].short : story.room === "shift" ? jobs[jobIndex()].name : "",
+    bench?.chore ? Math.ceil(40 - bench.t) + "s" : story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shop" ? storefronts[story.shop].short : story.room === "shift" ? jobs[jobIndex()].name : "",
   );
   show($("goal"), "text", daily.on() ? { town: "Evening", bar: "On shift", shift: "On shift", walk: "Late", flat: story.phase === "wake" ? "Afternoon" : "Late", shop: "Evening" }[story.room] || "" : "");
   speech = speech.filter((s) => {
