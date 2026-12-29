@@ -112,7 +112,7 @@ const afterBite=(()=>{
    if(n===3)story.washed=true;
    if(n===6||n===9)return room("flat");
    if(n===8)return room("bar");
-   if(n===13)s.pounce=true;
+
    savePlace();
  }
  function hunt(resist){
@@ -136,7 +136,7 @@ const afterBite=(()=>{
  function restore(){
    for(const [part,c] of flesh)part.material.color.setHex(c);
    for(const m of marks)m.removeFromParent();
-   if(rig)rig.head.scale.setScalar(1);
+   for(const m of marks)m.material.dispose();
    rig=null;flesh=[];marks=[];
  }
  function view(){

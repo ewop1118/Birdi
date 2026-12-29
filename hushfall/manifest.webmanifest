@@ -1,1 +1,28 @@
-{"name":"Hushfall","short_name":"Hushfall","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"landscape","background_color":"#0a131c","theme_color":"#0a131c","icons":[{"src":"hushfall-192.png","sizes":"192x192","type":"image/png"},{"src":"hushfall-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Hushfall",
+  "short_name": "Hushfall",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0a131c",
+  "theme_color": "#0a131c",
+  "icons": [
+    {
+      "src": "hushfall-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "hushfall-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "description": "A third-person vampire story in Bracken Quay. Play offline after installation."
+}

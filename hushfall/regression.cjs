@@ -1741,6 +1741,7 @@ check("Flat purchases and empty bed",function(){
 });
 
 check("Wounded route",function(){
+ restart();assert(spotMesh.visible,"ordinary hunts still render blood marks");
  launch(3);dismissAll();afterBite.begin();let seconds=0;
  for(let i=13;i>=0;i--){
    assert.equal(story.change.step,i);assert.equal(story.ch,3);markerUI();storyAct();

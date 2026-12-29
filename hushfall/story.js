@@ -134,7 +134,6 @@ function storyPause() {
 function leaveStory() {
   afterBite.restore();
   flatLife.leave();
-  spotMesh.visible=false;
   firstHunger.clear();
   humanity.clear();
   echoes.clearLayer();
@@ -267,6 +266,7 @@ function hush() {
   asideRoom = 0;
 }
 function setupRoom(resume = false) {
+  afterBite.restore();
   flatLife.leave();
   spotMesh.visible=false;
   firstHunger.clear();

@@ -1,12 +1,25 @@
 # Hushfall
 
-Playable chapters I–III lead through First Hunger to repeatable six-minute hunts in Chapter IV. Start New story or use Chapters to test a section. Tap a name or objective to walk there, or move manually and press the action button. Tap Pour and stop inside the marked zone. Choose and name a pet, then fill its bowl and pet it. Over three nights decide who to trust. Follow the drops to the lair and tap Rise to wake up changed. Story progress saves locally in this browser. Chapters starts a temporary replay. Exit replay or reload to return to the main campaign. New game asks for confirmation before character creation and replaces the campaign on job selection. Continue restores your last stable position and facing during a hunt. The clock, blood and street activity still restart as before.
+Playable chapters I–III lead through First Hunger to repeatable six-minute hunts in Chapter IV. Start New story or use Chapters to test a section. Tap a name or objective to walk there, or move manually and press the action button. Tap Pour and stop inside the marked zone. Choose and name a pet, then fill its bowl and pet it. Over three nights decide who to trust. Follow the drops to the lair. Walk back injured, deal with the wound and make it through the following day before the change. Story progress saves locally in this browser. Chapters starts a temporary replay. Exit replay or reload to return to the main campaign. New game asks for confirmation before character creation and replaces the campaign on job selection. Continue restores your last stable position and facing during a hunt. The clock, blood and street activity still restart as before.
 
 ## Play
 
 Open the hosted page in landscape Safari with WebGL enabled. For a full-screen launch on iPhone or iPad, use Safari’s Share menu, choose Add to Home Screen, enable Open as Web App if shown, then launch Hushfall from its icon. Tap The Hunt to start the clock and unlock sound. On a computer, open index.html directly or run `python3 -m http.server 8000` in this directory and open http://localhost:8000 in a browser. There is no build step or CDN.
 
 The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
+
+## Build 123 · Offline play
+
+1. After deployment, open the game in Safari while online. To bring an existing campaign over, tap **Offline & saves → Export save** and save the JSON in Files.
+2. Choose **Share → Add to Home Screen**. Open the Home Screen icon online, in landscape. Wait for **Ready to play offline** in that copy of the game. A Safari tab and an installed app can have separate storage.
+3. Use **Import save** in the app, choose the JSON and confirm. **Restore previous save** recovers the last replaced campaign. Updates never clear saved games. Keep an exported copy outside the app in case the device clears site storage or you remove the app.
+4. If a download stops, reconnect, free storage if needed and select **Check files**. New releases download separately. Select **Update & reopen** to switch immediately. There is no automatic refresh during play. A waiting worker can activate normally once all game windows close.
+
+The scoped worker verifies every file after writing it to Cache Storage. Three.js, the fonts, icons, styles, scripts and manifest are local. The game builds its 3D assets, textures and sound in code. HTTPS or localhost is required for installation. A direct file launch only supports ordinary play. After changing shipped files, refresh the checked-in inventory with `node offline-test.cjs --stamp`. No bundling, server or compilation is needed to run the game. Run `node offline-test.cjs` to check the deployed asset list and simulate a cold start and save transfer without network. Run `node regression.cjs` for game scenarios. Neither harness replaces testing a real iOS Home Screen launch.
+
+## Home and the change
+
+Lock up and check the window each night. Use the **My flat** marker for the desk journal, phone, mirror, closet, sink, fridge, TV and furnishings. Later, **Visit flat** on the pay slip offers a stop at home before hunting. Use the fridge to move banked blood into storage. The new wounded walk has no deadline. Tap Home for the next stretch or steer by hand. The walk and the following day stay in chapter III until the last choice. Earlier vampire saves remain in their existing chapters.
 
 ## The first six days
 
@@ -40,7 +53,7 @@ A clean chore adds £3 at clock-out. Mistakes reduce that by £1 apiece, down to
 
 Four nights, one animal at a time, with a day at home between them. Lamplight stings and raises hunger, which carries into the next hunt.
 
-- Before dawn: your own front door, a sandwich and a rat in the lane by the crossing.
+- First night of hunting: a rat in the lane by the crossing. Direct chapter replays and earlier saves retain the old opening at the door.
 - Monday: ask Nell, Oren or the chemist what is wrong with you. Then tap Listen and keep still until you hear wings.
 - Tuesday: Bea knows a story about the Common. Climb the Yew Park gate, read the prints and the bark, and stalk the deer. Move while its head is down, freeze when it looks up, and stay out of the wind. The leaves show which way it blows.
 - Wednesday: Nell. Walk her home and decide.
