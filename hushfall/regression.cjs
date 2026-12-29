@@ -280,7 +280,7 @@ check("predator",function(){
     Object.assign(p,{x,z});
     predator.climb();advance(40);
     if(!predator.high)continue;
-    const hit=dist(p,r)<.1;
+    const hit=dist(p,r)<1.02;
     predator.climb();advance(20);
     assert(dist(p,{x,z})<.05&&!predator.high,"descend");
     if(hit){found=true;count++;break}
@@ -297,7 +297,7 @@ check("predator",function(){
    if(style==="ground")p.z=-16; Object.assign(a,{x:p.x+2,z:p.z,safe:-3,dir:PI/2});
    p.yaw=PI/2;
    ui();press();assert(leap,style+" leap");
-   advance(22);
+   advance(style==="roof"?30:22);
    assert(victim===a&&!blocked(p.x,p.z),style+" hit");
    assert(predator.freeze(.03)===0,"pause");
    press();advance(10);release();assert(a.spared,"spare");
@@ -325,7 +325,7 @@ check("hide",function(){
    for(let j=0;j<10;j++){elapsed+=.033;player(.033);pose(a,.033);connectHands()}
    delete keys.KeyW;
    if(atCrate()!==c)continue;
-   grab();for(let j=0;j<78;j++){elapsed+=.033;player(.033);pose(a,.033);swingLids()}
+   grab();for(let j=0;j<(c.kind==="dumpster"?150:78);j++){elapsed+=.033;player(.033);pose(a,.033);swingLids()}
    if(c.held===1&&a.hidden&&!dragging){ok=true;count++;break}
    }
    if(!ok)throw Error("unreachable "+c.kind+" "+c.x+" "+c.z);
@@ -1477,4 +1477,68 @@ check("Pet shop and suppers",function(){
   objectives()[0].find(o=>o.label==="Bowl").act();
   assert(story.fed&&!wallet.count("dogfood"),"fed on a hungry night");
   function dismissAll(){for(let k=0;k<9&&storyLocked();k++)$("choices").children[0].onclick()}
+});
+
+check("Coil, perch and dumpster",function(){
+ const go=n=>{for(let i=0;i<n;i++){elapsed+=1/30;player(1/30);camera()}ui()};
+ evolution.learn("Snake");evolution.learn("Jaguar");
+ // A coil takes about a second of stillness, outlives a look round, and goes when you walk.
+ let a;const fresh=()=>{restart();a=people[0];for(const b of people)if(b!==a)b.x=300};
+ fresh();
+ Object.assign(p,S.spawn,{x:-.6});predator.toggle();
+ Object.assign(p,{x:-.6,z:33,yaw:0,dir:0});Object.assign(a,{x:.3,z:29.6,dir:0,look:0,safe:-3,alert:0,fear:0});
+ go(6);assert.equal(pounceRange(),1.65);assert(!predator.coiled);
+ press();assert(!leap,"out of reach until coiled");
+ go(30);assert(predator.coiled);assert.equal(pounceRange(),4);
+ p.yaw+=.7;go(10);p.yaw-=.7;go(10);assert(predator.coiled,"looking round keeps the coil");
+ go(90);assert(!leap&&!victim,"never strikes by itself");
+ assert.equal($("action").textContent,"Lunge");assert(target.a===a);
+ keys.KeyS=true;go(3);delete keys.KeyS;assert(!predator.coiled&&!leap);
+ go(40);press();assert(leap&&leap.coiled);
+ let x=p.x,z=p.z,most=0;
+ for(let i=0;i<14;i++){go(1);most=Math.max(most,hypot(p.x-x,p.z-z));x=p.x;z=p.z}
+ assert(victim===a);assert(most<1.1,"lunges, doesn't jump there "+most);
+ // Up high: wait, look, and choose between jumping and climbing down.
+ fresh();
+ const c=huntPerches.find(o=>o.x===-5&&o.z===-11);
+ Object.assign(p,{x:c.x+1.6,z:c.z,yaw:PI/2,dir:PI/2});
+ Object.assign(a,{x:-1.6,z:-11.5,dir:PI/2,look:0,safe:-3,alert:0,fear:0,dead:false,spared:false});
+ predator.climb();go(28);assert(predator.high);
+ go(40);assert.equal(predator.tension,1);assert.equal(pounceRange(),6);
+ assert.equal($("action").textContent,"Jump down on them");assert.equal($("climb").textContent,"Climb down");
+ const to={...predator.land(a)};assert(!blocked(to.x,to.z,.3));
+ go(60);assert(predator.high&&!leap,"waits for you");
+ predator.climb();go(20);assert(!predator.high&&!leap&&!victim&&!blocked(p.x,p.z));
+ predator.climb();go(70);press();assert(leap);
+ for(let i=0,h=p.jump;i<30&&!victim;i++){go(1);assert(!blocked(p.x,p.z,.05,p.jump+.05),"clear of the crate");assert(Math.abs(p.jump-h)<.6);h=p.jump}
+ assert(victim===a&&dist(p,to)<.4&&!blocked(p.x,p.z));
+ // Somebody behind a parked car can't be reached, so nothing is offered.
+ fresh();
+ const r=huntPerches[0];
+ Object.assign(p,{x:r.x+1.7,z:r.z});predator.climb();go(70);
+ Object.assign(a,{x:-2.7,z:5,safe:-3,dead:false,spared:false});p.yaw=PI/2;go(1);
+ assert(!target);press();assert(!leap&&!p.crouch);
+ // The dumpster: about five seconds, nothing jumps, and the body ends up inside.
+ for(const c of hides.filter(o=>o.kind==="dumpster")){
+  let done=false;
+  for(let i=0;i<16&&!done;i++){
+   fresh();resetCarry();dragging=null;
+   const f=i*PI/8,v=plus(c,f,1.85),w=plus(c,f,3.1);
+   if(blocked(v.x,v.z)||blocked(w.x,w.z)||!clear(w,v,.33))continue;
+   Object.assign(a,w,{dir:f+PI,dead:true,spared:false,hidden:false,fallTime:-2,messy:false});
+   Object.assign(p,v,{yaw:f+PI});grab();go(70);
+   if(carry?.stage!=="pull"||atCrate()!==c)continue;
+   grab();let n=0,lid=0,last=null,step=0,up=0;
+   while(dragging&&n++<200){
+    go(1);pose(a,1/30);connectHands();swingLids();lid=Math.max(lid,c.open);
+    if(a.hidden)continue;
+    const h=a.model.root.position.y+a.model.body.position.y+.85*a.model.body.scale.y;up=Math.max(up,h);
+    if(last)step=Math.max(step,hypot(a.x-last.x,a.z-last.z,h-last.h));
+    last={x:a.x,z:a.z,h};
+   }
+   assert(n>125&&n<160,"length "+n);assert(lid>.99&&c.open===0);assert(step<.3,"body jumps "+step);
+   assert(up>1.35);assert(a.hidden&&c.held===1);assert(!blocked(p.x,p.z,.25));done=true;
+  }
+  assert(done,"dumpster "+c.x);
+ }
 });

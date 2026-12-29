@@ -63,7 +63,19 @@ function swingLids() {
     if (c.kind === "crate") {
       h.position.set(-sin(c.axis) * 0.93, 1.68, cos(c.axis) * 0.93);
       h.rotation.set(-1.86 * o, PI - c.axis, 0, "YXZ");
-    } else if (c.kind === "dumpster") h.rotation.z = c.side * 1.9 * o;
+    } else if (c.kind === "dumpster") {
+      h.rotation.z = c.side * 1.9 * o;
+      if (c.shake !== undefined) {
+        c.shake = Math.max(0, c.shake - (elapsed - (c.shook ?? elapsed)) * 2.6);
+        c.shook = c.shake ? elapsed : undefined;
+        const n = c.shake * c.shake;
+        // The bin is baked into the street, so the street shader moves it.
+        const push = 0.03 * n * sin(elapsed * 61), hop = 0.016 * n * Math.abs(sin(elapsed * 43));
+        c.model.position.set(c.x + push, hop, c.z);
+        street.uniforms.rattle.value.set(c.x, c.z, push, hop);
+        if (!n) c.shake = undefined;
+      }
+    }
     else if (c.kind === "trunk") h.rotation.x = -1.25 * o;
     else if (c.kind === "sewer") {
       h.position.set(sin(c.axis + PI / 2) * 0.92 * o, 0.085 + 0.05 * sin(o * PI), -cos(c.axis + PI / 2) * 0.92 * o);

@@ -475,6 +475,8 @@ const haze = { value: new T.Vector4(0, 0, 0, 0) };
 const moonlight = { value: new T.Vector2() }, coldSky = new T.Color(0x64788c);
 let street = new T.ShaderMaterial({
   uniforms: {
+    // A dumpster taking a knock: where it is, and how far it has moved.
+    rattle: { value: new T.Vector4(0, 0, 0, 0) },
     focus: { value: new T.Vector4() },
     lightsXZ: { value: nearLamps },
     moonlight,
@@ -488,7 +490,8 @@ let street = new T.ShaderMaterial({
   },
   vertexShader: `
 attribute vec3 color; varying vec3 C,P,N;
-void main(){C=color;P=position;N=normal;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
+uniform vec4 rattle;
+void main(){C=color;P=position;N=normal;vec3 q=P;vec2 r=abs(P.xz-rattle.xy);if(r.x<.61&&r.y<1.04&&P.y>.01&&P.y<1.4)q.xy+=rattle.zw;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
   fragmentShader: `
 varying vec3 C,P,N;uniform vec2 moonlight,lightsXZ[10];uniform float mist,baked,dusk; uniform vec4 focus,field,haze; uniform sampler2D pavement,chest;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
@@ -1161,6 +1164,7 @@ function renderNight() {
   const night = nightStreet();
   moonlight.value.set(night ? NIGHT.darkness : 0, night ? 1 / NIGHT.fogDistance - S.fog : 0);
   firstUse.draw();
+  sights.draw();
   cam.updateMatrixWorld();
   viewVolume.setFromProjectionMatrix(viewMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
   if(city.visible)for(const tile of fineTiles)tile.visible=tile.geometry.boundingBox.distanceToPoint(cam.position)<26;

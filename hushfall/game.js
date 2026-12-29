@@ -437,12 +437,12 @@ function ui() {
   show($("action"), "text", victim
     ? "Feed"
     : ready || leap
-      ? "Pounce"
+      ? leap?.snake ? "Lunge" : leap?.height > 1 ? "Jump" : "Pounce"
       : p.crouch
         ? "Stand"
         : "Crouch");
   hide($("action"), !!dragging);
-  const look = victim ? "bite" : ready || leap ? "hot" : "";
+  const look = victim ? "bite" : ready || leap ? "hot" : predator.waiting ? "wait" : "";
   if ($("action").className !== look) $("action").className = look;
   hide($("drag"), !!(victim || leap || (!dragging && !nearestBody())));
   dragUI();
@@ -484,7 +484,7 @@ function ui() {
         .filter((a) => !a.dead && !a.spared && a.safe <= 0)
         .sort((a, b) => dist(p, a) - dist(p, b))[0];
   const showDirection =
-    !refuge.inside && !exposure && dest && !victim && !dragging && (full || (!target && !ready));
+    !refuge.inside && !exposure && dest && !victim && !leap && !dragging && (full || (!target && !ready));
   show($("bearing"), "display", showDirection ? "block" : "none");
   if (showDirection)
     show($("bearing"), "transform", "rotate(" + delta(angle(p, dest), p.yaw) + "rad)");
@@ -499,6 +499,8 @@ function ui() {
       : full
         ? "Bonus · alerts hunter"
         : "Hold Feed"
+    : leap
+      ? "Hold Feed as you land"
     : dragging
       ? dragHint()
       : full

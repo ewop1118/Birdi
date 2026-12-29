@@ -3,14 +3,17 @@
 const predator = (() => {
   for (const c of hides) if (c.kind === "crate")
     huntPerches.push({x:c.x,z:c.z,w:.56,d:.56,h:c.h,side:0});
-  let snake, coil, roof, motion, stop, noiseUntil;
+  // coil is the snake's readiness on the ground, poise the same thing up high.
+  // Both take about a second of keeping still, and both go when you move.
+  let snake, coil, poise = 0, spot = null, ring = -1, roof, motion, stop, noiseUntil;
   const foot = {x:0,z:0}, landing = {x:0,z:0};
   function reset() {
     for (const m of drizzle) m.position.y = -12;
     energy=1;warned=false;noiseStep=phase=0;wallHold.face=null;
     p.cover=null; p.slide=0;
     snake = false;
-    coil = stop = 0;
+    coil = poise = stop = 0;
+    spot = null;
     noiseUntil = -1;
     motion = roof = null;
     p.jump = 0;
@@ -26,8 +29,9 @@ const predator = (() => {
     snake = !snake;
     if(snake)longNight.used("Snake");
     coil = 0;
+    p.crouch = false;
     sound.tone(snake?620:123,snake?220:46,.28,.12,0,"triangle");
-    notify(snake ? "Snake · wait in shadow to coil" : evolution.knows("Jaguar") ? "Jaguar · climb crates and brass ladders" : "On my feet");
+    notify(snake ? "Snake · hold still in the dark to coil" : evolution.knows("Jaguar") ? "Jaguar · climb crates and brass ladders" : "On my feet");
   }
   let energy=1, phase=0, warned=false, noiseStep=0;
   const clinging=()=>roof===wallHold && !!wallHold.face && !motion;
@@ -127,6 +131,18 @@ const predator = (() => {
     }
     return true;
   }
+  // Readiness climbs while you are still and slips away quickly when you aren't.
+  // Two ticks on the way up and one low note at the top say how far along it is.
+  function gather(now,ok,rate,dt){
+    if(!ok)return Math.max(0,Math.min(now,.99)-dt*6);
+    const next=clamp(now+dt*rate);
+    for(const k of [.34,.67])if(now<k && next>=k)sound.tone(150+190*k,120+150*k,.09,.035,0,"triangle");
+    if(now<1 && next===1){
+      sound.tone(98,65,.42,.16);
+      sound.tone(snake?480:392,snake?310:294,.2,.055,.04);
+    }
+    return next;
+  }
   const wallHold={h:4,w:0,d:0,side:0};
   function glide(probe=false) {
     if (!roof || motion || roof===wallHold) return false;
@@ -169,7 +185,8 @@ const predator = (() => {
       foot.z = p.z;
       roof = r;
     }
-    motion = {down,x:p.x,z:p.z,to:down?foot:r,t:0};
+    // Finish at the edge of a ledge, where there is something to look down on.
+    motion = {down,x:p.x,z:p.z,to:down?foot:r.side && !cathedral.active?{x:r.x+r.side*1,z:r.z}:r,t:0};
     p.dir = angle(p,motion.to);
     p.wet = false;
     sound.tone(237,87,.32,.1);
@@ -221,9 +238,39 @@ const predator = (() => {
       if (!blocked(p.x,p.z+dz,.13)) p.z += dz;
     } else move(p,dx,dz);
   }
+  const dark = () => cathedral.active ? cathedral.shadow() : p.lit<lightField.exposed+(coil>0 ? .05 : 0);
   function animate(dt) {
-    if (victim || leap || dragging) return;
     const rig = p.model;
+    if (leap && p.air) {
+      // Thrown forward from the ankles, hands first.
+      const k = leap.snake ? .62 : leap.height>1 ? .5 : 0;
+      rig.body.rotation.x -= k*p.air;
+      rig.spine.rotation.x += (leap.snake ? .5 : .2)*p.air;
+      rig.head.rotation.x += k*p.air;
+      if (leap.snake) for (const [arm,elbow] of rig.arms) {
+        arm.rotation.x += (2.1-arm.rotation.x)*p.air;
+        elbow.rotation.x += (.25-elbow.rotation.x)*p.air;
+      }
+      if (leap.height>1) rig.legs.forEach(([leg,knee],i)=>{
+        leg.rotation.x += (i ? .85 : .2)*p.air;
+        knee.rotation.x -= (i ? 1.1 : .5)*p.air;
+      });
+    }
+    if (victim || leap || dragging) return;
+    if (roof && roof!==wallHold) {
+      poise = gather(poise,p.speed<.06,evolution.practised("Jaguar")?2.2:1.1,dt);
+      const k = smooth(poise), shiver = poise===1 ? .012*sin(elapsed*21) : 0;
+      // Down on the haunches at the edge: one hand on the ledge, one drawn back.
+      rig.arms[0][0].rotation.x += .55*k;
+      rig.arms[0][1].rotation.x -= .25*k;
+      rig.arms[1][0].rotation.x -= 1.5*k;
+      rig.arms[1][1].rotation.x += .8*k;
+      rig.spine.rotation.y += .24*k+shiver;
+      rig.head.rotation.y -= .24*k;
+      rig.head.rotation.x -= .3*k;
+      return;
+    }
+    poise = 0;
     if (p.slide>0) {
       const t=p.slide;
       rig.root.position.x += (p.sill-p.x)*t*t;
@@ -245,13 +292,18 @@ const predator = (() => {
       return;
     }
     if (snake) {
-      const old = coil;
-      coil = p.speed<.06 && (cathedral.active ? cathedral.shadow() : p.lit<lightField.exposed) ? clamp(coil+dt*(evolution.practised("Snake")?2.5:1.25)) : 0;
-      if (old<1 && coil===1) sound.tone(480,310,.18,.045);
-      rig.spine.rotation.z = .14*sin(elapsed*5)+coil*.32;
-      rig.spine.rotation.y += .55*coil + (blocked(p.x,p.z,.57) ? .65 : 0);
-      rig.arms[0][0].rotation.x = .68+coil;
-      rig.arms[1][0].rotation.x = -.62;
+      coil = gather(coil,p.speed<.06 && dark(),evolution.practised("Snake")?2.1:1.05,dt);
+      // The swaying stops, the back winds up, and only the head stays on you.
+      const k = smooth(coil), shiver = coil===1 ? .016*sin(elapsed*23) : 0;
+      rig.spine.rotation.z = .14*sin(elapsed*5)*(1-.85*k)+k*.3+shiver;
+      rig.spine.rotation.y += .7*k + (blocked(p.x,p.z,.57) ? .65 : 0);
+      rig.spine.rotation.x -= .16*k;
+      rig.head.rotation.y -= .7*k;
+      rig.head.rotation.x += .2*k;
+      rig.arms[0][0].rotation.x = .68+1.15*k;
+      rig.arms[0][1].rotation.x += .95*k;
+      rig.arms[1][0].rotation.x = -.62-.55*k;
+      rig.arms[1][1].rotation.x += 1.25*k;
     } else if (evolution.knows("Jaguar")) {
       rig.spine.rotation.x -= .21;
       for (const arm of rig.arms) arm[0].rotation.x += .32;
@@ -263,23 +315,41 @@ const predator = (() => {
     const k = Math.max(0,1-.62/Math.max(.001,d));
     landing.x = p.x+(a.x-p.x)*k;
     landing.z = p.z+(a.z-p.z)*k;
-    return clear(landing,a,.32) && (snake ? clear(p,landing,.13) : clear(p,landing,.32,roof.h+.01));
+    return !blocked(landing.x,landing.z,.3) && clear(landing,a,.32) && (snake ? clear(p,landing,.13) : clear(p,landing,.32,roof.h+.01) && arc());
+  }
+  // A jump from height springs up and out first, so the boots clear the edge.
+  const fall = (h,u) => h*(1-u*u)+(h>1 ? .85 : .48)*sin(PI*u);
+  // Follow the fall itself. Anything standing under it rules the jump out.
+  function arc() {
+    for (let i=1;i<8;i++) {
+      const u=i/8, q=u*(1.6-.6*u);
+      if (blocked(p.x+(landing.x-p.x)*q,p.z+(landing.z-p.z)*q,.2,fall(roof.h,u))) return false;
+    }
+    return true;
   }
   function launch(l) {
     l.height = roof?.h || 0;
     l.snake = snake;
     l.coiled = coil===1;
-    l.duration = snake ? .12 : S.leap+l.height*.046;
-    l.wind = snake ? .055 : S.windup;
-    coil = 0;
+    // A coil lets go all at once. A drop has to lean out before it falls.
+    const far = hypot(l.tx-l.x,l.tz-l.z), high = l.height>1;
+    l.duration = snake ? .13+.028*far : S.leap+l.height*.068;
+    l.wind = snake ? (l.coiled ? .17 : .09) : high ? .27 : S.windup;
+    p.thud = high ? 1.7 : l.coiled ? 1.25 : 1;
+    coil = poise = 0;
     roof = null;
-    sound.tone(snake?730:165,snake?92:28,snake ? .13 : .29,snake ? .1 : .32);
+    const at = (sound.ctx?.currentTime || 0)+l.wind;
+    sound.tone(snake?210:165,snake?120:88,l.wind+.05,.07,0,"triangle");
+    sound.tone(snake?730:165,snake?92:28,snake ? .16 : .29,snake ? .13 : .32,l.wind);
+    if (high || l.coiled) sound.puff(high?420:1500,l.duration+.12,high?.3:.2,at,.7);
   }
   function impact(l) {
-    stop = l.snake ? .054 : .088;
+    stop = l.height>1 ? .115 : l.coiled ? .085 : l.snake ? .054 : .088;
+    if (l.snake && l.coiled) sound.tone(88,34,.26,.24);
     if (!l.snake) {
       if (!evolution.practised("Jaguar")) noiseUntil = elapsed+.08;
       sound.tone(72,26,.34,.28);
+      if (l.height>1) sound.puff(260,.34,.4,sound.ctx?.currentTime || 0,.7);
       if (l.height) spray(l.a.x,1.2,l.a.z,p.dir,28,5,3.2);
     }
   }
@@ -301,21 +371,56 @@ const predator = (() => {
       m.position.set(p.x+7*sin(i*16)-.2*y,wet ? y : -12,p.z+7*cos(i*7));
     }
   }
+  const base = () => roof ? (roof===wallHold || cathedral.active || poise===1 ? 6 : S.pounce) : coil===1 ? 4 : 1.65;
+  // One line at a time: what to do next, and why nothing is happening yet.
+  function guide(ready) {
+    const near = target && target.d<pounceRange()+2.5 ? " · They’re "+target.d.toFixed(1)+" m off" : "";
+    if (clinging()) return ready ? "Tap Jump down on them" : "";
+    if (roof) {
+      if (ready) return target.clean ? "Now · Tap Jump down on them" : "They’re alert · Jump, or wait";
+      if (p.speed>=.06) return "Stop at the edge and keep still";
+      if (poise<1) return "Keep still · Getting ready";
+      return near ? "Ready"+near+" · Let them come" : "Ready · Look at someone within "+base()+" m";
+    }
+    if (ready) return coil===1 ? "Now · Tap Lunge" : "Close enough · Tap Lunge";
+    if (!dark()) return "Too bright to coil · Find shadow";
+    if (p.speed>=.06) return "Stop in the dark to coil";
+    if (coil<1) return "Keep still · Coiling";
+    return near ? "Coiled"+near+" · Let them come" : "Coiled · Look at someone within 4 m";
+  }
   function ui(ready) {
     rain();
     hide($("stamina"),!clinging() && energy>=1);
     show($("reserve"),"width",Math.round(energy*100)+"%");
     show($("reserve"),"background",energy<.2?"#ff785b":"#9de3cb");
-    const form = $("form"), up = $("climb");
-    hide($("predatorControls"),!free());
-    hide(form,refuge.inside || !evolution.knows("Snake"));
+    const form = $("form"), up = $("climb"), open = free();
+    spot = open && !snake && !roof ? closest() : null;
+    hide($("predatorControls"),!open);
+    hide(form,refuge.inside || !!roof || !evolution.knows("Snake"));
     show(form,"text",snake ? "Snake" : evolution.knows("Jaguar") ? "Jaguar" : "Upright");
     form.classList.toggle("silent",snake);
-    hide(up,snake || (!roof && !closest()));
-    show(up,"text",clinging() ? "Drop" : roof ? "Down" : "Climb");
-    if (free() && (snake || roof))
-      show($("stance"),"text",clinging()?"Clinging":roof?"Perched":coil===1?"Coiled":(cathedral.active ? !cathedral.shadow() : p.lit>=lightField.exposed)?"Exposed":"Silent");
-    if (ready && (roof || snake)) show($("action"),"text",roof?"Drop strike":"Strike");
+    hide(up,snake || (!roof && !spot));
+    show(up,"text",clinging() ? "Drop" : roof ? "Climb down" : "Climb");
+    // How ready you are, drawn round the edge of the button that will use it.
+    const now = open && !cathedral.active ? Math.round(tension()*50)*2 : 0;
+    if (now!==ring) $("action").style.setProperty("--ready",ring = now);
+    if (!open || !(snake || roof)) return;
+    show($("stance"),"text",clinging()?"Clinging":roof?poise===1?"Ready":"Perched":coil===1?"Coiled":!dark()?"Exposed":coil?"Coiling":"Silent");
+    if (cathedral.active) return void (ready && show($("action"),"text",roof?"Drop":"Lunge"));
+    show($("action"),"text",ready ? roof ? "Jump down on them" : "Lunge" : roof ? poise===1 ? "Wait" : "Keep still" : coil===1 ? "Wait" : dark() ? "Keep still" : "Lunge");
+    const words = guide(ready);
+    if (words && !exposure) {
+      show($("hintText"),"text",words);
+      show($("hint"),"color",ready ? target.clean ? "#b8f5d0" : "#ff6861" : "");
+    }
+  }
+  const tension = () => roof ? poise : snake ? coil : 0;
+  // Pressed with nobody to land on. Say what is missing and leave it at that.
+  function wait() {
+    if (!snake && !roof) return false;
+    notify(guide(false) || "Nobody close enough below");
+    sound.tone(150,120,.07,.05,0,"triangle");
+    return true;
   }
   reset();
   document.getElementById("form").onclick = toggle;
@@ -339,7 +444,18 @@ const predator = (() => {
     snake=!!o.snake;
     return true;
   }
-  return {free,detach,windowExit(){
+  // On a ledge the wall is right behind you. This is the way out from it and
+  // how much room there is for the camera, or nothing when it has all it wants.
+  const ledge = {out:0,room:0};
+  function shelf() {
+    if (!roof?.side || cathedral.active || motion) return null;
+    ledge.out = roof.side*PI/2;
+    ledge.room = 1.1+(p.x-roof.x)*roof.side;
+    return ledge;
+  }
+  return {base,wait,fall,get shelf(){return shelf()},land:a=>path(a,dist(p,a)) ? landing : null,
+    get tension(){return motion || leap ? 0 : tension()},get spot(){return spot},get waiting(){return free() && !cathedral.active && (snake || !!roof)},
+    free,detach,windowExit(){
       const r=closest();
       if(r!==wallHold || energy<.05)return;
       roof=r;Object.assign(p,{x:r.x,z:r.z,yaw:atan2(-r.nx,r.nz)});Object.assign(foot,{x:p.x,z:p.z});
