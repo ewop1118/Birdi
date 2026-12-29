@@ -139,6 +139,7 @@ function shopRoom(kind) {
 function buildShop(kind) {
   const group = new T.Group(), first = positions.length, b = box, bulbs = [], s = shops[kind],
     extra = (shopProps[kind] = new T.Group());
+  cameraGrid=group.userData.cameraGrid=new Map();
   extra.visible = false;
   scene.add(extra);
   extraGroups.push(extra);
@@ -448,6 +449,7 @@ function buildShop(kind) {
     lamp(0, 4.0, 0.4, 0x5a1626, 0xc2934a);
     lamp(3.6, 3.5, -1.1, 0x5a1626, 0xc2934a);
   }
+  cameraGrid=null;
   return bakeRoom(group, bulbs, first);
 }
 // Stand-ins for the window: real bodies and real stock, without a face.

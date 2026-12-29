@@ -804,7 +804,7 @@ function storyFrame(dt) {
     cam.position.set(p.x * 0.65, 3.38, p.z * 0.65 + 5.21);
     cam.lookAt(p.x * 0.65, 1.08, p.z * 0.65 - 1.45);
     cam.updateProjectionMatrix();
-    cam.updateMatrixWorld();
+    constrainCamera(animDt,roomMesh(story.room).userData.cameraGrid,false);
     }
   } else streetCamera();
   if (story.room==="echo") echoes.view();

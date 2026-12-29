@@ -214,8 +214,6 @@ $("spin").onpointermove = (e) => {
   spinning.x = e.clientX;
 };
 $("spin").onpointerup = $("spin").onpointercancel = () => (spinning = null);
-for (const id of ["lookList", "lookTabs"])
-  $(id).addEventListener("touchmove", (e) => e.stopPropagation(), { passive: true });
 // A place in the flat to change between chapters.
 function wardrobe() {
   return {

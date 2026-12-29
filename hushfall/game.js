@@ -359,8 +359,6 @@ onkeyup = (e) => {
   if (e.code === "Space") release();
 };
 oncontextmenu = (e) => e.preventDefault();
-addEventListener("gesturestart", (e) => e.preventDefault());
-addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
 addEventListener("pagehide",()=>huntStart.checkpoint(true));
 onblur = pause;
 document.onvisibilitychange = () => {

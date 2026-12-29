@@ -55,7 +55,7 @@ const atlas = (() => {
     }
     for (const w of walls) if (w.h <= 4 && w.w * w.d > 0.05) r(w.x, w.z, Math.max(0.5, w.w * 1.8), Math.max(0.5, w.d * 1.8), "#59626a");
     for (const o of cityDoors) r(o.x + o.s * 0.1, o.z, 0.5, 1.4, "#8a7450");
-    g.font = "italic 15px Georgia";
+    g.font = "600 16px " + typefaces.ui;
     g.textAlign = "center";
     g.fillStyle = "#a9b3b1";
     for (const [name, x, z, up] of streets) {
@@ -140,7 +140,7 @@ const atlas = (() => {
     }
     if (m.letter && s > 6) {
       g.fillStyle = "#0a1119";
-      g.font = "bold " + Math.round(s * 1.25) + "px Arial";
+      g.font = "600 " + Math.round(s * 1.25) + "px " + typefaces.ui;
       g.textAlign = "center";
       g.fillText(m.letter, 0, s * 0.44);
     }
@@ -169,7 +169,7 @@ const atlas = (() => {
     const on = outside() && !open;
     hide(box_, !on);
     document.body.classList.toggle("mapped", on);
-    if (!on) return;
+    if (!on || !typefaces.loaded) return;
     const now = performance.now();
     if (now - last < 90) return;
     last = now;
@@ -193,6 +193,7 @@ const atlas = (() => {
     you(g, size / 2, size / 2, 9);
   }
   function show_() {
+    if (!typefaces.loaded) return typefaces.ready.then(show_);
     if (open || !outside() || (mode === "story" && storyLocked())) return;
     open = true;
     was = mode;

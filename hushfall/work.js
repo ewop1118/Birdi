@@ -30,9 +30,12 @@ function sign(parent, lines, x, y, z, w, h, paper = "#e9dfc6", ink = "#2b2320", 
   g.fillRect(0, 0, c.width, c.height);
   g.fillStyle = ink;
   g.textAlign = "center";
-  lines.forEach((l, i) => {
-    g.font = "bold " + (i ? size * 0.88 : size) + "px Arial";
-    g.fillText(l, 128, (c.height * (i + 1)) / (lines.length + 1) + size * 0.34);
+  typefaces.ready.then(() => {
+    lines.forEach((l, i) => {
+      g.font = (i ? size * 0.88 : size) + "px " + typefaces.story;
+      g.fillText(l, 128, (c.height * (i + 1)) / (lines.length + 1) + size * 0.34, 244);
+    });
+    m.material.map.needsUpdate = true;
   });
   const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), color: 0xe6dccb }));
   m.position.set(x, y, z);

@@ -31,7 +31,7 @@
 }
 #task {
   bottom: max(5vh, env(safe-area-inset-bottom));
-  font: 600 13px/1.2 Arial;
+  font: 600 13px/1.2 var(--ui-font);
   background: #09111cde;
   border-bottom: 1px solid #e8c17a;
   max-width: 48%;
@@ -41,7 +41,7 @@
 #aside {
   top: calc(var(--bar) + 7px);
   width: 60%;
-  font: italic 17px Georgia;
+  font: italic 17px var(--story-font);
   color: #fff3de;
 }
 .human #crateMark,
@@ -60,7 +60,7 @@
   width: 55%;
   left: var(--edge);
   text-align: left;
-  font: bold 12px Arial;
+  font: 600 12px var(--ui-font);
   letter-spacing: 1.7px;
   text-transform: uppercase;
   color: var(--gold);
@@ -89,7 +89,7 @@
   margin-bottom: 6px;
 }
 #line {
-  font: clamp(15px, 3.8vh, 21px)/1.28 Georgia;
+  font: clamp(15px, 3.8vh, 21px)/1.28 var(--story-font);
   white-space: pre-line;
 }
 #choices {
@@ -117,7 +117,7 @@
   border-color: #ffde9c;
 }
 #extra input {
-  font: 17px Georgia;
+  font: 17px var(--story-font);
   color: #f5dfbc;
   background: #080f18;
   padding: 8px;
@@ -168,7 +168,7 @@ body.human:has(#overlay:not([hidden])) #storyLayer {
   width: min(485px, 57vw);
 }
 #menu.front #copy {
-  font: clamp(15px, 3.9vh, 19px)/1.44 Georgia;
+  font: clamp(15px, 3.9vh, 19px)/1.44 var(--story-font);
   max-width: 390px;
 }
 #menu.front #help {
@@ -194,7 +194,7 @@ body.human:has(#overlay:not([hidden])) #storyLayer {
     font-size: 11px;
   }
   #waymarks button {
-    font-size: 10px;
+    font-size: 11px;
     height: 28px;
     padding-inline: 6px;
   }
@@ -202,13 +202,13 @@ body.human:has(#overlay:not([hidden])) #storyLayer {
     font-size: 14px;
   }
   .human #alerts {
-    font-size: 10px;
+    font-size: 11px;
   }
   #menu footer {
     gap: 5px;
   }
   #menu footer button {
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 #choices button:disabled {
@@ -222,11 +222,11 @@ body.human:has(#overlay:not([hidden])) #storyLayer {
   text-align: left;
   text-transform: none;
   letter-spacing: 0;
-  font: 13px/1.3 Arial;
+  font: 600 13px/1.3 var(--ui-font);
   color: #c9d1d2;
 }
 #overlay.jobs #choices button::first-line {
-  font: bold 14px Arial;
+  font: 600 14px var(--ui-font);
   color: #ffe3b8;
 }
 #work {

@@ -104,11 +104,129 @@ function giveRoom(crowd) {
     move(p, sin(f) * gap, -cos(f) * gap);
   }
 }
-// Keep a full boom. Choose an unobstructed shoulder before entering a grip.
-// The world shader cuts away foreground masonry during the swing and in tight corners.
-const rigView = { time: -1, blend: 0, side: 1, slide: 0 };
+// Distance to an oriented box is convex along the boom. Advance to the
+// supporting plane of its rounded (sphere-expanded) surface, never past it.
+function sphereLimit(x,y,z,dx,dy,dz,w,h,d,limit) {
+  let t = 0;
+  for (let i=0; i<10; i++) {
+    const a=x+t*dx, b=y+t*dy, c=z+t*dz;
+    const u=a-clamp(a,-w,w), v=b-clamp(b,-h,h), s=c-clamp(c,-d,d);
+    const closing=-(dx*u+dy*v+dz*s);
+    // The head can start within the padding beside projecting trim.
+    // Allow motion parallel to or away from the nearest surface.
+    if (closing<=0) return limit;
+    const distance=Math.sqrt(u*u+v*v+s*s);
+    if (distance<=.3001) break;
+    t+=(distance-.3)*distance/closing;
+    if (t>=limit) return limit;
+  }
+  return Math.max(0,t-.015);
+}
+const boomHead=new T.Vector3(), boomRay=new T.Vector3();
+let sweepId=0;
+function sweepCamera(origin,ray,limit,grid,includeWalls) {
+  const {x,y,z}=origin, dx=ray.x, dy=ray.y, dz=ray.z;
+  const left=Math.min(x,x+dx*limit)-.31, right=Math.max(x,x+dx*limit)+.31;
+  const back=Math.min(z,z+dz*limit)-.31, front=Math.max(z,z+dz*limit)+.31;
+  if (includeWalls) for (const b of walls) {
+    if (b.x+b.w<left || b.x-b.w>right || b.z+b.d<back || b.z-b.d>front) continue;
+    limit=sphereLimit(x-b.x,y-b.h/2,z-b.z,dx,dy,dz,b.w,b.h/2,b.d,limit);
+  }
+  if (!grid || !limit) return limit;
+  sweepId++;
+  for(let i=Math.floor(left/4);i<=Math.floor(right/4);i++)
+    for(let j=Math.floor(back/4);j<=Math.floor(front/4);j++) {
+      const cell=grid.get(i*4096+j);
+      if (!cell) continue;
+      for(const b of cell) {
+        if (b.seen===sweepId) continue;
+        b.seen=sweepId;
+        const a=x-b.x, c=z-b.z;
+        limit=sphereLimit(a*b.co-c*b.si,y-b.y,c*b.co+a*b.si,
+          dx*b.co-dz*b.si,dy,dz*b.co+dx*b.si,b.w,b.h,b.d,limit);
+        if (!limit) return 0;
+      }
+    }
+  return limit;
+}
+// Door trim projects beyond the walking collider. If the head starts
+// in the padding, find a clear pivot on the walkable side before casting.
+function pivotClear(x,y,z,grid,r,push) {
+  for(let i=Math.floor((x-r)/4);i<=Math.floor((x+r)/4);i++)
+    for(let j=Math.floor((z-r)/4);j<=Math.floor((z+r)/4);j++) {
+      const cell=grid.get(i*4096+j);
+      if (!cell) continue;
+      for(const b of cell) {
+        const v=Math.max(0,Math.abs(y-b.y)-b.h);
+        if (v>=r) continue;
+        const a=x-b.x,c=z-b.z;
+        const u=Math.max(0,Math.abs(a*b.co-c*b.si)-b.w);
+        const w=Math.max(0,Math.abs(c*b.co+a*b.si)-b.d);
+        if (u*u+v*v+w*w>=r*r) continue;
+        if (push) {
+          const length=Math.hypot(u,w);
+          if (length===0) return false;
+          const scale=Math.sqrt(r*r-v*v+.00001)/length-1;
+          const X=Math.sign(a*b.co-c*b.si)*u*scale;
+          const Z=Math.sign(c*b.co+a*b.si)*w*scale;
+          push.x+=X*b.co+Z*b.si;
+          push.z+=Z*b.co-X*b.si;
+        }
+        return false;
+      }
+    }
+  return true;
+}
+function clearPivot(head,grid,includeWalls) {
+  if (!grid) return;
+  for(let pass=0;pass<6;pass++) {
+    if (pivotClear(head.x,head.y,head.z,grid,.301,head)) {
+      if (!includeWalls || !blocked(head.x,head.z,.15,head.y)) return;
+      break;
+    }
+  }
+  // Escape coincident surfaces or overlapping trim in a recessed doorway.
+  head.x=p.x;
+  head.z=p.z;
+  for(let ring=1;ring<=7;ring++) {
+    for(let i=0;i<16;i++) {
+      const angle=i*PI/8, x=p.x+.1*ring*cos(angle), z=p.z+.1*ring*sin(angle);
+      if (!pivotClear(x,head.y,z,grid,.301)) continue;
+      if (includeWalls && (blocked(x,z,.3,head.y-.3) || !clear(p,{x,z},.01,head.y))) continue;
+      head.set(x,head.y,z);
+      return;
+    }
+  }
+}
+function constrainCamera(dt,grid,includeWalls=true) {
+  const view=rigView;
+  p.model.head.getWorldPosition(boomHead);
+  // Center on the movement capsule so leaning animations cannot cross a wall.
+  boomHead.x=p.x;
+  boomHead.z=p.z;
+  clearPivot(boomHead,grid,includeWalls);
+  const full=boomRay.subVectors(cam.position,boomHead).length();
+  boomRay.normalize();
+  const safe=sweepCamera(boomHead,boomRay,full,grid,includeWalls);
+  if (view.grid!==grid) view.reach=undefined;
+  view.grid=grid;
+  const last=view.reach ?? safe;
+  view.reach=Math.min(safe,last+(full-last)*(1-Math.exp(-8*dt)));
+  if (full-view.reach<.001) view.reach=safe;
+  cam.position.copy(boomHead).addScaledVector(boomRay,view.reach);
+  const lift=.38*clamp(1-view.reach/1.25);
+  if (lift>0) {
+    cam.position.y+=lift;
+    const length=boomRay.subVectors(cam.position,boomHead).length();
+    boomRay.normalize();
+    cam.position.copy(boomHead).addScaledVector(boomRay,sweepCamera(boomHead,boomRay,length,grid,includeWalls));
+  }
+  clothMaterial.uniforms.heroFade.value=clamp((1.16-view.reach)/.85);
+  cam.updateMatrixWorld();
+}
+const rigView = { time: -1, blend: 0, side: 1 };
 function resetView() {
-  Object.assign(rigView, { time: -1, blend: 0, slide: 0, side: 1, fade: 0 });
+  Object.assign(rigView, { time: -1, blend: 0, side: 1, reach: undefined });
   street.uniforms.focus.value.set(0, 0, 0, 0);
 }
 function viewClear(x, z, bearing, radius, from) {
@@ -147,34 +265,13 @@ function camera() {
   view.blend += clamp(grasp - view.blend, -dt * 3.4, dt * 3.4);
   let u = view.blend,
     b = u * u * (3 - 2 * u);
-  // In a tight alley, tuck in behind the player instead of clipping the wall.
-  const wide = clamp(cam.aspect * 0.57, 0.82, 1.5),
-    seat = (o) => viewClear(p.x, p.z, p.yaw - atan2(o, 2.65), hypot(2.65, o), p);
-  const tight = !seat(wide) && seat(0.22) ? 1 : 0;
-  view.tight = (view.tight || 0) + (tight - (view.tight || 0)) * (1 - Math.exp(-dt * 7));
-  let offset = wide + (0.22 - wide) * view.tight,
-    shoulder = atan2(offset, 2.65);
+  // Keep the requested bearing even as the boom retracts.
+  const offset=clamp(cam.aspect*.57,.82,1.5), shoulder=atan2(offset,2.65);
   let radius = hypot(2.65, offset) * (1 - b) + 3.56 * b;
   let x = p.x + sin(p.dir) * b * 0.265,
     z = p.z - cos(p.dir) * b * 0.265;
   let desired = p.yaw - shoulder * (1 - b) - view.side * PI * 0.5 * b;
-  let shift = 0;
-  if (!viewClear(x, z, desired, radius, p)) {
-    let dir = view.slide < 0 ? -1 : 1;
-    for (let step of [0.16, 0.32, 0.48, 0.64, 0.8]) {
-      if (b > 0.5 && step > 0.32) break;
-      if (viewClear(x, z, desired + dir * step, radius, p)) {
-        shift = dir * step;
-        break;
-      }
-      if (viewClear(x, z, desired - dir * step, radius, p)) {
-        shift = -dir * step;
-        break;
-      }
-    }
-  }
-  view.slide += (shift - view.slide) * (1 - Math.exp(-dt * 8));
-  let yaw = desired + view.slide,
+  let yaw = desired,
     hit = p.land * p.land;
   let height =
     (1.85 - 0.45 * p.low - 0.12 * p.load) * (1 - b) + 1.41 * b - 0.084 * p.land;
@@ -206,11 +303,9 @@ function camera() {
   }
   cam.fov = 59 + 7 * p.air + 4*hit;
   cam.updateProjectionMatrix();
-  cam.updateMatrixWorld();
+  constrainCamera(dt,city.visible ? townGrid : cathedral.active ? hallGrid : null);
   if(cathedral.active)nave.view();
-  const cut = !viewClear(x, z, yaw, radius, p);
-  view.fade = clamp((view.fade || 0) + (cut ? 1 : -1) * dt * 8);
-  street.uniforms.focus.value.set(x, z, radius, 1 - 0.75 * view.tight + view.fade * (1 + 0.75 * view.tight));
+  street.uniforms.focus.value.set(p.x,p.z,dist(cam.position,p),1);
 }
 function press() {
   if (evolution.bats || mode !== "play" || leap || dragging || predator.moving) return;

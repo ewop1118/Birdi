@@ -3,6 +3,7 @@ const rooms = {};
 function makeRoom(isBar, job = 0) {
   let group = new T.Group(),
     first = positions.length;
+  cameraGrid=group.userData.cameraGrid=new Map();
   const wood = 0x633a29,
     trim = 0x301e22,
     brass = 0xc4864a,
@@ -186,6 +187,7 @@ function makeRoom(isBar, job = 0) {
         [teal, wine, cream, trim, brass][i],
       );
   }
+  cameraGrid=null;
   return bakeRoom(group, bulbs, first);
 }
 // Everything box() drew since "first" becomes one lit room.
