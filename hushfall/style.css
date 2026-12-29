@@ -571,3 +571,7 @@ small {
   width: max-content;
   text-align: center;
 }
+#whatsNew {
+  margin-top: 2px;
+  color: #b9c2c4;
+}
