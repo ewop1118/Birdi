@@ -119,7 +119,28 @@ const storefronts = {
   hair: { name: "Crown & Coil", short: "Crown & Coil", x: 16, z: -15.1, s: 1, paint: 0x18403c, trim: 0xe0b558, ink: "#ffe0a0", back: "#0e2a28", glass: 0xf9dcae },
   pawn: { name: "Quill’s Pawn & Loan", short: "Quill’s Pawn", x: 29, z: 12.3, s: -1, paint: 0x2c3322, trim: 0xbf9440, ink: "#f3d17c", back: "#1a2015", glass: 0xd8b06a },
   tailor: { name: "Vesper & Daughters", short: "Vesper’s", x: 41, z: -0.6, s: 1, paint: 0x1c1822, trim: 0xb78d4d, ink: "#efd9a8", back: "#120f18", glass: 0xf3cda0 },
+  pets: { name: "Pet shop", short: "Pet shop", x: -7, z: 11.8, s: 1, paint: 0x24463f, trim: 0xd2a24e, ink: "#f6dca4", back: "#122620", glass: 0xf9d59a, tag: "CATS · DOGS · SMALL BIRDS" },
 };
+// Food in paper sacks: a cat’s is blue with a face on it, a dog’s is red with a
+// bone. put(x, y, z, w, h, d, color) with the front of the sack towards +z.
+const petSacks = { catfood: { c: 0x3a6f86, band: 0xf0dfb4, mark: 0x18303c }, dogfood: { c: 0xa8402f, band: 0xf0dfb4, mark: 0x4a1a14 } };
+function petSack(put, id, x, y, z, k = 1) {
+  const { c, band, mark } = petSacks[id], q = (u, v, w, W, H, D, col) => put(x + u * k, y + v * k, z + w * k, W * k, H * k, D * k, col);
+  q(0, 0.25, 0, 0.36, 0.5, 0.2, c);
+  q(0, 0.52, 0, 0.34, 0.07, 0.1, dim(c, 0.72));
+  q(0, 0.56, 0, 0.35, 0.03, 0.05, band);
+  q(0, 0.24, 0.105, 0.3, 0.27, 0.012, band);
+  if (id === "catfood") {
+    q(0, 0.23, 0.115, 0.16, 0.12, 0.012, mark);
+    for (const e of [-1, 1]) {
+      q(e * 0.055, 0.305, 0.115, 0.05, 0.055, 0.012, mark);
+      q(e * 0.04, 0.245, 0.123, 0.025, 0.025, 0.008, 0xffd76a);
+    }
+  } else {
+    q(0, 0.24, 0.115, 0.15, 0.045, 0.012, mark);
+    for (const e of [-1, 1]) for (const v of [-1, 1]) q(e * 0.085, 0.24 + v * 0.03, 0.115, 0.055, 0.055, 0.012, mark);
+  }
+}
 for (const o of Object.values(storefronts)) o.door = { x: o.x + o.s * 0.95, z: o.z + o.s * 1.2 };
 function storefront(kind, o) {
   const f = (u, y, t, w, h, d, c) => box(o.x + o.s * t, y, o.z + o.s * u, d, h, w, c),
@@ -159,6 +180,24 @@ function storefront(kind, o) {
       f(u, 1.2, 0.4, 0.26, 0.34, 0.06, [0x5e3829, 0x8f5b40, 0x3f261d][i]);
       f(u, 1.42, 0.41, [0.48, 0.32, 0.4][i], [0.34, 0.2, 0.2][i], 0.06, 0x17110f);
       if (i !== 0) for (const e of [-1, 1]) f(u + e * 0.17, 1.16, 0.41, 0.07, 0.5, 0.05, 0x17110f);
+    }
+  } else if (kind === "pets") {
+    // Sacks in the front, a cage on its hook, a lead, and the shop cat asleep.
+    const put = (u, y, t, w, h, d, c) => f(-u, y, t, w, h, d, c);
+    for (const [u, id] of [[1.5, "catfood"], [1.12, "catfood"], [0.18, "dogfood"], [-0.22, "dogfood"]]) petSack(put, id, u, 0.78, 0.46, 0.92);
+    for (const [u, w, h, y] of [[0.68, 0.42, 0.17, 0.89], [0.86, 0.2, 0.18, 0.97]]) f(-u, y, 0.45, w, h, 0.12, 0x2b2426);
+    for (const e of [-1, 1]) f(-0.86 + e * 0.06, 1.09, 0.45, 0.05, 0.08, 0.06, 0x2b2426);
+    f(-0.46, 0.86, 0.47, 0.08, 0.08, 0.12, 0x2b2426);
+    f(-1.18, 2.36, 0.42, 0.03, 0.4, 0.03, 0x5b4520);
+    f(-1.18, 2.14, 0.42, 0.22, 0.06, 0.1, 0xb78a3c);
+    for (let i = 0; i < 6; i++) f(-1.41 + i * 0.092, 1.88, 0.45, 0.025, 0.48, 0.03, 0xb78a3c);
+    f(-1.18, 1.63, 0.42, 0.52, 0.05, 0.1, 0xb78a3c);
+    f(-1.16, 1.8, 0.43, 0.12, 0.17, 0.05, 0xd9a43a);
+    f(-1.1, 1.9, 0.44, 0.1, 0.1, 0.05, 0xd9a43a);
+    for (const [u, c] of [[-0.1, 0x8c2f32], [0.12, 0x2f5c7a], [0.3, 0x8a6a34]]) {
+      f(u, 1.98, 0.42, 0.045, 0.62, 0.04, c);
+      f(u, 1.62, 0.42, 0.17, 0.13, 0.04, c);
+      f(u, 1.62, 0.44, 0.08, 0.05, 0.03, o.glass);
     }
   } else {
     for (const u of [-1.5, -0.95, -0.35, 0.2]) f(u, 0.95, 0.4, 0.34, 0.24, 0.06, [0x6d4326, 0x2a2a30][Math.round(Math.abs(u)) % 2]);

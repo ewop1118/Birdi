@@ -113,8 +113,10 @@ const daily = (() => {
       if (d === 5 && story.owe && !done("rent")) list.push(spot("rent", landlady, "Answer", 4.6, 2.2, 2.2, rent));
       if (story.phone != null) list.push(spot("phone", "Phone", "Read", -1.35, -1.7, 1.2, message, false, -2.8));
     }
-    if (!story.fed && wallet.count("kibble")) list.push(spot("bowl", "Bowl", "Fill bowl", 2.47, 0.04, 0.74, feed, !late && d > 1));
-    if (late && !story.petted && (story.fed || !wallet.count("kibble"))) list.push(spot("pet", story.name, d > 3 ? "Comfort" : "Pet", v.x, v.z, 1.07, stroke));
+    const food = wallet.petFood();
+    if (!story.fed && food) list.push(spot("bowl", "Bowl", "Fill bowl", 2.47, 0.04, 0.74, feed, !late && d > 1));
+    else if (!story.fed && (wallet.count("catfood") || wallet.count("dogfood"))) list.push(spot("bowl", "Bowl", "Wrong food", 2.47, 0.04, 0.74, wrongBag, true));
+    if (late && !story.petted && (story.fed || !food)) list.push(spot("pet", story.name, d > 3 ? "Comfort" : "Pet", v.x, v.z, 1.07, stroke));
     if (late && story.petted) list.push({ ...spot("bed", "Bed", "Sleep", -3.53, -0.48, 1.43, sleep, false, -2.15), r: 1.55 });
     if (!late) list.push(spot("out", "Street", "Go out", 4.7, 1.2, 2.2, () => {
       story.from = "home";
@@ -123,16 +125,12 @@ const daily = (() => {
     list.push(wardrobe());
     const first = list.find((o) => !o.extra);
     return [list, late
-      ? !story.fed && wallet.count("kibble") ? "Fill the bowl for " + story.name : !story.fed && !story.petted ? "The bowl’s empty. " + story.name + " is being polite about it" : !story.petted ? "Sit with " + story.name : "Get some sleep"
+      ? !story.fed && food ? "Fill the bowl for " + story.name : !story.fed && !story.petted ? "The bowl’s empty. " + story.name + " is being polite about it" : !story.petted ? "Sit with " + story.name : "Get some sleep"
       : { letter: "Read the letter", window: "Close the window", rent: "Answer the door", phone: "Someone texted", out: "Head out · Work’s on Third Street" }[first?.id] || "Head out"];
   }
   function feed() {
-    wallet.give("kibble", -1);
-    story.fed = true;
+    if (!fillBowl()) return;
     story.bond++;
-    effect = "food";
-    effectTime = roomTime + 3.2;
-    sound.tone(570, 245, 0.23, 0.14);
     say(noted("hungrypet") ? story.name + " forgives me by the second mouthful." : story.name + " always saves the last bite.");
     if (story.notes) delete story.notes.hungrypet;
     persist();
@@ -154,7 +152,7 @@ const daily = (() => {
   function letter() {
     panel("Under the door", "“Welcome to the building. Rent is £70, and I collect on Saturdays, in person, because I like to see how people are. The hot tap is the cold tap. You’ll get used to it. — E. Okafor, ground floor.”", [["Seventy pounds by Saturday", () => {
       mark("letter");
-      say("The tin’s empty too. The Late Shop’s only down the street.", 5);
+      say("The tin’s empty too. The pet shop’s two doors along.", 5);
     }]]);
   }
   function sill() {
@@ -261,16 +259,18 @@ const daily = (() => {
     } });
     list.push(...eventGoals());
     for (const [k, o] of Object.entries(storefronts)) {
-      if (dist(p, o.door) > 7.5) continue;
-      list.push({ label: o.short, action: shut(k) ? "Closed" : "Enter", x: o.door.x, z: o.door.z, y: 2.6, r: 1.25, extra: true, act: () => (shut(k) ? say(shutWords[k], 4) : enterShop(k)) });
+      // An empty bowl at home points you to the paw sign from anywhere.
+      if (dist(p, o.door) > 7.5 && !(k === "pets" && needsFood())) continue;
+      list.push({ label: o.short, action: shut(k) ? "Closed" : "Enter", x: o.door.x, z: o.door.z, y: k === "pets" ? 1.9 : 2.6, r: 1.25, extra: true, act: () => (shut(k) ? say(shutWords[k], 4) : enterShop(k)) });
     }
     // Your own door only offers itself once you have been somewhere.
     if (dist(p, home) > 5) strayed = true;
     if (story.pet && strayed && dist(p, home) < 7) list.push({ label: "Home", action: "Go in", x: home.x, z: home.z, y: 2.4, r: 1.3, extra: true, act: () => room("flat") });
     list.push(...crowdGoals().filter((o) => !list.some((e) => e.big && dist(e, o) < 0.6)));
     // Things worth stopping for only show their name when they are close, or on the map.
-    return [list.filter((o) => !o.big || dist(p, o) < 13), going ? "Walk Nell to the cathedral" : !story.fed && !wallet.count("kibble") ? "Food for " + (story.name || "home") + " · Then work" : "Work’s on Third Street · No hurry"];
+    return [list.filter((o) => !o.big || dist(p, o) < 13), going ? "Walk Nell to the cathedral" : needsFood() ? goods[petFoodFor()].name + " for " + story.name + " · Pet shop, Friday Street" : "Work’s on Third Street · No hurry"];
   }
+  const needsFood = () => !!story.pet && !story.fed && !wallet.petFood();
   const shut = (k) => story.day === 6 && (k === "thrift" || k === "hair");
   const shutWords = { thrift: "“Back in 5 mins,” says the card. The card looks a day old.", hair: "Lights on, door locked. Three cups on the counter, still full." };
   function nell2() {
@@ -512,7 +512,10 @@ const daily = (() => {
     };
   }
   const keepers = {
-    "2late": "Pilchards, bottom shelf. The dog lady buys them too. She doesn’t have a dog.",
+    "2late": "Pet food? Hettie’s, two doors from yours, under the big paw. I stopped keeping tins. A lady kept buying them, and she doesn’t have a dog.",
+    "2pets": "People buy more dogs when they’re nervous. I’ve sold nine leads since Sunday.",
+    "4pets": "Three customers say their animals won’t go near a window. I said, well, don’t make them.",
+    "5pets": "Someone’s left a dog tied outside. Nice collar. I’ve rung the number on it. It just rings.",
     "3late": "Oren was in. Counted out a sandwich in five-pence pieces. I told him the till was broken, and it came free. Tills break.",
     "4late": "I’ve put a bell on the back door. It rang at four this morning. Door was shut.",
     "5late": "Sold out of candles. Sold out of torches. Nobody will say what for.",

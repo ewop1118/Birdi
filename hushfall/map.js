@@ -79,12 +79,14 @@ const atlas = (() => {
   }
   const book = () => story || saveData;
   const outside = () => city.visible && !cathedral.active && (mode === "play" || (mode === "story" && !indoors() && !bench && !["echo", "vigil", "wood"].includes(story.room)));
-  const tone = { late: "#ffc65c", thrift: "#ff9cc0", hair: "#ffdf8c", pawn: "#c9d06a", tailor: "#d8b6ff" };
+  const tone = { late: "#ffc65c", thrift: "#ff9cc0", hair: "#ffdf8c", pawn: "#c9d06a", tailor: "#d8b6ff", pets: "#8fe0a8" };
+  // The one everybody can find: it has a paw over the door.
+  const known = (k) => k === "pets" || book().found?.[k];
   // What the person holding the map would know. Nothing it shows is a guess.
   function marks_() {
     const list = [{ x: home.x, z: home.z, kind: "home", name: "Home", c: "#ffdca6" }];
     if (mode === "story" ? story.ch < 3 || story.ch === 4.5 : true) list.push({ x: 54.4, z: -21, kind: "work", name: jobIndex() ? jobs[jobIndex()].clock : "The bar · work", c: "#f0a860" });
-    for (const [k, o] of Object.entries(storefronts)) if (book().found?.[k]) list.push({ x: o.door.x, z: o.door.z, kind: "shop", name: o.name, c: tone[k], letter: o.name.replace("The ", "")[0] });
+    for (const [k, o] of Object.entries(storefronts)) if (known(k)) list.push({ x: o.door.x, z: o.door.z, kind: k === "pets" ? "paw" : "shop", name: o.name, c: tone[k], letter: o.name.replace("The ", "")[0] });
     const seen = (a) => dist(a, p) < 15 && clear(p, a, 0.01, 1.7);
     if (mode === "story") {
       for (const a of strollers) if (a.on && a.model.root.visible && a.state !== "inside" && isMet(a) && seen(a)) list.push({ x: a.x, z: a.z, kind: "friend", name: firstName(a.who.name), c: "#8fd2c4" });
@@ -108,6 +110,16 @@ const atlas = (() => {
   function symbol(g, m, x, y, s) {
     g.save();
     g.translate(x, y);
+    if (m.kind === "paw") {
+      g.fillStyle = "#0a1119";
+      g.beginPath();
+      g.arc(0, 0, s * 1.3, 0, 7);
+      g.fill();
+      g.fillStyle = m.c;
+      paw(g, 0, 0, s);
+      g.restore();
+      return;
+    }
     g.fillStyle = m.c;
     g.strokeStyle = "#0a1119";
     g.lineWidth = s * 0.22;
@@ -145,6 +157,17 @@ const atlas = (() => {
       g.fillText(m.letter, 0, s * 0.44);
     }
     g.restore();
+  }
+  // The name itself, on a dark strip, kept inside the edge of the map.
+  function tag(g, m, x, y, px, wide = Infinity) {
+    g.font = "600 " + px + "px " + typefaces.ui;
+    g.textAlign = "center";
+    const half = g.measureText(m.name).width / 2 + 4;
+    x = clamp(x, half + 2, wide - half - 2);
+    g.fillStyle = "#0a1119dd";
+    g.fillRect(x - half, y - px * 0.72, half * 2, px * 1.08);
+    g.fillStyle = m.c;
+    g.fillText(m.name, x, y + px * 0.18);
   }
   function you(g, x, y, s) {
     g.save();
@@ -189,6 +212,7 @@ const atlas = (() => {
         y = size / 2 + (y - size / 2) * k;
       }
       symbol(g, m, x, y, off ? 7 : m.kind === "friend" || m.kind === "someone" ? 8 : 9);
+      if (m.kind === "paw") tag(g, m, x, y + 24, 17, size);
     }
     you(g, size / 2, size / 2, 9);
   }
@@ -210,7 +234,10 @@ const atlas = (() => {
     page.style.height = H * k + "px";
     const g = page.getContext("2d"), s = k * dpr;
     g.drawImage(sheet, 0, 0, page.width, page.height);
-    for (const m of list) symbol(g, m, (m.x - X0) * s, (m.z - Z0) * s, (m.kind === "friend" || m.kind === "someone" ? 6 : 7.5) * dpr);
+    for (const m of list) {
+      symbol(g, m, (m.x - X0) * s, (m.z - Z0) * s, (m.kind === "friend" || m.kind === "someone" ? 6 : 7.5) * dpr);
+      if (m.kind === "paw") tag(g, m, (m.x - X0) * s, (m.z - Z0) * s - 14 * dpr, 12 * dpr, page.width);
+    }
     you(g, (p.x - X0) * s, (p.z - Z0) * s, 7 * dpr);
     side.replaceChildren();
     const title = document.createElement("b"), under = document.createElement("i");
@@ -241,10 +268,10 @@ const atlas = (() => {
       row.append(key, m.name);
       side.append(row);
     }
-    const missing = Object.keys(storefronts).filter((x) => !book().found?.[x]).length;
+    const missing = Object.keys(storefronts).filter((x) => !known(x)).length;
     if (missing && was === "story") {
       const hint = document.createElement("i");
-      hint.textContent = missing === 5 ? "I don’t know the shops yet." : "There are streets I haven’t looked down.";
+      hint.textContent = missing === Object.keys(storefronts).length - 1 ? "I don’t know the shops yet." : "There are streets I haven’t looked down.";
       side.append(hint);
     }
   }

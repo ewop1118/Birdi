@@ -340,6 +340,64 @@ const neon = [
   shopLights.push({ x: x + s * 0.4, z, y: 3, normal: [s, 0], half: 1.3, reach: 5.5, power: 0.46, color: parseInt(color.slice(1), 16) });
   return { m, glow, x, z, n };
 });
+// The pet shop’s sign can be read from the far kerb: a lit box the width of the
+// shop with a paw at each end, and a round one hung out over the pavement.
+{
+  const o = storefronts.pets, lit = (w, h, W, H, draw) => {
+    const c = document.createElement("canvas"), q = c.getContext("2d");
+    c.width = w;
+    c.height = h;
+    const m = new T.Mesh(new T.PlaneGeometry(W, H), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), side: T.DoubleSide, transparent: true }));
+    typefaces.ready.then(() => {
+      draw(q);
+      m.material.map.needsUpdate = true;
+    });
+    lifeGroup.add(m);
+    return m;
+  };
+  const board = lit(344, 92, 3.9, 1.04, (q) => {
+    q.fillStyle = "#10241d";
+    q.fillRect(0, 0, 344, 92);
+    q.strokeStyle = "#ffc56a";
+    q.lineWidth = 4;
+    q.strokeRect(6, 6, 332, 80);
+    q.fillStyle = "#ffd58a";
+    paw(q, 38, 47, 23);
+    paw(q, 306, 47, 23);
+    q.fillStyle = "#ffedc4";
+    q.font = "58px " + typefaces.story;
+    q.textAlign = "center";
+    q.textBaseline = "middle";
+    q.fillText("PET SHOP", 172, 50, 214);
+  });
+  board.position.set(o.x + o.s * 0.5, 3.98, o.z);
+  const round = lit(96, 96, 1.16, 1.16, (q) => {
+    q.clearRect(0, 0, 96, 96);
+    q.fillStyle = "#ffc56a";
+    q.beginPath();
+    q.arc(48, 48, 47, 0, 7);
+    q.fill();
+    q.fillStyle = "#10241d";
+    q.beginPath();
+    q.arc(48, 48, 41, 0, 7);
+    q.fill();
+    q.fillStyle = "#ffd58a";
+    paw(q, 48, 50, 29);
+  });
+  board.rotation.y = (o.s * PI) / 2;
+  round.position.set(o.x + o.s * 1.2, 4.0, o.z - 2.16);
+  const arm = prop(lifeGroup, "block", o.x + o.s * 0.62, 4.68, o.z - 2.16, 1.24, 0.06, 0.06, 0x8a6a34);
+  arm.visible = true;
+  for (const [m, wide, high] of [[board, 6.2, 3], [round, 2.6, 2.6]]) {
+    const glow = new T.Sprite(new T.SpriteMaterial({ map: halo, color: 0xffb65a, blending: T.AdditiveBlending, transparent: true, depthWrite: false }));
+    glow.position.copy(m.position);
+    glow.position.x += o.s * 0.2;
+    glow.scale.set(wide, high, 1);
+    lifeGroup.add(glow);
+    neon.push({ m, glow, x: m.position.x, z: m.position.z, n: 2 });
+  }
+  shopLights.push({ x: o.x + o.s * 0.55, z: o.z, y: 3.4, normal: [o.s, 0], half: 1.9, reach: 7, power: 0.6, color: 0xffbd68 });
+}
 const winks = beacons.map(([x, y, z], n) => {
   const s = new T.Sprite(new T.SpriteMaterial({ map: halo, color: 0xff3a2a, blending: T.AdditiveBlending, transparent: true, depthWrite: false }));
   s.position.set(x, y, z);

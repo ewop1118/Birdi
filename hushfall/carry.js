@@ -42,6 +42,25 @@ function bodyPose(a) {
   const k = a === dragging ? carry : null,
     lift = k?.lift || 0,
     fold = k?.fold || 0;
+  if (k?.pose?.y !== undefined) {
+    // Every joint is being placed by hand. See heave.js.
+    const o = k.pose;
+    root.position.set(a.x, 0, a.z);
+    root.rotation.set(0, -a.dir, 0);
+    body.position.set(0, o.y - 0.85 * body.scale.y, 0);
+    body.rotation.set(0, 0, 0);
+    spine.rotation.set(o.spine, 0, o.roll);
+    head.rotation.set(o.head, 0.24, 0.2);
+    for (let i = 0; i < 2; i++) {
+      const s = i ? 1 : -1, [leg, knee, foot] = legs[i], [arm, elbow] = arms[i];
+      leg.rotation.set(o.leg + s * 0.09, 0, s * 0.07);
+      knee.rotation.x = o.knee - (i ? 0.16 : 0);
+      foot.rotation.x = 0.5;
+      arm.rotation.set(o.arm - s * 0.1, 0, s * 0.14);
+      elbow.rotation.set(0.14, 0, 0);
+    }
+    return;
+  }
   root.position.set(a.x, 0.06 + (k?.height || 0), a.z);
   root.rotation.y = -a.dir;
   body.position.set(0, 0.18 + 0.1 * lift - 0.85 * body.scale.y, 0);
@@ -275,6 +294,8 @@ function pullStep(dt) {
     if (k.t > 0.85) {
       dragging = carry = null;
     }
+  } else if (k.c.kind === "dumpster") {
+    heaving.step(dt);
   } else {
     const c = k.c,
       t = k.t,
@@ -318,18 +339,18 @@ function pullStep(dt) {
   p.lit = lightAt(p);
   pose(p, dt);
   if (!dragging) return;
-  const b = p.model;
-  b.body.position.y -= k.reach * (0.29 - 0.13 * k.lift);
-  b.spine.rotation.x = -k.reach * (1.28 - 0.58 * k.lift);
+  const b = p.model, up = k.up ?? k.lift;
+  b.body.position.y -= k.reach * (0.29 - 0.13 * up);
+  b.spine.rotation.x = -k.reach * (1.28 - 0.58 * up);
   b.head.rotation.x = 0.4 * k.reach;
   b.phase += dt * p.speed * 2;
   b.legs.forEach(([l, j, f], i) => {
     const s = i ? 1 : -1;
     l.rotation.x =
-      k.reach * (0.76 - 0.28 * k.lift) +
+      k.reach * (0.76 - 0.28 * up) +
       sin(b.phase) * s * clamp(p.speed) * 0.34;
     j.rotation.x =
-      -k.reach * (1.46 - 0.5 * k.lift) - 0.18 * Math.max(0, s * cos(b.phase));
+      -k.reach * (1.46 - 0.5 * up) - 0.18 * Math.max(0, s * cos(b.phase));
     f.rotation.x = -l.rotation.x - j.rotation.x;
   });
 }
@@ -344,12 +365,13 @@ function connectHands() {
   b.arms.forEach(([u, h], i) => {
     let s = i ? 1 : -1;
     let pt = a.model.spine.localToWorld(new T.Vector3(-s * 0.238, 0.544, 0));
-    if (k.stage === "hide" && i === 1 && k.t < 0.66) {
+    if (k.hands) pt.copy(k.hands[i]);
+    else if (k.stage === "hide" && i === 1 && k.t < 0.66) {
       let c = k.c;
       pt.set(c.x, (c.h || 0.6) + 0.43 * sin(k.t * 5), c.z);
     }
     let v = b.spine.worldToLocal(pt).sub(u.position);
-    if (k.stage === "hide") v.clampLength(0.01, 0.93);
+    if (k.stage === "hide") v.clampLength(0.01, k.hands ? 0.71 : 0.93);
     let d = Math.max(0.01, v.length()),
       len = Math.max(0.36, d * 0.5 + 0.0001);
     let perp = new T.Vector3(s, -0.35, 0.4).projectOnPlane(v).normalize();
@@ -392,6 +414,7 @@ function dragUI() {
   let tag = $("crateMark"),
     c = usable();
   hide(tag, !dragging || !c || carry.stage === "hide");
+  if (carry?.stage === "hide") hide($("drag"), true);
   show($("drag"), "text", dragging ? (atCrate() ? "Hide" : "Drop") : "Drag");
   if (tag.hidden) return;
   let v = new T.Vector3(c.x, 2, c.z).project(cam),

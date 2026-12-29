@@ -460,6 +460,7 @@ small {
 }
 #pause {
   pointer-events: auto;
+  height: 56px;
   background: transparent;
   box-shadow: none;
   border: 0;

@@ -12,7 +12,7 @@ let mode = "title",
   held = {},
   previous = performance.now();
 const tutorial =
-  "Left stick to walk, push fully to run. Tap Crouch to stay low. Crouch in bushes, doors, dark corners or beside cars. Pounce from cover. Hold Feed and push the stick or A/D against each lunge. Release by the mark to spare. Set quick powers in Pause or Evolution. Puddles carry sound.<p>Climb (F) at a wall. Steer with the stick or WASD. Drop with F or pounce below. Rest or feed to refill stamina. Enter (E) at a door or marked window. Slide into gold with a finger or A/D, then hold Turn or Space for each pin. Cancel with E. Inside, use E near the lamp, front door or window.</p><p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or drop, 1–3 quick powers, T detective, M empire, Esc pause.";
+  "Left stick to walk, push fully to run. Tap Crouch to stay low. Crouch in bushes, doors, dark corners or beside cars. Pounce from cover. In Snake form, keep still in the dark to coil, then tap Lunge when the ring closes. Hold Feed as you land and push the stick or A/D against each lunge. Release by the mark to spare. Set quick powers in Pause or Evolution. Puddles carry sound.<p>Climb (F) at a wall. Steer with the stick or WASD. Climb down with F, or keep still on a ledge and Jump down on them. Rest or feed to refill stamina. Enter (E) at a door or marked window. Slide into gold with a finger or A/D, then hold Turn or Space for each pin. Cancel with E. Inside, use E near the lamp, front door or window.</p><p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters and heave them in, or to car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or drop, 1–3 quick powers, T detective, M empire, Esc pause.";
 let notice = "";
 function notify(m) {
   notice = m;
@@ -437,12 +437,12 @@ function ui() {
   show($("action"), "text", victim
     ? "Feed"
     : ready || leap
-      ? "Pounce"
+      ? leap?.snake ? "Lunge" : leap?.height > 1 ? "Jump" : "Pounce"
       : p.crouch
         ? "Stand"
         : "Crouch");
   hide($("action"), !!dragging);
-  const look = victim ? "bite" : ready || leap ? "hot" : "";
+  const look = victim ? "bite" : ready || leap ? "hot" : predator.waiting ? "wait" : "";
   if ($("action").className !== look) $("action").className = look;
   hide($("drag"), !!(victim || leap || (!dragging && !nearestBody())));
   dragUI();
@@ -484,7 +484,7 @@ function ui() {
         .filter((a) => !a.dead && !a.spared && a.safe <= 0)
         .sort((a, b) => dist(p, a) - dist(p, b))[0];
   const showDirection =
-    !refuge.inside && !exposure && dest && !victim && !dragging && (full || (!target && !ready));
+    !refuge.inside && !exposure && dest && !victim && !leap && !dragging && (full || (!target && !ready));
   show($("bearing"), "display", showDirection ? "block" : "none");
   if (showDirection)
     show($("bearing"), "transform", "rotate(" + delta(angle(p, dest), p.yaw) + "rad)");
@@ -499,6 +499,8 @@ function ui() {
       : full
         ? "Bonus · alerts hunter"
         : "Hold Feed"
+    : leap
+      ? "Hold Feed as you land"
     : dragging
       ? dragHint()
       : full

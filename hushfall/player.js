@@ -35,7 +35,7 @@ function player(dt) {
     p.air = sin(flight * PI);
     p.x = l.x + (l.tx - l.x) * q;
     p.z = l.z + (l.tz - l.z) * q;
-    p.jump = l.height * (1-flight*flight) + (l.snake ? .08 : .48) * p.air;
+    p.jump = l.snake ? .2 * p.air : predator.fall(l.height, flight);
     p.reach = flight;
     if (flight >= 1) {
       p.jump = p.load = p.air = 0;
@@ -57,9 +57,12 @@ function player(dt) {
       z = stick.z + +!!keys.KeyW - !!keys.KeyS,
       m = clamp(hypot(x, z));
     let low = p.crouch || keys.KeyC || (m > 0.06 && m < 0.58);
+    // A thumb resting on the stick doesn't spoil a coil.
+    if (predator.tension && m < .24) m = 0;
+    p.load = .75 * predator.tension;
     p.low += ((low ? 1 : predator.snake ? .9 : .36) - p.low) * Math.min(1, dt * 10);
     if (m > 0.06) {
-      let dir = p.yaw + atan2(x, z),
+      let dir = viewYaw() + atan2(x, z),
         s = dragging
           ? S.drag
           : low
@@ -230,9 +233,11 @@ function constrainCamera(dt,grid,includeWalls=true) {
   clothMaterial.uniforms.heroFade.value=clamp((1.16-view.reach)/.85);
   cam.updateMatrixWorld();
 }
-const rigView = { time: -1, blend: 0, side: 1 };
+const rigView = { time: -1, blend: 0, side: 1, swing: 0, turn: 0, perch: 0, hand: 0 };
+// The way the picture faces, which is not quite p.yaw on a narrow ledge.
+const viewYaw = () => p.yaw - rigView.turn;
 function resetView() {
-  Object.assign(rigView, { time: -1, blend: 0, side: 1, reach: undefined });
+  Object.assign(rigView, { time: -1, blend: 0, side: 1, swing: 0, turn: 0, perch: 0, hand: 0, reach: undefined });
   street.uniforms.focus.value.set(0, 0, 0, 0);
 }
 function viewClear(x, z, bearing, radius, from) {
@@ -272,14 +277,29 @@ function camera() {
   let u = view.blend,
     b = u * u * (3 - 2 * u);
   // Keep the requested bearing even as the boom retracts.
-  const offset=clamp(cam.aspect*.57,.82,1.5), shoulder=atan2(offset,2.65);
+  const offset=clamp(cam.aspect*.57,.82,1.5);
+  // Backed against a wall, the camera slides round along it and turns in just
+  // far enough to hold both you and the street below.
+  const shelf = victim || leap ? null : predator.shelf, ease = 1 - Math.exp(-6 * dt);
+  let shoulder = atan2(offset,2.65), swing = 0;
+  if (shelf) {
+    const off = delta(p.yaw - shoulder, shelf.out), least = Math.acos(clamp(shelf.room / 2.3));
+    if (off * view.hand < -.35 || !view.hand) view.hand = off > 0 ? 1 : -1;
+    if (off * view.hand < least) swing = view.hand * least - off;
+  }
+  view.swing += delta(swing, view.swing) * ease;
+  view.perch += ((predator.high && !predator.clinging && !cathedral.active ? 1 : 0) - view.perch) * ease;
+  shoulder -= view.swing;
+  const away = shoulder - .1, most = .6 * Math.atan(cam.aspect * .566);
+  view.turn = view.swing ? away - clamp(away, -most, most) : 0;
   const prowl = clamp((p.low-.36)/.64);
   let radius = hypot(2.65, offset)*(1-.22*prowl) * (1 - b) + 3.56 * b;
   let x = p.x + sin(p.dir) * b * 0.265,
     z = p.z - cos(p.dir) * b * 0.265;
+  radius *= (1 - .07 * predator.tension);
   let desired = p.yaw - shoulder * (1 - b) - view.side * PI * 0.5 * b;
   let yaw = desired,
-    hit = p.land * p.land;
+    hit = p.land * p.land * (p.thud || 1);
   let height =
     (1.85 - 0.45 * p.low - .39*prowl - 0.12 * p.load) * (1 - b) + 1.41 * b - 0.084 * p.land;
   if (dragging) {
@@ -288,25 +308,43 @@ function camera() {
     radius = 3.95;
     height = 2.08;
   }
-  height += predator.height;
+  height += predator.height + .75 * view.perch * (1 - b);
   cam.position.set(x - sin(yaw) * radius, height, z + cos(yaw) * radius);
   cam.rotation.order = "YXZ";
   const pitch = (predator.clinging ? clamp(p.pitch+.28,.1,.87) : clamp(p.pitch, -0.12, 0.4)) * (1 - b) + 0.175 * b;
   cam.rotation.set(
-    -pitch - Math.min(.53,.103*predator.height) + .086*hit*cos((elapsed-p.impact)*45),
-    -yaw - (shoulder - 0.1) * (1 - b) + 0.014 * hit * sin(72 * elapsed),
+    -pitch - Math.min(.53,.103*predator.height) - .2 * view.perch * (1 - b) + .086*hit*cos((elapsed-p.impact)*45),
+    -yaw - (shoulder - 0.1 - view.turn) * (1 - b) + 0.014 * hit * sin(72 * elapsed),
     0,
   );
   if (dragging) {
+    cam.lookAt(x, 0.72, z);
     if (carry.stage === "hide") {
-      let c = carry.c,
-        side = angle(c, p) + PI * 0.42;
-      x = (p.x + c.x) / 2;
-      z = (p.z + c.z) / 2;
-      cam.position.set(x + sin(side) * 4.6, 3.1, z - cos(side) * 4.6);
-      cam.lookAt(x, 1.24, z);
-      radius = 4.6;
-    } else cam.lookAt(x, 0.72, z);
+      // Come round to watch, instead of cutting there.
+      const c = carry.c, w = carry.work, ease = smooth(carry.t / 0.7);
+      if (carry.side === undefined) {
+        const f = w ? w.f : angle(c, p), stand = w && !w.stay ? w.place(0.78, w.v0 + w.s * 0.45) : p;
+        const grid = city.visible ? townGrid : null, far = w ? 3.7 : 4.6;
+        let top = -1;
+        // Try the boom from each quarter. The longest clear run wins, and
+        // between equals the flank where you don't stand in front of the work.
+        for (const turn of [0.36, 0.24, 0.5, 0.12]) for (const s of [1, -1]) {
+          const side = f + s * turn * PI, x = (stand.x + c.x) / 2 + sin(side) * far, z = (stand.z + c.z) / 2 - cos(side) * far;
+          boomHead.set(stand.x, 1.5, stand.z);
+          boomRay.set(x, w ? 2.25 : 3.1, z).sub(boomHead);
+          const full = boomRay.length(), reach = sweepCamera(boomHead, boomRay.normalize(), full, grid, true) / full;
+          const score = Math.min(reach, 0.92) * 4 + (w && s === -w.s ? 0.7 : 0) + 0.5 * cos(side - angle(p, cam.position)) - Math.abs(turn - 0.36);
+          if (score > top) { top = score; carry.side = side; }
+        }
+      }
+      const side = carry.side, back = w ? 3.7 : 4.6, mx = (p.x + c.x) / 2, mz = (p.z + c.z) / 2;
+      boomRay.set(mx + sin(side) * back, w ? 2.25 : 3.1, mz - cos(side) * back);
+      cam.position.lerp(boomRay, ease);
+      cam.lookAt(x + (mx - x) * ease, 0.72 + (w ? 0.26 : 0.52) * ease, z + (mz - z) * ease);
+      const jolt = (carry.bump || 0) ** 2;
+      cam.position.y -= 0.05 * jolt * cos(elapsed * 38);
+      cam.rotation.z += 0.006 * jolt * sin(elapsed * 47);
+    }
   }
   cam.fov = 59 + 7 * p.air + 4*hit;
   cam.updateProjectionMatrix();
@@ -328,7 +366,7 @@ function press() {
     let a = t.a,
       f = angle(p, a),
       d = Math.max(0, t.d - 0.62);
-    if (evolution.level(0)>=2 && t.d>(predator.high?6:predator.snake?(predator.coiled?4:1.65):running()?S.runningPounce:S.pounce)) {
+    if (evolution.level(0)>=2 && t.d>(predator.high || predator.snake ? predator.base() : running() ? S.runningPounce : S.pounce)) {
       if (hunger>=96) return notify("Too hungry to bound");
       longNight.used("Bound");
       hunger+=evolution.practised("Bound")?2:4;
@@ -350,7 +388,7 @@ function press() {
     prepareGrip(a, leap.tx, leap.tz);
     a.device.visible = false;
     predator.launch(leap);
-  } else p.crouch = !p.crouch;
+  } else if (!predator.wait()) p.crouch = !p.crouch;
 }
 function nearestBody() {
   if(refuge.inside)return null;

@@ -49,9 +49,34 @@ const wallet = (() => {
     for (const key in freeLook) if (!has(key, o[key])) o[key] = 0;
     return o;
   }
+  // Whatever in the bag suits the one at home: their own food first, then an old
+  // tin of pilchards, which either of them will eat.
+  const petFood = (kind = save().pet) => [petFoodFor(kind), "kibble"].find((id) => count(id)) || null;
   const money = (n) => "£" + n;
-  return { record, has, grant, pay, earn, count, give, tidy, money, get cash() { return save().cash ?? 40; } };
+  return { petFood, record, has, grant, pay, earn, count, give, tidy, money, get cash() { return save().cash ?? 40; } };
 })();
+
+const petFoodFor = (kind = (story || saveData).pet) => (kind === "dog" ? "dogfood" : "catfood");
+// One supper, out of the bag and into the bowl.
+function fillBowl() {
+  const id = wallet.petFood();
+  if (!id) return false;
+  wallet.give(id, -1);
+  story.fed = true;
+  pouring = id;
+  effect = "food";
+  effectTime = roomTime + 3.2;
+  sound.tone(570, 245, 0.23, 0.14);
+  if (id === "kibble") sound.puff(900, 0.5, 0.05, undefined, 2);
+  else for (let i = 0; i < 9; i++) sound.puff(2300 + 260 * (i % 3), 0.07, 0.1 - i * 0.006, (sound.ctx?.currentTime || 0) + 0.25 + i * 0.09, 3);
+  return true;
+}
+// The bag holds food, but not food this animal eats.
+function wrongBag() {
+  say((story.pet === "dog" ? "That’s cat food. " : "That’s dog food. ") + story.name + " sniffs it, and looks at me. The pet shop is two doors along.", 5);
+  oops();
+}
+let pouring = null;
 
 // What a night's work comes to. Tips follow how it went and who you served.
 const wages = [58, 66, 60, 62, 64];

@@ -1,4 +1,4 @@
-// Five shops with their own rooms, stock, prices and people behind the counter.
+// Six shops with their own rooms, stock, prices and people behind the counter.
 // Everything wearable is tried on in the shop before any money changes hands.
 const lookLists = {
   hair: hairTypes, hairColor: hairColors, wear: headwear, extra: extraTypes, outfit: outfits, cloth: cloths,
@@ -14,6 +14,8 @@ function itemName(key, i) {
 // Things that are carried or kept rather than worn.
 const goods = {
   kibble: { name: "Tinned pilchards", price: 5, kind: "pet", text: "The good kind, with the key on the lid. Somebody at home will know the sound.", use: "for the bowl" },
+  catfood: { name: "Cat food", price: 5, kind: "pet", eats: "cat", text: "A paper sack with a cat on the front. Fish, mostly. One sack, one supper.", use: "for the bowl" },
+  dogfood: { name: "Dog food", price: 5, kind: "pet", eats: "dog", text: "A paper sack with a bone on the front. Beef and barley. One sack, one supper.", use: "for the bowl" },
   toy: { name: "Felt mouse", price: 7, kind: "pet", text: "Hand-stitched. One ear is already coming off, which seems to be the point.", use: "for the flat" },
   candle: { name: "Beeswax candle", price: 6, kind: "gift", text: "Burns for nine hours. The box says it is “for remembering.”", use: "someone would like this" },
   stamps: { name: "Book of stamps", price: 8, kind: "gift", text: "Twelve first class. For letters that ought to go by post.", use: "someone would like this" },
@@ -31,7 +33,7 @@ const shops = {
     keeper: "Sefa", open: "Open till the last bus",
     look: { hair: 16, hairColor: 1, skin: 7, outfit: 12, cloth: 10, extra: 1, body: 3, beard: 0, eye: 1, mouth: 3 },
     at: { x: 3.4, z: -2.0 }, bulbs: [[-3.2, 3.6, -1.2], [0.6, 3.6, -0.6], [3.8, 3.1, -1.3]],
-    sections: [["Shelves", ["kibble", "toy", "candle", "stamps", "flask"], { x: -2.6, z: 0.15, y: 2.3, pz: -2.2 }], ["For the flat", ["plant", "lights", "print"], { x: 0.5, z: 0.15, y: 2.1, pz: -2.2 }]],
+    sections: [["Shelves", ["toy", "candle", "stamps", "flask"], { x: -2.6, z: 0.15, y: 2.3, pz: -2.2 }], ["For the flat", ["plant", "lights", "print"], { x: 0.5, z: 0.15, y: 2.1, pz: -2.2 }]],
     greet: [
       ["You’re the new face from upstairs on Friday Street. I’m Sefa. I know everyone’s milk."],
       ["Back again. Milk’s fresh, bread’s yesterday’s, gossip’s tonight’s.", "You look like someone who forgot to eat. Aisle one.", "If it’s raining, I sell umbrellas. If it isn’t, I sell hope."],
@@ -127,6 +129,23 @@ const shops = {
     ],
     dark: ["Your measurements have settled. They won’t move again, will they? No. I shan’t write that down.", "Black, I think, from now on. Not for mourning. For the laundry."],
     broke: "One day. I do keep a list of one-days.", sold: ["Yes. That is the person who should have walked in.", "Hang it. Never fold it. If it bleeds, cold water."],
+  },
+  pets: {
+    keeper: "Hettie", open: "Everything with a tail",
+    look: { hair: 21, hairColor: 8, skin: 6, outfit: 12, cloth: 6, extra: 1, neck: 0, ears: 0, body: 2, beard: 0, eye: 1, mouth: 0, brow: 2 },
+    at: { x: 3.35, z: -1.95 }, bulbs: [[-3.3, 3.5, -1.1], [0.2, 3.5, -0.8], [3.7, 3.3, -1.2]],
+    sections: [["Food", ["catfood", "dogfood"], { x: -1.6, z: 0.15, y: 2.45, pz: -2.4 }]],
+    greet: [
+      ["Mind the cat. Mind the other cat. I’m Hettie. What have you got at home, whiskers or a wet nose?"],
+      ["Back for supper? Not yours. Theirs.", "Cats on the left, dogs on the right. They insisted.", "Shut the door behind you, love. Admiral thinks he’s an outdoor cat."],
+    ],
+    chat: [
+      "Sefa used to keep a few tins for people. I told her, you do the milk and I’ll do the mouths.",
+      "That’s Admiral on the counter. He was lost once. He came home fatter.",
+      "Twenty years on this street. I never forget a dog. People, I need a minute.",
+    ],
+    dark: ["The birds have all gone quiet. They do that for hawks.", "Admiral’s never hissed at a customer before. He must be dreaming. With his eyes open."],
+    broke: "Pay me Friday? No, I can’t. The birds would talk.", sold: ["That’ll go down in ten seconds flat.", "Tell them it’s from Hettie. They’ll know."],
   },
 };
 for (const s of Object.values(shops)) for (const sec of s.sections) sec[1] = sec[1].map((o) => (typeof o === "string" ? { id: o, price: goods[o].price } : o));
@@ -395,6 +414,8 @@ function buildShop(kind) {
     lamp(-3.4, 3.2, -1.0, 0x2f6a45, 0xc79a42);
     lamp(0.4, 3.1, -1.0, 0x2f6a45, 0xc79a42);
     lamp(3.6, 3.2, -1.4, 0x2f6a45, 0xc79a42);
+  } else if (kind === "pets") {
+    petRoom({ b, shell, counter, till, lamp, label, frame, extra });
   } else {
     shell({ planks: [0x33232a, 0x2c1e25, 0x302128], wall: 0x3a1f38, side: 0x301a30, trim: 0x1a1019, mat: 0x7b1e2e, panel: 1 });
     for (let i = 0; i < 24; i++) b(-5.75 + i * 0.5, 2.9, -3.7, 0.05, 2.0, 0.03, i % 2 ? 0x6b4a66 : 0x9c7440);
@@ -452,6 +473,214 @@ function buildShop(kind) {
   cameraGrid=null;
   return bakeRoom(group, bulbs, first);
 }
+// Hettie’s: cat food down the left bay, dog food down the right, a wall of cages,
+// one lit tank, and a counter that belongs to the cat.
+function petRoom({ b, shell, counter, till, lamp, label, frame, extra }) {
+  const brass = 0xc79a4a, wood = 0x6b4630, dark = 0x3a251b;
+  shell({ planks: [0x7a583c, 0x6d4d34, 0x735238], wall: 0x44604f, side: 0x35503f, trim: 0x1f302a, mat: 0x7c3a2c, panel: 1 });
+  for (const [x0, id, words] of [[-3.05, "catfood", "CAT FOOD"], [-0.35, "dogfood", "DOG FOOD"]]) {
+    b(x0, 1.35, -3.5, 2.5, 2.6, 0.1, dark);
+    for (let j = 0; j < 3; j++) {
+      const y = 0.28 + j * 0.8;
+      b(x0, y, -3.12, 2.46, 0.07, 0.68, wood);
+      b(x0, y - 0.01, -2.77, 2.46, 0.1, 0.03, brass);
+      for (let i = 0; i < 6; i++) if ((i * 3 + j * 5) % 11) petSack(b, id, x0 - 1.0 + i * 0.4, y + 0.04, -3.06, 1);
+    }
+    for (const e of [-1, 1]) b(x0 + e * 1.25, 1.35, -3.14, 0.09, 2.7, 0.74, 0x523422);
+    b(x0, 2.72, -3.14, 2.6, 0.1, 0.8, 0x523422);
+    label([words], x0, 3.08, -3.02, 1.9, 0.5, id === "catfood" ? "#1d4152" : "#6d241b", "#ffe6b4", 42);
+    // A loose stack at the foot of each bay, the way sacks end up.
+    for (let i = 0; i < 3; i++) petSack(b, id, x0 - 0.5 + i * 0.44, 0, -2.42 + 0.06 * (i % 2), 1.15);
+  }
+  // Leads and collars on brass pegs between the bays and the counter.
+  b(1.75, 2.5, -3.6, 1.3, 0.12, 0.08, wood);
+  for (let i = 0; i < 6; i++) {
+    const x = 1.23 + i * 0.21, c = [0x8c2f32, 0x2f5c7a, 0xb58a3c, 0x3f6b4a, 0x6a3f5c, 0x8c5a2f][i], long = 0.7 + 0.2 * (i % 3);
+    b(x, 2.48, -3.5, 0.04, 0.05, 0.12, brass);
+    b(x, 2.46 - long / 2, -3.47, 0.045, long, 0.03, c);
+    b(x, 2.44 - long, -3.46, 0.13, 0.1, 0.03, c);
+    b(x, 2.44 - long, -3.44, 0.06, 0.04, 0.03, 0x44604f);
+  }
+  // Baskets with blankets, one inside the other.
+  for (const [x, z, k, c] of [[-4.95, -0.35, 1, 0x7c3a3a], [-4.9, 0.75, 0.8, 0x3f5f74]]) {
+    prop(extra, "limb", x, 0.13 * k, z, 1.1 * k, 0.26 * k, 0.86 * k, 0x9a6f3e);
+    prop(extra, "limb", x, 0.24 * k, z, 1.16 * k, 0.07 * k, 0.92 * k, 0xb98a50);
+    prop(extra, "limb", x, 0.26 * k, z, 0.94 * k, 0.07 * k, 0.7 * k, c);
+  }
+  // The tank: the only cold light in the room.
+  b(-5.45, 0.5, -2.1, 0.7, 1, 1.5, wood);
+  b(-5.45, 1.42, -2.1, 0.62, 0.78, 1.4, 0x2f7f92);
+  b(-5.11, 1.42, -2.1, 0.02, 0.7, 1.32, 0x4fb0be);
+  b(-5.1, 1.12, -2.1, 0.03, 0.1, 1.32, 0xb39a68);
+  for (const y of [1.04, 1.83]) b(-5.45, y, -2.1, 0.68, 0.06, 1.46, 0x1f302a);
+  for (let i = 0; i < 4; i++) b(-5.09, 1.28 + 0.05 * (i % 2), -2.6 + i * 0.32, 0.03, 0.26 + 0.12 * (i % 2), 0.05, 0x3f7f4a);
+  // Two cages over the counter, and seed in jars.
+  const birds = [], fish = [];
+  for (const [x, c, y] of [[2.75, 0xe0b23c, 2.5], [4.75, 0x5f9f7a, 2.6]]) {
+    b(x, y + 0.98, -3.05, 0.03, 1.1, 0.03, brass);
+    prop(extra, "limb", x, y + 0.42, -3.05, 0.36, 0.08, 0.36, brass);
+    prop(extra, "limb", x, y - 0.32, -3.05, 0.66, 0.07, 0.66, brass);
+    for (let i = 0; i < 10; i++) prop(extra, "limb", x + 0.3 * sin(i * PI / 5), y + 0.04, -3.05 + 0.3 * cos(i * PI / 5), 0.02, 0.72, 0.02, brass);
+    b(x, y - 0.08, -3.05, 0.52, 0.025, 0.025, wood);
+    const bird = new T.Group();
+    bird.position.set(x + 0.06, y + 0.03, -3.05);
+    extra.add(bird);
+    prop(bird, "ball", 0, 0, 0, 0.12, 0.2, 0.15, c);
+    prop(bird, "ball", 0, 0.12, -0.02, 0.1, 0.1, 0.1, c);
+    prop(bird, "block", -0.06, 0.115, 0.0, 0.05, 0.025, 0.03, 0xc4622c);
+    prop(bird, "block", 0.03, -0.14, 0.02, 0.04, 0.16, 0.03, dim(c, 0.6));
+    birds.push(bird);
+  }
+  b(3.75, 1.75, -3.45, 3.3, 0.06, 0.36, wood);
+  for (let i = 0; i < 11; i++) {
+    const x = 2.35 + i * 0.28;
+    b(x, 1.93, -3.45, 0.18, 0.3, 0.18, [0xc9a45a, 0x8f6b3a, 0x5f6f3c, 0xd8c79a][i % 4]);
+    b(x, 2.1, -3.45, 0.14, 0.05, 0.14, dark);
+  }
+  frame(3.75, 3.3, -3.68, 1.2, 0.8, brass, 0xb7a77c);
+  b(3.75, 3.22, -3.62, 0.46, 0.3, 0.02, 0x3a2f2c);
+  b(3.95, 3.42, -3.62, 0.24, 0.2, 0.02, 0x3a2f2c);
+  for (const e of [-1, 1]) b(3.95 + e * 0.08, 3.55, -3.62, 0.06, 0.1, 0.02, 0x3a2f2c);
+  counter(3.75, -0.95, 3.0, 0x9a6a42, 0x2f5347, brass);
+  till(2.8, -1.0);
+  // A jar of bones, and a set of scales.
+  b(3.42, 1.27, -1.0, 0.24, 0.32, 0.24, 0xd9d0b4);
+  b(3.42, 1.46, -1.0, 0.18, 0.06, 0.18, 0x8c3a2c);
+  for (let i = 0; i < 3; i++) b(3.38 + i * 0.04, 1.2 + i * 0.07, -0.87, 0.15, 0.035, 0.02, 0x8f6b3a);
+  label(["Admiral is", "NOT for sale"], 1.75, 3.35, -3.67, 1.25, 0.66, "#efe2c2", "#3a2620", 36);
+  // Admiral, returned. Grey, enormous, in charge.
+  const cat = new T.Group();
+  cat.position.set(4.45, 1.1, -0.95);
+  extra.add(cat);
+  const fur = 0x7b8088, pale = 0xa3a7ab;
+  const side = prop(cat, "ball", 0, 0.15, 0, 0.62, 0.32, 0.4, fur);
+  prop(cat, "ball", -0.27, 0.2, 0.1, 0.24, 0.22, 0.23, fur);
+  prop(cat, "ball", -0.31, 0.16, 0.2, 0.12, 0.08, 0.08, pale);
+  for (const e of [-1, 1]) prop(cat, "block", -0.27 + e * 0.07, 0.32, 0.09, 0.06, 0.09, 0.05, fur).rotation.z = -0.3 * e;
+  for (const e of [-1, 1]) prop(cat, "block", -0.27 + e * 0.055, 0.215, 0.213, 0.05, 0.014, 0.012, 0x24262a);
+  const tail = new T.Group();
+  tail.position.set(0.3, 0.05, 0.1);
+  cat.add(tail);
+  for (let i = 0; i < 5; i++) prop(tail, "ball", -i * 0.1, 0.02, 0.07 + 0.05 * sin(i * 0.8), 0.14, 0.1, 0.1, i === 4 ? pale : fur);
+  for (let i = 0; i < 3; i++) {
+    const f = prop(extra, "ball", -5.075, 1.5 + i * 0.09, -2.1, 0.02, 0.07, 0.14, [0xf08a3a, 0xf3c25a, 0xe06a4a][i]);
+    fish.push(f);
+  }
+  extra.userData.tick = (t) => {
+    side.scale.y = 0.32 + 0.014 * sin(t * 1.7);
+    tail.rotation.y = Math.max(0, sin(t * 0.8)) ** 6 * 0.5;
+    birds.forEach((g, i) => {
+      const hop = Math.max(0, sin(t * (0.9 + i * 0.23) + i * 2)) ** 14;
+      g.position.y = [2.53, 2.63][i] + hop * 0.09;
+      g.rotation.y = sin(Math.floor(t * 0.7 + i * 0.5) * 2.4) * 0.8;
+    });
+    fish.forEach((f, i) => { f.position.z = -2.1 + 0.52 * sin(t * (0.33 + i * 0.11) + i * 2.1); f.position.y = 1.4 + i * 0.12 + 0.03 * sin(t * 1.4 + i); });
+  };
+  lamp(-3.3, 3.6, -1.0, 0x2f5f52, brass);
+  lamp(0.2, 3.6, -0.7, 0x2f5f52, brass);
+  lamp(3.7, 3.75, -1.0, 0x2f5f52, brass);
+}
+// The sack in question, stood beside you while you make up your mind.
+const petShown = new T.Group();
+scene.add(petShown);
+extraGroups.push(petShown);
+petShown.visible = false;
+function showSack(id) {
+  petShown.visible = !!petSacks[id];
+  if (!petShown.visible) return;
+  petShown.clear();
+  petShown.add(sackGroup(id));
+  petShown.position.set(0.5, 0, 1.2);
+  petShown.scale.setScalar(0.8);
+  petShown.rotation.y = -0.12;
+}
+const sackGroups = {};
+function sackGroup(id) {
+  if (!sackGroups[id]) {
+    const g = (sackGroups[id] = new T.Group());
+    petSack((...a) => prop(g, "block", ...a), id, 0, 0, 0, 1.25);
+  }
+  return sackGroups[id];
+}
+// Supper, in the flat: tip it out, let it land, and watch it go down.
+const supper = new T.Group(), supperPack = new T.Group(), crumbs = [];
+scene.add(supper);
+extraGroups.push(supper);
+supper.visible = false;
+const supperAt = () => (effect === "food" && pouring && mode === "story" && story?.room === "flat" ? roomTime - (effectTime - 3.2) : 99);
+function supperStep() {
+  const t = supperAt();
+  supper.visible = t < 3.6 && !creating;
+  if (!supper.visible) return;
+  if (!crumbs.length) {
+    supper.add(supperPack);
+    for (let i = 0; i < 14; i++) crumbs.push(prop(supper, "ball", 0, 0, 0, 0.045, 0.04, 0.045, i % 3 ? 0x8a5a30 : 0xb07a42));
+    supper.userData.heap = prop(supper, "ball", 2.63, 0.17, -0.56, 0.36, 0.1, 0.3, 0x8a5a30);
+    const tin = (supper.userData.tin = new T.Group());
+    prop(tin, "limb", 0, 0.12, 0, 0.2, 0.2, 0.2, 0xb9bfc2);
+    prop(tin, "limb", 0, 0.12, 0, 0.206, 0.11, 0.206, 0x2f5c7a);
+  }
+  const pack = pouring === "kibble" ? supper.userData.tin : sackGroup(pouring);
+  if (supperPack.children[0] !== pack) {
+    supperPack.clear();
+    supperPack.add(pack);
+  }
+  // Lift, tip, shake twice, and set it down beside the bowl.
+  const lift = smooth(t / 0.3), tip = smooth((t - 0.15) / 0.35) * (1 - smooth((t - 1.35) / 0.3)), down = smooth((t - 1.4) / 0.4);
+  supperPack.scale.setScalar(pouring === "kibble" ? 1 : 0.78);
+  supperPack.position.set(2.86 + 0.14 * down, 0.05 + 0.84 * lift * (1 - down) + 0.03 * sin(t * 30) * tip, -0.5 - 0.5 * down);
+  supperPack.rotation.set(0, 0.25 * down, 2.15 * tip);
+  crumbs.forEach((m, i) => {
+    const u = (t - 0.42 - i * 0.062) / 0.3;
+    m.position.set(2.63 + 0.05 * sin(i * 5), 0.66 - 0.48 * clamp(u) ** 2, -0.54 + 0.04 * cos(i * 7));
+    m.scale.setScalar(u > 0 && u < 1 ? 0.045 : 0.0001);
+  });
+  const full = clamp((t - 0.6) / 0.9) * (1 - 0.8 * clamp((t - 1.9) / 1.6));
+  supper.userData.heap.scale.set(0.38 * Math.sqrt(full) + 0.001, 0.13 * full + 0.001, 0.31 * Math.sqrt(full) + 0.001);
+}
+// The one who pours bends to it, both hands on the bag.
+function supperPose() {
+  const t = supperAt();
+  if (t > 1.9) return;
+  const k = smooth(t / 0.3) * (1 - smooth((t - 1.5) / 0.4));
+  // Step round to the far side, so the bowl and the cat are both in view.
+  const step = 1 - Math.exp(-t * 3);
+  p.x += (3.34 - p.x) * step * 0.5;
+  p.z += (-0.5 - p.z) * step * 0.5;
+  p.dir += clamp(delta(angle(p, { x: 2.63, z: -0.56 }), p.dir), -0.3, 0.3);
+  p.model.spine.rotation.x = -0.52 * k;
+  p.model.head.rotation.x = 0.12 * k;
+  p.model.arms.forEach(([arm, fore], i) => {
+    arm.rotation.x = 1.25 * k;
+    arm.rotation.z = (i ? 1 : -1) * -0.18 * k;
+    fore.rotation.x = 0.35 * k;
+  });
+}
+// A small ink drawing for the shelf label.
+function foodIcon(id) {
+  const c = document.createElement("canvas"), g = c.getContext("2d");
+  c.width = c.height = 48;
+  c.className = "foodicon";
+  g.fillStyle = "#" + petSacks[id].c.toString(16).padStart(6, "0");
+  g.fillRect(0, 0, 48, 48);
+  g.fillStyle = "#f6e4b8";
+  if (id === "catfood") {
+    g.fillRect(12, 19, 24, 18);
+    g.beginPath();
+    for (const x of [12, 27]) { g.moveTo(x, 21); g.lineTo(x + (x < 20 ? 1 : 8), 9); g.lineTo(x + 9, 21); }
+    g.fill();
+    g.fillStyle = "#18303c";
+    for (const x of [17, 28]) g.fillRect(x, 25, 3, 5);
+    g.fillRect(22, 32, 4, 2);
+  } else {
+    g.fillRect(13, 20, 22, 8);
+    for (const x of [13, 35]) for (const y of [19, 29]) { g.beginPath(); g.arc(x, y, 5.5, 0, 7); g.fill(); }
+  }
+  return c;
+}
+// Food that suits somebody else. Old tins of pilchards suit everybody.
+const wrongFood = (o) => goods[o?.id]?.eats && story?.pet && goods[o.id].eats !== story.pet;
+
 // Stand-ins for the window: real bodies and real stock, without a face.
 function dummy(o, x, z, dir) {
   const a = { x, z, dir, speed: 0, model: person(0, false, { ...defaultLook, hair: 31, skin: 10, ...o }) };
@@ -561,6 +790,7 @@ function openStock(kind, section) {
 function closeStock() {
   Object.assign(look, trying.worn);
   trying = null;
+  showSack(null);
   $("creator").classList.remove("shop");
   $("looks").querySelector?.("header span") && ($("looks").querySelector("header span").textContent = "Who are you?");
 }
@@ -575,6 +805,8 @@ function drawStock() {
       Object.assign(look, trying.worn);
       trying.section = sec;
       trying.pick = null;
+      trying.sure = false;
+      showSack(null);
       dressFigure();
       drawLooks();
       $("lookList").scrollTop = 0;
@@ -596,10 +828,13 @@ function drawStock() {
         : `linear-gradient(${hex(hairColors[o.i][1][1])}, ${hex(hairColors[o.i][1][4])})`;
       b.append(c);
     }
+    if (petSacks[o.id]) b.append(foodIcon(o.id));
     b.append(name, tag);
     b.setAttribute("aria-pressed", trying.pick === o);
     b.onclick = () => {
       trying.pick = o;
+      trying.sure = false;
+      showSack(o.id);
       Object.assign(look, worn);
       creator.bitten = o.key === "coat";
       if (o.key) look[o.key] = o.i;
@@ -613,11 +848,12 @@ function drawStock() {
   }
   $("lookList").replaceChildren(list, till());
 }
+const section_ = () => trying.section[1];
 function till() {
   const o = trying.pick, bar = document.createElement("div"), words = document.createElement("p"), b = document.createElement("button"), s = shops[trying.kind];
   bar.className = "till";
   if (!o) {
-    words.textContent = trying.said || "Tap something to try it on. I have " + wallet.money(wallet.cash) + ".";
+    words.textContent = trying.said || (section_().some((x) => x.key) ? "Tap something to try it on. I have " : "Tap something to look closer. I have ") + wallet.money(wallet.cash) + ".";
     bar.append(words);
     return bar;
   }
@@ -629,11 +865,41 @@ function till() {
   b.textContent = kept ? "Yours" : on ? "Take off" : mine ? "Wear" : "Buy · " + wallet.money(o.price);
   b.disabled = !!kept || poor;
   b.onclick = () => buy(o);
+  if (wrongFood(o)) {
+    const mate = goods[petFoodFor()].name.toLowerCase();
+    bar.classList.add("wrong");
+    words.textContent = trying.sure
+      ? s.keeper + ": “Hang on. Isn’t " + story.name + " a " + story.pet + "? This won’t fill that bowl.” I haven’t paid yet."
+      : "Wrong animal. " + story.name + " is a " + story.pet + " and needs " + mate + ".";
+    if (trying.sure) {
+      const back = document.createElement("button");
+      b.textContent = "Buy it anyway · " + wallet.money(o.price);
+      b.className = "anyway";
+      back.textContent = "Put it back";
+      back.onclick = () => {
+        trying.pick = null;
+        trying.sure = false;
+        showSack(null);
+        drawLooks();
+      };
+      bar.append(words, b, back);
+      return bar;
+    }
+  }
   bar.append(words, b);
   return bar;
 }
 function buy(o) {
   const s = shops[trying.kind], worn = trying.worn;
+  // Nobody takes money for the wrong supper without saying so first.
+  if (wrongFood(o) && !trying.sure && wallet.cash >= o.price) {
+    trying.sure = true;
+    oops();
+    drawLooks();
+    return;
+  }
+  trying.sure = false;
+  showSack(null);
   if (o.key && worn[o.key] === o.i) worn[o.key] = 0;
   else {
     if (!o.key || !wallet.has(o.key, o.i)) {
@@ -710,10 +976,12 @@ function showDecor() {
   const home = mode === "story" && story?.room === "flat";
   if (home && !decor.plant) buildDecor();
   for (const id in decor) decor[id].visible = home && !!wallet.count(id) && !creating;
+  supperStep();
+  if (mode === "story" && story?.room === "shop") shopProps[story.shop]?.userData.tick?.(roomTime);
   if (decor.player?.visible) decor.player.userData.disc.rotation.y = roomTime * 3;
 }
 // Names over the doors.
 for (const [kind, o] of Object.entries(storefronts)) {
-  const m = sign(city, [o.name.toUpperCase()], o.x + o.s * 0.46, o.high ? 3.52 : 3.12, o.z, 3.6, 0.42, o.back, o.ink, kind === "pawn" || kind === "tailor" ? 18.5 : 26);
+  const m = sign(city, [o.tag || o.name.toUpperCase()], o.x + o.s * 0.46, o.high ? 3.52 : 3.12, o.z, 3.6, 0.42, o.back, o.ink, kind === "pawn" || kind === "tailor" ? 18.5 : 26);
   m.rotation.y = (o.s * PI) / 2;
 }

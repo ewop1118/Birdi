@@ -54,8 +54,7 @@ function running() {
 }
 function pounceRange() {
   const extra=evolution.level(0)>=2 ? 2 : 0;
-  if (predator.high) return 6+extra;
-  if (predator.snake) return (predator.coiled ? 4 : 1.65)+extra;
+  if (predator.high || predator.snake) return predator.base()+extra;
   return (running() ? S.runningPounce : S.pounce)+extra;
 }
 function choose() {
@@ -63,7 +62,7 @@ function choose() {
   for (let a of people) {
     if (a.dead || a.spared || a.safe > 0 || a === victim) continue;
     let d = dist(p, a),
-      off = Math.abs(delta(angle(p, a), p.yaw));
+      off = Math.abs(delta(angle(p, a), viewYaw()));
     if (d > S.pounce + 6 || (!predator.clinging && off > 1.06 && d > 1.15) || !predator.path(a,d))
       continue;
     if (!best || d + off * 3 < best.score)

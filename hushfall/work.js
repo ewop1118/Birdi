@@ -69,6 +69,7 @@ function openBench(o) {
 function closeBench() {
   if (!bench) return;
   bench = null;
+  coach.end();
   emptyGroup(benchGroup);
   benchGroup.visible = false;
   document.body.classList.remove("bench");
@@ -103,7 +104,7 @@ function benchPoint(e) {
   return benchHit.copy(o).addScaledVector(q, t);
 }
 function benchDown(e) {
-  if (!bench || bench.held || storyLocked()) return;
+  if (!bench || bench.held || bench.over !== undefined || storyLocked()) return;
   const q = benchPoint(e);
   let best = null,
     top = Infinity;
@@ -116,6 +117,7 @@ function benchDown(e) {
     }
   }
   if (!best) return;
+  coach.touched();
   if (best.tap) {
     best.tap();
     return;
@@ -170,7 +172,8 @@ function benchStep(dt) {
 }
 function benchCamera() {
   const sway = 0.006 * sin(roomTime * 1.1);
-  cam.fov = bench.fov;
+  // A tablet is narrower than a phone. Open the view until both ends of the counter fit.
+  cam.fov = bench.chore ? bench.fov : (Math.atan(Math.max(Math.tan((bench.fov * PI) / 360), 0.76 / cam.aspect)) * 360) / PI;
   // Step back as a door opens, so you meet a face.
   const back = clamp((bench.opening || 0) * 1.6),
     mix = (a, b) => a + (b - a) * back * back * (3 - 2 * back),
@@ -211,6 +214,7 @@ function workBar(i, done) {
   const spare = (mug) =>
     item("spare", mug ? -0.92 : -1.2, TOP + 0.02, 0.15, (q, it) => {
       it.mid = 0.1;
+      Object.assign(it, { w: 0.11, h: 0.13 });
       prop(q, "block", 0, -0.006, 0, 0.21, 0.02, 0.2, 0x3b2a25);
       const m = new T.Mesh(new T.CylinderGeometry(mug ? 0.066 : 0.062, mug ? 0.066 : 0.05, mug ? 0.14 : 0.2, 10), glassy(mug ? 0xe6d9bd : 0xbfd8dc, mug ? 0.75 : 0.4));
       m.position.y = mug ? 0.07 : 0.1;
@@ -356,6 +360,7 @@ function workBar(i, done) {
     glass.home = [0.1, TOP + 0.05];
     glass.away = true;
     glass.grab = false;
+    learnt();
     leaving = 0.85;
     nice();
   }
@@ -428,13 +433,35 @@ function workBar(i, done) {
       sound.puff(500, 0.25, 0.2);
     }
   };
-  bench.hint = () =>
-    !glass ? "Drag a " + (o.mug ? "mug" : "glass") + " onto the mat"
-    : bench.held?.it.name === "bottle" ? "Hold it over the glass to pour. Stop at the line"
-    : wet > 0.1 ? "Wipe up the spill with the cloth"
-    : !onMat() ? "Slide it to them across the counter"
-    : glass.level < 0.66 ? "Ice first, then pour to the line"
-    : "Slide it to " + locals[who(i)].name + " when it’s right";
+  const drink = drinks[o.drink].name, vessel = o.mug ? "mug" : "glass", who_ = locals[who(i)].name;
+  const spoiled = () => glass && (!!glass.mug !== !!o.mug ? "They need a " + vessel : glass.level && glass.mix !== o.drink ? "That isn’t " + drink.toLowerCase() : glass.ice > o.ice ? "Too much ice" : glass.fruit && glass.fruit !== o.fruit ? "Wrong fruit" : "");
+  bench.guide = () => {
+    const find = (name, test = () => true) => bench.items.find((q) => q.name === name && test(q)),
+      above = { x: 0, y: TOP + (glass ? glass.tall : 0.2) + 0.1, r: 0.11 }, list = bench.steps(),
+      cue = (key, say, from, to, how) => ({ key, say, from, to, do: how, done: list.filter((r) => r.done).length, total: list.length });
+    if (!glass) return cue("vessel", "Drag a " + vessel + " onto the green mat", find("spare", (q) => q.x > -1 === !!o.mug), { x: 0, y: TOP + 0.12, r: 0.17 }, "drag");
+    if (glass.away) return cue("gone", "There you go", null, null, "");
+    const wrong = spoiled();
+    if (wrong) return cue("wrong", wrong + ". Tap Start over", null, null, "");
+    const pouring = bench.held?.it.name === "bottle";
+    if (wet > 0.1 && !pouring) return cue("wipe", "Rub the spill with the cloth", find("cloth"), { x: 0, y: TOP + 0.03, r: 0.2 }, "rub");
+    if (glass.ice < o.ice) return cue("ice", "Drag ice from the bucket into the " + vessel + " · " + glass.ice + " of " + o.ice, find("bucket"), above, "drag");
+    if (glass.level < 0.66 || (pouring && glass.level < 0.8)) return cue("pour", "Hold the " + drink.toLowerCase() + (o.mug ? " pot" : " bottle") + " over the " + vessel + " to pour", find("bottle", (q) => q.k === o.drink), { x: o.mug ? 0.3 : -0.3, y: TOP + 0.52, r: 0.15 }, "hold");
+    if (pouring) return cue("pour", "That’s the line. Let go!", find("bottle", (q) => q.k === o.drink), null, "release");
+    if (o.fruit && !glass.fruit) return cue("fruit", "Drag a slice of " + o.fruit + " onto the glass", find("fruit", (q) => (q.x > 0.9) === (o.fruit === "lemon")), above, "drag");
+    return cue("serve", "Slide the " + vessel + " up the counter to " + who_, glass, { x: 0, y: TOP + 0.52, r: 0.17 }, "drag");
+  };
+  bench.steps = () => {
+    const ok = !!glass && !!glass.mug === !!o.mug;
+    return [
+      { text: "Get a " + vessel, done: ok },
+      ...(o.ice ? [{ text: "Add " + o.ice + " ice", done: ok && glass.ice === o.ice }] : []),
+      { text: "Pour " + drink.toLowerCase(), done: ok && glass.level >= 0.66 && glass.mix === o.drink },
+      ...(o.fruit ? [{ text: "Add " + o.fruit, done: ok && glass.fruit === o.fruit }] : []),
+      { text: "Give it to " + who_, done: ok && !!glass.away },
+    ];
+  };
+  const learnt = coach.order("bar", drink + " for " + who_);
   remarks(i, o.ask, 6);
 }
 
@@ -507,6 +534,7 @@ function workButcher(i, done) {
   blade = item("blade", -0.92, TOP + 0.16, 0.24, (q, it) => {
     it.back = true;
     it.mid = 0.06;
+    Object.assign(it, { w: 0.13, h: 0.13 });
     prop(q, "block", 0, 0, 0.02, 0.02, 0.15, 0.27, 0xb9c1c3);
     prop(q, "block", 0, -0.075, 0.02, 0.012, 0.02, 0.27, 0xe9eeee);
     prop(q, "block", 0, 0.045, 0.2, 0.035, 0.05, 0.16, 0x4a2c22);
@@ -564,6 +592,7 @@ function workButcher(i, done) {
     } else if (it.name === "parcel" && it.y > TOP + 0.32) {
       it.grab = false;
       it.away = true;
+      learnt();
       leaving = 0.8;
       nice();
     } else if (it.name === "parcel") it.back = true;
@@ -630,11 +659,26 @@ function workButcher(i, done) {
   bench.again = () => {
     if (folds < 0) lay();
   };
-  bench.hint = () =>
-    parcel ? "Hand " + locals[who(i)].name + " the parcel"
-    : folds >= 0 ? "Tap the paper to fold each side"
-    : bench.items.some((q) => q.name === "piece" && q.good && !q.packed) ? "Drag the cut onto the paper · " + packed + " / " + o.n
-    : (sharp ? "Sharp blade · Cut at mark · " : "Bring the cleaver down on the mark · ") + packed + " / " + o.n;
+  const who_ = locals[who(i)].name;
+  bench.guide = () => {
+    const cue = (key, say, from, to, how) => ({ key, say, from, to, do: how, done: packed + Math.max(0, folds) + (parcel?.away ? 1 : 0), total: o.n + 3 });
+    if (parcel?.away) return cue("gone", "There you go", null, null, "");
+    if (parcel) return cue("hand", "Slide the parcel up the counter to " + who_, parcel, { x: 0.94, y: TOP + 0.46, r: 0.2 }, "drag");
+    if (folds >= 0) return cue("fold", folds ? "And tap again to fold the other side" : "Tap the paper to fold it over", { x: 0.94, y: TOP + 0.05, r: 0.26 }, null, "tap");
+    const piece = bench.items.find((q) => q.name === "piece" && q.good && !q.packed);
+    if (piece) return cue("pack", "Drag the cut onto the paper", piece, { x: 0.94, y: TOP + 0.07, r: 0.25 }, "drag");
+    return cue("chop", blade.armed || bench.held?.it === blade ? "Line it up with the white mark, then pull straight down" : (sharp ? "Sharp blade! " : "") + "Lift the cleaver over the white mark and chop", blade, { x: main.b - o.size, y: Y + 0.07, r: 0.1 }, "chop");
+  };
+  bench.steps = () => {
+    const cuts = packed + bench.items.filter((q) => q.name === "piece" && q.good && !q.packed).length, folded = folds >= 0;
+    return [
+      { text: "Cut " + o.n + " on the mark · " + Math.min(o.n, folded ? o.n : cuts) + " / " + o.n, done: folded || cuts >= o.n },
+      { text: "Put them on the paper", done: folded },
+      { text: "Fold the paper", done: !!parcel },
+      { text: "Hand it to " + who_, done: !!parcel?.away },
+    ];
+  };
+  const learnt = coach.order("butcher", o.name + " for " + who_);
   bench.debug = { get next() { return main.b - o.size; }, Y };
   remarks(i, o.ask, 6);
 }
@@ -663,7 +707,7 @@ function setupShift(resume) {
   if (jobIndex() === 1) return startCab();
   Object.assign(p, { x: 22, z: -2, yaw: -PI / 2, dir: -PI / 2 });
   if (jobIndex() === 4) lightTorch();
-  const left=story.served.filter(v=>!v).length;
+  const left=4-story.served.filter(Boolean).length;
   say((jobIndex() === 2 ? "Letters left · " : "Doors left · ")+left, 4);
 }
 function shiftGoals() {
@@ -765,6 +809,7 @@ function workMail(i, done) {
       it.k = k;
       it.back = true;
       it.tilt = (1 - n) * 0.09;
+      Object.assign(it, { w: 0.25, h: 0.17 });
       it.home = [(n - 1) * 0.47, 0.94];
       prop(q, "block", 0, 0, -0.008, 0.43, 0.27, 0.01, 0xcfc3a4);
       sign(q, [locals[who(k)].name, "No. " + doorsteps[k].no], -0.02, -0.01, 0, 0.42, 0.26, ["#eadfc4", "#dfe2dc", "#eccfa6", "#e6d6d0"][k], "#2b2320", 58);
@@ -783,6 +828,7 @@ function workMail(i, done) {
     it.grab = false;
     it.rest = 0;
     posted = { it, t: 0 };
+    learnt();
     sound.puff(1900, 0.13, 0.2);
   };
   bench.step = (dt) => {
@@ -802,7 +848,14 @@ function workMail(i, done) {
       openUp(i, done);
     }
   };
-  bench.hint = () => (bench.opening ? "Someone’s coming" : "Post the letter for number " + doorsteps[i].no);
+  bench.guide = () => {
+    const open = bench.opening || posted, it = open ? null : bench.items.find((q) => q.k === i), no = doorsteps[i].no;
+    return open
+      ? { key: "wait", say: "Someone’s coming", done: 1, total: 1 }
+      : { key: "post", say: "Drag the letter marked No. " + no + " into the brass slot", rule: "Post the letter for number " + no, from: it, to: { x: 0, y: 1.24, w: 0.24, h: 0.1, r: 0.21 }, do: "drag", done: 0, total: 1 };
+  };
+  bench.steps = () => [{ text: "Post the letter for No. " + doorsteps[i].no, done: !!(bench.opening || posted) }, { text: "Meet " + locals[who(i)].name, done: false }];
+  const learnt = coach.order("mail", "No. " + doorsteps[i].no + " " + doorsteps[i].street);
 }
 // Night guard: try the handle, then lock up with the right key.
 function workLock(i, done) {
@@ -827,6 +880,7 @@ function workLock(i, done) {
     wait = 0;
   const handle = item("handle", 0.32, 1.16, 0.17, () => {});
   handle.back = true;
+  Object.assign(handle, { w: 0.16, h: 0.08 });
   sign(benchGroup, ["Lock " + (right + 1)], 0.43, 1.33, 0.1, 0.17, 0.07, "#c9a55c", "#231a12", 78);
   kinds.forEach(([shape_, c], n) =>
     item("key", 0.62 + (n % 2) * 0.13, 0.86 + n * 0.17, 0.1, (q, it) => {
@@ -878,6 +932,7 @@ function workLock(i, done) {
       inLock.tilt = -PI / 2 - turned * 1.5;
       if (turned > 0.92) {
         locked = true;
+        learnt();
         wait = 0.7;
         sound.tone(420, 180, 0.06, 0.24, 0, "square");
         sound.puff(480, 0.08, 0.3);
@@ -886,11 +941,20 @@ function workLock(i, done) {
     }
     if (locked && (wait -= dt) <= 0 && !bench.opening) openUp(i, done);
   };
-  bench.hint = () =>
-    bench.opening ? "Someone’s behind it"
-    : tries < 2 ? "Pull the handle down to test it"
-    : inLock ? "Drag down to turn the key"
-    : "Put key " + (right + 1) + " in the lock";
+  bench.guide = () => {
+    const cue = (key, say, from, to, how, rule) => ({ key, say, from, to, do: how, rule, done: Math.min(2, tries) + (inLock ? 1 : 0) + (locked ? 1 : 0), total: 4 });
+    if (bench.opening || locked) return cue("wait", "Someone’s behind it", null, null, "");
+    if (tries < 2) return cue("test", tries ? "Once more. Pull the handle down" : "Pull the door handle down to test it", handle, { x: 0.32, y: 0.95, w: 0.14, h: 0.07, r: 0.12 }, "drag");
+    if (inLock) return cue("turn", "Drag the key down to turn it", { x: 0.43, y: 0.95, r: 0.13 }, { x: 0.43, y: 0.77, r: 0.09 }, "drag");
+    return cue("key", "Drag key " + (right + 1) + " into the lock", bench.items.find((q) => q.n === right), { x: 0.43, y: 0.95, r: 0.12 }, "drag", "The tag on the door says which key to use");
+  };
+  bench.steps = () => [
+    { text: "Test the handle twice", done: tries >= 2 },
+    { text: "Use key " + (right + 1), done: !!inLock },
+    { text: "Turn the key", done: locked },
+    { text: "Meet " + locals[who(i)].name, done: false },
+  ];
+  const learnt = coach.order("lock", "No. " + doorsteps[i].no + " " + doorsteps[i].street);
 }
 let torch = null;
 function lightTorch() {

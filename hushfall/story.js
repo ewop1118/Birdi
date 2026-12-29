@@ -400,6 +400,8 @@ function namePet(kind) {
   input.setAttribute("aria-label", "Pet name");
   $("extra").append(input);
 }
+// Beside the bowl, out of the way of whoever is pouring.
+const bowlSide = { x: 1.94, z: -0.56 };
 function petTick(dt) {
   if (story.ch === 3) return;
   if (story.ch === 3.5) return firstHunger.petStep(dt);
@@ -408,7 +410,7 @@ function petTick(dt) {
   let bowl = effect === "food" && roomTime < effectTime;
   const side = p.x > 3 ? -1 : 1;
   let goal = bowl
-    ? { x: 2.6, z: -0.1 }
+    ? bowlSide
     : { x: p.x + 0.79 * side, z: p.z + 0.11 };
   let d = dist(v, goal),
     f = angle(v, goal);
@@ -420,7 +422,7 @@ function petTick(dt) {
     v.x += sin(f) * step;
     v.z -= cos(f) * step;
   }
-  pet.root.rotation.y = step > 0.001 ? -f : -angle(v, p);
+  pet.root.rotation.y = step > 0.001 ? -f : -angle(v, bowl ? { x: 2.63, z: -0.56 } : p);
   pet.tail.rotation.z = sin(roomTime * 10) * 0.67;
   if (story.ch === 2 && story.phase !== "wake" && roomTime > 1.4 && !bowl && effect !== "pet") {
     pet.root.rotation.y = 0;
@@ -629,7 +631,7 @@ function markerUI() {
   // The wardrobe only takes the button when nothing in the story is in reach.
   const near = (a, b) => dist(p, a) - dist(p, b),
     main = list.filter((o) => !o.extra).sort(near)[0],
-    aside = list.find((o) => o.extra && dist(p, o) <= o.r);
+    aside = list.filter((o) => o.extra && dist(p, o) <= o.r).sort(near)[0];
   current = aside && !(main && dist(p, main) <= main.r) ? aside : main;
   const btn = $("action");
   hide(btn, bench ? !bench.again : !current && !cab);
@@ -662,11 +664,19 @@ function markerUI() {
     // Leave the corner map its corner.
     const low = (100 * (barBottom + 46 + asideRoom)) / innerHeight,
       map = $("minimap").hidden ? null : $("minimap").getBoundingClientRect();
-    if (map && y * innerHeight < (map.bottom + 24) * 100)
+    if (map && y * innerHeight < (map.bottom + 48) * 100)
       x = Math.max(x, (100 * (map.right + el.offsetWidth / 2 + 8)) / innerWidth);
+    // And the shift list its side.
+    const side = coach.corner, half = el.offsetWidth / 2 + 8;
+    if (side && y * innerHeight < (side.bottom + 48) * 100) {
+      if (side.left < innerWidth / 3) x = Math.max(x, (100 * (side.right + half)) / innerWidth);
+      else x = Math.min(x, (100 * (side.left - half)) / innerWidth);
+    }
     const pad = o.duty ? Math.max(9, 50 * (el.offsetWidth + 28) / innerWidth) : 9;
     x = clamp(x, pad, 100 - pad);
     y = clamp(y, low, 65);
+    // Nor should a name sit on the purse.
+    if ((x * innerWidth) / 100 + half > innerWidth - 118 && !purse.hidden) y = Math.max(y, (100 * (barBottom + 104)) / innerHeight);
     // Two names in the same place stack instead of covering each other.
     const w = (100 * (el.offsetWidth || 70)) / innerWidth + 0.6, h = (100 * (el.offsetHeight || 40)) / innerHeight + 1;
     for (let k = 0; k < 4; k++) {
@@ -803,6 +813,7 @@ function storyFrame(dt) {
       p.model.spine.rotation.x = -0.96;
       p.model.arms[1][0].rotation.x = 0.92 + 0.13 * sin(roomTime * 12);
     }
+    if (story.room === "flat" && effect === "food" && pouring) supperPose();
     if (bench) benchCamera();
     else {
     cam.fov = 51;
@@ -824,7 +835,7 @@ function storyFrame(dt) {
   show(
     $("time"),
     "text",
-    bench?.chore ? Math.ceil(40 - bench.t) + "s" : story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shop" ? storefronts[story.shop].short : story.room === "shift" ? jobs[jobIndex()].name : "",
+    bench?.chore ? (bench.first ? "No rush" : Math.ceil(chores.LIMIT - bench.clock) + "s") : story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shop" ? storefronts[story.shop].short : story.room === "shift" ? jobs[jobIndex()].name : "",
   );
   show($("goal"), "text", daily.on() ? { town: "Evening", bar: "On shift", shift: "On shift", walk: "Late", flat: story.phase === "wake" ? "Afternoon" : "Late", shop: "Evening" }[story.room] || "" : "");
   speech = speech.filter((s) => {
@@ -834,6 +845,7 @@ function storyFrame(dt) {
   });
   speechUI();
   markerUI();
+  coach.draw(animDt);
   purseUI();
   atlas.ui();
   showDecor();

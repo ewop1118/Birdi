@@ -73,10 +73,13 @@ const huntStart = (() => {
   };
   // Any quiet, dark piece of pavement will do, facing whichever way is open.
   function pick(avoid, gap) {
+    // Nobody may already be looking this way when the night begins.
+    const watched = o => people.some(a => dist(a,o) < S.vision &&
+      cos(a.dir-(a.look||0)-angle(a,o)) > .37 && clear(a,o,.02,1.3));
     for (const o of mix(pavements())) {
       const {x,z} = o;
       if (o.links.length < 3 || blocked(x,z,.55) || avoid.some(v => dist(v,o) < 14)) continue;
-      if (people.some(a => dist(a,o) < gap) || lightAt(o) >= .30 || cityWatch.exposedStart(o)) continue;
+      if (people.some(a => dist(a,o) < gap) || (gap > 6 && watched(o)) || lightAt(o) >= .30 || cityWatch.exposedStart(o)) continue;
       for (const turn of mix([0,1,2,3,4,5,6,7])) {
         const yaw = turn*PI/4;
         // Leave five metres to walk and space behind for either camera width.
@@ -89,7 +92,7 @@ const huntStart = (() => {
   }
   // Stay clear of the last few starts, and only forget them if nowhere is left.
   function fresh() {
-    for (const gap of [12,8]) for (let k=0; k<=recent.length; k++) {
+    for (const gap of [12,8,6]) for (let k=0; k<=recent.length; k++) {
       const o = pick(recent.slice(k), gap);
       if (o) return o;
     }
