@@ -2,7 +2,7 @@
 // it, in a memory (witness.js). Blood from completed hunts pays for practice.
 const evolution = (() => {
   const paths = [
-    ["Body",["Claws",40,"Start with one extra grip."],["Bound",65,"Two more metres of reach."],["Wall climb",90,"Cling to tall masonry in Jaguar."],["Wings",135,"Glide to another roof."]],
+    ["Body",["Claws",40,"Start with one extra grip."],["Bound",65,"Two more metres of reach."],["Wall climb",90,"Mastery increases climbing speed and endurance."],["Wings",135,"Glide to another roof."]],
     ["Shadow",["Slip",45,"Dash ahead from shadow."],["Bats",80,"Break pursuit as a swarm for four seconds."],["Blackout",110,"Extinguish the nearest lamp for this night."]],
     ["Mind",["Pulse",40,"Trace hearts through walls for twelve seconds."],["Calm",65,"Soothe a frightened person nearby."],["Forget",100,"Erase a nearby witness’s memory."]]
   ];
@@ -23,7 +23,7 @@ const evolution = (() => {
   const practice = {
     Snake:[50,"Coils in half the time."], Jaguar:[50,"Lands without a sound."],
     Claws:[40,"Start with another half grip."], Bound:[65,"Costs 2 hunger instead of 4."],
-    "Wall climb":[90,"Costs 3 hunger instead of 5."], Wings:[135], Slip:[45], Bats:[80], Blackout:[110], Pulse:[40], Calm:[65], Forget:[100]
+    "Wall climb":[90,"Move quietly on walls."], Endurance:[55,"60% longer climbs."], "Quiet hands":[65,"Silence climbing steps."], Wings:[135], Slip:[45], Bats:[80], Blackout:[110], Pulse:[40], Calm:[65], Forget:[100]
   };
   const place = name => {
     for (let i=0;i<paths.length;i++) for (let j=1;j<paths[i].length;j++) if (paths[i][j][0]===name) return [i,j];
@@ -44,13 +44,14 @@ const evolution = (() => {
     }
     keepTown();
   }
-  const practised = name => !!saveData.evolution?.practice?.[name];
+  const practised = name => (name==="Quiet hands" && !!saveData.evolution?.practice?.["Wall climb"]) || !!saveData.evolution?.practice?.[name];
   const cost = name => practised(name) ? Math.ceil(costs[name]*.65) : costs[name];
   function screen() {
     const b = bank(), n = echoes.count, all = echoes.total;
     panel("Home · "+b.blood+" blood", !knows("Pulse") && !b.levels.some(Boolean)
-      ? "I’m strong and I’m hungry, and I don’t know how to do anything else. Somebody must have shown them, once.\nMemories "+n+" / "+all
+      ? "My fingers hold on to brick. The rest I’ll have to learn.\nMemories "+n+" / "+all
       : "What I’ve watched them do, I can do. Doing it well takes blood.\nMemories "+n+" / "+all, [
+      ...(b.basicClimb?[["Climbing",climbing]]:[]),
       ["Quick powers",()=>configure()],
       ["Movement",()=>branch(-1)],
       ...paths.map(([name],i)=>[name,()=>branch(i)]),
@@ -58,20 +59,31 @@ const evolution = (() => {
       ["Back",()=>{}]
     ],true);
   }
+  function climbing(){
+    const b=bank(),opts=[],lines=[];
+    for(const n of ["Endurance","Quiet hands"]){
+      const [price,description]=practice[n];
+      lines.push(n+" · "+description+(practised(n)?" ✓":" · "+price+" blood"));
+      if(!practised(n) && b.blood>=price)opts.push([n,()=>{
+        b.blood-=price;(b.practice??={})[n]=1;keepTown();climbing();
+      }]);
+    }
+    panel("Climbing · "+b.blood+" blood",lines.join("\n"),[...opts,["Back",screen]],true);
+  }
   function branch(i) {
     const b = bank(), names = i<0 ? ["Snake","Jaguar"] : paths[i].slice(1).map(a=>a[0]);
     const words = {Snake:"Silent along walls. Coils in shadow.",Jaguar:"Up crates and brass ladders. Drops on people."};
     const buttons = [], lines = names.map(name=>{
       if (!knows(name)) return "Unseen · nobody’s shown me this yet";
       const [price,gain] = practice[name], did = practised(name);
-      if (!did && price<=b.blood) buttons.push(["Practise "+name+" · "+price,()=>{
+      if (name!=="Wall climb" && !did && price<=b.blood) buttons.push(["Practise "+name+" · "+price,()=>{
         b.blood -= price;
         (b.practice ??= {})[name] = 1;
         keepTown();
         branch(i);
       }]);
       return (did?"✓ ":"")+name+" · "+(i<0?words[name]:paths[i][names.indexOf(name)+1][2])
-        +(did?"":" Practise for "+price+": "+(gain||"costs "+Math.ceil(costs[name]*.65)+" hunger instead of "+costs[name]+".").toLowerCase());
+        +(did || name==="Wall climb"?"":" Practise for "+price+": "+(gain||"costs "+Math.ceil(costs[name]*.65)+" hunger instead of "+costs[name]+".").toLowerCase());
     });
     panel((i<0?"Movement":paths[i][0])+" · "+b.blood+" blood",lines.join("\n"),[...buttons,["Back",screen]],true);
   }
@@ -179,6 +191,11 @@ const evolution = (() => {
     }
   }
   function blackout(probe=false) {
+    if(refuge.inside){
+      if(!refuge.bright)return false;
+      if(!probe)refuge.switchLamp();
+      return true;
+    }
     let lamp,d=9;
     for (const l of lamps) {
       const r=hypot(p.x-l.x,p.z-l.y);
@@ -327,7 +344,7 @@ const evolution = (() => {
   buttons.forEach((el,i)=>el.onclick=()=>quick(i));
   document.getElementById("loadout").onclick=()=>configure(()=>{});
   document.getElementById("evolve").onclick=screen;
-  return {reward,screen,reset,update,quick,drawQuick,configure,level,bank,knows,learn,practised,grow,spread,fly,
+  return {isSwarm:g=>g===swarm,reward,screen,reset,update,quick,drawQuick,configure,level,bank,knows,learn,practised,grow,spread,fly,
     get denial(){return denial},
     get bats(){return mode==="play" && elapsed<until},
     get pulse(){return elapsed<vision}

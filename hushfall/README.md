@@ -37,7 +37,19 @@ Release at the pale mark for 26 blood and a living witness. Releasing earlier gi
 
 Crouch to lower the camera and hear the footsteps and breathing of the person ahead. Stop when you see “Uneasy” to avoid drawing attention. Slip into a bush, doorway or dark corner, or crouch beside the middle of a parked car to slide under it. Watch for Hidden, Noticed or Seen above the edge of the screen. Someone who watched you hide or comes very close can still spot you. Pounce straight out of cover.
 
-Creep behind a walker for at least 1.5 seconds without being seen. Stay close until the window lights up, then tap Enter or press E by the door within nine seconds. Inside, H hides behind the chair, E leaves and F feeds. Footsteps mean company. Noise or staying over 21 seconds gives you away. Feeding or being discovered adds 25 suspicion. The hunt clock keeps running.
+### Walls and windows
+
+From your first Chapter IV hunt, approach tall masonry in your upright form and tap Climb (F). Move up, down or sideways with the stick or WASD. Release the stick to cling. Push up onto a fire escape or over a roof edge. Tap Drop (F) to come down or use Pounce on someone below. Watchers usually look along the street, but light, noise and an active chase can give you away.
+
+Climbing consumes stamina. Moving drains it faster than staying still. At 20% you get a warning. At zero you slide down loudly. Rest on the ground or feed to recover. Evolution → Climbing offers Endurance for 55 blood and Quiet hands for 65. The 1898 memory increases speed and endurance. Earlier owners keep mastery, and previous Wall climb practice counts as Quiet hands.
+
+### Houses
+
+Try any residential door in an open district with Enter (E). Shops stay closed. Following someone improves the chance of finding an unlocked door. The first lock result lasts the night, and picked doors stay open. There is no entry deadline. On a marked window, climb to the sill and tap Window (E). This quiet route costs 16% of a full stamina bar.
+
+For a locked door, slide the needle into gold with a finger or A/D. Hold Turn or Space until the pin clicks. Release and repeat for each of the two to four pins. Cancel or E backs away. Mistakes stir residents and can bring a watcher. The clock continues.
+
+Inside, use normal movement, camera, powers and feeding controls. Listen for movement and avoid the pale board across the sitting room. Crouch behind the settee or in a dark corner. Tap the lamp control (E) nearby. A scream can bring a watcher to the door. Leave by the front door or a marked window with E or the matching button. There is no indoor timer. Residents, lamps, locks and bodies are remembered during the hunt. Bodies can be discovered after you leave. Reloading uses the last outdoor checkpoint.
 
 Tap Drag near a body. Walk where you like and the body trails behind you. A marker shows the nearest hiding place: crates, dumpsters, car trunks, sewers, cellars, skips and trash piles. Tap Hide when you reach one, or Drop to let go. Crates, trunks and trash piles hold one body, dumpsters and cellars two, sewers and skips three. Dragging after a messy attack leaves additional evidence. Blood remains. Reduced blood shrinks the visuals and leaves detection unchanged. An incident adds at most 25 suspicion, including its screams, witnesses and evidence. Stay quiet and hidden to lose suspicion. At 60, the hunter arrives. An amber glow and a double warning sound signal the approaching beam. His flashlight marks the area he can see. Capture takes about four seconds up close and longer at a distance. Let go of Feed to move immediately. Escape his beam before the capture meter fills and hide while he searches your last known location. After collecting 150 blood, follow the arrow around buildings to the marked door. Reaching it ends the night. Each new feed started after reaching 150 awards 10 bonus points per blood. It alerts the hunter to your location and can add up to 20 suspicion within the incident cap. The rank rewards quiet play and mercy. Starvation, sunrise or capture ends the run.
 
@@ -45,7 +57,7 @@ On desktop use WASD, Shift to run, C to creep, mouse drag to look, Space for the
 
 ### Learning the powers
 
-The hunts begin with nothing but a pounce. Every other ability is learned by watching one of Sabine’s people use it in a memory, and once in each memory you do it yourself. The main route takes about 50 nights including the six prologue evenings and four hunger nights. Investigate objects after work, earn a descendant’s trust or taste their blood to reach the next memory. Miss a lead and a second clue follows. Each later memory breaks between lessons. Try your new ability in a hunt or rehearse it before returning. Vigils, missed clues and postponed lessons can extend the route. You can leave one in your coat for another night.
+The hunts begin with Pounce and basic wall climbing. Every other ability is learned by watching one of Sabine’s people use it in a memory, and once in each memory you do it yourself. The main route takes about 50 nights including the six prologue evenings and four hunger nights. Investigate objects after work, earn a descendant’s trust or taste their blood to reach the next memory. Miss a lead and a second clue follows. Each later memory breaks between lessons. Try your new ability in a hunt or rehearse it before returning. Vigils, missed clues and postponed lessons can extend the route. You can leave one in your coat for another night.
 
 | Memory | Whose night | What it teaches |
 |---|---|---|
@@ -54,11 +66,11 @@ The hunts begin with nothing but a pounce. Every other ability is learned by wat
 | 1876 | Ada Marlow, seamstress | Jaguar, Claws |
 | 1888 | Mateo Reyes, stagehand | Slip, Bound, Bats |
 | 1893 | Sister Okoye, night nurse | Calm, Forget |
-| 1898 | Emil Lind, clockmaker | Blackout, Wall climb, Wings |
+| 1898 | Emil Lind, clockmaker | Blackout, Wall climb mastery, Wings |
 
 Snake (Q) slips silently along walls and through smaller gaps. Stand still in shadow until Coiled appears, then strike within four metres. An uncoiled strike is risky and needs 1.65 metres. Jaguar climbs crates and brass ladders (Climb, F). Walk along the roof, face the street and drop on a target within six metres. Down (F) returns to the spot you climbed from.
 
-Claws give one extra grip, or one and a half after practice (+2 hunger on a grip). Bound adds two metres of reach (+4 when needed). Wall climb works on any tall masonry (+5). Choose Quick powers from Evolution at home or while paused. Learned powers fill unused slots. Tap a button or press 1, 2 or 3 to use it immediately. The number is hunger cost. Tap a dim button for the reason it is unavailable. The cathedral supplies Pulse for the tomb and prioritizes learned Wings on roofs.
+Claws give one extra grip, or one and a half after practice (+2 hunger on a grip). Bound adds two metres of reach (+4 when needed). Wall climbing never costs hunger. Choose Quick powers from Evolution at home or while paused. Learned powers fill unused slots. Tap a button or press 1, 2 or 3 to use it immediately. The number is hunger cost. Tap a dim button for the reason it is unavailable. The cathedral supplies Pulse for the tomb and prioritizes learned Wings on roofs.
 
 Before practice, Pulse costs 3, Slip and Calm cost 4, Blackout costs 5, Wings costs 6, Forget costs 8 and Bats costs 10. Slip dashes out of darkness, Bats is four seconds nobody can see, Blackout puts a lamp out until dawn, Pulse shows hearts through walls for twelve seconds, Calm settles a frightened person, Forget removes a witness’s memory, and Wings glide to another roof while perched.
 
@@ -120,6 +132,8 @@ Three.js r160 (0.160.1) is included as three.min.js with its MIT license in LICE
 ## Night streets and wardrobe
 
 A cart on Third Street and a guitarist and arguing neighbors near the flat are in after-hours.js. The guitarist plays a short original phrase on the existing synthesizer. The creator adds a Fulani crown, cuffed coil hawk, varsity jacket and double-breasted pea coat. New choices are appended to preserve existing appearance indices.
+
+refuge.js keeps a record per address and builds only the active home. The indoor scene borrows the existing character batches, controls and feeding logic. predator.js handles stamina and wall movement. The basic unlock lives in evolution.basicClimb separately from Body levels.
 
 ## Verification
 

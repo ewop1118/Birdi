@@ -2,6 +2,7 @@ const angle = (a, b) => atan2(b.x - a.x, a.z - b.z),
   delta = (a, b) => atan2(sin(a - b), cos(a - b));
 // light.js holds what every lamp and window reaches. Nothing here guesses.
 function lightAt(a) {
+  if(typeof refuge!=="undefined" && refuge.inside)return refuge.light(a);
   const v = city.visible ? lightField.at(a) : spill(a);
   // Passing headlights find you wherever you are.
   return typeof headlight === "function" ? Math.max(v, headlight(a)) : v;
@@ -24,7 +25,7 @@ function sense(a) {
     (1 - 0.41 * p.low) *
     (1 + 0.075 * p.speed) *
     fog;
-  if (mode === "play" && predator.high) sight *= .28;
+  if (mode === "play" && predator.high) sight *= predator.looksUp(a) ? .76 : .09;
   let seen =
     d < sight &&
     facing > (a.phone ? 0.73 : 0.37) &&
@@ -38,6 +39,7 @@ function sense(a) {
     else if (predator.loud) sound = Math.max(sound, 9);
   }
   if (mode==="play" && inCoverFrom(a,d)) {seen=false;sound*=.1;}
+  if (refuge.inside && a.task==="sleep")seen=false;
   if (evolution.bats) {seen=false;sound=0;}
   if (!clear(a, p)) sound *= 0.36;
   return {
@@ -62,7 +64,7 @@ function choose() {
     if (a.dead || a.spared || a.safe > 0 || a === victim) continue;
     let d = dist(p, a),
       off = Math.abs(delta(angle(p, a), p.yaw));
-    if (d > S.pounce + 6 || (off > 1.06 && d > 1.15) || !predator.path(a,d))
+    if (d > S.pounce + 6 || (!predator.clinging && off > 1.06 && d > 1.15) || !predator.path(a,d))
       continue;
     if (!best || d + off * 3 < best.score)
       best = {

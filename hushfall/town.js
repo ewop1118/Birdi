@@ -410,7 +410,7 @@ function dogTick(dt) {
 function speechUI() {
   for (const s of speech) {
     const v = new T.Vector3(s.a.x, s.a.model ? 2.78 * s.a.model.body.scale.y : 1.35, s.a.z).project(cam),
-      on = v.z < 1 && v.z > 0 && Math.abs(v.x) < 0.96 && clear(p, s.a, 0.01, 1.7);
+      on = !refuge.inside && v.z < 1 && v.z > 0 && Math.abs(v.x) < 0.96 && clear(p, s.a, 0.01, 1.7);
     hide(s.el, !on);
     if (!on) continue;
     show(s.el, "left", clamp((v.x + 1) * 50, 13, 87).toFixed(1) + "%");
@@ -427,8 +427,8 @@ function lastThought(a) {
 // The morning after. Only a night you walk away from counts.
 function morning(reason) {
   const t = town(),
-    dead = people.filter((a) => a.dead && a.who).map((a) => a.who.name),
-    let_ = people.filter((a) => a.spared && a.who).map((a) => a.who.name);
+    dead = people.concat(refuge.results).filter((a) => a.dead && a.who).map((a) => a.who.name),
+    let_ = people.concat(refuge.results).filter((a) => a.spared && a.who).map((a) => a.who.name);
   if (reason === "Home") {
     for (const n of dead) if (!t.missing.includes(n)) t.missing.push(n);
     for (const n of let_) if (!people.some(a => a.forgot && a.who?.name === n) && !t.spared.includes(n)) t.spared.push(n);

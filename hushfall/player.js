@@ -79,7 +79,7 @@ function player(dt) {
       predator.travel(sin(dir)*s*dt,-cos(dir)*s*dt);
       p.speed = hypot(p.x-ox,p.z-oz) / dt;
       p.dir += clamp(delta(dir, p.dir), -dt * 7.8, dt * 7.8);
-      p.wet = !predator.high && puddles.some((v) => dist(p, v) < 1.42);
+      p.wet = !refuge.inside && !predator.high && puddles.some((v) => dist(p, v) < 1.42);
       stepClock -= p.speed * dt;
       if (stepClock < 0) {
         stepClock = 1.45;
@@ -88,9 +88,9 @@ function player(dt) {
     } else p.dir += clamp(delta(p.yaw, p.dir), -dt * 5, dt * 5);
   }
   if (!predator.high && !victim && !leap) giveRoom(people);
-  if (!predator.high && !victim && !leap && !dragging) giveRoom(strollers);
+  if (!predator.high && !victim && !leap && !dragging && !refuge.inside) giveRoom(strollers);
   p.lit = lightAt(p);
-  p.cover = findCover();
+  p.cover = refuge.inside ? refuge.cover() : findCover();
   const car = p.cover?.kind==="trunk";
   if (car) p.sill = p.cover.x;
   p.slide = victim || leap || dragging ? 0 : clamp(p.slide+(car?1:-1)*dt*5);
@@ -291,9 +291,9 @@ function camera() {
   height += predator.height;
   cam.position.set(x - sin(yaw) * radius, height, z + cos(yaw) * radius);
   cam.rotation.order = "YXZ";
-  const pitch = clamp(p.pitch, -0.12, 0.4) * (1 - b) + 0.175 * b;
+  const pitch = (predator.clinging ? clamp(p.pitch+.28,.1,.87) : clamp(p.pitch, -0.12, 0.4)) * (1 - b) + 0.175 * b;
   cam.rotation.set(
-    -pitch - .103*predator.height + .086*hit*cos((elapsed-p.impact)*45),
+    -pitch - Math.min(.53,.103*predator.height) + .086*hit*cos((elapsed-p.impact)*45),
     -yaw - (shoulder - 0.1) * (1 - b) + 0.014 * hit * sin(72 * elapsed),
     0,
   );
@@ -310,14 +310,14 @@ function camera() {
   }
   cam.fov = 59 + 7 * p.air + 4*hit;
   cam.updateProjectionMatrix();
-  constrainCamera(dt,city.visible ? townGrid : cathedral.active ? hallGrid : null,city.visible || cathedral.active);
+  constrainCamera(dt,city.visible ? townGrid : cathedral.active ? hallGrid : null,city.visible || cathedral.active || refuge.inside);
   if(cathedral.active)nave.view();
   street.uniforms.focus.value.set(p.x,p.z,dist(cam.position,p),1);
 }
 function press() {
   if (evolution.bats || mode !== "play" || leap || dragging || predator.moving) return;
   if(cathedral.active)return cathedral.act();
-  if(refuge.enter())return;
+  if(refuge.lock)return;
   if (victim) {
     if (!feeding && progress === 0 && blood >= S.goal) bonusDanger(victim);
     feeding = true;
@@ -353,6 +353,7 @@ function press() {
   } else p.crouch = !p.crouch;
 }
 function nearestBody() {
+  if(refuge.inside)return null;
   if (!predator.canGrab) return;
   return people
     .filter((a) => a.dead && !a.hidden && dist(a, p) < 2.7 && clear(p, a, 0.02))

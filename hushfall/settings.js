@@ -135,7 +135,7 @@ const huntStart = (() => {
     const start = saveData.huntStart;
     if (chapterReplay || saveData.ch !== 4 || cathedral.active || !start ||
         start.night !== town().night || (!force && elapsed < nextSave)) return;
-    if (mode !== "play" && !(force && mode === "refuge")) return;
+    if (mode !== "play" || refuge.inside) return;
     if (leap || predator.moving || evolution.bats) return;
     nextSave = elapsed + 2;
     const {x,z,yaw,dir} = p;
