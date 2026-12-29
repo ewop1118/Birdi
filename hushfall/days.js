@@ -105,6 +105,37 @@ const daily = (() => {
     if (d === 5 && noted("paidback")) wallet.earn(20);
   }
   const spot = (id, label, action, x, z, y, act, extra = false, pz) => ({ id, label, action, x, z, y, pz, r: 1.45, extra, act });
+  // Separate from morning events, so a saved latch never skips Friday's open window.
+  const reports = ["", "The station clock stopped at 2:17. The night porter swears he wound it.",
+    "They found a tram running empty. The driver’s coat was still on his seat.",
+    "Nell missed her usual stop. Her sister says she never got home.",
+    "Nell’s back. She can’t remember crossing the bridge. She won’t answer my calls.",
+    "A neighbour saw a woman standing on the ledge. The police say it was a reflection."];
+  const traces = ["","I can see the last tram from here. The catch sticks a little.",
+    "A smear of soot on the sill. I wipe it away with my sleeve.",
+    "The soot is back. Four clean lines run through it. Something scratches when I touch the glass.",
+    "My chair is under the window. I left it by the desk. Four grooves go right through the paint.",
+    "The photo’s turned to the wall. In the glass behind it, I can see my window opening."];
+  function nightCheck(d){
+    if(!done("bolt"))return spot("bolt","Front door","Lock up",4.65,1.4,1.9,()=>{
+      sound.tone(205,75,.11,.13);mark("bolt");say("The bolt slides home.");
+    });
+    if(!done("broadcast"))return spot("broadcast","Late news","Listen",-1.5,-1.65,1.5,()=>{
+      panel("Quay FM · "+dayNames[d],reports[d],[["Switch it off",()=>mark("broadcast")]]);
+    });
+    if(!done("sill"))return spot("sill","Window","Check latch",.35,-2.35,2.1,()=>{
+      if(d>=3)sound.scrape();
+      const keep=who=>{
+        (story.casebook??=[]).push({day:d,news:reports[d],trace:traces[d],who});
+        mark("sill");
+        say(who?who+" saw my message.":"I write it down before I forget.",4);
+      };
+      const choices=[["Note it down",()=>keep("")]];
+      if(d>=3)for(const [name,reply] of [["Oren","You’ve got a seagull with a grudge. Want me to have a word?"],["Bea","I believe you’re scared. Have you been sleeping at all?"],["Ivo","Three floors up? Listen to yourself. You’re losing it."]])
+        choices.push(["Tell "+name,()=>panel(name,reply,[["Hang up",()=>keep(name)]])]);
+      panel("The sill",traces[d],choices);
+    });
+  }
   function flatGoals() {
     const list = [], d = story.day, v = pet?.root.position || p, late = story.phase === "late";
     if (!late) {
@@ -117,7 +148,9 @@ const daily = (() => {
     if (!story.fed && food) list.push(spot("bowl", "Bowl", "Fill bowl", 2.47, 0.04, 0.74, feed, !late && d > 1));
     else if (!story.fed && (wallet.count("catfood") || wallet.count("dogfood"))) list.push(spot("bowl", "Bowl", "Wrong food", 2.47, 0.04, 0.74, wrongBag, true));
     if (late && !story.petted && (story.fed || !food)) list.push(spot("pet", story.name, d > 3 ? "Comfort" : "Pet", v.x, v.z, 1.07, stroke));
-    if (late && story.petted) list.push({ ...spot("bed", "Bed", "Sleep", -3.53, -0.48, 1.43, sleep, false, -2.15), r: 1.55 });
+    const check=late && story.petted && nightCheck(d);
+    if(check)list.push(check);
+    else if (late && story.petted) list.push({ ...spot("bed", "Bed", "Sleep", -3.53, -0.48, 1.43, sleep, false, -2.15), r: 1.55 });
     if (!late) list.push(spot("out", "Street", "Go out", 4.7, 1.2, 2.2, () => {
       story.from = "home";
       room("town");
@@ -125,7 +158,7 @@ const daily = (() => {
     list.push(wardrobe());
     const first = list.find((o) => !o.extra);
     return [list, late
-      ? !story.fed && food ? "Fill the bowl for " + story.name : !story.fed && !story.petted ? "The bowl’s empty. " + story.name + " is being polite about it" : !story.petted ? "Sit with " + story.name : "Get some sleep"
+      ? !story.fed && food ? "Fill the bowl for " + story.name : !story.fed && !story.petted ? "The bowl’s empty. " + story.name + " is being polite about it" : !story.petted ? "Sit with " + story.name : check ? check.action+" · "+check.label : "Get some sleep"
       : { letter: "Read the letter", window: "Close the window", rent: "Answer the door", phone: "Someone texted", out: "Head out · Work’s on Third Street" }[first?.id] || "Head out"];
   }
   function feed() {

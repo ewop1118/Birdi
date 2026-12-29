@@ -14,7 +14,7 @@
     for (const t of e.changedTouches) {
       const target = t.target.closest("button, [role=button]") || t.target;
       if (!target.onclick || target.disabled) continue;
-      const panel = target.closest("#panel, #lookList, #lookTabs, article, .legend");
+      const panel = target.closest("#panel, #lookList, #lookTabs, article, #offlinePanel, .legend");
       taps.set(t.identifier, {
         target, x: t.clientX, y: t.clientY, panel,
         top: panel?.scrollTop, left: panel?.scrollLeft

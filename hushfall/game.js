@@ -180,6 +180,10 @@ function restart({preparingStory=false, resume=false, quickHunt=false}={}) {
   const finale = saveData.ch === 5 && !quickHunt;
   if(!preparingStory && !finale && !evolution.bank().basicClimb){evolution.bank().basicClimb=true;keepTown()}
   const startName = preparingStory || finale ? "" : huntStart.choose(resume);
+  if(!preparingStory && !finale && saveData.fromWindow && !quickHunt){
+    Object.assign(p,{x:-5.1,z:15,yaw:PI/2,dir:PI/2});
+    delete saveData.fromWindow;huntStart.checkpoint(true);
+  }
   mode = "title";
   start();
   notice =

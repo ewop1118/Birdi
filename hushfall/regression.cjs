@@ -1716,3 +1716,52 @@ check("Rare feeding scenes, mercy and old saves",function(){
   begin(people[0]);assert(!feedScenes.active);assert.equal(localStorage.getItem("hushfall.feedScenes.1"),"off");
   assert.deepEqual(saveData.served,[true,false,false,false],"shift fields untouched");
 });
+
+check("Nightly locks and remembered calls",function(){
+ launch(1);dismissAll();Object.assign(story,{day:4,ch:2,pet:"cat",name:"Pip",phase:"late",petted:true,fed:true,done:{}});room("flat");
+ const goalNow=()=>daily.flatGoals()[0].find(o=>!o.extra);
+ assert.equal(goalNow().id,"bolt");goalNow().act();
+ saveData=JSON.parse(localStorage.getItem(slot));launch(2,true);
+ assert.equal(goalNow().id,"broadcast");goalNow().act();dismissAll();
+ goalNow().act();$("choices").children[2].onclick();dismissAll();
+ assert.equal(story.casebook[0].who,"Bea");assert.equal(goalNow().id,"bed");
+});
+
+check("Flat purchases and empty bed",function(){
+ launch(1);dismissAll();Object.assign(story,{pet:"cat",name:"Pip",cash:40});room("flat");dismissAll();
+ const choose=s=>$("choices").children.find(b=>b.textContent.startsWith(s)).onclick();
+ flatLife.menu();choose("Upgrades");choose("Quilt");assert.equal(wallet.cash,16);
+ dismissAll();saveData=JSON.parse(localStorage.getItem(slot));launch(1,true);assert(story.flatKit.bed);
+ Object.assign(story,{ch:3.5,hungerNight:2,phase:"late",petLost:true,done:{watcher:1},petted:false});room("flat");
+ const first=()=>objectives()[0].find(o=>!o.extra);
+ assert.equal(first().label,"Collar");first().act();assert.equal(first().label,"Bed");
+ story.ch=4.5;story.served=[true,true,true,true];paySlip(humanity.finish);const paid=wallet.cash;
+ choose("Visit flat");assert.equal(story.room,"flat");assert.equal(wallet.cash,paid);
+ flatLife.menu();choose("Fridge");assert.equal(wallet.cash,paid);
+});
+
+check("Wounded route",function(){
+ restart();assert(spotMesh.visible,"ordinary hunts still render blood marks");
+ launch(3);dismissAll();afterBite.begin();let seconds=0;
+ for(let i=13;i>=0;i--){
+   assert.equal(story.change.step,i);assert.equal(story.ch,3);markerUI();storyAct();
+   for(let n=0;n<1500&&walkTo;n++){storyStep(1/30);seconds+=1/30}
+   dismissAll();
+   if(i===8){saveData=JSON.parse(localStorage.getItem(slot));launch(3,true);assert.equal(story.change.answer,"help")}
+ }
+ assert.equal(story.room,"flat");assert.equal(story.change.stage,1);assert(seconds>120&&seconds<240,String(seconds));
+});
+
+check("Change checkpoints",function(){
+ for(const resist of [0,1]){
+   launch(3);dismissAll();afterBite.begin();story.change.stage=1;room("flat");
+   for(let i=1;i<=13;i++){
+     saveData=JSON.parse(localStorage.getItem(slot));launch(3,true);
+     assert.equal(story.ch,3);assert.equal(story.change.stage,i);assert(!story.hungerNight);
+     const o=objectives()[0][0];Object.assign(p,{x:o.x,z:o.z});storyFrame(.03);o.act();
+     $("choices").children[i===13?resist:0].onclick();
+   }
+   assert.equal(story.ch,3.5);assert(firstHunger.beast);assert.equal(story.firstInstinct,resist?"resist":"follow");
+   saveData=JSON.parse(localStorage.getItem(slot));launch(3.5,true);assert(firstHunger.beast);
+ }
+});

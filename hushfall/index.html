@@ -129,8 +129,14 @@
           ><button id="gore">Reduced blood off</button>
           <button id="cinemaSetting">Feed scenes on</button>
         </footer>
-        <small id="build">Hushfall · Build 122</small>
-        <small id="whatsNew">New: six takedowns, mercy and rare feeding scenes</small>
+        <small id="build">Hushfall · Build 123</small>
+        <small id="whatsNew">New: a lived-in flat, a slower change and offline play</small>
+        <div id="downloadRow">
+          <button id="manageOffline">Offline &amp; saves</button>
+          <span id="downloadState" role="status">Checking offline files…</span>
+          <progress id="downloadProgress" aria-label="Offline download" hidden></progress>
+          <button id="applyRelease" hidden>Update &amp; reopen</button>
+        </div>
       </article>
     </section>
     <div id="feedCinema" hidden role="dialog" aria-label="Feeding scene">
@@ -219,8 +225,25 @@
     <script src="journeys.js"></script>
     <script src="refuge.js"></script>
     <script src="takedowns.js"></script>
+    <script src="apartment.js"></script>
+    <script src="change.js"></script>
     <script src="game.js"></script>
     <script src="creator.js"></script>
+    <dialog id="offlinePanel" aria-labelledby="offlineHeading">
+      <h2 id="offlineHeading">Take the quay with you</h2>
+      <p>In Safari, tap Share → Add to Home Screen. Open the icon online once and wait for “Ready to play offline” there before disconnecting.</p>
+      <p>To move a story, export it in Safari and save the file in Files. Open Hushfall from the Home Screen and import that file. Keep a copy in case iOS clears website data.</p>
+      <p id="saveNotice" role="status"></p>
+      <input type="file" id="saveFile" accept=".json,application/json" hidden>
+      <div>
+        <button id="exportStory">Export save</button>
+        <button id="importStory">Import save</button>
+        <button id="restoreStory" hidden>Restore previous save</button>
+        <button id="retryOffline">Check files</button>
+        <button id="closeOffline">Back</button>
+      </div>
+    </dialog>
+    <script src="offline.js"></script>
     <script>
       front();
     </script>

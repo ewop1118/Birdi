@@ -1,0 +1,145 @@
+// Local, immutable release. The offline test checks the inventory against disk.
+const release="123-d56ca7ecf8ca", prefix="hushfall-quay-", cacheName=prefix+release;
+const assets={
+  "index.html": "HmNbN7tw8B3XzmyRmeDJ+51IaboZ4AsZoq+6P8yoH8g=",
+  "manifest.webmanifest": "tvpxwD14yVE0lqg1ig6MI034pOIk2X+wrMZaPPh+Pmg=",
+  "hushfall-180.png": "VTHCdhDpw/NalZwpi4YV3xmzek43CrLEcP4GiSy7dow=",
+  "hushfall-192.png": "0u59dd3C+7cujcdkPqKKFgRsO6ITDlnLwOI5nfhbllY=",
+  "style.css": "Yey+C+OPIgTVfLIXT6rNkzj7RI6MC55//KbIuVB68lM=",
+  "story.css": "PFhsT5DEvIvgwyad0Fd8VC+K6CFmqqh+zkpDHACgWaM=",
+  "creator.css": "Lgdrskg/SJfsjCP+VDoi1+GzMUbyRRgxONRl7RmQvIA=",
+  "predator.css": "Ahu1l4U9BZbMkwal3sQxDx3wah0xZ1EIpBjUjrHxJis=",
+  "town.css": "GBzgwJMzFcped6xZWjosy8VFchfxxydRcMIUnXWkr+0=",
+  "coach.css": "u6MiVt3Jg6EgtiZ5N5RbcSWG3ipK6me9nsxRceFjuQo=",
+  "interface.js": "T1mXD1fv8ZTAPWW1w+59hcj0n61Cu83lj4RgxDlNTtw=",
+  "three.min.js": "FwxnifQyF8lrMXD0tC+v4TXef3zUhJekIY+XV+4dSfo=",
+  "settings.js": "FF4m1HJbRWo7XMzyD2kIyY7rCShNx1ZCc6TDp+k1qEM=",
+  "look.js": "fJzJNnvM/lz9BFR/ics6kPY6wutINvIhx6RGaREY760=",
+  "city.js": "CGw0fl1BiwevDfu+aPG1IZwPWQlj3wUUWP+m7xXzP/w=",
+  "east-quay.js": "fCQznbQ5mrl/X1qCV2oPxGuck8DE7lnI88sPL+8XpIU=",
+  "world.js": "cDXP7C3OI217O7Kogwx4UkAnTIaR9hsFnqvoacrGlZY=",
+  "audio.js": "4n1hsV+thczifFY4hA4bdhCH6E/uk6mSNjjPnUKDB4Y=",
+  "light.js": "9BjYWM7PuCoW4eNokA3l+YAedQ6Dj5cD6RXTVdlgqAc=",
+  "senses.js": "cH7LD6R517s1zyXK7YZSAaEtMhi1M58wbM2Ijyou71Q=",
+  "people.js": "5wCOo5fBngyOOWbjUcvm6AN4t2Myzy/WjWZ+QvGCZ4U=",
+  "player.js": "ChvT77Lg6sSW9V2FUHeYAQbd9g+53CL+iHSBiQurTN0=",
+  "suspicion.js": "MckXGzLOzKEWocmimX7JP5BqPtlBlHK95Be2CGJtWjE=",
+  "hunger.js": "n+CMw8DWATSOgVNWL8h2mEen+evRhbSOjKToHmth4rg=",
+  "upgrades.js": "OBKDbRsnSByJ4dBUkI7euLrRdCuvAjDCST2/CQPPUtY=",
+  "carry.js": "xfHUqsQwp5OlDmdmIgUPRff85g9GKLXaludNXKWJ0YA=",
+  "heave.js": "QFxB8iK+J/xqarL0Uy1UCUqq37aXvX/6Yfd7KhNkufs=",
+  "interiors.js": "P5zxD8QWow4PStckSLNUet64zF455AWW9ZN/PGsLFVY=",
+  "story.js": "hQOSGGOkXQi0tffZtfLxrIM4TreOcSAN/kdHJTu1sBY=",
+  "money.js": "M3/WnZi7jtwO04+xgJ4h6VIP2mwrY1K6zMUq2zREVBY=",
+  "jobs.js": "s2shRYOtK0gPpmt6I5q00wGZQmhk3LyZoF3ybSjbmVg=",
+  "work.js": "0vQYUmWD0PgytdYZXeRfksND7SUeQpPFdS2louyT4+o=",
+  "coach.js": "fMKon++wzUme9pKjHIt6PCVopj4y4FiE646eGhnZL2g=",
+  "chores.js": "hoLpsz3j6ZOqWtiSeTJtpt9bDkmHPFbOg9AOsUEdiRg=",
+  "shops.js": "4wsIXZa5ztTQRSwB2illjEaW07DrdE5gzJwWIJO9tDI=",
+  "talk.js": "YH5zCPxgBAJtHTzeH2ilsZV6kNYLIttSj4Hm/fTsju8=",
+  "customers.js": "pbQL/1Oa3G9gIqKSp9q+v8sb2q44XWAC/Kl/TdjQNSE=",
+  "haunt.js": "hX5scqUWGMyu9Q6EHjIYOg0ngz4BK3w5IqSKS9SG7dg=",
+  "walks.js": "Qem52y2fNVHi29+ii/Q0+RuHHivU/dbaXXQ0GliXGAA=",
+  "trail.js": "EMWauvCwUPEXDc+HL12UxpgidSns945kj7Eij70m878=",
+  "blood.js": "iwVmTZwq8G92Yq284NA0WR6CVE9F/x20VQqGgnxw8C8=",
+  "town.js": "2ubH/beIBf2wPeolNxJCWmhxBRur+piiLd8y/syF17c=",
+  "hides.js": "qn/CNjglskelvrtfh4g3MA1/EtCpaFeH7GNxIvNXwOY=",
+  "life.js": "6VJj7epo01FXG6cyQTW/rO40zxg0Pw0IJ5CsNcpXhnM=",
+  "crowd.js": "WBnV6nIV2zlztVX84Rn5j/CdYUJP9iucSo4ozzsgDbM=",
+  "days.js": "Y2+z3tbWCXkNqwqApmPv13+iwckTI4RgYsCckBt89iU=",
+  "common.js": "CYx77iktSSqG1U+Lky0M/vDervysAA9Yi3YPQyZSoI4=",
+  "first-hunger.js": "jS+FvB/5m4NVuAkRi1TAUHgQgkYV2F3S12FQMcoOpd0=",
+  "predator.js": "Xj91tZL63wDlj73iK1sXJwHmu63KtaPP9/gUTzpNack=",
+  "sights.js": "I0dbIOj9GK5wHoGk2xwY4UvHX04Bny/a2k4rk8bvTsg=",
+  "evolution.js": "5lN+DtXG0r+bjdEbhumt0FwL897C9SiWBpdRvVZ4CoY=",
+  "regulars.js": "nt/ufwBH6euR5IAIxQCTpdoS1QlH9ZFhsLjx6qzENiU=",
+  "shift-talk.js": "t7izmzEw1yqArS+lMhTxV47XlxOo6CSIsVN9U222qIc=",
+  "humanity.js": "EJjqxGK0w29Jvwn3LIvanzOMynYxnIsCsKFclwjNItg=",
+  "watch.js": "jQfaHKD12m+IzpVbjRktmwKegnzQVrPAx66e9XxU2lI=",
+  "first-use.js": "2RKAVEVe3lxh8lmljqDY4Zzo43r7fNUiWNva1eYnwJs=",
+  "periods.js": "OUMLnhsjFhgLVvtS29bFCAWfXuaHiB1oNStCq2Mx6OU=",
+  "witness.js": "F8/lhPMK2QsyNy84Iv+k9KsK83B0q8jxxbv3xZ8uMdo=",
+  "echoes.js": "TBJO2FtDirqOvFcJY7mJhxZe4oa0RxRY9/cBuvtpLEk=",
+  "long-night.js": "olW1RrFBW4riP5fGErumG3s1mAYmo8/e+oZIfsYIhVc=",
+  "nave.js": "ce61H6jHerl/RgLKli0ORcQv0yR6KdARaQz/hXbHICw=",
+  "cathedral.js": "2p628CRL/54XnzemjRhqmIhxCu3W6LFurqhnyCwZSQM=",
+  "empire.js": "sa83O4zVTDjvRN9msSqBwARx1OwtQNrHzG/QE4pWLKQ=",
+  "after-hours.js": "nh/uKYtBP0XR2aZJ5sKiv69IQIhVRXhPQ/TzJg9eZ0o=",
+  "map.js": "iisUHORNAdP37CVldKv9fzXeZrOM7NzG+7xnF0KoNzs=",
+  "journeys.js": "116Ajz+d54rByJFth2P8GHf7LiiYu8tT6HD9faIrc20=",
+  "refuge.js": "btceQ1biwbcErvq9dvElkVRUNI1G3Zt+yhpJgjpidFA=",
+  "takedowns.js": "qt+VtTJ8+Nxqjq1RLhFZs25Aaht7kcXvBcFYX8Umqjs=",
+  "apartment.js": "lYm9KGCYitDh+7FkfBHgPvMLg9Px2ZkMqUZgD9dOCcY=",
+  "change.js": "zdDmZfyZu99kRZzMekJY5+oQ0OUdu7iYg1L3BYuCUQA=",
+  "game.js": "rLe2IbS9qbCfBEcX9uy0i+f3ytV5t+JBmn/K+gVBZCo=",
+  "creator.js": "YEG+B2xHJ3g/cOTYfN8j4R8yScNPPEbFeV6vhHdZxjs=",
+  "offline.js": "E0ZcqFyEbrzeckQ+xfKsOwmAXGW86EEceWRY75A0A1c=",
+  "hushfall-512.png": "zVgnJsGDlp+r/gNILYeYjXHDauFY86/KIVLieqUQn/8=",
+  "IMFeENrm28P.ttf": "/pcFu95Rr4AnGSRtRgjQjTe96VarmdmlkNqZalIhokw=",
+  "BarlowCondensed-SemiBold.ttf": "e2GdFLwjJ1CanvMrCJD3CWJvfsyf9hGRwqQxTFSZ0tk="
+};
+const base=self.registration.scope;
+const url=name=>new URL(name,base).href;
+const files=Object.keys(assets);
+async function broadcast(type,count=0){
+  const clients=await self.clients.matchAll({type:"window",includeUncontrolled:true});
+  for(const c of clients)if(c.url.startsWith(base))
+    c.postMessage({app:"hushfall",type,count,total:files.length});
+}
+async function valid(response,name){
+  if(!response?.ok||response.redirected||response.status!==200)return false;
+  const digest=await crypto.subtle.digest("SHA-256",await response.arrayBuffer());
+  return btoa(String.fromCharCode(...new Uint8Array(digest)))===assets[name];
+}
+async function save(cache,name){
+  const request=url(name);
+  const response=await fetch(request,{cache:"no-store",redirect:"error",mode:"same-origin"});
+  if(!await valid(response.clone(),name))throw Error("Release mismatch: "+name);
+  await cache.put(request,response);
+}
+let checking;
+function verify(install=false){
+  if(checking)return checking;
+  checking=(async()=>{
+    const cache=await caches.open(cacheName);
+    let count=0;
+    if(install)await broadcast("progress");
+    for(let i=0;i<files.length;i+=5){
+      await Promise.all(files.slice(i,i+5).map(async name=>{
+        if(!await valid(await cache.match(url(name)),name)){
+          await save(cache,name);
+          if(!await valid(await cache.match(url(name)),name))throw Error("Cache write failed");
+        }
+      }));
+      count=Math.min(files.length,i+5);
+      if(install)await broadcast("progress",count);
+    }
+    if(!install)await broadcast("ready",count);
+  })().catch(async error=>{await broadcast("error");throw error}).finally(()=>{checking=null});
+  return checking;
+}
+self.addEventListener("install",e=>e.waitUntil(verify(true)));
+self.addEventListener("activate",e=>e.waitUntil((async()=>{
+  await verify();
+  await self.clients.claim();
+  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==cacheName)await caches.delete(key);
+  await broadcast("ready",files.length);
+})()));
+self.addEventListener("message",e=>{
+  if(!e.source?.url.startsWith(base))return;
+  if(e.data==="activate")e.waitUntil(self.skipWaiting());
+  if(e.data==="verify")e.waitUntil(verify());
+});
+self.addEventListener("fetch",e=>{
+  const r=e.request;
+  if(r.method!=="GET"||!r.url.startsWith(base))return;
+  const name=r.url.slice(base.length).split(/[?#]/)[0]||"index.html";
+  if(!Object.prototype.hasOwnProperty.call(assets,name))return;
+  e.respondWith((async()=>{
+    const cache=await caches.open(cacheName),key=url(name);
+    const hit=await cache.match(key);
+    if(hit)return hit;
+    try{await save(cache,name);return await cache.match(key)}
+    catch{await broadcast("error");return Response.error()}
+  })());
+});
