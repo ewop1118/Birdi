@@ -112,6 +112,90 @@ function archway(x, z, s) {
   box(x, 4.52, z - s * 0.12, 5.6, 0.16, 0.5, 0x252e36);
   for (let i = -3; i <= 3; i++) box(x + i * 0.7, 4.15, z - s * 0.34, 0.34, 0.16, 0.04, i % 2 ? 0x2a2118 : 0xe7b54c);
 }
+// Shops you can walk into. x, z sits on the facade and s points at the street.
+const storefronts = {
+  late: { name: "The Late Shop", short: "Late Shop", x: 6, z: 7.2, s: -1, paint: 0x3c2527, trim: 0xc79a52, ink: "#ffd98a", back: "#2a1417", glass: 0xf8d69a, high: 1 },
+  thrift: { name: "Second Skin", short: "Second Skin", x: 55, z: -5.4, s: -1, paint: 0x3b2440, trim: 0xd77fa1, ink: "#ffb7d0", back: "#23142b", glass: 0xf4c79c, high: 1 },
+  hair: { name: "Crown & Coil", short: "Crown & Coil", x: 16, z: -15.1, s: 1, paint: 0x18403c, trim: 0xe0b558, ink: "#ffe0a0", back: "#0e2a28", glass: 0xf9dcae },
+  pawn: { name: "Quill’s Pawn & Loan", short: "Quill’s Pawn", x: 29, z: 12.3, s: -1, paint: 0x2c3322, trim: 0xbf9440, ink: "#f3d17c", back: "#1a2015", glass: 0xd8b06a },
+  tailor: { name: "Vesper & Daughters", short: "Vesper’s", x: 41, z: -0.6, s: 1, paint: 0x1c1822, trim: 0xb78d4d, ink: "#efd9a8", back: "#120f18", glass: 0xf3cda0 },
+};
+for (const o of Object.values(storefronts)) o.door = { x: o.x + o.s * 0.95, z: o.z + o.s * 1.2 };
+function storefront(kind, o) {
+  const f = (u, y, t, w, h, d, c) => box(o.x + o.s * t, y, o.z + o.s * u, d, h, w, c),
+    dark = dim(o.paint, 0.6);
+  f(0, 1.55, 0.18, 3.9, 3.1, 0.32, o.paint);
+  for (const u of [-1.88, 0.62, 1.84]) f(u, 1.55, 0.31, 0.16, 3.1, 0.18, dim(o.paint, 1.35));
+  f(-0.63, 1.62, 0.35, 2.24, 1.86, 0.05, o.glass);
+  f(-0.63, 0.55, 0.38, 2.3, 0.34, 0.16, dark);
+  f(-0.63, 0.75, 0.43, 2.36, 0.07, 0.26, o.trim);
+  f(-0.63, 2.58, 0.38, 2.3, 0.08, 0.1, o.trim);
+  f(-0.63, 2.2, 0.4, 2.24, 0.04, 0.05, dark);
+  // The door stands a little open to the light.
+  f(1.23, 1.2, 0.34, 1.02, 2.4, 0.06, dim(o.paint, 1.6));
+  f(1.23, 1.52, 0.38, 0.66, 1.3, 0.03, o.glass);
+  f(1.23, 1.52, 0.4, 0.05, 1.3, 0.03, dark);
+  f(0.86, 1.08, 0.42, 0.05, 0.3, 0.06, o.trim);
+  f(1.23, 0.06, 0.62, 1.2, 0.1, 0.5, 0x7a7d7c);
+  f(1.23, 2.62, 0.36, 1.02, 0.26, 0.05, o.glass);
+  f(0, o.high ? 3.52 : 3.12, 0.36, 3.9, 0.52, 0.16, dim(o.paint, 0.8));
+  for (const e of [-1, 1]) f(0, (o.high ? 3.52 : 3.12) + e * 0.27, 0.42, 3.96, 0.05, 0.1, o.trim);
+  // What sits in the window, against the light.
+  if (kind === "late") {
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) f(-1.55 + i * 0.23, 0.98 + j * 0.34, 0.4, 0.17, 0.22 + 0.05 * (i % 3), 0.05, [0x9b3f2c, 0x2f6b57, 0x3b4f7a, 0xb0803a][(i + j) % 4]);
+    f(-0.1, 2.0, 0.41, 0.72, 0.28, 0.03, 0x9b2f2c);
+  } else if (kind === "thrift" || kind === "tailor") {
+    for (const [u, c] of kind === "thrift" ? [[-1.3, 0x35507a], [-0.6, 0xa8562f], [0.05, 0x5b3a6d]] : [[-1.15, 0x571424], [-0.05, 0x20232c]]) {
+      f(u, 1.35, 0.4, 0.42, 0.66, 0.07, c);
+      f(u, 0.98, 0.4, 0.34, 0.24, 0.06, dim(c, 0.7));
+      for (const e of [-1, 1]) f(u + e * 0.25, 1.38, 0.4, 0.11, 0.5, 0.06, dim(c, 0.85));
+      f(u, 1.78, 0.4, 0.1, 0.12, 0.05, 0xb9a58a);
+      f(u, 1.93, 0.4, 0.18, 0.22, 0.06, 0xb9a58a);
+    }
+  } else if (kind === "hair") {
+    for (let i = 0; i < 3; i++) {
+      const u = -1.3 + i * 0.66;
+      f(u, 0.94, 0.4, 0.14, 0.2, 0.06, 0x7a5138);
+      f(u, 1.2, 0.4, 0.26, 0.34, 0.06, [0x5e3829, 0x8f5b40, 0x3f261d][i]);
+      f(u, 1.42, 0.41, [0.48, 0.32, 0.4][i], [0.34, 0.2, 0.2][i], 0.06, 0x17110f);
+      if (i !== 0) for (const e of [-1, 1]) f(u + e * 0.17, 1.16, 0.41, 0.07, 0.5, 0.05, 0x17110f);
+    }
+  } else {
+    for (const u of [-1.5, -0.95, -0.35, 0.2]) f(u, 0.95, 0.4, 0.34, 0.24, 0.06, [0x6d4326, 0x2a2a30][Math.round(Math.abs(u)) % 2]);
+    f(-1.2, 1.5, 0.4, 0.2, 0.62, 0.05, 0x7a3d20);
+    f(-1.2, 1.24, 0.41, 0.4, 0.34, 0.05, 0x8e4a25);
+    f(-0.2, 1.6, 0.4, 0.42, 0.42, 0.05, 0x3a2c22);
+    f(-0.2, 1.6, 0.43, 0.32, 0.32, 0.03, 0xe8dcc0);
+    for (let i = 0; i < 9; i++) f(-1.7 + i * 0.27, 1.62, 0.44, 0.03, 1.8, 0.03, 0x1c1a16);
+  }
+  shopLights.push({ x: o.x + o.s * 0.45, z: o.z, normal: [o.s, 0], half: 1.9, reach: 6, power: 0.66, color: o.glass });
+}
+// Places that keep their own hours. People come and go through these doors.
+const cityDoors = [
+  { name: "The Harbour Hotel", x: -7, z: -14.6, s: 1, paint: 0x5a2422, glass: 0xffc98a, kind: "home" },
+  { name: "The florist’s", x: -7, z: 16.6, s: 1, paint: 0x4a2740, glass: 0xffc3b0, kind: "shop" },
+  { name: "The noodle bar", x: 16, z: 3.6, s: 1, paint: 0x1c4a49, glass: 0xffd79a, kind: "eat" },
+  { name: "The chemist", x: 16, z: -9.9, s: 1, paint: 0x24513a, glass: 0xd9f0c4, kind: "shop" },
+  { name: "The print works", x: 29, z: -17.6, s: -1, paint: 0x4d3a26, glass: 0xf0c987, kind: "work" },
+  { name: "The Corner Café", x: 41, z: 14.6, s: 1, paint: 0x27405c, glass: 0xffc987, kind: "eat" },
+  { name: "The Regent cinema", x: 55, z: 0.1, s: -1, paint: 0x5b1d36, glass: 0xffb69a, kind: "fun" },
+  { name: "The laundry", x: 55, z: 6.0, s: -1, paint: 0x2f4c5e, glass: 0xd4e6ea, kind: "shop" },
+];
+for (const o of cityDoors) o.door = { x: o.x + o.s * 0.72, z: o.z };
+function cityDoor({ x, z, s, paint, glass }) {
+  const f = (u, y, t, w, h, d, c) => box(x + s * t, y, z + u, d, h, w, c);
+  f(0, 1.42, 0.12, 1.62, 2.84, 0.22, dim(paint, 0.7));
+  for (const e of [-1, 1]) f(e * 0.7, 1.38, 0.2, 0.14, 2.76, 0.16, dim(paint, 1.5));
+  f(0, 2.72, 0.2, 1.56, 0.14, 0.18, dim(paint, 1.5));
+  f(0, 1.24, 0.24, 1.2, 2.44, 0.05, paint);
+  f(0, 1.62, 0.27, 0.8, 1.24, 0.03, glass);
+  f(0, 1.62, 0.29, 0.05, 1.24, 0.02, dim(paint, 0.8));
+  f(0, 1.62, 0.29, 0.8, 0.05, 0.02, dim(paint, 0.8));
+  f(0, 0.5, 0.27, 0.8, 0.52, 0.02, dim(paint, 0.75));
+  f(0.46, 1.06, 0.3, 0.05, 0.26, 0.05, 0xc79a52);
+  f(0, 0.05, 0.42, 1.3, 0.1, 0.4, 0x6e7272);
+  shopLights.push({ x: x + s * 0.32, z, normal: [s, 0], half: 0.5, reach: 4, power: 0.36, color: glass });
+}
 function furnishCity() {
   // Skyline.
   let n = 0;
@@ -183,8 +267,13 @@ function furnishCity() {
     addHide("heap", x, z);
   }
   // Shops: awnings, fire escapes, and light on the pavement.
-  for (const [x, z, s, w, c] of [[6, 5.2, -1, 3.2, 0x7c2f33], [-7, -13.2, 1, 3.6, 0x2f5a5b], [16, 1.7 + 12.4, 1, 3.2, 0x355a3c], [29, -20.4, -1, 3.2, 0x7a4a26], [41, 12.8, 1, 3.6, 0x2f4a6b], [55, -5.4, -1, 3.2, 0x6a2f4d]]) awning(x, z, s, w, c);
+  for (const [x, z, s, w, c] of [[6, 7.2, -1, 3.2, 0x7c2f33], [-7, -13.2, 1, 3.6, 0x2f5a5b], [16, 1.7 + 12.4, 1, 3.2, 0x355a3c], [29, -20.4, -1, 3.2, 0x7a4a26], [41, 12.8, 1, 3.6, 0x2f4a6b], [55, -5.4, -1, 3.2, 0x6a2f4d]]) {
+    awning(x, z, s, w, c);
+    if (!Object.values(storefronts).some((o) => o.x === x && o.z === z)) shopLights.push({ x: x + s * 0.16, z, normal: [s, 0], half: w / 2, reach: 6, power: 0.55, color: 0xffc27a });
+  }
   for (const [x, z, s, h] of [[-7, 6, 1, 15], [6, -8.6, -1, 13], [16, -6, 1, 13], [29, 15, -1, 11], [41, -14.6, 1, 11], [55, 17.6, -1, 15], [-7, -17.4, 1, 14]]) fireEscape(x, z, s, h);
+  for (const k in storefronts) storefront(k, storefronts[k]);
+  for (const o of cityDoors) cityDoor(o);
   // Hydrants, bins, mailbox, phone box, bus stop, newsstand, planters.
   for (const [x, z] of [[-4.5, -6.6], [-4.5, 13], [26.6, 17.4], [43.5, -17.4], [17.5, -21.6]]) {
     wall(x, z, 0.28, 0.28, 0.7);
@@ -241,7 +330,7 @@ function furnishCity() {
     box(x + 0.1, 0.9, z, 0.1, 0.1, 0.1, 0xc65a4c);
   }
   // A bicycle nobody came back for.
-  for (const [x, z] of [[28.75, 12.2], [5.7, 7.6]]) {
+  for (const [x, z] of [[28.75, 16.3], [5.7, 14.7]]) {
     for (const e of [-0.48, 0.48]) for (let i = 0; i < 8; i++) {
       const f = (i * PI) / 4;
       box(x, 0.36 + 0.31 * sin(f), z + e + 0.31 * cos(f), 0.05, 0.13, 0.13, 0x10161b);

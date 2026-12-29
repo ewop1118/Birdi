@@ -1,4 +1,4 @@
-chapters.splice(1, 0, { n: 2, name: "Am I Going Crazy?", start: "walk" });
+chapters.splice(1, 0, { n: 2, name: "Am I Going Crazy?", start: "flat" });
 const visions = new T.Group();
 scene.add(visions);
 let shadeActor,
@@ -42,10 +42,10 @@ function outsideSetup() {
   leftToWalk = 80;
   measureWalk = 0;
   story.event ??= 0;
-  if (story.room === "shift") return;
+  if (story.room !== "walk") return;
   say(
     [
-      "Third street’s quiet tonight.",
+      ["", "Not a bad first night. Home’s down on Friday Street.", "Third Street’s quiet tonight.", "The same way home. More lamps out than yesterday."][story.day || 3],
       "Another pair of footsteps. Try stopping.",
       "I left the bar early. Same footsteps.",
       "I can hear them over my own.",
@@ -77,7 +77,7 @@ function outsideStep(dt) {
       sound.follow(walkNight());
   }
   if (story.room === "shift") shiftStep(dt);
-  else stepHaunt(dt);
+  else if (story.room !== "town") stepHaunt(dt);
   if (glance) {
     let t = roomTime - glance.start;
     if (glance.kind === "cross" && t > 1.05) walk(shadeActor, glance.away, 4.3, dt);
@@ -194,6 +194,7 @@ function callHome() {
             "Contacts",
             "Who would believe me?",
             locals
+              .slice(0, 4)
               .map((a, k) => [a.name, () => tell(k)])
               .concat([["Back", callHome]]),
             true,
@@ -214,7 +215,7 @@ function goal(x, z, label, act, text, y = 1.6) {
 }
 function walkGoals() {
   const [list, text] = nightGoals();
-  return [story.room === "flat" ? [...list, wardrobe()] : list, text];
+  return [story.room === "flat" ? [...list, wardrobe()] : [...list, ...crowdGoals()], text];
 }
 function nightGoals() {
   if (story.room === "walk") {

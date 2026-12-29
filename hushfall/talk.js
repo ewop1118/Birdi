@@ -151,6 +151,7 @@ function lateShift(done) {
       ? "The bar’s still open after work. I could keep someone company."
       : "It’s slow. I could lean on the bar and keep someone company.",
     locals
+      .slice(0, 4)
       .map((o, i) => [o.name, () => sitWith(i, done)])
       .concat([[jobIndex() ? "Drink alone" : "Wipe down tables", done]]),
     true,

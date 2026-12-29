@@ -8,11 +8,24 @@ Open the hosted page in landscape Safari with WebGL enabled. For a full-screen l
 
 The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
 
+## The first six days
+
+The story starts on a Tuesday, not with a bite. Each day has a flat to wake up in, an evening on the streets, a shift, a walk home and a bed. The rent is £70 and Mrs. Okafor collects on Saturday. Shifts pay £58 to £66 plus tips, and mistakes at the bench cost you tips. Ten customers come and go on their own days, remember what you said and carry their stories on. Things go wrong a little at a time until Sunday night. Restart day in the pause menu begins the current day again.
+
+Five shops open off the pavement: The Late Shop, Second Skin, Crown & Coil, Quill’s Pawn & Loan and Vesper & Daughters. Walk in, browse a rail, try things on, then buy or put them back. What you buy stays in the wardrobe for good, including after the bite. Everything the creator offered before is still free.
+
+The corner map follows you. Tap it, or press N, for the whole quay. It is drawn from the walls you walk into, marks shops once you have passed their windows, and only shows people you can see. B opens your bag.
+
 ## First Hunger
 
-Choose First Hunger from Chapters or tap Rise after the bite. Eat the sandwich, listen for Nell’s heartbeat and stay out of direct light. Lamplight raises hunger, which affects the next hunt. Tap Crouch and steer with the stick or WASD. Tapping the animal cannot walk you into range. Freeze when ears go up. Approach pigeons from behind, avoid startling the stray near Nell, and wait for the wind to turn before striking the deer. Pounce within 3.5 m with a clear path. Hold Feed (Space or E) until full. Carry the remains to the marked drain and tap Hide. Follow fleeing animals to their new positions. In Yew Park, watch the wind cue even when the deer is grazing. The rat retreats to its drain hole. Reduced blood also limits animal strike and feeding sprays.
+Four nights, one animal at a time, with a day at home between them. Lamplight stings and raises hunger, which carries into the next hunt.
 
-The rat, pigeon, stray and deer in Yew Park relieve 24, 14, 8 and 3 hunger. Walk Nell home, stopping together at two lights to press Resist. At her door decide whether to let Nell go, feed without killing her or drain her. Her fate carries into the town and changes starting hunger. The interlude uses save ID 3.5 so existing Chapter IV saves still go straight to The Hunt. first-hunger.js holds the chapter, animal rigs and park.
+- Before dawn: your own front door, a sandwich and a rat in the lane by the crossing.
+- Monday: ask Nell, Oren or the chemist what is wrong with you. Then tap Listen and keep still until you hear wings.
+- Tuesday: Bea knows a story about the Common. Climb the Yew Park gate, read the prints and the bark, and stalk the deer. Move while its head is down, freeze when it looks up, and stay out of the wind. The leaves show which way it blows.
+- Wednesday: Nell. Walk her home and decide.
+
+Tap Crouch, steer with the stick or WASD and Pounce within 3.5 m. Hold Feed (Space or E). Hide what is left. A startled animal runs, tires and settles somewhere else, so the hunt cannot be lost. Nell’s fate carries into the town. The interlude keeps save ID 3.5, and older saves join the night they had reached.
 
 ## Chapter IV
 
@@ -44,7 +57,7 @@ The Gazette reports heat after successful hunts. Rumors begin at 20, curfew at 4
 
 ### The old quay
 
-After each returning shift, examine the brass fare, ribbon and watch in order. Feeding on Oren, Bea or Ivo respectively triggers the corresponding memory automatically when the shift ends. Each memory has two playable destinations. echoes.js bakes a gaslit version of the first street and keeps the contemporary streets and traffic out of view.
+The first memory is a scene of its own. The woman in grey left a brass fare on the bar, and one night after a shift it is warm. Close your hand on it to spend a night in 1849 as Josiah Pike, a carriage driver who is offered a job. After later shifts, examine the ribbon and watch in order. Feeding on Oren, Bea or Ivo respectively triggers the corresponding memory automatically when the shift ends. The other two have two playable destinations each. echoes.js bakes a gaslit version of the first street and keeps the contemporary streets and traffic out of view.
 
 ### The cathedral
 
@@ -62,6 +75,12 @@ The labeled settings.js section controls movement, vision, fog, pounce, feeding,
 
 Three.js r160 (0.160.1) is included as three.min.js with its MIT license in LICENSE. All models, geometry, textures and sounds are generated locally in code. The web manifest and three PNG icons support Home Screen launch. No analytics, downloads or external requests are needed during play.
 
+- days.js runs the six days: mornings, events in the street, the rent, the woman under the lamp and the end of each shift. customers.js holds who comes in on which day, their orders, conversations and notes (story.notes).
+- money.js holds the purse, wages and what you own. shops.js holds the stock, interiors, keepers and trying on.
+- crowd.js gives everyone in the story chapters a quarter, a place to be and a pace. Edit places, hours and quarters to change where people go.
+- light.js traces every lamp and window against walls[] once. The shaders and lightAt() read the same map, so visible shadow is cover.
+- map.js draws the corner map and the full map from walls[], lamps and storefronts.
+- first-hunger.js holds the four nights and the animals. common.js bakes the wood, its moonlight and its wind.
 - index.html contains the game shell and script order. style.css handles hunt controls, phone safe areas and rotation. story.css handles dialogue, objectives and the pouring meter.
 - interiors.js builds the bar, apartment and pets. story.js runs the chapter menus, saves, service and pet care.
 - town.js holds everyone's name, age, job and worry, their routines, conversations, the dog, and what the town remembers between nights (saveData.town). blood.js draws flying, landing and worn blood.
@@ -81,4 +100,4 @@ A cart on Third Street and a guitarist and arguing neighbors near the flat are i
 
 ## Verification
 
-Run `node regression.cjs` from this folder for game logic checks. This optional development script uses the bundled Three.js with mock DOM, audio and renderer objects. It does not load in the game. It cannot measure layout, touch, WebGL, audio or mobile performance. Verify the landscape safe areas, sound, touch, frame rate and Home Screen launch in Safari on physical iPhones and iPads before release.
+Run `node regression.cjs` from this folder (add a scenario name to run one) for game logic checks. This optional development script uses the bundled Three.js with mock DOM, audio and renderer objects. It does not load in the game. It cannot measure layout, touch, WebGL, audio or mobile performance. Verify the landscape safe areas, sound, touch, frame rate and Home Screen launch in Safari on physical iPhones and iPads before release.

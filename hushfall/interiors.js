@@ -186,6 +186,10 @@ function makeRoom(isBar, job = 0) {
         [teal, wine, cream, trim, brass][i],
       );
   }
+  return bakeRoom(group, bulbs, first);
+}
+// Everything box() drew since "first" becomes one lit room.
+function bakeRoom(group, bulbs, first) {
   let g = new T.BufferGeometry();
   for (let [k, v] of Object.entries({
     position: positions,
@@ -347,6 +351,7 @@ function workWall(job, b, c) {
 }
 // The counter room depends on the job. The flat is always the same.
 function roomMesh(name) {
+  if (name === "shop") return shopRoom(story.shop);
   const job = name === "bar" ? jobIndex() : 0;
   return (rooms[name + (job || "")] ??= makeRoom(name === "bar", job));
 }

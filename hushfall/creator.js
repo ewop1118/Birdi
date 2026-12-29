@@ -4,7 +4,8 @@ const lookTabs = [
   ["Face", [["brow", browTypes, "Eyebrows"], ["eye", eyeTypes, "Eyes"], ["nose", noseTypes, "Nose"], ["mouth", mouthTypes, "Mouth"], ["eyeColor", eyeColors, "Eye color"]], "face"],
   ["Skin", [["skin", skinTones, "Skin tone"], ["beard", beardTypes, "Facial hair"], ["extra", extraTypes, "Details"]], "face"],
   ["Body", [["body", bodyTypes, "Body type"]], "body"],
-  ["Clothes", [["outfit", outfits, "Outfit"], ["cloth", cloths, "Color"], ["coat", Object.entries(coatColors), "Coat after the bite"]], "body"],
+  ["Clothes", [["outfit", outfits, "Outfit"], ["cloth", cloths, "Color"], ["shoes", shoeTypes, "Shoes"], ["night", nightTypes, "Worn after the bite"], ["coat", Object.entries(coatColors), "Coat after the bite"]], "body"],
+  ["Jewelry", [["neck", neckTypes, "Neck"], ["ears", earTypes, "Ears"], ["hands", handTypes, "Hands"]], "chest"],
 ];
 const creator = { tab: 0, turn: 0.35, bitten: false, zoom: 0, figure: null, back: null };
 // Swap the bodies in play for ones wearing the new look.
@@ -37,7 +38,7 @@ function dressFigure() {
     speed: 0,
     state: "Calm",
   };
-  castOverride = [creator.figure];
+  castOverride = trying ? [creator.figure, shopCast(trying.kind).keeper, ...shopCast(trying.kind).dummies] : [creator.figure];
 }
 function openCreator(next) {
   creator.back = { mode, next, cast: castOverride, room: story?.room };
@@ -54,7 +55,7 @@ function openCreator(next) {
   if (dogRig) dogRig.root.visible = false;
   if (pet) pet.root.visible = false;
   for (const r of Object.values(rooms)) r.visible = false;
-  roomMesh("flat").visible = true;
+  roomMesh(trying ? "shop" : "flat").visible = true;
   for (const a of [p, ...people, ...storyActors]) a.model.root.visible = false;
   street.uniforms.focus.value.set(0, 0, 0, 0);
   creator.bitten = false;
@@ -67,13 +68,15 @@ function openCreator(next) {
 }
 function closeCreator() {
   const { mode: was, next, cast } = creator.back;
+  if (trying) closeStock();
   saveLook();
   removeActor(creator.figure);
   creator.figure = null;
+  creator.bitten = false;
   creating = false;
   $("creator").hidden = true;
   applyLook();
-  rooms.flat.visible = false;
+  if (rooms.flat) rooms.flat.visible = false;
   city.visible = creator.city;
   stains.visible = posters.visible = was !== "story";
   if (dogRig?.on) dogRig.root.visible = was !== "story";
@@ -103,15 +106,19 @@ function closeCreator() {
 }
 function creatorFrame(dt) {
   const f = creator.figure,
-    want = lookTabs[creator.tab][2] === "face" ? 1 : 0;
+    view = trying ? trying.view : lookTabs[creator.tab][2],
+    want = { face: 1, chest: 0.72 }[view] ?? 0,
+    drop = view === "feet" ? 1 : 0;
+  creator.drop = (creator.drop || 0) + (drop - (creator.drop || 0)) * Math.min(1, dt * 7);
   creator.zoom += (want - creator.zoom) * Math.min(1, dt * 7);
   f.dir = PI + creator.turn;
   pose(f, 0);
   // Keep the figure in the left part of the screen, beside the options.
   const z = creator.zoom,
     tall = f.model.body.scale.y,
-    aim = (1.0 * (1 - z) + 1.71 * z) * tall,
-    far = 6.9 * (1 - z) + 2.75 * z,
+    low = creator.drop,
+    aim = (1.0 * (1 - z) + 1.71 * z) * tall * (1 - low) + 0.42 * low,
+    far = (6.9 * (1 - z) + 2.75 * z) * (1 - low) + 3.4 * low,
     side = Math.tan((9.25 * PI) / 180) * far * cam.aspect * 0.55;
   cam.fov = 18.5;
   cam.position.set(side, aim + 0.1 * (1 - z), f.z + far);
@@ -120,7 +127,10 @@ function creatorFrame(dt) {
   cam.updateMatrixWorld();
   renderNight();
 }
+// Options the player has, plus a line about where the rest are sold.
+const soldAt = { hair: "Crown & Coil", hairColor: "Crown & Coil", wear: "Second Skin and Crown & Coil", extra: "Quill’s Pawn", outfit: "Second Skin and Vesper’s", cloth: "Second Skin and Vesper’s", coat: "Vesper’s", shoes: "Second Skin and Vesper’s", neck: "Quill’s Pawn", ears: "Quill’s Pawn", hands: "Quill’s Pawn" };
 function drawLooks() {
+  if (trying) return drawStock();
   $("lookTabs").replaceChildren(
     ...lookTabs.map(([name], i) => {
       const b = document.createElement("button");
@@ -141,7 +151,9 @@ function drawLooks() {
       head.textContent = title;
       const color = (o) =>
         typeof o === "number" ? o : typeof o[1] === "number" ? o[1] : null;
+      const more = options.filter((o, i) => !wallet.has(key, i)).length;
       options.forEach((o, i) => {
+        if (!wallet.has(key, i)) return;
         const b = document.createElement("button"),
           c = color(o),
           name = typeof o === "string" ? o : typeof o === "number" ? title + " " + (i + 1) : o[0];
@@ -159,14 +171,18 @@ function drawLooks() {
         b.onclick = () => {
           look[key] = i;
           for (const x of grid.children) x.setAttribute("aria-pressed", x === b);
-          if (key === "coat") creator.bitten = true;
+          if (key === "coat" || key === "night") creator.bitten = true;
           else if (key === "outfit" || key === "cloth") creator.bitten = false;
           $("bitten").setAttribute("aria-pressed", creator.bitten);
           dressFigure();
         };
         grid.append(b);
       });
-      return [head, grid];
+      if (!more) return [head, grid];
+      const note = document.createElement("p");
+      note.className = "sold";
+      note.textContent = more + " more at " + soldAt[key];
+      return [head, grid, note];
     }),
   );
   $("bitten").setAttribute("aria-pressed", creator.bitten);
@@ -177,9 +193,12 @@ $("bitten").onclick = () => {
   dressFigure();
 };
 $("surprise").onclick = () => {
-  for (const k in lookSizes) look[k] = Math.floor(Math.random() * lookSizes[k]);
+  for (const k in lookSizes) {
+    const mine = Array.from({ length: lookSizes[k] }, (_, i) => i).filter((i) => wallet.has(k, i));
+    if (k !== "night") look[k] = mine[Math.floor(Math.random() * mine.length)];
+  }
   // Hats, beards and extras are nicer as an occasional surprise.
-  for (const k of ["wear", "beard", "extra"]) if (Math.random() < 0.6) look[k] = 0;
+  for (const k of ["wear", "beard", "extra", "neck", "hands"]) if (Math.random() < 0.6) look[k] = 0;
   dressFigure();
   drawLooks();
 };

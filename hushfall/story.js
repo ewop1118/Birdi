@@ -5,7 +5,7 @@ const locals = [
   { name: "Ivo", order: "Tonic" },
 ];
 const chapters = [
-  { n: 1, name: "Normal Life", start: "bar" },
+  { n: 1, name: "Normal Life", start: "town" },
   { n: 4, name: "The Hunt", start: "hunt" },
 ];
 let chapterReplay = false;
@@ -61,10 +61,10 @@ function hideFront() {
   $("eyebrow").textContent = "Chapter IV · The Hunt";
 }
 function storyLocked() {
-  return !$("overlay").hidden;
+  return !$("overlay").hidden || atlas.open;
 }
 function indoors() {
-  return !!story && ["bar", "flat"].includes(story.room);
+  return !!story && ["bar", "flat", "shop"].includes(story.room);
 }
 function dismiss() {
   $("overlay").hidden = true;
@@ -93,8 +93,8 @@ function chapterSelect() {
     (o.n === 3.5 ? "Interlude" : ["", "I", "II", "III", "IV"][o.n]) + " · " + o.name,
     () => {
       chapterReplay = true;
-      const {job, pet, name} = saveData;
-      saveData = {job, pet, name};
+      const {job, pet, name, cash, owned, goods} = saveData;
+      saveData = JSON.parse(JSON.stringify({job, pet, name, cash, owned, goods}));
       if (o.n === 1 && mode === "title") openCreator(chooseJob);
       else launch(o.n);
     },
@@ -125,7 +125,7 @@ function storyPause() {
     [
       ["Resume", () => sound.start()],
       ["Chapters", chapterSelect],
-      ["Restart chapter", () => story.ch===4.5 ? humanity.begin(true) : launch(story.ch)],
+      [daily.on() ? "Restart day" : "Restart chapter", () => story.ch===4.5 ? humanity.begin(true) : daily.on() ? daily.again() : launch(story.ch)],
       ["Title", () => location.reload()],
     ],
     true,
@@ -143,6 +143,13 @@ function leaveStory() {
     pet = null;
   }
   if (human) human.root.visible = false;
+  if (wren) wren.model.root.visible = false;
+  daily.clearGlimpse();
+  duskLight(0);
+  clearCrowd();
+  clearShop();
+  showDecor();
+  hide(purse, true);
   posters.visible = true;
   dropMesh.visible = spotMesh.visible = true;
   for (let a of storyActors) a.model.root.visible = false;
@@ -174,17 +181,10 @@ function launch(n, resume = false) {
     return;
   }
   if (mode !== "story") {restart();cathedral.clearRoom();}
-  if (!human) {
-    originalPlayer = p.model;
-    human = person(0xe1c99c, false, 5);
-    storyActors = locals.map((o, i) => ({
-      x: -3 + i * 2,
-      z: -1.91,
-      dir: PI,
-      model: person(routes[i][0], false, i),
-      speed: 0,
-    }));
-  }
+  // Starting a later chapter over keeps the life that led up to it.
+  const kept = {};
+  if (n > 1 && !resume)
+    for (const k of ["notes", "close", "heard", "trust", "visits", "found", "told", "praised", "spent", "earned"]) if (saveData[k]) kept[k] = saveData[k];
   story = resume
     ? saveData
     : {
@@ -200,8 +200,27 @@ function launch(n, resume = false) {
         trust: [2, 2, 2, 2, 2, 2],
         reports: [],
         job: nextJob ?? saveData.job ?? 0,
+        // A replay borrows the campaign's purse. A new game starts with forty pounds.
+        cash: ((chapterReplay || n > 1) && saveData.cash) || 40,
+        owned: ((chapterReplay || n > 1) && saveData.owned) || {},
+        goods: ((chapterReplay || n > 1) && saveData.goods) || {},
+        ...kept,
       };
+  wallet.tidy();
+  if (!human) {
+    originalPlayer = p.model;
+    human = person(0xe1c99c, false, 5);
+    storyActors = locals.slice(0, 4).map((o, i) => ({
+      x: -3 + i * 2,
+      z: -1.91,
+      dir: PI,
+      model: person(routes[i][0], false, i),
+      speed: 0,
+    }));
+  }
   nextJob = null;
+  if (resume) daily.adopt();
+  else if (n < 3) daily.begin(n);
   originalPlayer.root.visible = false;
   human.root.visible = true;
   p.model = human;
@@ -234,9 +253,15 @@ let roomTime = 0,
   effect = "",
   effectTime = 0,
   current = null;
+let asideRoom = 0;
 function say(line, time = 3) {
   $("aside").textContent = line;
+  asideRoom = line ? ($("aside").offsetHeight || 0) + 4 : 0;
   asideEnd = roomTime + time;
+}
+function hush() {
+  $("aside").textContent = "";
+  asideRoom = 0;
 }
 function setupRoom(resume = false) {
   firstHunger.clear();
@@ -248,20 +273,27 @@ function setupRoom(resume = false) {
   resetView();
   walkTo = current = streetCorner = streetGoal = null;
   roomTime = 0;
+  for (const s of speech) s.el.remove();
+  speech = [];
+  clearCrowd();
   story.lastWrite = 0;
   effect = "";
   effectTime = 0;
-  $("aside").textContent = "";
+  hush();
   $("waymarks").replaceChildren();
   marks = [];
   $("dread").style.cssText = "";
   for (let group of Object.values(rooms)) group.visible = false;
   storyActors.forEach((a) => (a.model.root.visible = false));
+  clearShop();
   if (pet) pet.root.visible = false;
   city.visible = !indoors();
+  daily.clearGlimpse();
+  duskLight(story.room === "town" ? (daily.still() ? 0.35 : 1) : 0);
   if (story.ch===4.5 && city.visible) humanity.locks();
   let bar = story.room === "bar";
   castOverride = [p];
+  seatCast();
   Object.assign(p, {
     x: bar ? -2.85 : 0,
     z: bar ? 1.57 : 2.72,
@@ -278,10 +310,11 @@ function setupRoom(resume = false) {
   });
   if (story.room==="echo") echoes.start();
   else if (story.room==="vigil") humanity.service();
-  else if (story.ch === 3.5) firstHunger.start();
+  else if (story.ch === 3.5 && !indoors()) firstHunger.start();
   else if (indoors()) {
     roomMesh(story.room).visible = true;
-    if (bar) {
+    if (story.room === "shop") setupShop(resume);
+    else if (bar) {
       if (!story.served.some(Boolean))
         say("Tap a name or walk up to the counter.", 4);
       storyActors.forEach((a, i) => {
@@ -292,10 +325,15 @@ function setupRoom(resume = false) {
       });
     } else if (!story.pet) pickPet();
     else showPet();
+    if (story.room === "flat" && daily.on() && story.pet) daily.wake();
+    if (story.room === "flat" && story.ch === 3.5) firstHunger.wake();
   } else if (story.room === "shift") {
     outsideSetup(resume);
     setupShift(resume);
-  } else outsideSetup(resume);
+  } else {
+    outsideSetup(resume);
+    if (story.room === "town") daily.townSetup();
+  }
   if (resume && story.position) Object.assign(p, story.position);
   persist();
   storyFrame(0);
@@ -317,6 +355,7 @@ function showPet() {
     silence();
     return;
   }
+  if (story.phase === "wake" || story.ch === 3.5) return;
   say(story.name + " hears the key and comes running.");
   if (story.ch === 2)
     say(
@@ -362,6 +401,7 @@ function namePet(kind) {
 }
 function petTick(dt) {
   if (story.ch === 3) return;
+  if (story.ch === 3.5) return firstHunger.petStep(dt);
   if (!pet?.root.visible) return;
   const v = pet.root.position;
   let bowl = effect === "food" && roomTime < effectTime;
@@ -381,7 +421,7 @@ function petTick(dt) {
   }
   pet.root.rotation.y = step > 0.001 ? -f : -angle(v, p);
   pet.tail.rotation.z = sin(roomTime * 10) * 0.67;
-  if (story.ch === 2 && roomTime > 1.4) {
+  if (story.ch === 2 && story.phase !== "wake" && roomTime > 1.4 && !bowl && effect !== "pet") {
     pet.root.rotation.y = 0;
     pet.tail.rotation.z = 0.2;
     pet.head.rotation.x = 0.44;
@@ -402,7 +442,8 @@ function petTick(dt) {
       : 0;
 }
 function afterShift() {
-  if (story.ch===4.5) return humanity.finish();
+  if (story.ch===4.5) return story.lastMemory===town().night ? humanity.finish() : paySlip(() => humanity.finish());
+  if (daily.on()) return daily.clockOut();
   // Chapter one ends its shift with an ordinary walk home. Mostly ordinary.
   story.event = 0;
   room("walk");
@@ -427,11 +468,14 @@ function rest() {
 function objectives() {
   if (story.room==="echo") return echoes.goals();
   if (story.room==="vigil") return humanity.goals();
+  if (story.room==="shop") return shopGoals();
   if (story.ch === 3.5) return firstHunger.goals();
   if (story.ch === 3) return trailGoals();
   if (bench) return [[], bench.hint()];
+  if (story.room === "town") return daily.townGoals();
+  if (story.room === "flat" && daily.on()) return story.pet ? daily.flatGoals() : [[], ""];
   if (story.room === "shift") return shiftGoals();
-  if (story.ch === 2 || story.room === "walk") return walkGoals();
+  if (story.room === "walk" || (story.ch === 2 && story.room === "flat")) return walkGoals();
   if (story.room === "bar") {
     let list = [];
     // Some jobs happen out on the streets. Collect what you need first.
@@ -455,10 +499,10 @@ function objectives() {
         ],
         jobs[jobIndex()].task,
       ];
-    locals.forEach((o, i) => {
+    locals.slice(0, 4).forEach((o, i) => {
       if (!story.served[i])
         list.push({
-          label: o.name,
+          label: locals[who(i)].name,
           action: jobs[jobIndex()].verb,
           x: -3 + i * 2,
           z: 0.15,
@@ -469,7 +513,7 @@ function objectives() {
         });
     });
     // Hold the door for a moment, long enough to notice the window.
-    if (!list.length && story.ch === 1 && !story.peeked && (story.peek || 0) < 2.8)
+    if (!list.length && story.ch === 1 && story.day === 3 && !story.peeked && (story.peek || 0) < 2.8)
       return [[], "That’s everyone"];
     if (!list.length)
       list.push({
@@ -594,10 +638,11 @@ function markerUI() {
     $("waymarks").append(tag);
     marks.push(tag);
   }
+  const placed = [];
   marks.forEach((el, i) => {
     let o = list[i];
-    hide(el, !o);
-    if (!o) return;
+    hide(el, !o || o.quiet);
+    if (!o || o.quiet) return;
     show(el, "text", o.label);
     let v = new T.Vector3(o.x, o.y, o.pz ?? o.z).project(cam);
     let x = (1 + v.x) * 50,
@@ -606,12 +651,23 @@ function markerUI() {
       x = sin(angle(p, o) - p.yaw) > 0 ? 91 : 9;
       y = 44;
     }
-    show(el, "left", clamp(x, 9, 91).toFixed(1) + "%");
-    show(
-      el,
-      "top",
-      clamp(y, (100 * (barBottom + 37)) / innerHeight, 65).toFixed(1) + "%",
-    );
+    // Leave the corner map its corner.
+    const low = (100 * (barBottom + 46 + asideRoom)) / innerHeight,
+      map = $("minimap").hidden ? null : $("minimap").getBoundingClientRect();
+    if (map && y * innerHeight < (map.bottom + 24) * 100)
+      x = Math.max(x, (100 * (map.right + el.offsetWidth / 2 + 8)) / innerWidth);
+    x = clamp(x, 9, 91);
+    y = clamp(y, low, 65);
+    // Two names in the same place stack instead of covering each other.
+    const w = (100 * (el.offsetWidth || 70)) / innerWidth + 0.6, h = (100 * (el.offsetHeight || 40)) / innerHeight + 1;
+    for (let k = 0; k < 4; k++) {
+      const hit = placed.find((q) => Math.abs(q.x - x) < (q.w + w) / 2 && Math.abs(q.y - y) < (q.h + h) / 2);
+      if (!hit) break;
+      y = hit.y + (hit.h + h) / 2;
+    }
+    placed.push({ x, y, w, h });
+    show(el, "left", x.toFixed(1) + "%");
+    show(el, "top", y.toFixed(1) + "%");
     el.onclick = () => {
       current = o;
       storyAct();
@@ -634,12 +690,12 @@ function storyStep(dt) {
   if (bench) {
     roomTime += dt;
     benchStep(dt);
-    if (roomTime > asideEnd) $("aside").textContent = "";
+    if (roomTime > asideEnd) hush();
     return;
   }
   if (cab) {
     drive(dt);
-    if (roomTime > asideEnd) $("aside").textContent = "";
+    if (roomTime > asideEnd) hush();
     return;
   }
   roomTime += dt;
@@ -648,7 +704,10 @@ function storyStep(dt) {
     inputZ = stick.z + +!!keys.KeyW - !!keys.KeyS;
   let m = clamp(hypot(inputX, inputZ)),
     f = p.yaw + atan2(inputX, inputZ);
-  if (bar_ && !biting()) windowWatcher(dt);
+  if (bar_ && !biting()) {
+    windowWatcher(dt);
+    chatterStep(dt);
+  }
   if (story.ch === 3.5 && firstHunger.busy()) {
     firstHunger.tick(dt);
     return;
@@ -676,7 +735,7 @@ function storyStep(dt) {
       p.x = clamp(q.x, -5.22, 5.25);
       p.z = clamp(
         q.z,
-        story.room === "bar"
+        story.room === "bar" || story.room === "shop"
           ? -0.03
           : p.x < -2.37
             ? -0.78
@@ -702,7 +761,8 @@ function storyStep(dt) {
   else if (story.room==="vigil") humanity.vigilTick();
   else if (story.ch === 3.5) firstHunger.tick(dt);
   else outsideStep(dt);
-  if (roomTime > asideEnd) $("aside").textContent = "";
+  if (!indoors()) daily.tick(dt);
+  if (roomTime > asideEnd) hush();
   if (story && roomTime - (story.lastWrite || 0) > 1) {
     savePlace();
   }
@@ -723,12 +783,12 @@ function storyFrame(dt) {
     }
   }
   if (mode !== "story") return;
-  if (!indoors()) elapsed = roomTime;
+  elapsed = roomTime;
   const roomIn = indoors(),
     bar = story.room === "bar";
-  sound.city.gain.value = story.ch === 3 && roomIn ? 0 : roomIn ? 0.023 : 0.13;
+  sound.city.gain.value = story.room === "wood" ? 0.045 : story.ch === 3 && roomIn ? 0 : roomIn ? 0.023 : 0.13;
   for (let a of castOverride) pose(a, animDt);
-  if (story.ch === 3.5) firstHunger.pose();
+  if (story.ch === 3.5 && !roomIn) firstHunger.pose();
   if (roomIn) {
     if (effect === "pet" && roomTime < effectTime && p.speed < 0.1) {
       p.model.spine.rotation.x = -0.96;
@@ -743,20 +803,31 @@ function storyFrame(dt) {
     cam.updateMatrixWorld();
     }
   } else streetCamera();
-  if(story.ch===3.5) firstHunger.portrait();
-  show($("storyLabel"), "text", story.room==="echo" ? "Memory · "+((story.recalled||0)+1)+" / 3" : story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? "First Hunger" : [
+  if (story.room==="echo") echoes.view();
+  if(story.ch===3.5 && !roomIn) firstHunger.portrait();
+  show($("storyLabel"), "text", story.room==="echo" ? "Memory · "+((story.recalled||0)+1)+" / 3" : story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? firstHunger.label() + " · First hunger" : [
     "",
     "I · Normal Life",
     "II · Am I going crazy?",
     "III · The blood trail",
   ][story.ch]);
+  if (daily.on()) show($("storyLabel"), "text", dayNames[story.day] + " · " + (story.ch === 1 ? "Normal life" : "Am I going crazy?"));
   show(
     $("time"),
     "text",
-    story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shift" ? jobs[jobIndex()].name : "",
+    story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shop" ? storefronts[story.shop].short : story.room === "shift" ? jobs[jobIndex()].name : "",
   );
-  show($("goal"), "text", story.ch === 2 ? "Night " + story.night + " / 3" : "");
+  show($("goal"), "text", daily.on() ? { town: "Evening", bar: "On shift", shift: "On shift", walk: "Late", flat: story.phase === "wake" ? "Afternoon" : "Late", shop: "Evening" }[story.room] || "" : "");
+  speech = speech.filter((s) => {
+    if (elapsed < s.until && (!roomIn || story.room === "bar")) return true;
+    s.el.remove();
+    return false;
+  });
+  speechUI();
   markerUI();
+  purseUI();
+  atlas.ui();
+  showDecor();
   afterHours.tick();
   renderNight();
 }

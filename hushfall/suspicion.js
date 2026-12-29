@@ -195,7 +195,7 @@ function search(dt) {
     !seen &&
     !observed &&
     quiet &&
-    (p.lit < 0.38 || (!!a && !clear(a, p, 0.04, 1.2)));
+    (p.lit < lightField.exposed || (!!a && !clear(a, p, 0.04, 1.2)));
   concealed = hidden ? concealed + dt : 0;
   if (concealed > S.hideDelay && elapsed - lastAlarm > S.hideDelay)
     suspicion = Math.max(0, suspicion - S.decay * dt);

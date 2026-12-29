@@ -168,7 +168,7 @@ const evolution = (() => {
       case "Pulse": vision=elapsed+12;break;
       case "Blackout": ok=cathedral.active ? cathedral.counter(name) : blackout();break;
       case "Slip": {
-        if(cathedral.active ? !cathedral.shadow() : p.lit>=.34) return notify("Find shadow first");
+        if(cathedral.active ? !cathedral.shadow() : p.lit>=lightField.exposed) return notify("Find shadow first");
         const x=p.x,z=p.z;
         for(let i=0;i<36;i++){
           const dx=sin(p.yaw)*.18,dz=-cos(p.yaw)*.18;

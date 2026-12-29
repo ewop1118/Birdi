@@ -17,6 +17,11 @@ const hairColors = [
   ["Burgundy", [0x1d1016, 0x3c141f, 0x5b1b2a, 0x742435, 0x883041]],
   ["Blue tips", [0x14141c, 0x1a2036, 0x223764, 0x2c5191, 0x3c6db4]],
   ["Violet tips", [0x17131c, 0x2a1d3b, 0x46305f, 0x614584, 0x7a5aa3]],
+  // Mixed to order at Crown & Coil.
+  ["Rose gold", [0x3a2422, 0x6f443d, 0xa66d60, 0xcd9383, 0xe3b3a0]],
+  ["Emerald tips", [0x121816, 0x15302a, 0x1c5444, 0x27775e, 0x3a9a78]],
+  ["Cherry", [0x240d12, 0x4c111b, 0x7d1826, 0xa52433, 0xc13b45]],
+  ["Ash", [0x3a3634, 0x57524e, 0x77706a, 0x958d85, 0xb0a79d]],
 ];
 const skinTones = [
   0x2f1c17, 0x3f261d, 0x4e2f23, 0x5e3829, 0x6e4330, 0x7f4e37, 0x8f5b40, 0xa06a4b,
@@ -29,10 +34,12 @@ const eyeColors = [
 const cloths = [
   0xe1c99c, 0x6b5f59, 0x23262c, 0xb9b6ae, 0x6d2f33, 0x2f4a63, 0x38553f, 0x8a6334,
   0x4d3a63, 0x9a4f32,
+  // Dyed cloth from Second Skin and Vesper & Daughters.
+  0x1f5c58, 0xb8862f, 0x7b1e2e, 0xc9b8d6, 0x2b2036, 0xefe9dc,
 ];
 const coatColors = {
   Midnight: 0x101925, Oxblood: 0x2f1118, Forest: 0x12261e, Charcoal: 0x202226,
-  Plum: 0x241530, Umber: 0x2a1d15,
+  Plum: 0x241530, Umber: 0x2a1d15, Bordeaux: 0x4a121d, Bone: 0x8d8577, Verdigris: 0x17403b,
 };
 const bodyTypes = [
   // Height, build, shoulders, waist, hips
@@ -98,16 +105,24 @@ const hairTypes = [
   "Low fade", "Taper fade", "360 waves", "Silk press", "Curly bob",
   "Buzz cut", "Short sweep", "Side part", "Long straight", "Long waves",
   "Ponytail", "Top bun", "Bald", "Fulani crown", "Coil hawk with cuffs",
+  "Butterfly locs", "Goddess braids", "Passion twists", "Finger waves", "Crown braid", "Tapered curls",
 ];
 const beardTypes = ["None", "Stubble", "Mustache", "Goatee", "Faded beard", "Full beard", "Long beard"];
-const headwear = ["None", "Durag", "Bonnet", "Headwrap", "Beanie", "Cap"];
-const extraTypes = ["None", "Round glasses", "Square glasses", "Shades", "Earrings", "Nose ring", "Cheek scar", "Brow scar", "Wired earbuds"];
-const outfits = ["Waistcoat", "Crewneck", "T-shirt", "Hoodie", "Denim jacket", "Puffer", "Long coat", "Sweater and skirt", "Varsity jacket", "Double-breasted pea coat"];
+const headwear = ["None", "Durag", "Bonnet", "Headwrap", "Beanie", "Cap", "Wide-brim hat", "Newsboy cap", "Satin scarf"];
+const extraTypes = ["None", "Round glasses", "Square glasses", "Shades", "Earrings", "Nose ring", "Cheek scar", "Brow scar", "Wired earbuds", "Gold wire glasses", "Cat-eye glasses", "Amber lenses"];
+const outfits = ["Waistcoat", "Crewneck", "T-shirt", "Hoodie", "Denim jacket", "Puffer", "Long coat", "Sweater and skirt", "Varsity jacket", "Double-breasted pea coat",
+  "Flannel overshirt", "Leather jacket", "Cable cardigan", "Corduroy blazer", "Ankara wrap dress", "Velvet dress coat", "Three-piece suit", "Capelet trench"];
+const shoeTypes = ["Work boots", "White trainers", "High-tops", "Chelsea boots", "Platform boots", "Loafers", "Heeled boots", "Laced combat boots"];
+const neckTypes = ["None", "Fine gold chain", "Rope chain", "Pearl strand", "Velvet choker", "Silver locket", "Cowrie necklace"];
+const earTypes = ["None", "Gold hoops", "Bamboo hoops", "Silver drops", "Ear cuffs", "Pearl studs"];
+const handTypes = ["None", "Leather watch", "Gold watch", "Stacked bangles", "Signet rings", "Fingerless gloves"];
+const nightTypes = ["The long coat", "My own clothes"];
 
 const lookSlot = "hushfall.look.1";
 const defaultLook = {
   body: 0, skin: 5, hair: 0, hairColor: 0, brow: 1, eye: 0, eyeColor: 0,
   nose: 1, mouth: 0, beard: 0, wear: 0, extra: 0, outfit: 0, cloth: 0, coat: 0,
+  shoes: 0, neck: 0, ears: 0, hands: 0, night: 0,
 };
 const lookSizes = {
   body: bodyTypes.length, skin: skinTones.length, hair: hairTypes.length,
@@ -115,6 +130,11 @@ const lookSizes = {
   eyeColor: eyeColors.length, nose: noseTypes.length, mouth: mouthTypes.length,
   beard: beardTypes.length, wear: headwear.length, extra: extraTypes.length,
   outfit: outfits.length, cloth: cloths.length, coat: Object.keys(coatColors).length,
+  shoes: shoeTypes.length, neck: neckTypes.length, ears: earTypes.length, hands: handTypes.length, night: nightTypes.length,
+};
+// Everything up to here has always been free. The rest is sold in shops.js.
+const freeLook = {
+  hair: 34, hairColor: 12, wear: 6, extra: 9, outfit: 10, cloth: 10, coat: 6, shoes: 1, neck: 1, ears: 1, hands: 1,
 };
 function cleanLook(o) {
   const out = { ...defaultLook };
@@ -340,9 +360,27 @@ function buildHair(head, part, L, skin) {
     for (const [x, y, w] of [[-0.045, 0.375, 0.13], [0.05, 0.38, 0.13], [0, 0.405, 0.12]]) put("ball", x, y, 0.0, w, 0.11, 0.12, x ? c : dim(c, 0.8), false);
     return [];
   }
+  if (wear === "Satin scarf") {
+    // Folded, tied low at the back, with the ends left long.
+    const c = 0xa8324a, k = 0xe9b45f;
+    put("ball", 0, 0.242, 0.024, 0.276, 0.226, 0.298, c, false);
+    for (let i = 0; i < 9; i++) {
+      const a = 0.5 + i * 0.3;
+      for (const s of [-1, 0, 1]) put("ball", s * 0.07 * sin(a), 0.236 + sin(a) * 0.112, 0.024 - cos(a) * 0.144, 0.026, 0.02, 0.026, (i + s) % 2 ? k : 0x3b1c3f);
+    }
+    put("limb", 0, 0.26, 0.01, 0.279, 0.026, 0.302, dim(c, 0.62)).rotation.x = -0.12;
+    put("ball", 0, 0.19, 0.17, 0.075, 0.06, 0.05, dim(c, 0.8), false);
+    const h = new T.Group();
+    h.position.set(0, 0.18, 0.178);
+    h.userData.lag = 1;
+    head.add(h);
+    for (const s of [-1, 1])
+      for (let i = 0; i < 4; i++) part(h, "block", (0.03 + i * 0.008) * s, -0.04 - i * 0.055, 0.008 + i * 0.006, 0.05 - i * 0.004, 0.06, 0.012, i % 2 ? c : dim(c, 0.82), true).rotation.z = 0.2 * s;
+    return [h];
+  }
   let hinges = [];
-  const hat = wear === "Beanie" || wear === "Cap";
-  const long = ["Neck locs", "Short locs", "Long locs", "Two-strand twists", "Box braids", "Knotless braids", "Long straight", "Long waves", "Silk press", "Braided ponytail", "Ponytail"];
+  const hat = ["Beanie", "Cap", "Wide-brim hat", "Newsboy cap"].includes(wear);
+  const long = ["Neck locs", "Short locs", "Long locs", "Two-strand twists", "Box braids", "Knotless braids", "Long straight", "Long waves", "Silk press", "Braided ponytail", "Ponytail", "Butterfly locs", "Goddess braids", "Passion twists"];
   const style = hat && !long.includes(name) ? (name === "Bald" ? "Bald" : "Taper fade") : name;
 
   if (style === "Neck locs") hinges = addLocs(head, part, tones);
@@ -374,6 +412,54 @@ function buildHair(head, part, L, skin) {
     }
     for(const s of [-1,1]) for(let j=0;j<3;j++)
       put("limb",s*.118,.25+j*.011,-.042+j*.036,.019,.029,.018,0xd2a053).rotation.z=s*.3;
+  } else if (style === "Butterfly locs") {
+    // Wrapped loosely, with loops left standing off every loc.
+    cap(root);
+    hinges = hangStrands(head, part, tones, [[17, 0.98, 0.326, -0.17, 0.76], [12, 0.85, 0.29, -0.22, 1.15]], { thick: 0.04, steps: 4 });
+    hinges.forEach((h, i) => {
+      for (let k = 0; k < 5; k++) {
+        const y = -0.05 - k * 0.072, s = (k + i) % 2 ? 1 : -1;
+        part(h, "ball", s * 0.021, y, 0.012 * (k % 3 - 1), 0.03, 0.044, 0.026, tones[Math.min(4, 1 + ((k + i) % 4))], true).rotation.z = s * 0.7;
+      }
+    });
+  } else if (style === "Goddess braids") {
+    // Neat braids with loose curls let out along the length.
+    cap(mixColor(root, skin, 0.12));
+    hinges = hangStrands(head, part, tones, [[17, 0.92, 0.324, -0.25, 0.76], [10, 0.8, 0.29, -0.3, 1.2]], { thick: 0.031, steps: 3, kind: "braid", neat: true });
+    hinges.forEach((h, i) => {
+      if (i % 2) return;
+      for (let k = 0; k < 6; k++) part(h, "ball", 0.026 * cos(k * 2 + i), -0.14 - k * 0.05, 0.026 * sin(k * 2 + i), 0.022, 0.036, 0.022, tones[2 + (k % 3)], true);
+    });
+    for (let i = 0; i < 3; i++) put("limb", -0.09 + i * 0.085, 0.31, -0.07, 0.026, 0.02, 0.026, 0xdfb25f).rotation.x = 1.1;
+  } else if (style === "Passion twists") {
+    cap(root);
+    hinges = hangStrands(head, part, tones, [[18, 1, 0.326, -0.1, 0.7], [13, 0.86, 0.29, -0.16, 1.12]], { thick: 0.043, steps: 3, kind: "twist", wave: 0.011 });
+  } else if (style === "Finger waves") {
+    // Lacquered close to the scalp, ridge after ridge, with a curl at the temple.
+    cap(root);
+    for (let j = 0; j < 8; j++)
+      for (let k = 0; k <= 10; k++) {
+        const across = -1 + (2 * k) / 10,
+          a = 0.7 + j * 0.27 + 0.13 * sin(k * 1.55),
+          ring = Math.sqrt(1 - (across * 0.86) ** 2);
+        put("ball", across * 0.122, 0.2 + sin(a) * 0.139 * ring + 0.006, 0.02 - cos(a) * 0.147 * ring, 0.034, 0.019, 0.036, j % 2 ? tones[2] : tones[0]).rotation.x = a;
+      }
+    for (const s of [-1, 1]) for (let i = 0; i < 5; i++) put("ball", s * (0.123 - 0.012 * sin(i)), 0.2 - i * 0.012, -0.06 + 0.017 * cos(i * 1.3), 0.018, 0.018, 0.018, tones[1]);
+  } else if (style === "Crown braid") {
+    cap(mixColor(root, skin, 0.08));
+    for (let i = 0; i < 34; i++) {
+      const a = (i / 34) * 2 * PI, lift = 0.285 + 0.026 * cos(a) * -1;
+      for (const s of [-1, 1]) put("ball", sin(a) * (0.128 + s * 0.011), lift + s * (i % 2 ? 0.016 : -0.016), 0.02 - cos(a) * (0.135 + s * 0.011), 0.044, 0.042, 0.044, tones[1 + ((i + (s > 0 ? 1 : 0)) % 3)], i % 6 !== 0);
+    }
+    for (let i = 0; i < 5; i++) put("ball", 0.05 * (i - 2), 0.318 + 0.01 * (i % 2), -0.085 + 0.012 * Math.abs(i - 2), 0.02, 0.02, 0.02, 0xf4ecd8);
+  } else if (style === "Tapered curls") {
+    fade([0.24, 0.5, 0.78]);
+    put("ball", 0, 0.268, 0.004, 0.25, 0.18, 0.26, root, false);
+    for (let i = 0; i < 46; i++) {
+      const a = i * 2.39996, q = Math.sqrt((i + 0.5) / 46) * 0.118, z = -0.012 + sin(a) * q;
+      put("ball", cos(a) * q, 0.352 + 0.03 * (1 - (q / 0.118) ** 2) - (z > 0.04 ? 0.02 : 0) + 0.008 * (i % 3), z - 0.012, 0.052, 0.058, 0.052, tones[1 + (i % 4)], i % 5 !== 0);
+    }
+    edge(0.283);
   } else if (style === "Short locs") {
     cap(root);
     hinges = hangStrands(head, part, tones, [[19, 0.97, 0.33, 0.135, 0.78], [14, 0.84, 0.3, 0.085, 1.15]], { thick: 0.036, steps: 2 });
@@ -534,7 +620,21 @@ function buildHair(head, part, L, skin) {
       put("ball", 0.02, 0.405, 0.03, 0.09, 0.07, 0.09, mid);
     }
   }
-  if (hat) {
+  if (wear === "Wide-brim hat") {
+    const c = 0x2a2226;
+    put("limb", 0, 0.268, 0.006, 0.55, 0.022, 0.57, c, false).rotation.x = 0.05;
+    put("limb", 0, 0.345, 0.01, 0.268, 0.15, 0.292, dim(c, 1.25), false);
+    put("limb", 0, 0.296, 0.01, 0.28, 0.034, 0.304, 0x8a3040);
+    put("block", 0, 0.422, 0.01, 0.05, 0.02, 0.2, dim(c, 0.7));
+    put("block", 0.142, 0.312, 0.01, 0.012, 0.075, 0.035, 0xd9b26a).rotation.x = 0.3;
+  } else if (wear === "Newsboy cap") {
+    const c = 0x5d5344;
+    put("ball", 0, 0.29, 0.03, 0.34, 0.19, 0.37, c, false);
+    for (let i = 0; i < 6; i++) put("ball", 0.075 * sin(i * 1.047), 0.366, 0.03 - 0.08 * cos(i * 1.047), 0.014, 0.022, 0.13, dim(c, 0.74)).rotation.y = -i * 1.047;
+    put("ball", 0, 0.386, 0.03, 0.035, 0.022, 0.035, dim(c, 0.66));
+    put("limb", 0, 0.248, 0.01, 0.29, 0.04, 0.312, dim(c, 0.78), false);
+    put("block", 0, 0.262, -0.168, 0.19, 0.016, 0.1, dim(c, 0.6), false).rotation.x = 0.2;
+  } else if (hat) {
     const c = wear === "Cap" ? 0x2c3a4c : 0x6a3a3c;
     put("ball", 0, 0.278, 0.016, 0.31, 0.235, 0.33, c, false);
     if (wear === "Beanie") put("limb", 0, 0.252, 0.012, 0.312, 0.062, 0.332, dim(c, 0.72), false);
@@ -587,10 +687,12 @@ function buildExtra(head, spine, part, L, skin) {
       m.rotation.z = r;
       return m;
     };
-  if (name.endsWith("glasses") || name === "Shades") {
-    const c = 0x17181c,
+  if (name.endsWith("glasses") || name === "Shades" || name === "Amber lenses") {
+    const c = name === "Gold wire glasses" || name === "Amber lenses" ? 0xd9ae57 : name === "Cat-eye glasses" ? 0x5c1f2c : 0x17181c,
       z = -0.151,
-      round = name === "Round glasses";
+      round = name === "Round glasses" || name === "Gold wire glasses" || name === "Amber lenses";
+    if (name === "Amber lenses") for (const s of [-1, 1]) put("ball", 0.052 * s, 0.174, z + 0.003, 0.064, 0.056, 0.01, 0xb8642a);
+    if (name === "Cat-eye glasses") for (const s of [-1, 1]) put("block", 0.094 * s, 0.206, z, 0.034, 0.013, 0.013, c, 0.5 * s);
     for (const s of [-1, 1]) {
       const x = 0.052 * s;
       if (name === "Shades") put("block", x, 0.174, z, 0.082, 0.05, 0.014, c);
@@ -644,6 +746,118 @@ function buildOutfit(spine, head, part, L, skin, hip, waist, broad) {
       for(let j=0;j<4;j++)put("ball",s*.067,.06+j*.109,-.187,.027,.028,.023,0xc4a671);
     }
     put("limb",0,.64,.015,.28,.14,.26,dim(c,.68));
+  } else if (name === "Flannel overshirt") {
+    // Open over a pale tee. The check is laid on as crossing bands.
+    hem(0.2, 0.06);
+    put("ribs", 0, 0.4, 0, 0.55 * broad, 0.52, 0.34, c);
+    put("block", 0, 0.34, -0.158, 0.13, 0.56, 0.03, 0xd9d2c2);
+    for (const y of [0.02, 0.17, 0.32, 0.47]) for (const s of [-1, 1]) put("block", 0.135 * s, y, -0.164, 0.12, 0.022, 0.022, dim(c, 0.45));
+    for (const s of [-1, 1]) for (const x of [0.1, 0.17]) put("block", x * s, 0.27, -0.161, 0.014, 0.5, 0.02, mixColor(c, 0xf0d9a8, 0.45));
+    for (const y of [0.05, 0.2, 0.35, 0.5]) put("limb", 0, y, 0.012, 0.52 * Math.max(waist, 0.95), 0.02, 0.335, dim(c, 0.5));
+    for (const s of [-1, 1]) {
+      put("block", 0.125 * s, 0.43, -0.172, 0.085, 0.09, 0.016, dim(c, 0.78));
+      part(spine, "block", 0.075 * s, 0.625, -0.09, 0.09, 0.07, 0.1, dim(c, 0.85)).rotation.z = 0.4 * s;
+    }
+  } else if (name === "Leather jacket") {
+    const d = 0x1d1a1e, shine = 0x4a444d;
+    put("limb", 0, 0.24, 0, 0.43 * waist * 1.06, 0.3, 0.31 * waist * 1.05, d);
+    put("ribs", 0, 0.42, 0.003, 0.56 * broad, 0.5, 0.345, d);
+    put("block", 0.012, 0.37, -0.16, 0.12, 0.46, 0.03, c);
+    put("limb", 0, 0.1, 0, 0.44 * waist * 1.05, 0.06, 0.32 * waist * 1.05, 0x121014);
+    put("block", 0.03, 0.1, -0.168, 0.05, 0.045, 0.02, 0xb9bdc0);
+    for (const s of [-1, 1]) {
+      put("block", 0.088 * s, 0.535, -0.156, 0.085, 0.19, 0.045, shine).rotation.z = -0.5 * s;
+      put("block", 0.17 * s, 0.6, 0.0, 0.1, 0.02, 0.09, shine);
+      put("block", 0.13 * s, 0.24, -0.166, 0.09, 0.012, 0.014, 0xb9bdc0).rotation.z = 0.5 * s;
+      part(spine, "block", 0.075 * s, 0.645, -0.05, 0.08, 0.085, 0.14, d).rotation.z = 0.35 * s;
+    }
+    for (let j = 0; j < 7; j++) put("block", 0.072 - j * 0.004, 0.16 + j * 0.05, -0.174, 0.01, 0.026, 0.01, 0xc9cccf);
+    return d;
+  } else if (name === "Cable cardigan") {
+    put("skirt", 0, 0.0, 0, 0.54 * hip, 0.36, 0.42 * hip, c);
+    put("ribs", 0, 0.4, 0, 0.56 * broad, 0.52, 0.35, c);
+    put("block", 0, 0.42, -0.156, 0.1, 0.36, 0.036, 0x2c2a30);
+    for (const s of [-1, 1]) {
+      for (let j = 0; j < 8; j++) put("ball", s * (0.12 + (j % 2 ? 0.014 : -0.014)), 0.02 + j * 0.07, -0.168, 0.034, 0.062, 0.026, mixColor(c, 0xffffff, 0.16));
+      put("limb", 0.066 * s, 0.33, -0.166, 0.03, 0.6, 0.03, dim(c, 0.8)).rotation.z = -0.05 * s;
+    }
+    for (let j = 0; j < 4; j++) put("ball", 0.062, 0.06 + j * 0.085, -0.186, 0.026, 0.026, 0.014, 0x5b3a26);
+    put("limb", 0, 0.655, 0.02, 0.22, 0.07, 0.23, dim(c, 0.86));
+  } else if (name === "Corduroy blazer") {
+    put("skirt", 0, 0.03, 0, 0.53 * hip, 0.32, 0.4 * hip, c);
+    put("ribs", 0, 0.41, 0, 0.56 * broad, 0.52, 0.345, c);
+    for (let j = -5; j <= 5; j++) {
+      if (Math.abs(j) < 2) continue;
+      put("limb", j * 0.038, 0.23, -0.158 + 0.012 * Math.abs(j) * 0.5, 0.009, 0.44, 0.012, dim(c, 0.74));
+      put("limb", j * 0.036, 0.25, 0.152 - 0.004 * Math.abs(j), 0.009, 0.5, 0.012, dim(c, 0.74));
+    }
+    put("block", 0, 0.46, -0.158, 0.105, 0.28, 0.028, 0xe8dfca);
+    put("limb", 0, 0.47, -0.178, 0.026, 0.25, 0.012, 0x5c2733);
+    for (const s of [-1, 1]) {
+      put("block", 0.082 * s, 0.5, -0.168, 0.066, 0.25, 0.03, dim(c, 0.82)).rotation.z = -0.24 * s;
+      put("block", 0.135 * s, 0.13, -0.176, 0.1, 0.03, 0.016, dim(c, 0.62));
+    }
+    put("block", -0.15, 0.44, -0.166, 0.05, 0.036, 0.012, 0xe7c9a0);
+  } else if (name === "Ankara wrap dress") {
+    // Wax print: rings and darts in two colours over the chosen cloth.
+    const a = 0xe3a13a, b = 0x173f5f;
+    put("ribs", 0, 0.41, 0, 0.525 * broad, 0.5, 0.325, c);
+    put("limb", 0, 0.2, 0, 0.4 * waist * 1.05, 0.16, 0.285 * waist * 1.05, c);
+    put("skirt", 0, -0.2, 0, 0.66 * hip, 0.72, 0.6 * hip, c);
+    for (let row = 0; row < 4; row++)
+      for (let k = 0; k < 11; k++) {
+        const f = ((k + (row % 2) / 2) / 11) * 2 * PI, y = 0.02 - row * 0.155, r = 0.214 + row * 0.027;
+        put("ball", sin(f) * r * hip, y, -cos(f) * r * 0.9 * hip, 0.074, 0.08, 0.074, row % 2 ? b : a);
+        put("ball", sin(f) * (r + 0.013) * hip, y, -cos(f) * (r + 0.013) * 0.9 * hip, 0.05, 0.046, 0.05, row % 2 ? a : c);
+      }
+    for (let row = 0; row < 3; row++)
+      for (let k = 0; k < 9; k++) {
+        const f = -1.15 + ((k + (row % 2) / 2) / 8) * 2.3;
+        for (const [turn, w] of [[f, 0.05], [f + PI, 0.05]]) put("ball", sin(turn) * 0.234 * broad, 0.3 + row * 0.1, -cos(turn) * 0.142, w, 0.054, w, (k + row) % 2 ? a : b);
+      }
+    for (const s of [-1, 1]) put("block", 0.05 * s, 0.535, -0.15, 0.028, 0.24, 0.03, a).rotation.z = -0.42 * s;
+    put("limb", 0, 0.165, 0, 0.425 * waist, 0.075, 0.305 * waist, b);
+    put("ball", 0.13 * waist, 0.165, -0.13, 0.09, 0.075, 0.05, b);
+    for (const s of [-1, 1]) put("block", 0.13 * waist + 0.02 * s, 0.03, -0.17, 0.036, 0.24, 0.014, b).rotation.z = 0.12 * s;
+  } else if (name === "Velvet dress coat") {
+    const trim = 0xcda052;
+    put("skirt", 0, -0.18, 0, 0.6 * hip, 0.74, 0.5 * hip, c);
+    put("ribs", 0, 0.4, 0, 0.555 * broad, 0.54, 0.35, c);
+    put("limb", 0, 0.19, 0, 0.42 * waist, 0.1, 0.31 * waist, dim(c, 0.72));
+    put("block", 0, 0.5, -0.16, 0.1, 0.22, 0.034, 0xf0e8d8);
+    for (let j = 0; j < 3; j++) put("ball", 0, 0.58 - j * 0.055, -0.188, 0.105 - j * 0.02, 0.05, 0.03, j % 2 ? 0xd8cfbd : 0xf6efe2);
+    for (const s of [-1, 1]) {
+      put("block", 0.09 * s, 0.5, -0.168, 0.07, 0.29, 0.032, mixColor(c, 0xffffff, 0.14)).rotation.z = -0.3 * s;
+      put("block", 0.055 * s, -0.16, -0.222 * hip, 0.014, 0.62, 0.014, trim).rotation.x = -0.1;
+      for (let j = 0; j < 4; j++) put("ball", 0.075 * s, 0.05 + j * 0.075, -0.176, 0.026, 0.026, 0.016, trim);
+      part(spine, "block", 0.085 * s, 0.68, -0.03, 0.07, 0.13, 0.15, c).rotation.z = 0.24 * s;
+    }
+  } else if (name === "Three-piece suit") {
+    const d = dim(c, 0.62);
+    put("skirt", 0, 0.02, 0, 0.53 * hip, 0.34, 0.41 * hip, c);
+    put("ribs", 0, 0.41, 0, 0.565 * broad, 0.53, 0.345, c);
+    put("block", 0, 0.33, -0.162, 0.15, 0.34, 0.026, d);
+    put("block", 0, 0.54, -0.16, 0.085, 0.17, 0.034, 0xf4efe4);
+    put("block", 0, 0.5, -0.18, 0.034, 0.17, 0.016, 0x7d2434);
+    put("ball", 0, 0.59, -0.176, 0.042, 0.036, 0.022, 0x7d2434);
+    for (const s of [-1, 1]) {
+      put("block", 0.088 * s, 0.475, -0.172, 0.062, 0.3, 0.026, dim(c, 0.84)).rotation.z = -0.2 * s;
+      put("limb", 0.196 * s * broad, 0.59, 0, 0.13, 0.05, 0.19, c).rotation.z = -0.18 * s;
+    }
+    for (let j = 0; j < 4; j++) put("ball", 0, 0.2 + j * 0.065, -0.18, 0.018, 0.018, 0.012, 0xd8b66e);
+    put("block", -0.15, 0.46, -0.176, 0.055, 0.034, 0.014, 0xf4efe4);
+    for (let j = 0; j < 5; j++) put("ball", 0.02 + j * 0.018, 0.265 - 0.016 * sin((j / 4) * PI), -0.184, 0.011, 0.011, 0.011, 0xe2b95a);
+  } else if (name === "Capelet trench") {
+    put("skirt", 0, -0.2, 0, 0.62 * hip, 0.8, 0.52 * hip, c);
+    put("ribs", 0, 0.38, 0, 0.54 * broad, 0.54, 0.35, c);
+    put("skirt", 0, 0.48, 0.004, 0.8 * broad, 0.29, 0.54, mixColor(c, 0xffffff, 0.08));
+    put("limb", 0, 0.345, 0.004, 0.806 * broad, 0.018, 0.546, dim(c, 0.62));
+    put("limb", 0, 0.18, 0, 0.45 * waist, 0.055, 0.33 * waist, dim(c, 0.5));
+    put("block", 0.03, 0.18, -0.172 * waist, 0.07, 0.07, 0.02, 0xc7a463);
+    for (const s of [-1, 1]) {
+      for (let j = 0; j < 3; j++) put("ball", 0.07 * s, -0.03 - j * 0.11, -0.222 * hip - j * 0.013, 0.03, 0.03, 0.02, 0x33241c);
+      part(spine, "block", 0.085 * s, 0.665, -0.055, 0.09, 0.1, 0.15, dim(c, 0.9)).rotation.z = 0.3 * s;
+    }
   } else if (name === "Waistcoat") {
     put("limb", 0, 0.2, 0, 0.415 * waist * 1.08, 0.3, 0.3 * waist * 1.06, 0x2a3440);
     put("ribs", 0, 0.405, 0.002, 0.537 * broad, 0.49, 0.328, 0x2a3440);
@@ -689,4 +903,130 @@ function buildOutfit(spine, head, part, L, skin, hip, waist, broad) {
     put("limb", 0, 0.65, 0.008, 0.19, 0.085, 0.2, c);
   }
   return c;
+}
+
+// Shoes keep the ankle at the old boot's hinge, so every stride still plants.
+function buildShoe(shin, part, kind, fallback) {
+  if (!kind) return part(shin, "boot", 0, -0.4, -0.047, 0.125, 0.14, 0.29, fallback);
+  const foot = new T.Group();
+  foot.position.set(0, -0.4, -0.047);
+  shin.add(foot);
+  const put = (k, x, y, z, w, h, d, c, bare = false) => part(foot, k, x, y, z, w, h, d, c, bare),
+    sole = (h, c, w = 0.13, d = 0.3) => put("block", 0, -0.07 + h / 2, 0, w, h, d, c),
+    laces = (n, y, z, c) => { for (let i = 0; i < n; i++) put("block", 0, y + i * 0.02, z + i * 0.022, 0.07, 0.009, 0.014, c, true).rotation.x = 0.7; },
+    shaft = (h, c, w = 0.142, d = 0.158) => put("limb", 0, 0.05 + h / 2, 0.052, w, h, d, c),
+    name = shoeTypes[kind];
+  if (name === "White trainers") {
+    sole(0.034, 0xf6f3ea);
+    put("boot", 0, 0.008, 0, 0.124, 0.11, 0.286, 0xe6e4dc);
+    for (const s of [-1, 1]) put("block", 0.062 * s, 0.005, 0.02, 0.006, 0.03, 0.09, 0x2f6f63, true).rotation.x = 0.5;
+    put("block", 0, 0.04, 0.143, 0.07, 0.05, 0.01, 0x2f6f63, true);
+    laces(3, 0.018, -0.052, 0xffffff);
+  } else if (name === "High-tops") {
+    sole(0.034, 0xf1ece0);
+    put("boot", 0, 0.012, 0, 0.126, 0.12, 0.288, 0xa3262f);
+    put("ball", 0, -0.03, -0.115, 0.118, 0.055, 0.075, 0xf1ece0);
+    shaft(0.09, 0xa3262f);
+    for (const s of [-1, 1]) put("ball", 0.072 * s, 0.09, 0.05, 0.01, 0.042, 0.042, 0xf1ece0, true);
+    laces(5, 0.02, -0.055, 0xf6f3ea);
+  } else if (name === "Chelsea boots") {
+    sole(0.026, 0x1a1210);
+    put("block", 0, -0.05, 0.1, 0.12, 0.045, 0.085, 0x1a1210);
+    put("boot", 0, 0.01, 0, 0.118, 0.13, 0.292, 0x5a3322);
+    shaft(0.12, 0x5a3322);
+    for (const s of [-1, 1]) put("block", 0.069 * s, 0.075, 0.05, 0.01, 0.11, 0.055, 0x20161a, true);
+    put("block", 0, 0.165, 0.132, 0.022, 0.05, 0.012, 0xc79a5a, true);
+  } else if (name === "Platform boots") {
+    put("block", 0, -0.052, -0.004, 0.142, 0.07, 0.3, 0x15121a);
+    for (let i = 0; i < 6; i++) for (const s of [-1, 1]) put("block", 0.071 * s, -0.066, -0.12 + i * 0.048, 0.008, 0.032, 0.02, 0x3a3344, true);
+    put("boot", 0, 0.03, 0, 0.132, 0.12, 0.286, 0x211b29);
+    shaft(0.17, 0x211b29, 0.15, 0.166);
+    for (let i = 0; i < 3; i++) {
+      put("limb", 0, 0.085 + i * 0.05, 0.05, 0.157, 0.017, 0.174, 0x3b3346, true);
+      put("block", 0.05, 0.085 + i * 0.05, -0.034, 0.03, 0.024, 0.012, 0xc4c9cf, true);
+    }
+  } else if (name === "Loafers") {
+    sole(0.022, 0x1c1210);
+    put("block", 0, -0.052, 0.1, 0.11, 0.035, 0.08, 0x1c1210);
+    put("boot", 0, -0.008, 0, 0.118, 0.1, 0.286, 0x4a1a20);
+    put("block", 0, 0.014, -0.052, 0.1, 0.014, 0.05, 0x6a2a30, true).rotation.x = 0.5;
+    put("block", 0, 0.023, -0.056, 0.05, 0.012, 0.012, 0xe0b65c, true).rotation.x = 0.5;
+    put("limb", 0, 0.055, 0.055, 0.128, 0.06, 0.14, 0xd8d2c4);
+  } else if (name === "Heeled boots") {
+    put("block", 0, -0.045, 0.112, 0.06, 0.09, 0.05, 0x120e12);
+    put("block", 0, -0.06, -0.07, 0.108, 0.02, 0.15, 0x120e12);
+    const f = put("boot", 0, 0.012, 0.002, 0.112, 0.12, 0.284, 0x2a1219);
+    f.rotation.x = -0.12;
+    shaft(0.2, 0x2a1219, 0.136, 0.15);
+    for (let i = 0; i < 6; i++) put("ball", 0.068, 0.075 + i * 0.03, 0.03, 0.012, 0.015, 0.015, 0xd9b26a, true);
+  } else {
+    sole(0.044, 0x0d0c0e, 0.138, 0.304);
+    put("boot", 0, 0.014, 0, 0.13, 0.13, 0.292, 0x26211e);
+    put("ball", 0, -0.012, -0.108, 0.126, 0.08, 0.085, 0x362e29);
+    shaft(0.19, 0x26211e, 0.148, 0.166);
+    laces(9, 0.026, -0.058, 0xb8ab8c);
+    put("limb", 0, 0.238, 0.052, 0.156, 0.022, 0.174, 0x3d342d, true);
+  }
+  return foot;
+}
+function buildJewelry(head, spine, hands, part, L) {
+  const neck = neckTypes[L.neck], ears = earTypes[L.ears], wrist = handTypes[L.hands],
+    gold = 0xe7b650, silver = 0xc9ced4;
+  // A length of beads from one side of the neck to the other, resting on the chest.
+  const drape = (n, wide, low, size, c, alt = c) => {
+    const at = [];
+    for (let i = 0; i < n; i++) {
+      const t = -1 + (2 * i) / (n - 1), y = 0.665 - low * Math.sqrt(1 - t * t),
+        z = -0.066 - 0.126 * (1 - t * t) ** 0.27;
+      at.push(part(spine, "ball", t * wide, y, z, size, size, size, i % 2 ? c : alt, true));
+    }
+    return at;
+  };
+  if (neck === "Fine gold chain") {
+    drape(15, 0.09, 0.13, 0.013, gold);
+    part(spine, "ball", 0, 0.522, -0.194, 0.024, 0.03, 0.012, 0xffd987, true);
+  } else if (neck === "Rope chain") drape(17, 0.1, 0.18, 0.026, gold, 0xb9862f);
+  else if (neck === "Pearl strand") drape(15, 0.086, 0.1, 0.025, 0xf3ece0, 0xe2d8cc);
+  else if (neck === "Velvet choker") {
+    part(spine, "limb", 0, 0.705, 0.008, 0.142, 0.026, 0.152, 0x3a0f1c, true);
+    part(spine, "ball", 0, 0.7, -0.07, 0.024, 0.032, 0.014, 0xc92b3a, true);
+  } else if (neck === "Silver locket") {
+    drape(13, 0.086, 0.17, 0.011, silver);
+    part(spine, "ball", 0, 0.475, -0.196, 0.04, 0.05, 0.018, silver, true);
+    part(spine, "block", 0, 0.475, -0.206, 0.004, 0.036, 0.004, 0x6d747b, true);
+  } else if (neck === "Cowrie necklace") {
+    drape(11, 0.1, 0.13, 0.014, 0x6a4129);
+    for (const [i, m] of drape(9, 0.09, 0.16, 0.032, 0xf0e4cc).entries()) {
+      m.scale.set(0.024, 0.036, 0.018);
+      part(spine, "block", m.position.x, m.position.y, m.position.z - 0.01, 0.004, 0.024, 0.003, i % 1 ? 0 : 0x7d5b3f, true);
+    }
+  }
+  for (const s of [-1, 1]) {
+    const e = (k, x, y, z, w, h, d, c) => part(head, k, x * s, y, z, w, h, d, c, true);
+    if (ears === "Gold hoops" || ears === "Bamboo hoops") {
+      const big = ears === "Bamboo hoops", n = big ? 12 : 10, r = big ? 0.038 : 0.026;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * 2 * PI;
+        e("ball", 0.139, 0.112 - r + r * cos(a), r * sin(a), big ? 0.016 : 0.01, big && i % 3 === 0 ? 0.02 : 0.012, big ? 0.016 : 0.012, big && i % 3 === 0 ? 0xffdf94 : gold);
+      }
+    } else if (ears === "Silver drops") {
+      for (let i = 0; i < 3; i++) e("ball", 0.137, 0.103 - i * 0.022, 0, 0.012 + i * 0.004, 0.02 + i * 0.006, 0.012 + i * 0.004, i === 2 ? 0x8fd0de : silver);
+    } else if (ears === "Ear cuffs") for (let i = 0; i < 3; i++) e("limb", 0.136, 0.128 + i * 0.022, 0.01, 0.016, 0.008, 0.032, i % 2 ? silver : gold);
+    else if (ears === "Pearl studs") e("ball", 0.137, 0.12, -0.004, 0.022, 0.022, 0.022, 0xf7f0e6);
+  }
+  hands.forEach((hand, i) => {
+    const h = (k, x, y, z, w, hh, d, c) => part(hand, k, x, y, z, w, hh, d, c, true);
+    if ((wrist === "Leather watch" || wrist === "Gold watch") && !i) {
+      const g = wrist === "Gold watch";
+      h("limb", 0, -0.27, 0, 0.118, 0.026, 0.13, g ? gold : 0x4a2c1c);
+      h("limb", -0.058, -0.27, 0, 0.045, 0.014, 0.05, g ? 0xffdf94 : silver).rotation.z = PI / 2;
+      h("limb", -0.064, -0.27, 0, 0.034, 0.008, 0.038, 0xf4efe0).rotation.z = PI / 2;
+    } else if (wrist === "Stacked bangles") for (let k = 0; k < 4; k++) h("limb", 0, -0.225 - k * 0.018, 0, 0.122, 0.01, 0.136, k % 2 ? gold : i ? 0xb45a32 : 0x2f7f74);
+    else if (wrist === "Signet rings") for (let k = 0; k < 2; k++) h("limb", 0, -0.395 - k * 0.012, -0.03 + k * 0.045, 0.082, 0.012, 0.03, k ? silver : gold);
+    else if (wrist === "Fingerless gloves") {
+      h("ball", 0, -0.335, -0.006, 0.086, 0.11, 0.112, 0x1b1a1f);
+      h("limb", 0, -0.275, 0, 0.112, 0.05, 0.126, 0x1b1a1f);
+      h("block", 0, -0.335, 0.054, 0.05, 0.02, 0.01, 0x8d949b);
+    }
+  });
 }

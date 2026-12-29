@@ -1,20 +1,16 @@
 const angle = (a, b) => atan2(b.x - a.x, a.z - b.z),
   delta = (a, b) => atan2(sin(a - b), cos(a - b));
+// light.js holds what every lamp and window reaches. Nothing here guesses.
 function lightAt(a) {
-  let v = 0;
-  for (let l of lamps) {
-    // Crates and cars block direct lamplight on the crouched player.
-    const lamp = { x: l.x, z: l.y };
-    let strength = Math.exp(-0.044 * dist(a, lamp) ** 2);
-    if (strength <= v || strength < 0.003) continue;
-    let d = dist(a, lamp),
-      q = Math.max(0, 1 - 0.19 / Math.max(d, 0.01));
-    const near = { x: a.x + (lamp.x - a.x) * q, z: a.z + (lamp.z - a.z) * q };
-    if (!clear(a, near, 0.001, a.low > 0.5 ? 0.72 : 1.5)) strength *= 0.18;
-    v = Math.max(v, strength);
-  }
+  const v = city.visible ? lightField.at(a) : spill(a);
   // Passing headlights find you wherever you are.
   return typeof headlight === "function" ? Math.max(v, headlight(a)) : v;
+}
+// Memories and the nave borrow the lamps without the town's walls.
+function spill(a) {
+  let v = 0;
+  for (const l of lamps) v = Math.max(v, Math.exp(-0.044 * dist(a, { x: l.x, z: l.y }) ** 2));
+  return v;
 }
 function sense(a) {
   let d = dist(a, p),
@@ -22,7 +18,9 @@ function sense(a) {
     fog = 1 - d * S.fog * 0.55;
   let sight =
     S.vision *
-    (0.51 + 0.63 * p.lit) *
+    // Lamplight carries you down the street. Darkness keeps you close.
+    (0.36 + 0.84 * p.lit) *
+    (p.speed < 0.15 && p.lit < lightField.exposed ? 0.82 : 1) *
     (1 - 0.41 * p.low) *
     (1 + 0.075 * p.speed) *
     fog;

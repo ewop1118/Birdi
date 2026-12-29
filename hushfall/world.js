@@ -30,7 +30,9 @@ const walls = [],
   cube = new T.BoxGeometry(),
   positions = [],
   colors = [],
-  normals = [];
+  normals = [],
+  // Ground-floor windows that throw light on the pavement. light.js traces them.
+  shopLights = [];
 function wall(x, z, w, d, h = 20) {
   walls.push({ x, z, w: w / 2, d: d / 2, h });
 }
@@ -110,6 +112,18 @@ function building(x, z, w, d, h, awake = 1) {
         if (u + 2.4 > L / 2) continue;
         let lit = random() < (y < 2 ? 0.49 : 0.21) * awake,
           W = y < 2 ? 2 : 1.3;
+        // Back windows on the alleys are curtained: a dull glow, little spill.
+        const face = x + s * (w / 2),
+          curtained = awake < 1 && y < 6 && (!side || Math.abs(face - 11) < 2 || Math.abs(face - 35) < 2);
+        if (lit && y < 2)
+          shopLights.push({
+            x: x + (side ? s * (w / 2 + 0.12) : u + 1.45),
+            z: z + (side ? u + 1.45 : s * (d / 2 + 0.12)),
+            normal: side ? [s, 0] : [0, s],
+            half: W / 2,
+            color: 0xffbd6e,
+            power: curtained ? 0.12 : 0.42,
+          });
         if (y > 9) {
           // Too high to see the frames.
           pane(
@@ -130,7 +144,7 @@ function building(x, z, w, d, h, awake = 1) {
           W,
           2,
           0.09,
-          lit ? (random() > 0.5 ? 0xf9c881 : 0xcf9962) : 0x101c28,
+          lit ? (random() > 0.5 ? (curtained ? 0x8f6a42 : 0xf9c881) : curtained ? 0x74502f : 0xcf9962) : 0x101c28,
         );
         facade(u + 1.45, y, 0.11, 0.095, 2, 0.1, 0x26303a);
         facade(u + 1.45, y + 0.4, 0.11, W, 0.09, 0.1, 0x26303a);
@@ -293,6 +307,7 @@ for (let x of [0, 22, 48])
     );
     sp.scale.setScalar(6);
     sp.position.set(X, 4.6, z);
+    lamps.at(-1).glow = sp;
     scene.add(sp);
   }
 let parked = 0;
@@ -430,12 +445,17 @@ let street = new T.ShaderMaterial({
     focus: { value: new T.Vector4() },
     lightsXZ: { value: nearLamps },
     mist: { value: S.fog },
+    pavement: { value: null },
+    chest: { value: null },
+    field: { value: new T.Vector4() },
+    baked: { value: 0 },
+    dusk: { value: 0 },
   },
   vertexShader: `
 attribute vec3 color; varying vec3 C,P,N;
 void main(){C=color;P=position;N=normal;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
   fragmentShader: `
-varying vec3 C,P,N;uniform vec2 lightsXZ[10];uniform float mist; uniform vec4 focus;
+varying vec3 C,P,N;uniform vec2 lightsXZ[10];uniform float mist,baked,dusk; uniform vec4 focus,field; uniform sampler2D pavement,chest;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
 void main(){
 vec3 v=cameraPosition-P;float d=length(v);v/=d;
@@ -462,15 +482,32 @@ if(N.y>.9 && P.y<.1){
 vec3 c=C*(.79+.15*N.y+.11*N.x+grain*.14);
 float lamp=max(step(.7,C.r),max(step(.87,C.g),step(.9,C.b)));
 if(lamp>.5)c=C;
+// What reaches this spot, traced in light.js. Walls read the air beside them.
+vec4 low=vec4(0.),high=vec4(0.);vec3 pool=vec3(0.);float reach=1.,sky=1.;
+if(baked>.5){
+ vec2 at=(P.xz+N.xz*.36-field.xy)*field.zw;
+ low=texture2D(pavement,at);high=texture2D(chest,at);
+ pool=mix(low.rgb,high.rgb,smoothstep(.2,1.25,P.y))*1.5*exp(-max(0.,P.y-4.6)*.42);
+ reach=smoothstep(.04,.34,pool.r);
+ sky=mix(low.a,1.,smoothstep(2.,8.,P.y));
+ float inside=step(0.,at.x)*step(at.x,1.)*step(0.,at.y)*step(at.y,1.);
+ sky=mix(1.,sky,inside);pool*=inside;
+ if(lamp<.5)c=c*mix(.6,1.04,sky)*mix(1.,high.a,inside*(1.-smoothstep(.0,1.1,P.y)))+vec3(.012,.024,.036)*sky*(.4+.6*max(0.,N.y));
+}
+float toward=0.,total=.0001;
 for(int i=0;i<10;i++){
 vec3 l=vec3(lightsXZ[i].x,4.6,lightsXZ[i].y)-P;
 float a=exp(-dot(l.xz,l.xz)*.044-max(0.,P.y-5.)*.4);
 float b=max(0.,dot(normalize(l),N));
 float spec=N.y>.9?pow(max(0.,dot(reflect(-normalize(l),N),v)),22.+grain*70.):0.;
-if(lamp<.5)c+=vec3(1.,.57,.25)*((.12+.36*b)*a+spec*grain*.57);}
+toward+=a*b;total+=a;
+if(lamp<.5)c+=vec3(1.,.57,.25)*((.12+.36*b)*a*(1.-baked)+spec*grain*.57*reach);}
+if(lamp<.5)c+=pool*(.15+.4*toward/total)*(.86+.28*grain);
 if(P.y<.1)c+=vec3(.08,.095,.104)*grain*(1.-v.y);
+// Early evening: the last of the sky, violet above and copper low in the west.
+if(lamp<.5)c+=(C*.55+.03)*dusk*sky*(vec3(.36,.27,.4)*(.45+.55*N.y)+vec3(.62,.3,.14)*max(0.,-N.x));
 float f=1.-exp(-pow(d*mist,1.72));
-c=mix(c,mix(vec3(.4,.49,.48),vec3(.52,.59,.59),smoothstep(14.,40.,P.y)),f*(.94-lamp*.52*smoothstep(3.,16.,P.y)-(1.-lamp)*.2*smoothstep(12.,30.,P.y)));
+c=mix(c,mix(mix(vec3(.4,.49,.48),vec3(.56,.45,.5),dusk),mix(vec3(.52,.59,.59),vec3(.74,.52,.5),dusk),smoothstep(14.,40.,P.y)),f*(.94-lamp*.52*smoothstep(3.,16.,P.y)-(1.-lamp)*.2*smoothstep(12.,30.,P.y)));
 vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
@@ -593,10 +630,12 @@ function person(color, hero = false, style = -1) {
   ];
   if (own) {
     [height, width, broad, waist, hip] = bodyTypes[own.body][1];
+    // Bought clothes can be worn after the bite, in place of the long coat.
+    if (hero && own.night) hero = "own";
     hair = hairColors[own.hairColor][1][1];
     skin = hero ? bittenSkin(skinTones[own.skin]) : skinTones[own.skin];
-    color = hero ? Object.values(coatColors)[own.coat] : cloths[own.cloth];
-    if (!hero) style = 5;
+    color = hero === true ? Object.values(coatColors)[own.coat] : cloths[own.cloth];
+    if (hero !== true) style = 5;
   }
   let sleeve = color;
 
@@ -707,7 +746,7 @@ function person(color, hero = false, style = -1) {
     part(head, "limb", 0, 0.335, 0.004, 0.27, 0.15, 0.29, 0x332a25);
     part(head, "ball", 0, 0.03, -0.045, 0.2, 0.13, 0.18, hair);
   }
-  if (hero) {
+  if (hero === true) {
     // Raised collar, swept hair and split coat tails.
     part(spine, "limb", 0, 0.185, 0, 0.375, 0.045, 0.275, 0x35485e);
     part(spine, "skirt", 0, 0.02, 0, 0.47, 0.32, 0.37, color);
@@ -726,8 +765,8 @@ function person(color, hero = false, style = -1) {
       arm = joint(spine, (0.246 * broad + 0.012) * s, 0.565, 0),
       hand = joint(arm, 0, -0.34, 0);
     part(leg, "thigh", 0, -0.2, 0, 0.196 * hip, 0.5, 0.215, pants);
-    part(shin, "calf", 0, -0.185, 0.008, 0.146, 0.43, 0.165, hero ? 0x101923 : pants);
-    const foot = part(shin, "boot", 0, -0.4, -0.047, 0.125, 0.14, 0.29, 0x0c151f);
+    part(shin, "calf", 0, -0.185, 0.008, 0.146, 0.43, 0.165, hero === true ? 0x101923 : pants);
+    const foot = buildShoe(shin, part, own?.shoes || 0, 0x0c151f);
     part(arm, "upper", 0, -0.15, 0, 0.158 * broad, 0.42, 0.18, sleeve === skin ? color : sleeve);
     part(hand, "fore", 0, -0.14, 0, 0.122, 0.34, 0.137, sleeve);
     part(hand, "ball", 0, -0.355, -0.008, 0.074, 0.145, 0.1, skin);
@@ -735,6 +774,7 @@ function person(color, hero = false, style = -1) {
     legs.push([leg, shin, foot]);
     arms.push([arm, hand]);
   }
+  if (own) buildJewelry(head, spine, arms.map((a) => a[1]), part, own);
   let shadow = new T.Mesh(
     new T.PlaneGeometry(2.4, 1.5),
     new T.MeshBasicMaterial({
@@ -941,9 +981,16 @@ const clothMaterial = new T.ShaderMaterial({
     lightsXZ: { value: nearLamps },
     mist: { value: S.fog },
     inside: { value: 0 },
+    pavement: { value: null },
+    chest: { value: null },
+    field: { value: new T.Vector4() },
+    baked: { value: 0 },
+    dusk: { value: 0 },
+    wood: { value: 0 },
+    glades: { value: Array.from({ length: 4 }, () => new T.Vector3()) },
   },
   vertexShader: `
-uniform vec2 lightsXZ[10];uniform float mist,inside;varying vec3 C;varying float F;
+uniform vec2 lightsXZ[10];uniform float mist,inside,baked,dusk;uniform float wood;uniform vec3 glades[4];uniform vec4 field;uniform sampler2D pavement,chest;varying vec3 C;varying float F;
 void main(){
 mat3 m=mat3(instanceMatrix);
 vec3 n=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
@@ -951,18 +998,33 @@ vec4 w=instanceMatrix*vec4(position,1.);vec3 v=cameraPosition-w.xyz;float d=leng
 vec3 base=pow(instanceColor,vec3(.4545));
 float bright=step(.9,max(base.r,base.g));
 float form=.77+.21*n.y+.1*n.x+.1*dot(n,v);
-vec3 warm=vec3(0.);
+vec3 warm=vec3(0.);float toward=0.,total=.0001;
 for(int i=0;i<10;i++){
 vec3 l=vec3(lightsXZ[i].x,4.6,lightsXZ[i].y)-w.xyz;
-warm+=vec3(1.,.66,.38)*exp(-dot(l.xz,l.xz)*.05)*(.16+.84*max(0.,dot(normalize(l),n)));}
+float a=exp(-dot(l.xz,l.xz)*.05),b=.16+.84*max(0.,dot(normalize(l),n));
+toward+=a*b;total+=a;}
+warm=vec3(1.,.66,.38)*toward;
+if(baked>.5){
+vec2 at=(w.xz-field.xy)*field.zw;
+vec4 low=texture2D(pavement,at),high=texture2D(chest,at);
+warm=mix(low.rgb,high.rgb,smoothstep(.2,1.25,w.y))*1.5*vec3(1.,1.12,1.3)*toward/total;
+// Cool moonlight along the edges keeps faces and dark skin readable in shadow.
+form=form*mix(.8,1.,low.a)+.02;
+warm+=vec3(.05,.085,.115)*(1.-inside)*(.35+.65*n.y+.9*pow(1.-abs(dot(n,v)),2.));
+}
+warm+=dusk*(1.-inside)*vec3(.34,.25,.31)*(.6+.4*n.y);
 warm=mix(warm*.62,vec3(1.,.72,.45)*(.05+.21*max(0.,dot(n,normalize(vec3(.35,.9,.55))))),inside);
 C=base*mix(form,1.,bright*.6)+(base+.035)*warm;
+if(wood>.5){
+float moon=0.;
+for(int i=0;i<4;i++)moon=max(moon,1.-smoothstep(glades[i].z*.62,glades[i].z*1.04,distance(w.xz,glades[i].xy)));
+C=base*form*(vec3(.5,.6,.7)+vec3(.42,.55,.6)*moon*(.5+.5*n.y))+(base+.05)*vec3(.3,.42,.5)*pow(1.-abs(dot(n,v)),2.)*(.5+.6*moon)+base*bright*.5;}
 F=(1.-exp(-pow(d*mist,1.72)))*.62*(1.-inside);
 gl_Position=projectionMatrix*viewMatrix*w;}`,
   fragmentShader: `
-varying vec3 C;varying float F;
+varying vec3 C;varying float F;uniform float dusk;
 void main(){
-vec3 c=mix(C,vec3(.4,.49,.48),F);
+vec3 c=mix(C,mix(vec3(.4,.49,.48),vec3(.56,.45,.5),dusk),F);
 vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
@@ -994,7 +1056,11 @@ function addPart(o) {
   batch.count++;
 }
 function renderNight() {
-  if (city.visible) chooseLamps();
+  if (city.visible) {
+    chooseLamps();
+    lightField.keep();
+  }
+  street.uniforms.baked.value = clothMaterial.uniforms.baked.value = lightField.outdoors() ? 1 : 0;
   swingLids();
   drawLife();
   if (hunter) pointBeam(hunter);
@@ -1023,4 +1089,10 @@ function renderNight() {
         ? 0.55
         : 0;
   renderer.render(scene, cam);
+}
+
+const nightSky = scene.background?.clone?.();
+function duskLight(k) {
+  street.uniforms.dusk.value = clothMaterial.uniforms.dusk.value = k;
+  if (nightSky) scene.background.copy(nightSky).lerp(new T.Color(0xa06a72), k * 0.75);
 }

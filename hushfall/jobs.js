@@ -69,13 +69,17 @@ function chooseJob() {
 }
 function workWith(i) {
   [workBar, null, null, workButcher, null][jobIndex()](i, () => {
-    firstTalk(i, () => {
-      story.served[i] = story.met[i] = true;
+    serveTalk(i, () => {
+      story.served[i] = true;
+      if (who(i) < 4) story.met[i] = true;
       persist();
     });
   });
 }
-const oops = () => sound.tone(190, 120, 0.2, 0.09, 0, "triangle");
+const oops = () => {
+  if (story && bench) story.slips = (story.slips || 0) + 1;
+  sound.tone(190, 120, 0.2, 0.09, 0, "triangle");
+};
 const nice = () => sound.tone(520, 690, 0.12, 0.07);
 // First words in the other four jobs. The bar's are in talk.js.
 const jobTalk = {

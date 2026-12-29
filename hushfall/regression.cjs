@@ -78,7 +78,7 @@ check("jobs",function(){
   function itemAt(name,j=0){return bench.items.filter(q=>q.name===name)[j]}
   function task(k,i){
    if(k===0){
-   const r=recipes[i],glass=itemAt("spare",r.mug?1:0).spawn();
+   const r=orderOf(i),glass=itemAt("spare",r.mug?1:0).spawn();
    drop(glass,0,1.17);
    for(let j=0;j<r.ice;j++)drop(itemAt("bucket").spawn(),0,1.6);
    if(r.fruit)drop(itemAt("fruit",r.fruit==="lime"?0:1).spawn(),0,1.6);
@@ -88,7 +88,7 @@ check("jobs",function(){
    for(let j=0;j<2;j++)drop(itemAt("handle"),.32,.8);
    let key=itemAt("key",i%3);drop(key,.43,.95);drop(key,.43,.74);
    }else if(k===3){
-   for(let j=0;j<cutsOf[i].n;j++){
+   for(let j=0;j<cutOf(i).n;j++){
    const b=itemAt("blade"),x=bench.debug.next,y=bench.debug.Y;
    hold(b,x,y+.42);hold(b,x,y);benchUp();
    drop(bench.items.find(q=>q.name==="piece"&&!q.packed),.94,1.3)
@@ -97,8 +97,8 @@ check("jobs",function(){
    }
    step(120);if(bench)throw Error("bench "+k+" "+i+" "+bench.hint())
   }
-  for(let k of [0,2,3,4,1]){
-   nextJob=k; launch(1);if(streetJob())room("shift");
+  function shift(k){
+   if(streetJob())room("shift");
    for(let i=0;i<4;i++){
    if(k===1){
    for(let j=0;j<2;j++){
@@ -110,17 +110,34 @@ check("jobs",function(){
    task(k,i)
    }
    pick();pick();
+   assert.equal(storyLocked(),false);
    }
    if(!shiftDone())throw Error("work");
    if(k===1){Object.assign(cab,cabTarget());step(19)}
    if(story.room==="shift")room("bar");
-   step(105);afterShift();
-   for(let j=0;j<90&&story.ch<3.5;j++){
+  }
+  for(let k of [0,2,3,4,1]){
+   nextJob=k; launch(1);
+   assert.equal(story.day,1);assert.equal(story.room,"town");
+   const days=new Set(), purseWas=wallet.cash;
+   for(let j=0;j<420&&story.ch<3.5;j++){
    if(storyLocked()){pick();continue}
+   if(story.room==="town"&&!days.has(story.day)){
+   days.add(story.day);
+   daily.townGoals()[0].find(o=>o.action==="Start shift").act();
+   const before=wallet.cash;shift(k);
+   step(130);afterShift();
+   for(let q=0;q<9&&storyLocked();q++)pick();
+   assert(wallet.cash>before+50,"paid for the day");
+   assert.equal(story.room,"walk");
+   continue;
+   }
    markerUI(); if(current)storyAct();
    for(let h=0;h<2400&&!storyLocked()&&walkTo;h++)storyStep(.033);
    if(biting())step(110);
    }
+   assert.equal(days.size,6,"six shifts before the bite: "+[...days]+" "+[story.room,story.day,story.phase,$("task").textContent,$("line").textContent,current?.label,p.x,p.z]);
+   assert(wallet.cash>purseWas+200);
    if(story.ch!==3.5)throw Error("chapter")
   }
 });
@@ -165,54 +182,84 @@ check("transition",function(){
 });
 
 check("first hunger",function(){
+  const press=(j=0)=>$("choices").children[j].onclick();
+  const clearPanels=()=>{for(let k=0;k<9&&storyLocked();k++)press()};
+  // Walk to a goal the way a player would, then use it.
+  function use(label,j=0){
+    markerUI();const o=objectives()[0].find(o=>o.label===label);
+    assert.ok(o,label+" is offered on night "+story.hungerNight+": "+objectives()[0].map(o=>o.label)+" / "+$("task").textContent);
+    current=o;storyAct();
+    for(let k=0;k<4200&&!storyLocked()&&walkTo;k++)storyStep(1/30);
+    if(storyLocked())press(j);
+    clearPanels();
+  }
+  function hunt(scare){
+    const i=story.hungerNight-1;
+    if(scare){
+      Object.assign(p,{x:firstHunger.beast.x+.6,z:firstHunger.beast.z+.6,low:0});
+      storyStep(1/30);assert.equal(firstHunger.beast.scares,1);
+      const was={x:firstHunger.beast.x,z:firstHunger.beast.z};
+      for(let t=0;t<90;t++)storyStep(1/30);
+      assert.ok(i===0||dist(was,firstHunger.beast)>4,"it runs");
+    }
+    let listened=0;
+    for(let k=0;k<16000&&firstHunger.state==="seek";k++){
+      markerUI();keys.KeyW=false;const b=firstHunger.beast,a=current?.action;
+      if(a==="Pounce"||a==="Crouch"||(a==="Listen"&&!listened++))storyAct();
+      else if(b&&!b.flight&&a!=="Freeze"){
+        // Come at it out of the wind.
+        const w=common.wind(),at=i===2&&dist(p,b)>5?{x:b.x+3*sin(w),z:b.z-3*cos(w)}:b;
+        const v=(route(p,at).find(v=>dist(v,p)>.2))||b;
+        p.yaw=angle(p,v);keys.KeyW=b.mind!=="look"||dist(p,b)>9;
+      }
+      storyStep(1/30);
+    }
+    keys.KeyW=false;
+    for(let k=0;k<30&&firstHunger.state==="leap";k++)storyStep(1/30);
+    assert.equal(firstHunger.state,"feed","night "+story.hungerNight+" "+$("task").textContent);
+    const ache=story.ache;keys.Space=true;
+    for(let k=0;k<400&&!storyLocked();k++)storyStep(1/30);
+    delete keys.Space;assert.ok(story.ache<ache-25,"relief");clearPanels();
+  }
+  // Saves from before the nights existed.
+  for(const [prey,night] of [[0,1],[1,2],[2,3],[3,3],[4,4]]){
+    launch(3.5);dismiss();
+    const old={...story,prey,ate:true,ache:60,room:"hunger",carrying:prey===1};
+    delete old.hungerNight;delete old.done;saveData=old;launch(3.5,true);
+    assert.equal(story.hungerNight,night);dismiss();storyFrame(.05);assert.ok(objectives()[0].length,"old save goal");
+  }
   for(let choice=0;choice<3;choice++){
   launch(3.5);
-  function pick(j=0){$("choices").children[j].onclick()}
-  pick();pick();
-  for(let i=0;i<4;i++){
-   if(choice===2){
-     markerUI();
-     const animal=current, start={x:animal.x,z:animal.z};
-     Object.assign(p,{x:start.x,z:start.z+2,yaw:0});
-     keys.KeyW=true;
-     for(let t=0;t<10;t++)storyStep(1/30);
-     keys.KeyW=false;
-     markerUI();assert.equal(current,undefined);
-     for(let t=0;t<24;t++)storyStep(1/30);
-     assert.ok(dist(animal,start)>.7,animal.label+" escape");
-     if(i===2)assert.ok(story.warned);
-     for(let t=0;t<100;t++)storyStep(1/30);
-   }
-   storyFrame(0);storyAct();storyFrame(0);storyAct();
-   assert.equal(walkTo,null);
-   for(let k=0;k<3600;k++){
-    markerUI();
-    if(current?.action==="Hold Feed")break;
-    keys.KeyW=false;
-    if(current?.action==="Pounce")storyAct();
-    else if(current?.action==="Stalk"){
-      const v=route(p,current).find(v=>dist(v,p)>.15)||current;
-      p.yaw=angle(p,v);keys.KeyW=true;
-    }
-    storyStep(1/30);
-   }
-   storyFrame(0);
-   if(current?.action!=="Hold Feed")throw Error("stuck");
-   keys.Space=true;storyFrame(.5);storyFrame(.5);delete keys.Space;
-   storyAct();
-   for(let k=0;k<1600 && story.prey===i;k++)storyStep(1/30);
-   if(story.prey===i)throw Error("hide failed");
-  }
-  storyFrame(0);storyAct();for(let k=0;k<1600&&!storyLocked();k++)storyStep(1/30);
-  pick();
-  for(let k=0;k<900&&!storyLocked();k++){
+  const cityWalls=walls.length, cityNodes=nodes.length;
+  clearPanels();use("Home");assert.ok(story.done.ate);
+  hunt(choice===2);use("Drain");use("Home");
+  assert.equal(story.room,"flat");use("Curtains");use(story.name);use("Bed");
+  assert.equal(story.hungerNight,2);use("Reflection");use("Phone");use("Street");
+  storyFrame(.1);assert.ok(strollers.filter(a=>a.on).length>4,"people about");
+  use(["Nell","Chemist","Oren"][choice]);assert.ok(story.done.asked);
+  // A reload in the middle of the hunt.
+  if(choice===1){saveData=JSON.parse(JSON.stringify(story));launch(3.5,true);assert.ok(firstHunger.beast)}
+  hunt(choice===2);use("Drain");use("Home");use("Window",choice%2);use(story.name);use("Bed");
+  assert.equal(story.hungerNight,3);use("Curtains");use("Phone");use("Street");use("Bea");use("Yew Park");
+  assert.equal(story.room,"wood");assert.ok(common.on);assert.ok(walls.length!==cityWalls);
+  use("Prints");use("Bark");
+  if(choice===1){saveData=JSON.parse(JSON.stringify(story));launch(3.5,true);assert.equal(story.room,"wood");assert.ok(firstHunger.beast)}
+  hunt(choice===2);use("Deer");use("Prints");use("Gate");
+  assert.equal(walls.length,cityWalls);assert.equal(nodes.length,cityNodes);
+  use("Home");use(story.name);use("Bed");
+  assert.equal(story.hungerNight,4);use("Paper");use("Phone");use("Street");
+  markerUI();use(objectives()[0].find(o=>/Nell|heartbeat/.test(o.label)).label);
+  assert.equal(story.escort,1);
+  for(let k=0;k<2400&&!storyLocked();k++){
     markerUI();keys.KeyW=false;
-    if(current.action==="Stay close"){p.yaw=angle(p,current);keys.KeyW=dist(p,current)>.6}
-    else storyAct();
+    const g=objectives()[0].find(o=>o.label==="Nell’s street");
+    const v=route(p,g).find(v=>dist(v,p)>.15)||g;
+    p.yaw=angle(p,v);keys.KeyW=dist(p,g)>.6;
+    if(!keys.KeyW){current=g;g.act()}
     storyStep(1/30);
   }
-  assert.equal(story.escort,3);assert.ok(storyLocked());
-  pick(choice);assert.equal(saveData.firstHuman,["resisted","spared","killed"][choice]);}
+  keys.KeyW=false;assert.equal(story.escort,3);assert.ok(storyLocked());
+  press(choice);press();assert.equal(saveData.firstHuman,["resisted","spared","killed"][choice]);assert.equal(mode,"play");}
 });
 
 check("predator",function(){
@@ -355,7 +402,7 @@ check("shift",function(){
    firstTalk(1,()=>story.served[1]=true);pick();pick();
    test(humanity.record().relations["Oren Pike"]==="ally","ally");
    if(streetJob()){room("shift");storyFrame(.04);test(cab?cab.i===2:objectives()[0].length===2,"street");}
-   story.served.fill(true);room("bar");afterShift();
+   story.served.fill(true);room("bar");afterShift();pick();
    test(story.room==="vigil","funeral");
    storyAct();
    for(let j=0;j<300 && !storyLocked();j++)storyStep(.033);
@@ -379,20 +426,40 @@ check("watch",function(){
 
 check("echo",function(){
   function pick(){ $("choices").children[0].onclick() }
-  restart();
+  for(const look of [false,true]){
+  saveData={};restart();
   for(let i=0;i<3;i++){
    if(i!==1)echoes.taste(people[i===0?1:3]);
-   end("Home");$("play").onclick();story.served.fill(true);afterShift();
+   end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
    if(storyLocked())pick();
    if(story.room!=="echo")throw Error("memory");
+   if(i===0){
+    // Reload halfway: the memory carries on from the same place.
+    let rode=0,loaded=false;
+    for(let j=0;j<9000&&story?.room==="echo";j++){
+     if(story.echoStep===2&&!loaded){loaded=true;while(storyLocked())pick();saveData=JSON.parse(JSON.stringify(story));launch(4.5,true);assert.equal(story.room,"echo");continue}
+     if(storyLocked()){pick();continue}
+     storyFrame(1/30);
+     if(story.room==="echo"&&current&&!storyLocked()){
+      if(current.quiet){rode++;if(look&&rode>90)current.act()}
+      else if(!walkTo)storyAct();
+     }
+    }
+    assert.ok(rode>(look?80:300),"the ride "+rode);
+    const cash=story.cash;
+    while(storyLocked())pick();
+    assert.equal(saveData.cash,cash,"paid once");
+   }else{
    for(let k=0;k<2;k++){
     storyFrame(0);storyAct();
     for(let j=0;j<600&&!storyLocked();j++)storyStep(1/30);
     if(!storyLocked())throw Error("stuck");
     pick();
    }
+   }
    if(storyLocked())$("choices").children[1].onclick();
-   if(mode!=="play"||saveData.recalled!==i+1||!city.visible)throw Error("exit")
+   if(mode!=="play"||saveData.recalled!==i+1||!city.visible)throw Error("exit "+i+mode+saveData.recalled+$("line").textContent)
+  }
   }
 });
 
@@ -495,4 +562,58 @@ check("Rook warning and concealment",function(){
   p.z=9;advance(90);assert.equal(suspicion,0);
   advance(34);assert.equal(suspicion,6);
   p.z=16;advance(64);assert.equal(cityWatch.warning,"");
+});
+
+check("Shadow and lamplight",function(){
+  launch(4);
+  const at=(x,z,low=0)=>lightAt({x,z,low});
+  // Under a lamp, halfway between two, and behind the parked car at (-2.7, 5).
+  assert(at(4,11)>.8);assert(at(0,1)<lightField.exposed);
+  const lamp=lamps.findIndex(l=>l.x<0&&l.y===-5);
+  assert(at(-3,-5)>.8);
+  // A crate shades a crouched body but not a standing one.
+  assert(at(3.4,3.0,1)<at(3.4,3.0,0)+.01);
+  const a=people[0];
+  function range(lit){
+   Object.assign(p,{lit,low:0,speed:0,wet:false});
+   for(let d=1;d<20;d+=.1){Object.assign(a,{x:0,z:0,dir:PI,look:0,phone:false});Object.assign(p,{x:0,z:d});if(!sense(a).seen)return d}
+  }
+  assert(range(1)>range(0)*2,"light must matter");
+  const x=lamps[lamp].x;lamps[lamp].set(9000,9000);
+  assert(at(-3,-5)<.5);lamps[lamp].set(x,-5);assert(at(-3,-5)>.8);
+});
+
+check("Purse, shops and wardrobe",function(){
+  nextJob=0;launch(1);
+  assert.equal(wallet.cash,40);
+  for(const kind in shops)for(const [,items] of shops[kind].sections)for(const o of items){
+   assert(o.price>0);
+   if(o.key){assert(o.i<lookSizes[o.key],o.key+o.i);assert(!wallet.has(o.key,o.i));assert(itemName(o.key,o.i))}
+   else assert(goods[o.id]);
+  }
+  // Everything that used to be free still is.
+  for(const [k,n] of Object.entries({hair:34,hairColor:12,wear:6,extra:9,outfit:10,cloth:10,coat:6}))
+   for(let i=0;i<n;i++)assert(wallet.has(k,i));
+  story.pet="cat";story.name="Pip";room("walk");
+  Object.assign(p,{x:15,z:1});enterShop("thrift");storyFrame(.03);
+  assert.equal(story.room,"shop");
+  const boots=shops.thrift.sections[1][1][0],coat=shops.thrift.sections[0][1][1];
+  openStock("thrift",shops.thrift.sections[1]);
+  trying.pick=coat;buy(coat);assert.equal(wallet.cash,40,"too dear");
+  look.shoes=boots.i;trying.pick=boots;buy(boots);
+  assert.equal(wallet.cash,40-boots.price);
+  // Leaving in something unpaid for puts it back.
+  look.outfit=coat.i;closeCreator();
+  assert.equal(look.shoes,boots.i);assert(look.outfit<10);
+  openStock("thrift",shops.thrift.sections[1]);
+  buy(boots);assert.equal(look.shoes,0);buy(boots);assert.equal(wallet.cash,40-boots.price,"never pay twice");closeCreator();
+  leaveShop();assert.equal(story.room,"walk");
+  assert(dist(p,storefronts.thrift.door)<.1);
+  for(const s of Object.values(storefronts))assert(!blocked(s.door.x,s.door.z),s.name);
+  const saved=JSON.parse(localStorage.getItem(slot));
+  assert.equal(saved.cash,40-boots.price);assert.deepEqual(saved.owned.shoes,[boots.i]);
+  // Still owned, still worn, after the bite.
+  launch(4);assert(wallet.has("shoes",boots.i));assert.equal(look.shoes,boots.i);renderNight();
+  // A new game starts with nothing but what is free.
+  launch(1);assert(!wallet.has("shoes",boots.i));assert.equal(look.shoes,0);
 });

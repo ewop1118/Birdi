@@ -219,7 +219,8 @@ function stepHaunt(dt) {
     }
     if (way.length) leftToWalk = l;
   }
-  const plan = plans[walkNight()].slice();
+  // The first walk home is only a walk. The second has one other person in it.
+  const plan = story.day === 1 ? [] : story.day === 2 ? [[43, "cross"]] : plans[walkNight()].slice();
   if (walkNight() && story.sanity < 65) plan.push([7, "shadow"]);
   const next = plan[story.event];
   if (next && !glance && !haunt && leftToWalk <= next[0] && leftToWalk > 4) {
@@ -265,7 +266,7 @@ function stepHaunt(dt) {
 }
 // The last thing you see at work on the first night, in the window by the door.
 function windowWatcher(dt) {
-  if (story.ch !== 1 || story.peeked || story.served.filter(Boolean).length < 4) return;
+  if (story.ch !== 1 || story.day !== 3 || story.peeked || story.served.filter(Boolean).length < 4) return;
   watcher ??= shadowPlane();
   story.peek = (story.peek || 0) + dt;
   const t = story.peek - 0.5;
