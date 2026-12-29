@@ -100,7 +100,9 @@ Three.js r160 (0.160.1) is included as three.min.js with its MIT license in LICE
 - city.js furnishes the streets (towers, shops, hideKinds and hideSpots). hides.js draws and opens the lids. life.js runs traffic, the night bus, pedestrians, animals, neon and what passes the windows.
 - jobs.js holds the five jobs, first conversations and hunting perks (hasPerk). work.js is the work: openBench() sets up a close-up with items you pick up and drop, and drive() runs the taxi. workWall() in interiors.js draws each workplace.
 - haunt.js places the vampire along your actual walk home. Edit plans to change what happens on each night and how far from home it happens.
-- The town has three streets. Alleys and their walking nodes are in world.js and people.js, so add nodes for any new narrow passage.
+- east-quay.js adds the harbour, Net Row, the night market and the canal beyond Third Street. They open in that order as the campaign advances. Shaded parts of the map are still closed. The two archways on Third Street connect to the new streets.
+- long-night.js schedules discoveries and the next part of a memory. regulars.js assigns the shift and shift-talk.js remembers replies. journeys.js handles the walk to a door and refuge.js runs the timed interior.
+- periods.js draws each historical street, first-use.js handles new abilities and nave.js stages the cathedral arrival. Move to skip the entrance.
 - talk.js holds what the regulars say. Nobody gives away a routine or a secret on a first meeting. Players get small talk and one thing to notice, then earn the rest over later shifts.
 - walks.js controls the three walks, sightings, calls and trust. trail.js handles the silent apartment, pursuit, lair and transformation.
 - look.js holds every appearance option and builds faces, hair, beards, details and outfits from the shared shapes. The saved look lives in local storage under hushfall.look.1. creator.js and creator.css run the character screen and the wardrobe. To add an option, extend its list in look.js and handle it in the matching build function.

@@ -180,7 +180,7 @@ function launch(n, resume = false) {
     if (resume && town().night === 1) hunger += saveData.firstCost || 0;
     return;
   }
-  if (mode !== "story") {restart();cathedral.clearRoom();}
+  if (mode !== "story") {restart(true);cathedral.clearRoom();}
   // Starting a later chapter over keeps the life that led up to it.
   const kept = {};
   if (n > 1 && !resume)

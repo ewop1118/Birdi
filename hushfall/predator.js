@@ -22,6 +22,7 @@ const predator = (() => {
     if (roof) return notify("Descend first");
     if (blocked(p.x,p.z)) return notify("Slide clear of the gap first");
     snake = !snake;
+    if(snake)longNight.used("Snake");
     coil = 0;
     sound.tone(snake?620:123,snake?220:46,.28,.12,0,"triangle");
     notify(snake ? "Snake · wait in shadow to coil" : evolution.knows("Jaguar") ? "Jaguar · climb crates and brass ladders" : "On my feet");

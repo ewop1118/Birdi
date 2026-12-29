@@ -784,3 +784,35 @@ check("Grey arrival",function(){
  assert(!nave.opening && cathedral.phase===0);
  cathedral.clearRoom();assert(city.visible);
 });
+
+check("First use effects",function(){
+ saveData={ch:4,memories:6};restart();
+ for(const name of ["Snake","Jaguar","Claws","Bound","Wall climb","Wings","Pulse","Slip","Bats","Calm","Forget","Blackout"]){
+  firstUse.start(name);
+  assert(firstUse.tip().startsWith(name));
+  elapsed+=.45;camera();renderNight();
+  elapsed+=4;firstUse.start(name);
+  assert(!firstUse.tip(),"only once in a hunt save");
+  assert(saveData.evolution.firstUse[name]);
+ }
+});
+
+check("Hunt starts across work",function(){
+ saveData={ch:4};restart();
+ for(let n=0;n<6;n++){
+  const before={x:p.x,z:p.z};
+  end("Home");$("play").onclick();
+  story.leftAt=town().night;humanity.finish();
+  assert(dist(before,p)>=7);
+ }
+});
+
+check("Street discovery",function(){
+ saveData={ch:4,memories:2,longNight:{scene:22,flags:{},used:{}}};
+ restart();Object.assign(p,storefronts.tailor.door,{crouch:true});longNight.explore();
+ assert(saveData.longNight.discovery.includes("Marlow"));
+ end("Home");$("play").onclick();story.served.fill(true);afterShift();
+ const pick=()=>$("choices").children[0].onclick();
+ pick();pick();pick();
+ assert.equal(story.room,"echo");assert.equal(echoes.count,2);
+});

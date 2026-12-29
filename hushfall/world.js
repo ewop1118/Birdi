@@ -1067,6 +1067,7 @@ function addPart(o) {
 }
 const viewVolume=new T.Frustum(), viewMatrix=new T.Matrix4(), actorBounds=new T.Sphere();
 function renderNight() {
+  firstUse.draw();
   cam.updateMatrixWorld();
   viewVolume.setFromProjectionMatrix(viewMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
   if(city.visible)for(const tile of fineTiles)tile.visible=tile.geometry.boundingBox.distanceToPoint(cam.position)<26;

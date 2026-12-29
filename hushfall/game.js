@@ -106,7 +106,8 @@ function end(reason) {
     reason === "Home" ? "Work · Night " + town().night : "Try again",
   );
 }
-function restart() {
+function restart(preparingStory=false) {
+  firstUse.reset();
   cathedral.clearRoom();
   evolution.reset();
   predator.reset();
@@ -171,6 +172,7 @@ function restart() {
   if(town().night===1) notice="Night 11 · Approach from behind in shadow. Pounce within 3.5 m.";
   if (saveData.watch?.heat>=20) notice=cityWatch.headline;
   msgUntil = 6;
+  if(preparingStory===true)return;
   if(saveData.ch===5 && !story) cathedral.begin();
   else {
     const startName=huntStart.choose();
@@ -500,13 +502,13 @@ function ui() {
       ? "Break sight · " +
         Math.ceil((exposure * 100) / S.catchTime) +
         "% caught"
-      : elapsed < msgUntil
+      : firstUse.tip() || (elapsed < msgUntil
         ? notice
         : hunter
           ? hunter.scanning
             ? "Hunter searching"
             : "Hunter approaching"
-          : ""));
+          : "")));
   people.forEach(label);
   speechUI();
   predator.ui(ready);

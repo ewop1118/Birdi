@@ -21,7 +21,12 @@ const regulars=(()=>{
     if(profiles.has(k))return profiles.get(k);
     const id=k-10, n=id%lives.length, cycle=Math.floor(id/lives.length);
     const [first,,job,...arc]=lives[n], last=lives[(n+cycle)%lives.length][1];
-    const name=first+" "+last+(cycle>=lives.length?" "+(1+Math.floor(cycle/lives.length)):"");
+    const generation=Math.floor(cycle/lives.length);
+    // Double surnames keep later arrivals distinct even after heavy losses.
+    const surnames=["Holt","Quill","Tate","Hughes","West","Park","Winter","Dale","Glass","Abel","Charles","Hart"];
+    let suffix="",number=generation;
+    while(number){number--;suffix+="-"+surnames[number%surnames.length];number=Math.floor(number/surnames.length)}
+    const name=first+" "+last+suffix;
     const look=strangerLook(211+id);
     if(!id)Object.assign(look,{cloth:5,outfit:4,beard:2});
     const person={name,job,look,arc,age:22+(id*13+20)%48,acts:["look","phone"],worry:arc[0]};

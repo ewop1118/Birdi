@@ -145,15 +145,22 @@ function settleTown() {
       a.wary = true;
     }
   });
-  const waiting=regulars.walkers();
+  const waiting=regulars.walkers(), reserved=new Set(townsfolk.map(o=>o.name));
+  function visitor(seed){
+    let who=waiting.shift()||passerby(seed);
+    let next=4000+seed;
+    while(reserved.has(who.name)||t.missing.includes(who.name))who=regulars.get(next++);
+    reserved.add(who.name);
+    return who;
+  }
   // Someone new has taken over the route of anyone missing.
   people.forEach((a, i) => {
     if (!t.missing.includes(a.who.name) && !empire.turned(a.who.name)) return;
     removeActor(a);
     a.tag.remove();
     const [, pace, path] = routes[i],
-      guest=waiting.shift(), n = makePerson(0, pace, path, 100 + i, guest?.look || strangerLook(i + t.night * 9));
-    n.who = guest || passerby(i + t.night);
+      guest=visitor(i+t.night), n = makePerson(0, pace, path, 100 + i, guest?.look || strangerLook(i + t.night * 9));
+    n.who = guest;
     n.memory=n.wary=t.spared.includes(n.who.name);
     people[i] = n;
   });
@@ -169,8 +176,8 @@ function settleTown() {
     walk_ = [[52.8, 11], [52.8, -3], [43.6, -3], [43.6, 19]];
   if (night % 3 === 2) walk_.push(...walk_.splice(0, 2));
   const add = (k, pace, path) => {
-    const guest=waiting.shift(), a = makePerson(0, pace, path, 90 + k, guest?.look || strangerLook(k * 7 + night * 5 + 3));
-    a.who = guest || passerby(k * 3 + night + 2);
+    const guest=visitor(k*3+night+2), a = makePerson(0, pace, path, 90 + k, guest?.look || strangerLook(k * 7 + night * 5 + 3));
+    a.who = guest;
     a.memory=a.wary=t.spared.includes(a.who.name);
     people.push(a);
     return a;
