@@ -170,6 +170,10 @@ function restart() {
   if (saveData.watch?.heat>=20) notice=cityWatch.headline;
   msgUntil = 6;
   if(saveData.ch===5 && !story) cathedral.begin();
+  else {
+    const startName=huntStart.choose();
+    if(town().night>1 && saveData.watch?.heat<20)notice+=" · "+startName;
+  }
 }
 function start() {
   $("evolve").hidden=true;
