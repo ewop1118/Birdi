@@ -48,7 +48,9 @@ After each returning shift, examine the brass fare, ribbon and watch in order. F
 
 ### The cathedral
 
-After three memories, accept Sabine’s invitation. Avoid her moving red gaze. Hold still in Snake form at the green seal, use Pulse there, then switch to Jaguar and climb the brass ladder. Drop onto Sabine to silence the bell. Killing and joining are always available. Freedom needs at least 50 humanity, one ally and city heat below 75. You can leave and try again after another shift. cathedral.js manages the room and outcomes.
+After three memories, accept Sabine’s invitation. Follow the bearing into both side chapels. Coil in Snake form in each green ring. Use Pulse at the crypt tomb, then carry the heartbeat back along a shadowed aisle to the choir. Renew Pulse if needed. Sabine hunts noisy movement, borrows familiar voices and sends bats through the dark. Allies distract her. Pulse quiets apparitions of the dead.
+
+In Jaguar form climb the east bell tower and stay by the rope to cut it. Descend and climb the west gallery, or aim Wings across the nave. Drop when Sabine passes below. Claws cut faster, Bound extends drop reach and Wall climb widens ladder access. Slip and Bats help cross the nave. Blackout extends cover, Calm suppresses the swarm and gaze, and Forget sends Sabine back to the choir during pursuit. Each final choice plays a short scene. Killing and joining are always available. Freedom needs at least 50 humanity, one ally and city heat below 75. You can leave and try again after another shift. cathedral.js manages the room and outcomes.
 
 ### Empire
 

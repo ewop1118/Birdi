@@ -399,13 +399,36 @@ check("echo",function(){
 check("cathedral",function(){
   function step(n){for(let i=0;i<n;i++)tick(.033);camera();ui();renderNight()}
   function pick(s){const b=$("choices").children.find(x=>x.textContent.startsWith(s));if(!b)throw Error("No "+s);b.onclick()}
+  const originalWalls=walls.slice();
   for(let endChoice of ["Join","Kill","Break","Escape"]){
    saveData={ch:5,watch:{heat:0,leads:[],status:"active"}};humanity.record().relations.Bea=endChoice==="Escape"?"enemy":"ally";launch(5,true);
+   function go(x,z){
+     const target={x,z};
+     keys.KeyW=true;
+     for(let j=0;j<1200 && dist(p,target)>.32;j++){
+       p.yaw=angle(p,target);tick(.033);
+     }
+     delete keys.KeyW;
+     assert.ok(dist(p,target)<.4,JSON.stringify([cathedral.phase,p.x,p.z,x,z,suspicion]));
+   }
    predator.toggle();
-   keys.KeyW=true;step(108);delete keys.KeyW;step(31);
-   evolution.list();pick("Pulse");step(2);predator.toggle();
-   p.yaw=angle(p,cathedral.loft);keys.KeyW=true;step(46);delete keys.KeyW;
-   predator.climb();step(42);press();step(23);pick(endChoice);assert.equal(!!saveData.ending,endChoice!=="Escape");
+   go(-3,10);step(85);assert.equal(cathedral.phase,1);
+   go(3,0);step(85);assert.equal(cathedral.phase,2);
+   predator.toggle();
+   go(0,17);evolution.list();pick("Pulse");step(55);assert.equal(cathedral.phase,3);
+   predator.toggle();go(-3,11);go(-3,-18);go(0,-20);predator.toggle();evolution.list();pick("Pulse");step(55);assert.equal(cathedral.phase,4);
+   go(3.3,-8.6);predator.climb();step(92);assert.equal(cathedral.phase,5);
+   if(endChoice==="Break"){
+     evolution.bank().levels=[4,3,3];
+     p.yaw=angle(p,cathedral.loft);evolution.list();pick("Wings");step(80);
+     assert.ok(predator.high && dist(p,cathedral.loft)<.1);
+   }else{
+     predator.climb();step(22);
+     go(-4,-17.4);predator.climb();step(42);
+   }
+   press();step(32);pick(endChoice);
+   if(endChoice!=="Escape")step(185);
+   assert.equal(!!saveData.ending,endChoice!=="Escape");
   }
 });
 

@@ -166,9 +166,9 @@ const evolution = (() => {
     switch(name) {
       case "Wings": ok=predator.glide();break;
       case "Pulse": vision=elapsed+12;break;
-      case "Blackout": ok=blackout();break;
+      case "Blackout": ok=cathedral.active ? cathedral.counter(name) : blackout();break;
       case "Slip": {
-        if(p.lit>=.34) return notify("Find shadow first");
+        if(cathedral.active ? !cathedral.shadow() : p.lit>=.34) return notify("Find shadow first");
         const x=p.x,z=p.z;
         for(let i=0;i<36;i++){
           const dx=sin(p.yaw)*.18,dz=-cos(p.yaw)*.18;
@@ -188,7 +188,7 @@ const evolution = (() => {
         until=elapsed+4;
         exposure=0;report=null;
         break;
-      default:ok=influence(name==="Forget");
+      default:ok=cathedral.active ? cathedral.counter(name) : influence(name==="Forget");
     }
     if(!ok) return notify(name==="Wings"?"Face a clear roof":"No valid target nearby");
     hunger+=costs[name];
@@ -196,11 +196,10 @@ const evolution = (() => {
     notify(name+" · +"+costs[name]+" hunger");
   }
   function list() {
-    if(mode!=="play" || victim || leap || dragging || predator.moving || elapsed<until) return;
+    if(mode!=="play" || cathedral.cinematic || victim || leap || dragging || predator.moving || elapsed<until) return;
     const opts=[];
-    if(cathedral.active) opts.push(["Pulse +4",()=>{mode="play";use("Pulse")}]);
-    if(cathedral.active && !predator.high && level(1)>=2) opts.push(["Bats +14",()=>{mode="play";use("Bats")}]);
-    if(!cathedral.active) for(const path of paths){
+    if(cathedral.active && !level(2)) opts.push(["Pulse +4",()=>{mode="play";use("Pulse")}]);
+    for(const path of paths){
       for(let j=1;j<=level(paths.indexOf(path));j++){
         const name=path[j][0];
         if(!costs[name] || (predator.high && name!=="Wings" && name!=="Pulse") || (!predator.high && name==="Wings")) continue;
