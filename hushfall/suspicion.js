@@ -4,7 +4,8 @@ let suspicion = 0,
   exposure = 0,
   report = null,
   lastAlarm = -Infinity,
-  concealed = 0;
+  concealed = 0,
+  hunterBack = 0;
 let alarmGroup = null,
   warningGlow = 0;
 function captureRate(distance) {
@@ -79,7 +80,7 @@ function raise(points, msg, where, incident = incidentFor(where)) {
   suspicion = Math.min(100, suspicion + n);
   report = { x: where.x, z: where.z };
   notify(msg + "  +" + n);
-  if (suspicion >= S.hunter + (hasPerk(4) ? 14 : 0) && !hunter) deployHunter();
+  if (suspicion >= S.hunter + (hasPerk(4) ? 14 : 0) && !hunter && elapsed >= hunterBack) deployHunter();
 }
 function removeActor(a) {
   if (!a) return;
@@ -162,10 +163,11 @@ function pointBeam(a) {
   a.fan.material.color.set(a.tracking ? 0xff6041 : 0xffdd87);
 }
 function deployHunter() {
-  let near = nodes.filter(
-    (n) => dist(n, p) > 13 && dist(n, p) < 18 && n.z < 24,
-  );
-  let spawn = near.find((n) => clear(n, report, 0.32)) || near[0] || nodes[0];
+  // Comes in from round a corner, a street or so away, never into plain view.
+  const far = nodes.filter((n) => n.links.length && n.z < 24 && dist(n, p) > 22 && dist(n, p) < 36);
+  const unseen = far.filter((n) => !clear(n, p, 0.04, 1.2));
+  const pool = unseen.length ? unseen : far.length ? far : nodes.filter((n) => dist(n, p) > 13);
+  const spawn = pool[Math.floor(Math.random() * pool.length)] || nodes[0];
   hunter = {
     x: spawn.x,
     z: spawn.z,
@@ -234,6 +236,7 @@ function search(dt) {
     ) {
       removeActor(a);
       hunter = null;
+      hunterBack = elapsed + S.hunterRest;
       exposure = warningGlow = 0;
       notify("Hunter gave up");
       return;

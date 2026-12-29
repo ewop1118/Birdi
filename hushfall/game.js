@@ -140,6 +140,7 @@ function restart({preparingStory=false, resume=false, quickHunt=false}={}) {
     msgUntil =
     repath =
       0;
+  hunterBack = 0;
   hunter = report = dragging = leap = victim = target = null;
   evidence = [];
   hunger = hasPerk(3) ? S.hunger - 12 : S.hunger;
