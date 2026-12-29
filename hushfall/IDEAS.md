@@ -1,6 +1,6 @@
 # Saved ideas
 
-Written after Build 121. Nothing here is built yet. The owner wants takedowns first, then weather and the hunter.
+Written after Build 121. Nothing here is built yet. Everything under Next was picked by the owner. Takedowns come first.
 
 ## Next
 
@@ -8,20 +8,22 @@ Written after Build 121. Nothing here is built yet. The owner wants takedowns fi
 
 Every bite ends in the same hold from behind today, however it began. Let the attack decide the animation:
 
-- **Clean, from behind:** hand over the mouth, head tilted aside.
-- **Snake lunge:** wrap around them and sink down together.
-- **Rooftop drop:** they land underneath, and you drink crouched over them.
-- **Against a wall:** pinned to the bricks. Easier to hold, louder.
-- **From cover:** two hands pull them into the bush or doorway. Hides the feeding.
-- **Risky, from the front:** they grab your coat and you both stumble.
+- **Clean, from behind:** a hand over the mouth, their head tilted aside, almost quiet.
+- **Snake lunge:** you wrap around them and take them down slowly, still coiled.
+- **Rooftop drop:** they hit the ground under you, and you drink crouched over them.
+- **Against a wall:** you pin them to the bricks. Easier to hold, louder.
+- **From cover:** two hands come out of the bush or doorway and pull them in. Hides the feeding.
+- **Risky, from the front:** an ugly struggle. They grab your coat and you both stumble.
 
 Endings: spared people are lowered gently and sat against a wall, the dead go limp and slide down, and anyone who breaks free shoves you off. High humanity is careful, low humanity is rough, using the same moves.
 
-Start with four: snake wrap, rooftop pin, pull into cover, gentle release.
+All six are wanted. Suggested order: snake wrap, rooftop pin, pull into cover and the gentle release, then the rest.
 
 Rules: no added waiting on ordinary feeds, the lunge arrows and the release mark stay readable, and control is never taken away.
 
 **Short cutscenes for rare moments only**, about three to six seconds: the first kill, the first person spared, the first time each takedown is used, feeding on a regular you know, and the last feed that reaches 150. Closer camera, black bars, street sound drops to a heartbeat. A tap skips it, each plays once per story, a setting turns them off, and the clock, witnesses and hunter pause meanwhile. Reduced blood applies.
+
+Still to ask the owner: when you feed on someone you know, is there a choice in the middle (let go when they say your name), or does it play out? Suggested: give the choice.
 
 Where it connects: `strike`, `drink`, `finishFeed` and `breakGrip` in hunger.js; the paired pose (`held`, `clutch`, `lockBite`) in world.js; `leap` in player.js and predator.js already knows how the attack began. heave.js is the pattern for keyframes, hands that reach a target, and its camera.
 
@@ -54,6 +56,34 @@ Each habit needs a clear sign the first time (a line in the Gazette, a chalk mar
 Where it connects: `deployHunter`, `hunterSight` and `search` in suspicion.js. What he remembers belongs in `saveData.watch`, next to heat and leads, as optional fields so older saves load.
 
 Watch for: Detective Ada Rook (watch.js) is already a named pursuer with her own leads and endings. Decide first whether he works for her or against her, so they do not feel like the same character.
+
+### Lure people
+
+Knock on a wall, whistle or drop a coin, and someone wanders over to look. Meant to pair with rooftops and coiling.
+
+- The person stops, turns, then walks to the sound. They look around for a few seconds and leave if nothing happens.
+- Each use on the same person works less well, and a frightened person will not come. A hunter or officer in earshot comes too, so it carries a risk.
+- Needs one thumb-sized button that never covers Lunge or Jump, and a key on the computer.
+
+Smallest of the new ideas, and useful to every hunt.
+
+### Hungry shifts
+
+Come to work starving and you hear customers' heartbeats over what they are saying.
+
+- Words in the conversation drop out as the heartbeat rises. The replies you can give stay readable.
+- It should tempt, not punish: pay and orders work as normal, and eating before work prevents it.
+- Only after the bite. The shift instructions must never be hidden.
+
+### A second vampire
+
+Someone messier than you, and you get blamed for their kills. You could hunt them, teach them or frame them.
+
+- **Hunt:** follow bodies that are not yours, then face them on the rooftops.
+- **Teach:** show them how to spare people. They become an ally, or a mistake you made.
+- **Frame:** leave their trail where the hunter will find it.
+
+The largest idea, close to a chapter of its own. Build it after the hunter who learns, because he would chase both of you and not be able to tell you apart. Check it against Sabine and the vampires you can already turn (empire.js), so this one has their own reason to be here.
 
 ## Later
 
