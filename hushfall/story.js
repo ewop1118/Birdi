@@ -310,7 +310,7 @@ function setupRoom(resume = false) {
   });
   if (story.room==="echo") echoes.start();
   else if (story.room==="vigil") humanity.service();
-  else if (story.ch === 3.5) firstHunger.start();
+  else if (story.ch === 3.5 && !indoors()) firstHunger.start();
   else if (indoors()) {
     roomMesh(story.room).visible = true;
     if (story.room === "shop") setupShop(resume);
@@ -326,6 +326,7 @@ function setupRoom(resume = false) {
     } else if (!story.pet) pickPet();
     else showPet();
     if (story.room === "flat" && daily.on() && story.pet) daily.wake();
+    if (story.room === "flat" && story.ch === 3.5) firstHunger.wake();
   } else if (story.room === "shift") {
     outsideSetup(resume);
     setupShift(resume);
@@ -354,7 +355,7 @@ function showPet() {
     silence();
     return;
   }
-  if (story.phase === "wake") return;
+  if (story.phase === "wake" || story.ch === 3.5) return;
   say(story.name + " hears the key and comes running.");
   if (story.ch === 2)
     say(
@@ -400,6 +401,7 @@ function namePet(kind) {
 }
 function petTick(dt) {
   if (story.ch === 3) return;
+  if (story.ch === 3.5) return firstHunger.petStep(dt);
   if (!pet?.root.visible) return;
   const v = pet.root.position;
   let bowl = effect === "food" && roomTime < effectTime;
@@ -636,10 +638,11 @@ function markerUI() {
     $("waymarks").append(tag);
     marks.push(tag);
   }
+  const placed = [];
   marks.forEach((el, i) => {
     let o = list[i];
-    hide(el, !o);
-    if (!o) return;
+    hide(el, !o || o.quiet);
+    if (!o || o.quiet) return;
     show(el, "text", o.label);
     let v = new T.Vector3(o.x, o.y, o.pz ?? o.z).project(cam);
     let x = (1 + v.x) * 50,
@@ -653,12 +656,18 @@ function markerUI() {
       map = $("minimap").hidden ? null : $("minimap").getBoundingClientRect();
     if (map && y * innerHeight < (map.bottom + 24) * 100)
       x = Math.max(x, (100 * (map.right + el.offsetWidth / 2 + 8)) / innerWidth);
-    show(el, "left", clamp(x, 9, 91).toFixed(1) + "%");
-    show(
-      el,
-      "top",
-      clamp(y, low, 65).toFixed(1) + "%",
-    );
+    x = clamp(x, 9, 91);
+    y = clamp(y, low, 65);
+    // Two names in the same place stack instead of covering each other.
+    const w = (100 * (el.offsetWidth || 70)) / innerWidth + 0.6, h = (100 * (el.offsetHeight || 40)) / innerHeight + 1;
+    for (let k = 0; k < 4; k++) {
+      const hit = placed.find((q) => Math.abs(q.x - x) < (q.w + w) / 2 && Math.abs(q.y - y) < (q.h + h) / 2);
+      if (!hit) break;
+      y = hit.y + (hit.h + h) / 2;
+    }
+    placed.push({ x, y, w, h });
+    show(el, "left", x.toFixed(1) + "%");
+    show(el, "top", y.toFixed(1) + "%");
     el.onclick = () => {
       current = o;
       storyAct();
@@ -777,9 +786,9 @@ function storyFrame(dt) {
   elapsed = roomTime;
   const roomIn = indoors(),
     bar = story.room === "bar";
-  sound.city.gain.value = story.ch === 3 && roomIn ? 0 : roomIn ? 0.023 : 0.13;
+  sound.city.gain.value = story.room === "wood" ? 0.045 : story.ch === 3 && roomIn ? 0 : roomIn ? 0.023 : 0.13;
   for (let a of castOverride) pose(a, animDt);
-  if (story.ch === 3.5) firstHunger.pose();
+  if (story.ch === 3.5 && !roomIn) firstHunger.pose();
   if (roomIn) {
     if (effect === "pet" && roomTime < effectTime && p.speed < 0.1) {
       p.model.spine.rotation.x = -0.96;
@@ -794,8 +803,8 @@ function storyFrame(dt) {
     cam.updateMatrixWorld();
     }
   } else streetCamera();
-  if(story.ch===3.5) firstHunger.portrait();
-  show($("storyLabel"), "text", story.room==="echo" ? "Memory · "+((story.recalled||0)+1)+" / 3" : story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? "First Hunger" : [
+  if(story.ch===3.5 && !roomIn) firstHunger.portrait();
+  show($("storyLabel"), "text", story.room==="echo" ? "Memory · "+((story.recalled||0)+1)+" / 3" : story.ch===4.5 ? "Humanity "+humanity.record().score : story.ch === 3.5 ? firstHunger.label() + " · First hunger" : [
     "",
     "I · Normal Life",
     "II · Am I going crazy?",

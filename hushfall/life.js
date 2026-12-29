@@ -3,7 +3,7 @@
 const lifeGroup = new T.Group();
 scene.add(lifeGroup);
 let lifeTime = 0;
-const streetLive = () => mode !== "create" && (mode !== "story" || !indoors());
+const streetLive = () => mode !== "create" && (mode !== "story" || !(indoors() || story.room === "wood" || story.room === "echo"));
 
 // ------------------------------------------------------------------ Traffic
 // Routes start and end inside the road tunnels.

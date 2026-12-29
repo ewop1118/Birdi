@@ -40,6 +40,7 @@ function cityHour() {
   if (story.room === "town") return { ...hours[0], n: hours[0].n - quiet * 1.6 };
   if (story.room === "shift") return { ...hours[1], n: hours[1].n - quiet };
   if (story.room === "vigil") return { ...hours[2], n: 5 };
+  if (story.room === "hunger") return { ...hours[2], n: firstHunger.crowd() };
   if (story.room !== "walk") return { ...hours[2], n: 0 };
   return { ...hours[2], n: Math.max(0, hours[2].n - quiet * 1.2) };
 }
@@ -90,7 +91,7 @@ function callCrowd() {
   for (const a of strollers) Object.assign(a, { on: false, lead: null, place: null, pinned: false, follow: false, state: "", path: [], dest: null, sitting: 0, phone: false, smoke: false, gesture: false });
   let last = null;
   for (let i = 0; i < 4; i++) {
-    const spot = typeof daily !== "undefined" && daily.pin(i);
+    const spot = typeof daily !== "undefined" && (daily.pin(i) || firstHunger.pin(i));
     if (!spot) continue;
     while (strollers.length <= i) strollers.push(makeCitizen(strollers.length));
     const a = strollers[i];

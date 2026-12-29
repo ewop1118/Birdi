@@ -986,9 +986,11 @@ const clothMaterial = new T.ShaderMaterial({
     field: { value: new T.Vector4() },
     baked: { value: 0 },
     dusk: { value: 0 },
+    wood: { value: 0 },
+    glades: { value: Array.from({ length: 4 }, () => new T.Vector3()) },
   },
   vertexShader: `
-uniform vec2 lightsXZ[10];uniform float mist,inside,baked,dusk;uniform vec4 field;uniform sampler2D pavement,chest;varying vec3 C;varying float F;
+uniform vec2 lightsXZ[10];uniform float mist,inside,baked,dusk;uniform float wood;uniform vec3 glades[4];uniform vec4 field;uniform sampler2D pavement,chest;varying vec3 C;varying float F;
 void main(){
 mat3 m=mat3(instanceMatrix);
 vec3 n=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
@@ -1013,6 +1015,10 @@ warm+=vec3(.05,.085,.115)*(1.-inside)*(.35+.65*n.y+.9*pow(1.-abs(dot(n,v)),2.));
 warm+=dusk*(1.-inside)*vec3(.34,.25,.31)*(.6+.4*n.y);
 warm=mix(warm*.62,vec3(1.,.72,.45)*(.05+.21*max(0.,dot(n,normalize(vec3(.35,.9,.55))))),inside);
 C=base*mix(form,1.,bright*.6)+(base+.035)*warm;
+if(wood>.5){
+float moon=0.;
+for(int i=0;i<4;i++)moon=max(moon,1.-smoothstep(glades[i].z*.62,glades[i].z*1.04,distance(w.xz,glades[i].xy)));
+C=base*form*(vec3(.5,.6,.7)+vec3(.42,.55,.6)*moon*(.5+.5*n.y))+(base+.05)*vec3(.3,.42,.5)*pow(1.-abs(dot(n,v)),2.)*(.5+.6*moon)+base*bright*.5;}
 F=(1.-exp(-pow(d*mist,1.72)))*.62*(1.-inside);
 gl_Position=projectionMatrix*viewMatrix*w;}`,
   fragmentShader: `

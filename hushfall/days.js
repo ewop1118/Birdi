@@ -9,11 +9,11 @@ const card = document.createElement("div");
 card.id = "dayCard";
 card.hidden = true;
 document.body.append(card);
-function showDay() {
+function showDay(name = dayNames[story.day], words = dayLines[story.day]) {
   card.replaceChildren();
   const a = document.createElement("b"), b = document.createElement("span");
-  a.textContent = dayNames[story.day];
-  b.textContent = dayLines[story.day];
+  a.textContent = name;
+  b.textContent = words;
   card.append(a, b);
   card.hidden = false;
   card.className = "";
@@ -43,7 +43,6 @@ const daily = (() => {
     story.night = 1;
     if (n === 1) story.goods = { ...story.goods, kibble: (story.goods.kibble || 0) + 1 };
     else {
-      note("fare_");
       story.owe = 70;
       story.heard ??= [2, 2, 1, 1];
       story.close ??= [2, 2, 2, 2];

@@ -527,7 +527,7 @@ function shopTalk(kind) {
 }
 // A keeper notices what they sold you. days.js adds what the day has brought.
 function townWords(kind) {
-  const day = typeof daily === "undefined" ? null : daily.keeperLine(kind);
+  const day = typeof daily === "undefined" ? null : daily.keeperLine(kind) || firstHunger.keeperLine(kind);
   if (day) return day;
   const s = shops[kind], bought = s.sections.flatMap((x) => x[1]).filter((o) => o.key && look[o.key] === o.i && wallet.has(o.key, o.i));
   if (bought.length && !(story.praised ??= []).includes(kind)) {

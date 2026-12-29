@@ -82,7 +82,7 @@ const atlas = (() => {
     const seen = (a) => dist(a, p) < 15 && clear(p, a, 0.01, 1.7);
     if (mode === "story") {
       for (const a of strollers) if (a.on && a.model.root.visible && a.state !== "inside" && isMet(a) && seen(a)) list.push({ x: a.x, z: a.z, kind: "friend", name: firstName(a.who.name), c: "#8fd2c4" });
-      for (const o of current_()) if (!o.extra || o.big) list.push({ x: o.x, z: o.z, kind: "goal", name: o.label, c: "#ffd68a" });
+      for (const o of current_()) if ((!o.extra || o.big) && !o.quiet) list.push({ x: o.x, z: o.z, kind: "goal", name: o.label, c: "#ffd68a" });
     } else {
       // On a hunt it marks only who you can see. Not who is alone, and not who is worth it.
       for (const a of people) if (!a.dead && !a.gone && !a.hidden && a.model.root.visible && seen(a)) list.push({ x: a.x, z: a.z, kind: "someone", c: "#aeb9bd" });

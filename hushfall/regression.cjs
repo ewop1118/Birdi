@@ -182,54 +182,84 @@ check("transition",function(){
 });
 
 check("first hunger",function(){
+  const press=(j=0)=>$("choices").children[j].onclick();
+  const clearPanels=()=>{for(let k=0;k<9&&storyLocked();k++)press()};
+  // Walk to a goal the way a player would, then use it.
+  function use(label,j=0){
+    markerUI();const o=objectives()[0].find(o=>o.label===label);
+    assert.ok(o,label+" is offered on night "+story.hungerNight+": "+objectives()[0].map(o=>o.label)+" / "+$("task").textContent);
+    current=o;storyAct();
+    for(let k=0;k<4200&&!storyLocked()&&walkTo;k++)storyStep(1/30);
+    if(storyLocked())press(j);
+    clearPanels();
+  }
+  function hunt(scare){
+    const i=story.hungerNight-1;
+    if(scare){
+      Object.assign(p,{x:firstHunger.beast.x+.6,z:firstHunger.beast.z+.6,low:0});
+      storyStep(1/30);assert.equal(firstHunger.beast.scares,1);
+      const was={x:firstHunger.beast.x,z:firstHunger.beast.z};
+      for(let t=0;t<90;t++)storyStep(1/30);
+      assert.ok(i===0||dist(was,firstHunger.beast)>4,"it runs");
+    }
+    let listened=0;
+    for(let k=0;k<16000&&firstHunger.state==="seek";k++){
+      markerUI();keys.KeyW=false;const b=firstHunger.beast,a=current?.action;
+      if(a==="Pounce"||a==="Crouch"||(a==="Listen"&&!listened++))storyAct();
+      else if(b&&!b.flight&&a!=="Freeze"){
+        // Come at it out of the wind.
+        const w=common.wind(),at=i===2&&dist(p,b)>5?{x:b.x+3*sin(w),z:b.z-3*cos(w)}:b;
+        const v=(route(p,at).find(v=>dist(v,p)>.2))||b;
+        p.yaw=angle(p,v);keys.KeyW=b.mind!=="look"||dist(p,b)>9;
+      }
+      storyStep(1/30);
+    }
+    keys.KeyW=false;
+    for(let k=0;k<30&&firstHunger.state==="leap";k++)storyStep(1/30);
+    assert.equal(firstHunger.state,"feed","night "+story.hungerNight+" "+$("task").textContent);
+    const ache=story.ache;keys.Space=true;
+    for(let k=0;k<400&&!storyLocked();k++)storyStep(1/30);
+    delete keys.Space;assert.ok(story.ache<ache-25,"relief");clearPanels();
+  }
+  // Saves from before the nights existed.
+  for(const [prey,night] of [[0,1],[1,2],[2,3],[3,3],[4,4]]){
+    launch(3.5);dismiss();
+    const old={...story,prey,ate:true,ache:60,room:"hunger",carrying:prey===1};
+    delete old.hungerNight;delete old.done;saveData=old;launch(3.5,true);
+    assert.equal(story.hungerNight,night);dismiss();storyFrame(.05);assert.ok(objectives()[0].length,"old save goal");
+  }
   for(let choice=0;choice<3;choice++){
   launch(3.5);
-  function pick(j=0){$("choices").children[j].onclick()}
-  pick();pick();
-  for(let i=0;i<4;i++){
-   if(choice===2){
-     markerUI();
-     const animal=current, start={x:animal.x,z:animal.z};
-     Object.assign(p,{x:start.x,z:start.z+2,yaw:0});
-     keys.KeyW=true;
-     for(let t=0;t<10;t++)storyStep(1/30);
-     keys.KeyW=false;
-     markerUI();assert.equal(current,undefined);
-     for(let t=0;t<24;t++)storyStep(1/30);
-     assert.ok(dist(animal,start)>.7,animal.label+" escape");
-     if(i===2)assert.ok(story.warned);
-     for(let t=0;t<100;t++)storyStep(1/30);
-   }
-   storyFrame(0);storyAct();storyFrame(0);storyAct();
-   assert.equal(walkTo,null);
-   for(let k=0;k<3600;k++){
-    markerUI();
-    if(current?.action==="Hold Feed")break;
-    keys.KeyW=false;
-    if(current?.action==="Pounce")storyAct();
-    else if(current?.action==="Stalk"){
-      const v=route(p,current).find(v=>dist(v,p)>.15)||current;
-      p.yaw=angle(p,v);keys.KeyW=true;
-    }
-    storyStep(1/30);
-   }
-   storyFrame(0);
-   if(current?.action!=="Hold Feed")throw Error("stuck");
-   keys.Space=true;storyFrame(.5);storyFrame(.5);delete keys.Space;
-   storyAct();
-   for(let k=0;k<1600 && story.prey===i;k++)storyStep(1/30);
-   if(story.prey===i)throw Error("hide failed");
-  }
-  storyFrame(0);storyAct();for(let k=0;k<1600&&!storyLocked();k++)storyStep(1/30);
-  pick();
-  for(let k=0;k<900&&!storyLocked();k++){
+  const cityWalls=walls.length, cityNodes=nodes.length;
+  clearPanels();use("Home");assert.ok(story.done.ate);
+  hunt(choice===2);use("Drain");use("Home");
+  assert.equal(story.room,"flat");use("Curtains");use(story.name);use("Bed");
+  assert.equal(story.hungerNight,2);use("Reflection");use("Phone");use("Street");
+  storyFrame(.1);assert.ok(strollers.filter(a=>a.on).length>4,"people about");
+  use(["Nell","Chemist","Oren"][choice]);assert.ok(story.done.asked);
+  // A reload in the middle of the hunt.
+  if(choice===1){saveData=JSON.parse(JSON.stringify(story));launch(3.5,true);assert.ok(firstHunger.beast)}
+  hunt(choice===2);use("Drain");use("Home");use("Window",choice%2);use(story.name);use("Bed");
+  assert.equal(story.hungerNight,3);use("Curtains");use("Phone");use("Street");use("Bea");use("Yew Park");
+  assert.equal(story.room,"wood");assert.ok(common.on);assert.ok(walls.length!==cityWalls);
+  use("Prints");use("Bark");
+  if(choice===1){saveData=JSON.parse(JSON.stringify(story));launch(3.5,true);assert.equal(story.room,"wood");assert.ok(firstHunger.beast)}
+  hunt(choice===2);use("Deer");use("Prints");use("Gate");
+  assert.equal(walls.length,cityWalls);assert.equal(nodes.length,cityNodes);
+  use("Home");use(story.name);use("Bed");
+  assert.equal(story.hungerNight,4);use("Paper");use("Phone");use("Street");
+  markerUI();use(objectives()[0].find(o=>/Nell|heartbeat/.test(o.label)).label);
+  assert.equal(story.escort,1);
+  for(let k=0;k<2400&&!storyLocked();k++){
     markerUI();keys.KeyW=false;
-    if(current.action==="Stay close"){p.yaw=angle(p,current);keys.KeyW=dist(p,current)>.6}
-    else storyAct();
+    const g=objectives()[0].find(o=>o.label==="Nell’s street");
+    const v=route(p,g).find(v=>dist(v,p)>.15)||g;
+    p.yaw=angle(p,v);keys.KeyW=dist(p,g)>.6;
+    if(!keys.KeyW){current=g;g.act()}
     storyStep(1/30);
   }
-  assert.equal(story.escort,3);assert.ok(storyLocked());
-  pick(choice);assert.equal(saveData.firstHuman,["resisted","spared","killed"][choice]);}
+  keys.KeyW=false;assert.equal(story.escort,3);assert.ok(storyLocked());
+  press(choice);press();assert.equal(saveData.firstHuman,["resisted","spared","killed"][choice]);assert.equal(mode,"play");}
 });
 
 check("predator",function(){
