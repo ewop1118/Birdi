@@ -626,10 +626,12 @@ function person(color, hero = false, style = -1) {
   ];
   if (own) {
     [height, width, broad, waist, hip] = bodyTypes[own.body][1];
+    // Bought clothes can be worn after the bite, in place of the long coat.
+    if (hero && own.night) hero = "own";
     hair = hairColors[own.hairColor][1][1];
     skin = hero ? bittenSkin(skinTones[own.skin]) : skinTones[own.skin];
-    color = hero ? Object.values(coatColors)[own.coat] : cloths[own.cloth];
-    if (!hero) style = 5;
+    color = hero === true ? Object.values(coatColors)[own.coat] : cloths[own.cloth];
+    if (hero !== true) style = 5;
   }
   let sleeve = color;
 
@@ -740,7 +742,7 @@ function person(color, hero = false, style = -1) {
     part(head, "limb", 0, 0.335, 0.004, 0.27, 0.15, 0.29, 0x332a25);
     part(head, "ball", 0, 0.03, -0.045, 0.2, 0.13, 0.18, hair);
   }
-  if (hero) {
+  if (hero === true) {
     // Raised collar, swept hair and split coat tails.
     part(spine, "limb", 0, 0.185, 0, 0.375, 0.045, 0.275, 0x35485e);
     part(spine, "skirt", 0, 0.02, 0, 0.47, 0.32, 0.37, color);
@@ -759,8 +761,8 @@ function person(color, hero = false, style = -1) {
       arm = joint(spine, (0.246 * broad + 0.012) * s, 0.565, 0),
       hand = joint(arm, 0, -0.34, 0);
     part(leg, "thigh", 0, -0.2, 0, 0.196 * hip, 0.5, 0.215, pants);
-    part(shin, "calf", 0, -0.185, 0.008, 0.146, 0.43, 0.165, hero ? 0x101923 : pants);
-    const foot = part(shin, "boot", 0, -0.4, -0.047, 0.125, 0.14, 0.29, 0x0c151f);
+    part(shin, "calf", 0, -0.185, 0.008, 0.146, 0.43, 0.165, hero === true ? 0x101923 : pants);
+    const foot = buildShoe(shin, part, own?.shoes || 0, 0x0c151f);
     part(arm, "upper", 0, -0.15, 0, 0.158 * broad, 0.42, 0.18, sleeve === skin ? color : sleeve);
     part(hand, "fore", 0, -0.14, 0, 0.122, 0.34, 0.137, sleeve);
     part(hand, "ball", 0, -0.355, -0.008, 0.074, 0.145, 0.1, skin);
@@ -768,6 +770,7 @@ function person(color, hero = false, style = -1) {
     legs.push([leg, shin, foot]);
     arms.push([arm, hand]);
   }
+  if (own) buildJewelry(head, spine, arms.map((a) => a[1]), part, own);
   let shadow = new T.Mesh(
     new T.PlaneGeometry(2.4, 1.5),
     new T.MeshBasicMaterial({

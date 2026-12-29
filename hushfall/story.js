@@ -64,7 +64,7 @@ function storyLocked() {
   return !$("overlay").hidden;
 }
 function indoors() {
-  return !!story && ["bar", "flat"].includes(story.room);
+  return !!story && ["bar", "flat", "shop"].includes(story.room);
 }
 function dismiss() {
   $("overlay").hidden = true;
@@ -93,8 +93,8 @@ function chapterSelect() {
     (o.n === 3.5 ? "Interlude" : ["", "I", "II", "III", "IV"][o.n]) + " · " + o.name,
     () => {
       chapterReplay = true;
-      const {job, pet, name} = saveData;
-      saveData = {job, pet, name};
+      const {job, pet, name, cash, owned, goods} = saveData;
+      saveData = JSON.parse(JSON.stringify({job, pet, name, cash, owned, goods}));
       if (o.n === 1 && mode === "title") openCreator(chooseJob);
       else launch(o.n);
     },
@@ -143,6 +143,9 @@ function leaveStory() {
     pet = null;
   }
   if (human) human.root.visible = false;
+  clearShop();
+  showDecor();
+  hide(purse, true);
   posters.visible = true;
   dropMesh.visible = spotMesh.visible = true;
   for (let a of storyActors) a.model.root.visible = false;
@@ -174,17 +177,6 @@ function launch(n, resume = false) {
     return;
   }
   if (mode !== "story") {restart();cathedral.clearRoom();}
-  if (!human) {
-    originalPlayer = p.model;
-    human = person(0xe1c99c, false, 5);
-    storyActors = locals.map((o, i) => ({
-      x: -3 + i * 2,
-      z: -1.91,
-      dir: PI,
-      model: person(routes[i][0], false, i),
-      speed: 0,
-    }));
-  }
   story = resume
     ? saveData
     : {
@@ -200,7 +192,23 @@ function launch(n, resume = false) {
         trust: [2, 2, 2, 2, 2, 2],
         reports: [],
         job: nextJob ?? saveData.job ?? 0,
+        // A replay borrows the campaign's purse. A new game starts with forty pounds.
+        cash: (chapterReplay && saveData.cash) || 40,
+        owned: (chapterReplay && saveData.owned) || {},
+        goods: (chapterReplay && saveData.goods) || {},
       };
+  wallet.tidy();
+  if (!human) {
+    originalPlayer = p.model;
+    human = person(0xe1c99c, false, 5);
+    storyActors = locals.map((o, i) => ({
+      x: -3 + i * 2,
+      z: -1.91,
+      dir: PI,
+      model: person(routes[i][0], false, i),
+      speed: 0,
+    }));
+  }
   nextJob = null;
   originalPlayer.root.visible = false;
   human.root.visible = true;
@@ -234,9 +242,15 @@ let roomTime = 0,
   effect = "",
   effectTime = 0,
   current = null;
+let asideRoom = 0;
 function say(line, time = 3) {
   $("aside").textContent = line;
+  asideRoom = line ? ($("aside").offsetHeight || 0) + 4 : 0;
   asideEnd = roomTime + time;
+}
+function hush() {
+  $("aside").textContent = "";
+  asideRoom = 0;
 }
 function setupRoom(resume = false) {
   firstHunger.clear();
@@ -251,12 +265,13 @@ function setupRoom(resume = false) {
   story.lastWrite = 0;
   effect = "";
   effectTime = 0;
-  $("aside").textContent = "";
+  hush();
   $("waymarks").replaceChildren();
   marks = [];
   $("dread").style.cssText = "";
   for (let group of Object.values(rooms)) group.visible = false;
   storyActors.forEach((a) => (a.model.root.visible = false));
+  clearShop();
   if (pet) pet.root.visible = false;
   city.visible = !indoors();
   if (story.ch===4.5 && city.visible) humanity.locks();
@@ -281,7 +296,8 @@ function setupRoom(resume = false) {
   else if (story.ch === 3.5) firstHunger.start();
   else if (indoors()) {
     roomMesh(story.room).visible = true;
-    if (bar) {
+    if (story.room === "shop") setupShop(resume);
+    else if (bar) {
       if (!story.served.some(Boolean))
         say("Tap a name or walk up to the counter.", 4);
       storyActors.forEach((a, i) => {
@@ -427,6 +443,7 @@ function rest() {
 function objectives() {
   if (story.room==="echo") return echoes.goals();
   if (story.room==="vigil") return humanity.goals();
+  if (story.room==="shop") return shopGoals();
   if (story.ch === 3.5) return firstHunger.goals();
   if (story.ch === 3) return trailGoals();
   if (bench) return [[], bench.hint()];
@@ -610,7 +627,7 @@ function markerUI() {
     show(
       el,
       "top",
-      clamp(y, (100 * (barBottom + 37)) / innerHeight, 65).toFixed(1) + "%",
+      clamp(y, (100 * (barBottom + 46 + asideRoom)) / innerHeight, 65).toFixed(1) + "%",
     );
     el.onclick = () => {
       current = o;
@@ -634,12 +651,12 @@ function storyStep(dt) {
   if (bench) {
     roomTime += dt;
     benchStep(dt);
-    if (roomTime > asideEnd) $("aside").textContent = "";
+    if (roomTime > asideEnd) hush();
     return;
   }
   if (cab) {
     drive(dt);
-    if (roomTime > asideEnd) $("aside").textContent = "";
+    if (roomTime > asideEnd) hush();
     return;
   }
   roomTime += dt;
@@ -676,7 +693,7 @@ function storyStep(dt) {
       p.x = clamp(q.x, -5.22, 5.25);
       p.z = clamp(
         q.z,
-        story.room === "bar"
+        story.room === "bar" || story.room === "shop"
           ? -0.03
           : p.x < -2.37
             ? -0.78
@@ -702,7 +719,7 @@ function storyStep(dt) {
   else if (story.room==="vigil") humanity.vigilTick();
   else if (story.ch === 3.5) firstHunger.tick(dt);
   else outsideStep(dt);
-  if (roomTime > asideEnd) $("aside").textContent = "";
+  if (roomTime > asideEnd) hush();
   if (story && roomTime - (story.lastWrite || 0) > 1) {
     savePlace();
   }
@@ -753,10 +770,12 @@ function storyFrame(dt) {
   show(
     $("time"),
     "text",
-    story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shift" ? jobs[jobIndex()].name : "",
+    story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shop" ? storefronts[story.shop].short : story.room === "shift" ? jobs[jobIndex()].name : "",
   );
   show($("goal"), "text", story.ch === 2 ? "Night " + story.night + " / 3" : "");
   markerUI();
+  purseUI();
+  showDecor();
   afterHours.tick();
   renderNight();
 }

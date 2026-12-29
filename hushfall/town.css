@@ -1,0 +1,118 @@
+/* Purse, shops and maps. They borrow the ink, gold and Georgia of the rest. */
+#purse {
+  position: absolute;
+  top: calc(var(--bar) + 10px);
+  right: var(--edge);
+  height: 44px;
+  min-width: 74px;
+  padding: 0 13px 0 32px;
+  font: 17px Georgia, serif;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-align: right;
+  color: #ffe3b8;
+  background: #0c151fd9;
+  border: 1px solid #bfa57688;
+}
+#purse:before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 14px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #ffe9b4, #d49b3f 55%, #7d5420);
+  box-shadow: 0 0 0 1px #3a2612;
+}
+#overlay.bag #line {
+  font-size: clamp(14px, 3.4vh, 18px);
+}
+#creator.shop #surprise,
+#creator.shop #bitten {
+  display: none;
+}
+#creator.shop #looks {
+  width: 50%;
+}
+#lookList .sold {
+  margin: 8px 0 0;
+  font: italic 13px Georgia, serif;
+  color: #a9b4b5;
+}
+#lookList .stock {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 12px;
+}
+#looks .stock button {
+  height: auto;
+  min-height: 48px;
+  padding: 7px 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+}
+.stock b {
+  float: none;
+  flex: 1;
+  font: 600 13px/1.2 Arial;
+  color: #f1e9d6;
+}
+.stock em {
+  font: 16px Georgia, serif;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.stock .mine em {
+  font: italic 13px Georgia, serif;
+  color: #9fc4b8;
+}
+.stock .dear em {
+  color: #b98d7d;
+}
+.stock s {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border: 1px solid #ffffff44;
+}
+#lookList .till {
+  position: sticky;
+  bottom: -26px;
+  margin: 12px 0 0;
+  padding: 11px 0 max(12px, env(safe-area-inset-bottom));
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(transparent, #060f19 22%);
+}
+.till p {
+  flex: 1;
+  margin: 0;
+  font: italic 15px/1.3 Georgia, serif;
+  color: #dcd6c6;
+}
+#looks .till button {
+  min-width: 116px;
+  height: 46px;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #17202b;
+  font: 700 13px Arial;
+}
+#looks .till button:disabled {
+  opacity: 0.45;
+  background: #39424b;
+  border-color: #39424b;
+  color: #d8d8d0;
+}
+#overlay.bag #choices {
+  grid-template-columns: 1fr;
+}
+/* Only someone who hunts needs to know how well they are hidden. */
+.human:not(.hungry) #veil {
+  display: none;
+}

@@ -515,3 +515,38 @@ check("Shadow and lamplight",function(){
   const x=lamps[lamp].x;lamps[lamp].set(9000,9000);
   assert(at(-3,-5)<.5);lamps[lamp].set(x,-5);assert(at(-3,-5)>.8);
 });
+
+check("Purse, shops and wardrobe",function(){
+  nextJob=0;launch(1);
+  assert.equal(wallet.cash,40);
+  for(const kind in shops)for(const [,items] of shops[kind].sections)for(const o of items){
+   assert(o.price>0);
+   if(o.key){assert(o.i<lookSizes[o.key],o.key+o.i);assert(!wallet.has(o.key,o.i));assert(itemName(o.key,o.i))}
+   else assert(goods[o.id]);
+  }
+  // Everything that used to be free still is.
+  for(const [k,n] of Object.entries({hair:34,hairColor:12,wear:6,extra:9,outfit:10,cloth:10,coat:6}))
+   for(let i=0;i<n;i++)assert(wallet.has(k,i));
+  story.pet="cat";story.name="Pip";room("walk");
+  Object.assign(p,{x:15,z:1});enterShop("thrift");storyFrame(.03);
+  assert.equal(story.room,"shop");
+  const boots=shops.thrift.sections[1][1][0],coat=shops.thrift.sections[0][1][1];
+  openStock("thrift",shops.thrift.sections[1]);
+  trying.pick=coat;buy(coat);assert.equal(wallet.cash,40,"too dear");
+  look.shoes=boots.i;trying.pick=boots;buy(boots);
+  assert.equal(wallet.cash,40-boots.price);
+  // Leaving in something unpaid for puts it back.
+  look.outfit=coat.i;closeCreator();
+  assert.equal(look.shoes,boots.i);assert(look.outfit<10);
+  openStock("thrift",shops.thrift.sections[1]);
+  buy(boots);assert.equal(look.shoes,0);buy(boots);assert.equal(wallet.cash,40-boots.price,"never pay twice");closeCreator();
+  leaveShop();assert.equal(story.room,"walk");
+  assert(dist(p,storefronts.thrift.door)<.1);
+  for(const s of Object.values(storefronts))assert(!blocked(s.door.x,s.door.z),s.name);
+  const saved=JSON.parse(localStorage.getItem(slot));
+  assert.equal(saved.cash,40-boots.price);assert.deepEqual(saved.owned.shoes,[boots.i]);
+  // Still owned, still worn, after the bite.
+  launch(4);assert(wallet.has("shoes",boots.i));assert.equal(look.shoes,boots.i);renderNight();
+  // A new game starts with nothing but what is free.
+  launch(1);assert(!wallet.has("shoes",boots.i));assert.equal(look.shoes,0);
+});
