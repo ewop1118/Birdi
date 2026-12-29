@@ -156,27 +156,6 @@ function spawnPeople() {
 let arrivalTimer = 0,
   strangers = 0;
 const coats = [0x4a5a3c, 0x6b3a35, 0x3c4668, 0x70573a, 0x545059];
-function arrivals(dt) {
-  if (strangers >= coats.length) return;
-  const around = people.filter((a) => !a.dead && !a.spared).length;
-  arrivalTimer = around < 2 ? arrivalTimer + dt : 0;
-  if (arrivalTimer < 7) return;
-  const door = exits
-    .filter((e) => eastQuay.accessible(e) && dist(e, p) > 14 && !clear(e, p, 0.02))
-    .sort((a, b) => dist(a, p) - dist(b, p))[0];
-  if (!door) return;
-  arrivalTimer = 0;
-  const k = strangers++,
-    style = strangerLook(k + 11 + killed * 5),
-    [, pace, path] = routes[(k * 3 + 1) % routes.length];
-  const a = makePerson(coats[k], pace, path, people.length, style);
-  a.x = door.x;
-  a.z = door.z;
-  a.next = 0;
-  a.who = passerby(k + 5 + town().night);
-  people.push(a);
-  notify("Someone is out late");
-}
 function makePerson(color, pace, path, i, style) {
     let points = path.map(([x, z]) => {
         // Street furniture moves. Stand beside it, not in it.
