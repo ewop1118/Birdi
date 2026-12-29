@@ -3,6 +3,7 @@
 const NIGHT = {
   darkness: .14,
   fogDistance: 21,
+  // Places with a name. A hunt that starts near one shows its label.
   // Walk graph x, z, facing in degrees clockwise from north, arrival label.
   starts: [
     [0,34,0,"Back lane"], [-4,0,45,"West pavement"],
@@ -60,21 +61,38 @@ const S = {
 
 // The current walking graph excludes the districts still behind locked gates.
 const huntStart = (() => {
-  let previous, nextSave = 0;
-  try { previous = JSON.parse(localStorage.getItem("hushfall.lastStart")); } catch {}
-  function candidates(last) {
-    const list = [];
-    for (const [x,z,degrees,label] of NIGHT.starts) {
-      const o = nodes.find(n => n.x === x && n.z === z), yaw = degrees * PI / 180;
-      if (!o?.links.length || blocked(x,z,.55) || roadway(x,z)) continue;
-      if (last && dist(last,o) < 7) continue;
-      if (cityWatch.exposedStart(o) || people.some(a => dist(a,o) < 8) || lightAt(o) >= .30) continue;
-      // Leave five metres to walk and space behind for either camera width.
-      if (!clear(o, {x:x+5*sin(yaw), z:z-5*cos(yaw)}, .51)) continue;
-      if (![.82,1.5].every(w => viewClear(x,z,yaw-atan2(w,2.65),hypot(2.65,w),o))) continue;
-      list.push({x,z,yaw,dir:yaw,label});
+  let recent = [], nextSave = 0;
+  try { recent = [].concat(JSON.parse(localStorage.getItem("hushfall.lastStart")) || []); } catch {}
+  const mix = list => {
+    for (let i=list.length-1; i>0; i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [list[i],list[j]] = [list[j],list[i]];
     }
     return list;
+  };
+  // Any quiet, dark piece of pavement will do, facing whichever way is open.
+  function pick(avoid, gap) {
+    for (const o of mix(pavements())) {
+      const {x,z} = o;
+      if (o.links.length < 3 || blocked(x,z,.55) || avoid.some(v => dist(v,o) < 14)) continue;
+      if (people.some(a => dist(a,o) < gap) || lightAt(o) >= .30 || cityWatch.exposedStart(o)) continue;
+      for (const turn of mix([0,1,2,3,4,5,6,7])) {
+        const yaw = turn*PI/4;
+        // Leave five metres to walk and space behind for either camera width.
+        if (!clear(o, {x:x+5*sin(yaw), z:z-5*cos(yaw)}, .51)) continue;
+        if (![.82,1.5].every(w => viewClear(x,z,yaw-atan2(w,2.65),hypot(2.65,w),o))) continue;
+        const near = NIGHT.starts.map(([x,z,,label]) => ({x,z,label})).sort((a,b) => dist(a,o)-dist(b,o))[0];
+        return {x,z,yaw,dir:yaw,label:dist(near,o) < 9 ? near.label : ""};
+      }
+    }
+  }
+  // Stay clear of the last few starts, and only forget them if nowhere is left.
+  function fresh() {
+    for (const gap of [12,8]) for (let k=0; k<=recent.length; k++) {
+      const o = pick(recent.slice(k), gap);
+      if (o) return o;
+    }
+    throw Error("No reachable hunt start");
   }
   // On reload the walkers and patrols restart their routes. If a route begins
   // beside the saved player, move its start to nearby pavement, not the player.
@@ -92,13 +110,12 @@ const huntStart = (() => {
   }
   function choose(resume = false) {
     const night = town().night, old = saveData.huntStart;
-    let start = old?.night === night && old.chapter === saveData.ch ? old : null;
+    // Only an unfinished hunt goes back to where it was. A retry starts elsewhere.
+    let start = resume && old?.position && old.night === night && old.chapter === saveData.ch ? old : null;
     if (!start) {
-      const list = candidates(old || previous);
-      if (!list.length) throw Error("No reachable hunt start");
-      start = {...list[Math.floor(Math.random()*list.length)], night, chapter:saveData.ch};
-      previous = {x:start.x,z:start.z};
-      if (!chapterReplay) try { localStorage.setItem("hushfall.lastStart", JSON.stringify(previous)); } catch {}
+      start = {...fresh(), night, chapter:saveData.ch};
+      recent = [...recent, {x:start.x,z:start.z}].slice(-5);
+      if (!chapterReplay) try { localStorage.setItem("hushfall.lastStart", JSON.stringify(recent)); } catch {}
       saveData.huntStart = start;
     }
     const pos = resume && start.position && predator.restorePosition(start.position) ? start.position : start;
@@ -124,5 +141,5 @@ const huntStart = (() => {
     start.position = {x,z,yaw,dir,...predator.position()};
     keepTown();
   }
-  return {choose,candidates,checkpoint,awayFromPlayer};
+  return {choose,checkpoint,awayFromPlayer};
 })();

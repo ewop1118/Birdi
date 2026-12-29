@@ -151,6 +151,54 @@ function spawnPeople() {
   );
   settleTown();
   eastQuay.spread();
+  spreadOut();
+}
+// The part of the street graph you can walk to, away from the traffic.
+function pavements() {
+  const seen = new Set([nodes.reduce((v, n) => (dist(n, S.spawn) < dist(v, S.spawn) ? n : v))]);
+  for (const n of seen) for (const o of n.links) seen.add(o);
+  return [...seen].filter((n) => n.links.length > 1 && !roadway(n.x, n.z));
+}
+// A short beat around one spot, so walkers keep to their own part of town.
+function strollFrom(o, ground = pavements()) {
+  const points = [{ x: o.x, z: o.z }],
+    near = ground.filter((n) => dist(n, o) > 4 && dist(n, o) < 12);
+  while (points.length < 4 && near.length) {
+    const n = near.splice(Math.floor(Math.random() * near.length), 1)[0];
+    if (points.every((v) => dist(v, n) > 4)) points.push({ x: n.x, z: n.z });
+  }
+  return points;
+}
+// Each hunt deals everyone a different spot, as far from the others as it can.
+function spreadOut() {
+  const ground = pavements(), taken = [];
+  for (const a of people) {
+    if (a.mate || a.act) continue;
+    let spot, best = -1;
+    for (let k = 0; k < 60; k++) {
+      const n = ground[Math.floor(Math.random() * ground.length)];
+      const gap = Math.min(40, ...taken.map((v) => dist(v, n)));
+      if (gap > best) {
+        best = gap;
+        spot = n;
+      }
+    }
+    taken.push(spot);
+    // A bench is still worth a stop when there is one nearby.
+    const seats = a.points.filter((v) => v.sit && dist(v, spot) < 16);
+    const points = [...strollFrom(spot, ground), ...seats];
+    Object.assign(a, { x: spot.x, z: spot.z, points, next: points.length > 1 ? 1 : 0, wait: 0 });
+    a.dir = angle(a, points[a.next]);
+  }
+  for (const a of people) if (a.mate) {
+    const { x, z, points, next, dir } = a.mate;
+    const side = nodes.filter((n) => dist(n, a.mate) > 0.1 && clear(n, a.mate, 0.32))
+      .reduce((v, n) => (!v || dist(n, a.mate) < dist(v, a.mate) ? n : v), null);
+    const f = side ? 0.7 / dist(side, a.mate) : 0;
+    Object.assign(a, { x: x + (side ? (side.x - x) * f : 0), z: z + (side ? (side.z - z) * f : 0),
+      points: points.map((v) => ({ ...v })), next, dir });
+  }
+  if (dogRig?.on) Object.assign(dogRig, { x: dogRig.owner.x + 0.7, z: dogRig.owner.z });
 }
 // Late walkers keep the block alive, so sparing everyone can still be a win.
 let arrivalTimer = 0,

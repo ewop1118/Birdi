@@ -13,14 +13,16 @@ const cityWatch = (() => {
   // organise. Each response has a first night, whatever the heat: rumours,
   // curfew, police, ultraviolet. Night 1 here is night 11 on screen.
   const firstNight = [1,1,3,5,8];
-  // Another officer joins the police patrols on each of these nights.
-  const officerNights = [5,7,10,14,18];
+  // Someone is always on the beat. Another officer joins on each of these
+  // nights, and a city at police heat sends one more on top.
+  const officerNights = [1,3,6,9,13];
   const tier = (night=town().night) => {
     let n=Math.min(4,Math.floor(file().heat/20));
     while(night<firstNight[n]) n--;
     return n;
   };
-  const officers = () => tier()<3 ? 0 : officerNights.filter(n=>town().night>=n).length;
+  const officers = () => Math.min(officerNights.length,
+    officerNights.filter(n=>town().night>=n).length+(tier()>=3?1:0));
   const squad=[], traps=[], stations=[{x:0,z:12},{x:22,z:-19},{x:48,z:11},{x:26,z:20},{x:0,z:-20},{x:52,z:-20}];
   // Rook starts from the third station, so the officers leave that one free.
   const post = i => stations[i<3?i-1:i];
@@ -174,7 +176,7 @@ const cityWatch = (() => {
     }
     if(lit && elapsed>a.alarm) {
       a.alarm=elapsed+4;
-      raise(uv?13:7,uv?"UV burn":"Curfew violation",a);
+      raise(uv?13:7,uv?"UV burn":level>=2?"Curfew violation":"Watcher spotted you",a);
     }
   }
   function approach() {
