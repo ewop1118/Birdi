@@ -31,7 +31,7 @@ function check(label,scenario) {
     return;
   }
   if (process.argv[2]!==label) return;
-  const els = {}, data = new Map();
+  const els = {}, data = new Map([["hushfall.feedScenes.1","off"]]);
   const ctx = Object.assign(global,{
     console, performance, assert, innerWidth:844, innerHeight:390,
     addEventListener(){}, requestAnimationFrame(){},
@@ -1612,4 +1612,107 @@ check("Coil, perch and dumpster",function(){
   }
   assert(done,"dumpster "+c.x);
  }
+});
+
+check("Six takedowns and responsive releases",function(){
+  saveData={ch:4,conscience:{score:90,relations:{},history:[],services:[],strain:0}};restart();
+  const configs=[
+    ["rear",{clean:true}, {x:0,z:32},{x:0,z:31.38}],
+    ["snake",{clean:true,snake:true}, {x:0,z:32},{x:0,z:31.38}],
+    ["roof",{clean:true,height:4}, {x:0,z:32},{x:0,z:31.38}],
+    ["front",{clean:false}, {x:0,z:32},{x:0,z:31.38}],
+    ["cover",{clean:true,cover:"Bush",x:0,z:33}, {x:0,z:32},{x:0,z:31.38}],
+  ];
+  // Find a real reachable brick face from the existing street collision grid.
+  let wallCase;
+  for(const b of walls){
+    if(b.h<2)continue;
+    const a={x:b.x+b.w+.45,z:b.z},h={x:a.x+.62,z:a.z};
+    if(!blocked(a.x,a.z)&&!blocked(h.x,h.z)&&clear(h,a,.31)){
+      Object.assign(p,h,{dir:-PI/2});
+      if(takedowns.plan({a,clean:false}).kind==="wall"){wallCase=["wall",{clean:false},h,a];break;}
+    }
+  }
+  assert(wallCase);configs.push(wallCase);
+  for(const [kind,meta,h,q] of configs){
+    restart();reduced=true;
+    const a=people[configs.findIndex(c=>c[0]===kind)%people.length];Object.assign(p,h,{dir:angle(h,q),yaw:angle(h,q)});
+    Object.assign(a,q,{dir:p.dir,safe:-1,fear:0,alert:0});
+    strike({a,seen:false,...meta});
+    assert.equal(fight.takedown.kind,kind);
+    assert(stains.children.at(-1).scale.x<=.31,"reduced blood");
+    press();
+    for(let i=0;i<18;i++){
+      elapsed+=1/30;stick.x=-fight.side;player(1/30);pose(a,1/30);
+      assert(!blocked(p.x,p.z,.30)&&!blocked(a.x,a.z,.30),kind+" capsules");
+      assert(p.model.head.localToWorld(new T.Vector3(0,.056,-.138)).distanceTo(bitePoint)<.0001,kind+" bite");
+    }
+    assert(p.model.head.position.distanceTo(new T.Vector3(0,.725,0))<.37,kind+" neck reach");
+    assert(progress>0,"no choreography wait");
+    assert.equal(!!victim,true);
+    if(kind==="roof")assert(a.model.spine.rotation.x>1.2&&p.model.body.position.y<-.35);
+    if(kind==="wall")assert(grip>=3-.5&&Math.abs(delta(a.dir,p.dir))>2.9);
+    if(kind==="cover")assert(p.cover==="Bush");
+    for(const [width,height] of [[844,390],[1180,820]]){
+      cam.aspect=width/height;
+      for(let j=0;j<35;j++){elapsed+=1/30;camera()}
+      renderNight();
+      for(const rig of [p.model,a.model]){
+        const position=rig.spine.getWorldPosition(new T.Vector3()).project(cam);
+        assert(Number.isFinite(position.x)&&Number.isFinite(position.y),kind+" finite camera");
+        assert(Math.abs(position.x)<1.1&&Math.abs(position.y)<1.1,kind+" framed at "+width+" × "+height);
+      }
+    }
+    progress=.5;release();assert(a.spared&&!victim);
+    elapsed+=1;pose(a,0);
+    assert(a.model.body.position.y<-.4,"seated spare");
+    assert(!blocked(a.x,a.z,.3));
+    const before={x:p.x,z:p.z};keys.KeyW=true;player(.15);delete keys.KeyW;
+    assert(!victim&&dist(before,p)>0,"immediate release");
+  }
+  restart();
+  // Exercise the actual launch path from a real hedge, not just a supplied flag.
+  const hedge=hedges[0],sneak=people[0];
+  Object.assign(p,hedge,{low:1,speed:0,crouch:true,lit:1,yaw:PI});
+  p.cover=findCover();assert.equal(p.cover,"Bush");
+  for(const other of people.slice(1))other.safe=5;
+  Object.assign(sneak,{x:p.x,z:p.z+2,dir:0,look:0,phone:false,alert:0,fear:0,safe:-1});
+  press();assert(leap&&leap.cover==="Bush");
+  for(let j=0;j<30;j++){elapsed+=1/30;player(1/30);if(victim)pose(victim,0);}
+  assert(victim===sneak&&fight.takedown.kind==="cover"&&p.cover==="Bush");
+  restart();const a=people[0];Object.assign(p,{x:0,z:32,dir:0,yaw:0});Object.assign(a,{x:0,z:31.38});
+  strike({a,clean:false});breakGrip();assert(a.fear>0&&a.takedownExit.kind==="escape");
+  const b=people[1];Object.assign(b,{x:0,z:31.38});
+  strike({a:b,clean:true});finishFeed(true);assert(b.dead&&b.takedownExit.kind==="dead");
+  elapsed+=1;pose(b,0);grab();assert(dragging===b,"body stays draggable");
+});
+
+check("Rare feeding scenes, mercy and old saves",function(){
+  saveData={ch:4,job:1,position:null,served:[true,false,false,false]};
+  restart();feedScenes.setting(true);
+  const begin=(a,clean=true)=>{
+    Object.assign(p,{x:0,z:32,dir:0,yaw:0});Object.assign(a,{x:0,z:31.38,dir:0,alert:0,fear:0,safe:-1});
+    strike({a,clean,seen:false});
+  };
+  report={x:p.x,z:p.z};deployHunter();
+  begin(people[0]);assert(feedScenes.active);
+  const time=elapsed, h=hunger, heat=suspicion, guard={x:hunter.x,z:hunter.z}, walker={x:people[3].x,z:people[3].z};
+  for(let i=0;i<50;i++)tick(.033);
+  assert.equal(elapsed,time);assert.equal(hunger,h);assert.equal(suspicion,heat);
+  assert.equal(dist(guard,hunter),0);assert.equal(dist(walker,people[3]),0);
+  assert(!$("feedCinema").hidden);
+  $("feedSkip").onclick();assert(!feedScenes.active&&victim);
+  press();progress=.55;release();assert(feedScenes.active&&saveData.feedScenes.firstSpare);
+  feedScenes.skip();assert(!feedScenes.active);
+  begin(people[1]);assert(!feedScenes.active,"same attack only once");
+  town().known.push(people[1].who.name);
+  press();progress=.25;drink(.01);assert(feedScenes.active?.choice);
+  $("feedMercy").onclick();assert(people[1].spared&&!feedScenes.active);
+  begin(people[2],false);assert(feedScenes.active);feedScenes.skip();
+  blood=149;finishFeed(true);assert(saveData.feedScenes.goal&&saveData.feedScenes.firstKill);
+  feedScenes.skip();assert.equal(blood,191);
+  assert(JSON.parse(localStorage.getItem(slot)).feedScenes.goal);
+  feedScenes.setting(false);restart();
+  begin(people[0]);assert(!feedScenes.active);assert.equal(localStorage.getItem("hushfall.feedScenes.1"),"off");
+  assert.deepEqual(saveData.served,[true,false,false,false],"shift fields untouched");
 });

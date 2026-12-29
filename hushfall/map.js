@@ -218,7 +218,7 @@ const atlas = (() => {
   }
   function show_() {
     if (!typefaces.loaded) return typefaces.ready.then(show_);
-    if (open || !outside() || (mode === "story" && storyLocked())) return;
+    if (open || !outside() || feedScenes.active || (mode === "story" && storyLocked())) return;
     open = true;
     was = mode;
     resetInput();
