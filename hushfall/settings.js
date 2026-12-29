@@ -43,7 +43,7 @@ const S = {
 
 // Pick from the live walking graph after the cast and the patrols are known.
 const huntStart=(()=>{
-  const places=[[0,34,"Back lane"],[10,20,"Warehouse steps"],[10,0,"Cross passage"],[4,-22,"North gate"],[24,22,"South arcade"],[35,-16,"Park edge"],[35,5,"Service alley"],[48,-20,"East crossing"]];
+  const places=[[65,10,"Harbour"],[77,-10,"Net Row"],[89,10,"Night market"],[100,-10,"Canal path"],[0,34,"Back lane"],[10,20,"Warehouse steps"],[10,0,"Cross passage"],[4,-22,"North gate"],[24,22,"South arcade"],[35,-16,"Park edge"],[35,5,"Service alley"],[48,-20,"East crossing"]];
   let previous;
   try{previous=JSON.parse(localStorage.getItem("hushfall.lastStart"))}catch{}
   function safe(o){

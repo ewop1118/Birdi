@@ -209,7 +209,7 @@ function furnishCity() {
   for (let x = -14; x <= 70; x += 10.5) tower(x + random() * 2, 43.5 + random() * 5, 8, 8, 30 + random() * 32, [[0, -1]], n++);
   for (let z = -27; z <= 28; z += 11) {
     tower(-22 - random() * 3, z, 8.5, 8.5, 26 + random() * 26, [[1, 0]], n++);
-    tower(70 + random() * 3, z, 8.5, 8.5, 26 + random() * 26, [[-1, 0]], n++);
+    tower(115 + random() * 3, z, 8.5, 8.5, 26 + random() * 26, [[-1, 0]], n++);
   }
   // Tunnels, crossings and traffic lights.
   for (const x of [0, 22, 48]) archway(x, -24.9, -1);

@@ -1,10 +1,10 @@
 // A small map in the corner and the whole quay behind it. Both are drawn from
 // the same walls people bump into, so what they show is what is there.
 const atlas = (() => {
-  const X0 = -8.5, Z0 = -26, W = 66, H = 67, K = 9;
-  const streets = [["Friday Street", 0, 8.2, 1], ["Market Street", 22, -9, 1], ["Third Street", 48, -3, 1], ["Quay Road", 11.2, 0, 0]];
+  const X0 = -8.5, Z0 = -26, W = 116, H = 67, K = 9;
+  const streets = [["Harbour",65,1,1],["Net Row",77,1,1],["Night Market",89,1,1],["Canal",100,1,1],["Friday Street", 0, 8.2, 1], ["Market Street", 22, -9, 1], ["Third Street", 48, -3, 1], ["Quay Road", 11.2, 0, 0]];
   const spots = [["Yew Park", 12.2, -21.2], ["Cathedral lane", 0.5, 33]];
-  let sheet = null, last = 0, open = false, was = "";
+  let mapped=-1, sheet = null, last = 0, open = false, was = "";
   const small = document.createElement("canvas"), box_ = document.createElement("button"), big = document.createElement("div");
   box_.id = "minimap";
   box_.hidden = true;
@@ -22,6 +22,7 @@ const atlas = (() => {
 
   // Ground, roads, kerbs, buildings and what stands on the pavement.
   function draw() {
+    mapped=eastQuay.open;
     sheet = document.createElement("canvas");
     sheet.width = W * K;
     sheet.height = H * K;
@@ -31,6 +32,7 @@ const atlas = (() => {
     };
     g.fillStyle = "#0a1119";
     g.fillRect(0, 0, sheet.width, sheet.height);
+    r(80,0,51,50,"#3b4650");r(77,0,5,50,"#252e37");r(104,0,3,50,"#15384c");r(65,-20,7,10,"#15384c");
     r(24, 0, 63, 50, "#3b4650");
     r(0.5, 32, 5, 17, "#333d46");
     for (const [x, w] of [[0, 6.6], [22, 6.6], [48, 6.6]]) r(x, 0, w, 50, "#222c36");
@@ -69,6 +71,10 @@ const atlas = (() => {
       if (x < 2) g.rotate(-PI / 2);
       g.fillText(name, 0, 5);
       g.restore();
+    }
+    if(mapped>=0 && mapped<4){
+      g.fillStyle="#091220b5";
+      g.fillRect((59+12*mapped-X0)*K,0,W*K,H*K);
     }
   }
   const book = () => story || saveData;
@@ -167,7 +173,7 @@ const atlas = (() => {
     const now = performance.now();
     if (now - last < 90) return;
     last = now;
-    if (!sheet) draw();
+    if (!sheet || mapped!==eastQuay.open) draw();
     const g = small.getContext("2d"), size = 184, z = 5.4, cx = p.x, cz = p.z;
     g.fillStyle = "#0a1119";
     g.fillRect(0, 0, size, size);
@@ -192,7 +198,7 @@ const atlas = (() => {
     was = mode;
     resetInput();
     if (mode === "play") mode = "map";
-    if (!sheet) draw();
+    if (!sheet || mapped!==eastQuay.open) draw();
     big.hidden = false;
     const list = was === "play" ? withMode("play", marks_) : marks_();
     // Fit the page to the screen without squashing the town.
@@ -209,7 +215,7 @@ const atlas = (() => {
     const title = document.createElement("b"), under = document.createElement("i");
     title.textContent = "Bracken Quay";
     const at = quarters.find((q) => q.near(p)), names = ["Friday Street", "Market Street", "Third Street"];
-    under.textContent = "I’m " + (p.z > 25 ? "in Cathedral lane" : at ? "near " + names[quarters.indexOf(at)] : "between streets");
+    under.textContent = "I’m " + (p.x>=59 ? "near "+streets[Math.min(3,Math.floor((p.x-59)/12))][0] : p.z > 25 ? "in Cathedral lane" : at ? "near " + names[quarters.indexOf(at)] : "between streets");
     side.append(title, under);
     const shown = new Set();
     const lines = [{ kind: "you", name: "Me" }, ...list.filter((m) => m.name)];
