@@ -180,7 +180,7 @@ function benchCamera() {
   if (city.visible) street.uniforms.focus.value.set(0, 0, 0, 0);
 }
 // A line from whoever you're serving, over the work.
-const remarks = (i, text, time = 3.6) => say(locals[i].name + ": “" + text + "”", time);
+const remarks = (i, text, time = 3.6) => say(locals[who(i)].name + ": “" + text + "”", time);
 
 // ---------------------------------------------------------------- Bartender
 const drinks = [
@@ -196,7 +196,7 @@ const recipes = [
   { drink: 3, ice: 3, fruit: "lime", ask: "Three ice, if you’ve got them. I like the sound." },
 ];
 function workBar(i, done) {
-  const o = recipes[i];
+  const o = orderOf(i);
   let glass = null,
     leaving = 0;
   openBench({ at: [-3 + i * 2, 0], cam: [0, 1.92, 0.86], look: [0, 1.36, -1.5] });
@@ -431,7 +431,7 @@ function workBar(i, done) {
     : wet > 0.1 ? "Wipe up the spill with the cloth"
     : !onMat() ? "Slide it to them across the counter"
     : glass.level < 0.66 ? "Ice first, then pour to the line"
-    : "Slide it to " + locals[i].name + " when it’s right";
+    : "Slide it to " + locals[who(i)].name + " when it’s right";
   remarks(i, o.ask, 6);
 }
 
@@ -443,7 +443,7 @@ const cutsOf = [
   { name: "Five sausages", n: 5, size: 0.13, slack: 0.045, kind: "links", ask: "Five sausages. No, five’s too many. Five." },
 ];
 function workButcher(i, done) {
-  const o = cutsOf[i];
+  const o = cutOf(i);
   let main = null,
     blade = null,
     packed = 0,
@@ -453,7 +453,7 @@ function workButcher(i, done) {
     leaving = 0;
   openBench({ at: [-3 + i * 2, 0], cam: [0, 2.02, 0.78], look: [0, 1.27, -1.35] });
   const g = benchGroup;
-  sign(g, [["2 chops", "3 bones", "4 slices", "5 sausages"][i], "on the marks"], -1.16, TOP + 0.33, -1.22, 0.54, 0.32, "#e9dfc6", "#5a1f1f", 44);
+  sign(g, [{ rack: "2 chops", bone: "3 bones", ham: "4 slices", links: "5 sausages" }[o.kind], "on the marks"], -1.16, TOP + 0.33, -1.22, 0.54, 0.32, "#e9dfc6", "#5a1f1f", 44);
   prop(g, "block", -1.16, TOP + 0.32, -1.24, 0.55, 0.35, 0.02, 0x4a3026);
   // Board and paper.
   prop(g, "block", -0.12, TOP + 0.03, -0.78, 1.16, 0.06, 0.42, 0xa9784a);
@@ -626,7 +626,7 @@ function workButcher(i, done) {
     if (folds < 0) lay();
   };
   bench.hint = () =>
-    parcel ? "Hand " + locals[i].name + " the parcel"
+    parcel ? "Hand " + locals[who(i)].name + " the parcel"
     : folds >= 0 ? "Tap the paper to fold each side"
     : bench.items.some((q) => q.name === "piece" && q.good && !q.packed) ? "Drag the cut onto the paper · " + packed + " / " + o.n
     : "Bring the cleaver down on the mark · " + packed + " / " + o.n;
@@ -681,8 +681,9 @@ function shiftGoals() {
   return [list, (jobIndex() === 2 ? "Deliver the last letters" : "Check every door") + " · " + story.served.filter(Boolean).length + " / 4"];
 }
 function meetAtDoor(i) {
-  firstTalk(i, () => {
-    story.served[i] = story.met[i] = true;
+  serveTalk(i, () => {
+    story.served[i] = true;
+    if (who(i) < 4) story.met[i] = true;
     storyActors[i].model.root.visible = false;
     castOverride = castOverride.filter((a) => a !== storyActors[i]);
     persist();
@@ -760,7 +761,7 @@ function workMail(i, done) {
       it.tilt = (1 - n) * 0.09;
       it.home = [(n - 1) * 0.47, 0.94];
       prop(q, "block", 0, 0, -0.008, 0.43, 0.27, 0.01, 0xcfc3a4);
-      sign(q, [locals[k].name, "No. " + doorsteps[k].no], -0.02, -0.01, 0, 0.42, 0.26, ["#eadfc4", "#dfe2dc", "#eccfa6", "#e6d6d0"][k], "#2b2320", 58);
+      sign(q, [locals[who(k)].name, "No. " + doorsteps[k].no], -0.02, -0.01, 0, 0.42, 0.26, ["#eadfc4", "#dfe2dc", "#eccfa6", "#e6d6d0"][k], "#2b2320", 58);
       prop(q, "block", 0.165, 0.085, 0.002, 0.055, 0.065, 0.004, [0x8d3b2c, 0x365b86, 0x4c7a45, 0x8a6334][k]);
     }),
   );
@@ -1040,9 +1041,9 @@ function cabGoals() {
     text = cab.i < 0
       ? "Bring the cab back to the rank"
       : cab.riding
-        ? "Drive " + locals[cab.i].name + " to " + f.where + " · stop in the ring"
-        : "Pick up " + locals[cab.i].name + " · stop in the ring";
-  return [[{ x: t.x, z: t.z, y: 2.1, r: 0, label: cab.i < 0 ? "Rank" : cab.riding ? f.where : locals[cab.i].name, action: "Horn", act() {} }], text];
+        ? "Drive " + locals[who(cab.i)].name + " to " + f.where + " · stop in the ring"
+        : "Pick up " + locals[who(cab.i)].name + " · stop in the ring";
+  return [[{ x: t.x, z: t.z, y: 2.1, r: 0, label: cab.i < 0 ? "Rank" : cab.riding ? f.where : locals[who(cab.i)].name, action: "Horn", act() {} }], text];
 }
 // Same search as people use, over ground wide enough for a car.
 function roadTo(t) {
@@ -1161,7 +1162,7 @@ function drive(dt) {
   else c.stop = 0;
   if (c.riding) {
     c.trip += dt;
-    const line = fares[c.i].talk[c.said];
+    const line = rideTalk(c.i)[c.said];
     if (line && c.trip > [3, 7.6][c.said]) {
       c.said++;
       remarks(c.i, line, 4.6);
@@ -1191,8 +1192,9 @@ function drive(dt) {
       castOverride.push(a);
       c.riding = false;
       c.i = -2;
-      firstTalk(i, () => {
-        story.served[i] = story.met[i] = true;
+      serveTalk(i, () => {
+        story.served[i] = true;
+        if (who(i) < 4) story.met[i] = true;
         a.model.root.visible = false;
         castOverride = castOverride.filter((o) => o !== a);
         c.i = nextFare();

@@ -116,3 +116,35 @@
 .human:not(.hungry) #veil {
   display: none;
 }
+
+#dayCard {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #060b12;
+  color: #f3e2c0;
+  pointer-events: none;
+  opacity: 0;
+}
+#dayCard[hidden] {
+  display: none;
+}
+#dayCard.on {
+  animation: daycard 3.4s ease both;
+}
+#dayCard b {
+  font: 400 clamp(30px, 9vh, 58px) / 1 Georgia, serif;
+  letter-spacing: 0.02em;
+}
+#dayCard span {
+  margin-top: 12px;
+  font: italic clamp(15px, 4vh, 20px) Georgia, serif;
+  color: #b9ab8e;
+}
+@keyframes daycard {
+  0%, 62% { opacity: 1; }
+  100% { opacity: 0; }
+}

@@ -57,10 +57,53 @@ function route(a, b) {
   }
   return [];
 }
-function walk(a, b, s, dt) {
+// People with somewhere to be keep to the pavement and cross when they must.
+const roadway = (x, z) => (Math.abs(x) < 3.5 && z < 25) || Math.abs(x - 22) < 3.4 || Math.abs(x - 48) < 3.4 || (Math.abs(z) < 2.6 && x > -4 && x < 25);
+function pavement(a, b) {
+  const near = nodes.filter((n) => dist(a, n) < 5 && clear(a, n, 0.32));
+  if (dist(a, b) < 5 && clear(a, b, 0.32)) return [b];
+  const cost = new Map(), prev = new Map(), open = new Set(), done = new Set();
+  const price = (m, n) => dist(m, n) * (roadway((m.x + n.x) / 2, (m.z + n.z) / 2) ? 2.6 : 1) * (clear(m, n, 0.36) ? 1 : 50);
+  for (const n of near) {
+    cost.set(n, price(a, n));
+    open.add(n);
+  }
+  while (open.size) {
+    let v, low = Infinity;
+    for (const n of open) {
+      const f = cost.get(n) + dist(n, b);
+      if (f < low) {
+        low = f;
+        v = n;
+      }
+    }
+    open.delete(v);
+    done.add(v);
+    if (dist(v, b) < 5 && clear(v, b, 0.32)) {
+      const path = [b];
+      for (; v; v = prev.get(v)) path.unshift(v);
+      // Drop corners that add nothing, as long as the short cut stays off the road.
+      for (let i = 0; i < path.length - 2; )
+        if (clear(path[i], path[i + 2], 0.42) && dist(path[i], path[i + 2]) < 14 && [0.25, 0.5, 0.75].every((t) => roadway(path[i].x + (path[i + 2].x - path[i].x) * t, path[i].z + (path[i + 2].z - path[i].z) * t) === roadway(path[i + 1].x, path[i + 1].z))) path.splice(i + 1, 1);
+        else i++;
+      return path;
+    }
+    for (const n of v.links) {
+      if (done.has(n)) continue;
+      const f = cost.get(v) + price(v, n);
+      if (f < (cost.get(n) ?? Infinity)) {
+        cost.set(n, f);
+        prev.set(n, v);
+        open.add(n);
+      }
+    }
+  }
+  return route(a, b);
+}
+function walk(a, b, s, dt, paved = false) {
   if (a.dest !== b || !a.path?.length) {
     a.dest = b;
-    a.path = route(a, b);
+    a.path = paved ? pavement(a, b) : route(a, b);
   }
   let v = a.path[0];
   if (!v) return true;
@@ -412,7 +455,7 @@ function pedestrian(a, dt) {
         a.stretch = a.act === "stretch";
         a.look = a.phone ? 0 : sin(a.wait * 1.7) * (a.smoke ? 0.5 : 1.7);
       } else if (
-        walk(a, a.points[a.next], a.pace * (a.alert > 0.26 ? 0.56 : 1), dt)
+        walk(a, a.points[a.next], a.pace * (a.alert > 0.26 ? 0.56 : 1), dt, true)
       ) {
         reachPoint(a, a.points[a.next]);
         a.next = (a.next + 1) % a.points.length;

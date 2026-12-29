@@ -307,6 +307,7 @@ for (let x of [0, 22, 48])
     );
     sp.scale.setScalar(6);
     sp.position.set(X, 4.6, z);
+    lamps.at(-1).glow = sp;
     scene.add(sp);
   }
 let parked = 0;
@@ -448,12 +449,13 @@ let street = new T.ShaderMaterial({
     chest: { value: null },
     field: { value: new T.Vector4() },
     baked: { value: 0 },
+    dusk: { value: 0 },
   },
   vertexShader: `
 attribute vec3 color; varying vec3 C,P,N;
 void main(){C=color;P=position;N=normal;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
   fragmentShader: `
-varying vec3 C,P,N;uniform vec2 lightsXZ[10];uniform float mist,baked; uniform vec4 focus,field; uniform sampler2D pavement,chest;
+varying vec3 C,P,N;uniform vec2 lightsXZ[10];uniform float mist,baked,dusk; uniform vec4 focus,field; uniform sampler2D pavement,chest;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
 void main(){
 vec3 v=cameraPosition-P;float d=length(v);v/=d;
@@ -502,8 +504,10 @@ toward+=a*b;total+=a;
 if(lamp<.5)c+=vec3(1.,.57,.25)*((.12+.36*b)*a*(1.-baked)+spec*grain*.57*reach);}
 if(lamp<.5)c+=pool*(.15+.4*toward/total)*(.86+.28*grain);
 if(P.y<.1)c+=vec3(.08,.095,.104)*grain*(1.-v.y);
+// Early evening: the last of the sky, violet above and copper low in the west.
+if(lamp<.5)c+=(C*.55+.03)*dusk*sky*(vec3(.36,.27,.4)*(.45+.55*N.y)+vec3(.62,.3,.14)*max(0.,-N.x));
 float f=1.-exp(-pow(d*mist,1.72));
-c=mix(c,mix(vec3(.4,.49,.48),vec3(.52,.59,.59),smoothstep(14.,40.,P.y)),f*(.94-lamp*.52*smoothstep(3.,16.,P.y)-(1.-lamp)*.2*smoothstep(12.,30.,P.y)));
+c=mix(c,mix(mix(vec3(.4,.49,.48),vec3(.56,.45,.5),dusk),mix(vec3(.52,.59,.59),vec3(.74,.52,.5),dusk),smoothstep(14.,40.,P.y)),f*(.94-lamp*.52*smoothstep(3.,16.,P.y)-(1.-lamp)*.2*smoothstep(12.,30.,P.y)));
 vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
@@ -981,9 +985,10 @@ const clothMaterial = new T.ShaderMaterial({
     chest: { value: null },
     field: { value: new T.Vector4() },
     baked: { value: 0 },
+    dusk: { value: 0 },
   },
   vertexShader: `
-uniform vec2 lightsXZ[10];uniform float mist,inside,baked;uniform vec4 field;uniform sampler2D pavement,chest;varying vec3 C;varying float F;
+uniform vec2 lightsXZ[10];uniform float mist,inside,baked,dusk;uniform vec4 field;uniform sampler2D pavement,chest;varying vec3 C;varying float F;
 void main(){
 mat3 m=mat3(instanceMatrix);
 vec3 n=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
@@ -1005,14 +1010,15 @@ warm=mix(low.rgb,high.rgb,smoothstep(.2,1.25,w.y))*1.5*vec3(1.,1.12,1.3)*toward/
 form=form*mix(.8,1.,low.a)+.02;
 warm+=vec3(.05,.085,.115)*(1.-inside)*(.35+.65*n.y+.9*pow(1.-abs(dot(n,v)),2.));
 }
+warm+=dusk*(1.-inside)*vec3(.34,.25,.31)*(.6+.4*n.y);
 warm=mix(warm*.62,vec3(1.,.72,.45)*(.05+.21*max(0.,dot(n,normalize(vec3(.35,.9,.55))))),inside);
 C=base*mix(form,1.,bright*.6)+(base+.035)*warm;
 F=(1.-exp(-pow(d*mist,1.72)))*.62*(1.-inside);
 gl_Position=projectionMatrix*viewMatrix*w;}`,
   fragmentShader: `
-varying vec3 C;varying float F;
+varying vec3 C;varying float F;uniform float dusk;
 void main(){
-vec3 c=mix(C,vec3(.4,.49,.48),F);
+vec3 c=mix(C,mix(vec3(.4,.49,.48),vec3(.56,.45,.5),dusk),F);
 vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
@@ -1077,4 +1083,10 @@ function renderNight() {
         ? 0.55
         : 0;
   renderer.render(scene, cam);
+}
+
+const nightSky = scene.background?.clone?.();
+function duskLight(k) {
+  street.uniforms.dusk.value = clothMaterial.uniforms.dusk.value = k;
+  if (nightSky) scene.background.copy(nightSky).lerp(new T.Color(0xa06a72), k * 0.75);
 }

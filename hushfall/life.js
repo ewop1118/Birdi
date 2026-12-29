@@ -192,60 +192,6 @@ function shove(o, c) {
   move(o, cos(c.dir) * over * s, sin(c.dir) * over * s);
 }
 
-// ------------------------------------------------------- People going home
-// Extras for the working and walking scenes. The hunt has its own people.
-const beats = [
-  [-5.6, -19, 18], [5.3, -20, 17], [16.7, 19, -16], [27.1, -17, 15], [43, 15, -20], [53.4, 5.5, 22], [27.2, 15.5, -14], [-5.5, 17, -20],
-];
-const strollers = [];
-let extrasOut = -1;
-function crowdSize() {
-  if (mode !== "story" || indoors() || story.ch === 3) return 0;
-  if (story.room === "shift") return 8;
-  // Every night there are fewer people on the walk home.
-  return [6, 4, 2, 0][walkNight()] ?? 0;
-}
-function callExtras() {
-  const n = crowdSize();
-  if (n === extrasOut) return;
-  extrasOut = n;
-  while (strollers.length < n) {
-    const i = strollers.length,
-      [x, from, to] = beats[i],
-      a = { i: 40 + i, x, z: from + (to - from) * (0.15 + 0.1 * (i % 4)), dir: 0, speed: 0, pace: 0.95 + (i % 3) * 0.18, ends: [{ x, z: from }, { x, z: to }], next: 1, pause: 0, model: person(0, false, strangerLook(i + 31)) };
-    strollers.push(a);
-  }
-  strollers.forEach((a, i) => {
-    a.on = i < n;
-    a.model.root.visible = a.on;
-  });
-}
-function crowdStep(dt) {
-  callExtras();
-  for (const a of strollers) {
-    if (!a.on) continue;
-    if (!castOverride.includes(a)) castOverride.push(a);
-    a.speed = 0;
-    // Step out of the way of a taxi.
-    if (cab && dist(a, cab) < 2.5) {
-      const f = angle(cab, a);
-      move(a, sin(f) * dt * 3.4, -cos(f) * dt * 3.4);
-      a.speed = 3;
-      continue;
-    }
-    if ((a.pause -= dt) > 0) {
-      a.look = 0.5 * sin(lifeTime * 0.8 + a.i);
-      continue;
-    }
-    a.look = 0;
-    if (dist(a, p) < 1.15 && !cab) continue;
-    if (walk(a, a.ends[a.next], a.pace, dt)) {
-      a.next = 1 - a.next;
-      a.pause = 2 + (a.i % 3) * 2;
-    }
-  }
-}
-
 // ------------------------------------------------------------ Small animals
 const flocks = [[0, -14.5], [23, 13], [47.2, 6.5]].map(([x, z], n) => {
   const g = new T.Group();
@@ -355,7 +301,7 @@ function driftStep(dt) {
 
 // ------------------------------------------------ Neon, beacons and signals
 const neon = [
-  ["HOTEL", -7, -12.6, 1, 6.6, "#ff5a4a", true], ["LATE", 6, 4.6, -1, 4.4, "#ffc65c"], ["NOODLES", 16, 5.4, 1, 6.4, "#5ff2e0", true],
+  ["HOTEL", -7, -12.6, 1, 6.6, "#ff5a4a", true], ["LATE", 6, 7.2, -1, 4.6, "#ffc65c"], ["NOODLES", 16, 5.4, 1, 6.4, "#5ff2e0", true],
   ["PRINT", 29, -14.4, -1, 4.6, "#ffd98a"], ["CHEMIST", 16, -12, 1, 6.2, "#7dff9b", true], ["FLORIST", -7, 18, 1, 4.4, "#ff8fc0"],
   ["CAFÉ", 41, 14.4, 1, 4.5, "#ffb060"], ["CINEMA", 55, -1.2, -1, 7, "#ff5a8a", true], ["PAWN", 29, 11.6, -1, 5.6, "#ffd23c", true], ["LAUNDRY", 55, 8.6, -1, 4.6, "#8fd8ff"],
 ].map(([text, x, z, s, y, color, tall], n) => {
@@ -476,21 +422,20 @@ function resetLife() {
     t.car = null;
     t.wait = 3 + Math.random() * 6;
   }
-  extrasOut = -1;
-  for (const a of strollers) {
-    a.on = false;
-    a.model.root.visible = false;
-  }
+  clearCrowd();
 }
 function lifeTick(dt) {
   lifeTime += dt;
   if (!streetLive()) {
     windowStep(dt);
-    if (traffic.some((t) => t.car) || extrasOut > 0) resetLife();
+    if (traffic.some((t) => t.car) || strollers.some((a) => a.on)) resetLife();
     return;
   }
   trafficStep(dt);
-  if (mode === "story") crowdStep(dt);
+  if (mode === "story") {
+    crowdStep(dt);
+    crowdReplies();
+  }
   pigeons(dt);
   catStep(dt);
   driftStep(dt);
@@ -500,7 +445,7 @@ function drawLife() {
   lifeGroup.visible = out;
   flecks.visible = out;
   outsideGlass.visible = mode === "story" && !out;
-  for (const k of flocks) k.g.visible = out && near(k) < 26;
+  for (const k of flocks) k.g.visible = out && near(k) < 26 && !(mode === "story" && daily.still());
   for (const { car } of traffic) {
     if (!car) continue;
     car.g.visible = out;

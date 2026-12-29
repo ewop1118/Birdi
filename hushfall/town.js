@@ -114,7 +114,7 @@ function hangPosters() {
   posters.clear();
   const names = town().missing.slice(-4),
     places = [
-      [5.6, 6.6, -1], [16.4, -7.4, 1], [28.56, -8.6, -1], [41.4, 1.4, 1], [5.6, -7.4, -1], [54.56, 7.5, -1],
+      [5.6, 12.4, -1], [16.4, -7.4, 1], [28.56, -8.6, -1], [41.4, 1.4, 1], [5.6, -7.4, -1], [54.56, 7.5, -1],
     ];
   if (!names.length) return;
   places.forEach(([x, z, side], i) => {

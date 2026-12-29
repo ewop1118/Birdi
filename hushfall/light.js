@@ -173,6 +173,7 @@ const lightField = (() => {
   // Fade one lamp. Used for failing bulbs and power cuts.
   function dim(lamp, level) {
     if ((dimmed.get(lamp) ?? 1) === level) return;
+    if (lamp.glow) lamp.glow.material.opacity = level;
     if (level === 1) dimmed.delete(lamp); else dimmed.set(lamp, level);
     if (sources) write();
   }
@@ -191,7 +192,7 @@ const lightField = (() => {
   const outdoors = () => city.visible;
   return {
     at, keep, dim, bake, textures, outdoors,
-    reset() { dimmed.clear(); if (sources) write(); },
+    reset() { for (const l of dimmed.keys()) if (l.glow) l.glow.material.opacity = 1; dimmed.clear(); if (sources) write(); },
     exposed: 0.36,
     field: new T.Vector4(X0, Z0, 1 / (COLS * CELL), 1 / (ROWS * CELL)),
   };

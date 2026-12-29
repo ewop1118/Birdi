@@ -5,7 +5,7 @@ const locals = [
   { name: "Ivo", order: "Tonic" },
 ];
 const chapters = [
-  { n: 1, name: "Normal Life", start: "bar" },
+  { n: 1, name: "Normal Life", start: "town" },
   { n: 4, name: "The Hunt", start: "hunt" },
 ];
 let chapterReplay = false;
@@ -125,7 +125,7 @@ function storyPause() {
     [
       ["Resume", () => sound.start()],
       ["Chapters", chapterSelect],
-      ["Restart chapter", () => story.ch===4.5 ? humanity.begin(true) : launch(story.ch)],
+      [daily.on() ? "Restart day" : "Restart chapter", () => story.ch===4.5 ? humanity.begin(true) : daily.on() ? daily.again() : launch(story.ch)],
       ["Title", () => location.reload()],
     ],
     true,
@@ -143,6 +143,10 @@ function leaveStory() {
     pet = null;
   }
   if (human) human.root.visible = false;
+  if (wren) wren.model.root.visible = false;
+  daily.clearGlimpse();
+  duskLight(0);
+  clearCrowd();
   clearShop();
   showDecor();
   hide(purse, true);
@@ -177,6 +181,10 @@ function launch(n, resume = false) {
     return;
   }
   if (mode !== "story") {restart();cathedral.clearRoom();}
+  // Starting a later chapter over keeps the life that led up to it.
+  const kept = {};
+  if (n > 1 && !resume)
+    for (const k of ["notes", "close", "heard", "trust", "visits", "found", "told", "praised", "spent", "earned"]) if (saveData[k]) kept[k] = saveData[k];
   story = resume
     ? saveData
     : {
@@ -193,15 +201,16 @@ function launch(n, resume = false) {
         reports: [],
         job: nextJob ?? saveData.job ?? 0,
         // A replay borrows the campaign's purse. A new game starts with forty pounds.
-        cash: (chapterReplay && saveData.cash) || 40,
-        owned: (chapterReplay && saveData.owned) || {},
-        goods: (chapterReplay && saveData.goods) || {},
+        cash: ((chapterReplay || n > 1) && saveData.cash) || 40,
+        owned: ((chapterReplay || n > 1) && saveData.owned) || {},
+        goods: ((chapterReplay || n > 1) && saveData.goods) || {},
+        ...kept,
       };
   wallet.tidy();
   if (!human) {
     originalPlayer = p.model;
     human = person(0xe1c99c, false, 5);
-    storyActors = locals.map((o, i) => ({
+    storyActors = locals.slice(0, 4).map((o, i) => ({
       x: -3 + i * 2,
       z: -1.91,
       dir: PI,
@@ -210,6 +219,8 @@ function launch(n, resume = false) {
     }));
   }
   nextJob = null;
+  if (resume) daily.adopt();
+  else if (n < 3) daily.begin(n);
   originalPlayer.root.visible = false;
   human.root.visible = true;
   p.model = human;
@@ -262,6 +273,9 @@ function setupRoom(resume = false) {
   resetView();
   walkTo = current = streetCorner = streetGoal = null;
   roomTime = 0;
+  for (const s of speech) s.el.remove();
+  speech = [];
+  clearCrowd();
   story.lastWrite = 0;
   effect = "";
   effectTime = 0;
@@ -274,9 +288,12 @@ function setupRoom(resume = false) {
   clearShop();
   if (pet) pet.root.visible = false;
   city.visible = !indoors();
+  daily.clearGlimpse();
+  duskLight(story.room === "town" ? (daily.still() ? 0.35 : 1) : 0);
   if (story.ch===4.5 && city.visible) humanity.locks();
   let bar = story.room === "bar";
   castOverride = [p];
+  seatCast();
   Object.assign(p, {
     x: bar ? -2.85 : 0,
     z: bar ? 1.57 : 2.72,
@@ -308,10 +325,14 @@ function setupRoom(resume = false) {
       });
     } else if (!story.pet) pickPet();
     else showPet();
+    if (story.room === "flat" && daily.on() && story.pet) daily.wake();
   } else if (story.room === "shift") {
     outsideSetup(resume);
     setupShift(resume);
-  } else outsideSetup(resume);
+  } else {
+    outsideSetup(resume);
+    if (story.room === "town") daily.townSetup();
+  }
   if (resume && story.position) Object.assign(p, story.position);
   persist();
   storyFrame(0);
@@ -333,6 +354,7 @@ function showPet() {
     silence();
     return;
   }
+  if (story.phase === "wake") return;
   say(story.name + " hears the key and comes running.");
   if (story.ch === 2)
     say(
@@ -397,7 +419,7 @@ function petTick(dt) {
   }
   pet.root.rotation.y = step > 0.001 ? -f : -angle(v, p);
   pet.tail.rotation.z = sin(roomTime * 10) * 0.67;
-  if (story.ch === 2 && roomTime > 1.4) {
+  if (story.ch === 2 && story.phase !== "wake" && roomTime > 1.4 && !bowl && effect !== "pet") {
     pet.root.rotation.y = 0;
     pet.tail.rotation.z = 0.2;
     pet.head.rotation.x = 0.44;
@@ -418,7 +440,8 @@ function petTick(dt) {
       : 0;
 }
 function afterShift() {
-  if (story.ch===4.5) return humanity.finish();
+  if (story.ch===4.5) return paySlip(() => humanity.finish());
+  if (daily.on()) return daily.clockOut();
   // Chapter one ends its shift with an ordinary walk home. Mostly ordinary.
   story.event = 0;
   room("walk");
@@ -447,8 +470,10 @@ function objectives() {
   if (story.ch === 3.5) return firstHunger.goals();
   if (story.ch === 3) return trailGoals();
   if (bench) return [[], bench.hint()];
+  if (story.room === "town") return daily.townGoals();
+  if (story.room === "flat" && daily.on()) return story.pet ? daily.flatGoals() : [[], ""];
   if (story.room === "shift") return shiftGoals();
-  if (story.ch === 2 || story.room === "walk") return walkGoals();
+  if (story.room === "walk" || (story.ch === 2 && story.room === "flat")) return walkGoals();
   if (story.room === "bar") {
     let list = [];
     // Some jobs happen out on the streets. Collect what you need first.
@@ -472,10 +497,10 @@ function objectives() {
         ],
         jobs[jobIndex()].task,
       ];
-    locals.forEach((o, i) => {
+    locals.slice(0, 4).forEach((o, i) => {
       if (!story.served[i])
         list.push({
-          label: o.name,
+          label: locals[who(i)].name,
           action: jobs[jobIndex()].verb,
           x: -3 + i * 2,
           z: 0.15,
@@ -486,7 +511,7 @@ function objectives() {
         });
     });
     // Hold the door for a moment, long enough to notice the window.
-    if (!list.length && story.ch === 1 && !story.peeked && (story.peek || 0) < 2.8)
+    if (!list.length && story.ch === 1 && story.day === 3 && !story.peeked && (story.peek || 0) < 2.8)
       return [[], "That’s everyone"];
     if (!list.length)
       list.push({
@@ -665,7 +690,10 @@ function storyStep(dt) {
     inputZ = stick.z + +!!keys.KeyW - !!keys.KeyS;
   let m = clamp(hypot(inputX, inputZ)),
     f = p.yaw + atan2(inputX, inputZ);
-  if (bar_ && !biting()) windowWatcher(dt);
+  if (bar_ && !biting()) {
+    windowWatcher(dt);
+    chatterStep(dt);
+  }
   if (story.ch === 3.5 && firstHunger.busy()) {
     firstHunger.tick(dt);
     return;
@@ -719,6 +747,7 @@ function storyStep(dt) {
   else if (story.room==="vigil") humanity.vigilTick();
   else if (story.ch === 3.5) firstHunger.tick(dt);
   else outsideStep(dt);
+  if (!indoors()) daily.tick(dt);
   if (roomTime > asideEnd) hush();
   if (story && roomTime - (story.lastWrite || 0) > 1) {
     savePlace();
@@ -740,7 +769,7 @@ function storyFrame(dt) {
     }
   }
   if (mode !== "story") return;
-  if (!indoors()) elapsed = roomTime;
+  elapsed = roomTime;
   const roomIn = indoors(),
     bar = story.room === "bar";
   sound.city.gain.value = story.ch === 3 && roomIn ? 0 : roomIn ? 0.023 : 0.13;
@@ -767,12 +796,19 @@ function storyFrame(dt) {
     "II · Am I going crazy?",
     "III · The blood trail",
   ][story.ch]);
+  if (daily.on()) show($("storyLabel"), "text", dayNames[story.day] + " · " + (story.ch === 1 ? "Normal life" : "Am I going crazy?"));
   show(
     $("time"),
     "text",
     story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shop" ? storefronts[story.shop].short : story.room === "shift" ? jobs[jobIndex()].name : "",
   );
-  show($("goal"), "text", story.ch === 2 ? "Night " + story.night + " / 3" : "");
+  show($("goal"), "text", daily.on() ? { town: "Evening", bar: "On shift", shift: "On shift", walk: "Late", flat: story.phase === "wake" ? "Afternoon" : "Late", shop: "Evening" }[story.room] || "" : "");
+  speech = speech.filter((s) => {
+    if (elapsed < s.until && (!roomIn || story.room === "bar")) return true;
+    s.el.remove();
+    return false;
+  });
+  speechUI();
   markerUI();
   purseUI();
   showDecor();

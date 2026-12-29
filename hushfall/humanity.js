@@ -38,12 +38,12 @@ const humanity = (() => {
     if (retry) c.strain=0;
     Object.assign(saveData,{
       ch:4.5,room:"bar",position:null,night:town().night,
-      served:locals.map((_,i)=>absent(i)),torchScare:true,
+      served:locals.slice(0,4).map((_,i)=>absent(i)),torchScare:true,
       met:saveData.met || [true,true,true,true],
       trust:saveData.trust || [2,2,2,2],event:99
     });
     launch(4.5,true);
-    const missing=locals.filter((_,i)=>absent(i)).map(o=>o.name);
+    const missing=locals.slice(0,4).filter((_,i)=>absent(i)).map(o=>o.name);
     say(missing.length?"No orders tonight from "+missing.join(", ")+". Their doors are locked.":"Four familiar hearts. Keep my hands steady.",5);
   }
   function talk(i,done) {
@@ -123,7 +123,7 @@ const humanity = (() => {
     persist();
     launch(4,true);
   }
-  const doors=doorsteps.map(d=>{
+  const doors=doorsteps.slice(0,4).map(d=>{
     const g=new T.Group();
     extraGroups.push(g);
     g.visible=false;

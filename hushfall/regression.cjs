@@ -78,7 +78,7 @@ check("jobs",function(){
   function itemAt(name,j=0){return bench.items.filter(q=>q.name===name)[j]}
   function task(k,i){
    if(k===0){
-   const r=recipes[i],glass=itemAt("spare",r.mug?1:0).spawn();
+   const r=orderOf(i),glass=itemAt("spare",r.mug?1:0).spawn();
    drop(glass,0,1.17);
    for(let j=0;j<r.ice;j++)drop(itemAt("bucket").spawn(),0,1.6);
    if(r.fruit)drop(itemAt("fruit",r.fruit==="lime"?0:1).spawn(),0,1.6);
@@ -88,7 +88,7 @@ check("jobs",function(){
    for(let j=0;j<2;j++)drop(itemAt("handle"),.32,.8);
    let key=itemAt("key",i%3);drop(key,.43,.95);drop(key,.43,.74);
    }else if(k===3){
-   for(let j=0;j<cutsOf[i].n;j++){
+   for(let j=0;j<cutOf(i).n;j++){
    const b=itemAt("blade"),x=bench.debug.next,y=bench.debug.Y;
    hold(b,x,y+.42);hold(b,x,y);benchUp();
    drop(bench.items.find(q=>q.name==="piece"&&!q.packed),.94,1.3)
@@ -97,8 +97,8 @@ check("jobs",function(){
    }
    step(120);if(bench)throw Error("bench "+k+" "+i+" "+bench.hint())
   }
-  for(let k of [0,2,3,4,1]){
-   nextJob=k; launch(1);if(streetJob())room("shift");
+  function shift(k){
+   if(streetJob())room("shift");
    for(let i=0;i<4;i++){
    if(k===1){
    for(let j=0;j<2;j++){
@@ -110,17 +110,34 @@ check("jobs",function(){
    task(k,i)
    }
    pick();pick();
+   assert.equal(storyLocked(),false);
    }
    if(!shiftDone())throw Error("work");
    if(k===1){Object.assign(cab,cabTarget());step(19)}
    if(story.room==="shift")room("bar");
-   step(105);afterShift();
-   for(let j=0;j<90&&story.ch<3.5;j++){
+  }
+  for(let k of [0,2,3,4,1]){
+   nextJob=k; launch(1);
+   assert.equal(story.day,1);assert.equal(story.room,"town");
+   const days=new Set(), purseWas=wallet.cash;
+   for(let j=0;j<420&&story.ch<3.5;j++){
    if(storyLocked()){pick();continue}
+   if(story.room==="town"&&!days.has(story.day)){
+   days.add(story.day);
+   daily.townGoals()[0].find(o=>o.action==="Start shift").act();
+   const before=wallet.cash;shift(k);
+   step(130);afterShift();
+   for(let q=0;q<9&&storyLocked();q++)pick();
+   assert(wallet.cash>before+50,"paid for the day");
+   assert.equal(story.room,"walk");
+   continue;
+   }
    markerUI(); if(current)storyAct();
    for(let h=0;h<2400&&!storyLocked()&&walkTo;h++)storyStep(.033);
    if(biting())step(110);
    }
+   assert.equal(days.size,6,"six shifts before the bite: "+[...days]+" "+[story.room,story.day,story.phase,$("task").textContent,$("line").textContent,current?.label,p.x,p.z]);
+   assert(wallet.cash>purseWas+200);
    if(story.ch!==3.5)throw Error("chapter")
   }
 });
@@ -355,7 +372,7 @@ check("shift",function(){
    firstTalk(1,()=>story.served[1]=true);pick();pick();
    test(humanity.record().relations["Oren Pike"]==="ally","ally");
    if(streetJob()){room("shift");storyFrame(.04);test(cab?cab.i===2:objectives()[0].length===2,"street");}
-   story.served.fill(true);room("bar");afterShift();
+   story.served.fill(true);room("bar");afterShift();pick();
    test(story.room==="vigil","funeral");
    storyAct();
    for(let j=0;j<300 && !storyLocked();j++)storyStep(.033);
@@ -382,7 +399,7 @@ check("echo",function(){
   restart();
   for(let i=0;i<3;i++){
    if(i!==1)echoes.taste(people[i===0?1:3]);
-   end("Home");$("play").onclick();story.served.fill(true);afterShift();
+   end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
    if(storyLocked())pick();
    if(story.room!=="echo")throw Error("memory");
    for(let k=0;k<2;k++){
