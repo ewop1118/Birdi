@@ -285,7 +285,7 @@ check("predator",function(){
   for(const style of ["roof","crate","snake","ground"]){
    restart();
    let a=people[0];
-   const r=huntPerches[style==="crate"?8:6];
+   const r=style==="crate"?huntPerches.find(o=>o.x===-5&&o.z===-11):huntPerches[6];
    Object.assign(p,{x:r.x+1.7,z:r.z,dir:PI/2,yaw:PI/2});
    if(style==="roof"||style==="crate"){predator.climb();advance(40)}
    if(style==="snake"){Object.assign(p,S.spawn,{x:-.6});predator.toggle();advance(30);assert(predator.coiled,"coil")}
@@ -325,7 +325,7 @@ check("hide",function(){
    }
    if(!ok)throw Error("unreachable "+c.kind+" "+c.x+" "+c.z);
   }
-  assert.equal(count,48);assert.equal(count,hides.length);
+  assert.equal(count,52);assert.equal(count,hides.length);
 });
 
 check("win",function(){
@@ -726,4 +726,23 @@ check("Safe starts",function(){
    last={x:p.x,z:p.z};
  }
  assert(seen.size>=2);
+});
+
+check("East quay",function(){
+ for(const [stage,count] of [[12,0],[16,1],[22,2],[29,3],[36,4]]){
+  saveData={ch:4,longNight:{scene:stage,flags:{},used:{}}};restart();
+  assert.equal(eastQuay.open,count);
+  for(let i=0;i<4;i++){
+    const to={x:65+i*12,z:10};
+    assert.equal(route(home,to).length>0,i<count,"route "+stage+" "+i);
+    if(i<count)assert.equal(blocked(to.x,to.z),false);
+  }
+ }
+ assert(lightAt({x:98.8,z:4})>.36);
+ for(let j=0;j<450;j++){
+  tick(1/30);
+  for(let i=0;i<people.length;i++)for(let k=0;k<i;k++)
+   assert(dist(people[i],people[k])>.62,"walkers "+i+","+k);
+ }
+ camera();ui();renderNight();
 });

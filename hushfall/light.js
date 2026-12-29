@@ -4,7 +4,7 @@
 // lightAt(), so a shadow on the pavement is a shadow you can hide in.
 const lightField = (() => {
   const CELL = 0.25,
-    X0 = -8.5, Z0 = -26, COLS = 264, ROWS = 272,
+    X0 = -8.5, Z0 = -26, COLS = Math.ceil((Math.max(57.5,...walls.map(b=>b.x+b.w))+1-X0)/(2*CELL))*2, ROWS = 272,
     // Heights that get their own layer: the pavement, and a standing chest.
     LAYERS = [0.05, 1.25],
     REACH = 9;

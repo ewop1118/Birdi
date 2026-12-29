@@ -155,6 +155,7 @@ function restart() {
     reach: 0,
   });
   resetView();
+  eastQuay.sync();
   spawnPeople();
   humanity.shiftEffect();
   if(!saveData.ending && saveData.ch!==5 && !evolution.knows("Pulse")) hunger=Math.max(0,hunger-8);
@@ -522,8 +523,9 @@ function tick(dt) {
   evolution.update();
   for (let a of people) {
     if (a !== leap?.a) pedestrian(a, dt);
-    pose(a, dt);
   }
+  makeSpace();
+  for(const a of people)if(dist(a,p)<46)pose(a,dt);
   townTick(dt);
   longNight.explore();
   humanity.support();

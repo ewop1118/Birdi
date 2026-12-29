@@ -12,7 +12,7 @@ const facing = (s) => (s > 0 ? -PI / 2 : PI / 2);
 const places = [
   ...Object.entries(storefronts).map(([k, o]) => ({ do: "inside", ...o.door, dir: facing(o.s), stay: [22, 26], pull: 1.3, late: k === "late" || k === "hair" ? 1 : 0.4 })),
   ...cityDoors.map((o) => ({ do: "inside", ...o.door, dir: facing(o.s), stay: [20, 30], pull: { eat: 1.3, fun: 1, shop: 0.8, home: 1.1, work: 0.6 }[o.kind], late: { home: 2, eat: 0.7, fun: 0.7 }[o.kind] ?? 0.2 })),
-  ...exits.filter((e) => !(e.x > 50 && e.z < -19)).map((e) => ({ do: "inside", x: e.x, z: e.z, dir: facing(e.x < 9 ? 1 : -1), stay: [30, 40], pull: 0.9, late: 2.2 })),
+  ...exits.filter((e) => e.x<56 && !(e.x > 50 && e.z < -19)).map((e) => ({ do: "inside", x: e.x, z: e.z, dir: facing(e.x < 9 ? 1 : -1), stay: [30, 40], pull: 0.9, late: 2.2 })),
   ...Object.values(storefronts).map((o) => ({ do: "browse", x: o.x + o.s * 1.25, z: o.z - o.s * 0.6, dir: facing(o.s), stay: [5, 7], pull: 0.9, late: 0.3 })),
   ...benches.map((b) => ({ do: "sit", ...b, stay: [20, 22], pull: 0.8, late: 0.4 })),
   { do: "wait", x: 52.75, z: 1.7, dir: -PI / 2, stay: [14, 22], pull: 0.9, late: 1 },
