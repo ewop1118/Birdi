@@ -220,10 +220,8 @@ function stalk(dt) {
           [
             "Rise",
             () => {
-              story.ch = 4;
-              story.room = "hunt";
-              persist();
-              launch(4);
+              story.ch = 3.5;
+              room("hunger");
             },
           ],
         ],

@@ -80,7 +80,7 @@ function panel(who, text, buttons, center = false) {
 }
 function chapterSelect() {
   let options = chapters.map((o) => [
-    ["", "I", "II", "III", "IV"][o.n] + " · " + o.name,
+    (o.n === 3.5 ? "Interlude" : ["", "I", "II", "III", "IV"][o.n]) + " · " + o.name,
     () =>
       o.n === 1 && mode === "title"
         ? openCreator(chooseJob)
@@ -119,6 +119,7 @@ function storyPause() {
   );
 }
 function leaveStory() {
+  firstHunger.clear();
   clearShift();
   clearWalk();
   if (!story) return;
@@ -152,6 +153,7 @@ function launch(n, resume = false) {
   hideFront();
   if (n === 4) {
     restart();
+    if (resume && town().night === 1) hunger += saveData.firstCost || 0;
     return;
   }
   if (mode !== "story") restart();
@@ -218,6 +220,7 @@ function say(line, time = 3) {
   asideEnd = roomTime + time;
 }
 function setupRoom(resume = false) {
+  firstHunger.clear();
   clearShift();
   clearWalk();
   resetInput();
@@ -251,7 +254,8 @@ function setupRoom(resume = false) {
     air: 0,
     pitch: 0.12,
   });
-  if (indoors()) {
+  if (story.ch === 3.5) firstHunger.start();
+  else if (indoors()) {
     roomMesh(story.room).visible = true;
     if (bar) {
       if (!story.served.some(Boolean))
@@ -396,6 +400,7 @@ function rest() {
     );
 }
 function objectives() {
+  if (story.ch === 3.5) return firstHunger.goals();
   if (story.ch === 3) return trailGoals();
   if (bench) return [[], bench.hint()];
   if (story.room === "shift") return shiftGoals();
@@ -605,10 +610,14 @@ function storyStep(dt) {
   let m = clamp(hypot(inputX, inputZ)),
     f = p.yaw + atan2(inputX, inputZ);
   if (bar_ && !biting()) windowWatcher(dt);
+  if (story.ch === 3.5 && firstHunger.busy()) {
+    firstHunger.tick(dt);
+    return;
+  }
   if (glance || biting()) m = 0;
   else if (m > 0.08) walkTo = null;
   if (walkTo && !glance && !biting()) {
-    if (dist(p, walkTo) < Math.min(0.47, walkTo.r * 0.8)) {
+    if (dist(p, walkTo) < (walkTo.stop ?? Math.min(0.47, walkTo.r * 0.8))) {
       let a = walkTo;
       walkTo = null;
       a.act();
@@ -637,7 +646,7 @@ function storyStep(dt) {
               : -2.64,
         3.7,
       );
-    } else humanStreetMove(dt, f, m);
+    } else humanStreetMove(dt, f, story.ch === 3.5 && p.low ? 0.38 : m);
     p.dir += clamp(delta(f, p.dir), -dt * 9, dt * 9);
   }
   p.speed = dt ? dist(p, start) / dt : 0;
@@ -649,7 +658,8 @@ function storyStep(dt) {
       p.low = 0.8;
     }
     if (story.room === "flat") petTick(dt);
-  } else outsideStep(dt);
+  } else if (story.ch === 3.5) firstHunger.tick(dt);
+  else outsideStep(dt);
   if (roomTime > asideEnd) $("aside").textContent = "";
   if (story && roomTime - (story.lastWrite || 0) > 1) {
     savePlace();
@@ -676,6 +686,7 @@ function storyFrame(dt) {
     bar = story.room === "bar";
   sound.city.gain.value = story.ch === 3 && roomIn ? 0 : roomIn ? 0.023 : 0.13;
   for (let a of castOverride) pose(a, animDt);
+  if (story.ch === 3.5) firstHunger.pose();
   if (roomIn) {
     if (effect === "pet" && roomTime < effectTime && p.speed < 0.1) {
       p.model.spine.rotation.x = -0.96;
@@ -690,7 +701,7 @@ function storyFrame(dt) {
     cam.updateMatrixWorld();
     }
   } else streetCamera();
-  show($("storyLabel"), "text", [
+  show($("storyLabel"), "text", story.ch === 3.5 ? "First Hunger" : [
     "",
     "I · Normal Life",
     "II · Am I going crazy?",
@@ -699,7 +710,7 @@ function storyFrame(dt) {
   show(
     $("time"),
     "text",
-    bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shift" ? jobs[jobIndex()].name : "",
+    story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shift" ? jobs[jobIndex()].name : "",
   );
   show($("goal"), "text", story.ch === 2 ? "Night " + story.night + " / 3" : "");
   markerUI();
