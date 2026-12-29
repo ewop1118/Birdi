@@ -239,6 +239,7 @@ const evolution = (() => {
       default:ok=cathedral.active ? cathedral.counter(name) : influence(name==="Forget");
     }
     if(!ok) return notify(name==="Wings"?"Face a clear roof":"No valid target nearby");
+    longNight.used(name);
     hunger+=cost(name);
     sound.tone(440,66,.44,.14);
     notify(name+" · +"+cost(name)+" hunger");

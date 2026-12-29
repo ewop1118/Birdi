@@ -39,7 +39,7 @@ On desktop use WASD, Shift to run, C to creep, mouse drag to look, Space for the
 
 ### Learning the powers
 
-The hunts begin with nothing but a pounce. Every other ability is learned by watching one of Sabine’s people use it in a memory, and once in each memory you do it yourself. A memory comes after a shift, with at least one ordinary hunt between one and the next, and the cathedral waits until all six have been seen. You can leave one in your coat for another night.
+The hunts begin with nothing but a pounce. Every other ability is learned by watching one of Sabine’s people use it in a memory, and once in each memory you do it yourself. The main route takes about 50 nights including the six prologue evenings and four hunger nights. Investigate objects after work, earn a descendant’s trust or taste their blood to reach the next memory. Miss a lead and a second clue follows. Each later memory breaks between lessons. Try your new ability in a hunt or rehearse it before returning. Vigils, missed clues and postponed lessons can extend the route. You can leave one in your coat for another night.
 
 | Memory | Whose night | What it teaches |
 |---|---|---|

@@ -178,7 +178,7 @@ check("transition",function(){
   for(let j=0;j<9;j++)storyFrame(.5);
   $("choices").children[0].onclick();
   saveData={ch:4,room:"hunt",job:2};launch(4,true);
-  assert.equal(mode,"play");assert.equal(jobIndex(),2);assert.equal(hunger,38);
+  assert.equal(mode,"play");assert.equal(jobIndex(),2);assert.equal(hunger,S.hunger-8);
 });
 
 check("first hunger",function(){
@@ -437,6 +437,8 @@ check("echo",function(){
     echoes.taste(people[0]);assert(!story);
     echoes.taste(people[1]);
     end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
+    assert(storyLocked());pick();pick();
+    end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
     assert(storyLocked());pick();assert.equal(story.room,"echo");
     let rode=0,loaded=false;
     for(let j=0;j<9000&&story?.room==="echo";j++){
@@ -480,32 +482,20 @@ check("Learning by watching",function(){
   }
   const pick=(i=0)=>$("choices").children[i].onclick();
   const lessons=[["Pulse","Snake"],["Jaguar","Claws"],["Slip","Bound","Bats"],["Calm","Forget"],["Blackout","Wall climb","Wings"]];
-  saveData={memories:1,lastMemory:1};restart();
-  const mine=p.model;
-  for(let m=0;m<lessons.length;m++){
-    // One whole night with nothing in it, and then the coat gets warm.
-    let nights=0;
-    for(;;){
-      for(const n of lessons[m])assert(!evolution.knows(n),n+" before its memory");
-      if(mode!=="play")restart();
-      end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
-      while(story?.room==="vigil"){for(let j=0;j<400&&!storyLocked();j++){if(!walkTo)storyAct();storyStep(1/30)}pick()}
-      nights++;
-      if(storyLocked())break;
-      assert(nights<4,"nothing came back");
-    }
-    assert.equal(nights,2,"nights between");
-    pick();assert.equal(story.room,"echo");
-    relive({reload:m%2===0,pick:m%2});
-    while(storyLocked()&&story.ch===4.5)pick();
-    for(const n of lessons[m])assert(evolution.knows(n),n+" after its memory");
-    assert.equal(saveData.memories,m+2);
+  saveData={memories:1,lastMemory:3,town:{night:3,missing:townsfolk.map(a=>a.name),spared:[],known:[]}};restart();
+  const mine=p.model, powers=lessons.flat();
+  const schedule=[17,19,23,25,30,32,34,37,39,43,45,47];
+  for(let night=14;night<=50;night++){
+    end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
+    if(night===50)break;
+    for(let j=0;story && storyLocked() && j<8 && story.room!=="echo";j++)pick();
+    if(story?.room==="echo")relive({reload:night%2===1,pick:night%2});
+    while(story && storyLocked()&&story.ch===4.5)pick();
+    for(let i=0;i<powers.length;i++)assert.equal(evolution.knows(powers[i]),night>=schedule[i],powers[i]+" on night "+night);
     assert.equal(mode,"play");assert(p.model===mine&&mine.root.visible&&city.visible,"myself again");
     assert(!nearLamps.some(l=>l.x===9000),"lamps back");
   }
-  // Only then does she ask, and never on the same night.
-  assert.equal(story,null);
-  end("Home");$("play").onclick();story.served.fill(true);afterShift();pick();
+  assert.equal(saveData.memories,6);
   assert(storyLocked()&&/tongue/.test($("speaker").textContent),"the invitation");
   // A save from before keeps its powers and sees the new memories.
   saveData={ch:4,recalled:2,lastMemory:1,town:{night:5,missing:[],spared:[],known:[]},evolution:{blood:9,levels:[2,1,0]}};
@@ -665,4 +655,18 @@ check("Purse, shops and wardrobe",function(){
   launch(4);assert(wallet.has("shoes",boots.i));assert.equal(look.shoes,boots.i);renderNight();
   // A new game starts with nothing but what is free.
   launch(1);assert(!wallet.has("shoes",boots.i));assert.equal(look.shoes,0);
+});
+
+check("Lost leads",function(){
+  saveData={ch:4};restart();
+  const pick=i=>$("choices").children[i].onclick();
+  const shift=()=>{end("Home");$("play").onclick();story.served.fill(true);afterShift();pick(0)};
+  shift();pick(1);
+  assert.equal(saveData.longNight.scene,13);
+  end("Sunrise");restart();assert.equal(saveData.longNight.scene,13);
+  shift();pick(1);shift();
+  assert.match($("choices").children[0].textContent,/ledger/);
+  pick(0);pick(0);pick(1);
+  assert.equal(saveData.memories,0);
+  assert.equal(saveData.longNight.scene,13);
 });

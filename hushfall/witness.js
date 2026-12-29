@@ -173,6 +173,11 @@ const witness = (() => {
     p.sitting = p.jump = p.air = p.low = 0;
   }
   function next() {
+    // Keep a playable demonstration with its lesson. The next visit rebuilds
+    // the set from the same step data as a mid-memory reload.
+    const lesson = steps[at].mine ? steps[at-1]?.learn : steps[at].learn;
+    if (lesson && !steps[at+1]?.mine && steps.slice(at+1).some(s=>s.learn))
+      return longNight.pause(at+1, lesson[0]);
     steps[at].leave?.();
     const was = at;
     at = story.echoStep = Math.min(at + 1, steps.length - 1);

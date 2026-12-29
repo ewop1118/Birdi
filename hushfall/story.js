@@ -442,7 +442,11 @@ function petTick(dt) {
       : 0;
 }
 function afterShift() {
-  if (story.ch===4.5) return story.lastMemory===town().night ? humanity.finish() : paySlip(() => humanity.finish());
+  if (story.ch===4.5) {
+    if(story.paidAt===town().night || story.lastMemory===town().night) return humanity.finish();
+    story.paidAt=town().night;
+    return paySlip(humanity.finish);
+  }
   if (daily.on()) return daily.clockOut();
   // Chapter one ends its shift with an ordinary walk home. Mostly ordinary.
   story.event = 0;
