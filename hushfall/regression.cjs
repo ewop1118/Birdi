@@ -670,3 +670,25 @@ check("Lost leads",function(){
   assert.equal(saveData.memories,0);
   assert.equal(saveData.longNight.scene,13);
 });
+
+check("Replacement regulars",function(){
+ for(let job=0;job<5;job++){
+  saveData={ch:4,job};restart();
+  for(let n=0;n<5;n++){
+   for(const a of people)if(a.who)a.dead=true;
+   end("Home");$("play").onclick();
+   const seats=humanity.record().seats;
+   assert(seats.some(k=>k>=10));
+   assert.equal(new Set(seats.filter(k=>k!==null)).size,seats.filter(k=>k!==null).length);
+   const i=seats.findIndex(k=>k>=10), k=who(i);
+   assert(!town().missing.includes(locals[k].name));
+   assert(orderOf(i)&&cutOf(i)&&rideTalk(i));
+   serveTalk(i,()=>story.served[i]=true);
+   $("choices").children[0].onclick();$("choices").children[0].onclick();
+   assert(humanity.record().guests[k].trust>0);
+   story.ch=4;story.room="hunt";persist();launch(4,true);
+   assert(people.some(a=>a.who.name===locals[k].name));
+   assert(!people.some(a=>town().missing.includes(a.who.name)));
+  }
+ }
+});

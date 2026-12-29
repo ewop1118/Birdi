@@ -1,6 +1,6 @@
 // The ledger remembers deeds separately from what a witness still recalls.
 const humanity = (() => {
-  const absent = i => town().missing.includes(townsfolk[i].name);
+  const absent = i => saveData.conscience?.seats ? saveData.conscience.seats[i]===null : town().missing.includes(townsfolk[i].name);
   const lines = [
     "The candle went out when you leaned in. I never felt you breathe.",
     "Your photograph came off the press all wrong. Your eyes caught the flash like a cat’s.",
@@ -34,6 +34,7 @@ const humanity = (() => {
   }
   function begin(retry=false) {
     const c=record();
+    regulars.assign();
     c.due=false;
     if (retry) c.strain=0;
     Object.assign(saveData,{
@@ -44,9 +45,10 @@ const humanity = (() => {
     });
     launch(4.5,true);
     const missing=locals.slice(0,4).filter((_,i)=>absent(i)).map(o=>o.name);
-    say(missing.length?"No orders tonight from "+missing.join(", ")+". Their doors are locked.":"Four familiar hearts. Keep my hands steady.",5);
+    say(missing.length?"No orders tonight from "+missing.join(", ")+". Their doors are locked.":"The door goes again. Keep my hands steady.",5);
   }
   function talk(i,done) {
+    if(regulars.seat(i)>=10)return regulars.guest(i,done);
     const c=record(), name=townsfolk[i].name, old=c.relations[name];
     const difficulty=Math.min(8,town().night+evolution.level(0)+evolution.level(1)+evolution.level(2));
     const bond=(story.trust[i]||0)+(story.close?.[i]||0);
@@ -140,7 +142,7 @@ const humanity = (() => {
     return g;
   });
   function locks() {
-    doors.forEach((g,i)=>g.visible=absent(i));
+    doors.forEach((g,i)=>g.visible=town().missing.includes(townsfolk[i].name) && !(story?.ch===4.5 && story.room==="shift" && !absent(i)));
   }
   function support() {
     for(const a of people) {

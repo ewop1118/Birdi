@@ -658,7 +658,8 @@ function setupShift(resume) {
   if (jobIndex() === 1) return startCab();
   Object.assign(p, { x: 22, z: -2, yaw: -PI / 2, dir: -PI / 2 });
   if (jobIndex() === 4) lightTorch();
-  say(jobIndex() === 2 ? "Four letters left. Then home." : "One lap. Four doors. Then home.", 4);
+  const left=story.served.filter(v=>!v).length;
+  say((jobIndex() === 2 ? "Letters left · " : "Doors left · ")+left, 4);
 }
 function shiftGoals() {
   if (jobIndex() === 1) return cabGoals();
