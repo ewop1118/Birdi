@@ -8,6 +8,7 @@ const chapters = [
   { n: 1, name: "Normal Life", start: "bar" },
   { n: 4, name: "The Hunt", start: "hunt" },
 ];
+let chapterReplay = false;
 const slot = "hushfall.quay.1";
 let saveData = {},
   story = null,
@@ -25,6 +26,7 @@ try {
 function persist() {
   if (!story) return;
   saveData = story;
+  if (chapterReplay) return;
   try {
     localStorage.setItem(slot, JSON.stringify(saveData));
   } catch (e) {
@@ -34,6 +36,11 @@ function persist() {
 function front() {
   $("evolve").hidden = !saveData.evolution;
   $("menu").classList.add("front");
+  $("newGame").hidden = !saveData.ch;
+  $("newGame").onclick = () => panel("New game", "Starting a new game replaces your campaign when you choose a job. Continue?", [
+    ["Cancel", () => {}],
+    ["New game", () => openCreator(chooseJob)]
+  ], true);
   $("begin").hidden = false;
   $("begin").textContent = saveData.ch ? "Continue" : "New story";
   $("play").textContent = "The Hunt";
@@ -48,6 +55,7 @@ function front() {
 }
 function hideFront() {
   $("evolve").hidden = true;
+  $("newGame").hidden = true;
   $("begin").hidden = true;
   $("menu").classList.remove("front");
   $("eyebrow").textContent = "Chapter IV · The Hunt";
@@ -83,14 +91,17 @@ function panel(who, text, buttons, center = false) {
 function chapterSelect() {
   let options = chapters.map((o) => [
     (o.n === 3.5 ? "Interlude" : ["", "I", "II", "III", "IV"][o.n]) + " · " + o.name,
-    () =>
-      o.n === 1 && mode === "title"
-        ? openCreator(chooseJob)
-        : launch(o.n),
+    () => {
+      chapterReplay = true;
+      const {job, pet, name} = saveData;
+      saveData = {job, pet, name};
+      if (o.n === 1 && mode === "title") openCreator(chooseJob);
+      else launch(o.n);
+    },
   ]);
   panel(
     "Hushfall",
-    "Choose a chapter",
+    "Replay a chapter · Your main save stays untouched. Reload to return.",
     options.concat([
       [
         "Back",
@@ -108,7 +119,7 @@ function storyPause() {
   sound.ctx?.suspend();
   panel(
     "Paused",
-    canSave
+    chapterReplay ? "Replay · Title returns to your main save." : canSave
       ? "Your progress is saved on this device."
       : "This browser can’t store saves.",
     [

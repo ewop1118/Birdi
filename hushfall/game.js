@@ -40,6 +40,11 @@ function menu(title, content, button) {
   $("help").textContent = "Controls";
   $("play").textContent = button;
   $("restart").hidden = mode !== "pause";
+  if (chapterReplay) {
+    $("begin").hidden = false;
+    $("begin").textContent = "Exit replay";
+    $("begin").onclick = () => location.reload();
+  }
   sound.ctx?.suspend();
 }
 function pause() {
@@ -74,6 +79,7 @@ function end(reason) {
           : suspicion < 60
             ? "Nightstalker"
             : "Ravager";
+  if (reason !== "Home") cityWatch.failedNight();
   const changes = reason==="Home" ? humanity.morningReport()+cityWatch.closeCase() : "";
   const names = morning(reason)+changes;
   $("evolve").hidden = reason !== "Home";
@@ -480,7 +486,7 @@ function ui() {
               : "Wait for a heartbeat";
   show($("hintText"), "text", exposure ? "Get behind cover" : hint);
   show($("hint"), "color", exposure || (ready && !target.clean) ? "#ff6861" : "");
-  show($("message"), "text", exposure > 0
+  show($("message"), "text", cityWatch.warning || (exposure > 0
       ? "Break sight · " +
         Math.ceil((exposure * 100) / S.catchTime) +
         "% caught"
@@ -490,7 +496,7 @@ function ui() {
           ? hunter.scanning
             ? "Hunter searching"
             : "Hunter approaching"
-          : "");
+          : ""));
   people.forEach(label);
   speechUI();
   predator.ui(ready);

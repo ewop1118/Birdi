@@ -36,7 +36,7 @@ function sense(a) {
     (p.wet && p.speed > 0.2 ? 4 : 0);
   if (mode === "play" && !dragging) {
     if (predator.snake) sound = 0;
-    else sound = predator.loud ? 9 : sound * 1.32;
+    else if (predator.loud) sound = Math.max(sound, 9);
   }
   if (evolution.bats) {seen=false;sound=0;}
   if (!clear(a, p)) sound *= 0.36;

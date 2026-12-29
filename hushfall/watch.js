@@ -12,6 +12,44 @@ const cityWatch = (() => {
   const tier = () => Math.min(4,Math.floor(file().heat/20));
   const squad=[], traps=[], stations=[{x:0,z:12},{x:22,z:-19},{x:48,z:11}];
   let leads=[], detective=null, nextLead=0, level=0, caughtUntil=0, active=false, cooldown=0;
+  let recognition=0, unseen=0, rookReady=0, rested=false, favor=false, planted=false;
+  function cool(points) {
+    file().heat=Math.max(0,file().heat-points);
+    keepTown();
+  }
+  function failedNight() {
+    if(active && file().heat>0) cool(6);
+  }
+  function loseRook(dt,a) {
+    const visible=!predator.high && !evolution.bats && sense(a).seen;
+    if(!visible) {
+      unseen+=dt;
+      recognition=Math.max(0,recognition-2*dt);
+      if(unseen>=1.5) {
+        recognition=0;
+        if(a.pursuing) {
+          a.pursuing=false;
+          a.goal=null;
+          rookReady=elapsed+8;
+          notify("Rook lost your trail");
+        }
+      }
+      return;
+    }
+    unseen=0;
+    if(elapsed<rookReady || !(victim || dragging || soaked>.5)) {
+      recognition=0;
+      return;
+    }
+    recognition+=dt;
+    if(recognition>=3) {
+      raise(6,"Rook identified you",a);
+      recognition=0;
+      rookReady=elapsed+15;
+      a.pursuing=true;
+      a.goal={x:p.x,z:p.z};
+    }
+  }
   function clue(o,kind) {
     if(!active || !o || !Number.isFinite(o.x)) return;
     if(leads.some(l=>l.kind===kind && dist(l,o)<1)) return;
@@ -46,7 +84,7 @@ const cityWatch = (() => {
         a.fan.material.color.setHex(0x689cff);
       }
     }
-    Object.assign(a,start,{speed:0,dir:0,goal:null,path:null,dest:null,wait:0,alarm:0,next:0,tracking:false});
+    Object.assign(a,start,{speed:0,dir:0,goal:null,path:null,dest:null,wait:0,alarm:0,next:0,tracking:false,pursuing:false});
     a.model.root.visible=true;
     return a;
   }
@@ -67,7 +105,9 @@ const cityWatch = (() => {
     level=tier();
     leads=f.leads.map(l=>({...l,old:true}));
     nextLead=cooldown=caughtUntil=0;
-    suspicion=Math.min(52,f.heat*.55);
+    recognition=unseen=rookReady=0;
+    rested=favor=planted=false;
+    suspicion=Math.min(30,f.heat*.4);
     if(level>=3) for(let i=1;i<=2;i++) {
       const a=officer(i,stations[i-1]);
       a.next=i;
@@ -127,12 +167,14 @@ const cityWatch = (() => {
   }
   function resolve(choice) {
     mode="play";
+    recognition=0;rookReady=elapsed+12;detective.pursuing=false;
     const f=file(), a=detective;
     if(choice==="avoid"){cooldown=elapsed+12;return}
     if(choice==="lie") {
       a.goal=stations.reduce((v,s)=>dist(s,p)>dist(v,p)?s:v);
       nextLead=leads.length;
-      cooldown=elapsed+30;
+      rookReady=elapsed+30;
+      if(!planted){planted=true;cool(8);notify("False lead · heat −8")}
       suspicion=Math.max(0,suspicion-9);
       return;
     }
@@ -162,6 +204,16 @@ const cityWatch = (() => {
   }
   function tick(dt) {
     if(!active)return;
+    if(!rested && file().heat>0 && concealed>=12 && !recognition) {
+      rested=true;
+      cool(5);
+      notify("Lying low · heat −5");
+    }
+    if(!favor && file().heat>0 && people.some(a=>a.ally && !a.dead && !a.spared && dist(a,p)<3 && clear(a,p))) {
+      favor=true;
+      cool(5);
+      notify("Ally covered for you · heat −5");
+    }
     if(level>=2 && elapsed>cooldown && !evolution.bats && !predator.high &&
         p.lit>.55 && running() && people.some(a=>!a.dead && !a.gone && sense(a).seen)) {
       cooldown=elapsed+12;
@@ -186,17 +238,16 @@ const cityWatch = (() => {
         a.wait+=dt;
         if(a.wait>4){a.goal=null;a.wait=0}
       }
-      if(elapsed>cooldown && sense(a).seen && (victim || dragging || soaked>.5)){
-        raise(14,"Rook identified you",a);
-        cooldown=elapsed+10;
-      }
+      loseRook(dt,a);
       a.model.root.visible=dist(a,p)<30;
       if(a.model.root.visible) pose(a,dt);
     }
     hide($("detective"),!approach());
   }
   document.getElementById("detective").onclick=meet;
-  return {startNight,clearAll,closeCase,clue,tick,meet,
+  return {failedNight,
+    get warning(){return active && recognition>0 ? "Rook watching · hide now · "+Math.ceil(3-recognition)+"s" : ""},
+    startNight,clearAll,closeCase,clue,tick,meet,
     get snared(){return active && elapsed<caughtUntil},
     get headline(){return headlines[level]}
   };
