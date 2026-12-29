@@ -2,11 +2,11 @@
 // it, in a memory (witness.js). Blood from completed hunts pays for practice.
 const evolution = (() => {
   const paths = [
-    ["Body",["Claws",40,"Hold a struggling victim longer."],["Bound",65,"Two more metres of reach."],["Wall climb",90,"Cling to tall masonry in Jaguar."],["Wings",135,"Glide to another roof."]],
+    ["Body",["Claws",40,"Start with one extra grip."],["Bound",65,"Two more metres of reach."],["Wall climb",90,"Cling to tall masonry in Jaguar."],["Wings",135,"Glide to another roof."]],
     ["Shadow",["Slip",45,"Dash ahead from shadow."],["Bats",80,"Break pursuit as a swarm for four seconds."],["Blackout",110,"Extinguish the nearest lamp for this night."]],
     ["Mind",["Pulse",40,"Trace hearts through walls for twelve seconds."],["Calm",65,"Soothe a frightened person nearby."],["Forget",100,"Erase a nearby witness’s memory."]]
   ];
-  const costs = {Wings:9,Slip:6,Bats:14,Blackout:8,Pulse:4,Calm:6,Forget:12};
+  const costs = {Wings:6,Slip:4,Bats:10,Blackout:5,Pulse:3,Calm:4,Forget:8};
   const bank = () => saveData.evolution ??= {blood:0,levels:[0,0,0]};
   const level = i => saveData.evolution?.levels[i] || 0;
   let until = 0, vision = 0, rig, signature, wings = [], out = [];
@@ -22,7 +22,7 @@ const evolution = (() => {
   // The two ways of moving, and then the three paths in the order they're seen.
   const practice = {
     Snake:[50,"Coils in half the time."], Jaguar:[50,"Lands without a sound."],
-    Claws:[40,"Holds on for another second."], Bound:[65,"Costs 2 hunger instead of 4."],
+    Claws:[40,"Start with another half grip."], Bound:[65,"Costs 2 hunger instead of 4."],
     "Wall climb":[90,"Costs 3 hunger instead of 5."], Wings:[135], Slip:[45], Bats:[80], Blackout:[110], Pulse:[40], Calm:[65], Forget:[100]
   };
   const place = name => {
@@ -35,9 +35,13 @@ const evolution = (() => {
     return cathedral.active || !!saveData.ending || !!saveData.evolution?.seen?.[name];
   }
   function learn(name) {
-    const at = place(name), b = bank();
+    const at = place(name), b = bank(), q=slots(), first=!knows(name);
     if (at) b.levels[at[0]] = Math.max(b.levels[at[0]],at[1]);
     else (b.seen ??= {})[name] = 1;
+    if(first && costs[name]){
+      const i=[0,1,2].find(j=>!q[j]);
+      if(i!==undefined)q[i]=name;
+    }
     keepTown();
   }
   const practised = name => !!saveData.evolution?.practice?.[name];
@@ -47,6 +51,7 @@ const evolution = (() => {
     panel("Home · "+b.blood+" blood", !knows("Pulse") && !b.levels.some(Boolean)
       ? "I’m strong and I’m hungry, and I don’t know how to do anything else. Somebody must have shown them, once.\nMemories "+n+" / "+all
       : "What I’ve watched them do, I can do. Doing it well takes blood.\nMemories "+n+" / "+all, [
+      ["Quick powers",()=>configure()],
       ["Movement",()=>branch(-1)],
       ...paths.map(([name],i)=>[name,()=>branch(i)]),
       ["Humanity",humanity.ledger],
@@ -173,13 +178,14 @@ const evolution = (() => {
       g.children[2].rotation.z=-sin(f*6);
     }
   }
-  function blackout() {
+  function blackout(probe=false) {
     let lamp,d=9;
     for (const l of lamps) {
       const r=hypot(p.x-l.x,p.z-l.y);
       if(r<d){lamp=l;d=r}
     }
     if(!lamp) return false;
+    if(probe)return true;
     const x=lamp.x,z=lamp.y,y=lamps.indexOf(lamp)<3?3.3:4.6;
     const glow=city.children.find(o=>o.isSprite && o.position.x===x && o.position.z===z);
     if(glow) glow.visible=false;
@@ -194,15 +200,17 @@ const evolution = (() => {
     lamp.set(9000,9000);
     return true;
   }
-  function influence(forget) {
+  function influence(forget,probe=false) {
     let who, d=8;
     for(const a of people) {
-      if(a.dead || a.gone || !clear(p,a,.02,1.4)) continue;
+      if(a.dead || a.gone || dist(p,a)>=d || !clear(p,a,.02,1.4)) continue;
       if(forget ? !(a.memory || a.cried || a.wary || town().spared.includes(a.who?.name)) : !(a.alert>.25 || a.fear>0)) continue;
       const r=dist(p,a);
       if(r<d){who=a;d=r}
     }
     if(!who) return false;
+    if(probe)return true;
+    who.check=null;
     who.alert=who.fear=who.turn=0;
     who.escape=null;
     if(!who.spared) who.state="Calm";
@@ -244,24 +252,83 @@ const evolution = (() => {
     sound.tone(440,66,.44,.14);
     notify(name+" · +"+cost(name)+" hunger");
   }
-  function list() {
-    if(mode!=="play" || cathedral.cinematic || victim || leap || dragging || predator.moving || elapsed<until) return;
-    const opts=[];
-    if(cathedral.active && !level(2)) opts.push(["Pulse +4",()=>{mode="play";use("Pulse")}]);
-    for(const path of paths){
-      for(let j=1;j<=level(paths.indexOf(path));j++){
-        const name=path[j][0];
-        if(!costs[name] || (predator.high && name!=="Wings" && name!=="Pulse") || (!predator.high && name==="Wings")) continue;
-        opts.push([name+" +"+cost(name),()=>{mode="play";use(name)}]);
-      }
-    }
-    if(!opts.length) return notify("Nothing I know how to do here");
-    mode="powers";
-    panel("Powers · hunger "+Math.floor(hunger),"Each use raises hunger.",[...opts,["Back",()=>{mode="play"}]],true);
+  const names = Object.keys(costs);
+  const buttons = [1,2,3].map(i=>document.getElementById("quick"+i));
+  function slots() {
+    const b=bank();
+    if(!b.quick) b.quick=names.filter(knows).slice(0,3);
+    return b.quick;
   }
-  document.getElementById("powers").onclick=list;
+  function equipped() {
+    const q=slots();
+    if(!cathedral.active)return q;
+    // The tomb must work even in a chapter replay without memories.
+    const required=predator.high && knows("Wings")?"Wings":"Pulse";
+    return q.includes(required)?q:[required,...q.slice(0,2)];
+  }
+  function configure(back=screen) {
+    const q=slots();
+    function chooseSlot(i) {
+      panel("Button "+(i+1),"Choose a power. Choosing one already equipped swaps buttons.",[
+        ...names.filter(knows).map(n=>[n+" +"+cost(n),()=>{
+          const old=q.indexOf(n);
+          if(old>=0)q[old]=q[i];
+          q[i]=n;
+          keepTown();
+          configure(back);
+        }]),
+        ["Empty",()=>{q[i]=null;keepTown();configure(back)}],
+        ["Back",()=>configure(back)]
+      ],true);
+    }
+    panel("Quick powers","Choose a button. Each use raises hunger.",[
+      ...buttons.map((_,i)=>[(i+1)+" · "+(q[i]||"Empty"),()=>chooseSlot(i)]),
+      ["Back",back]
+    ],true);
+  }
+  function reason(n) {
+    if(!predator.free())return "Busy";
+    if(hunger+cost(n)>=100)return "Too hungry";
+    if(n==="Wings")return predator.glide(true)?"":"Face another roof from above";
+    if(n==="Pulse")return "";
+    if(predator.high)return "Descend first";
+    if(n==="Slip"){
+      if(cathedral.active?!cathedral.shadow():p.lit>=lightField.exposed)return "Find shadow first";
+      if(blocked(p.x+sin(p.yaw)*.18,p.z-cos(p.yaw)*.18))return "Path blocked";
+    }
+    if(!cathedral.active){
+      if(n==="Blackout" && !blackout(true))return "No lamp nearby";
+      if((n==="Calm" || n==="Forget") && !influence(n==="Forget",true))
+        return n==="Calm"?"Nobody frightened nearby":"No witness nearby";
+    }
+    return "";
+  }
+  let denial;
+  function quick(i) {
+    if(mode!=="play")return;
+    const n=equipped()[i];
+    if(!n || !(knows(n) || (cathedral.active && n==="Pulse")))return;
+    const why=reason(n);
+    denial=why;
+    if(why)return notify(why);
+    use(n);
+  }
+  function drawQuick() {
+    const q=equipped();
+    hide($("powers"),!q.some(Boolean));
+    buttons.forEach((el,i)=>{
+      const n=q[i];
+      hide(el,!n);
+      if(!n)return;
+      show(el,"text",n+"\n+"+cost(n));
+      el.classList.toggle("unavailable",!!reason(n));
+    });
+  }
+  buttons.forEach((el,i)=>el.onclick=()=>quick(i));
+  document.getElementById("loadout").onclick=()=>configure(()=>{});
   document.getElementById("evolve").onclick=screen;
-  return {reward,screen,reset,update,list,level,bank,knows,learn,practised,grow,spread,fly,
+  return {reward,screen,reset,update,quick,drawQuick,configure,level,bank,knows,learn,practised,grow,spread,fly,
+    get denial(){return denial},
     get bats(){return mode==="play" && elapsed<until},
     get pulse(){return elapsed<vision}
   };

@@ -102,9 +102,7 @@ function bloodTick(dt) {
   // Feeding drips. Wounds keep dripping while a messy body is dragged.
   if (victim && feeding && Math.random() < dt * (cleanHit ? 7 : 20))
     spray(
-      victim.x - sin(p.dir) * 0.12,
-      1.38,
-      victim.z + cos(p.dir) * 0.12,
+      bitePoint.x, bitePoint.y, bitePoint.z,
       p.dir + PI * 0.5,
       cleanHit ? 1 : 3,
       0.7,
@@ -125,8 +123,8 @@ function bloodTick(dt) {
 }
 function impactBlood(a, clean) {
   const f = p.dir;
-  spray(a.x, 1.42, a.z, f, clean ? 26 : 62, clean ? 2.1 : 4.6, clean ? 1.1 : 1.7);
-  if (!clean) spray(a.x, 1.35, a.z, f + PI, 16, 1.7, 2.6);
+  spray(a.x, a.y ?? 1.42, a.z, f, clean ? 26 : 62, clean ? 2.1 : 4.6, clean ? 1.1 : 1.7);
+  if (!clean) spray(a.x, a.y ?? 1.35, a.z, f + PI, 16, 1.7, 2.6);
   stainPlayer(clean ? 0.16 : 0.5);
   sound.puff(520, 0.16, clean ? 0.16 : 0.34, undefined, 0.8);
 }

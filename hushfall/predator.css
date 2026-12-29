@@ -56,3 +56,17 @@
   #menu #copy p {margin:5px 0}
   #panel {padding:12px 16px}
 }
+#powers {display:flex;gap:5px}
+#predatorControls #powers button {
+  min-width:clamp(56px,8vw,78px);
+  padding:0 4px;
+  white-space:pre;
+  line-height:16px;
+  letter-spacing:0;
+  border-radius:10px;
+}
+#powers .unavailable {opacity:.55;filter:grayscale(1)}
+@media (max-width:740px) {
+  #predatorControls {gap:4px}
+  #predatorControls button {min-width:52px;padding:0 4px;font-size:11px}
+}

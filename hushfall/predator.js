@@ -7,6 +7,7 @@ const predator = (() => {
   const foot = {x:0,z:0}, landing = {x:0,z:0};
   function reset() {
     for (const m of drizzle) m.position.y = -12;
+    p.cover=null; p.slide=0;
     snake = false;
     coil = stop = 0;
     noiseUntil = -1;
@@ -55,7 +56,7 @@ const predator = (() => {
     return best;
   }
   const wallHold={h:4,w:0,d:0,side:0};
-  function glide() {
+  function glide(probe=false) {
     if (!roof || motion) return false;
     let next=null, score=26;
     for (const r of cathedral.active ? cathedral.roofs : huntPerches) {
@@ -69,6 +70,7 @@ const predator = (() => {
     for (let i=0;i<12;i++) {
       const x=next.x+next.side*1.52,z=next.z+sin(i*2.4)*2;
       if (blocked(x,z)) continue;
+      if(probe)return true;
       foot.x=x; foot.z=z;
       motion={fly:true,t:0,x:p.x,z:p.z,h:p.jump,to:next,duration:dist(p,next)/8+.42};
       p.dir=p.yaw=angle(p,next);
@@ -101,6 +103,7 @@ const predator = (() => {
   function traverse(dt) {
     const a = motion;
     if (!a) return false;
+    p.cover=null; p.slide=0;
     if (a.fly) {
       a.t=clamp(a.t+dt/a.duration);
       p.x=a.x+(a.to.x-a.x)*a.t;
@@ -144,6 +147,26 @@ const predator = (() => {
   function animate(dt) {
     if (victim || leap || dragging) return;
     const rig = p.model;
+    if (p.slide>0) {
+      const t=p.slide;
+      rig.root.position.x += (p.sill-p.x)*t*t;
+      rig.root.scale.y = 1-.56*t;
+      rig.root.rotation.y += delta(0,rig.root.rotation.y)*t;
+      rig.body.rotation.x = -PI*.5*t;
+      rig.body.position.z += .86*t;
+      rig.body.position.y += (.13-rig.body.position.y)*t;
+      rig.spine.rotation.x *= 1-t;
+      rig.head.rotation.x *= 1-t;
+      for(const [leg,knee] of rig.legs) {
+        leg.rotation.x*=1-t;
+        knee.rotation.x*=1-t;
+      }
+      for(const [arm,elbow] of rig.arms) {
+        arm.rotation.x*=1-t;
+        elbow.rotation.x*=1-t;
+      }
+      return;
+    }
     if (snake) {
       const old = coil;
       coil = p.speed<.06 && (cathedral.active ? cathedral.shadow() : p.lit<lightField.exposed) ? clamp(coil+dt*(evolution.practised("Snake")?2.5:1.25)) : 0;
@@ -235,7 +258,7 @@ const predator = (() => {
     snake=!!o.snake;
     return true;
   }
-  return {position,restorePosition,glide,get flying(){return !!motion?.fly},reset,toggle,climb,traverse,travel,animate,path,launch,impact,freeze,ui,
+  return {free,struggle(){noiseUntil=elapsed+.45},position,restorePosition,glide,get flying(){return !!motion?.fly},reset,toggle,climb,traverse,travel,animate,path,launch,impact,freeze,ui,
     get snake(){return snake}, get high(){return !!roof}, get moving(){return !!motion},
     get height(){return roof ? p.jump : leap?.height ? p.jump : 0},
     get coiled(){return coil===1}, get loud(){return elapsed<noiseUntil},

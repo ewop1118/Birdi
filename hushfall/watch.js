@@ -38,6 +38,7 @@ const cityWatch = (() => {
   }
   function loseRook(dt,a) {
     const visible=!predator.high && !evolution.bats && sense(a).seen;
+    if(visible)a.sawUntil=elapsed+3;
     if(!visible) {
       unseen+=dt;
       recognition=Math.max(0,recognition-2*dt);
@@ -101,7 +102,7 @@ const cityWatch = (() => {
         a.fan.material.color.setHex(0x689cff);
       }
     }
-    Object.assign(a,start,{speed:0,dir:0,goal:null,path:null,dest:null,wait:0,alarm:0,next:0,tracking:false,pursuing:false});
+    Object.assign(a,start,{visiblePlayer:false,sawUntil:0,speed:0,dir:0,goal:null,path:null,dest:null,wait:0,alarm:0,next:0,tracking:false,pursuing:false});
     a.model.root.visible=true;
     return a;
   }
@@ -154,8 +155,10 @@ const cityWatch = (() => {
     const uv=level===4,d=dist(a,p);
     a.model.root.visible=d<32;
     if(walk(a,stations[a.next],uv?2:1.56,dt)) a.next=(a.next+1)%stations.length;
-    const lit=!evolution.bats && !predator.high && d<S.beamRange &&
+    const lit=!inCoverFrom(a,d) && !evolution.bats && !predator.high && d<S.beamRange &&
       Math.abs(delta(angle(a,p),a.dir))<S.halfAngle && clear(a,p,.04,1.2);
+    a.visiblePlayer=lit;
+    if(lit)a.sawUntil=elapsed+3;
     if(a.model.root.visible){
       pose(a,dt);pointBeam(a);
       a.fan.material.color.setHex(uv?0xb36cff:0x7ba5eb);
@@ -169,7 +172,7 @@ const cityWatch = (() => {
       dog.root.rotation.y=-f;
       for(let j=0;j<4;j++)dog.legs[j].rotation.x=.41*sin(elapsed*13+j*PI);
       if(lit) hunger+=dt*4;
-      if(!evolution.bats && !predator.high && dist(dog,p)<4 && elapsed>a.alarm && clear(dog,p)) {
+      if(!evolution.bats && !predator.high && !inCoverFrom(a,dist(dog,p)) && dist(dog,p)<4 && elapsed>a.alarm && clear(dog,p)) {
         a.alarm=elapsed+5;
         sound.tone(320,125,.18,.16,0,"square");
         raise(8,"Hound picked up your scent",dog);
@@ -269,6 +272,7 @@ const cityWatch = (() => {
     startNight,clearAll,closeCase,clue,tick,meet,
     get snared(){return active && elapsed<caughtUntil},
     get headline(){return headlines[level]},
+    get spotted(){return active && squad.some((a,i)=>i>0 && i<=patrols && a.visiblePlayer)},
     get patrols(){return patrols}
   };
 })();

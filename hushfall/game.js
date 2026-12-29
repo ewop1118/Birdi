@@ -12,7 +12,7 @@ let mode = "title",
   held = {},
   previous = performance.now();
 const tutorial =
-  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or descend, R powers, T detective, M empire, Esc pause.";
+  "Left stick to walk, push fully to run. Tap Crouch to stay low. Crouch in bushes, doors, dark corners or beside cars. Pounce from cover. Hold Feed and push the stick or A/D against each lunge. Release by the mark to spare. Set quick powers in Pause or Evolution. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or descend, 1–3 quick powers, T detective, M empire, Esc pause.";
 let notice = "";
 function notify(m) {
   notice = m;
@@ -39,6 +39,7 @@ function menu(title, content, button) {
   controls = false;
   $("help").textContent = "Controls";
   $("play").textContent = button;
+  $("loadout").hidden = mode !== "pause";
   $("restart").hidden = mode !== "pause";
   if (chapterReplay) {
     $("begin").hidden = false;
@@ -338,7 +339,8 @@ onkeydown = (e) => {
     return;
   }
   if (e.code === "Escape") {
-    if (mode === "pause") start();
+    if (mode === "pause" && !$("overlay").hidden) dismiss();
+    else if (mode === "pause") start();
     else pause();
     return;
   }
@@ -351,7 +353,7 @@ onkeydown = (e) => {
   if (e.code === "KeyE") grab();
   if (e.code === "KeyM") empire.manage();
   if (e.code === "KeyT") cityWatch.meet();
-  if (e.code === "KeyR") evolution.list();
+  if (/^Digit[123]$/.test(e.code)) evolution.quick(Number(e.code[5])-1);
   if (e.code === "KeyQ") predator.toggle();
   if (e.code === "KeyF") predator.climb();
 };
@@ -504,13 +506,17 @@ function ui() {
               ? "Heartbeat" +
                 (hasPerk(2) ? "  " + Math.ceil(dist(p, dest)) + " m" : "")
               : "Wait for a heartbeat";
-  show($("hintText"), "text", exposure ? "Get behind cover" : hint);
+  if(victim) {
+    const cue = fight.side<0 ? "← Lunge · Push RIGHT" : "Lunge → · Push LEFT";
+    hint = "Grip "+grip+"  ·  "+(fight.side ? cue : feeding ? fight.feedback || "Brace opposite" : "Hold Feed");
+  }
+  show($("hintText"), "text", exposure && !victim ? "Get behind cover" : hint);
   show($("hint"), "color", exposure || (ready && !target.clean) ? "#ff6861" : "");
   show($("message"), "text", cityWatch.warning || (exposure > 0
       ? "Break sight · " +
         Math.ceil((exposure * 100) / S.catchTime) +
         "% caught"
-      : firstUse.tip() || (elapsed < msgUntil
+      : (elapsed < msgUntil && notice===evolution.denial ? notice : firstUse.tip()) || (elapsed < msgUntil
         ? notice
         : hunter
           ? hunter.scanning
@@ -520,7 +526,13 @@ function ui() {
   people.forEach(label);
   speechUI();
   predator.ui(ready);
-  hide($("powers"),!(evolution.level(1)||evolution.level(2)||evolution.level(0)>=4));
+  evolution.drawQuick();
+  if (!cathedral.active && !victim && !leap) {
+    const seen = hunter?.tracking || cityWatch.warning || cityWatch.spotted || people.some(a=>!a.dead && !a.gone && !a.spared && a.visiblePlayer);
+    const wary = people.some(a=>!a.dead && !a.gone && !a.spared && (a.check || a.alert>.26) && dist(a,p)<9);
+    if (seen || wary || p.cover)
+      show($("stance"),"text",seen?"Seen":wary?"Noticed":"Hidden");
+  }
   if(cathedral.active)cathedral.ui();
   empire.ui();
   if(refuge.door()){

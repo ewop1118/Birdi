@@ -341,7 +341,7 @@ check("win",function(){
    for(let t=0;t<14;t++){elapsed+=1/30;player(1/30);bloodTick(1/30)}
    if(!victim)throw Error("grab");
    press();
-   for(let j=0;j<150&&victim&&(kill||progress<.59);j++){elapsed+=.033;player(.033);bloodTick(.033)}
+   for(let j=0;j<150&&victim&&(kill||progress<.59);j++){stick.x=-fight.side;elapsed+=.033;player(.033);bloodTick(.033);stick.x=0}
    release();
    }
    Object.assign(p,home);for(let i=0;i<6&&mode==="play";i++)tick(.033);
@@ -356,7 +356,7 @@ check("powers",function(){
    if(!b)throw Error("No option "+s+" in "+$("choices").children.map(x=>x.textContent))
    b.onclick()
   }
-  function power(n){let h=hunger;evolution.list();pick(n);test(mode==="play"&&hunger>h,n);console.log(n,hunger-h)}
+  function power(n){let h=hunger;evolution.configure();pick("1 ·");pick(n);pick("Back");ui();$("quick1").onclick();test(mode==="play"&&hunger>h,n);console.log(n,hunger-h)}
   function runTicks(n){for(let k=0;k<n;k++) tick(1/30);ui();camera();renderNight()}
   restart();blood=150;end("Home");test(evolution.bank().blood===150,"bank");evolution.bank().blood+=1000;
   // No amount of blood teaches anything, and nothing works before it's seen.
@@ -584,12 +584,12 @@ check("cathedral",function(){
    go(-3,10);step(85);assert.equal(cathedral.phase,1);
    go(3,0);step(85);assert.equal(cathedral.phase,2);
    predator.toggle();
-   go(0,17);evolution.list();pick("Pulse");step(55);assert.equal(cathedral.phase,3);
-   predator.toggle();go(-3,11);go(-3,-18);go(0,-20);predator.toggle();evolution.list();pick("Pulse");step(55);assert.equal(cathedral.phase,4);
+   go(0,17);evolution.quick(0);step(55);assert.equal(cathedral.phase,3);
+   predator.toggle();go(-3,11);go(-3,-18);go(0,-20);predator.toggle();evolution.quick(0);step(55);assert.equal(cathedral.phase,4);
    go(3.3,-8.6);predator.climb();step(92);assert.equal(cathedral.phase,5);
    if(endChoice==="Break"){
      evolution.bank().levels=[4,3,3];
-     p.yaw=angle(p,cathedral.loft);evolution.list();pick("Wings");step(80);
+     p.yaw=angle(p,cathedral.loft);evolution.quick(0);step(80);
      assert.ok(predator.high && dist(p,cathedral.loft)<.1);
    }else{
      predator.climb();step(22);
@@ -952,4 +952,83 @@ check("Street discovery",function(){
  const pick=()=>$("choices").children[0].onclick();
  pick();pick();pick();
  assert.equal(story.room,"echo");assert.equal(echoes.count,2);
+});
+
+check("Grip, contact and escape",function(){
+  saveData={ch:4};restart();
+  function begin(a,clean){
+    Object.assign(p,{x:0,z:32,dir:0,yaw:0});
+    Object.assign(a,{x:0,z:31.47,dir:0,alert:0,fear:0,safe:-1});
+    strike({a,clean,seen:false});
+    press();
+  }
+  function step(){
+    elapsed+=1/60;
+    player(1/60);
+    if(victim){
+      pose(victim,1/60);
+      const mouth=p.model.head.localToWorld(new T.Vector3(0,.056,-.138));
+      assert(mouth.distanceTo(bitePoint)<.0001);
+    }
+  }
+  begin(people[0],true);
+  assert(grip===3 && [1,2].includes(fight.remaining));
+  for(let j=0;j<40 && !fight.side;j++)step();
+  assert(fight.side && fight.lead>=.49);
+  const key=fight.side>0?"KeyA":"KeyD";
+  keys[key]=true;
+  for(let j=0;j<50 && fight.side;j++)step();
+  delete keys[key];
+  assert(fight.boost>0 && grip===3);
+  release();assert(people[0].spared && blood>0);
+  const prey=people[1],before=blood;
+  begin(prey,false);
+  for(let i=0;i<90 && grip===2;i++){stick.x=fight.side;step()}
+  assert(grip===1 && predator.loud);
+  stick.x=0;
+  for(let i=0;i<160 && victim;i++)step();
+  assert(!victim && !prey.cried && prey.fear>0 && !prey.spared && blood===before);
+  begin(people[3],false);
+  fight.seen=true;
+  for(let i=0;i<180 && victim;i++)step();
+  assert(people[3].cried && people[3].fear>0);
+  evolution.learn("Claws");begin(people[2],false);
+  assert.equal(grip,3);
+  for(let i=0;i<280 && victim;i++){stick.x=-fight.side;step()}
+  assert(people[2].dead && blood===before+42);
+});
+
+check("Quick slots and old hunt saves",function(){
+  saveData={ch:4,job:1,evolution:{blood:31,levels:[0,1,1]}};
+  launch(4,true);ui();
+  assert.equal(evolution.bank().blood,31);
+  assert.deepEqual(evolution.bank().quick,["Slip","Pulse"]);
+  evolution.learn("Bats");ui();
+  assert.equal(evolution.bank().quick[2],"Bats");
+  const h=hunger;
+  onkeydown({target:{},code:"Digit2"});
+  assert(evolution.pulse && mode==="play" && hunger===h+3);
+  hunger=99;$("quick3").onclick();assert.equal(hunger,99);assert.equal(notice,"Too hungry");
+  pause();$("loadout").onclick();
+  $("choices").children[0].onclick();
+  $("choices").children.find(b=>b.textContent.startsWith("Pulse")).onclick();
+  saveData=JSON.parse(localStorage.getItem(slot));
+  assert.deepEqual(saveData.evolution.quick,["Pulse","Slip","Bats"]);
+});
+
+check("Ambush cover",function(){
+  saveData={ch:4};restart();
+  Object.assign(p,hedges[0],{low:1,speed:0,crouch:true,lit:1});
+  p.cover=findCover();assert.equal(p.cover,"Bush");
+  const a=people[0];
+  for(const other of people.slice(1))other.safe=5;
+  Object.assign(a,{x:p.x,z:p.z+2,dir:0,look:0,phone:false,alert:0,fear:0,safe:-1});
+  p.yaw=PI;
+  assert(!sense(a).seen);
+  assert(choose()?.clean);
+  a.sawUntil=elapsed+2;assert(sense(a).seen);
+  a.sawUntil=0;a.z=p.z+1;assert(sense(a).seen);
+  const car=cars[0];
+  Object.assign(p,{x:car.x+1.32,z:car.z-1.6});
+  assert.equal(findCover(),car);
 });

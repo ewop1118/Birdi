@@ -321,6 +321,18 @@ const sound = {
     this.puff(560, 0.05, v * 0.35, t + 0.07, 1.2, side);
     this.tone(84, 41, 0.15, v * 0.5, 0, "sine", side);
   },
+  stalk(a,dt) {
+    if (!this.city) return;
+    const amount = a ? clamp(1-dist(p,a)/9)*clamp((p.low-.42)*2) : 0;
+    this.focus = (this.focus||0)+(amount-(this.focus||0))*(1-Math.exp(-dt*4));
+    this.city.gain.value=(.15-.11*p.low)*(1-.86*this.focus);
+    const t=this.ctx.currentTime;
+    if (!a || this.focus<.22 || t<this.nextBreath) return;
+    const pan=.8*sin(angle(p,a)-p.yaw), v=.09*this.focus;
+    this.puff(940,.36,v,t,.72,pan);
+    this.puff(590,.63,v*1.35,t+.43,.62,pan);
+    this.nextBreath=t+(a.fear>0?1.1:1.85)+Math.random()*.27;
+  },
   // Other people's footsteps, placed left or right of the view.
   passer(a, weight = 1) {
     const old = this.walkers.get(a) ?? a.model.phase,
