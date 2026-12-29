@@ -102,6 +102,7 @@ const sound = {
       this.nextBar = t + 0.3;
       this.nextTick = t + 1;
       this.nextFar = t + 9 + Math.random() * 10;
+      this.nextNight = t + 7 + Math.random() * 9;
     }
     const now = c.currentTime;
     if (silent || !place) return;
@@ -113,6 +114,49 @@ const sound = {
     if (place === "street" && now > this.nextFar) {
       this.nextFar = now + 24 + Math.random() * 28;
       Math.random() < 0.6 ? this.foghorn() : this.bell();
+    }
+    if (place === "street" && nightStreet() && now > this.nextNight) {
+      this.nextNight = now + 19 + Math.random() * 21;
+      if (!muted && Math.abs(this.nextFar - now) > 3) {
+        const pick = Math.floor(Math.random() * 4);
+        this.lastNight = pick === this.lastNight ? (pick + 1) % 4 : pick;
+        this.nightSound(this.lastNight);
+      }
+    }
+  },
+  // Distant, off to one side. All four go through the normal master gain.
+  nightSound(kind) {
+    const c = this.ctx, t = c.currentTime, pan = Math.random() < .5 ? -.65 : .65;
+    if (kind === 0) {
+      // Wind rising through a gap, then dying out.
+      const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = this.noise;
+      f.type = "bandpass";
+      f.frequency.setValueAtTime(360, t);
+      f.frequency.linearRampToValueAtTime(760, t + 1.4);
+      f.frequency.linearRampToValueAtTime(320, t + 3);
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(.054, t + 1.2);
+      g.gain.linearRampToValueAtTime(0, t + 3);
+      src.connect(f).connect(g).connect(this.out(pan));
+      src.start(t, 0, 3);
+    } else if (kind === 1) {
+      // Two barks from across the water.
+      for (const d of [0, .43]) {
+        this.puff(490, .24, .086, t + d, 2, pan);
+        this.tone(310 - d * 75, 135, .27, .018, d, "triangle", pan);
+        this.tone(580, 290, .18, .009, d, "triangle", pan);
+      }
+    } else if (kind === 2) {
+      for (const d of [0, .54, 1.13]) {
+        this.puff(320, .12, .076, t + d, 1, pan);
+        this.puff(970, .08, .019, t + d + .06, 1, pan);
+      }
+    } else {
+      // A hanging sign strains against its pin, then swings back.
+      this.tone(525, 810, .65, .009, 0, "triangle", pan);
+      this.tone(791, 487, .78, .007, .61, "triangle", pan);
+      this.puff(1400, .36, .022, t + .6, 5, pan);
     }
   },
   phrase(place) {

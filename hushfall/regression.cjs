@@ -718,7 +718,10 @@ check("Safe starts",function(){
  let last=null;
  const seen=new Set();
  for(let i=0;i<36;i++){
-   if(i%6===0)restart();else huntStart.choose();
+   town().night++;
+   restart();
+   assert.equal(p.dir,p.yaw);
+   assert(clear(p,{x:p.x+5*sin(p.dir),z:p.z-5*cos(p.dir)},.51));
    assert(!blocked(p.x,p.z,.55)&&!cityWatch.exposedStart(p));
    assert(people.every(a=>dist(a,p)>=8&&!sense(a).seen));
    if(last)assert(dist(last,p)>=7);
@@ -726,6 +729,78 @@ check("Safe starts",function(){
    last={x:p.x,z:p.z};
  }
  assert(seen.size>=2);
+ const start={x:p.x,z:p.z};
+ p.z+=-cos(p.dir);p.x+=sin(p.dir);
+ const moved={x:p.x,z:p.z};
+ huntStart.checkpoint(true);
+ saveData=JSON.parse(localStorage.getItem(slot));
+ launch(4,true);
+ assert(dist(moved,p)<.001);
+ restart();
+ assert(dist(start,p)<.001);
+ saveData={ch:4,memories:6};restart();
+ const all=huntStart.candidates();
+ assert(all.length>=8);
+ assert.equal(all.length,NIGHT.starts.length,JSON.stringify(all));
+ for(const o of all){
+   assert(route(o,home).length, o.label);
+   assert(!roadway(o.x,o.z) && !cityWatch.exposedStart(o));
+ }
+});
+
+check("Hunt checkpoint",function(){
+ saveData={ch:4,watch:{heat:90,leads:[],status:"active"}};
+ $("play").onclick();
+ assert(NIGHT.starts.some(([x,z])=>x===p.x && z===p.z));
+ function reload(){
+   const {x,z,yaw,dir,jump}=p;
+   pause();
+   saveData=JSON.parse(localStorage.getItem(slot));
+   launch(4,true);
+   assert.deepEqual([p.x,p.z,p.yaw,p.dir,p.jump],[x,z,yaw,dir,jump]);
+ }
+ // Walkers restart their routes, even if I stopped where one starts.
+ Object.assign(p,{x:people[0].x,z:people[0].z,yaw:1.09});
+ reload();
+ assert(people.every(a=>dist(a,p)>=8));
+ evolution.learn("Jaguar");
+ const r=huntPerches.find(o=>o.side && !blocked(o.x+o.side*1.3,o.z));
+ const foot={x:r.x+r.side*1.3,z:r.z};
+ Object.assign(p,foot);predator.climb();
+ for(let i=0;i<40;i++)predator.traverse(1/30);
+ assert(predator.high);
+ reload();
+ assert(predator.high);
+ predator.climb();
+ for(let i=0;i<20;i++)predator.traverse(1/30);
+ assert(!predator.high && dist(p,foot)<.001);
+ end("Sunrise");
+ assert(!JSON.parse(localStorage.getItem(slot)).huntStart.position);
+});
+
+check("Night lighting",function(){
+ const lamp=lamps.find(l=>l.x<0 && l.y===19), under={x:4,z:-16};
+ const full=lightField.at(under);
+ launch(4);renderNight();
+ assert.equal(moonlight.value.x,NIGHT.darkness);
+ assert(Math.abs(S.fog+moonlight.value.y-1/NIGHT.fogDistance)<1e-6);
+ assert(lightField.at(under)<full);
+ let last=lamp.glow.material.opacity,low=last;
+ for(let t=.25;t<20;t+=.25){
+   lightField.night(true,t);
+   const level=lamp.glow.material.opacity;
+   assert(level>=.5 && Math.abs(last-level)<.1);
+   low=Math.min(low,level);last=level;
+ }
+ assert(low<.6);
+ lightField.dim(lamp,0);lightField.night(true,21);
+ assert.equal(lamp.glow.material.opacity,0);
+ lightField.dim(lamp,1);
+ nextJob=0;launch(1);room("town");renderNight();
+ assert.equal(moonlight.value.length(),0);
+ assert.equal(lamp.glow.material.opacity,1);
+ assert(Math.abs(lightField.at(under)-full)<.00001);
+ assert(!saveData.huntStart);
 });
 
 check("East quay",function(){

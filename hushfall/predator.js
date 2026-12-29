@@ -217,7 +217,25 @@ const predator = (() => {
   reset();
   document.getElementById("form").onclick = toggle;
   document.getElementById("climb").onclick = climb;
-  return {glide,get flying(){return !!motion?.fly},reset,toggle,climb,traverse,travel,animate,path,launch,impact,freeze,ui,
+  // Resume the perch with its original descent point, or a snake in a narrow gap.
+  function position(){
+    return {snake,perch:roof===wallHold?"wall":huntPerches.indexOf(roof),foot:roof && {...foot}};
+  }
+  function restorePosition(o){
+    if(![o.x,o.z,o.dir,o.yaw].every(Number.isFinite) || !eastQuay.accessible(o))return false;
+    const r=o.perch==="wall"?wallHold:huntPerches[o.perch];
+    if(r){
+      if(!o.foot || ![o.foot.x,o.foot.z].every(Number.isFinite) || blocked(o.foot.x,o.foot.z))return false;
+      if(r===wallHold)Object.assign(r,{x:o.x,z:o.z});
+      if(Math.abs(o.x-r.x)>r.w+.001 || Math.abs(o.z-r.z)>r.d+.001)return false;
+      roof=r;
+      Object.assign(foot,o.foot);
+      p.jump=r.h;
+    }else if(blocked(o.x,o.z,o.snake ? .13 : .32))return false;
+    snake=!!o.snake;
+    return true;
+  }
+  return {position,restorePosition,glide,get flying(){return !!motion?.fly},reset,toggle,climb,traverse,travel,animate,path,launch,impact,freeze,ui,
     get snake(){return snake}, get high(){return !!roof}, get moving(){return !!motion},
     get height(){return roof ? p.jump : leap?.height ? p.jump : 0},
     get coiled(){return coil===1}, get loud(){return elapsed<noiseUntil},

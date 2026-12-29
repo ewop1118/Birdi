@@ -459,7 +459,7 @@ const daily = (() => {
       }
     }
     for (const o of failing) {
-      const t = roomTime - o.at, k = t > 1.1 ? 0 : sin(t * 57) * sin(t * 23) > 0 ? 0.75 : 0.08;
+      const t = roomTime - o.at, k = 1 - Math.round(clamp(t / 1.6) * 12) / 12;
       if (k !== o.k) lightField.dim(o.lamp, (o.k = k));
     }
   }
