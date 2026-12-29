@@ -170,11 +170,31 @@ check("first hunger",function(){
   function pick(j=0){$("choices").children[j].onclick()}
   pick();pick();
   for(let i=0;i<4;i++){
+   if(choice===2){
+     markerUI();
+     const animal=current, start={x:animal.x,z:animal.z};
+     Object.assign(p,{x:start.x,z:start.z+2,yaw:0});
+     keys.KeyW=true;
+     for(let t=0;t<10;t++)storyStep(1/30);
+     keys.KeyW=false;
+     markerUI();assert.equal(current,undefined);
+     for(let t=0;t<24;t++)storyStep(1/30);
+     assert.ok(dist(animal,start)>.7,animal.label+" escape");
+     if(i===2)assert.ok(story.warned);
+     for(let t=0;t<100;t++)storyStep(1/30);
+   }
    storyFrame(0);storyAct();storyFrame(0);storyAct();
-   for(let k=0;k<2400;k++){
-    storyStep(1/30);
-    if(k%8===0)markerUI();
+   assert.equal(walkTo,null);
+   for(let k=0;k<3600;k++){
+    markerUI();
     if(current?.action==="Hold Feed")break;
+    keys.KeyW=false;
+    if(current?.action==="Pounce")storyAct();
+    else if(current?.action==="Stalk"){
+      const v=route(p,current).find(v=>dist(v,p)>.15)||current;
+      p.yaw=angle(p,v);keys.KeyW=true;
+    }
+    storyStep(1/30);
    }
    storyFrame(0);
    if(current?.action!=="Hold Feed")throw Error("stuck");
@@ -184,6 +204,14 @@ check("first hunger",function(){
    if(story.prey===i)throw Error("hide failed");
   }
   storyFrame(0);storyAct();for(let k=0;k<1600&&!storyLocked();k++)storyStep(1/30);
+  pick();
+  for(let k=0;k<900&&!storyLocked();k++){
+    markerUI();keys.KeyW=false;
+    if(current.action==="Stay close"){p.yaw=angle(p,current);keys.KeyW=dist(p,current)>.6}
+    else storyAct();
+    storyStep(1/30);
+  }
+  assert.equal(story.escort,3);assert.ok(storyLocked());
   pick(choice);assert.equal(saveData.firstHuman,["resisted","spared","killed"][choice]);}
 });
 

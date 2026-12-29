@@ -10,9 +10,9 @@ The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m ht
 
 ## First Hunger
 
-Choose First Hunger from Chapters or tap Rise after the bite. Eat the sandwich, listen for Nell’s heartbeat and stay out of direct light. Lamplight raises hunger, which affects the next hunt. Tap Crouch, then Approach to stalk automatically, or steer with the stick or WASD. Pounce within 3.5 m with a clear path. Hold Feed (Space or E) until full. Carry the remains to the marked drain and tap Hide. If startled, wait for the animal to return.
+Choose First Hunger from Chapters or tap Rise after the bite. Eat the sandwich, listen for Nell’s heartbeat and stay out of direct light. Lamplight raises hunger, which affects the next hunt. Tap Crouch and steer with the stick or WASD. Tapping the animal cannot walk you into range. Freeze when ears go up. Approach pigeons from behind, avoid startling the stray near Nell, and wait for the wind to turn before striking the deer. Pounce within 3.5 m with a clear path. Hold Feed (Space or E) until full. Carry the remains to the marked drain and tap Hide. Follow fleeing animals to their new positions. In Yew Park, watch the wind cue even when the deer is grazing. The rat retreats to its drain hole. Reduced blood also limits animal strike and feeding sprays.
 
-The rat, pigeon, stray and deer in Yew Park relieve 24, 14, 8 and 3 hunger. Decide whether to let Nell go, feed without killing her or drain her. Her fate carries into the town and changes starting hunger. The interlude uses save ID 3.5 so existing Chapter IV saves still go straight to The Hunt. first-hunger.js holds the chapter, animal rigs and park.
+The rat, pigeon, stray and deer in Yew Park relieve 24, 14, 8 and 3 hunger. Walk Nell home, stopping together at two lights to press Resist. At her door decide whether to let Nell go, feed without killing her or drain her. Her fate carries into the town and changes starting hunger. The interlude uses save ID 3.5 so existing Chapter IV saves still go straight to The Hunt. first-hunger.js holds the chapter, animal rigs and park.
 
 ## Chapter IV
 
