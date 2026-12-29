@@ -207,6 +207,24 @@ function serveTalk(i, done) {
       persist();
       panel(locals[k].name, giftWords[gift], [["Continue", () => tipped(i, done)]]);
     }]);
+  if(replies.length<4 && !noted("route"+k)){
+    const routesHome=[
+      "I cut past the crossing. The library door sticks if I’m late.",
+      "I keep the printworks on my left. Dad showed me that walk.",
+      "The park wall keeps the wind off my bad ear.",
+      "I follow the sound of the church clock. Never needed a watch.",
+      "Back to the depot. They keep a light on over the ramp.",
+      "Straight to the hall. Choir practice runs until they throw us out.",
+      "We take the lit road. — We take the long road. — Same thing.",
+      "Number nine bus. I get the front seat if I’m quick.",
+      "I’m looking for someone. I’ll go round the square once more.",
+      "I wait until the last light goes out. Then I follow whoever’s left."
+    ];
+    replies.push(["Which way home?",()=>{
+      note("route"+k);story.close[k]=(story.close[k]??1)+1;
+      panel(locals[k].name,routesHome[k],[["Take care",()=>tipped(i,done)]]);
+    }]);
+  }
   panel(locals[k].name, line, replies);
 }
 // A tip says what they thought of the service, and of you.
@@ -223,7 +241,7 @@ function tipped(i, done) {
     note("fare");
     say("No banknote. An old brass token, worn smooth. A carriage fare. 1849.", 6);
     persist();
-  } else if (tip > 0 && n1(k) > 0) say(byes[k][(story.day || 1) % byes[k].length] + "  (+" + wallet.money(tip) + ")", 4);
+  } else if (tip > 0 && n1(k) > 0) say(byes[k][(story.ch===4.5 ? humanity.record().guests[k].visits : story.day || 1) % byes[k].length] + "  (+" + wallet.money(tip) + ")", 4);
 }
 const n1 = (k) => (visitsOf(k) > 1 || k > 3 ? 1 : 0);
 const byes = {
@@ -281,9 +299,9 @@ const chatter = {
 };
 let gossip = null, gossipWait = 4;
 function chatterStep(dt) {
-  if (story.room !== "bar" || streetJob() || !onDays() || storyLocked()) return;
+  if (story.room !== "bar" || streetJob() || (!onDays() && story.ch!==4.5) || storyLocked()) return;
   if ((gossipWait -= dt) > 0) return;
-  const list = chatter[story.day], seat = (k) => storyActors.find((a) => a.who === k && a.model.root.visible);
+  const list = story.ch===4.5 ? shiftTalk.chatter() : chatter[story.day], seat = (k) => storyActors.find((a) => a.who === k && a.model.root.visible);
   if (!gossip) {
     const n = (story.gossip = story.gossip ?? 0);
     if (n >= list.length) return;
