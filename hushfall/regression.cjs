@@ -496,3 +496,22 @@ check("Rook warning and concealment",function(){
   advance(34);assert.equal(suspicion,6);
   p.z=16;advance(64);assert.equal(cityWatch.warning,"");
 });
+
+check("Shadow and lamplight",function(){
+  launch(4);
+  const at=(x,z,low=0)=>lightAt({x,z,low});
+  // Under a lamp, halfway between two, and behind the parked car at (-2.7, 5).
+  assert(at(4,11)>.8);assert(at(0,1)<lightField.exposed);
+  const lamp=lamps.findIndex(l=>l.x<0&&l.y===-5);
+  assert(at(-3,-5)>.8);
+  // A crate shades a crouched body but not a standing one.
+  assert(at(3.4,3.0,1)<at(3.4,3.0,0)+.01);
+  const a=people[0];
+  function range(lit){
+   Object.assign(p,{lit,low:0,speed:0,wet:false});
+   for(let d=1;d<20;d+=.1){Object.assign(a,{x:0,z:0,dir:PI,look:0,phone:false});Object.assign(p,{x:0,z:d});if(!sense(a).seen)return d}
+  }
+  assert(range(1)>range(0)*2,"light must matter");
+  const x=lamps[lamp].x;lamps[lamp].set(9000,9000);
+  assert(at(-3,-5)<.5);lamps[lamp].set(x,-5);assert(at(-3,-5)>.8);
+});

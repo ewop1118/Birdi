@@ -440,7 +440,7 @@ function ui() {
           ? "Creeping"
           : p.speed > 4
             ? "Running"
-            : p.lit > 0.38
+            : p.lit > lightField.exposed
               ? "In light"
               : "Shadow");
   if (full && elapsed >= repath) {
@@ -567,6 +567,7 @@ function frame(now) {
     }
     camera();
     ui();
+    veilUI();
     homeMarker();
     afterHours.tick();
     renderNight();

@@ -183,7 +183,10 @@ function furnishCity() {
     addHide("heap", x, z);
   }
   // Shops: awnings, fire escapes, and light on the pavement.
-  for (const [x, z, s, w, c] of [[6, 5.2, -1, 3.2, 0x7c2f33], [-7, -13.2, 1, 3.6, 0x2f5a5b], [16, 1.7 + 12.4, 1, 3.2, 0x355a3c], [29, -20.4, -1, 3.2, 0x7a4a26], [41, 12.8, 1, 3.6, 0x2f4a6b], [55, -5.4, -1, 3.2, 0x6a2f4d]]) awning(x, z, s, w, c);
+  for (const [x, z, s, w, c] of [[6, 5.2, -1, 3.2, 0x7c2f33], [-7, -13.2, 1, 3.6, 0x2f5a5b], [16, 1.7 + 12.4, 1, 3.2, 0x355a3c], [29, -20.4, -1, 3.2, 0x7a4a26], [41, 12.8, 1, 3.6, 0x2f4a6b], [55, -5.4, -1, 3.2, 0x6a2f4d]]) {
+    awning(x, z, s, w, c);
+    shopLights.push({ x: x + s * 0.16, z, normal: [s, 0], half: w / 2, reach: 6, power: 0.55, color: 0xffc27a });
+  }
   for (const [x, z, s, h] of [[-7, 6, 1, 15], [6, -8.6, -1, 13], [16, -6, 1, 13], [29, 15, -1, 11], [41, -14.6, 1, 11], [55, 17.6, -1, 15], [-7, -17.4, 1, 14]]) fireEscape(x, z, s, h);
   // Hydrants, bins, mailbox, phone box, bus stop, newsstand, planters.
   for (const [x, z] of [[-4.5, -6.6], [-4.5, 13], [26.6, 17.4], [43.5, -17.4], [17.5, -21.6]]) {

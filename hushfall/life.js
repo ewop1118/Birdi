@@ -383,6 +383,8 @@ const neon = [
   glow.position.set(x + s * 0.8, y, z);
   glow.scale.set(4.4, tall ? 6.4 : 3.6, 1);
   lifeGroup.add(m, glow);
+  // The sign's colour falls on the pavement under it.
+  shopLights.push({ x: x + s * 0.4, z, y: 3, normal: [s, 0], half: 1.3, reach: 5.5, power: 0.46, color: parseInt(color.slice(1), 16) });
   return { m, glow, x, z, n };
 });
 const winks = beacons.map(([x, y, z], n) => {

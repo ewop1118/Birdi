@@ -142,7 +142,7 @@ const predator = (() => {
     const rig = p.model;
     if (snake) {
       const old = coil;
-      coil = p.speed<.06 && (cathedral.active ? cathedral.shadow() : p.lit<.34) ? clamp(coil+dt*1.25) : 0;
+      coil = p.speed<.06 && (cathedral.active ? cathedral.shadow() : p.lit<lightField.exposed) ? clamp(coil+dt*1.25) : 0;
       if (old<1 && coil===1) sound.tone(480,310,.18,.045);
       rig.spine.rotation.z = .14*sin(elapsed*5)+coil*.32;
       rig.spine.rotation.y += .55*coil + (blocked(p.x,p.z,.57) ? .65 : 0);
@@ -206,7 +206,7 @@ const predator = (() => {
     hide(up,snake || (!roof && !closest()));
     show(up,"text",roof ? "Down" : "Climb");
     if (free() && (snake || roof))
-      show($("stance"),"text",roof?"Perched":coil===1?"Coiled":(cathedral.active ? !cathedral.shadow() : p.lit>=.34)?"Exposed":"Silent");
+      show($("stance"),"text",roof?"Perched":coil===1?"Coiled":(cathedral.active ? !cathedral.shadow() : p.lit>=lightField.exposed)?"Exposed":"Silent");
     if (ready && (roof || snake)) show($("action"),"text",roof?"Drop strike":"Strike");
   }
   reset();

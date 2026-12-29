@@ -283,6 +283,28 @@ small {
   color: white;
   font-size: 10px;
 }
+#veil {
+  position: absolute;
+  left: calc(var(--edge) + 3vw);
+  width: var(--size);
+  bottom: calc(max(7vh, env(safe-area-inset-bottom)) + var(--size) + 13px);
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+#veil s {
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  background: #a9cbd8;
+  outline: 1px solid #060d14;
+  transition: background 0.4s;
+}
+#veil.lit s {
+  background: #ffcf86;
+  box-shadow: 0 0 7px #ffb45a;
+}
 #drink {
   bottom: 16%;
   width: clamp(194px, 34vw, 400px);
