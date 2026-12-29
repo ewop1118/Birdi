@@ -1421,3 +1421,60 @@ check("Chore markers and touch",function(){
   assert.equal(story.chorePay,3);
   assert(story.choreBook.learned.crates);
 });
+
+check("Pet shop and suppers",function(){
+  for(const [pet,right,wrong] of [["cat","catfood","dogfood"],["dog","dogfood","catfood"]]){
+    launch(1);dismissAll();
+    Object.assign(story,{pet,name:"Biscuit",goods:{},fed:false});
+    const press=text=>{
+      const find=el=>el.children?.flatMap?.(c=>[c,...find(c)])||[];
+      const b=find($("lookList")).find(b=>"onclick" in b&&(String(b.textContent).startsWith(text)||b.children?.some(c=>c.textContent===text)));
+      assert(b,"button "+text);b.onclick();
+    };
+    // Nothing in the cupboard: the shop is offered from the far end of town.
+    room("town");Object.assign(p,{x:50,z:-10});
+    assert(daily.townGoals()[0].some(o=>o.label==="Pet shop"),"pointed to the shop");
+    assert(atlas.marks().some(m=>m.name==="Pet shop"&&m.kind==="paw"),"on the map from the start");
+    const o=storefronts.pets;
+    assert(!blocked(o.door.x,o.door.z,.33),"door is clear");
+    assert(route({x:0,z:0},o.door).length,"door can be walked to");
+    Object.assign(p,o.door);markerUI();assert.equal(current.label,"Pet shop");assert.equal(current.action,"Enter");
+    current=daily.townGoals()[0].find(g=>g.label==="Pet shop");Object.assign(p,o.door);current.act();
+    assert.equal(story.room,"shop");assert.equal(story.shop,"pets");
+    storyFrame(.05);
+    const [goals]=shopGoals();
+    assert(goals.some(g=>g.label==="Hettie")&&goals.some(g=>g.action==="Leave"));
+    goals[0].act();
+    assert.deepEqual(trying.section[1].map(x=>goods[x.id].name),["Cat food","Dog food"]);
+    const cash=wallet.cash;
+    press(goods[wrong].name);press("Buy");
+    assert.equal(wallet.cash,cash,"warned before paying");assert(!wallet.count(wrong));
+    press("Put it back");assert.equal(trying.pick,null);
+    press(goods[wrong].name);press("Buy");press("Buy it anyway");
+    assert.equal(wallet.cash,cash-5);assert.equal(wallet.petFood(),null,"wrong food feeds nobody");
+    press(goods[right].name);press("Buy");
+    assert.equal(wallet.cash,cash-10);assert.equal(wallet.petFood(),right);
+    closeCreator();shopGoals()[0].at(-1).act();
+    assert.equal(story.room,"town");assert(dist(p,o.door)<.1);
+    // Home, and into the bowl.
+    room("flat");
+    const bowl=()=>daily.flatGoals()[0].find(g=>g.label==="Bowl");
+    bowl().act();
+    assert(story.fed);assert(!wallet.count(right));assert.equal(wallet.count(wrong),1);
+    for(let i=0;i<120;i++)storyFrame(1/30);
+    story.fed=false;
+    assert.equal(bowl().action,"Wrong food");bowl().act();assert(!story.fed);
+    // An old save with a tin of pilchards in it.
+    story.goods={kibble:1};saveData=JSON.parse(JSON.stringify(story));launch(1,true);
+    bowl().act();assert(story.fed&&!wallet.count("kibble"));
+    saveData=JSON.parse(JSON.stringify({...story,room:"shop",shop:"pets",position:null}));
+    launch(1,true);assert.equal(story.room,"shop");storyFrame(.05);
+  }
+  // The first hunger feeds from the same bag.
+  launch(3.5);dismissAll();
+  Object.assign(story,{pet:"dog",name:"Pip",room:"flat",phase:"wake",fed:false,goods:{dogfood:1}});
+  firstHunger.adopt();setupRoom();
+  objectives()[0].find(o=>o.label==="Bowl").act();
+  assert(story.fed&&!wallet.count("dogfood"),"fed on a hungry night");
+  function dismissAll(){for(let k=0;k<9&&storyLocked();k++)$("choices").children[0].onclick()}
+});

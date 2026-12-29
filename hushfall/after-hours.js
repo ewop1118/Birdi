@@ -22,7 +22,7 @@ const afterHours=(()=>{
     prop(windowPair,"block",.08,.16,s*.54,.16,.75,.48,0x251e29);
     arms.push(prop(windowPair,"limb",.13,.48,s*.29,.11,.63,.11,0x231b22));
   }
-  const musician={x:-6.47,z:10.95,speed:0,dir:PI/2,model:person(0,false,{...defaultLook,hair:32,skin:3,cloth:6,outfit:8})};
+  const musician={x:5.52,z:17.3,speed:0,dir:-PI/2,model:person(0,false,{...defaultLook,hair:32,skin:3,cloth:6,outfit:8})};
   const rig=musician.model;
   extraGroups.push(rig.root);
   prop(rig.spine,"ball",-.09,.28,-.24,.31,.36,.14,0xab623b);

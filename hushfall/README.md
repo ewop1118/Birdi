@@ -12,9 +12,11 @@ The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m ht
 
 The story starts on a Tuesday, not with a bite. Each day has a flat to wake up in, an evening on the streets, a shift, a walk home and a bed. The rent is £70 and Mrs. Okafor collects on Saturday. Shifts pay £58 to £66 plus tips, and mistakes at the bench cost you tips. Ten customers come and go on their own days, remember what you said and carry their stories on. Things go wrong a little at a time until Sunday night. Restart day in the pause menu begins the current day again.
 
-Five shops open off the pavement: The Late Shop, Second Skin, Crown & Coil, Quill’s Pawn & Loan and Vesper & Daughters. Walk in, browse a rail, try things on, then buy or put them back. What you buy stays in the wardrobe for good, including after the bite. Everything the creator offered before is still free.
+Six shops open off the pavement: the Pet shop, The Late Shop, Second Skin, Crown & Coil, Quill’s Pawn & Loan and Vesper & Daughters. Walk in, browse a rail, try things on, then buy or put them back. What you buy stays in the wardrobe for good, including after the bite. Everything the creator offered before is still free.
 
-The corner map follows you. Tap it, or press N, for the whole quay. It is drawn from the walls you walk into, marks shops once you have passed their windows, and only shows people you can see. B opens your bag.
+The Pet shop is on Friday Street, two doors from home, under a lit sign with a paw at each end. Hettie sells Cat food and Dog food at £5 a sack. Each fills the bowl of that animal only, and she warns you before taking money for the wrong one. Tinned pilchards from an older save still feed either. While the bowl at home is empty and there is nothing to put in it, the shop stays marked wherever you are.
+
+The corner map follows you. Tap it, or press N, for the whole quay. It is drawn from the walls you walk into, marks shops once you have passed their windows (the Pet shop is marked from the start), and only shows people you can see. B opens your bag.
 
 ## Working a shift
 

@@ -400,6 +400,8 @@ function namePet(kind) {
   input.setAttribute("aria-label", "Pet name");
   $("extra").append(input);
 }
+// Beside the bowl, out of the way of whoever is pouring.
+const bowlSide = { x: 1.94, z: -0.56 };
 function petTick(dt) {
   if (story.ch === 3) return;
   if (story.ch === 3.5) return firstHunger.petStep(dt);
@@ -408,7 +410,7 @@ function petTick(dt) {
   let bowl = effect === "food" && roomTime < effectTime;
   const side = p.x > 3 ? -1 : 1;
   let goal = bowl
-    ? { x: 2.6, z: -0.1 }
+    ? bowlSide
     : { x: p.x + 0.79 * side, z: p.z + 0.11 };
   let d = dist(v, goal),
     f = angle(v, goal);
@@ -420,7 +422,7 @@ function petTick(dt) {
     v.x += sin(f) * step;
     v.z -= cos(f) * step;
   }
-  pet.root.rotation.y = step > 0.001 ? -f : -angle(v, p);
+  pet.root.rotation.y = step > 0.001 ? -f : -angle(v, bowl ? { x: 2.63, z: -0.56 } : p);
   pet.tail.rotation.z = sin(roomTime * 10) * 0.67;
   if (story.ch === 2 && story.phase !== "wake" && roomTime > 1.4 && !bowl && effect !== "pet") {
     pet.root.rotation.y = 0;
@@ -629,7 +631,7 @@ function markerUI() {
   // The wardrobe only takes the button when nothing in the story is in reach.
   const near = (a, b) => dist(p, a) - dist(p, b),
     main = list.filter((o) => !o.extra).sort(near)[0],
-    aside = list.find((o) => o.extra && dist(p, o) <= o.r);
+    aside = list.filter((o) => o.extra && dist(p, o) <= o.r).sort(near)[0];
   current = aside && !(main && dist(p, main) <= main.r) ? aside : main;
   const btn = $("action");
   hide(btn, bench ? !bench.again : !current && !cab);
@@ -803,6 +805,7 @@ function storyFrame(dt) {
       p.model.spine.rotation.x = -0.96;
       p.model.arms[1][0].rotation.x = 0.92 + 0.13 * sin(roomTime * 12);
     }
+    if (story.room === "flat" && effect === "food" && pouring) supperPose();
     if (bench) benchCamera();
     else {
     cam.fov = 51;

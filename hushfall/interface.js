@@ -66,3 +66,14 @@ const typefaces = (() => {
   )).then(() => { loaded = true; });
   return { story, ui, ready, get loaded() { return loaded; } };
 })();
+// Four toes and a pad. The shop sign and the maps share it.
+function paw(g, x, y, s) {
+  g.beginPath();
+  g.ellipse(x, y + s * 0.36, s * 0.56, s * 0.46, 0, 0, 7);
+  g.fill();
+  for (const [u, v, turn] of [[-0.72, -0.12, -0.5], [-0.27, -0.6, -0.15], [0.27, -0.6, 0.15], [0.72, -0.12, 0.5]]) {
+    g.beginPath();
+    g.ellipse(x + u * s, y + v * s, s * 0.2, s * 0.29, turn, 0, 7);
+    g.fill();
+  }
+}

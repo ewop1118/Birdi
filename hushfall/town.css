@@ -258,3 +258,27 @@ body.memory > main canvas,
 body.memory > canvas {
   filter: sepia(0.07) saturate(1.14) contrast(1.06) brightness(calc(0.96 + 0.5 * var(--forget, 0) - 0.36 * var(--gloom, 0))) blur(calc(3px * var(--forget, 0)));
 }
+
+/* The pet shop’s shelf: a picture of who it is for, and a warning if it isn’t. */
+.stock .foodicon {
+  position: static;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid #ffffff44;
+  image-rendering: auto;
+}
+#lookList .till.wrong {
+  flex-wrap: wrap;
+}
+#lookList .till.wrong p {
+  flex: 1 1 190px;
+  padding-left: 11px;
+  border-left: 3px solid #d8604a;
+  color: #ffd9c4;
+}
+#looks .till .anyway {
+  background: #2b2326;
+  border-color: #d8604a;
+  color: #ffcdb8;
+}

@@ -17,7 +17,7 @@ const places = [
   ...benches.map((b) => ({ do: "sit", ...b, stay: [20, 22], pull: 0.8, late: 0.4 })),
   { do: "wait", x: 52.75, z: 1.7, dir: -PI / 2, stay: [14, 22], pull: 0.9, late: 1 },
   { do: "wait", x: 52.7, z: 2.9, dir: -PI / 2, stay: [12, 20], pull: 0.7, late: 0.8 },
-  { do: "listen", x: -5.1, z: 11.7, dir: -PI / 2 - 0.4, stay: [9, 12], pull: 0.8, late: 0.5 },
+  { do: "listen", x: 4.35, z: 16.5, dir: PI / 2 + 0.6, stay: [9, 12], pull: 0.8, late: 0.5 },
   { do: "eat", x: 53.45, z: 11.4, dir: PI / 2, stay: [9, 12], pull: 0.9, late: 0.7 },
   { do: "read", x: 4.2, z: -5.6, dir: PI / 2, stay: [7, 9], pull: 0.6, late: 0.2 },
   { do: "phone", x: 27.6, z: -6.0, dir: -PI / 2, stay: [8, 14], pull: 0.4, late: 0.6 },

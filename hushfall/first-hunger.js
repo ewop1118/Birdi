@@ -230,12 +230,8 @@ const firstHunger = (() => {
       if (list.filter((e) => !e.extra).length === 1) task = words;
       return true;
     };
-    if (!story.fed && wallet.count("kibble")) list.push(spot("Bowl", "Fill bowl", 2.47, 0.04, 0.74, () => {
-      wallet.give("kibble", -1);
-      story.fed = true;
-      effect = "food";
-      effectTime = roomTime + 3.2;
-      sound.tone(570, 245, 0.23, 0.14);
+    if (!story.fed && wallet.petFood()) list.push(spot("Bowl", "Fill bowl", 2.47, 0.04, 0.74, () => {
+      if (!fillBowl()) return;
       say(["", name + " waits until I’ve moved to the far wall. Then eats, watching.", name + " eats with one ear turned to me.", name + " eats while I’m in the room. That’s something.", name + " won’t eat until I leave."][n], 5);
       persist();
     }, true));
@@ -331,7 +327,7 @@ const firstHunger = (() => {
     const v = pet.root.position, n = hn(), late = story.phase === "late";
     const eating = effect === "food" && roomTime < effectTime + 2;
     // Under the bed, in the kitchen, or at arm's length.
-    const goal = eating ? { x: 2.55, z: -0.1 }
+    const goal = eating ? bowlSide
       : n === 1 || (n === 4 && !late) ? { x: -3.1, z: -0.95 }
       : n === 2 ? { x: p.x > 1 ? -1.9 : 3.2, z: -0.6 }
       : { x: clamp(p.x - 1.9 * (p.x > -1 ? 1 : -1), -4, 4), z: Math.max(-0.9, p.z - 0.3) };
@@ -340,7 +336,7 @@ const firstHunger = (() => {
       v.x += sin(f) * step;
       v.z -= cos(f) * step;
     }
-    pet.root.rotation.y = step > 0.001 ? -f : -angle(v, p);
+    pet.root.rotation.y = step > 0.001 ? -f : -angle(v, eating ? { x: 2.63, z: -0.56 } : p);
     pet.tail.rotation.z = 0.15 + 0.08 * sin(roomTime * 2);
     pet.legs.forEach((m, i) => (m.rotation.x = step > 0.001 ? sin(roomTime * 14 + (i % 3 ? PI : 0)) * 0.49 : 0));
     pet.head.rotation.x = eating && d < 0.4 ? -0.95 + 0.08 * sin(roomTime * 12) : 0.12;
