@@ -205,14 +205,14 @@ const firstHunger = (() => {
     if (!rigs.length) build();
     if (story.phase === "wake" && !done("up")) {
       note_("up");
-      say(["", "", "Eleven hours. I didn’t dream. I don’t think I breathed.", "I can hear the kettle upstairs. I can hear the hand on the kettle.", story.name + " is under the bed again. So that’s how it is today."][hn()], 7);
+      say(["", "", "Eleven hours. I didn’t dream. I don’t think I breathed.", "I can hear the kettle upstairs. I can hear the hand on the kettle.", story.petLost?"The collar hasn’t moved. Why did I hear the bell?":story.name + " is under the bed again. So that’s how it is today."][hn()], 7);
     } else if (story.phase === "late" && !done("in")) {
       note_("in");
-      say(["", story.name + " runs to the door, stops halfway, and backs up under the bed.", story.name + " stays in the kitchen doorway, tail low, looking at my mouth.", story.name + " smells the wood on me and comes one step closer than yesterday.", ""][hn()], 7);
+      say(story.petLost?"I still turn the key slowly so I won’t wake "+story.name+".":["", story.name + " runs to the door, stops halfway, and backs up under the bed.", story.name + " stays in the kitchen doorway, tail low, looking at my mouth.", story.name + " smells the wood on me and comes one step closer than yesterday.", ""][hn()], 7);
     }
   }
   function nextNight() {
-    if (!story.fed) story.bond = Math.max(0, story.bond - 1);
+    if (!story.petLost && !story.fed) story.bond = Math.max(0, story.bond - 1);
     story.hungerNight++;
     Object.assign(story, { ache: nights[hn()].ache, phase: "wake", done: {}, fed: false, petted: false, carrying: false, position: null, from: null, room: "flat" });
     setupRoom();
@@ -230,7 +230,7 @@ const firstHunger = (() => {
       if (list.filter((e) => !e.extra).length === 1) task = words;
       return true;
     };
-    if (!story.fed && wallet.petFood()) list.push(spot("Bowl", "Fill bowl", 2.47, 0.04, 0.74, () => {
+    if (!story.petLost && !story.fed && wallet.petFood()) list.push(spot("Bowl", "Fill bowl", 2.47, 0.04, 0.74, () => {
       if (!fillBowl()) return;
       say(["", name + " waits until I’ve moved to the far wall. Then eats, watching.", name + " eats with one ear turned to me.", name + " eats while I’m in the room. That’s something.", name + " won’t eat until I leave."][n], 5);
       persist();
@@ -238,7 +238,12 @@ const firstHunger = (() => {
     if (story.phase === "late") {
       if (n === 1) add("curtains", "Morning’s coming. Shut the curtains", spot("Curtains", "Draw", 0.35, -2.4, 2.2, sunrise, false, -3.3));
       if (n === 2) add("watcher", "Something moved outside the window", spot("Window", "Look", 0.35, -2.4, 2.2, watcher, false, -3.3));
-      if (!story.petted) {
+      if (!story.petted && story.petLost) {
+        list.push(spot("Collar","Remember",2.98,-.64,.74,()=>{
+          story.petted=true;persist();say(["","I put the bell back on the collar.","There’s still fur on my cuff.","I can finally bear to put the bowl away."][n],5);
+        }));
+        if(list.filter(o=>!o.extra).length===1)task="Sit by "+name+"’s empty bed";
+      } else if (!story.petted) {
         list.push(spot(name, "Sit nearby", v.x, v.z, 1.07, sitWith));
         if (list.filter((o) => !o.extra).length === 1) task = "Sit with " + name + ", if I’m allowed";
       } else if (!list.some((o) => !o.extra)) list.push({ ...spot("Bed", "Sleep", -3.53, -0.48, 1.43, sleep, false, -2.15), r: 1.55 });

@@ -202,10 +202,10 @@ function bakeRoom(group, bulbs, first) {
     v.length = first;
   }
   const material = new T.ShaderMaterial({
-    uniforms: { bulbs: { value: bulbs } },
+    uniforms: { bulbs: { value: bulbs }, cold:{value:0}, inFlat:{value:0} },
     vertexShader: street.vertexShader,
     fragmentShader: `
- varying vec3 C,P,N; uniform vec3 bulbs[3];
+ varying vec3 C,P,N; uniform vec3 bulbs[3]; uniform float cold,inFlat;
  void main(){
  float grain=fract(sin(dot(floor((P.xz+vec2(P.y*.14,P.y))*34.),vec2(31.43,54.31)))*8356.3);
  vec3 c=C*vec3(.56,.47,.5)*(.88+.12*N.y+.12*N.z);
@@ -216,6 +216,13 @@ function bakeRoom(group, bulbs, first) {
  if(C.r>.98)c=C;
  if(C.b>C.r*1.26)c+=.26*C;
  c+=.029*grain;
+ if(inFlat>.5){
+ c=mix(c,c*vec3(.54,.91,1.22),cold);
+ vec3 tv=P-vec3(1.45,1.2,-2.5);
+ c+=vec3(.03,.12,.19)*exp(-dot(tv,tv)*.68);
+ float shaft=exp(-.45*pow(abs(P.x-.35),2.))*(.35+.65*step(.42,fract((P.y+P.z*.34)*5.)));
+ c+=vec3(.05,.14,.21)*shaft*(1.-cold*.6);
+ }
  vec2 q=mod(gl_FragCoord.xy-.5,2.);
  gl_FragColor=vec4(floor(c*26.+mod(q.x+q.y,2.)*.5+q.y*.25)/26.,1.);
  }`,

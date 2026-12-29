@@ -1726,3 +1726,16 @@ check("Nightly locks and remembered calls",function(){
  goalNow().act();$("choices").children[2].onclick();dismissAll();
  assert.equal(story.casebook[0].who,"Bea");assert.equal(goalNow().id,"bed");
 });
+
+check("Flat purchases and empty bed",function(){
+ launch(1);dismissAll();Object.assign(story,{pet:"cat",name:"Pip",cash:40});room("flat");dismissAll();
+ const choose=s=>$("choices").children.find(b=>b.textContent.startsWith(s)).onclick();
+ flatLife.menu();choose("Upgrades");choose("Quilt");assert.equal(wallet.cash,16);
+ dismissAll();saveData=JSON.parse(localStorage.getItem(slot));launch(1,true);assert(story.flatKit.bed);
+ Object.assign(story,{ch:3.5,hungerNight:2,phase:"late",petLost:true,done:{watcher:1},petted:false});room("flat");
+ const first=()=>objectives()[0].find(o=>!o.extra);
+ assert.equal(first().label,"Collar");first().act();assert.equal(first().label,"Bed");
+ story.ch=4.5;story.served=[true,true,true,true];paySlip(humanity.finish);const paid=wallet.cash;
+ choose("Visit flat");assert.equal(story.room,"flat");assert.equal(wallet.cash,paid);
+ flatLife.menu();choose("Fridge");assert.equal(wallet.cash,paid);
+});

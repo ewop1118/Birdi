@@ -97,7 +97,7 @@ function paySlip(done) {
   panel(jobIndex() ? "End of shift · " + jobs[jobIndex()].name : "End of shift · Dolores, behind the till",
     word + "\nWage " + wallet.money(base) + "   ·   Tips " + wallet.money(tips) +
     (adjustment ? "   ·   Chores " + (adjustment < 0 ? "−" : "+") + wallet.money(Math.abs(adjustment)) : "") + "\nIn my pocket: " + wallet.money(wallet.cash),
-    [["Clock out", done]]);
+    [["Clock out", done], ...(s.ch===4.5?[["Visit flat",()=>room("flat")]]:[])]);
 }
 
 // The purse button and the bag behind it.

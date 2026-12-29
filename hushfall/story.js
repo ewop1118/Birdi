@@ -132,6 +132,7 @@ function storyPause() {
   );
 }
 function leaveStory() {
+  flatLife.leave();
   firstHunger.clear();
   humanity.clear();
   echoes.clearLayer();
@@ -264,6 +265,7 @@ function hush() {
   asideRoom = 0;
 }
 function setupRoom(resume = false) {
+  flatLife.leave();
   firstHunger.clear();
   humanity.clear();
   echoes.clearLayer();
@@ -324,8 +326,10 @@ function setupRoom(resume = false) {
         a.model.root.visible = true;
         castOverride.push(a);
       });
-    } else if (!story.pet) pickPet();
+    } else if (story.petLost || story.ch===4.5) { /* empty flat */ }
+    else if (!story.pet) pickPet();
     else showPet();
+    if(story.room==="flat")flatLife.enter();
     if (story.room === "flat" && daily.on() && story.pet) daily.wake();
     if (story.room === "flat" && story.ch === 3.5) firstHunger.wake();
   } else if (story.room === "shift") {
@@ -446,7 +450,6 @@ function petTick(dt) {
 }
 function afterShift() {
   if (story.ch===4.5) {
-    if(story.paidAt===town().night || story.lastMemory===town().night) return humanity.finish();
     story.paidAt=town().night;
     return paySlip(humanity.finish);
   }
@@ -473,6 +476,12 @@ function rest() {
     );
 }
 function objectives() {
+  if(story.room==="flat"&&story.ch===4.5)return [[{label:"Leave",action:"Leave",x:4.64,z:1.42,r:1.4,y:1.6,act:humanity.finish},flatLife.goal()],"Leave for the night"];
+  const result=storyObjectives();
+  if(story.room==="flat"&&story.ch!==3&&story.pet)result[0].push(flatLife.goal());
+  return result;
+}
+function storyObjectives() {
   if (story.room==="echo") return echoes.goals();
   if (story.room==="vigil") return humanity.goals();
   if (story.room==="shop") return shopGoals();
@@ -631,7 +640,7 @@ function markerUI() {
   // The wardrobe only takes the button when nothing in the story is in reach.
   const near = (a, b) => dist(p, a) - dist(p, b),
     main = list.filter((o) => !o.extra).sort(near)[0],
-    aside = list.filter((o) => o.extra && dist(p, o) <= o.r).sort(near)[0];
+    aside = list.filter((o) => o.extra && !o.manual && dist(p, o) <= o.r).sort(near)[0];
   current = aside && !(main && dist(p, main) <= main.r) ? aside : main;
   const btn = $("action");
   hide(btn, bench ? !bench.again : !current && !cab);
@@ -775,7 +784,7 @@ function storyStep(dt) {
       p.dir = angle(p, pet.root.position);
       p.low = 0.8;
     }
-    if (story.room === "flat") petTick(dt);
+    if (story.room === "flat" && !story.petLost && story.ch!==4.5) petTick(dt);
   } else if(story.room==="echo") echoes.tick();
   else if (story.room==="vigil") humanity.vigilTick();
   else if (story.ch === 3.5) firstHunger.tick(dt);
@@ -809,6 +818,7 @@ function storyFrame(dt) {
   for (let a of castOverride) pose(a, animDt);
   if (story.ch === 3.5 && !roomIn) firstHunger.pose();
   if (roomIn) {
+    if(story.room==="flat")flatLife.draw();
     if (effect === "pet" && roomTime < effectTime && p.speed < 0.1) {
       p.model.spine.rotation.x = -0.96;
       p.model.arms[1][0].rotation.x = 0.92 + 0.13 * sin(roomTime * 12);
