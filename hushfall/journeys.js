@@ -8,11 +8,16 @@ const journeys=(()=>{
     for(const light of windows.values())light.visible=false;
     for(const a of people)plan(a);
   }
+  const present = a => !a.dead && !a.gone && !a.spared && !a.hidden;
+  // Balance departures across doors instead of sending several walkers
+  // down the same narrow passage at the same time.
   function plan(a){
     const id=serial++;
     const doors=exits.filter(o=>eastQuay.accessible(o)&&!blocked(o.x,o.z,.31));
-    doors.sort((u,v)=>Math.abs(dist(a,u)-19)-Math.abs(dist(a,v)-19));
-    const door=doors[(id+town().night)%Math.min(4,doors.length)];
+    const load = door => people.filter(b => b!==a && present(b) && b.trip?.door===door).length;
+    const score = door => 24*load(door) + Math.abs(dist(a,door)-19) +
+      (dist(a,door)<8 ? 30 : 0);
+    const door=doors.reduce((best,d)=>score(d)<score(best)?d:best);
     a.trip={door,reason:a.who.dog?"Walking the dog":purposes[(id+town().night)%purposes.length],
       leave:elapsed+12+(id*17+town().night*7)%48};
     if(a.mate?.trip)a.trip.reason="Walking a friend home";
@@ -32,6 +37,42 @@ const journeys=(()=>{
   }
   const needed=()=>Math.ceil(Math.max(0,S.goal-blood)/S.spare);
   const outside=()=>people.filter(o=>!o.dead&&!o.spared&&!o.gone&&o!==victim).length;
+  // Check once a second. Let people cross paths, but if two unrelated
+  // walkers stay together, send one down a clear stretch of quiet street.
+  function disperse(a,t) {
+    if (elapsed < (t.check || 0)) return;
+    t.check=elapsed+1;
+    if (!atEase(a) || a.meet || a.chatting || a.sit>0 || a.mate ||
+        people.some(b=>b.mate===a && present(b)) || t.warning || t.followed ||
+        t.tail>0 || elapsed<t.cooldown) {
+      t.near=null;
+      return;
+    }
+    const other=people.find(b=>b!==a && present(b) && dist(a,b)<5.5 && clear(a,b,.05,1.3));
+    if (!other || other.i!==t.near) {
+      t.near=other?.i;
+      t.since=elapsed;
+      return;
+    }
+    if (elapsed-t.since<2) return;
+    let best=null, score=dist(a,other)+2;
+    for (const n of nodes) {
+      const d=dist(a,n);
+      if (d<5 || d>13 || dist(other,n)<7 || !clear(a,n,.34)) continue;
+      let gap=15;
+      for (const b of people) if (b!==a && present(b))
+        gap=Math.min(gap,dist(n,b),b.detour?dist(n,b.detour):Infinity);
+      const value=gap-(roadway(n.x,n.z)?3:0)-.12*dist(n,t.last?t.door:a.points[a.next]);
+      if (value>score) {score=value;best=n}
+    }
+    if (best) {
+      a.detour=best;
+      a.wait=0;
+      t.cooldown=elapsed+16;
+      t.near=null;
+      if(other.trip)other.trip.check=elapsed+3;
+    }
+  }
   function update(dt){
     arrivals=arrivals.filter(o=>o.until>elapsed);
     for(const a of people.slice()){
@@ -42,6 +83,8 @@ const journeys=(()=>{
         t.tail=(t.tail||0)+(dt||0);
         if(t.tail>=1.5&&!t.followed){t.followed=true;notify("Following "+firstName(a.who.name)+" · stay close to the door")}
       }else if(a.alert>=.26 || dist(a,p)>14){t.followed=false;t.tail=0}
+      if (!atEase(a) || a.meet || t.warning || t.followed || elapsed>=t.cooldown) a.detour=null;
+      disperse(a,t);
       if(elapsed<t.leave || a.fear>0 || a.alert>=.26)continue;
       if(!t.last){
         stopLife(a);
@@ -72,7 +115,12 @@ const journeys=(()=>{
     arrivalTimer+=dt;
     if(count>=needed() && arrivalTimer<3)return;
     const doors=exits.filter(e=>eastQuay.accessible(e)&&dist(e,p)>10&&!blocked(e.x,e.z)&&people.every(a=>dist(a,e)>2));
-    const door=doors.sort((a,b)=>(+clear(a,p)- +clear(b,p))||dist(a,p)-dist(b,p))[0];
+    const space = d => {
+      let gap=24;
+      for(const b of people) if(present(b)) gap=Math.min(gap,dist(d,b));
+      return gap-(clear(d,p)?3:0)-.05*dist(d,p);
+    };
+    const door=doors.sort((a,b)=>space(b)-space(a))[0];
     if(!door)return;
     arrivalTimer=0;
     const k=strangers++, [,pace,path]=routes[(k*3+1)%routes.length];
@@ -82,7 +130,9 @@ const journeys=(()=>{
       do{who=regulars.get(id++)}while(town().missing.includes(who.name)||arrivals.some(a=>a.who.name===who.name)||people.some(a=>a.who.name===who.name));
     }
     const a=makePerson(coats[k%coats.length],pace,path,200+k,who.look||strangerLook(k+11+killed*5));
-    Object.assign(a,door,{who,next:0,safe:1.5});
+    // Join the local leg rather than crossing town to waypoint zero.
+    const next=a.points.reduce((i,n,j)=>dist(n,door)<dist(a.points[i],door)?j:i,0);
+    Object.assign(a,door,{who,next,safe:1.5});
     people.push(a);plan(a);
     if(windows.has(door))windows.get(door).visible=false;
     if(dist(door,p)<18)notify("A door opens down the street");

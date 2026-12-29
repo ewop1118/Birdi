@@ -351,7 +351,9 @@ function pedestrian(a, dt) {
         a.habit = 8 + 3 * (a.i % 5);
       }
       if (busy) a.device.visible = false;
-      else if (a.wait > 0 && a.alert < 0.26) {
+      else if (a.detour && a.alert < .26) {
+        if (walk(a,a.detour,a.pace,dt)) a.detour=null;
+      } else if (a.wait > 0 && a.alert < 0.26) {
         a.wait -= a.act === "smoke" || a.act === "rest" ? dt * 0.5 : dt;
         a.phone = a.act === "phone";
         a.smoke = a.act === "smoke";
