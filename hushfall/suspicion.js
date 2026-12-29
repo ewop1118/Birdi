@@ -73,6 +73,7 @@ function raise(points, msg, where, incident = incidentFor(where)) {
   incident.charged += n;
   incident.last = elapsed;
   if (!n) return;
+  if (msg==="Blood discovered" || msg==="Body discovered") cityWatch.clue(where,"discovery");
   lastAlarm = elapsed;
   concealed = 0;
   suspicion = Math.min(100, suspicion + n);

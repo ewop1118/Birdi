@@ -73,6 +73,7 @@ function player(dt) {
       if (evolution.bats) s=6.8;
       else if (predator.snake) s = Math.min(s,low ? .86 : 1.65);
       if (predator.high) s = Math.min(s,1.85);
+      if (cityWatch.snared && !evolution.bats) s*=.26;
       const ox = p.x, oz = p.z;
       predator.travel(sin(dir)*s*dt,-cos(dir)*s*dt);
       p.speed = hypot(p.x-ox,p.z-oz) / dt;

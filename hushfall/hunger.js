@@ -15,6 +15,7 @@ scene.add(stains);
 function stain(a, messy) {
   let e = { x: a.x, z: a.z, incident: incidentFor(a) };
   evidence.push(e);
+  cityWatch.clue(a,messy?"struggle":"blood");
   let group = new T.InstancedMesh(cube, red, messy ? 60 : 14);
   stains.add(group);
   group.position.set(a.x, 0.081, a.z);

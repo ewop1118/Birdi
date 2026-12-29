@@ -74,7 +74,7 @@ function end(reason) {
           : suspicion < 60
             ? "Nightstalker"
             : "Ravager";
-  const changes = reason==="Home" ? humanity.morningReport() : "";
+  const changes = reason==="Home" ? humanity.morningReport()+cityWatch.closeCase() : "";
   const names = morning(reason)+changes;
   $("evolve").hidden = reason !== "Home";
   if (reason === "Home") evolution.reward();
@@ -158,11 +158,12 @@ function restart() {
     town().night > 1
       ? "Night " + town().night + (town().missing.length ? " · People are missing" : "")
       : jobs[jobIndex()].name + " · " + jobs[jobIndex()].brief;
+  if (saveData.watch?.heat>=20) notice=cityWatch.headline;
   msgUntil = 6;
 }
 function start() {
   $("evolve").hidden=true;
-  if (mode === "title") hideFront();
+  if (mode === "title") {hideFront();cityWatch.startNight();}
   if (mode === "end") {
     restart();
     return;
@@ -319,6 +320,7 @@ onkeydown = (e) => {
     press();
   }
   if (e.code === "KeyE") grab();
+  if (e.code === "KeyT") cityWatch.meet();
   if (e.code === "KeyR") evolution.list();
   if (e.code === "KeyQ") predator.toggle();
   if (e.code === "KeyF") predator.climb();
@@ -506,6 +508,7 @@ function tick(dt) {
   }
   townTick(dt);
   humanity.support();
+  cityWatch.tick(dt);
   lifeTick(dt);
   bloodTick(dt);
   if (dragging) connectHands();

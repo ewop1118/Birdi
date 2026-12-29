@@ -208,6 +208,7 @@ function launch(n, resume = false) {
     e.id = "storyLabel";
     $("alerts").append(e);
   }
+  cityWatch.clearAll();
   mode = "story";
   sound.start();
   setupRoom(resume);

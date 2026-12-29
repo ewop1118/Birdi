@@ -19,3 +19,12 @@
   letter-spacing:.6px;
 }
 #predatorControls .silent {color:#a8efd6;border-color:#75b9ac}
+#detective {
+  position:absolute;
+  top:calc(var(--bar) + 12px);
+  left:var(--edge);
+  min-height:44px;
+  background:#0c1a25ed;
+  color:#ffdb9b;
+}
+.human #detective { display:none }
