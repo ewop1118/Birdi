@@ -34,6 +34,7 @@ function outsideSetup() {
   eyes.visible = false;
   shadeActor.model.root.visible = false;
   castOverride.push(shadeActor);
+  if(story.room==="wounded")return afterBite.street();
   if (story.ch === 3) {
     startTrail();
     return;
@@ -58,10 +59,12 @@ function humanStreetMove(dt, f, m) {
     m > 0.88 &&
     (keys.ShiftLeft || keys.ShiftRight || hypot(stick.x, stick.z) > 0.88);
   let d = dt * (run ? S.run : m < 0.55 ? S.creep : S.walk);
+  if(story.room==="wounded")d=dt*(run?1.24:m<.55?.62:1.03);
   move(p, sin(f) * d, -cos(f) * d);
   if (walkTo) p.yaw += clamp(delta(f, p.yaw), -dt * 3, dt * 3);
 }
 function outsideStep(dt) {
+  if(story.room==="wounded")return afterBite.tick();
   if (story.ch === 3) {
     stalk(dt);
     return;
@@ -96,6 +99,7 @@ function outsideStep(dt) {
     "inset 0 0 90px rgba(6,10,27," + (1 - story.sanity / 110) + ")";
 }
 function streetCamera() {
+  if(story.room==="wounded")return camera();
   if (bench) {
     benchCamera();
     return;

@@ -1739,3 +1739,14 @@ check("Flat purchases and empty bed",function(){
  choose("Visit flat");assert.equal(story.room,"flat");assert.equal(wallet.cash,paid);
  flatLife.menu();choose("Fridge");assert.equal(wallet.cash,paid);
 });
+
+check("Wounded route",function(){
+ launch(3);dismissAll();afterBite.begin();let seconds=0;
+ for(let i=13;i>=0;i--){
+   assert.equal(story.change.step,i);assert.equal(story.ch,3);markerUI();storyAct();
+   for(let n=0;n<1500&&walkTo;n++){storyStep(1/30);seconds+=1/30}
+   dismissAll();
+   if(i===8){saveData=JSON.parse(localStorage.getItem(slot));launch(3,true);assert.equal(story.change.answer,"help")}
+ }
+ assert.equal(story.room,"flat");assert.equal(story.change.stage,1);assert(seconds>120&&seconds<240,String(seconds));
+});

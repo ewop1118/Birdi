@@ -133,6 +133,7 @@ function storyPause() {
 }
 function leaveStory() {
   flatLife.leave();
+  spotMesh.visible=false;
   firstHunger.clear();
   humanity.clear();
   echoes.clearLayer();
@@ -266,6 +267,7 @@ function hush() {
 }
 function setupRoom(resume = false) {
   flatLife.leave();
+  spotMesh.visible=false;
   firstHunger.clear();
   humanity.clear();
   echoes.clearLayer();
@@ -476,6 +478,7 @@ function rest() {
     );
 }
 function objectives() {
+  if(story.room==="wounded")return afterBite.goals();
   if(story.room==="flat"&&story.ch===4.5)return [[{label:"Leave",action:"Leave",x:4.64,z:1.42,r:1.4,y:1.6,act:humanity.finish},flatLife.goal()],"Leave for the night"];
   const result=storyObjectives();
   if(story.room==="flat"&&story.ch!==3&&story.pet)result[0].push(flatLife.goal());
@@ -816,6 +819,7 @@ function storyFrame(dt) {
     bar = story.room === "bar";
   sound.city.gain.value = story.room === "wood" ? 0.045 : story.ch === 3 && roomIn ? 0 : roomIn ? 0.023 : 0.13;
   for (let a of castOverride) pose(a, animDt);
+  afterBite.poseWeak();
   if (story.ch === 3.5 && !roomIn) firstHunger.pose();
   if (roomIn) {
     if(story.room==="flat")flatLife.draw();

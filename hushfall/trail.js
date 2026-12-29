@@ -215,14 +215,10 @@ function stalk(dt) {
     } else if (t > 3.4 && !storyLocked()) {
       panel(
         "Before dawn",
-        "Two punctures in my neck. I hear five hearts in the fog. None of them is mine.",
+        "My pulse flutters under my fingers. Two holes in my neck. Where did she go?",
         [
           [
-            "Rise",
-            () => {
-              story.ch = 3.5;
-              room("hunger");
-            },
+            "Get up",afterBite.begin,
           ],
         ],
       );
