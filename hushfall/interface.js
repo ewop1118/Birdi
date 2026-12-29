@@ -6,35 +6,52 @@
   for (const type of ["dblclick", "gesturestart", "gesturechange", "gestureend"])
     window.addEventListener(type, prevent, active);
 
-  let lastEnd = -Infinity;
+  // Activate click-based controls once on release. A canvas/icon inside a
+  // button belongs to the button. Keep pointer-driven hold controls separate.
   const taps = new Map();
+  let lastEnd = -Infinity;
   window.addEventListener("touchstart", e => {
-    for (const t of e.changedTouches) taps.set(t.identifier, t);
-  }, { capture: true, passive: true });
-  window.addEventListener("touchmove", e => {
-    if (e.touches.length > 1) e.preventDefault();
     for (const t of e.changedTouches) {
-      const start = taps.get(t.identifier);
-      if (start && Math.hypot(start.clientX-t.clientX, start.clientY-t.clientY) > 10)
-        taps.delete(t.identifier);
+      const target = t.target.closest("button, [role=button]") || t.target;
+      if (!target.onclick || target.disabled) continue;
+      const panel = target.closest("#panel, #lookList, #lookTabs, article, .legend");
+      taps.set(t.identifier, {
+        target, x: t.clientX, y: t.clientY, panel,
+        top: panel?.scrollTop, left: panel?.scrollLeft
+      });
+    }
+  }, { capture: true, passive: true });
+
+  function moved(t, tap) {
+    return Math.hypot(t.clientX-tap.x, t.clientY-tap.y) > 20 ||
+      tap.panel?.scrollTop !== tap.top || tap.panel?.scrollLeft !== tap.left;
+  }
+  window.addEventListener("touchmove", e => {
+    if (e.touches.length > 1) {
+      e.preventDefault();
+      // Keep a thumb on the stick while tapping a control with the other.
+      if (![...e.touches].some(t => t.target.closest("#stick,#look,#action,#drag")))
+        taps.clear();
+    }
+    for (const t of e.changedTouches) {
+      const tap = taps.get(t.identifier);
+      if (tap && moved(t, tap)) taps.delete(t.identifier);
     }
   }, active);
-  window.addEventListener("touchcancel", () => taps.clear(), true);
+  window.addEventListener("touchcancel", e => {
+    for (const t of e.changedTouches) taps.delete(t.identifier);
+  }, true);
   window.addEventListener("touchend", e => {
     const now = performance.now(), rapid = now-lastEnd <= 350;
     lastEnd = now;
-    const end = e.changedTouches[0], start = end && taps.get(end.identifier);
+    const end = e.changedTouches[0];
+    const tap = e.changedTouches.length === 1 && taps.get(end.identifier);
     for (const t of e.changedTouches) taps.delete(t.identifier);
-    if (!rapid || !e.cancelable) return;
-    e.preventDefault();
-    // Cancelling touchend removes Safari's compatibility click. Restore it
-    // only for a real tap. Joystick, action and drag already use pointerdown.
-    if (!start || e.changedTouches.length !== 1 ||
-        Math.hypot(start.clientX-end.clientX, start.clientY-end.clientY) > 10) return;
-    const target = e.target.closest("button, input, textarea, select, a, canvas, [role=button]") || e.target;
-    if (!target.isConnected || !target.contains(document.elementFromPoint(end.clientX,end.clientY))) return;
-    if (target.matches("input,textarea,select")) target.focus();
-    else if (target.onclick || target.matches("button,a,[role=button]")) target.click();
+    if (!e.cancelable || e.defaultPrevented) return;
+    if (tap || rapid) e.preventDefault();
+    if (tap && !moved(end, tap) && tap.target.isConnected && tap.target.getClientRects().length)
+      tap.target.click();
+    else if (rapid && e.target.matches("input,textarea,select")) e.target.focus();
   }, active);
 })();
 
