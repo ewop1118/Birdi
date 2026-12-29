@@ -446,10 +446,18 @@ function chooseLamps() {
   const best = lamps.slice().sort((a, b) => a.rank - b.rank);
   for (let i = 0; i < 10; i++) nearLamps[i] = best[i];
 }
+// Leave dusk, interiors, memories and the cathedral on their own palettes.
+function nightStreet() {
+  return city.visible && street.uniforms.dusk.value === 0 &&
+    (mode === "play" || mode === "pause" || mode === "end" ||
+      (mode === "story" && streetLive()));
+}
+const moonlight = { value: new T.Vector2() }, coldSky = new T.Color(0x64788c);
 let street = new T.ShaderMaterial({
   uniforms: {
     focus: { value: new T.Vector4() },
     lightsXZ: { value: nearLamps },
+    moonlight,
     mist: { value: S.fog },
     pavement: { value: null },
     chest: { value: null },
@@ -461,7 +469,7 @@ let street = new T.ShaderMaterial({
 attribute vec3 color; varying vec3 C,P,N;
 void main(){C=color;P=position;N=normal;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
   fragmentShader: `
-varying vec3 C,P,N;uniform vec2 lightsXZ[10];uniform float mist,baked,dusk; uniform vec4 focus,field; uniform sampler2D pavement,chest;
+varying vec3 C,P,N;uniform vec2 moonlight,lightsXZ[10];uniform float mist,baked,dusk; uniform vec4 focus,field; uniform sampler2D pavement,chest;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
 void main(){
 vec3 v=cameraPosition-P;float d=length(v);v/=d;
@@ -512,8 +520,9 @@ if(lamp<.5)c+=pool*(.15+.4*toward/total)*(.86+.28*grain);
 if(P.y<.1)c+=vec3(.08,.095,.104)*grain*(1.-v.y);
 // Early evening: the last of the sky, violet above and copper low in the west.
 if(lamp<.5)c+=(C*.55+.03)*dusk*sky*(vec3(.36,.27,.4)*(.45+.55*N.y)+vec3(.62,.3,.14)*max(0.,-N.x));
-float f=1.-exp(-pow(d*mist,1.72));
-c=mix(c,mix(mix(vec3(.4,.49,.48),vec3(.56,.45,.5),dusk),mix(vec3(.52,.59,.59),vec3(.74,.52,.5),dusk),smoothstep(14.,40.,P.y)),f*(.94-lamp*.52*smoothstep(3.,16.,P.y)-(1.-lamp)*.2*smoothstep(12.,30.,P.y)));
+if(lamp<.5)c*=1.-moonlight.x*vec3(1.,.68,.24)*(1.-.65*reach);
+float f=1.-exp(-pow(d*(mist+moonlight.y),1.72));
+c=mix(c,mix(mix(vec3(.4,.49,.48)-moonlight.x*vec3(1.,1.,.36),vec3(.56,.45,.5),dusk),mix(vec3(.52,.59,.59)-moonlight.x*vec3(.94,.85,.32),vec3(.74,.52,.5),dusk),smoothstep(14.,40.,P.y)),f*(.94-lamp*.52*smoothstep(3.,16.,P.y)-(1.-lamp)*.2*smoothstep(12.,30.,P.y)));
 vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
@@ -989,6 +998,7 @@ function pose(a, dt) {
 const clothMaterial = new T.ShaderMaterial({
   uniforms: {
     lightsXZ: { value: nearLamps },
+    moonlight,
     mist: { value: S.fog },
     inside: { value: 0 },
     pavement: { value: null },
@@ -1000,7 +1010,7 @@ const clothMaterial = new T.ShaderMaterial({
     glades: { value: Array.from({ length: 4 }, () => new T.Vector3()) },
   },
   vertexShader: `
-uniform vec2 lightsXZ[10];uniform float mist,inside,baked,dusk;uniform float wood;uniform vec3 glades[4];uniform vec4 field;uniform sampler2D pavement,chest;varying vec3 C;varying float F;
+uniform vec2 moonlight,lightsXZ[10];uniform float mist,inside,baked,dusk;uniform float wood;uniform vec3 glades[4];uniform vec4 field;uniform sampler2D pavement,chest;varying vec3 C;varying float F;
 void main(){
 mat3 m=mat3(instanceMatrix);
 vec3 n=normalize(m*(normal/vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]))));
@@ -1029,12 +1039,14 @@ if(wood>.5){
 float moon=0.;
 for(int i=0;i<4;i++)moon=max(moon,1.-smoothstep(glades[i].z*.62,glades[i].z*1.04,distance(w.xz,glades[i].xy)));
 C=base*form*(vec3(.5,.6,.7)+vec3(.42,.55,.6)*moon*(.5+.5*n.y))+(base+.05)*vec3(.3,.42,.5)*pow(1.-abs(dot(n,v)),2.)*(.5+.6*moon)+base*bright*.5;}
-F=(1.-exp(-pow(d*mist,1.72)))*.62*(1.-inside);
+// Keep the silhouette and the saturated red of blood on clothing.
+if(base.r<base.g*2. || base.r<.45)C*=1.-moonlight.x*vec3(.46,.26,.06);
+F=(1.-exp(-pow(d*(mist+moonlight.y),1.72)))*.62*(1.-inside);
 gl_Position=projectionMatrix*viewMatrix*w;}`,
   fragmentShader: `
-varying vec3 C;varying float F;uniform float dusk;
+varying vec3 C;varying float F;uniform float dusk;uniform vec2 moonlight;
 void main(){
-vec3 c=mix(C,mix(vec3(.4,.49,.48),vec3(.56,.45,.5),dusk),F);
+vec3 c=mix(C,mix(vec3(.4,.49,.48)-moonlight.x*vec3(1.,1.,.36),vec3(.56,.45,.5),dusk),F);
 vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
@@ -1067,6 +1079,8 @@ function addPart(o) {
 }
 const viewVolume=new T.Frustum(), viewMatrix=new T.Matrix4(), actorBounds=new T.Sphere();
 function renderNight() {
+  const night = nightStreet();
+  moonlight.value.set(night ? NIGHT.darkness : 0, night ? 1 / NIGHT.fogDistance - S.fog : 0);
   firstUse.draw();
   cam.updateMatrixWorld();
   viewVolume.setFromProjectionMatrix(viewMatrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
@@ -1074,6 +1088,7 @@ function renderNight() {
   if (city.visible) {
     chooseLamps();
     lightField.keep();
+    lightField.night(night, lifeTime);
   }
   street.uniforms.baked.value = clothMaterial.uniforms.baked.value = lightField.outdoors() ? 1 : 0;
   swingLids();
@@ -1113,7 +1128,10 @@ function renderNight() {
       : typeof bench !== "undefined" && bench
         ? 0.55
         : 0;
+  const sky = scene.background;
+  if (night) scene.background = coldSky;
   renderer.render(scene, cam);
+  scene.background = sky;
 }
 
 const nightSky = scene.background?.clone?.();

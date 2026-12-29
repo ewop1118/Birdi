@@ -73,6 +73,7 @@ const cityWatch = (() => {
     return "<p>"+headlines[tier()]+" · "+f.heat+"/100<br>"+f.summary+"</p>";
   }
   function officer(i,start) {
+    if (elapsed < .1 && saveData.huntStart?.position) start = huntStart.awayFromPlayer(start);
     let a=squad[i];
     if(!a) {
       const model=person(i===0?0x936749:0x1c3451,false,i===0?3:6);

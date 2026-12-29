@@ -53,6 +53,7 @@ function pause() {
     return;
   }
   if (mode === "play") {
+    huntStart.checkpoint(true);
     mode = "pause";
     menu(
       "Paused",
@@ -69,6 +70,10 @@ function pause() {
 }
 function end(reason) {
   if (mode !== "play") return;
+  if(saveData.huntStart?.position){
+    delete saveData.huntStart.position;
+    if(reason!=="Home")keepTown();
+  }
   mode = "end";
   let left = evidence.filter((e) => !e.hidden).length,
     rank =
@@ -106,7 +111,7 @@ function end(reason) {
     reason === "Home" ? "Work · Night " + town().night : "Try again",
   );
 }
-function restart(preparingStory=false) {
+function restart({preparingStory=false, resume=false, quickHunt=false}={}) {
   firstUse.reset();
   cathedral.clearRoom();
   evolution.reset();
@@ -163,6 +168,8 @@ function restart(preparingStory=false) {
   if(!saveData.ending && saveData.ch!==5 && !evolution.knows("Pulse")) hunger=Math.max(0,hunger-8);
   clearBlood();
   resetLife();
+  const finale = saveData.ch === 5 && !quickHunt;
+  const startName = preparingStory || finale ? "" : huntStart.choose(resume);
   mode = "title";
   start();
   notice =
@@ -172,12 +179,9 @@ function restart(preparingStory=false) {
   if(town().night===1) notice="Night 11 · Approach from behind in shadow. Pounce within 3.5 m.";
   if (saveData.watch?.heat>=20) notice=cityWatch.headline;
   msgUntil = 6;
-  if(preparingStory===true)return;
-  if(saveData.ch===5 && !story) cathedral.begin();
-  else {
-    const startName=huntStart.choose();
-    if(town().night>1 && saveData.watch?.heat<20)notice+=" · "+startName;
-  }
+  if (preparingStory) return;
+  if (finale) cathedral.begin();
+  else if (startName && town().night > 1 && saveData.watch?.heat < 20) notice += " · " + startName;
 }
 function start() {
   $("evolve").hidden=true;
@@ -195,7 +199,11 @@ function start() {
   previous = performance.now();
   resetInput();
 }
-$("play").onclick = () => mode==="end" && humanity.due ? humanity.begin() : start();
+$("play").onclick = () => {
+  if (mode === "title") return restart({quickHunt:true, resume:true});
+  if (mode === "end" && humanity.due) return humanity.begin();
+  start();
+};
 $("pause").onclick = pause;
 $("restart").onclick = restart;
 $("help").onclick = () => {
@@ -353,6 +361,7 @@ onkeyup = (e) => {
 oncontextmenu = (e) => e.preventDefault();
 addEventListener("gesturestart", (e) => e.preventDefault());
 addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+addEventListener("pagehide",()=>huntStart.checkpoint(true));
 onblur = pause;
 document.onvisibilitychange = () => {
   if (document.hidden) pause();
@@ -529,6 +538,7 @@ function tick(dt) {
   if (elapsed >= S.night) return end("Sunrise");
   if (hunger >= 100) return end("Starved");
   player(dt);
+  huntStart.checkpoint();
   evolution.update();
   for (let a of people) {
     if (a !== leap?.a) pedestrian(a, dt);

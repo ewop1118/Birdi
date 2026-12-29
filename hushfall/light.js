@@ -118,9 +118,9 @@ const lightField = (() => {
         }
     }
   }
-  function add(s) {
+  function add(s, change) {
     if (!s.w || s.gone) return;
-    const level = dimmed.get(s.lamp) ?? 1;
+    const level = change ?? s.level ?? 1;
     s.layers.forEach((layer, n) => {
       const out = sums[n];
       for (let j = 0; j < s.h; j++)
@@ -132,12 +132,15 @@ const lightField = (() => {
           out[at + 1] += v * s.color[1];
           out[at + 2] += v * s.color[2];
           out[at + 3] += v;
+          // A fading bulb only changes the texels in its own traced pool.
+          if (change !== undefined)
+            for (let k = at; k < at + 3; k++) bytes[n][k] = clamp(out[k] * 170, 0, 255);
         }
     });
   }
   function write() {
     for (const s of sums) s.fill(0);
-    sources.forEach(add);
+    for (const s of sources) add(s);
     for (let n = 0; n < 2; n++) {
       const from = sums[n], to = bytes[n], extra = n ? contact : open;
       for (let i = 0; i < size; i++) {
@@ -151,10 +154,17 @@ const lightField = (() => {
   function bake() {
     traceSky();
     sources = lamps.map((lamp, i) => ({ lamp, x: lamp.x, z: lamp.y, y: i < 3 ? 3.3 : 4.6, scale: i < 3 ? 0.72 : 1, reach: i < 3 ? 6.5 : REACH, power: i < 3 ? 0.8 : 1, color: [1, 0.58, 0.27] }));
+    for (const s of sources) {
+      s.level = dimmed.get(s.lamp) ?? 1;
+      // One unreliable bulb per original street. Other worn lamps stay dim.
+      s.unsteady = (s.x < 10 && s.z === 19) || (s.x === 26.1 && s.z === 8) || (s.x === 43.9 && s.z === -5);
+      s.worn = s.z === -16 || s.z === 4;
+    }
     for (const s of shopLights)
       sources.push({ ...s, y: s.y ?? 2.2, reach: s.reach ?? 5, power: s.power ?? 0.4, half: s.half ?? 1, color: tint(s.color) });
     sources.forEach(trace);
     stamp = lamps.map((l) => l.x);
+    dark = false;
     write();
   }
   // Lamps move only when someone puts them out.
@@ -170,12 +180,41 @@ const lightField = (() => {
     });
     if (changed) write();
   }
-  // Fade one lamp. Used for failing bulbs and power cuts.
+  let dark = false, nextCheck = 0;
+  function brightness(s) {
+    const level = (s.wear ?? 1) * (dimmed.get(s.lamp) ?? 1);
+    if (s.level === level) return;
+    if (s.lamp.glow) s.lamp.glow.material.opacity = level;
+    add(s, level - s.level);
+    s.level = level;
+    for (const t of textures) t.needsUpdate = true;
+  }
+  function night(active, time) {
+    if (active === dark && (!active || time < nextCheck)) return;
+    dark = active;
+    nextCheck = time + .2;
+    for (let i = 0; i < lamps.length; i++) {
+      const s = sources[i];
+      if (!s.worn && !s.unsteady) continue;
+      s.wear = active ? .68 : 1;
+      if (s.unsteady && active) {
+        // A gentle dip and recovery over 3–6 seconds, then a random rest.
+        if (s.until === undefined || time > s.until) {
+          s.begin = time + 2 + 8 * Math.random();
+          s.duration = 3 + 3 * Math.random();
+          s.until = s.begin + s.duration;
+        }
+        const dip = sin(PI * clamp((time - s.begin) / s.duration));
+        s.wear = .84 - .32 * dip * dip;
+      }
+      brightness(s);
+    }
+  }
+  // Scripted power cuts still take precedence over a worn bulb.
   function dim(lamp, level) {
     if ((dimmed.get(lamp) ?? 1) === level) return;
-    if (lamp.glow) lamp.glow.material.opacity = level;
     if (level === 1) dimmed.delete(lamp); else dimmed.set(lamp, level);
-    if (sources) write();
+    if (sources) brightness(sources[lamps.indexOf(lamp)]);
   }
   function read(n, x, z) {
     const u = (x - X0) / CELL - 0.5, v = (z - Z0) / CELL - 0.5, i = Math.floor(u), j = Math.floor(v);
@@ -191,8 +230,8 @@ const lightField = (() => {
   // Rooms that borrow the street's shader keep its old, unshadowed lamps.
   const outdoors = () => city.visible;
   return {
-    at, keep, dim, bake, textures, outdoors,
-    reset() { for (const l of dimmed.keys()) if (l.glow) l.glow.material.opacity = 1; dimmed.clear(); if (sources) write(); },
+    at, keep, dim, night, bake, textures, outdoors,
+    reset() { for (const lamp of dimmed.keys()) dim(lamp, 1); },
     exposed: 0.36,
     field: new T.Vector4(X0, Z0, 1 / (COLS * CELL), 1 / (ROWS * CELL)),
   };
