@@ -129,10 +129,10 @@ const cathedral=(()=>{
     notify("Sabine · You brought me my voice.");
   }
   function offer(){
-    if(story.recalled!==3 || story.ending || story.invitation===town().night)return false;
+    if((echoes.count<echoes.total && story.recalled!==3) || story.ending || story.invitation===town().night || story.lastMemory===town().night)return false;
     story.invitation=town().night;
     story.ch=5;story.room="cathedral";story.position=null;persist();
-    panel("The bell has no tongue","Sabine is waiting in the cathedral. The stolen iron lets you use Pulse here, even without Mind.",[
+    panel("The bell has no tongue","Sabine is waiting in the cathedral. The iron tongue hasn’t stopped humming since I woke with it in my hand.",[
       ["Enter the cathedral",()=>{
         story.ch=5;story.room="cathedral";story.position=null;persist();launch(5,true);
       }],["Hunt another night",humanity.finish]

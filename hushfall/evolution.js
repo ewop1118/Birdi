@@ -1,4 +1,5 @@
-// Active powers use hunger. Purchases draw only from completed hunts.
+// Nobody is born knowing how. A power is learned by watching somebody older use
+// it, in a memory (witness.js). Blood from completed hunts pays for practice.
 const evolution = (() => {
   const paths = [
     ["Body",["Claws",40,"Hold a struggling victim longer."],["Bound",65,"Two more metres of reach."],["Wall climb",90,"Cling to tall masonry in Jaguar."],["Wings",135,"Glide to another roof."]],
@@ -18,30 +19,90 @@ const evolution = (() => {
     saveData.room = "hunt";
     keepTown();
   }
+  // The two ways of moving, and then the three paths in the order they're seen.
+  const practice = {
+    Snake:[50,"Coils in half the time."], Jaguar:[50,"Lands without a sound."],
+    Claws:[40,"Holds on for another second."], Bound:[65,"Costs 2 hunger instead of 4."],
+    "Wall climb":[90,"Costs 3 hunger instead of 5."], Wings:[135], Slip:[45], Bats:[80], Blackout:[110], Pulse:[40], Calm:[65], Forget:[100]
+  };
+  const place = name => {
+    for (let i=0;i<paths.length;i++) for (let j=1;j<paths[i].length;j++) if (paths[i][j][0]===name) return [i,j];
+    return null;
+  };
+  function knows(name) {
+    const at = place(name);
+    if (at) return level(at[0])>=at[1];
+    return cathedral.active || !!saveData.ending || !!saveData.evolution?.seen?.[name];
+  }
+  function learn(name) {
+    const at = place(name), b = bank();
+    if (at) b.levels[at[0]] = Math.max(b.levels[at[0]],at[1]);
+    else (b.seen ??= {})[name] = 1;
+    keepTown();
+  }
+  const practised = name => !!saveData.evolution?.practice?.[name];
+  const cost = name => practised(name) ? Math.ceil(costs[name]*.65) : costs[name];
   function screen() {
-    const b = bank();
-    panel("Home · "+b.blood+" blood", "What will you let the hunger change?", [
-      ...paths.map(([name,...list],i)=>[name+" "+level(i)+"/"+list.length,()=>branch(i)]),
+    const b = bank(), n = echoes.count, all = echoes.total;
+    panel("Home · "+b.blood+" blood", !knows("Pulse") && !b.levels.some(Boolean)
+      ? "I’m strong and I’m hungry, and I don’t know how to do anything else. Somebody must have shown them, once.\nMemories "+n+" / "+all
+      : "What I’ve watched them do, I can do. Doing it well takes blood.\nMemories "+n+" / "+all, [
+      ["Movement",()=>branch(-1)],
+      ...paths.map(([name],i)=>[name,()=>branch(i)]),
       ["Humanity",humanity.ledger],
       ["Back",()=>{}]
     ],true);
   }
   function branch(i) {
-    const b = bank(), path = paths[i], n = level(i), ability = path[n+1];
-    const buttons = [["Back",screen]];
-    let detail = "Path complete.";
-    if (ability) {
-      const [name,price,description] = ability;
-      detail = name+" · "+price+" blood\n"+description;
-      if (price<=b.blood) buttons.unshift(["Learn "+name,()=>{
+    const b = bank(), names = i<0 ? ["Snake","Jaguar"] : paths[i].slice(1).map(a=>a[0]);
+    const words = {Snake:"Silent along walls. Coils in shadow.",Jaguar:"Up crates and brass ladders. Drops on people."};
+    const buttons = [], lines = names.map(name=>{
+      if (!knows(name)) return "Unseen · nobody’s shown me this yet";
+      const [price,gain] = practice[name], did = practised(name);
+      if (!did && price<=b.blood) buttons.push(["Practise "+name+" · "+price,()=>{
         b.blood -= price;
-        b.levels[i]++;
+        (b.practice ??= {})[name] = 1;
         keepTown();
         branch(i);
       }]);
-      else detail += "\nNeed "+(price-b.blood)+" more.";
+      return (did?"✓ ":"")+name+" · "+(i<0?words[name]:paths[i][names.indexOf(name)+1][2])
+        +(did?"":" Practise for "+price+": "+(gain||"costs "+Math.ceil(costs[name]*.65)+" hunger instead of "+costs[name]+".").toLowerCase());
+    });
+    panel((i<0?"Movement":paths[i][0])+" · "+b.blood+" blood",lines.join("\n"),[...buttons,["Back",screen]],true);
+  }
+  // The changes themselves, for anyone who has them.
+  function grow(on,what) {
+    const made = [];
+    const joint = (parent,x,y,z) => {
+      const g = new T.Group();
+      parent.add(g);
+      g.position.set(x,y,z);
+      on.growth?.push(g);
+      made.push(g);
+      return g;
+    };
+    for (const s of [-1,1]) {
+      if (what==="claws") {
+        const hand=joint(on.arms[s<0?0:1][1],0,-.41,-.032);
+        for(let j=-1;j<=1;j++)
+          prop(hand,"limb",j*.026,-.05,0,.016,.135,.016,0xd4c2a1).rotation.x=.36;
+      } else {
+        const wing=joint(on.spine,s*.17,.54,.15);
+        for(let j=0;j<9;j++){
+          const h=1.03-j*.086+.13*sin(j*2);
+          prop(wing,"block",s*(.11+j*.2),.17+j*.028-h/2,0,.215,h,.045,j%3?0x3b1d35:0x592338);
+          prop(wing,"limb",s*(.11+j*.2),.18+j*.028,0,.065,.23,.064,0xb49789).rotation.z=s*1.71;
+        }
+      }
     }
-    panel(path[0]+" · "+b.blood+" blood",path.slice(1).map((a,j)=>(j<n?"✓ ":"")+a[0]).join("  ›  ")+"\n"+detail,buttons,true);
+    return made;
+  }
+  function spread(pair,open,flap) {
+    for(let j=0;j<pair.length;j++) {
+      const s=j?1:-1;
+      pair[j].rotation.set(0,open?-.18*s:-1.12*s,s*(open ? .15*sin(flap) : -.93));
+      pair[j].scale.setScalar(open?1:.56);
+    }
   }
   function dress() {
     const key = level(0)*100+level(1)*10+level(2);
@@ -66,25 +127,13 @@ const evolution = (() => {
       if (m.position.z===-.138 && m.position.y===.056) m.scale.y=.018+count*.003;
       if (m.position.z===-.1305) m.material.color.setHex(level(2)?0xffd45e:0xff2a22);
     }
+    if (level(0)) grow(rig,"claws");
+    if (level(0)>=4) wings=grow(rig,"wings");
     for (const s of [-1,1]) {
-      if (level(0)) {
-        const hand=joint(rig.arms[s<0?0:1][1],0,-.41,-.032);
-        for(let j=-1;j<=1;j++)
-          prop(hand,"limb",j*.026,-.05,0,.016,.135,.016,0xd4c2a1).rotation.x=.36;
-      }
       if (level(1)) {
         const cheek=joint(rig.head,s*.066,.142,-.127);
         for(let j=0;j<3;j++)
           prop(cheek,"block",j*s*.008,-j*.014,0,.005,.021,.005,0x552443).rotation.z=s*(j%2?-.39:.7);
-      }
-      if (level(0)>=4) {
-        const wing=joint(rig.spine,s*.17,.54,.15);
-        wings.push(wing);
-        for(let j=0;j<9;j++){
-          const h=1.03-j*.086+.13*sin(j*2);
-          prop(wing,"block",s*(.11+j*.2),.17+j*.028-h/2,0,.215,h,.045,j%3?0x3b1d35:0x592338);
-          prop(wing,"limb",s*(.11+j*.2),.18+j*.028,0,.065,.23,.064,0xb49789).rotation.z=s*1.71;
-        }
       }
     }
   }
@@ -102,18 +151,23 @@ const evolution = (() => {
   }
   function update() {
     dress();
-    const flying=predator.flying;
-    for(let j=0;j<wings.length;j++) {
-      const s=j?1:-1;
-      wings[j].rotation.set(0,flying?-.18*s:-1.12*s,s*(flying ? .15*sin(elapsed*6) : -.93));
-      wings[j].scale.setScalar(flying?1:.56);
-    }
+    spread(wings,predator.flying,elapsed*6);
     swarm.visible=elapsed<until;
     p.model.root.visible=!swarm.visible;
     if (!swarm.visible) return;
+    fly(p.x,1.2,p.z,elapsed,.76);
+  }
+  function fly(x,y,z,t,wide) {
+    if(!bats.length) for(let i=0;i<14;i++){
+      const g=new T.Group();
+      swarm.add(g);bats.push(g);
+      prop(g,"ball",0,0,0,.095,.13,.17,0x180f23);
+      for(const s of [-1,1]) prop(g,"ball",s*.11,0,0,.22,.036,.14,0x431932);
+    }
+    swarm.visible=wide>0;
     for(let i=0;i<bats.length;i++){
-      const g=bats[i], f=i*2.4+elapsed*4;
-      g.position.set(p.x+.76*sin(f),1.2+.62*cos(i*13+elapsed*3),p.z+.76*cos(f));
+      const g=bats[i], f=i*2.4+t*4;
+      g.position.set(x+wide*sin(f),y+.82*wide*cos(i*13+t*3),z+wide*cos(f));
       g.rotation.y=f;
       g.children[1].rotation.z=sin(f*6);
       g.children[2].rotation.z=-sin(f*6);
@@ -161,7 +215,7 @@ const evolution = (() => {
     return true;
   }
   function use(name) {
-    if(hunger+costs[name]>=100) return notify("Too hungry");
+    if(hunger+cost(name)>=100) return notify("Too hungry");
     let ok=true;
     switch(name) {
       case "Wings": ok=predator.glide();break;
@@ -179,21 +233,15 @@ const evolution = (() => {
         break;
       }
       case "Bats":
-        if(!bats.length) for(let i=0;i<14;i++){
-          const g=new T.Group();
-          swarm.add(g);bats.push(g);
-          prop(g,"ball",0,0,0,.095,.13,.17,0x180f23);
-          for(const s of [-1,1]) prop(g,"ball",s*.11,0,0,.22,.036,.14,0x431932);
-        }
         until=elapsed+4;
         exposure=0;report=null;
         break;
       default:ok=cathedral.active ? cathedral.counter(name) : influence(name==="Forget");
     }
     if(!ok) return notify(name==="Wings"?"Face a clear roof":"No valid target nearby");
-    hunger+=costs[name];
+    hunger+=cost(name);
     sound.tone(440,66,.44,.14);
-    notify(name+" · +"+costs[name]+" hunger");
+    notify(name+" · +"+cost(name)+" hunger");
   }
   function list() {
     if(mode!=="play" || cathedral.cinematic || victim || leap || dragging || predator.moving || elapsed<until) return;
@@ -203,16 +251,16 @@ const evolution = (() => {
       for(let j=1;j<=level(paths.indexOf(path));j++){
         const name=path[j][0];
         if(!costs[name] || (predator.high && name!=="Wings" && name!=="Pulse") || (!predator.high && name==="Wings")) continue;
-        opts.push([name+" +"+costs[name],()=>{mode="play";use(name)}]);
+        opts.push([name+" +"+cost(name),()=>{mode="play";use(name)}]);
       }
     }
-    if(!opts.length) return notify("Unlock active powers at home");
+    if(!opts.length) return notify("Nothing I know how to do here");
     mode="powers";
     panel("Powers · hunger "+Math.floor(hunger),"Each use raises hunger.",[...opts,["Back",()=>{mode="play"}]],true);
   }
   document.getElementById("powers").onclick=list;
   document.getElementById("evolve").onclick=screen;
-  return {reward,screen,reset,update,list,level,bank,
+  return {reward,screen,reset,update,list,level,bank,knows,learn,practised,grow,spread,fly,
     get bats(){return mode==="play" && elapsed<until},
     get pulse(){return elapsed<vision}
   };

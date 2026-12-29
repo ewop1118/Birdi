@@ -18,15 +18,16 @@ const predator = (() => {
     return mode === "play" && !cathedral.cinematic && !evolution.bats && !motion && !victim && !leap && !dragging;
   }
   function toggle() {
-    if (!free()) return;
+    if (!free() || !evolution.knows("Snake")) return;
     if (roof) return notify("Descend first");
     if (blocked(p.x,p.z)) return notify("Slide clear of the gap first");
     snake = !snake;
     coil = 0;
     sound.tone(snake?620:123,snake?220:46,.28,.12,0,"triangle");
-    notify(snake ? "Snake · wait in shadow to coil" : "Jaguar · climb crates and brass ladders");
+    notify(snake ? "Snake · wait in shadow to coil" : evolution.knows("Jaguar") ? "Jaguar · climb crates and brass ladders" : "On my feet");
   }
   function closest() {
+    if(!evolution.knows("Jaguar"))return null;
     if(cathedral.active)return cathedral.nearRoof();
     let best = null, near = 2.65;
     for (const r of huntPerches) {
@@ -80,8 +81,9 @@ const predator = (() => {
     const down = !!roof, r = roof || closest();
     if (!r) return;
     if (!down && r===wallHold) {
-      if (hunger>94) return notify("Too hungry to scale this wall");
-      hunger+=5;
+      const price=evolution.practised("Wall climb")?3:5;
+      if (hunger+price>99) return notify("Too hungry to scale this wall");
+      hunger+=price;
     }
     if (!down) {
       foot.x = p.x;
@@ -122,7 +124,7 @@ const predator = (() => {
       if (a.down) roof = null;
       else if (roof.side) p.yaw = roof.side * PI/2;
       motion = null;
-      if (a.down) noiseUntil = elapsed+.08;
+      if (a.down && !evolution.practised("Jaguar")) noiseUntil = elapsed+.08;
       sound.tone(133,49,.2,.22);
     }
     return true;
@@ -142,13 +144,13 @@ const predator = (() => {
     const rig = p.model;
     if (snake) {
       const old = coil;
-      coil = p.speed<.06 && (cathedral.active ? cathedral.shadow() : p.lit<lightField.exposed) ? clamp(coil+dt*1.25) : 0;
+      coil = p.speed<.06 && (cathedral.active ? cathedral.shadow() : p.lit<lightField.exposed) ? clamp(coil+dt*(evolution.practised("Snake")?2.5:1.25)) : 0;
       if (old<1 && coil===1) sound.tone(480,310,.18,.045);
       rig.spine.rotation.z = .14*sin(elapsed*5)+coil*.32;
       rig.spine.rotation.y += .55*coil + (blocked(p.x,p.z,.57) ? .65 : 0);
       rig.arms[0][0].rotation.x = .68+coil;
       rig.arms[1][0].rotation.x = -.62;
-    } else {
+    } else if (evolution.knows("Jaguar")) {
       rig.spine.rotation.x -= .21;
       for (const arm of rig.arms) arm[0].rotation.x += .32;
     }
@@ -174,7 +176,7 @@ const predator = (() => {
   function impact(l) {
     stop = l.snake ? .054 : .088;
     if (!l.snake) {
-      noiseUntil = elapsed+.08;
+      if (!evolution.practised("Jaguar")) noiseUntil = elapsed+.08;
       sound.tone(72,26,.34,.28);
       if (l.height) spray(l.a.x,1.2,l.a.z,p.dir,28,5,3.2);
     }
@@ -201,7 +203,8 @@ const predator = (() => {
     rain();
     const form = $("form"), up = $("climb");
     hide($("predatorControls"),!free());
-    show(form,"text",snake ? "Snake" : "Jaguar");
+    hide(form,!evolution.knows("Snake"));
+    show(form,"text",snake ? "Snake" : evolution.knows("Jaguar") ? "Jaguar" : "Upright");
     form.classList.toggle("silent",snake);
     hide(up,snake || (!roof && !closest()));
     show(up,"text",roof ? "Down" : "Climb");

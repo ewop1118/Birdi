@@ -1,23 +1,32 @@
 // Memories run on the first street, isolated from the current hunt clock.
 const echoes=(()=>{
+  // Year, what brings it back, whose blood wakes it, where, and what it teaches.
+  // The first teaches nothing. It only shows me that the fare still works.
   const tales=[
-    // The first is a scene of its own, further down.
-    ["1849","Brass fare","Oren Pike"],
-    ["1876","Black ribbon","Bea Marlow","Find the bell rope","A ribbon on a bell rope. A man named Silas waits underneath. He was the last one she made.","Cut the rope","I cut too late. The bell speaks his name and he walks into daylight against his will. Sabine keeps the ash in a watch."],
-    ["1898","Pocket watch","Ivo Lind","Take the watch","A list inside the case. Night workers, each trusted with a key, a route, a name. Someone has added my shift in fresh ink.","Steal the tongue","Sabine wants an heir with access to every street. I pocket the bell’s iron tongue. Without a voice, it cannot command me."]
+    ["1849","Brass fare","Oren Pike","Bracken Quay, the cholera winter"],
+    ["1861","Lamp hook","Nell Ashby","Bracken Quay, lighting-up time"],
+    ["1876","Black ribbon","Bea Marlow","Bracken Quay, under the bells"],
+    ["1888","Playbill","Cal Reyes","Bracken Quay, outside the Alhambra"],
+    ["1893","Ward book","Tamsin Okoye","Bracken Quay, the smallpox beds"],
+    ["1898","Pocket watch","Ivo Lind","Bracken Quay, a clockmaker’s"]
   ];
-  const locations=[[3,0],[-4,6],[4,-5]];
-  const relic=new T.Group();
-  relic.visible=false;
-  extraGroups.push(relic);
-  prop(relic,"block",0,.45,0,.48,.91,.52,0x543829);
-  prop(relic,"block",0,.92,0,.64,.08,.6,0x906538);
-  const token=prop(relic,"ball",0,1.13,0,.22,.21,.052,0xffcc68);
+  // At least one ordinary night in between. Nobody learns this in a week.
+  const REST=2;
   const cart=new T.Group(), wheels=[], legs=[];
   cart.visible=false;extraGroups.push(cart);
-  let oldStreet, walker, maker, beatAt=0, cartZ=-2, bellAt=0, ride=-1, spoke=0;
+  let oldStreet, winter, walker, maker, beatAt=0, cartZ=-2, bellAt=0, ride=-1, spoke=0;
   const soot=new T.Group();
   soot.visible=false;extraGroups.push(soot);
+  function layer(from){
+    const geo=new T.BufferGeometry();
+    for(const [name,source] of [["position",positions],["normal",normals],["color",colors]]){
+      geo.setAttribute(name,new T.Float32BufferAttribute(source.slice(from),3));
+      source.length=from;
+    }
+    const m=new T.Mesh(geo,street);
+    scene.add(m);
+    return m;
+  }
   function build(){
     // Bake a separate historical layer with the shared city geometry builder.
     const from=positions.length;
@@ -37,6 +46,7 @@ const echoes=(()=>{
         box(s*5.7,3.55,z,.51,.12,.51,0x1f2427);
       }
     }
+    oldStreet=layer(from);
     // The cholera winter: straw laid to quieten the wheels, a cart nobody looks
     // at, and a chalk cross on every door that has it inside.
     for(let i=0;i<46;i++) box(2.6*sin(i*7.1),.012,-24+i*1.05,.5+.4*sin(i),.012,.16,i%2?0x7d6c45:0x655739,i*1.3);
@@ -46,12 +56,7 @@ const echoes=(()=>{
     for(const e of [-1,1]) box(4.9+e*.52,.42,-4.3,.08,.84,.84,0x2a1f1a);
     for(let i=0;i<3;i++) box(4.72+i*.18,.9+i*.06,-4.6+.2*sin(i*3),.42,.27,1.72,[0x8d8a7c,0x7c7a70,0x99958a][i]);
     for(let i=0;i<9;i++) box(-5.6,.22,-19+i*4.4,.5,.44,.42,0x3f3026,i);
-    const geo=new T.BufferGeometry();
-    for(const [name,source] of [["position",positions],["normal",normals],["color",colors]]){
-      geo.setAttribute(name,new T.Float32BufferAttribute(source.slice(from),3));
-      source.length=from;
-    }
-    oldStreet=new T.Mesh(geo,street);scene.add(oldStreet);
+    winter=layer(from);
     prop(cart,"block",0,1.05,0,1.53,1.4,2.27,0x432630);
     prop(cart,"block",0,1.82,0,1.75,.16,2.43,0x16141c);
     prop(cart,"ball",0,1,-2.55,.69,.84,1.66,0x674532);
@@ -94,23 +99,32 @@ const echoes=(()=>{
     }
     for(let i=0;i<34;i++) prop(soot,"block",0,0,0,.035,.035,.035,i%4?0xd9dad6:0x4a4a4c).userData.at=[9*sin(i*9.1),(i*.37)%5,9*cos(i*5.3)];
   }
-  const index=()=>saveData.recalled||0;
+  // Saves from when there were three memories keep the first, and see the rest.
+  const index=()=>saveData.memories ??= saveData.recalled ? 1 : 0;
+  const due=()=>index()<tales.length && (!index() || saveData.lastMemory===undefined || town().night-saveData.lastMemory>=REST);
   function taste(a){
-    if(index()<3 && a.who?.name===tales[index()][2]){
+    if(due() && a.who?.name===tales[index()][2]){
       saveData.echoSource=a.who.name;
       notify("An older memory · return home");
     }
   }
+  const found=[null,
+    ["A lamp hook","The fare’s warm again. There’s something else in the lining with it that wasn’t there this morning: a brass hook, thumb-long, off the end of a lamplighter’s pole. It smells of gas."],
+    ["A black ribbon","There’s a ribbon wound round the fare. Black velvet, frayed at one end, where it’s been pulled out of somebody’s hands or off something heavy."],
+    ["A playbill","The fare’s wrapped in paper tonight. TONIGHT ONLY, it says. THE VANISHING GENTLEMAN. Somebody’s torn the date off."],
+    ["A ward book","A nurse’s notebook, in my coat, in a pocket I’ve emptied twice. Ruled in red. Half the names in it have a gap where the ink goes round something."],
+    ["A pocket watch","It’s ticking. I haven’t wound it. When I hold it up to the fare the two of them get warm together, and then they get hot."]
+  ];
   function offer(){
-    if(index()>=3 || story.lastMemory===town().night)return false;
-    const name=tales[index()][1];
-    if(story.echoSource && index()>0)enter();
-    else if(index()===0) fareOffer();
-    else panel("Lost property","Something is wedged in the lining of my coat.",[
-      ["Examine "+name,enter],["Leave it",()=>{story.lastMemory=town().night;humanity.finish()}]
+    if(!due() || story.leftAt===town().night)return false;
+    if(index()===0) fareOffer();
+    else panel(found[index()][0],found[index()][1]+(story.echoSource?" It started after "+firstName(story.echoSource)+".":""),[
+      ["Close my hand on it",()=>{sound.heart(.9,0);sound.tone(98,96,2.4,.16);enter()}],
+      ["Leave it in the coat",leave]
     ]);
     return true;
   }
+  const leave=()=>{story.leftAt=town().night;humanity.finish()};
   // The fare she left on the bar. It is the only thing in the coat that isn't mine.
   function fareOffer(){
     const fed=story.echoSource?" It’s been warm since last night. Since Oren.":" Tonight it’s warm.";
@@ -123,67 +137,54 @@ const echoes=(()=>{
         sound.tone(98,96,2.4,.16);
         enter();
       }],
-      ["Leave it in the coat",()=>{story.lastMemory=town().night;humanity.finish()}]
+      ["Leave it in the coat",leave]
     ]);
   }
   function enter(){
     story.echoStep=0;
     room("echo");
-    showDay(tales[index()][0],["Bracken Quay, the cholera winter","Bracken Quay, under the bells","Bracken Quay, a clockmaker’s"][index()]);
+    showDay(tales[index()][0],tales[index()][3]);
   }
   function start(){
     if(!oldStreet)build();
     humanity.clear();
     city.visible=false;
     street.uniforms.mist.value=clothMaterial.uniforms.mist.value=.086;
-    oldStreet.visible=cart.visible=true;
-    const [x,z]=locations[index()];
-    relic.position.set(x,0,z);
-    token.material.color.setHex(index()===1?0x5b1231:0xffdc70);
-    token.scale.set(index()===1?.09:.22,index()===1?.42:.21,.052);
-    relic.visible=!story.echoStep;
+    oldStreet.visible=true;winter.visible=index()===0;
     human.root.visible=false;
+    document.body.classList.add("memory");
+    duskLight(0);
+    ride=-1;spoke=0;bellAt=3;
+    if(index()>0) return witness.begin(index());
     p.model=walker.model;
     walker.model.root.visible=maker.model.root.visible=true;
     Object.assign(p,{x:0,z:15,dir:0,yaw:0});
     Object.assign(maker,{x:-3,z:-16});
     castOverride.push(maker);
-    beatAt=0;
-    document.body.classList.add("memory");
-    duskLight(0);
-    ride=-1;spoke=0;bellAt=3;
-    if(index()===0){
+    beatAt=0;cart.visible=true;
+    {
       const step=story.echoStep;
-      soot.visible=true;relic.visible=false;
+      soot.visible=true;
       cartZ=step===0?60:step===1?24:-2;
       Object.assign(p,{x:-1.2,z:19,yaw:0,dir:0});
       Object.assign(maker,{x:-3.35,z:-1.2,dir:.4,speed:0});
       maker.model.root.visible=step>=2;
       if(!step) say("These aren’t my hands. They’re cracked, and there’s rein-leather in the cracks.",8);
-      return;
     }
-    say((story.echoSource||tales[index()][1])+" · Bracken Quay, "+tales[index()][0],5);
   }
   function clearLayer(){
     document.body.classList.remove("memory");
     p.sitting=0;
     if(!oldStreet)return;
+    witness.clear();
     soot.visible=false;ride=-1;p.jump=0;
-    relic.visible=false;
-    oldStreet.visible=cart.visible=walker.model.root.visible=maker.model.root.visible=false;
+    oldStreet.visible=winter.visible=cart.visible=walker.model.root.visible=maker.model.root.visible=false;
     street.uniforms.mist.value=clothMaterial.uniforms.mist.value=S.fog;
-    if(p.model===walker.model && human){p.model=human;human.root.visible=true;}
-  }
-  function advance(){
-    const t=tales[index()],last=story.echoStep===1;
-    panel("Bracken Quay · "+t[0],t[last?6:4],[[last?"Wake":"Follow the wheels",()=>{
-      if(!last){story.echoStep=1;relic.visible=false;savePlace();return}
-      wakeUp("Now",[]);
-    }]]);
+    if(human && p.model!==human && !human.root.visible){p.model=human;human.root.visible=true;}
   }
   // Back to the side door, with the thing still in my hand.
   function wakeUp(name,lines){
-    story.recalled=index()+1;
+    story.memories=index()+1;
     story.lastMemory=town().night;
     story.echoSource=null;
     story.echoStep=0;
@@ -262,15 +263,12 @@ const echoes=(()=>{
       [["Open my hand",()=>wakeUp("Now",back)]]);
   }
   function goals(){
-    if(index()===0) return driver();
-    const t=tales[index()];
-    return story.echoStep?goal(-3,-15,t[5],advance,t[5]):goal(locations[index()][0],locations[index()][1],t[1],advance,t[3]);
+    return index() ? witness.goals() : driver();
   }
   function tick(){
-    token.rotation.y=roomTime*2;
-    let going=true;
-    if(index()===0) going=night1849(roomTime-(tick.at??roomTime));
-    else cart.position.set(-1.8,0,24-roomTime*3%49);
+    const dt=roomTime-(tick.at>roomTime?roomTime:tick.at??roomTime);
+    if(index()){tick.at=roomTime;return witness.tick(clamp(dt,0,.1))}
+    const going=night1849(dt);
     tick.at=roomTime;
     if(going) for(const w of wheels)w.rotation.x=-roomTime*6;
     for(let i=0;i<legs.length;i++)legs[i].rotation.x=going?.47*sin(roomTime*9+i*PI):0;
@@ -312,7 +310,7 @@ const echoes=(()=>{
   }
   // Faces are seen in close-up, and the ride from in front, where he can't look.
   function view(){
-    if(index()!==0) return;
+    if(index()) return witness.view();
     p.model.root.visible=true;
     if(ride>=0){
       const t=clamp(ride/13);
@@ -328,9 +326,10 @@ const echoes=(()=>{
     }
   }
   function moveOld(f,d){
-    if(ride>=0)return;
+    if(ride>=0 || (index() && witness.busy))return;
     p.x=clamp(p.x+sin(f)*d,-5.1,5.1);
     p.z=clamp(p.z-cos(f)*d,-22,21);
   }
-  return {offer,taste,start,clearLayer,goals,tick,moveOld,view};
+  return {offer,taste,start,clearLayer,goals,tick,moveOld,view,wakeUp,
+    get count(){return index()}, total:tales.length, soot};
 })();

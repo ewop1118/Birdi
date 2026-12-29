@@ -78,7 +78,7 @@ function strike(l) {
   a.low = 0;
   grip = (l.clean ? 5 : 2.2) + (l.snake ? 0 : 1);
   if (evolution.level(0) && hunger<98) {
-    grip += 2;
+    grip += evolution.practised("Claws") ? 3 : 2;
     hunger += 2;
   }
   progress = 0;

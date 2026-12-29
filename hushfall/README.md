@@ -37,15 +37,26 @@ Tap Drag near a body. Walk where you like and the body trails behind you. A mark
 
 On desktop use WASD, Shift to run, C to creep, mouse drag to look, Space for the main action, E to drag or drop and Escape to pause. Restart is in the pause menu. Portrait or leaving the tab pauses play.
 
-### Hunting styles
+### Learning the powers
 
-Tap Jaguar or Snake (Q) to switch on open ground. Jaguar uses normal walking noise with a short burst on impact or landing. Near a crate or brass ladder, tap Climb (F). Walk along the roof, face the street and drop on a target within six metres. Down (F) returns to the spot you climbed from. The seven fire escapes have new roof decks with amber corner lights.
+The hunts begin with nothing but a pounce. Every other ability is learned by watching one of Sabine’s people use it in a memory, and once in each memory you do it yourself. A memory comes after a shift, with at least one ordinary hunt between one and the next, and the cathedral waits until all six have been seen. You can leave one in your coat for another night.
 
-Snake slips silently along walls and squeezes through smaller gaps. Stand still in shadow for 0.8 seconds until Coiled appears. Strike within four metres before moving. An uncoiled strike is risky and needs 1.65 metres. Slide clear of narrow gaps before switching or dragging. predator.js handles both styles, traversal, and impact timing.
+| Memory | Whose night | What it teaches |
+|---|---|---|
+| 1849 | Josiah Pike, driver | Nothing yet |
+| 1861 | Tom Ashby, lamplighter | Pulse, Snake |
+| 1876 | Ada Marlow, seamstress | Jaguar, Claws |
+| 1888 | Mateo Reyes, stagehand | Slip, Bound, Bats |
+| 1893 | Sister Okoye, night nurse | Calm, Forget |
+| 1898 | Emil Lind, clockmaker | Blackout, Wall climb, Wings |
 
-### Evolution
+Snake (Q) slips silently along walls and through smaller gaps. Stand still in shadow until Coiled appears, then strike within four metres. An uncoiled strike is risky and needs 1.65 metres. Jaguar climbs crates and brass ladders (Climb, F). Walk along the roof, face the street and drop on a target within six metres. Down (F) returns to the spot you climbed from.
 
-Getting home banks the night’s blood. Open Evolution after a win or from the title to spend it. Each path unlocks in order. Body adds claws (+2 hunger on a grip), two extra metres of reach (+4 when needed), wall holds (+5 via Climb), then wings. Face another roof while perched and choose Wings from Powers (R). Shadow grants a forward dash from darkness, four seconds as bats and a lamp blackout lasting until dawn. Mind reveals hearts through walls for twelve seconds, calms frightened people and removes a nearby witness’s memory. The Powers menu shows hunger costs. Changes to fangs, hands, veins, eyes and wings attach to the saved character during hunts. Progress lives under evolution in the story save.
+Claws hold a victim longer (+2 hunger on a grip). Bound adds two metres of reach (+4 when needed). Wall climb works on any tall masonry (+5). The rest are in the Powers menu (R): Slip dashes out of darkness, Bats is four seconds nobody can see, Blackout puts a lamp out until dawn, Pulse shows hearts through walls for twelve seconds, Calm settles a frightened person, Forget removes a witness’s memory, and Wings glide to another roof while perched.
+
+Getting home banks the night’s blood. In Evolution, blood pays for practising what you have already learned, which makes it cheaper or better. It never buys a new power. Older saves keep the powers they had bought, and can still see the five new memories.
+
+witness.js holds the five scenes as lists of steps, predator.js both hunting styles, and evolution.js what is known and practised.
 
 ### Humanity
 
@@ -57,11 +68,11 @@ The Gazette reports heat after successful hunts. Rumors begin at 20, curfew at 4
 
 ### The old quay
 
-The first memory is a scene of its own. The woman in grey left a brass fare on the bar, and one night after a shift it is warm. Close your hand on it to spend a night in 1849 as Josiah Pike, a carriage driver who is offered a job. After later shifts, examine the ribbon and watch in order. Feeding on Oren, Bea or Ivo respectively triggers the corresponding memory automatically when the shift ends. The other two have two playable destinations each. echoes.js bakes a gaslit version of the first street and keeps the contemporary streets and traffic out of view.
+The woman in grey left a brass fare on the bar. After a returning shift it is warm. Close your hand on it to spend a night in 1849 as Josiah Pike, a carriage driver who is offered a job. The later memories each arrive with something new in the lining of the coat. Feeding on the descendant of whoever is in the next one marks it. echoes.js bakes a gaslit version of the first street, keeps the contemporary streets out of view and holds the 1849 ride.
 
 ### The cathedral
 
-After three memories, accept Sabine’s invitation. Follow the bearing into both side chapels. Coil in Snake form in each green ring. Use Pulse at the crypt tomb, then carry the heartbeat back along a shadowed aisle to the choir. Renew Pulse if needed. Sabine hunts noisy movement, borrows familiar voices and sends bats through the dark. Allies distract her. Pulse quiets apparitions of the dead.
+After all six memories, accept Sabine’s invitation. Follow the bearing into both side chapels. Coil in Snake form in each green ring. Use Pulse at the crypt tomb, then carry the heartbeat back along a shadowed aisle to the choir. Renew Pulse if needed. Sabine hunts noisy movement, borrows familiar voices and sends bats through the dark. Allies distract her. Pulse quiets apparitions of the dead.
 
 In Jaguar form climb the east bell tower and stay by the rope to cut it. Descend and climb the west gallery, or aim Wings across the nave. Drop when Sabine passes below. Claws cut faster, Bound extends drop reach and Wall climb widens ladder access. Slip and Bats help cross the nave. Blackout extends cover, Calm suppresses the swarm and gaze, and Forget sends Sabine back to the choir during pursuit. Each final choice plays a short scene. Killing and joining are always available. Freedom needs at least 50 humanity, one ally and city heat below 75. You can leave and try again after another shift. cathedral.js manages the room and outcomes.
 
