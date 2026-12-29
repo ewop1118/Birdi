@@ -311,6 +311,8 @@ for (let type of ["touchstart", "touchend", "touchcancel"])
 }
 onkeydown = (e) => {
   if (e.repeat || e.target.tagName === "INPUT") return;
+  if(mode==="refuge"){e.preventDefault();return refuge.key(e.code)}
+  if(e.code==="KeyE" && refuge.enter())return;
   if (mode === "story") {
     if (e.code === "Escape") {
       storyPause();
@@ -511,6 +513,10 @@ function ui() {
   hide($("powers"),!(evolution.level(1)||evolution.level(2)||evolution.level(0)>=4));
   if(cathedral.active)cathedral.ui();
   empire.ui();
+  if(refuge.door()){
+    show($("action"),"text","Enter");
+    show($("hintText"),"text","Slip inside · E");
+  }
 }
 function tick(dt) {
   dt = predator.freeze(dt);
@@ -543,7 +549,7 @@ function tick(dt) {
   heartbeat(dt);
   if (!predator.high && blood >= S.goal && !victim && !leap && dist(p, home) < S.home)
     end("Home");
-  journeys.update();
+  journeys.update(dt);
   if(blood<S.goal)journeys.replenish(dt);
 }
 // Project the actual doorway separately from the pathfinding arrow.
@@ -562,7 +568,8 @@ function homeMarker() {
 function frame(now) {
   let dt = Math.min(0.5, (now - previous) / 1000);
   previous = now;
-  if (mode === "create") creatorFrame(dt);
+  if(mode==="refuge")refuge.draw(dt);
+  else if (mode === "create") creatorFrame(dt);
   else if (mode === "story") storyFrame(dt);
   else if (mode === "play") {
     while (dt > 0 && mode === "play") {

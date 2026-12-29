@@ -762,3 +762,25 @@ check("Doorways",function(){
   assert(people.filter(o=>!o.dead).length>=6);
  }
 });
+
+check("Follow home",function(){
+ saveData={ch:4};restart();
+ for(let i=0;i<3;i++){
+  const a=people[0];a.trip={door:exits[1],leave:0};
+  Object.assign(a,exits[1],{dir:-PI/2,alert:0,fear:0});
+  Object.assign(p,{x:a.x+1.6,z:a.z,crouch:true});
+  journeys.update(2);elapsed+=7;journeys.update(.1);
+  assert(refuge.enter());suspicion=40;
+  if(!i){refuge.key("KeyH");refuge.draw(4);assert(suspicion<40);refuge.key("KeyE")}
+  else if(i===1){refuge.draw(12);assert(suspicion>=65)}
+  else {refuge.key("KeyF");assert.equal(blood,26);assert(suspicion>=65)}
+  assert.equal(mode,"play");
+ }
+});
+
+check("Grey arrival",function(){
+ saveData={ch:5,memories:6};launch(5,true);
+ for(let i=0;i<185;i++){tick(1/30);if(i%15===0){camera();renderNight();assert(Number.isFinite(cam.position.y))}}
+ assert(!nave.opening && cathedral.phase===0);
+ cathedral.clearRoom();assert(city.visible);
+});

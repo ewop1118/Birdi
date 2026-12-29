@@ -207,6 +207,7 @@ function camera() {
   cam.fov = 59 + 7 * p.air + 4*hit;
   cam.updateProjectionMatrix();
   cam.updateMatrixWorld();
+  if(cathedral.active)nave.view();
   const cut = !viewClear(x, z, yaw, radius, p);
   view.fade = clamp((view.fade || 0) + (cut ? 1 : -1) * dt * 8);
   street.uniforms.focus.value.set(x, z, radius, 1 - 0.75 * view.tight + view.fade * (1 + 0.75 * view.tight));
@@ -214,6 +215,7 @@ function camera() {
 function press() {
   if (evolution.bats || mode !== "play" || leap || dragging || predator.moving) return;
   if(cathedral.active)return cathedral.act();
+  if(refuge.enter())return;
   if (victim) {
     if (!feeding && progress === 0 && blood >= S.goal) bonusDanger(victim);
     feeding = true;

@@ -556,3 +556,11 @@ small {
   width: max-content;
   text-align: center;
 }
+
+#refuge:not([hidden]){
+ position:fixed;inset:auto 0 env(safe-area-inset-bottom,0);z-index:45;
+ display:flex;flex-wrap:wrap;justify-content:center;gap:5px;
+ background:linear-gradient(transparent,#09121df5 32%);padding:15px 8px 8px;
+}
+#refuge div{width:100%;text-align:center;font:600 13px Georgia;color:#ffe4bb;text-shadow:0 2px 3px black}
+#refuge button{font-size:clamp(10px,1.5vw,14px);min-height:44px;padding:6px 10px}
