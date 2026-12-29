@@ -61,7 +61,7 @@ function hideFront() {
   $("eyebrow").textContent = "Chapter IV · The Hunt";
 }
 function storyLocked() {
-  return !$("overlay").hidden;
+  return !$("overlay").hidden || atlas.open;
 }
 function indoors() {
   return !!story && ["bar", "flat", "shop"].includes(story.room);
@@ -648,11 +648,16 @@ function markerUI() {
       x = sin(angle(p, o) - p.yaw) > 0 ? 91 : 9;
       y = 44;
     }
+    // Leave the corner map its corner.
+    const low = (100 * (barBottom + 46 + asideRoom)) / innerHeight,
+      map = $("minimap").hidden ? null : $("minimap").getBoundingClientRect();
+    if (map && y * innerHeight < (map.bottom + 24) * 100)
+      x = Math.max(x, (100 * (map.right + el.offsetWidth / 2 + 8)) / innerWidth);
     show(el, "left", clamp(x, 9, 91).toFixed(1) + "%");
     show(
       el,
       "top",
-      clamp(y, (100 * (barBottom + 46 + asideRoom)) / innerHeight, 65).toFixed(1) + "%",
+      clamp(y, low, 65).toFixed(1) + "%",
     );
     el.onclick = () => {
       current = o;
@@ -811,6 +816,7 @@ function storyFrame(dt) {
   speechUI();
   markerUI();
   purseUI();
+  atlas.ui();
   showDecor();
   afterHours.tick();
   renderNight();

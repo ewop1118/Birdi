@@ -568,6 +568,7 @@ function frame(now) {
     camera();
     ui();
     veilUI();
+    atlas.ui();
     homeMarker();
     afterHours.tick();
     renderNight();

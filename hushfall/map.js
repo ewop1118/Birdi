@@ -1,0 +1,270 @@
+// A small map in the corner and the whole quay behind it. Both are drawn from
+// the same walls people bump into, so what they show is what is there.
+const atlas = (() => {
+  const X0 = -8.5, Z0 = -26, W = 66, H = 67, K = 9;
+  const streets = [["Friday Street", 0, 8.2, 1], ["Market Street", 22, -9, 1], ["Third Street", 48, -3, 1], ["Quay Road", 11.2, 0, 0]];
+  const spots = [["Yew Park", 12.2, -21.2], ["Cathedral lane", 0.5, 33]];
+  let sheet = null, last = 0, open = false, was = "";
+  const small = document.createElement("canvas"), box_ = document.createElement("button"), big = document.createElement("div");
+  box_.id = "minimap";
+  box_.hidden = true;
+  box_.setAttribute("aria-label", "Open the map");
+  small.width = small.height = 184;
+  box_.append(small);
+  document.getElementById("hud").append(box_);
+  big.id = "atlas";
+  big.hidden = true;
+  const page = document.createElement("canvas"), side = document.createElement("div"), shut_ = document.createElement("button");
+  shut_.textContent = "Close";
+  side.className = "legend";
+  big.append(page, side, shut_);
+  document.body.append(big);
+
+  // Ground, roads, kerbs, buildings and what stands on the pavement.
+  function draw() {
+    sheet = document.createElement("canvas");
+    sheet.width = W * K;
+    sheet.height = H * K;
+    const g = sheet.getContext("2d"), r = (x, z, w, d, c) => {
+      g.fillStyle = c;
+      g.fillRect((x - w / 2 - X0) * K, (z - d / 2 - Z0) * K, w * K, d * K);
+    };
+    g.fillStyle = "#0a1119";
+    g.fillRect(0, 0, sheet.width, sheet.height);
+    r(24, 0, 63, 50, "#3b4650");
+    r(0.5, 32, 5, 17, "#333d46");
+    for (const [x, w] of [[0, 6.6], [22, 6.6], [48, 6.6]]) r(x, 0, w, 50, "#222c36");
+    r(11, 0, 22, 4.8, "#222c36");
+    r(13, -21, 14, 6, "#2f4139");
+    // Kerb lines and crossings.
+    for (const x of [-3.4, 3.4, 18.6, 25.4, 44.6, 51.4]) r(x, 0, 0.14, 50, "#5a656b");
+    for (const [x, z] of [[0, 3.7], [22, 3.7], [22, -3.7], [48, 11.4]]) for (let i = -3; i <= 3; i++) r(x + i * 0.94, z, 0.5, 1.7, "#6c7474");
+    // Lamplight, where there is any.
+    for (const l of lamps) {
+      const x = (l.x - X0) * K, z = (l.y - Z0) * K, glow = g.createRadialGradient(x, z, 0, x, z, 5.2 * K);
+      glow.addColorStop?.(0, "#ffb86838");
+      glow.addColorStop?.(1, "#ffb86800");
+      g.fillStyle = glow;
+      g.fillRect(x - 6 * K, z - 6 * K, 12 * K, 12 * K);
+    }
+    for (const w of walls) if (w.h > 4.99 && w.w > 0.4) {
+      r(w.x, w.z, w.w * 2, w.d * 2, "#0f1820");
+      r(w.x, w.z, w.w * 2 - 0.36, w.d * 2 - 0.36, "#1a2530");
+    }
+    for (const w of walls) if (w.h <= 4 && w.w * w.d > 0.05) r(w.x, w.z, Math.max(0.5, w.w * 1.8), Math.max(0.5, w.d * 1.8), "#59626a");
+    for (const o of cityDoors) r(o.x + o.s * 0.1, o.z, 0.5, 1.4, "#8a7450");
+    g.font = "italic 15px Georgia";
+    g.textAlign = "center";
+    g.fillStyle = "#a9b3b1";
+    for (const [name, x, z, up] of streets) {
+      g.save();
+      g.translate((x - X0) * K, (z - Z0) * K);
+      if (up) g.rotate(-PI / 2);
+      g.fillText(name, 0, 5);
+      g.restore();
+    }
+    for (const [name, x, z] of spots) {
+      g.save();
+      g.translate((x - X0) * K, (z - Z0) * K);
+      if (x < 2) g.rotate(-PI / 2);
+      g.fillText(name, 0, 5);
+      g.restore();
+    }
+  }
+  const book = () => story || saveData;
+  const outside = () => city.visible && !cathedral.active && (mode === "play" || (mode === "story" && !indoors() && !bench && !["echo", "vigil", "wood"].includes(story.room)));
+  const tone = { late: "#ffc65c", thrift: "#ff9cc0", hair: "#ffdf8c", pawn: "#c9d06a", tailor: "#d8b6ff" };
+  // What the person holding the map would know. Nothing it shows is a guess.
+  function marks_() {
+    const list = [{ x: home.x, z: home.z, kind: "home", name: "Home", c: "#ffdca6" }];
+    if (mode === "story" ? story.ch < 3 || story.ch === 4.5 : true) list.push({ x: 54.4, z: -21, kind: "work", name: jobIndex() ? jobs[jobIndex()].clock : "The bar · work", c: "#f0a860" });
+    for (const [k, o] of Object.entries(storefronts)) if (book().found?.[k]) list.push({ x: o.door.x, z: o.door.z, kind: "shop", name: o.name, c: tone[k], letter: o.name.replace("The ", "")[0] });
+    const seen = (a) => dist(a, p) < 15 && clear(p, a, 0.01, 1.7);
+    if (mode === "story") {
+      for (const a of strollers) if (a.on && a.model.root.visible && a.state !== "inside" && isMet(a) && seen(a)) list.push({ x: a.x, z: a.z, kind: "friend", name: firstName(a.who.name), c: "#8fd2c4" });
+      for (const o of current_()) if (!o.extra || o.big) list.push({ x: o.x, z: o.z, kind: "goal", name: o.label, c: "#ffd68a" });
+    } else {
+      // On a hunt it marks only who you can see. Not who is alone, and not who is worth it.
+      for (const a of people) if (!a.dead && !a.gone && !a.hidden && a.model.root.visible && seen(a)) list.push({ x: a.x, z: a.z, kind: "someone", c: "#aeb9bd" });
+      if (hunter && seen(hunter)) list.push({ x: hunter.x, z: hunter.z, kind: "patrol", name: "Hunter", c: "#ff6d5c" });
+      if (blood >= S.goal) list.push({ x: home.x, z: home.z, kind: "goal", name: "Home before dawn", c: "#ffd68a" });
+    }
+    return list;
+  }
+  function current_() {
+    try {
+      return cab ? cabGoals()[0] : objectives()[0];
+    } catch (e) {
+      return [];
+    }
+  }
+  // The same symbols at either size.
+  function symbol(g, m, x, y, s) {
+    g.save();
+    g.translate(x, y);
+    g.fillStyle = m.c;
+    g.strokeStyle = "#0a1119";
+    g.lineWidth = s * 0.22;
+    g.beginPath();
+    if (m.kind === "home") {
+      g.moveTo(0, -s);
+      g.lineTo(s, -s * 0.05);
+      g.lineTo(s * 0.68, -s * 0.05);
+      g.lineTo(s * 0.68, s * 0.85);
+      g.lineTo(-s * 0.68, s * 0.85);
+      g.lineTo(-s * 0.68, -s * 0.05);
+      g.lineTo(-s, -s * 0.05);
+    } else if (m.kind === "work") g.rect(-s * 0.8, -s * 0.55, s * 1.6, s * 1.25);
+    else if (m.kind === "goal") {
+      g.moveTo(0, -s * 1.1);
+      g.lineTo(s * 0.8, 0);
+      g.lineTo(0, s * 1.1);
+      g.lineTo(-s * 0.8, 0);
+    } else if (m.kind === "patrol") {
+      g.moveTo(0, s);
+      g.lineTo(-s, -s * 0.8);
+      g.lineTo(s, -s * 0.8);
+    } else if (m.kind === "shop") g.rect(-s * 0.78, -s * 0.78, s * 1.56, s * 1.56);
+    else g.arc(0, 0, s * 0.55, 0, 7);
+    g.closePath();
+    g.stroke();
+    g.fill();
+    if (m.kind === "work") {
+      g.fillRect(-s * 0.35, -s * 0.9, s * 0.7, s * 0.4);
+    }
+    if (m.letter && s > 6) {
+      g.fillStyle = "#0a1119";
+      g.font = "bold " + Math.round(s * 1.25) + "px Arial";
+      g.textAlign = "center";
+      g.fillText(m.letter, 0, s * 0.44);
+    }
+    g.restore();
+  }
+  function you(g, x, y, s) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(cab ? cab.dir : p.dir);
+    g.fillStyle = "#fff6e0";
+    g.strokeStyle = "#0a1119";
+    g.lineWidth = s * 0.3;
+    g.beginPath();
+    g.moveTo(0, -s * 1.2);
+    g.lineTo(s * 0.82, s);
+    g.lineTo(0, s * 0.5);
+    g.lineTo(-s * 0.82, s);
+    g.closePath();
+    g.stroke();
+    g.fill();
+    g.restore();
+  }
+  function ui() {
+    // Shops go on the map once you have walked past the window.
+    if (outside() && mode === "story") for (const [k, o] of Object.entries(storefronts)) if (!story.found?.[k] && dist(o.door, p) < 8 && clear(p, o.door, 0.01, 1.6)) (story.found ??= {})[k] = true;
+    const on = outside() && !open;
+    hide(box_, !on);
+    document.body.classList.toggle("mapped", on);
+    if (!on) return;
+    const now = performance.now();
+    if (now - last < 90) return;
+    last = now;
+    if (!sheet) draw();
+    const g = small.getContext("2d"), size = 184, z = 5.4, cx = p.x, cz = p.z;
+    g.fillStyle = "#0a1119";
+    g.fillRect(0, 0, size, size);
+    const half = size / 2 / z;
+    g.drawImage(sheet, (cx - half - X0) * K, (cz - half - Z0) * K, half * 2 * K, half * 2 * K, 0, 0, size, size);
+    for (const m of marks_()) {
+      let x = size / 2 + (m.x - cx) * z, y = size / 2 + (m.z - cz) * z;
+      const off = x < 12 || y < 12 || x > size - 12 || y > size - 12;
+      if (off && !["goal", "home", "work"].includes(m.kind)) continue;
+      if (off) {
+        const k = Math.min(...[[x, size], [y, size]].map(([v, s]) => (s / 2 - 13) / Math.max(1, Math.abs(v - s / 2))));
+        x = size / 2 + (x - size / 2) * k;
+        y = size / 2 + (y - size / 2) * k;
+      }
+      symbol(g, m, x, y, off ? 7 : m.kind === "friend" || m.kind === "someone" ? 8 : 9);
+    }
+    you(g, size / 2, size / 2, 9);
+  }
+  function show_() {
+    if (open || !outside() || (mode === "story" && storyLocked())) return;
+    open = true;
+    was = mode;
+    resetInput();
+    if (mode === "play") mode = "map";
+    if (!sheet) draw();
+    big.hidden = false;
+    const list = was === "play" ? withMode("play", marks_) : marks_();
+    // Fit the page to the screen without squashing the town.
+    const room_ = { w: innerWidth * 0.62, h: innerHeight - 24 }, k = Math.min(room_.w / W, room_.h / H), dpr = Math.min(2, window.devicePixelRatio || 1);
+    page.width = W * k * dpr;
+    page.height = H * k * dpr;
+    page.style.width = W * k + "px";
+    page.style.height = H * k + "px";
+    const g = page.getContext("2d"), s = k * dpr;
+    g.drawImage(sheet, 0, 0, page.width, page.height);
+    for (const m of list) symbol(g, m, (m.x - X0) * s, (m.z - Z0) * s, (m.kind === "friend" || m.kind === "someone" ? 6 : 7.5) * dpr);
+    you(g, (p.x - X0) * s, (p.z - Z0) * s, 7 * dpr);
+    side.replaceChildren();
+    const title = document.createElement("b"), under = document.createElement("i");
+    title.textContent = "Bracken Quay";
+    const at = quarters.find((q) => q.near(p)), names = ["Friday Street", "Market Street", "Third Street"];
+    under.textContent = "I’m " + (p.z > 25 ? "in Cathedral lane" : at ? "near " + names[quarters.indexOf(at)] : "between streets");
+    side.append(title, under);
+    const shown = new Set();
+    const lines = [{ kind: "you", name: "Me" }, ...list.filter((m) => m.name)];
+    for (const m of lines) {
+      if (shown.has(m.name) || (m.kind === "goal" && list.some((o) => o !== m && o.kind !== "goal" && dist(o, m) < 1.5))) continue;
+      shown.add(m.name);
+      const row = document.createElement("span"), key = document.createElement("canvas");
+      key.width = key.height = 40;
+      const q = key.getContext("2d");
+      if (m.kind === "you") {
+        q.save();
+        q.translate(20, 22);
+        q.fillStyle = "#fff6e0";
+        q.beginPath();
+        q.moveTo(0, -14);
+        q.lineTo(9, 11);
+        q.lineTo(0, 6);
+        q.lineTo(-9, 11);
+        q.fill();
+        q.restore();
+      } else symbol(q, m, 20, 20, 12);
+      row.append(key, m.name);
+      side.append(row);
+    }
+    const missing = Object.keys(storefronts).filter((x) => !book().found?.[x]).length;
+    if (missing && was === "story") {
+      const hint = document.createElement("i");
+      hint.textContent = missing === 5 ? "I don’t know the shops yet." : "There are streets I haven’t looked down.";
+      side.append(hint);
+    }
+  }
+  function withMode(m, f) {
+    const old = mode;
+    mode = m;
+    const v = f();
+    mode = old;
+    return v;
+  }
+  function close() {
+    if (!open) return;
+    open = false;
+    big.hidden = true;
+    if (mode === "map") mode = was;
+    resetInput();
+  }
+  box_.onclick = show_;
+  shut_.onclick = close;
+  page.onclick = close;
+  addEventListener("keydown", (e) => {
+    if (e.repeat) return;
+    if (e.code === "KeyM") open ? close() : show_();
+    else if (open && e.code === "Escape") {
+      e.stopImmediatePropagation?.();
+      close();
+    } else if (e.code === "KeyB" && mode === "story" && !purse.hidden && !storyLocked()) openBag();
+  }, true);
+  return { ui, show: show_, close, marks: marks_, get open() { return open; } };
+})();
