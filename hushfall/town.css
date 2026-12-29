@@ -249,3 +249,7 @@ body.memory #hud::after {
 }
 body.memory #hud::before { top: 0; }
 body.memory #hud::after { bottom: 0; }
+/* In the hunt, Rook's button waits under the corner map. */
+#detective {
+  top: calc(var(--bar) + 18px + clamp(84px, 23vh, 124px));
+}
