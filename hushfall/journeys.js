@@ -130,9 +130,9 @@ const journeys=(()=>{
       do{who=regulars.get(id++)}while(town().missing.includes(who.name)||arrivals.some(a=>a.who.name===who.name)||people.some(a=>a.who.name===who.name));
     }
     const a=makePerson(coats[k%coats.length],pace,path,200+k,who.look||strangerLook(k+11+killed*5));
-    // Join the local leg rather than crossing town to waypoint zero.
-    const next=a.points.reduce((i,n,j)=>dist(n,door)<dist(a.points[i],door)?j:i,0);
-    Object.assign(a,door,{who,next,safe:1.5});
+    // Keep to the streets around this door rather than joining a shared route.
+    a.points=strollFrom(door);
+    Object.assign(a,door,{who,next:a.points.length>1?1:0,safe:1.5});
     people.push(a);plan(a);
     if(windows.has(door))windows.get(door).visible=false;
     if(dist(door,p)<18)notify("A door opens down the street");
