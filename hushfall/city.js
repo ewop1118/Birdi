@@ -1,0 +1,254 @@
+// What the town is furnished with: towers, street furniture and hiding places.
+// world.js calls furnishCity() while it is still baking the static mesh.
+
+// w and d are half sizes. lift is how high the body goes to get in, sink how
+// far it drops, room how many bodies fit.
+const hideKinds = {
+  crate: { name: "crate", w: 0.9, d: 0.9, h: 1.7, lift: 1.81, room: 1, done: "Lid down. Just a crate." },
+  dumpster: { name: "dumpster", w: 0.55, d: 0.95, h: 1.28, lift: 1.6, room: 2, done: "Collection isn’t till Thursday." },
+  trunk: { name: "car trunk", w: 0, d: 0, lift: 1.2, room: 1, done: "Not your car. Not your problem." },
+  sewer: { name: "sewer", w: 0.42, d: 0.42, lift: 0.14, sink: 1.55, room: 3, done: "Water carries it away." },
+  cellar: { name: "cellar", w: 0.62, d: 0.85, h: 0.5, lift: 0.7, sink: 1.35, room: 2, done: "Nobody goes down there." },
+  skip: { name: "skip", w: 0.8, d: 1.6, h: 1.2, lift: 1.5, room: 3, done: "Under the tarp, with the plaster." },
+  heap: { name: "trash pile", w: 0.55, d: 0.75, h: 0.75, lift: 0.95, room: 1, done: "One more bag among the bags." },
+};
+const hideSpots = {
+  dumpster: [[-6.38, 8.6], [16.62, -5.4], [28.38, -7], [54.38, 13.4], [41.62, -21]],
+  sewer: [[0.2, 11.4], [0, -8.2], [22, 6.6], [22.3, -20.4], [48, -14], [48, 14.4], [35, -9.4], [11, 4]],
+  cellar: [[-6.32, -7.8], [16.7, 7.6], [28.3, 18.4], [41.7, 7.4], [5.3, -13.6]],
+  skip: [[53.3, -14.6], [28, 0.9]],
+  heap: [[-6.4, 1.4], [41.55, -4.6], [28.4, -12.4], [5.4, 13.4], [54.4, 9.4]],
+};
+const cabRank = [0x23303a, 0x4a2b2f, 0x2c4440, 0x54503f, 0x2a3550, 0x3a3a3f, 0x5b3a2a, 0x233b47, 0x474d52];
+function addHide(kind, x, z, extra = {}) {
+  hides.push({ kind, x, z, ...hideKinds[kind], held: 0, used: false, open: 0, axis: 0, ...extra });
+}
+function octagon(x, y, z, r, h, c) {
+  for (let i = 0; i < 4; i++) box(x, y, z, r * 2, h, r * 0.83, c, (i * PI) / 4);
+}
+// One flat lit window. Far cheaper than a box, for the hundreds up high.
+function pane(x, y, z, w, h, face, c) {
+  const [nx, nz] = face,
+    ux = -nz * w * 0.5,
+    uz = nx * w * 0.5,
+    a = [x - ux, y - h / 2, z - uz],
+    b = [x + ux, y - h / 2, z + uz],
+    e = [x + ux, y + h / 2, z + uz],
+    f = [x - ux, y + h / 2, z - uz];
+  for (const v of [a, e, b, a, f, e]) {
+    positions.push(...v);
+    normals.push(nx, 0, nz);
+    colors.push((c >> 16) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255);
+  }
+}
+const beacons = [],
+  vents = [
+    [0.2, 11.4], [22, 6.6], [48, -14], [35, -9.4], [11, 4], [22.3, -20.4], [48, 14.4], [0, -8.2],
+  ];
+// Office towers behind the old streets. Only the faces you can see get windows.
+function tower(x, z, w, d, h, faces, n) {
+  const c = [0x1c2934, 0x232d3a, 0x27303a, 0x1a2730][n % 4],
+    tiers = h > 34 ? 3 : 2;
+  let from = 0;
+  for (let k = 0; k < tiers; k++) {
+    const to = h * [0.62, 0.86, 1][k + (3 - tiers) * (k ? 1 : 0)],
+      s = 1 - k * 0.2,
+      W = w * s,
+      D = d * s;
+    box(x, (from + to) / 2, z, W, to - from, D, c);
+    box(x, to, z, W + 0.4, 0.35, D + 0.4, 0x111c26);
+    for (const [nx, nz] of faces) {
+      const L = nx ? D : W,
+        off = (nx ? W : D) / 2 + 0.03,
+        glass = random() > 0.5 ? 0xf3c98a : 0xd9e6d2;
+      for (let y = from + 1.4; y < to - 1; y += 2.1)
+        for (let u = -L / 2 + 0.9; u < L / 2 - 0.5; u += 1.35) {
+          const on = random();
+          if (on > 0.36) continue;
+          pane(x + (nx ? nx * off : u), y, z + (nx ? u : nz * off), 0.8, 1.15, [nx, nz], on < 0.03 ? 0xffffff : on < 0.24 ? glass : 0xb88f5e);
+        }
+    }
+    from = to;
+  }
+  if (n % 3 === 0) {
+    box(x, h + 3, z, 0.3, 6, 0.3, 0x0f1820);
+    beacons.push([x, h + 6.2, z]);
+  } else if (n % 3 === 1) {
+    // Water tank on legs.
+    for (const s of [-1, 1]) for (const t of [-1, 1]) box(x + s, h + 0.9, z + t, 0.18, 1.8, 0.18, 0x141d25);
+    box(x, h + 2.9, z, 2.7, 2.4, 2.7, 0x3a2f2b);
+    box(x, h + 4.3, z, 2, 0.6, 2, 0x241f20);
+  } else {
+    box(x + w * 0.16, h + 1, z, w * 0.3, 2, d * 0.3, 0x141d25);
+    beacons.push([x + w * 0.16, h + 2.3, z]);
+  }
+}
+function fireEscape(x, z, side, h) {
+  const iron = 0x121b23,
+    X = x + side * 0.55;
+  for (let y = 4.1; y < h - 1.5; y += 3.25) {
+    box(X, y, z, 1, 0.08, 2.9, iron);
+    for (const e of [0.35, 0.85]) box(X + side * 0.48, y + e, z, 0.05, 0.05, 2.9, iron);
+    for (let i = -2; i <= 2; i++) box(X + side * 0.48, y + 0.45, z + i * 0.72, 0.05, 0.9, 0.05, iron);
+    if (y + 3.25 < h - 1.5)
+      for (let i = 0; i < 9; i++) box(X, y + 0.36 * (i + 0.5), z - 1.1 + i * 0.25, 0.55, 0.05, 0.16, iron);
+  }
+  for (let i = 0; i < 5; i++) box(X, 2.5 + i * 0.34, z + 1.2, 0.45, 0.05, 0.05, iron);
+}
+function awning(x, z, side, w, c) {
+  for (let i = 0; i < w / 0.4; i++) {
+    const u = z - w / 2 + 0.2 + i * 0.4,
+      k = i % 2 ? c : 0xb8ab8c;
+    for (let j = 0; j < 3; j++) box(x + side * (0.24 + j * 0.34), 3.12 - j * 0.16, u, 0.36, 0.07, 0.4, k);
+    box(x + side * 1.1, 2.62, u, 0.04, 0.2, 0.4, k);
+  }
+}
+// A road tunnel through the end buildings, where traffic comes and goes.
+function archway(x, z, s) {
+  box(x, 1.95, z - s * 0.02, 4.5, 3.9, 0.12, 0x05090d);
+  for (const e of [-1, 1]) box(x + e * 2.42, 2.05, z - s * 0.12, 0.42, 4.1, 0.4, 0x3b444b);
+  box(x, 4.15, z - s * 0.12, 5.3, 0.5, 0.42, 0x3b444b);
+  box(x, 4.52, z - s * 0.12, 5.6, 0.16, 0.5, 0x252e36);
+  for (let i = -3; i <= 3; i++) box(x + i * 0.7, 4.15, z - s * 0.34, 0.34, 0.16, 0.04, i % 2 ? 0x2a2118 : 0xe7b54c);
+}
+function furnishCity() {
+  // Skyline.
+  let n = 0;
+  for (let x = -21; x <= 72; x += 10.5) {
+    if (x > 2 && x < 20) {
+      n++;
+      continue;
+    }
+    tower(x + random() * 2, -41 - random() * 5, 8, 8, 32 + random() * 32, [[0, 1]], n++);
+  }
+  for (let x = -14; x <= 70; x += 10.5) tower(x + random() * 2, 43.5 + random() * 5, 8, 8, 30 + random() * 32, [[0, -1]], n++);
+  for (let z = -27; z <= 28; z += 11) {
+    tower(-22 - random() * 3, z, 8.5, 8.5, 26 + random() * 26, [[1, 0]], n++);
+    tower(70 + random() * 3, z, 8.5, 8.5, 26 + random() * 26, [[-1, 0]], n++);
+  }
+  // Tunnels, crossings and traffic lights.
+  for (const x of [0, 22, 48]) archway(x, -24.9, -1);
+  for (const x of [22, 48]) archway(x, 24.9, 1);
+  for (const [x, z] of [[0, 3.7], [22, 3.7], [22, -3.7], [48, 11.4]])
+    for (let i = -3; i <= 3; i++) box(x + i * 0.94, 0.002, z, 0.5, 0.014, 1.7, 0x99978a);
+  for (const [x, z, s] of [[4.25, 3.1, -1], [17.75, -3.1, 1], [26.2, 6.1, -1], [43.8, 10, 1]]) {
+    wall(x, z, 0.16, 0.16, 3);
+    box(x, 1.7, z, 0.11, 3.4, 0.11, 0x131c23);
+    box(x + s * 0.02, 3.3, z, 0.3, 0.92, 0.3, 0x1c262d);
+    signals.push([x + s * 0.17, z, s]);
+  }
+  // Hiding places.
+  for (const [x, z] of hideSpots.dumpster) {
+    wall(x, z, 1.1, 1.9, 1.28);
+    const c = Math.round(x) % 2 ? 0x2c4a3f : 0x37485a;
+    box(x, 0.68, z, 1.06, 1.08, 1.86, c);
+    box(x, 1.2, z, 0.96, 0.06, 1.76, 0x07090b);
+    for (const e of [-0.6, 0, 0.6]) box(x, 0.68, z + e, 1.13, 0.9, 0.1, dim(c, 0.72));
+    for (const s of [-1, 1]) {
+      box(x + s * 0.53, 1.22, z, 0.07, 0.1, 1.92, dim(c, 1.25));
+      box(x, 0.95, z + s * 0.97, 0.7, 0.16, 0.1, dim(c, 0.6));
+      for (const t of [-1, 1]) box(x + s * 0.38, 0.09, z + t * 0.76, 0.14, 0.18, 0.18, 0x0b1015);
+    }
+    addHide("dumpster", x, z);
+  }
+  for (const [x, z] of hideSpots.sewer) {
+    octagon(x, 0.03, z, 0.56, 0.07, 0x515a5e);
+    addHide("sewer", x, z);
+  }
+  for (const [x, z] of hideSpots.cellar) {
+    wall(x, z, 1.24, 1.7, 0.5);
+    for (const e of [-1, 1]) {
+      box(x + e * 0.58, 0.21, z, 0.1, 0.42, 1.72, 0x565a58);
+      box(x, 0.21, z + e * 0.82, 1.24, 0.42, 0.1, 0x565a58);
+    }
+    box(x, 0.3, z, 1.06, 0.04, 1.54, 0x05070a);
+    addHide("cellar", x, z);
+  }
+  for (const [x, z] of hideSpots.skip) {
+    wall(x, z, 1.6, 3.2, 1.2);
+    const c = 0xa8762c;
+    for (const e of [-1, 1]) {
+      box(x + e * 0.76, 0.66, z, 0.1, 1.06, 3.14, c);
+      box(x, 0.66, z + e * 1.52, 1.6, 1.06, 0.1, c);
+      for (const u of [-1, 0, 1]) box(x + e * 0.83, 0.62, z + u, 0.08, 0.94, 0.13, 0x745122);
+    }
+    box(x, 0.5, z, 1.5, 0.8, 3, 0x3f3b38);
+    for (let i = 0; i < 9; i++) box(x - 0.5 + random(), 0.96 + random() * 0.1, z - 1.2 + random() * 2.4, 0.3, 0.16, 0.24, [0x7c756b, 0x6a4a3a, 0x8b8576][i % 3], i);
+    for (const e of [-1, 1]) box(x, 0.2, z + e * 1.95, 1.3, 0.4, 0.08, e > 0 ? 0xb5532f : 0xd8cdb2);
+    addHide("skip", x, z);
+  }
+  for (const [x, z] of hideSpots.heap) {
+    wall(x, z, 1.1, 1.5, 0.75);
+    addHide("heap", x, z);
+  }
+  // Shops: awnings, fire escapes, and light on the pavement.
+  for (const [x, z, s, w, c] of [[6, 5.2, -1, 3.2, 0x7c2f33], [-7, -13.2, 1, 3.6, 0x2f5a5b], [16, 1.7 + 12.4, 1, 3.2, 0x355a3c], [29, -20.4, -1, 3.2, 0x7a4a26], [41, 12.8, 1, 3.6, 0x2f4a6b], [55, -5.4, -1, 3.2, 0x6a2f4d]]) awning(x, z, s, w, c);
+  for (const [x, z, s, h] of [[-7, 6, 1, 15], [6, -8.6, -1, 13], [16, -6, 1, 13], [29, 15, -1, 11], [41, -14.6, 1, 11], [55, 17.6, -1, 15], [-7, -17.4, 1, 14]]) fireEscape(x, z, s, h);
+  // Hydrants, bins, mailbox, phone box, bus stop, newsstand, planters.
+  for (const [x, z] of [[-4.5, -6.6], [-4.5, 13], [26.6, 17.4], [43.5, -17.4], [17.5, -21.6]]) {
+    wall(x, z, 0.28, 0.28, 0.7);
+    box(x, 0.32, z, 0.2, 0.6, 0.2, 0x9a3a2f);
+    box(x, 0.64, z, 0.14, 0.12, 0.14, 0xb65342);
+    box(x, 0.42, z, 0.36, 0.12, 0.12, 0xb65342);
+  }
+  for (const [x, z] of [[5.7, 11.5], [16.3, -3.6], [28.7, -9.4], [54.7, 6.9], [-6.7, -5.4]]) {
+    wall(x, z, 0.44, 0.44, 0.9);
+    box(x, 0.42, z, 0.4, 0.8, 0.4, 0x2a3b3c);
+    box(x, 0.85, z, 0.46, 0.08, 0.46, 0x486062);
+  }
+  {
+    const [x, z] = [27.9, 4.6];
+    wall(x, z, 0.62, 0.52, 1.3);
+    box(x, 0.72, z, 0.56, 1, 0.48, 0x2b4d78);
+    box(x, 1.25, z, 0.5, 0.12, 0.44, 0x365f92);
+    box(x - 0.29, 0.98, z, 0.02, 0.07, 0.32, 0x0a0d12);
+  }
+  {
+    const [x, z] = [-6.2, -0.8];
+    wall(x, z, 0.92, 0.92, 2.5);
+    for (const s of [-1, 1]) for (const t of [-1, 1]) box(x + s * 0.41, 1.2, z + t * 0.41, 0.09, 2.4, 0.09, 0x9b332f);
+    box(x, 2.4, z, 0.94, 0.22, 0.94, 0x9b332f);
+    box(x, 2.36, z, 0.96, 0.1, 0.7, 0xffe6b0);
+    box(x - 0.3, 1.3, z, 0.1, 0.5, 0.3, 0x15191d);
+    for (const y of [0.5, 1, 1.5]) box(x, y, z, 0.86, 0.04, 0.86, 0x9b332f);
+  }
+  {
+    // The night bus stops here.
+    const [x, z] = [53.2, 2.2];
+    wall(x + 0.6, z, 0.12, 2.6, 2.3);
+    box(x + 0.6, 1.2, z, 0.06, 1.9, 2.6, 0x31505c);
+    for (const e of [-1, 1]) box(x + 0.6, 1.2, z + e * 1.3, 0.1, 2.4, 0.1, 0x18222a);
+    box(x + 0.1, 2.42, z, 1.3, 0.1, 2.8, 0x18222a);
+    box(x + 0.35, 0.48, z, 0.36, 0.06, 1.9, 0x6b4c38);
+    box(x + 0.54, 1.45, z + 0.86, 0.05, 1.2, 0.7, 0xffe2a4);
+    box(x - 0.8, 1.5, z - 1.7, 0.07, 3, 0.07, 0x18222a);
+    box(x - 0.8, 2.75, z - 1.7, 0.08, 0.5, 0.5, 0xc94a3a);
+  }
+  {
+    const [x, z] = [5.25, -5.2];
+    wall(x, z, 1.1, 2, 2.2);
+    box(x, 0.5, z, 1, 1, 1.9, 0x355548);
+    box(x + 0.4, 1.6, z, 0.12, 1.3, 1.9, 0x355548);
+    box(x, 2.25, z, 1.35, 0.12, 2.3, 0x4a7362);
+    for (let i = 0; i < 6; i++) box(x - 0.2, 1.03, z - 0.75 + i * 0.3, 0.42, 0.05, 0.23, [0xd8cdb2, 0xb9563f, 0xcfd6d2][i % 3]);
+    for (let i = 0; i < 5; i++) box(x + 0.32, 1.5, z - 0.7 + i * 0.35, 0.03, 0.42, 0.27, [0xb9563f, 0xd8cdb2, 0x5c8391][i % 3]);
+  }
+  for (const [x, z] of [[-6.4, -10.3], [28.5, 6.4], [16.4, 11.9], [54.5, -8.2]]) {
+    wall(x, z, 0.5, 0.5, 0.6);
+    box(x, 0.25, z, 0.48, 0.44, 0.48, 0x6b4636);
+    for (let i = 0; i < 7; i++) box(x + 0.15 * sin(i * 2), 0.66 + 0.1 * cos(i * 3), z + 0.15 * cos(i * 2), 0.17, 0.34, 0.16, [0x3a5a3c, 0x48693f, 0x2f4d38][i % 3], i);
+    box(x + 0.1, 0.9, z, 0.1, 0.1, 0.1, 0xc65a4c);
+  }
+  // A bicycle nobody came back for.
+  for (const [x, z] of [[28.75, 12.2], [5.7, 7.6]]) {
+    for (const e of [-0.48, 0.48]) for (let i = 0; i < 8; i++) {
+      const f = (i * PI) / 4;
+      box(x, 0.36 + 0.31 * sin(f), z + e + 0.31 * cos(f), 0.05, 0.13, 0.13, 0x10161b);
+    }
+    box(x, 0.62, z, 0.05, 0.05, 0.86, 0x8c4a35);
+    box(x, 0.47, z - 0.14, 0.05, 0.34, 0.05, 0x8c4a35);
+    box(x, 0.88, z - 0.22, 0.13, 0.05, 0.24, 0x1b1714);
+    box(x, 0.92, z + 0.4, 0.46, 0.05, 0.05, 0x8d969a);
+  }
+}
+const signals = [];

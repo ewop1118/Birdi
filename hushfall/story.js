@@ -16,7 +16,6 @@ let saveData = {},
   storyActors = [],
   pet = null,
   marks = [],
-  pour = null,
   canSave = true;
 try {
   saveData = JSON.parse(localStorage.getItem(slot) || "{}");
@@ -61,7 +60,6 @@ function dismiss() {
   $("overlay").hidden = true;
   $("choices").replaceChildren();
   $("extra").replaceChildren();
-  pour = null;
   resetInput();
 }
 function panel(who, text, buttons, center = false) {
@@ -121,6 +119,7 @@ function storyPause() {
   );
 }
 function leaveStory() {
+  clearShift();
   clearWalk();
   if (!story) return;
   if (pet) {
@@ -128,6 +127,8 @@ function leaveStory() {
     pet = null;
   }
   if (human) human.root.visible = false;
+  posters.visible = true;
+  dropMesh.visible = spotMesh.visible = true;
   for (let a of storyActors) a.model.root.visible = false;
   for (let room of Object.values(rooms)) room.visible = false;
   city.visible = true;
@@ -186,7 +187,9 @@ function launch(n, resume = false) {
   human.root.visible = true;
   p.model = human;
   people.forEach((a) => (a.model.root.visible = false));
-  stains.visible = false;
+  stains.visible = posters.visible = false;
+  dropMesh.visible = spotMesh.visible = false;
+  if (dogRig) dogRig.root.visible = false;
   $("storyLayer").hidden = false;
   $("menu").hidden = true;
   $("hud").hidden = false;
@@ -215,6 +218,7 @@ function say(line, time = 3) {
   asideEnd = roomTime + time;
 }
 function setupRoom(resume = false) {
+  clearShift();
   clearWalk();
   resetInput();
   resetView();
@@ -252,12 +256,17 @@ function setupRoom(resume = false) {
     if (bar) {
       if (!story.served.some(Boolean))
         say("Tap a name or walk up to the counter.", 4);
-      for (let a of storyActors) {
+      storyActors.forEach((a, i) => {
+        if (streetJob()) return;
+        Object.assign(a, { x: -3 + i * 2, z: -1.91, dir: PI, gesture: false });
         a.model.root.visible = true;
         castOverride.push(a);
-      }
+      });
     } else if (!story.pet) pickPet();
     else showPet();
+  } else if (story.room === "shift") {
+    outsideSetup(resume);
+    setupShift(resume);
   } else outsideSetup(resume);
   if (resume && story.position) Object.assign(p, story.position);
   persist();
@@ -388,9 +397,32 @@ function rest() {
 }
 function objectives() {
   if (story.ch === 3) return trailGoals();
+  if (bench) return [[], bench.hint()];
+  if (story.room === "shift") return shiftGoals();
   if (story.ch === 2 || story.room === "walk") return walkGoals();
   if (story.room === "bar") {
     let list = [];
+    // Some jobs happen out on the streets. Collect what you need first.
+    if (streetJob() && !shiftDone())
+      return [
+        [
+          {
+            label: jobs[jobIndex()].pick,
+            action: jobs[jobIndex()].verb,
+            x: 0.8,
+            z: 0.15,
+            y: 1.75,
+            pz: -1,
+            r: 1.5,
+            act: () => {
+              sound.tone(1700, 1200, 0.08, 0.08);
+              sound.tone(2100, 1500, 0.07, 0.06, 0.07);
+              room("shift");
+            },
+          },
+        ],
+        jobs[jobIndex()].task,
+      ];
     locals.forEach((o, i) => {
       if (!story.served[i])
         list.push({
@@ -492,7 +524,16 @@ function objectives() {
   return outsideGoals();
 }
 function storyAct() {
-  if (storyLocked() || !current) return;
+  if (storyLocked()) return;
+  if (bench) {
+    bench.again?.();
+    return;
+  }
+  if (cab) {
+    horn();
+    return;
+  }
+  if (!current) return;
   if (dist(current, p) <= current.r) {
     walkTo = null;
     current.act();
@@ -508,8 +549,9 @@ function markerUI() {
     aside = list.find((o) => o.extra && dist(p, o) <= o.r);
   current = aside && !(main && dist(p, main) <= main.r) ? aside : main;
   const btn = $("action");
-  hide(btn, !current);
-  if (current)
+  hide(btn, bench ? !bench.again : !current && !cab);
+  if (bench || cab) show(btn, "text", bench ? "Start over" : "Horn");
+  else if (current)
     show(
       btn,
       "text",
@@ -545,6 +587,17 @@ function markerUI() {
   });
 }
 function storyStep(dt) {
+  if (bench) {
+    roomTime += dt;
+    benchStep(dt);
+    if (roomTime > asideEnd) $("aside").textContent = "";
+    return;
+  }
+  if (cab) {
+    drive(dt);
+    if (roomTime > asideEnd) $("aside").textContent = "";
+    return;
+  }
   roomTime += dt;
   const bar_ = story.room === "bar";
   const inputX = stick.x + +!!keys.KeyD - !!keys.KeyA,
@@ -609,18 +662,11 @@ function savePlace() {
 }
 function storyFrame(dt) {
   const animDt = storyLocked() ? 0 : dt;
-  if (pour && pour.tick) pour.tick(dt);
-  else if (pour) {
-    if (pour.running) {
-      pour.v += dt * 0.48;
-      if (pour.v > 1) pour.v = 0;
-    }
-    if (pour.bar) pour.bar.style.width = pour.v * 100 + "%";
-  }
   if (!storyLocked()) {
     while (dt > 0.00001 && mode === "story" && !storyLocked()) {
       let step = Math.min(dt, 1 / 30);
       storyStep(step);
+      if (mode === "story") lifeTick(step);
       dt -= step;
     }
   }
@@ -635,11 +681,14 @@ function storyFrame(dt) {
       p.model.spine.rotation.x = -0.96;
       p.model.arms[1][0].rotation.x = 0.92 + 0.13 * sin(roomTime * 12);
     }
+    if (bench) benchCamera();
+    else {
     cam.fov = 51;
     cam.position.set(p.x * 0.65, 3.38, p.z * 0.65 + 5.21);
     cam.lookAt(p.x * 0.65, 1.08, p.z * 0.65 - 1.45);
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
+    }
   } else streetCamera();
   show($("storyLabel"), "text", [
     "",
@@ -650,7 +699,7 @@ function storyFrame(dt) {
   show(
     $("time"),
     "text",
-    bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : "",
+    bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shift" ? jobs[jobIndex()].name : "",
   );
   show($("goal"), "text", story.ch === 2 ? "Night " + story.night + " / 3" : "");
   markerUI();

@@ -80,8 +80,21 @@ function player(dt) {
       }
     } else p.dir += clamp(delta(p.yaw, p.dir), -dt * 5, dt * 5);
   }
+  if (!victim && !leap) giveRoom(people);
+  if (!victim && !leap && !dragging) giveRoom(strollers);
   p.lit = lightAt(p);
   pose(p, dt);
+}
+// People are solid. Step around them instead of standing inside them.
+function giveRoom(crowd) {
+  for (const a of crowd) {
+    if (a.gone || a.hidden || a.dead || a.dazed > 0) continue;
+    const d = dist(a, p),
+      gap = 0.52 - d;
+    if (gap <= 0) continue;
+    const f = d > 0.01 ? angle(a, p) : p.dir + PI;
+    move(p, sin(f) * gap, -cos(f) * gap);
+  }
 }
 // Keep a full boom. Choose an unobstructed shoulder before entering a grip.
 // The world shader cuts away foreground masonry during the swing and in tight corners.
@@ -221,6 +234,6 @@ function press() {
 }
 function nearestBody() {
   return people
-    .filter((a) => a.dead && !a.hidden && dist(a, p) < 2.2 && clear(p, a, 0.02))
+    .filter((a) => a.dead && !a.hidden && dist(a, p) < 2.7 && clear(p, a, 0.02))
     .sort((a, b) => dist(a, p) - dist(b, p))[0];
 }

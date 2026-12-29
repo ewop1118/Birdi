@@ -7,7 +7,7 @@ function resetCarry() {
   carry = null;
   for (const c of hides) {
     c.used = false;
-    c.hinge.rotation.x = 0;
+    c.held = c.open = 0;
   }
 }
 function fits(a, f, length = 1) {
@@ -68,6 +68,14 @@ function bodyPose(a) {
     h.rotation.set(-0.18 - w, 0, 0);
   }
 }
+// Where you have to stand to use a hiding place: just outside its near edge,
+// or right behind the bumper of a car.
+function mouthOf(c, from) {
+  if (c.mouth) return c.mouth;
+  const f = angle(c, from),
+    r = Math.min((c.w + 0.08) / Math.max(1e-3, Math.abs(sin(f))), (c.d + 0.08) / Math.max(1e-3, Math.abs(cos(f))));
+  return plus(c, f, r);
+}
 // Prefer the crate with the shortest walk, not the one behind a building.
 let crateChoice = { time: -9, crate: null };
 function usable() {
@@ -75,16 +83,18 @@ function usable() {
     .filter((c) => !c.used)
     .sort((a, b) => dist(p, a) - dist(p, b));
   if (!dragging || !free.length) return free[0];
+  // Whatever you can reach from here comes first.
+  const here = free.find((c) => inReach(c));
+  if (here) return here;
   const near = free[0];
-  if (dist(p, near) < 3.1 && clear(p, plus(near, angle(near, p), 1.3), 0.01)) return near;
   const last = crateChoice;
   if (last.crate && !last.crate.used && elapsed >= last.time && elapsed - last.time < 0.6)
     return last.crate;
   let best = near,
     top = Infinity;
-  for (const c of free.slice(0, 5)) {
+  for (const c of free.slice(0, 4)) {
     const side = nodes
-      .filter((n) => dist(n, c) < 2.7 && clear(n, plus(c, angle(c, n), 1.3), 0.01))
+      .filter((n) => dist(n, c.mouth || c) < 3.4 && clear(n, mouthOf(c, n), 0.01))
       .sort((a, b) => dist(p, a) - dist(p, b))[0];
     if (!side) continue;
     let l = 0,
@@ -102,16 +112,14 @@ function usable() {
   crateChoice = { time: elapsed, crate: best };
   return best;
 }
+function inReach(c) {
+  const d = dist(p, c);
+  // A trunk opens from the side of the car too.
+  return d < 3.1 && ((c.mouth && d < 2) || clear(p, mouthOf(c, p), 0.01));
+}
 function atCrate() {
-  let c = usable();
-  if (!c || dist(p, c) > 3.1) return null;
-  let toward = angle(c, p),
-    edge = plus(
-      c,
-      toward,
-      0.98 / Math.max(Math.abs(sin(toward)), Math.abs(cos(toward))),
-    );
-  return clear(p, edge, 0.01) ? c : null;
+  const c = usable();
+  return c && inReach(c) ? c : null;
 }
 function grab() {
   if (mode !== "play" || victim || leap) return;
@@ -125,33 +133,22 @@ function grab() {
     carry.stage = carry.c ? "hide" : "drop";
     carry.t = 0;
     carry.start = { x: dragging.x, z: dragging.z, dir: dragging.dir };
-    if (carry.c) {
-      let c = carry.c,
-        axis = Math.round(angle(c, p) / (PI / 2)) * (PI / 2);
-      c.hinge.position.set(
-        c.x - sin(axis) * 0.93,
-        1.68,
-        c.z + cos(axis) * 0.93,
-      );
-      c.hinge.rotation.order = "YXZ";
-      c.hinge.rotation.y = PI - axis;
-    }
+    // Lids swing up and away from you.
+    if (carry.c) carry.c.axis = Math.round(angle(carry.c, p) / (PI / 2)) * (PI / 2);
     return;
   }
   const a = nearestBody();
   if (!a) return;
   let goal;
-  for (let offset of [0, 0.25, -0.25, 0.5, -0.5, 0.8, -0.8, 1.2, -1.2]) {
+  for (let offset of [0, 0.25, -0.25, 0.5, -0.5, 0.8, -0.8, 1.2, -1.2, 1.7, -1.7, 2.3, -2.3, PI]) {
     let q = plus(a, a.dir + offset, 1.25);
     if (!blocked(q.x, q.z) && clear(p, q, 0.31) && clear(q, a, 0.31)) {
       goal = q;
       break;
     }
   }
-  if (!goal) {
-    notify("Move beside the shoulders");
-    return;
-  }
+  // Never refuse. If there is no room to step round, take hold from here.
+  goal ||= { x: p.x, z: p.z };
   dragging = a;
   carry = {
     stage: "approach",
@@ -180,6 +177,71 @@ function smear(a) {
   stains.add(m);
   evidence.push(e);
 }
+// Walk where you push. The body trails behind like something on a rope, and
+// follows your own footsteps round corners, so it can never get wedged.
+const HOLD = 1.25;
+function slide(o, dx, dz, r) {
+  if (blocked(o.x, o.z, r)) r = 0.02;
+  if (!blocked(o.x + dx, o.z, r)) o.x += dx;
+  if (!blocked(o.x, o.z + dz, r)) o.z += dz;
+}
+function haul(a, k, dt) {
+  const x = stick.x + +!!keys.KeyD - !!keys.KeyA,
+    z = stick.z + +!!keys.KeyW - !!keys.KeyS,
+    m = clamp(hypot(x, z));
+  k.trail ??= [{ x: p.x, z: p.z }];
+  if (m > 0.07) {
+    const wish = p.yaw + atan2(x, z),
+      axis = angle(a, p),
+      off = delta(wish, axis),
+      pace = S.drag * m * (0.84 + 0.16 * cos(6 * elapsed)) * Math.max(0.45, cos(off)),
+      was = { x: p.x, z: p.z };
+    slide(p, sin(wish) * pace * dt, -cos(wish) * pace * dt, 0.32);
+    // Swing the body round until it lies behind you.
+    const f = axis + clamp(off, -dt * 4.4, dt * 4.4);
+    let to = plus(p, f, -HOLD),
+      reach = 5.4 * dt;
+    if (!clear(a, to, 0.19) || !clear(p, to, 0.05)) {
+      to = p;
+      for (let i = k.trail.length - 1; i >= 0; i--)
+        if (clear(a, k.trail[i], 0.19)) {
+          to = k.trail[i];
+          break;
+        }
+      reach = dist(a, p) > 0.85 ? S.drag * 1.5 * dt : 0;
+    }
+    const gap = dist(a, to),
+      g = angle(a, to),
+      go = Math.min(gap, reach),
+      from = { x: a.x, z: a.z };
+    if (go > 0.0005) slide(a, sin(g) * go, -cos(g) * go, 0.19);
+    // The weight holds you back if it has fallen behind.
+    if (dist(a, p) > 1.5 && dist(a, p) > dist(a, was)) Object.assign(p, was);
+    const moved = dist(from, a),
+      stride = dist(was, p);
+    p.speed = stride / dt;
+    k.smear += moved;
+    k.step += stride;
+    if (stride > 0 && dist(k.trail.at(-1), p) > 0.2) {
+      k.trail.push({ x: p.x, z: p.z });
+      if (k.trail.length > 14) k.trail.shift();
+    }
+    if (k.smear > 0.56 && a.messy) {
+      smear(a);
+      k.smear = 0;
+    }
+    if (k.step > 0.55) {
+      sound.scrape();
+      sound.step(false, 0);
+      k.step = 0;
+    }
+  }
+  const line = angle(a, p);
+  a.dir += clamp(delta(line, a.dir), -dt * 8, dt * 8);
+  p.dir += clamp(delta(line + PI, p.dir), -dt * 9, dt * 9);
+  // Knees draw up where there is no room for the legs.
+  k.fold += clamp((fits(a, a.dir) ? 0 : 0.6) - k.fold, -dt * 3, dt * 3);
+}
 function pullStep(dt) {
   let a = dragging,
     k = carry;
@@ -192,85 +254,21 @@ function pullStep(dt) {
       f = angle(p, k.goal);
     p.dir += delta(angle(p, a), p.dir) * Math.min(1, dt * 11);
     if (d > 0.038) {
-      Object.assign(p, plus(p, f, Math.min(d, dt * 2.3)));
+      Object.assign(p, plus(p, f, Math.min(d, dt * 3.4)));
       p.speed = 1.4;
-    } else if (elapsed - a.fallTime >= 0.46) {
+    } else if (elapsed - a.fallTime >= 0.4) {
       k.stage = "grip";
       k.t = 0;
     }
   } else if (k.stage === "grip") {
-    k.reach = smooth(k.t / 0.4);
-    k.lift = smooth((k.t - 0.37) / 0.47);
-    if (k.t > 0.85) {
+    k.reach = smooth(k.t / 0.24);
+    k.lift = smooth((k.t - 0.2) / 0.3);
+    if (k.t > 0.5) {
       k.stage = "pull";
       k.t = 0;
     }
   } else if (k.stage === "pull") {
-    let x = stick.x + +!!keys.KeyD - !!keys.KeyA,
-      z = stick.z + +!!keys.KeyW - !!keys.KeyS,
-      m = clamp(hypot(x, z));
-    if (m > 0.07) {
-      let wish = p.yaw + atan2(x, z),
-        axis = angle(a, p);
-      let diff = delta(wish, axis),
-        turn = clamp(diff, -dt * 1.42, dt * 1.42);
-      let step =
-        S.drag *
-        m *
-        dt *
-        (0.78 + 0.22 * cos(6 * elapsed)) *
-        clamp(cos(diff) + 0.1);
-      // Pull, or pivot, or swing the body around the player when a wall is close.
-      // If nothing fits for a moment, let the legs fold to clear the corner.
-      const away = -turn || dt * 1.42,
-        back = S.drag * m * dt * 0.7;
-      const tries = [
-        [turn, step],
-        [turn, 0],
-        [0, step],
-        [turn * 0.4, step * 0.6],
-      ];
-      if (k.stuck > 0.2)
-        tries.push(
-          [turn, 0, 1],
-          [turn, back, 1],
-          [turn, -back],
-          [away, step],
-          [0, -back],
-          [away, 0, 1],
-        );
-      k.stuck = (k.stuck || 0) + dt;
-      for (const [da, ds, swing] of tries) {
-        let f = axis + da,
-          q = swing ? plus(plus(p, f, ds), f, -1.25) : plus(a, f, ds),
-          r = plus(q, f, 1.25);
-        if (
-          !clear(q, r, 0.32) ||
-          !fits(q, f, k.stuck > 0.5 ? 0.35 : 1) ||
-          !clear(p, r, 0.32) ||
-          !clear(a, q, 0.31)
-        )
-          continue;
-        if (ds > 0 && ds >= step * 0.5) k.stuck = Math.max(0, k.stuck - dt * 3);
-        k.smear += Math.abs(ds);
-        k.step += dist(p, r);
-        p.speed = dist(p, r) / dt;
-        Object.assign(p, r);
-        p.dir = f + PI;
-        Object.assign(a, q);
-        a.dir = f;
-        if (k.smear > 0.56 && a.messy) {
-          smear(a);
-          k.smear = 0;
-        }
-        if (k.step > 0.55) {
-          sound.scrape();
-          sound.step(false, 0);
-          k.step = 0;
-        }
-        break;
-      }
-    }
+    haul(a, k, dt);
   } else if (k.stage === "drop") {
     k.lift = 1 - smooth(k.t / 0.47);
     k.reach = 1 - smooth((k.t - 0.47) / 0.35);
@@ -281,7 +279,11 @@ function pullStep(dt) {
     const c = k.c,
       t = k.t,
       q = smooth((t - 0.74) / 0.74);
-    c.hinge.rotation.x = -1.86 * (smooth(t / 0.48) - smooth((t - 1.91) / 0.43));
+    c.open = smooth(t / 0.48) - smooth((t - 1.91) / 0.43);
+    if (!k.creak) {
+      k.creak = true;
+      hideSound(c, true);
+    }
     p.dir += delta(angle(p, c), p.dir) * Math.min(1, dt * 6);
     const from = k.start;
     const approach = angle(p, c);
@@ -289,7 +291,9 @@ function pullStep(dt) {
       const q = plus(p, approach, dt * 2.6);
       if (clear(p, q, 0.32)) Object.assign(p, q);
     }
-    k.height = 1.81 * (smooth((t - 0.22) / 0.58) - smooth((t - 1.48) / 0.43));
+    k.height =
+      c.lift * (smooth((t - 0.22) / 0.58) - smooth((t - 1.4) / 0.43)) -
+      (c.sink || 0.2) * smooth((t - 1.36) / 0.46);
     k.fold = smooth((t - 0.24) / 0.53);
     k.reach = 1 - smooth((t - 1.15) / 0.32);
     let start = smooth(t / 0.75);
@@ -297,13 +301,17 @@ function pullStep(dt) {
     a.x = (from.x + (middle.x - from.x) * start) * (1 - q) + c.x * q;
     a.z = (from.z + (middle.z - from.z) * start) * (1 - q) + c.z * q;
     if (t > 1.85) {
+      if (!a.hidden) {
+        c.held++;
+        hideSound(c, false);
+      }
       a.hidden = true;
-      c.used = true;
+      c.used = c.held >= c.room;
       a.model.root.visible = false;
     }
     if (t > 2.36) {
-      c.hinge.rotation.x = 0;
-      notify("Body concealed");
+      c.open = 0;
+      notify(c.done);
       dragging = carry = null;
     }
   }
@@ -338,7 +346,7 @@ function connectHands() {
     let pt = a.model.spine.localToWorld(new T.Vector3(-s * 0.238, 0.544, 0));
     if (k.stage === "hide" && i === 1 && k.t < 0.66) {
       let c = k.c;
-      pt.set(c.x, 1.58 + 0.43 * sin(k.t * 5), c.z);
+      pt.set(c.x, (c.h || 0.6) + 0.43 * sin(k.t * 5), c.z);
     }
     let v = b.spine.worldToLocal(pt).sub(u.position);
     if (k.stage === "hide") v.clampLength(0.01, 0.93);
@@ -375,7 +383,7 @@ function dragHint() {
   return {
     approach: "Getting into position",
     grip: "Taking hold",
-    pull: atCrate() ? "Hide in crate" : "Pull toward crate",
+    pull: atCrate() ? "Hide in " + atCrate().name : "Drag to a hiding place",
     drop: "Lowering body",
     hide: "Concealing body",
   }[carry.stage];
@@ -399,5 +407,5 @@ function dragUI() {
     "top",
     clamp((1 - y) * 50, (100 * (barBottom + 30)) / innerHeight, 63) + "%",
   );
-  show(tag, "text", "▣ " + Math.ceil(dist(c, p)) + " m");
+  show(tag, "text", "▣ " + c.name.toUpperCase() + "  " + Math.ceil(dist(c, p)) + " m");
 }

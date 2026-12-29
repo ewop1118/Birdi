@@ -12,7 +12,7 @@ let mode = "title",
   held = {},
   previous = performance.now();
 const tutorial =
-  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to crates. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Esc pause.";
+  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Esc pause.";
 let notice = "";
 function notify(m) {
   notice = m;
@@ -25,6 +25,7 @@ function resetInput() {
   stick.x = stick.z = 0;
   $("nub").style.transform = "";
   feeding = false;
+  if (typeof bench !== "undefined" && bench?.held) benchUp();
 }
 function menu(title, content, button) {
   resetInput();
@@ -73,6 +74,7 @@ function end(reason) {
           : suspicion < 60
             ? "Nightstalker"
             : "Ravager";
+  const names = morning(reason);
   menu(
     reason,
     "Hunter rank &nbsp; <strong>" +
@@ -90,13 +92,15 @@ function end(reason) {
       " / 100" +
       "<br>Bonus score &nbsp; <strong>" +
       bonus +
-      "</strong>",
-    "Hunt again",
+      "</strong>" +
+      names,
+    reason === "Home" ? "Night " + town().night : "Try again",
   );
 }
 function restart() {
   leaveStory();
   for (let a of [...people, hunter]) removeActor(a);
+  if (dogRig) dogRig.root.visible = false;
   lastAlarm = -Infinity;
   concealed = 0;
   resetCarry();
@@ -140,9 +144,14 @@ function restart() {
   });
   resetView();
   spawnPeople();
+  clearBlood();
+  resetLife();
   mode = "title";
   start();
-  notice = jobs[jobIndex()].name + " · " + jobs[jobIndex()].brief;
+  notice =
+    town().night > 1
+      ? "Night " + town().night + (town().missing.length ? " · People are missing" : "")
+      : jobs[jobIndex()].name + " · " + jobs[jobIndex()].brief;
   msgUntil = 6;
 }
 function start() {
@@ -259,6 +268,23 @@ function checkTouches(e) {
 }
 for (let type of ["touchstart", "touchend", "touchcancel"])
   addEventListener(type, checkTouches, { capture: true, passive: true });
+// Hands on the work: one finger picks things up and moves them.
+{
+  const el = $("work");
+  el.onpointerdown = (e) => {
+    if (mode !== "story" || !bench) return;
+    e.preventDefault();
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch {
+      // Already lifted.
+    }
+    bench.pick?.();
+    benchDown(e);
+  };
+  el.onpointermove = benchMove;
+  el.onpointerup = el.onpointercancel = el.onlostpointercapture = benchUp;
+}
 onkeydown = (e) => {
   if (e.repeat || e.target.tagName === "INPUT") return;
   if (mode === "story") {
@@ -317,7 +343,7 @@ function label(a) {
   if (!visible) return;
   show(a.tag, "left", (v.x + 1) * 50 + "%");
   show(a.tag, "top", (1 - v.y) * 50 + "%");
-  show(a.tag, "text", (saveData.met?.[a.i] && dist(a, p) < 9 ? locals[a.i].name + " " : "") +
+  show(a.tag, "text", (isKnown(a) && dist(a, p) < 14 ? firstName(a.who.name) + " " : "") +
     { Calm: "◇", Uneasy: "?", Searching: "⌕", Fleeing: "!" }[a.state] +
     (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : ""));
   show(a.tag, "color", a.fear > 0 ? "#ff544e" : a.alert > 0.26 ? "#ffbe68" : "#f1f2dc");
@@ -429,6 +455,8 @@ function ui() {
           ? target.clean
             ? "Clean strike"
             : "Risky strike"
+          : nearestBody()
+            ? "Tap Drag to move the body"
           : target
             ? "Close to " + pounceRange() + " m"
             : dest
@@ -449,6 +477,7 @@ function ui() {
             : "Hunter approaching"
           : "");
   people.forEach(label);
+  speechUI();
 }
 function tick(dt) {
   elapsed += dt;
@@ -460,6 +489,9 @@ function tick(dt) {
     if (a !== leap?.a) pedestrian(a, dt);
     pose(a, dt);
   }
+  townTick(dt);
+  lifeTick(dt);
+  bloodTick(dt);
   if (dragging) connectHands();
   for (let e of evidence)
     if (e.mesh && elapsed - e.time < 0.45)

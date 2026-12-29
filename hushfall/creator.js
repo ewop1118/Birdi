@@ -50,7 +50,8 @@ function openCreator(next) {
   $("creator").hidden = false;
   creator.city = city.visible;
   creator.pet = pet?.root.visible;
-  city.visible = stains.visible = false;
+  city.visible = stains.visible = posters.visible = false;
+  if (dogRig) dogRig.root.visible = false;
   if (pet) pet.root.visible = false;
   for (const r of Object.values(rooms)) r.visible = false;
   roomMesh("flat").visible = true;
@@ -74,7 +75,8 @@ function closeCreator() {
   applyLook();
   rooms.flat.visible = false;
   city.visible = creator.city;
-  stains.visible = was !== "story";
+  stains.visible = posters.visible = was !== "story";
+  if (dogRig?.on) dogRig.root.visible = was !== "story";
   mode = was;
   if (was === "story") {
     castOverride = cast;

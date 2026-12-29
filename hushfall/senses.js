@@ -13,7 +13,8 @@ function lightAt(a) {
     if (!clear(a, near, 0.001, a.low > 0.5 ? 0.72 : 1.5)) strength *= 0.18;
     v = Math.max(v, strength);
   }
-  return v;
+  // Passing headlights find you wherever you are.
+  return typeof headlight === "function" ? Math.max(v, headlight(a)) : v;
 }
 function sense(a) {
   let d = dist(a, p),
