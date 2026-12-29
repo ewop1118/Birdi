@@ -1716,3 +1716,13 @@ check("Rare feeding scenes, mercy and old saves",function(){
   begin(people[0]);assert(!feedScenes.active);assert.equal(localStorage.getItem("hushfall.feedScenes.1"),"off");
   assert.deepEqual(saveData.served,[true,false,false,false],"shift fields untouched");
 });
+
+check("Nightly locks and remembered calls",function(){
+ launch(1);dismissAll();Object.assign(story,{day:4,ch:2,pet:"cat",name:"Pip",phase:"late",petted:true,fed:true,done:{}});room("flat");
+ const goalNow=()=>daily.flatGoals()[0].find(o=>!o.extra);
+ assert.equal(goalNow().id,"bolt");goalNow().act();
+ saveData=JSON.parse(localStorage.getItem(slot));launch(2,true);
+ assert.equal(goalNow().id,"broadcast");goalNow().act();dismissAll();
+ goalNow().act();$("choices").children[2].onclick();dismissAll();
+ assert.equal(story.casebook[0].who,"Bea");assert.equal(goalNow().id,"bed");
+});
