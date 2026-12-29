@@ -28,3 +28,13 @@
   color:#ffdb9b;
 }
 .human #detective { display:none }
+#crew {
+  position:absolute;
+  top:calc(var(--bar) + 12px);
+  right:var(--edge);
+  min-height:44px;
+  min-width:84px;
+  color:#a8efd6;
+  background:#101c26ee;
+}
+.human #crew {display:none}

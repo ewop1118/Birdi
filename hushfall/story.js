@@ -211,6 +211,7 @@ function launch(n, resume = false) {
     $("alerts").append(e);
   }
   cityWatch.clearAll();
+  empire.clearAll();
   mode = "story";
   sound.start();
   setupRoom(resume);

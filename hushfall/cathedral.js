@@ -138,7 +138,7 @@ const cathedral=(()=>{
       "I drive the iron through her heart. The bell cracks. Every key in her pocket fits a door in my city.",
       "I say my name. She says hers. We divide the streets before the last candle dies.",
       "My friends drown out the command. I strike the bell once, in my own name, and walk out free."
-    ][n]+(publicCity?"<p>Reporters crowd the steps. Tomorrow my face will be everywhere.</p>":"<p>Only the night shift sees me leave.</p>"),"Return to the quay");
+    ][n]+(publicCity?"<p>Reporters crowd the steps. Tomorrow my face will be everywhere.</p>":"<p>Only the night shift sees me leave.</p>"),"Enter the Empire");
   }
   function ui(){
     show($("goal"),"text","Cathedral");

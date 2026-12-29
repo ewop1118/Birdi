@@ -50,6 +50,10 @@ After each returning shift, examine the brass fare, ribbon and watch in order. F
 
 After three memories, accept Sabine’s invitation. Avoid her moving red gaze. Hold still in Snake form at the green seal, use Pulse there, then switch to Jaguar and climb the brass ladder. Drop onto Sabine to silence the bell. Killing and joining are always available. Freedom needs at least 50 humanity, one ally and city heat below 75. You can leave and try again after another shift. cathedral.js manages the room and outcomes.
 
+### Empire
+
+All endings unlock Empire in later hunts. Tap Empire (M) near a living regular to turn them for 12 hunger. Recruits stand at successive fronts, one per corner. Visit a corner to change that person’s role. Guards defend against raids, brokers bring money home and lookouts reduce starting suspicion. Use Streets to track a sign. Claim a front on foot for £30. Lit mint signs mark your territory. Collect once per night for £10 plus a benefit. The bar reduces suspicion, the butcher feeds you, the taxi office diverts pursuit and the hotel banks evolution blood. Rival crews raid after 55 seconds. Get to the threatened corner and use Empire to drive them off before time expires. empire.js saves crew, cash and ownership in the existing story slot.
+
 ## Source
 
 The labeled settings.js section controls movement, vision, fog, pounce, feeding, suspicion thresholds and night length. world.js builds the city, materials, camera renderer and articulated figures. player.js handles movement and the grab. people.js handles routes and reactions. senses.js determines sight, noise and strike quality. hunger.js handles blood and evidence. suspicion.js runs the hunter. upgrades.js contains level-one heartbeat sense. audio.js synthesizes the street, bar and flat, a slow piano, footsteps for you, passers-by and the hunter, screams and the heartbeat. Bodies are built in person() in world.js from the named shapes above it, and drawn in one batch per shape. In game.js, use show() and hide() for anything updated every frame. game.js coordinates input, clock, HUD and outcomes. Scripts load in the order in index.html.

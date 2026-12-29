@@ -146,7 +146,7 @@ function settleTown() {
   });
   // Someone new has taken over the route of anyone missing.
   people.forEach((a, i) => {
-    if (!t.missing.includes(a.who.name)) return;
+    if (!t.missing.includes(a.who.name) && !empire.turned(a.who.name)) return;
     removeActor(a);
     a.tag.remove();
     const [, pace, path] = routes[i],

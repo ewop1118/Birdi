@@ -77,7 +77,7 @@ function end(reason) {
   const changes = reason==="Home" ? humanity.morningReport()+cityWatch.closeCase() : "";
   const names = morning(reason)+changes;
   $("evolve").hidden = reason !== "Home";
-  if (reason === "Home") evolution.reward();
+  if (reason === "Home") { empire.payday(); evolution.reward(); }
   menu(
     reason,
     "Hunter rank &nbsp; <strong>" +
@@ -165,7 +165,7 @@ function restart() {
 }
 function start() {
   $("evolve").hidden=true;
-  if (mode === "title") {hideFront();cityWatch.startNight();}
+  if (mode === "title") {hideFront();cityWatch.startNight();empire.begin();}
   if (mode === "end") {
     restart();
     return;
@@ -322,6 +322,7 @@ onkeydown = (e) => {
     press();
   }
   if (e.code === "KeyE") grab();
+  if (e.code === "KeyM") empire.manage();
   if (e.code === "KeyT") cityWatch.meet();
   if (e.code === "KeyR") evolution.list();
   if (e.code === "KeyQ") predator.toggle();
@@ -495,6 +496,7 @@ function ui() {
   predator.ui(ready);
   hide($("powers"),!(evolution.level(1)||evolution.level(2)||evolution.level(0)>=4));
   if(cathedral.active)cathedral.ui();
+  empire.ui();
 }
 function tick(dt) {
   dt = predator.freeze(dt);
@@ -513,6 +515,7 @@ function tick(dt) {
   townTick(dt);
   humanity.support();
   cityWatch.tick(dt);
+  empire.tick(dt);
   lifeTick(dt);
   bloodTick(dt);
   if (dragging) connectHands();
