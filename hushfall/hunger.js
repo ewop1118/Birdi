@@ -15,6 +15,7 @@ scene.add(stains);
 function stain(a, messy) {
   let e = { x: a.x, z: a.z, incident: incidentFor(a) };
   evidence.push(e);
+  cityWatch.clue(a,messy?"struggle":"blood");
   let group = new T.InstancedMesh(cube, red, messy ? 60 : 14);
   stains.add(group);
   group.position.set(a.x, 0.081, a.z);
@@ -49,7 +50,7 @@ function strike(l) {
   sound.tone(95, 38, 0.25, 0.45);
   if (!l.clean) {
     raise(22, cry(a, l.seen) ? "Scream" : "Struggle", a);
-    if (a.fear > 0 && a.safe < -2 && Math.random() < 0.48) {
+    if (!l.height && a.fear > 0 && a.safe < -2 && Math.random() < 0.48) {
       a.safe = 2;
       panic(a, 0, "Escape");
       notify("Escaped • follow quietly");
@@ -75,7 +76,11 @@ function strike(l) {
   a.look = 0;
   a.phone = false;
   a.low = 0;
-  grip = l.clean ? 5 : 2.2;
+  grip = (l.clean ? 5 : 2.2) + (l.snake ? 0 : 1);
+  if (evolution.level(0) && hunger<98) {
+    grip += 2;
+    hunger += 2;
+  }
   progress = 0;
   feeding = false;
   notify(l.clean ? "Unseen • hold Feed" : "Struggling • hold Feed");
@@ -98,6 +103,7 @@ function finishFeed(full) {
   const dead =
     full || (progress > S.spareMark && Math.random() < fatalRisk(progress));
   const extra = blood >= S.goal ? gain * S.bonusRate : 0;
+  if (gain>0) echoes.taste(a);
   bonus += extra;
   blood += gain;
   hunger = Math.max(0, hunger - gain * 0.62);

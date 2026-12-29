@@ -34,7 +34,7 @@ function hunterSight(a, dt) {
     a.noticeTime += dt;
     a.clearTime = 0;
   } else if ((a.clearTime += dt) > 0.33) a.noticeTime = null;
-  const acquired = lit && a.noticeTime >= S.warningLead;
+  const acquired = !evolution.bats && lit && a.noticeTime >= S.warningLead;
   let strength = fringe
     ? acquired
       ? 0.42
@@ -73,6 +73,7 @@ function raise(points, msg, where, incident = incidentFor(where)) {
   incident.charged += n;
   incident.last = elapsed;
   if (!n) return;
+  if (msg==="Blood discovered" || msg==="Body discovered") cityWatch.clue(where,"discovery");
   lastAlarm = elapsed;
   concealed = 0;
   suspicion = Math.min(100, suspicion + n);

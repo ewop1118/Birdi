@@ -12,7 +12,7 @@ let mode = "title",
   held = {},
   previous = performance.now();
 const tutorial =
-  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Esc pause.";
+  "Left stick to walk, push fully to run. Tap Crouch to stay low. Shadows hide you. Puddles carry sound.<p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters, car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or descend, R powers, T detective, M empire, Esc pause.";
 let notice = "";
 function notify(m) {
   notice = m;
@@ -74,7 +74,10 @@ function end(reason) {
           : suspicion < 60
             ? "Nightstalker"
             : "Ravager";
-  const names = morning(reason);
+  const changes = reason==="Home" ? humanity.morningReport()+cityWatch.closeCase() : "";
+  const names = morning(reason)+changes;
+  $("evolve").hidden = reason !== "Home";
+  if (reason === "Home") { empire.payday(); evolution.reward(); }
   menu(
     reason,
     "Hunter rank &nbsp; <strong>" +
@@ -94,10 +97,13 @@ function end(reason) {
       bonus +
       "</strong>" +
       names,
-    reason === "Home" ? "Night " + town().night : "Try again",
+    reason === "Home" ? "Work · Night " + town().night : "Try again",
   );
 }
 function restart() {
+  cathedral.clearRoom();
+  evolution.reset();
+  predator.reset();
   leaveStory();
   for (let a of [...people, hunter]) removeActor(a);
   if (dogRig) dogRig.root.visible = false;
@@ -144,6 +150,7 @@ function restart() {
   });
   resetView();
   spawnPeople();
+  humanity.shiftEffect();
   clearBlood();
   resetLife();
   mode = "title";
@@ -152,10 +159,13 @@ function restart() {
     town().night > 1
       ? "Night " + town().night + (town().missing.length ? " · People are missing" : "")
       : jobs[jobIndex()].name + " · " + jobs[jobIndex()].brief;
+  if (saveData.watch?.heat>=20) notice=cityWatch.headline;
   msgUntil = 6;
+  if(saveData.ch===5 && !story) cathedral.begin();
 }
 function start() {
-  if (mode === "title") hideFront();
+  $("evolve").hidden=true;
+  if (mode === "title") {hideFront();cityWatch.startNight();empire.begin();}
   if (mode === "end") {
     restart();
     return;
@@ -169,7 +179,7 @@ function start() {
   previous = performance.now();
   resetInput();
 }
-$("play").onclick = start;
+$("play").onclick = () => mode==="end" && humanity.due ? humanity.begin() : start();
 $("pause").onclick = pause;
 $("restart").onclick = restart;
 $("help").onclick = () => {
@@ -312,6 +322,11 @@ onkeydown = (e) => {
     press();
   }
   if (e.code === "KeyE") grab();
+  if (e.code === "KeyM") empire.manage();
+  if (e.code === "KeyT") cityWatch.meet();
+  if (e.code === "KeyR") evolution.list();
+  if (e.code === "KeyQ") predator.toggle();
+  if (e.code === "KeyF") predator.climb();
 };
 onkeyup = (e) => {
   delete keys[e.code];
@@ -338,12 +353,12 @@ function label(a) {
       v.z > 0 &&
       Math.abs(v.x) < 1 &&
       dist(p, a) < (hasPerk(2) ? 32 : 20) &&
-      clear(p, a, 0.01, 1.55);
+      (evolution.pulse || clear(p, a, 0.01, 1.55));
   hide(a.tag, !visible);
   if (!visible) return;
   show(a.tag, "left", (v.x + 1) * 50 + "%");
   show(a.tag, "top", (1 - v.y) * 50 + "%");
-  show(a.tag, "text", (isKnown(a) && dist(a, p) < 14 ? firstName(a.who.name) + " " : "") +
+  show(a.tag, "text", (evolution.pulse ? "♥ " : "") + (isKnown(a) && dist(a, p) < 14 ? firstName(a.who.name) + " " : "") +
     { Calm: "◇", Uneasy: "?", Searching: "⌕", Fleeing: "!" }[a.state] +
     (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : ""));
   show(a.tag, "color", a.fear > 0 ? "#ff544e" : a.alert > 0.26 ? "#ffbe68" : "#f1f2dc");
@@ -478,18 +493,29 @@ function ui() {
           : "");
   people.forEach(label);
   speechUI();
+  predator.ui(ready);
+  hide($("powers"),!(evolution.level(1)||evolution.level(2)||evolution.level(0)>=4));
+  if(cathedral.active)cathedral.ui();
+  empire.ui();
 }
 function tick(dt) {
+  dt = predator.freeze(dt);
+  if (!dt) return;
   elapsed += dt;
   hunger += dt * S.rise;
+  if (cathedral.active) return cathedral.tick(dt);
   if (elapsed >= S.night) return end("Sunrise");
   if (hunger >= 100) return end("Starved");
   player(dt);
+  evolution.update();
   for (let a of people) {
     if (a !== leap?.a) pedestrian(a, dt);
     pose(a, dt);
   }
   townTick(dt);
+  humanity.support();
+  cityWatch.tick(dt);
+  empire.tick(dt);
   lifeTick(dt);
   bloodTick(dt);
   if (dragging) connectHands();
@@ -499,7 +525,7 @@ function tick(dt) {
         1 + (reduced ? 0 : 30) * Math.max(0, 1 - (elapsed - e.time) / 0.45);
   search(dt);
   heartbeat(dt);
-  if (blood >= S.goal && !victim && !leap && dist(p, home) < S.home)
+  if (!predator.high && blood >= S.goal && !victim && !leap && dist(p, home) < S.home)
     end("Home");
   if (blood < S.goal) arrivals(dt);
   if (
@@ -536,6 +562,7 @@ function frame(now) {
     camera();
     ui();
     homeMarker();
+    afterHours.tick();
     renderNight();
   }
   sound.update();
@@ -567,6 +594,7 @@ function wakeSound() {
 addEventListener("pointerdown", wakeSound, true);
 addEventListener("focus", wakeSound);
 function intro() {
+  afterHours.tick();
   // Frame the title on the street. Gameplay begins deeper in the alley.
   Object.assign(p, { x: 0, z: 14 });
   p.low = 0.58;

@@ -146,7 +146,7 @@ function settleTown() {
   });
   // Someone new has taken over the route of anyone missing.
   people.forEach((a, i) => {
-    if (!t.missing.includes(a.who.name)) return;
+    if (!t.missing.includes(a.who.name) && !empire.turned(a.who.name)) return;
     removeActor(a);
     a.tag.remove();
     const [, pace, path] = routes[i],
@@ -393,7 +393,7 @@ function morning(reason) {
     let_ = people.filter((a) => a.spared && a.who).map((a) => a.who.name);
   if (reason === "Home") {
     for (const n of dead) if (!t.missing.includes(n)) t.missing.push(n);
-    for (const n of let_) if (!t.spared.includes(n)) t.spared.push(n);
+    for (const n of let_) if (!people.some(a => a.forgot && a.who?.name === n) && !t.spared.includes(n)) t.spared.push(n);
     t.night++;
     keepTown();
   }

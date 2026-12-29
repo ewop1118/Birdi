@@ -1,0 +1,58 @@
+#predatorControls {
+  position:absolute;
+  bottom:calc(max(7vh, env(safe-area-inset-bottom)) + var(--size) + 12px);
+  right:calc(var(--edge) + 3vw);
+  display:flex;
+  flex-direction:row-reverse;
+  gap:8px;
+  pointer-events:auto;
+}
+.human #predatorControls { display:none }
+#predatorControls button {
+  height:44px;
+  min-width:72px;
+  padding:0 9px;
+  border:1px solid #c59c69;
+  background:#101c26ec;
+  color:#ffe1ac;
+  font:600 12px Arial;
+  letter-spacing:.6px;
+}
+#predatorControls .silent {color:#a8efd6;border-color:#75b9ac}
+#detective {
+  position:absolute;
+  top:calc(var(--bar) + 12px);
+  left:var(--edge);
+  min-height:44px;
+  background:#0c1a25ed;
+  color:#ffdb9b;
+}
+.human #detective { display:none }
+#crew {
+  position:absolute;
+  top:calc(var(--bar) + 12px);
+  right:var(--edge);
+  min-height:44px;
+  min-width:84px;
+  color:#a8efd6;
+  background:#101c26ee;
+}
+.human #crew {display:none}
+/* Keep longer night reports and touch choices reachable on short displays. */
+#menu article, #panel {
+  max-height:calc(94vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+#menu article, #menu article *, #panel, #panel * {touch-action:pan-y}
+#menu .row, #menu footer {flex-wrap:wrap; gap:6px}
+#menu .row button {min-height:44px; padding:0 12px}
+#choices button, #waymarks button {min-height:44px}
+@media(max-height:420px) {
+  #menu article {width:min(660px,82vw)}
+  #menu h1 {font-size:clamp(31px,9vh,44px);margin:1.4vh 0}
+  #menu .row {margin-top:2vh}
+  #menu #copy {font-size:13px;line-height:1.27}
+  #menu #copy p {margin:5px 0}
+  #panel {padding:12px 16px}
+}

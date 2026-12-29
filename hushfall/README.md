@@ -1,12 +1,18 @@
 # Hushfall
 
-Playable chapters I–III lead to one six-minute hunt in Chapter IV. Start New story or use Chapters to test a section. Tap a name or objective to walk there, or move manually and press the action button. Tap Pour and stop inside the marked zone. Choose and name a pet, then fill its bowl and pet it. Over three nights decide who to trust. Follow the drops to the lair and tap Rise to enter the hunt. Story progress saves locally in this browser. Chapter selection starts a fresh checkpoint. Reloading during the hunt starts that night again.
+Playable chapters I–III lead through First Hunger to repeatable six-minute hunts in Chapter IV. Start New story or use Chapters to test a section. Tap a name or objective to walk there, or move manually and press the action button. Tap Pour and stop inside the marked zone. Choose and name a pet, then fill its bowl and pet it. Over three nights decide who to trust. Follow the drops to the lair and tap Rise to wake up changed. Story progress saves locally in this browser. Chapter selection starts a fresh checkpoint. Reloading during the hunt starts that night again.
 
 ## Play
 
 Open the hosted page in landscape Safari with WebGL enabled. For a full-screen launch on iPhone or iPad, use Safari’s Share menu, choose Add to Home Screen, enable Open as Web App if shown, then launch Hushfall from its icon. Tap The Hunt to start the clock and unlock sound. On a computer, open index.html directly or run `python3 -m http.server 8000` in this directory and open http://localhost:8000 in a browser. There is no build step or CDN.
 
-This directory belongs at `Birdi/hushfall/` on branch `hushfall-v1`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
+The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
+
+## First Hunger
+
+Choose First Hunger from Chapters or tap Rise after the bite. Eat the sandwich, listen for Nell’s heartbeat and stay out of direct light. Lamplight raises hunger, which affects the next hunt. Tap Crouch, then Approach to stalk automatically, or steer with the stick or WASD. Pounce within 3.5 m with a clear path. Hold Feed (Space or E) until full. Carry the remains to the marked drain and tap Hide. If startled, wait for the animal to return.
+
+The rat, pigeon, stray and deer in Yew Park relieve 24, 14, 8 and 3 hunger. Decide whether to let Nell go, feed without killing her or drain her. Her fate carries into the town and changes starting hunger. The interlude uses save ID 3.5 so existing Chapter IV saves still go straight to The Hunt. first-hunger.js holds the chapter, animal rigs and park.
 
 ## Chapter IV
 
@@ -17,6 +23,36 @@ The first pedestrian is 27 metres from the dark alley. Close to 3.5 metres, or 2
 Tap Drag near a body. Walk where you like and the body trails behind you. A marker shows the nearest hiding place: crates, dumpsters, car trunks, sewers, cellars, skips and trash piles. Tap Hide when you reach one, or Drop to let go. Crates, trunks and trash piles hold one body, dumpsters and cellars two, sewers and skips three. Dragging after a messy attack leaves additional evidence. Blood remains. Reduced blood shrinks the visuals and leaves detection unchanged. An incident adds at most 25 suspicion, including its screams, witnesses and evidence. Stay quiet and hidden to lose suspicion. At 60, the hunter arrives. An amber glow and a double warning sound signal the approaching beam. His flashlight marks the area he can see. Capture takes about four seconds up close and longer at a distance. Let go of Feed to move immediately. Escape his beam before the capture meter fills and hide while he searches your last known location. After collecting 150 blood, follow the arrow around buildings to the marked door. Reaching it ends the night. Each new feed started after reaching 150 awards 10 bonus points per blood. It alerts the hunter to your location and can add up to 20 suspicion within the incident cap. The rank rewards quiet play and mercy. Starvation, sunrise or capture ends the run.
 
 On desktop use WASD, Shift to run, C to creep, mouse drag to look, Space for the main action, E to drag or drop and Escape to pause. Restart is in the pause menu. Portrait or leaving the tab pauses play.
+
+### Hunting styles
+
+Tap Jaguar or Snake (Q) to switch on open ground. Jaguar moves low and makes more noise. Near a crate or brass ladder, tap Climb (F). Walk along the roof, face the street and drop on a target within six metres. Down (F) returns to the spot you climbed from. The seven fire escapes have new roof decks with amber corner lights.
+
+Snake slips silently along walls and squeezes through smaller gaps. Stand still in shadow for 0.8 seconds until Coiled appears. Strike within four metres before moving. An uncoiled strike is risky and needs 1.65 metres. Slide clear of narrow gaps before switching or dragging. predator.js handles both styles, traversal, and impact timing.
+
+### Evolution
+
+Getting home banks the night’s blood. Open Evolution after a win or from the title to spend it. Each path unlocks in order. Body adds claws (+2 hunger on a grip), two extra metres of reach (+4 when needed), wall holds (+5 via Climb), then wings. Face another roof while perched and choose Wings from Powers (R). Shadow grants a forward dash from darkness, four seconds as bats and a lamp blackout lasting until dawn. Mind reveals hearts through walls for twelve seconds, calms frightened people and removes a nearby witness’s memory. The Powers menu shows hunger costs. Changes to fangs, hands, veins, eyes and wings attach to the saved character during hunts. Progress lives under evolution in the story save.
+
+### Humanity
+
+Returning home records each person spared or killed by name. Evolution → Humanity shows the last six encounters. Kills cost twelve humanity, mercy restores two. Work the next shift with the surviving regulars. Missing customers leave empty seats, locked doors and canceled fares. Trust, your appearance and what they remember affect how they respond to a confession. Covering up costs more hunger as you evolve. An ally can redirect a hunter and lower suspicion once per night. Enemies recognize you. After a death, visit Yew Park for the funeral before hunting again. The existing town posters and searching friends follow the same missing list. Returning shifts use save ID 4.5 and humanity.js.
+
+### City response
+
+The Gazette reports heat after successful hunts. Rumors begin at 20, curfew at 40, police at 60 and UV teams with hounds and silver snares at 80. Avoid running under lamps after curfew. The violet rings around drains slow you briefly. Messy attacks, discoveries, witnesses and exposed bodies raise heat. A clean night lowers it by 16. Detective Ada Rook follows incident locations. Avoid her or get close and tap Detective (T) to misdirect, turn or kill her. watch.js stores case history in the watch field.
+
+### The old quay
+
+After each returning shift, examine the brass fare, ribbon and watch in order. Feeding on Oren, Bea or Ivo respectively triggers the corresponding memory automatically when the shift ends. Each memory has two playable destinations. echoes.js bakes a gaslit version of the first street and keeps the contemporary streets and traffic out of view.
+
+### The cathedral
+
+After three memories, accept Sabine’s invitation. Avoid her moving red gaze. Hold still in Snake form at the green seal, use Pulse there, then switch to Jaguar and climb the brass ladder. Drop onto Sabine to silence the bell. Killing and joining are always available. Freedom needs at least 50 humanity, one ally and city heat below 75. You can leave and try again after another shift. cathedral.js manages the room and outcomes.
+
+### Empire
+
+All endings unlock Empire in later hunts. Tap Empire (M) near a living regular to turn them for 12 hunger. Recruits stand at successive fronts, one per corner. Visit a corner to change that person’s role. Guards defend against raids, brokers bring money home and lookouts reduce starting suspicion. Use Streets to track a sign. Claim a front on foot for £30. Lit mint signs mark your territory. Collect once per night for £10 plus a benefit. The bar reduces suspicion, the butcher feeds you, the taxi office diverts pursuit and the hotel banks evolution blood. Rival crews raid after 55 seconds. Get to the threatened corner and use Empire to drive them off before time expires. empire.js saves crew, cash and ownership in the existing story slot.
 
 ## Source
 
@@ -37,6 +73,10 @@ Three.js r160 (0.160.1) is included as three.min.js with its MIT license in LICE
 - carry.js handles grabbing, pulling, smears, dropping and hiding bodies.
 - manifest.webmanifest defines the standalone launch. hushfall-180.png is the Apple touch icon. hushfall-192.png and hushfall-512.png supply launcher sizes.
 
-## Remaining work
+## Night streets and wardrobe
 
-Chapter IV currently covers the human hunt. Animal feeding, historical flashbacks, city escalation, further powers, the confrontation and the empire endings are future work. The pursuer can scare you off on the trail, with the unavoidable bite reserved for the lair. Test sound, touch, performance and Home Screen launch on physical iPhones and iPads.
+A cart on Third Street and a guitarist and arguing neighbors near the flat are in after-hours.js. The guitarist plays a short original phrase on the existing synthesizer. The creator adds a Fulani crown, cuffed coil hawk, varsity jacket and double-breasted pea coat. New choices are appended to preserve existing appearance indices.
+
+## Verification
+
+Run `node regression.cjs` from this folder for game logic checks. This optional development script uses the bundled Three.js with mock DOM, audio and renderer objects. It does not load in the game. It cannot measure layout, touch, WebGL, audio or mobile performance. Verify the landscape safe areas, sound, touch, frame rate and Home Screen launch in Safari on physical iPhones and iPads before release.

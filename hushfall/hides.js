@@ -54,7 +54,7 @@ for (const c of hides) {
   extraGroups.push(g);
 }
 function swingLids() {
-  const on = !indoors() || mode !== "story";
+  const on = city.visible && (!indoors() || mode !== "story");
   for (const c of hides) {
     c.model.visible = on && Math.abs(c.x - cam.position.x) < 27 && Math.abs(c.z - cam.position.z) < 27;
     if (!c.model.visible) continue;
