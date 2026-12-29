@@ -132,6 +132,7 @@ function storyPause() {
   );
 }
 function leaveStory() {
+  afterBite.restore();
   flatLife.leave();
   spotMesh.visible=false;
   firstHunger.clear();
@@ -319,7 +320,7 @@ function setupRoom(resume = false) {
     roomMesh(story.room).visible = true;
     if (story.room === "shop") setupShop(resume);
     else if (bar) {
-      chores.plan();
+      if(!afterBite.state())chores.plan();
       if (!story.served.some(Boolean) && !chores.goal())
         say("Tap a name or walk up to the counter.", 4);
       storyActors.forEach((a, i) => {
@@ -478,7 +479,7 @@ function rest() {
     );
 }
 function objectives() {
-  if(story.room==="wounded")return afterBite.goals();
+  if(afterBite.state())return afterBite.goals();
   if(story.room==="flat"&&story.ch===4.5)return [[{label:"Leave",action:"Leave",x:4.64,z:1.42,r:1.4,y:1.6,act:humanity.finish},flatLife.goal()],"Leave for the night"];
   const result=storyObjectives();
   if(story.room==="flat"&&story.ch!==3&&story.pet)result[0].push(flatLife.goal());
@@ -735,7 +736,7 @@ function storyStep(dt) {
     inputZ = stick.z + +!!keys.KeyW - !!keys.KeyS;
   let m = clamp(hypot(inputX, inputZ)),
     f = p.yaw + atan2(inputX, inputZ);
-  if (bar_ && !biting()) {
+  if (bar_ && !biting() && !afterBite.state()) {
     if (!chores.goal()) windowWatcher(dt);
     chatterStep(dt);
   }
@@ -822,7 +823,7 @@ function storyFrame(dt) {
   afterBite.poseWeak();
   if (story.ch === 3.5 && !roomIn) firstHunger.pose();
   if (roomIn) {
-    if(story.room==="flat")flatLife.draw();
+    if(story.room==="flat"&&!(afterBite.state()?.stage>=12))flatLife.draw();
     if (effect === "pet" && roomTime < effectTime && p.speed < 0.1) {
       p.model.spine.rotation.x = -0.96;
       p.model.arms[1][0].rotation.x = 0.92 + 0.13 * sin(roomTime * 12);
@@ -852,6 +853,7 @@ function storyFrame(dt) {
     bench?.chore ? (bench.first ? "No rush" : Math.ceil(chores.LIMIT - bench.clock) + "s") : story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shop" ? storefronts[story.shop].short : story.room === "shift" ? jobs[jobIndex()].name : "",
   );
   show($("goal"), "text", daily.on() ? { town: "Evening", bar: "On shift", shift: "On shift", walk: "Late", flat: story.phase === "wake" ? "Afternoon" : "Late", shop: "Evening" }[story.room] || "" : "");
+  afterBite.view();
   speech = speech.filter((s) => {
     if (elapsed < s.until && (!roomIn || story.room === "bar")) return true;
     s.el.remove();

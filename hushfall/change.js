@@ -45,6 +45,10 @@ const afterBite=(()=>{
  }
  function poseWeak(){
    const s=state();if(!s)return;
+   if(s.stage>0){
+     if(s.stage>=9)p.model.spine.rotation.x-=.46;
+     return;
+   }
    const t=roomTime,shaking=s.step===0&&dist(p,tracks[0])<2;
    const limp=sin(5*t)*Math.min(1,p.speed);
    const m=p.model;
@@ -75,8 +79,106 @@ const afterBite=(()=>{
    next();
  }
  function goals(){
+   if(state().stage){
+     const [x,z,label,task]=events[state().stage];
+     return goal(x,z,label,interact,task);
+   }
    const i=state().step,o=tracks[i];
    return goal(o.x,o.z,i?"Home":"Unlock",()=>arrive(i),"Get home");
  }
- return {begin,street,tick,poseWeak,goals,state};
+ const events=[null,
+   [-4.35,.08,"Mirror","Check the bite"],[-4.35,.08,"Wash","Clean the wound"],
+   [4,-1,"Fridge","Try to eat"],[-1.3,-1.6,"Call Bea","Tell someone"],
+   [-3.53,-.48,"Bed","Get some sleep"],[.35,-2.38,"Curtains","Find out what time it is"],
+   [4,-1,"Breakfast","Try to keep something down"],[-2.9,.33,"Clock in","Get through the shift"],
+   [-4.35,.08,"Mirror","Get to the mirror"],[-4.35,.08,"Look closer","Follow the veins"],
+   [-4.35,.08,"Open mouth","Check my teeth"],[-4.35,.08,"Listen","Find the last heartbeat"],
+   [4.7,1.2,"Leave","Decide what to do"]];
+ const lines=["","Two little wells. One fills again as I watch. Behind me in the glass the door is still bolted.",
+   "Water hits the porcelain like stones. The holes have closed. The towel comes away pink.",
+   "One mouthful. My stomach folds and I’m on the floor with my cheek against the cool enamel.",
+   "“The woman again? You need sleep. You were talking about footsteps for a week before this.”",
+   "I dream I’m scratching at my own window. Someone inside is wearing my face.",
+   "Half past three. A stripe of sun across my hand burns like a stove. Upstairs, somebody turns a page. I hear every fibre tear.",
+   "The milk tastes of pennies. I hear the clock at work from here.",
+   "“Christ, you’re grey. Sit down.” I watch the pulse in her throat instead. My hand closes on the edge of the counter.",
+   "The pipes fall quiet. My breath clouds the glass. Black threads branch beneath my eyes.",
+   "A red ring closes round each pupil. The grout in the darkest corner comes into focus.",
+   "My tongue catches on one sharp point. Then another. The face in the glass is going away.",
+   "No fridge. No pipes. No pulse in my wrist. A single heart under the window.",
+   "I could follow that sound. Or turn away from it and find something smaller."];
+ function advance(n){
+   const s=state();s.stage=n;beat=0;
+   if(n===3)story.washed=true;
+   if(n===6||n===9)return room("flat");
+   if(n===8)return room("bar");
+   if(n===13)s.pounce=true;
+   savePlace();
+ }
+ function hunt(resist){
+   story.firstInstinct=resist?"resist":"follow";
+   delete story.change;
+   Object.assign(story,{ch:3.5,hungerNight:1,phase:"out",ache:92,done:{woke:1,door:1,ate:1},from:"home",carrying:false,fed:false,petted:false});
+   story.notes??={};story.close??=[2,2,2,2];
+   room("hunger");
+   say(resist?"I hold the rail until the footsteps pass. Something stirs by the drain.":"I follow the sound. It’s coming from the drain.",6);
+ }
+ function interact(){
+   const n=state().stage;
+   let buttons=[["Continue",()=>advance(n+1)]];
+   if(n===7)buttons=[["Try work",()=>advance(8)],["Call in sick",()=>{story.sickShift="away";advance(9)}]];
+   if(n===8)buttons=[["Step away",()=>{story.sickShift="back";advance(9)}],["Admit the hunger",()=>{story.sickShift="told";advance(9)}]];
+   if(n===13)buttons=[["Give in",()=>hunt(false)],["Resist",()=>hunt(true)]];
+   panel(n===8?"Dolores":n<6?"Before dawn":n<9?"Monday afternoon":"Monday night",lines[n],buttons);
+ }
+ // The player's own head, including the custom hairstyle, seen from the glass.
+ let rig,marks=[],flesh=[];
+ function restore(){
+   for(const [part,c] of flesh)part.material.color.setHex(c);
+   for(const m of marks)m.removeFromParent();
+   if(rig)rig.head.scale.setScalar(1);
+   rig=null;flesh=[];marks=[];
+ }
+ function view(){
+   const s=state();
+   if(!s){if(rig)restore();return}
+   const n=s.stage;
+   if(rig!==p.model){
+     restore();rig=p.model;
+     rig.body.traverse(o=>{if(o.material?.color.getHex()===skinTones[look.skin])flesh.push([o,skinTones[look.skin]])});
+     for(const side of [-1,1]){
+       const mark=(at,x,y,w,h,c,tilt=0)=>{
+         const m=prop(rig.head,"block",x*side,y,-.144,w,h,.012,c);
+         m.rotation.z=tilt*side;m.userData.at=at;marks.push(m);
+       };
+       mark(9,.088,.139,.006,.045,0x332439,.52);
+       mark(9,.089,.104,.005,.04,0x493452,-.55);
+       mark(10,.052,.176,.021,.021,0xee3121);
+       mark(11,.031,.05,.015,.037,0xfff4cf);
+     }
+   }
+   for(const [part,c] of flesh)part.material.color.setHex(mixColor(c,0xb6c7d1,.035*n));
+   for(const m of marks)m.scale.z=n>=m.userData.at?.012:0;
+   for(const m of marks)if(m.userData.at===11)m.scale.y=n>=12?.054:.029;
+   for(const m of marks){if(n<m.userData.at)m.removeFromParent();else if(!m.parent)rig.head.add(m)}
+   show($("storyLabel"),"text",n<6?"Before dawn":n<9?"Monday · Late afternoon":"Monday · After dark");
+   if(!n)return;
+   show($("time"),"text","Hunger "+"▰".repeat(n)+"▱".repeat(13-n));
+   if(n>=6&&n<=7)$("dread").style.background="rgba(255,207,130,.16)";
+   if(n>=9&&n<=11)$("dread").style.background="rgba(67,114,171,"+(.12+.07*sin(roomTime*3))+")";
+   if(n>=12)$("dread").style.background="";
+   if(roomTime>=beat&&!storyLocked()){
+     beat=roomTime+(n===12?1.5:2-n*.1);
+     sound.tone(81,39,.22,.14,0,"sine",n===12?.7:0);
+     if(n<12)sound.tone(146-n*5,110-n*3,1.25,.029,0,"triangle");
+   }
+   if(n>=9&&n<=12&&dist(p,{x:-4.35,z:.08})<1.34){
+     rig.root.rotation.y=PI;
+     rig.root.updateMatrixWorld(true);
+     const v=rig.head.getWorldPosition(new T.Vector3());v.y+=.12;
+     cam.position.copy(v);cam.position.z+=.78;cam.lookAt(v);
+     if(n===12)$("dread").style.background="rgba(13,32,42,.78)";
+   }
+ }
+ return {begin,street,tick,poseWeak,goals,state,view,restore};
 })();

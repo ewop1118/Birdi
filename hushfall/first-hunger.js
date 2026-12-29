@@ -303,6 +303,7 @@ const firstHunger = (() => {
       3: ["Nell · Text message", noted("escort") ? "“Lit one for you too tonight, hope that’s not weird. If you’re dead I’m having your stool x”" : "“Dolores says flu. Are you ACTUALLY dying or just resting. If you’re dead I’m having your stool x”"],
       4: ["Dolores, from work · Text message", "“Somebody was in asking which nights you do. Grey hat, lovely manners. I said I don’t give that out. She said that’s quite all right, she’d wait.”"],
     }[n];
+    if(n===2&&story.sickShift)words[1]=({back:"You nearly broke the counter backing away from me.",told:"I haven’t told them what you said about my neck.",away:"I got your call. Take the week."})[story.sickShift]+(story.firstInstinct==="resist"?" Bea saw you let that man pass.":" Bea saw you following somebody.");
     panel(...words, [["Put the phone away", () => {}]]);
   }
   function sitWith() {

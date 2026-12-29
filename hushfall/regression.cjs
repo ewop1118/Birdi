@@ -1750,3 +1750,17 @@ check("Wounded route",function(){
  }
  assert.equal(story.room,"flat");assert.equal(story.change.stage,1);assert(seconds>120&&seconds<240,String(seconds));
 });
+
+check("Change checkpoints",function(){
+ for(const resist of [0,1]){
+   launch(3);dismissAll();afterBite.begin();story.change.stage=1;room("flat");
+   for(let i=1;i<=13;i++){
+     saveData=JSON.parse(localStorage.getItem(slot));launch(3,true);
+     assert.equal(story.ch,3);assert.equal(story.change.stage,i);assert(!story.hungerNight);
+     const o=objectives()[0][0];Object.assign(p,{x:o.x,z:o.z});storyFrame(.03);o.act();
+     $("choices").children[i===13?resist:0].onclick();
+   }
+   assert.equal(story.ch,3.5);assert(firstHunger.beast);assert.equal(story.firstInstinct,resist?"resist":"follow");
+   saveData=JSON.parse(localStorage.getItem(slot));launch(3.5,true);assert(firstHunger.beast);
+ }
+});
