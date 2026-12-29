@@ -13,12 +13,49 @@ const periods=(()=>{
   extraGroups.push(weather);weather.visible=false;
   for(let j=0;j<86;j++)prop(weather,"block",0,0,0,.02,.1,.02,0xffffff);
   let active=-1,sky;
+  const tone=new T.Color();
+  // The carriage night needs a street long enough to drive down.
+  const far=i=>i===0?-232:-27;
+  // Close each end with a crossroads and the terrace on its far side, with
+  // something taller behind it, instead of letting the road run out.
+  function closing(end,out,i,brick,trim){
+    box(0,-.12,end+out*7,76,.2,17,0x2c3036);
+    const z=end+out*15.5, face=z-out*2.55;
+    for(let x=-33;x<=33;x+=5.5){
+      const h=[9,11,8,10,8,9][i]+1.6*cos(x*1.7);
+      box(x,h/2,z,5.5,h,5,brick);
+      box(x,h,z,5.5,.31,5.4,0x191d24);
+      box(x+1.4,h+.9,z,.7,1.9,.9,brick);
+      box(x-1.3,1.12,face,1.2,2.25,.14,0x191a21);
+      for(let y=3.3;y<h-.8;y+=2.4)for(const k of [-1,1]){
+        box(x+k*1.45,y,face,.9,1.45,.14,sin(y*3+x*k)>.1?trim:0x11202c);
+        box(x+k*1.45,y,face-out*.07,.085,1.5,.09,0x1a2027);
+        box(x+k*1.45,y-.78,face-out*.1,1.24,.15,.29,0x756453);
+      }
+    }
+    for(let x=-30;x<=30;x+=1.24)box(x,.021,end+out*12.1,1.19,.09,.18,0x615859);
+    const back=z+out*7;
+    box(0,8,back,9,16,7,brick);
+    for(const s of [-1,1]){
+      box(s*5.4,10.5,back,3.4,21,3.4,brick);
+      for(let j=0;j<7;j++)box(s*5.4,21.6+j*1.25,back,3-j*.42,1.3,3-j*.42,0x252732);
+      box(s*5.4,16,back-out*1.75,1.1,3.4,.12,trim);
+    }
+    for(let j=0;j<16;j++){
+      const f=j*PI/8;
+      box(1.45*cos(f),18.2+1.45*sin(f),back-out*2,.5,.5,.12,trim);
+    }
+    box(0,17.8,back,7.4,4.4,3.6,brick);
+  }
   function architecture(i,layer){
     const [road,brick,trim]=palettes[i],from=positions.length;
-    box(0,-.11,0,24,.2,70,road);
+    const north=far(i);
+    box(0,-.11,(north+30)/2,24,.2,30-north+13,road);
+    closing(north-2,-1,i,brick,trim);
+    closing(32,1,i,brick,trim);
     const spacing=[5,6,4,8,7,5][i];
     for(const s of [-1,1]){
-      for(let z=-27;z<30;z+=spacing){
+      for(let z=north;z<30;z+=spacing){
         const h=i===5?7+2*cos(z):[8,12,7,11,6][i]+cos(z)*1.4;
         box(s*9,h/2,z,5,h,spacing,brick);
         box(s*9,h,z,5.4,.31,spacing,0x191d24);
@@ -74,12 +111,12 @@ const periods=(()=>{
           box(s*6.3,1.2,z+1.75,.19,2.4,.14,0x997446);
         }
       }
-      for(let z=-20;z<24;z+=8){
+      for(let z=-20-8*Math.floor((-27-north)/8);z<24;z+=8){
         box(s*5.7,1.55,z,.1,3.1,.1,0x121720);
         box(s*5.7,3.26,z,.32,.44,.32,0xffc175);
         box(s*5.7,3.55,z,.51,.12,.51,0x1f2427);
       }
-      for(let j=-26;j<27;j+=1.24)box(s*4.9,.021,j,.18,.09,1.19,0x615859);
+      for(let j=north+1;j<29;j+=1.24)box(s*4.9,.021,j,.18,.09,1.19,0x615859);
     }
     return layer(from);
   }
@@ -111,8 +148,12 @@ const periods=(()=>{
   function update(){
     if(active<0)return;
     const i=active;
+    tone.copy(scene.background).convertLinearToSRGB();
+    haze.value.set(tone.r,tone.g,tone.b,1);
     for(const [j,a] of crowds[i].entries()){
-      a.z=(j*13.1+roomTime*.61)%48-24;if(j%2)a.z*=-1;
+      // They keep pace with whoever is walking, or driving, down the street.
+      const way=j%2?-1:1, at=way*(j*13.1+roomTime*.61)-p.z;
+      a.z=p.z+((at+24)%48+48)%48-24;
       a.model.root.visible=Math.abs(a.z-p.z)<24;
       if(a.model.root.visible)pose(a,.02);
     }
@@ -127,6 +168,7 @@ const periods=(()=>{
     for(const a of crowds[active])a.model.root.visible=false;
     sets[active].visible=weather.visible=false;
     scene.background.copy(sky);active=-1;
+    haze.value.set(0,0,0,0);
   }
   return {enter,update,clear};
 })();

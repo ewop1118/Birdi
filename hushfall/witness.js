@@ -8,6 +8,7 @@
 //   mine  the same, but it waits for me to press the button
 //   learn what I understood
 //   card  words
+//   sneak several places to get to, past people with lanterns
 // story.echoStep is the step, so a reload picks the memory up where it was.
 const witness = (() => {
   const set = new T.Group(), extras = [], cast = {}, caps = [], hearts = [], trail = [];
@@ -17,6 +18,7 @@ const witness = (() => {
   const posts = [];
   for (let z = -20; z < 24; z += 8) for (const s of [-1, 1]) posts.push({ x: s * 5.7, z, lit: true });
   let steps = [], at = 0, t = 0, dt = 0, running = false, on = [], wasLit = null, lastShot = null, scene_ = null, blur = 0, gloom = 0;
+  let stop = 0, risk = 0, safe = 0, hum = 0, humming = false;
 
   const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
   const part = (k, a, b) => clamp((k - a) / (b - a));
@@ -136,6 +138,90 @@ const witness = (() => {
       prop(g, "ball", 0, 0.78, 0, 0.26, 0.3, 0.26, 0x0a0910);
     }
   }
+  // Sabine's bell keepers. A red lantern, and no curiosity about anything else.
+  const REACH = 7.5, WIDE = 0.52;
+  function keeper(n) {
+    const a = actor("keeper" + n, { hair: 26, hairColor: 8, skin: 9 + n, outfit: 6, cloth: 1, wear: 6, beard: n * 3, body: 1 }, topHat);
+    if (!a.fan) {
+      lampFan(a);
+      for (const [mesh, y] of [[a.fan, 0.053], [a.beam, 0.053]]) {
+        const at = mesh.geometry.attributes.position;
+        at.setXYZ(0, 0, mesh === a.beam ? 1.43 : y, mesh === a.beam ? -0.36 : 0);
+        for (let i = 0; i <= slices; i++) {
+          const f = WIDE * ((2 * i) / slices - 1);
+          at.setXYZ(i + 1, sin(f) * REACH, y, -cos(f) * REACH);
+        }
+        at.needsUpdate = true;
+        mesh.material.color.setHex(0xf23038);
+      }
+    }
+    return a;
+  }
+  function crate(g, x, z) {
+    prop(g, "block", x, 0.45, z, 0.95, 0.9, 0.8, 0x6b4a30);
+    for (const s of [-1, 1]) prop(g, "block", x, 0.45 + s * 0.38, z, 1, 0.07, 0.85, 0x86603c);
+    prop(g, "limb", x + 0.75, 0.4, z + 0.1, 0.55, 0.8, 0.55, 0x5b3f28);
+  }
+  const resting = (s) => (stop ? s.stops[stop - 1].go : s.start);
+  const covered = (s) => s.covers.some(([x, z]) => hypot(p.x - x, p.z - z - 0.75) < 1.05);
+  function sneakIn(s) {
+    stop = story.echoPart?.memory === echoes.count && story.echoPart.step === at ? Math.min(story.echoPart.stop, s.stops.length - 1) : 0;
+    const [x, z] = resting(s);
+    put(p, x, z, 0);
+    p.yaw = 0;
+    risk = 0;
+    safe = roomTime + 2.5;
+    hum = roomTime + 3.6;
+  }
+  function sneak(s) {
+    // Every few seconds the bell hums, and they can't not look at it.
+    const phase = (roomTime - hum) % 6.8, was = humming;
+    humming = phase >= 0 && phase < 2.8;
+    if (humming && !was) { sound.tone(98, 96, 2.6, 0.12); sound.tone(233, 230, 2, 0.04, 0.02); }
+    let seen = false;
+    for (const g of s.guards) {
+      const a = g.who, u = 0.5 + 0.5 * sin(roomTime * g.rate + g.from);
+      if (humming) turn(a, { x: -1, z: -17 }, 6);
+      else {
+        const x = g.a[0] + (g.b[0] - g.a[0]) * u, z = g.a[1] + (g.b[1] - g.a[1]) * u, f = atan2(x - a.x, a.z - z);
+        const d = Math.min(hypot(x - a.x, z - a.z), 1.7 * dt);
+        a.speed = dt ? d / dt : 0;
+        if (d > 0.001) { a.x += sin(f) * d; a.z -= cos(f) * d; }
+        // The lantern swings across the way she'd come, leading the walk.
+        turn(a, { x: a.x + 3.4 * cos(roomTime * g.rate + g.from), z: a.z + 2.6 }, 3);
+        seen ||= dist(a, p) < 2.3 || (dist(a, p) < REACH && Math.abs(delta(angle(a, p), a.dir)) < WIDE);
+      }
+    }
+    const hidden = covered(s);
+    p.low += clamp((hidden && p.speed < 1.2 ? s.duck : 0) - p.low, -dt * 5, dt * 5);
+    risk = clamp(risk + dt * (seen && !hidden && roomTime > safe ? 2.2 : -0.8));
+    gloom = risk * 0.5;
+    if (risk < 1) return;
+    const [x, z] = resting(s);
+    Object.assign(p, { x, z, low: 0, speed: 0 });
+    walkTo = null;
+    risk = 0;
+    safe = roomTime + 2.5;
+    hum = roomTime + 1.6;
+    sound.scrape();
+    say(s.caught, 3.6);
+  }
+  function sneakGoal(s) {
+    const g = s.stops[stop];
+    const hint = risk > 0.05 ? "Get behind something!" : humming ? "It’s humming. They’ve all turned to look. Go!" : covered(s) ? "Out of sight. Wait for the hum" : g.hint;
+    return goal(g.go[0], g.go[1], g.label, () => {
+      const on_ = () => {
+        if (stop + 1 >= s.stops.length) return next();
+        stop++;
+        story.echoPart = { memory: echoes.count, step: at, stop };
+        safe = roomTime + 1.5;
+        savePlace();
+      };
+      risk = 0;
+      if (g.face) { p.dir = p.yaw = angle(p, g.face); g.face.dir = angle(g.face, p); }
+      talk(g.say, on_);
+    }, hint, g.y);
+  }
   let practice=-1;
   function begin(i) {
     practice=-1;
@@ -154,6 +240,7 @@ const witness = (() => {
       if (n) steps[n - 1].leave?.();
       steps[n].enter?.();
     }
+    if (steps[at].sneak) sneakIn(steps[at].sneak);
     t = 0;
     running = false;
     lastShot = null;
@@ -185,7 +272,11 @@ const witness = (() => {
     at = story.echoStep = Math.min(at + 1, steps.length - 1);
     t = 0;
     running = false;
-    if (at !== was) steps[at].enter?.();
+    gloom = p.low = risk = 0;
+    if (at !== was) {
+      steps[at].enter?.();
+      if (steps[at].sneak) sneakIn(steps[at].sneak);
+    }
     savePlace();
   }
   // Several people talking in turn: [who, words, [[button, reply], …] or "button"].
@@ -205,6 +296,7 @@ const witness = (() => {
   }
   function goals() {
     const s = steps[at];
+    if (s?.sneak) return sneakGoal(s.sneak);
     if (s?.go) return goal(s.go[0], s.go[1], s.label, () => {
       if (s.face) { p.dir = p.yaw = angle(p, s.face); s.face.dir = angle(s.face, p); }
       if (s.say) talk(typeof s.say === "function" ? s.say() : s.say, next);
@@ -222,10 +314,11 @@ const witness = (() => {
     }
     const s = steps[at];
     if (!s) return;
-    for (const a of on) if (a.model !== p.model && !s.run) a.speed = 0;
+    for (const a of on) if (a.model !== p.model && !s.run && !s.sneak) a.speed = 0;
     lights();
     fade();
     scene_.always?.(roomTime);
+    if (s.sneak) return sneak(s.sneak);
     if (s.learn) return learned(s);
     if (s.card) return talk(typeof s.card === "function" ? s.card() : s.card, s.end ? s.end : next);
     if (!s.run) return;
@@ -248,10 +341,10 @@ const witness = (() => {
     let shot = null;
     if (s.cam) shot = s.cam(k, t);
     else if (s.learn || s.card) shot = lastShot;
-    else if (s.face && storyLocked()) {
-      const f = angle(s.face, p) + 0.5;
+    else if ((s.face || s.sneak?.stops[stop].face) && storyLocked()) {
+      const face = s.face || s.sneak.stops[stop].face, f = angle(face, p) + 0.5;
       p.model.root.visible = false;
-      shot = [s.face.x + 1.45 * sin(f), 1.62, s.face.z - 1.45 * cos(f), s.face.x, 1.42, s.face.z];
+      shot = [face.x + 1.45 * sin(f), 1.62, face.z - 1.45 * cos(f), face.x, 1.42, face.z];
     }
     document.body.style.setProperty("--forget", blur.toFixed(2));
     document.body.style.setProperty("--gloom", gloom.toFixed(2));
@@ -363,7 +456,16 @@ const witness = (() => {
     only([1, 12], [-1, 4], [1, -4], [-1, -12], [1, -20]);
     const top = roofAt(3);
     let ash = [];
+    const porter = actor("porter76", { hair: 24, hairColor: 9, skin: 7, outfit: 4, cloth: 5, wear: 5, beard: 5, body: 1 });
+    const guard = [keeper(1), keeper(2)];
+    const hides76 = [[1.6, 0.2], [-1.9, -4.6], [1.7, -8.6], [-3, -11]];
     furnish((g) => {
+      for (const [x, z] of hides76) crate(g, x, z);
+      // The riggers' bench, with their tools left out.
+      prop(g, "block", 5.2, 0.8, -6.4, 0.8, 0.1, 1.7, 0x5a4028);
+      for (const e of [-1, 1]) prop(g, "block", 5.2, 0.4, -6.4 + e * 0.7, 0.6, 0.8, 0.09, 0x3f3026);
+      prop(g, "limb", 5.2, 0.95, -6.7, 0.5, 0.2, 0.5, 0xb7a27c);
+      prop(g, "block", 5, 0.88, -6.1, 0.05, 0.03, 0.34, 0xd6dce0);
       // Crates, and a brass ladder up to the low roof.
       for (const [x, y, z, w] of [[5, 0.45, 1.1, 0.9], [5.7, 0.4, 1.95, 0.8], [5.15, 1.25, 1.15, 0.7]]) {
         prop(g, "block", x, y, z, w, w, w, 0x6b4a30);
@@ -419,9 +521,24 @@ const witness = (() => {
           cues: [[0.45, () => sound.tone(123, 46, 0.3, 0.14)], [1.5, () => { sound.tone(72, 26, 0.34, 0.3); sound.tone(52, 24, 0.5, 0.2, 0.05); }], [1.9, "It isn’t strength. It’s only falling, with somebody at the bottom of it."]],
           cam: (k) => (running && k > 0.14 ? [-0.6, 1.5, 7.4, 4, 1.1 + 2.6 * (1 - part(k, 0.14, 0.42)), 4] : [8.2, top + 2.3, 1.7, 3.4, 1, 5.1]) },
         { card: [["Ada Marlow", "The lantern’s rolled against the kerb and it’s still alight. Ada can see all of it. She’d asked him what he did for Miss Vey, and he’d told her the truth, and she’d thought he meant roofs.", "Follow him"]] },
-        { enter() { show_(ada); put(ada, 0.5, 2, 0); be(ada); put(silas, -2.7, -15.7, PI); show_(ada, silas); }, go: [-0.6, -14.2], label: "The bell", hint: "She goes after him, all the way to the bell", face: silas, say: [
+        { enter() {
+            show_(ada); put(ada, 0.5, 4.6, 0); be(ada); put(silas, -2.7, -15.7, PI); put(porter, -5.2, 1.2, PI / 2);
+            put(guard[0], -3, -3.4, 0); put(guard[1], 3, -10.4, 0);
+            show_(ada, silas, porter, ...guard);
+          },
+          leave() { for (const a of [porter, ...guard]) a.model.root.visible = false; },
+          sneak: { start: [0.5, 4.6], duck: 0.42, covers: hides76, caught: "“Go home, miss.” A hand on her elbow, quite polite, and as cold as a railing.",
+          guards: [{ who: guard[0], a: [-3.4, -3.2], b: [3.6, -3], rate: 0.5, from: 0 }, { who: guard[1], a: [3.4, -10.6], b: [-2, -9.6], rate: 0.42, from: 2 }],
+          stops: [
+          { go: [-4.3, 1.5], label: "Porter", hint: "She goes after him. The night porter’s seen something", face: porter, say: [
+            ["The night porter", "“Silas never misses a shift,” he says, not very loud. “There’s two of hers minding that bell, and they don’t like company. But it hums. And when it hums they turn round and look at it, like dogs.”", "Wait for the hum"],
+          ] },
+          { go: [4.4, -6.3], label: "Riggers’ bench", hint: "Keep out of the red light. There’s a knife on the riggers’ bench", y: 1.2, say: [
+            ["The riggers’ bench", "Rope, tallow, half a pie. And a rigger’s knife with a cork on the point. She takes the cork off. She’s a seamstress. She knows a good edge.", "Take the knife"],
+          ] },
+          { go: [-0.6, -14.2], label: "The bell", hint: "He’s at the bell. Get past the last of them", face: silas, say: [
           ["Silas Reed", "He’s tied it on. Her ribbon, on the bell rope, in a neat bow, like a man wrapping a present. “It’s for the cathedral,” he says. “She’s had it cast special. It’s got a tongue in it that knows us.”", [["“Knows who?”", "“Everybody she’s made. It says your name, and you go where it’s ringing. It doesn’t matter what’s in between.” The sky’s going grey over the water, and neither of them’s looking at it."], ["“Come home.”", "“I would,” says Silas. “I’d like that.” The sky’s going grey over the water, and neither of them’s looking at it."]]],
-        ] },
+          ] }] } },
         { hint: "It says his name", secs: 9, enter() { put(p, 0.9, -13.6, -0.6); p.yaw = p.dir; put(silas, -2.9, -15.9, PI / 2); },
           run(k, t) {
             duskLight(0.85 * smooth(k));
@@ -670,7 +787,16 @@ const witness = (() => {
     eyes(vey, 0xff2a22);
     const wings = vey.model.wings_;
     let open = 0, flap = 0;
+    const guard = [keeper(1), keeper(2)];
+    const hides98 = [[1.7, 7.6], [-1.6, 3.2], [1.4, -1], [-2.4, -5.4], [1.5, -9.4]];
     furnish((g) => {
+      for (const [x, z] of hides98) crate(g, x, z);
+      // The chandler's stall, and the keepers' box with the twin of the lock.
+      prop(g, "block", -5.3, 0.5, 6, 0.9, 1, 2.2, 0x4a3424);
+      prop(g, "block", -5.2, 2.3, 6, 1.5, 0.12, 2.5, 0x2f4148);
+      for (let i = 0; i < 7; i++) prop(g, "limb", -5.05, 1.16, 5.2 + i * 0.27, 0.1, 0.32, 0.1, i % 3 ? 0x17141a : 0xd9cfae);
+      prop(g, "block", 5.35, 1.15, -4, 0.9, 2.3, 1.1, 0x3a1b20);
+      prop(g, "block", 4.87, 1.2, -4, 0.06, 0.24, 0.2, 0xc9a14d);
       // His shop front, and the bell down off its tower on a cart.
       prop(g, "block", 5.95, 1.5, 13, 0.7, 3, 3.6, 0x33433c);
       prop(g, "block", 5.56, 1.75, 13.5, 0.05, 1.5, 1.9, 0xffc873);
@@ -723,10 +849,22 @@ const witness = (() => {
           ["The pocket watch", "She’d brought it in to be cleaned. There’s grey dust where the jewels ought to be. And there’s a list inside the case. Night workers, each trusted with a key, a route, a name.", "Read the names"],
           ["The pocket watch", "Pike, 1849. Loom. Reed, crossed through. Roe, crossed through. Fell. There’s a line ruled ready under the last one, and on it, in fresh ink, in a hand that he doesn’t know, somebody’s added my name. Mine. And the bar, and the hours I work.", "Shut the case"],
         ] },
-        { go: [-1.2, -13.6], label: "The bell", hint: "They’ve sent him the bell to mend. He knows what he’s going to do", y: 1.6, say: [
+        { enter() { put(guard[0], -3, 1, 0); put(guard[1], 3, -7.4, 0); show_(emil, ...guard); },
+          leave() { for (const a of guard) a.model.root.visible = false; },
+          sneak: { start: [3.6, 13], duck: 0.95, covers: hides98, caught: "“Not until morning, Mr. Lind.” They walk him back up the street, one on each side, like nephews.",
+          guards: [{ who: guard[0], a: [-3.6, 1.2], b: [3.6, 0.6], rate: 0.5, from: 1 }, { who: guard[1], a: [3.4, -7.2], b: [-3.2, -7.6], rate: 0.45, from: 0 }],
+          stops: [
+          { go: [-4.2, 6], label: "Black wax", hint: "They’ve sent him the bell to mend, and two of hers to mind it", y: 1.4, say: [
+            ["The ship’s chandler", "He sells black wax to the cathedral, by the stone. It’s soft, and it takes a perfect impression. “What’s it for?” he says. Then he looks down the street at the lanterns, and says that he doesn’t want to know.", "Warm it in one hand"],
+          ] },
+          { go: [4.2, -4], label: "The lock", hint: "Keep out of the red light. The lock on their box is twin to the one on the bell", y: 1.4, say: [
+            ["The keepers’ box", "He presses the wax to the lock and counts to ten. Forty years of other people’s clocks. He cuts the key out of a watch spring, by feel, behind a crate, with his tongue between his teeth.", "Try it on the bell"],
+          ] },
+          { go: [-1.2, -13.6], label: "The bell", hint: "He’s got a key. He knows what he’s going to do", y: 1.6, say: [
+          ["Emil Lind", "There’s a chain through the wheels. He feeds his scarf through it, link by link, so that it comes up without a sound.", "Take the bell apart"],
           ["Emil Lind", "It comes to pieces like any other clock. The tongue’s iron, no longer than his forearm, and it’s been humming to itself since they took it down. When he puts his ear to it, it’s saying names.", [["Unhook it", "It weighs nothing. Then it weighs a very great deal. Then it’s only iron, under his coat."], ["Listen for mine", "It gets as far as the first letter. He unhooks it."]]],
           ["Emil Lind", "“Without that,” he tells the bell, “you’re a bucket.” And every lamp at the harbour end leans over sideways, although there isn’t any wind.", "Turn round"],
-        ] },
+          ] }] } },
         { hint: "There isn’t any wind", secs: 8, enter() { some(0); put(p, -0.6, -8.6, 0); p.yaw = 0; put(vey, 0.6, -21, PI); show_(emil, vey); },
           run(k, t) {
             const n = Math.floor(part(k, 0.12, 0.92) * 6.99);
@@ -772,5 +910,5 @@ const witness = (() => {
   const puff = () => { sound.tone(420, 110, 0.22, 0.08); sound.tone(70, 44, 0.4, 0.12, 0.04); };
 
   const scenes = [lamplighter, ringer, gentleman, ward, clockmaker];
-  return { begin, clear, goals, tick, view, get busy() { return practice>=0 || !!(steps[at]?.run); }, get step() { return steps[at]; } };
+  return { begin, clear, goals, tick, view, get busy() { return practice>=0 || !!(steps[at]?.run); }, get humming() { return humming; }, get step() { return steps[at]; } };
 })();

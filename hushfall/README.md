@@ -58,6 +58,8 @@ Claws hold a victim longer (+2 hunger on a grip). Bound adds two metres of reach
 
 Getting home banks the night’s blood. In Evolution, blood pays for practising what you have already learned, which makes it cheaper or better. It never buys a new power. Older saves keep the powers they had bought, and can still see the five new memories.
 
+In 1876 and 1898 the bell is guarded. Stay out of the red lantern light, stand behind crates to duck, and move while the bell hums, because the keepers all turn to look at it. Being caught only walks you back to the last place you reached.
+
 witness.js holds the five scenes as lists of steps, predator.js both hunting styles, and evolution.js what is known and practised.
 
 ### Humanity
@@ -70,7 +72,7 @@ The Gazette reports heat after successful hunts. Rumors begin at 20, curfew at 4
 
 ### The old quay
 
-The woman in grey left a brass fare on the bar. After a returning shift it is warm. Close your hand on it to spend a night in 1849 as Josiah Pike, a carriage driver who is offered a job. The later memories each arrive with something new in the lining of the coat. Feeding on the descendant of whoever is in the next one marks it. echoes.js bakes a gaslit version of the first street, keeps the contemporary streets out of view and holds the 1849 ride.
+The woman in grey left a brass fare on the bar. After a returning shift it is warm. Close your hand on it to spend a night in 1849 as Josiah Pike, a carriage driver who is offered a job. Steer the carriage left and right, push forward to hurry and pull back to slow. Traffic only makes the horse shy. She stops by herself at the toll, the infirmary, the watch house and the hotel, and the drive is saved at each door. The later memories each arrive with something new in the lining of the coat. Feeding on the descendant of whoever is in the next one marks it. echoes.js bakes a gaslit version of the first street, keeps the contemporary streets out of view and holds the 1849 ride.
 
 ### The cathedral
 

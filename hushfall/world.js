@@ -467,12 +467,15 @@ function nightStreet() {
     (mode === "play" || mode === "pause" || mode === "end" ||
       (mode === "story" && streetLive()));
 }
+// Distance colour for the old streets, so the far end melts into their sky.
+const haze = { value: new T.Vector4(0, 0, 0, 0) };
 const moonlight = { value: new T.Vector2() }, coldSky = new T.Color(0x64788c);
 let street = new T.ShaderMaterial({
   uniforms: {
     focus: { value: new T.Vector4() },
     lightsXZ: { value: nearLamps },
     moonlight,
+    haze,
     mist: { value: S.fog },
     pavement: { value: null },
     chest: { value: null },
@@ -484,7 +487,7 @@ let street = new T.ShaderMaterial({
 attribute vec3 color; varying vec3 C,P,N;
 void main(){C=color;P=position;N=normal;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
   fragmentShader: `
-varying vec3 C,P,N;uniform vec2 moonlight,lightsXZ[10];uniform float mist,baked,dusk; uniform vec4 focus,field; uniform sampler2D pavement,chest;
+varying vec3 C,P,N;uniform vec2 moonlight,lightsXZ[10];uniform float mist,baked,dusk; uniform vec4 focus,field,haze; uniform sampler2D pavement,chest;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
 void main(){
 vec3 v=cameraPosition-P;float d=length(v);v/=d;
@@ -524,7 +527,9 @@ if(P.y<.1)c+=vec3(.08,.095,.104)*grain*(1.-v.y);
 if(lamp<.5)c+=(C*.55+.03)*dusk*sky*(vec3(.36,.27,.4)*(.45+.55*N.y)+vec3(.62,.3,.14)*max(0.,-N.x));
 if(lamp<.5)c*=1.-moonlight.x*vec3(1.,.68,.24)*(1.-.65*reach);
 float f=1.-exp(-pow(d*(mist+moonlight.y),1.72));
-c=mix(c,mix(mix(vec3(.4,.49,.48)-moonlight.x*vec3(1.,1.,.36),vec3(.56,.45,.5),dusk),mix(vec3(.52,.59,.59)-moonlight.x*vec3(.94,.85,.32),vec3(.74,.52,.5),dusk),smoothstep(14.,40.,P.y)),f*(.94-lamp*.52*smoothstep(3.,16.,P.y)-(1.-lamp)*.2*smoothstep(12.,30.,P.y)));
+vec3 far=mix(mix(vec3(.4,.49,.48)-moonlight.x*vec3(1.,1.,.36),vec3(.56,.45,.5),dusk),mix(vec3(.52,.59,.59)-moonlight.x*vec3(.94,.85,.32),vec3(.74,.52,.5),dusk),smoothstep(14.,40.,P.y));
+far=mix(far,haze.rgb*mix(.8,.93,smoothstep(0.,16.,P.y)),haze.a);
+c=mix(c,far,f*(.94-lamp*.52*smoothstep(3.,16.,P.y)-(1.-lamp)*.2*smoothstep(12.,30.,P.y)));
 vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
@@ -565,11 +570,19 @@ function turned(name, profile, sides = 10) {
   shape(name, g);
 }
 turned("limb", [[0.47, -0.5], [0.52, 0.5]], 8);
-turned("ribs", [[0.37, -0.5], [0.42, -0.24], [0.48, 0.06], [0.5, 0.26], [0.42, 0.4], [0.2, 0.5]]);
+turned("ribs", [[0.37, -0.5], [0.42, -0.24], [0.48, 0.06], [0.49, 0.22], [0.36, 0.38], [0.17, 0.5]]);
+{
+  // Draw the waist in from the sides only, so buttons and lapels still sit flush.
+  const v = shapes.ribs.attributes.position;
+  for (let i = 0; i < v.count; i++) v.setX(i, v.getX(i) * (0.82 + 0.16 * clamp((v.getY(i) + 0.5) / 0.6)));
+  shapes.ribs.computeVertexNormals();
+}
+// Collarbone to upper arm in one slope.
+turned("yoke", [[0.44, -0.5], [0.5, -0.22], [0.43, 0.02], [0.25, 0.26], [0.14, 0.5]], 12);
 turned("hips", [[0.36, -0.5], [0.48, -0.22], [0.48, 0.08], [0.38, 0.5]]);
 turned("skirt", [[0.5, -0.5], [0.47, -0.3], [0.41, 0.1], [0.35, 0.5]], 12);
-turned("upper", [[0.33, -0.5], [0.4, -0.1], [0.47, 0.2], [0.46, 0.36], [0.26, 0.5]], 8);
-turned("fore", [[0.31, -0.5], [0.42, -0.05], [0.48, 0.24], [0.4, 0.5]], 8);
+turned("upper", [[0.35, -0.5], [0.4, -0.1], [0.45, 0.2], [0.41, 0.36], [0.2, 0.5]], 8);
+turned("fore", [[0.29, -0.5], [0.39, -0.05], [0.47, 0.24], [0.42, 0.5]], 8);
 turned("thigh", [[0.35, -0.5], [0.43, -0.12], [0.5, 0.24], [0.47, 0.5]], 8);
 turned("calf", [[0.29, -0.5], [0.37, -0.24], [0.5, 0.16], [0.37, 0.5]], 8);
 shape("ball", new T.SphereGeometry(0.5, 10, 7));
@@ -697,8 +710,9 @@ function person(color, hero = false, style = -1) {
   part(spine, "hips", 0, 0.03, 0, seat, 0.3, 0.29 * hip, style === 0 || style === 2 ? color : pants);
   part(spine, "limb", 0, 0.19, 0, belly, 0.26, 0.26 * waist, color);
   part(spine, "ribs", 0, 0.42, 0, chest, 0.5, 0.31, color);
-  part(spine, "limb", 0, 0.68, 0.012, 0.125, 0.17, 0.135, skin, true);
-  let head = joint(spine, 0, 0.72, 0);
+  part(spine, "limb", 0, 0.68, 0.012, 0.112, 0.18, 0.124, skin, true);
+  let head = joint(spine, 0, 0.725, 0);
+  head.scale.setScalar(0.94);
   part(head, "skull", 0, 0.16, -0.012, 0.236, 0.31, 0.27, skin);
   buildFace(
     head,
@@ -768,28 +782,30 @@ function person(color, hero = false, style = -1) {
     part(head, "ball", 0, 0.03, -0.045, 0.2, 0.13, 0.18, hair);
   }
   if (hero === true) {
-    // Raised collar, swept hair and split coat tails.
-    part(spine, "limb", 0, 0.185, 0, 0.375, 0.045, 0.275, 0x35485e);
-    part(spine, "skirt", 0, 0.02, 0, 0.47, 0.32, 0.37, color);
+    // Raised collar, a drawn-in waist and a long coat split for running.
+    part(spine, "limb", 0, 0.185, 0, 0.36, 0.045, 0.268, 0x35485e);
+    part(spine, "skirt", 0, 0, 0, 0.46, 0.38, 0.37, color);
     for (let s of [-1, 1]) {
-      let tail = part(spine, "skirt", 0.108 * s, -0.24, 0.115, 0.25, 0.54, 0.115, 0x121b29);
-      tail.rotation.z = s * 0.13;
-      tail.rotation.x = -0.27;
+      let tail = part(spine, "skirt", 0.115 * s, -0.33, 0.125, 0.29, 0.8, 0.125, 0x121b29);
+      tail.rotation.z = s * 0.12;
+      tail.rotation.x = -0.2;
       let wing = part(spine, "block", 0.105 * s, 0.7, 0.055, 0.115, 0.17, 0.035, 0x1e2b3b);
       wing.rotation.y = -s * 0.75;
       wing.rotation.z = -s * 0.22;
     }
   }
+  const shirt = sleeve === skin ? color : sleeve;
+  part(spine, "yoke", 0, 0.565, 0.004, 0.49 * broad + 0.05, 0.25, 0.235, shirt);
   for (let s of [-1, 1]) {
     let leg = joint(body, 0.103 * s * hip, 0.9, 0),
       shin = joint(leg, 0, -0.43, 0),
-      arm = joint(spine, (0.246 * broad + 0.012) * s, 0.565, 0),
+      arm = joint(spine, (0.228 * broad + 0.008) * s, 0.56, 0),
       hand = joint(arm, 0, -0.34, 0);
-    part(leg, "thigh", 0, -0.2, 0, 0.196 * hip, 0.5, 0.215, pants);
-    part(shin, "calf", 0, -0.185, 0.008, 0.146, 0.43, 0.165, hero === true ? 0x101923 : pants);
+    part(leg, "thigh", 0, -0.2, 0, 0.18 * hip, 0.5, 0.2, pants);
+    part(shin, "calf", 0, -0.185, 0.008, 0.13, 0.43, 0.15, hero === true ? 0x101923 : pants);
     const foot = buildShoe(shin, part, own?.shoes || 0, 0x0c151f);
-    part(arm, "upper", 0, -0.15, 0, 0.158 * broad, 0.42, 0.18, sleeve === skin ? color : sleeve);
-    part(hand, "fore", 0, -0.14, 0, 0.122, 0.34, 0.137, sleeve);
+    part(arm, "upper", 0, -0.15, 0, 0.14 * broad, 0.42, 0.155, shirt);
+    part(hand, "fore", 0, -0.14, 0, 0.108, 0.35, 0.12, sleeve);
     part(hand, "ball", 0, -0.355, -0.008, 0.074, 0.145, 0.1, skin);
     part(hand, "limb", -0.034 * s, -0.33, -0.045, 0.03, 0.085, 0.034, skin, true).rotation.x = 0.4;
     legs.push([leg, shin, foot]);
@@ -1002,6 +1018,7 @@ const clothMaterial = new T.ShaderMaterial({
     heroFade: {value:0},
     lightsXZ: { value: nearLamps },
     moonlight,
+    haze,
     mist: { value: S.fog },
     inside: { value: 0 },
     pavement: { value: null },
@@ -1051,10 +1068,10 @@ if(base.r<base.g*2. || base.r<.45)C*=1.-moonlight.x*vec3(.46,.26,.06);
 F=(1.-exp(-pow(d*(mist+moonlight.y),1.72)))*.62*(1.-inside);
 gl_Position=projectionMatrix*viewMatrix*w;}`,
   fragmentShader: `
-varying vec3 C;varying float F,fade;uniform float dusk;uniform vec2 moonlight;
+varying vec3 C;varying float F,fade;uniform float dusk;uniform vec2 moonlight;uniform vec4 haze;
 void main(){
 if(fade>0. && fract(dot(floor(gl_FragCoord.xy),vec2(.3125,.1875)))<fade)discard;
-vec3 c=mix(C,mix(vec3(.4,.49,.48)-moonlight.x*vec3(1.,1.,.36),vec3(.56,.45,.5),dusk),F);
+vec3 c=mix(C,mix(mix(vec3(.4,.49,.48)-moonlight.x*vec3(1.,1.,.36),vec3(.56,.45,.5),dusk),haze.rgb*.8,haze.a),F);
 vec2 q=mod(gl_FragCoord.xy-.5,2.);
 float t=mod(q.x+q.y,2.)*.5+q.y*.25;
 gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
