@@ -9,9 +9,22 @@ const cityWatch = (() => {
     "Police double foot patrols",
     "Ultraviolet teams arrive with dogs"
   ];
-  const tier = () => Math.min(4,Math.floor(file().heat/20));
-  const squad=[], traps=[], stations=[{x:0,z:12},{x:22,z:-19},{x:48,z:11}];
-  let leads=[], detective=null, nextLead=0, level=0, caughtUntil=0, active=false, cooldown=0;
+  // Heat decides how hard the city looks for you, but it needs nights to
+  // organise. Each response has a first night, whatever the heat: rumours,
+  // curfew, police, ultraviolet. Night 1 here is night 11 on screen.
+  const firstNight = [1,1,3,5,8];
+  // Another officer joins the police patrols on each of these nights.
+  const officerNights = [5,7,10,14,18];
+  const tier = (night=town().night) => {
+    let n=Math.min(4,Math.floor(file().heat/20));
+    while(night<firstNight[n]) n--;
+    return n;
+  };
+  const officers = () => tier()<3 ? 0 : officerNights.filter(n=>town().night>=n).length;
+  const squad=[], traps=[], stations=[{x:0,z:12},{x:22,z:-19},{x:48,z:11},{x:26,z:20},{x:0,z:-20},{x:52,z:-20}];
+  // Rook starts from the third station, so the officers leave that one free.
+  const post = i => stations[i<3?i-1:i];
+  let leads=[], detective=null, nextLead=0, level=0, patrols=0, caughtUntil=0, active=false, cooldown=0;
   let recognition=0, unseen=0, rookReady=0, rested=false, favor=false, planted=false;
   function cool(points) {
     file().heat=Math.max(0,file().heat-points);
@@ -70,7 +83,8 @@ const cityWatch = (() => {
     f.rookDeath=false;
     f.leads=leads.filter(l=>!l.old).slice(-6);
     f.summary=deaths+" bodies · "+witnesses+" witnesses · "+mess+" struggles";
-    return "<p>"+headlines[tier()]+" · "+f.heat+"/100<br>"+f.summary+"</p>";
+    // The calendar has not moved on yet, and the paper is about tomorrow night.
+    return "<p>"+headlines[tier(town().night+1)]+" · "+f.heat+"/100<br>"+f.summary+"</p>";
   }
   function officer(i,start) {
     if (elapsed < .1 && saveData.huntStart?.position) start = huntStart.awayFromPlayer(start);
@@ -104,14 +118,15 @@ const cityWatch = (() => {
     active=true;
     const f=file();
     level=tier();
+    patrols=officers();
     leads=f.leads.map(l=>({...l,old:true}));
     nextLead=cooldown=caughtUntil=0;
     recognition=unseen=rookReady=0;
     rested=favor=planted=false;
     suspicion=Math.min(30,f.heat*.4);
-    if(level>=3) for(let i=1;i<=2;i++) {
-      const a=officer(i,stations[i-1]);
-      a.next=i;
+    for(let i=1;i<=patrols;i++) {
+      const a=officer(i,post(i));
+      a.next=i%stations.length;
       if(level===4){
         a.dog??=animal("dog");
         a.dog.root.visible=true;
@@ -135,7 +150,7 @@ const cityWatch = (() => {
   function patrol(a,dt) {
     const uv=level===4,d=dist(a,p);
     a.model.root.visible=d<32;
-    if(walk(a,stations[a.next],uv?2:1.56,dt)) a.next=(a.next+1)%3;
+    if(walk(a,stations[a.next],uv?2:1.56,dt)) a.next=(a.next+1)%stations.length;
     const lit=!evolution.bats && !predator.high && d<S.beamRange &&
       Math.abs(delta(angle(a,p),a.dir))<S.halfAngle && clear(a,p,.04,1.2);
     if(a.model.root.visible){
@@ -223,7 +238,7 @@ const cityWatch = (() => {
     if(level>=2 && elapsed>60 && elapsed<62 && !hunter && suspicion>=40){
       report=stations[0];deployHunter();
     }
-    if(level>=3) for(let i=1;i<=2;i++)patrol(squad[i],dt);
+    for(let i=1;i<=patrols;i++)patrol(squad[i],dt);
     if(level===4 && !predator.high && !evolution.bats && !leap)
       for(const t of traps)if(t.visible && dist(p,t.position)<.83) {
         t.visible=false;
@@ -246,10 +261,11 @@ const cityWatch = (() => {
     hide($("detective"),!approach());
   }
   document.getElementById("detective").onclick=meet;
-  return {exposedStart:o=>stations.some(a=>dist(a,o)<S.beamRange+1 && clear(a,o,.02,1.2)) || hideSpots.sewer.some(([x,z])=>hypot(x-o.x,z-o.z)<2),failedNight,
+  return {exposedStart:o=>stations.slice(0,Math.max(3,officers()+1)).some(a=>dist(a,o)<S.beamRange+1 && clear(a,o,.02,1.2)) || hideSpots.sewer.some(([x,z])=>hypot(x-o.x,z-o.z)<2),failedNight,
     get warning(){return active && recognition>0 ? "Rook watching · hide now · "+Math.ceil(3-recognition)+"s" : ""},
     startNight,clearAll,closeCase,clue,tick,meet,
     get snared(){return active && elapsed<caughtUntil},
-    get headline(){return headlines[level]}
+    get headline(){return headlines[level]},
+    get patrols(){return patrols}
   };
 })();
