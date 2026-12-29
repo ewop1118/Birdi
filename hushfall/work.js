@@ -214,6 +214,7 @@ function workBar(i, done) {
   const spare = (mug) =>
     item("spare", mug ? -0.92 : -1.2, TOP + 0.02, 0.15, (q, it) => {
       it.mid = 0.1;
+      Object.assign(it, { w: 0.11, h: 0.13 });
       prop(q, "block", 0, -0.006, 0, 0.21, 0.02, 0.2, 0x3b2a25);
       const m = new T.Mesh(new T.CylinderGeometry(mug ? 0.066 : 0.062, mug ? 0.066 : 0.05, mug ? 0.14 : 0.2, 10), glassy(mug ? 0xe6d9bd : 0xbfd8dc, mug ? 0.75 : 0.4));
       m.position.y = mug ? 0.07 : 0.1;
@@ -533,6 +534,7 @@ function workButcher(i, done) {
   blade = item("blade", -0.92, TOP + 0.16, 0.24, (q, it) => {
     it.back = true;
     it.mid = 0.06;
+    Object.assign(it, { w: 0.13, h: 0.13 });
     prop(q, "block", 0, 0, 0.02, 0.02, 0.15, 0.27, 0xb9c1c3);
     prop(q, "block", 0, -0.075, 0.02, 0.012, 0.02, 0.27, 0xe9eeee);
     prop(q, "block", 0, 0.045, 0.2, 0.035, 0.05, 0.16, 0x4a2c22);
@@ -665,7 +667,7 @@ function workButcher(i, done) {
     if (folds >= 0) return cue("fold", folds ? "And tap again to fold the other side" : "Tap the paper to fold it over", { x: 0.94, y: TOP + 0.05, r: 0.26 }, null, "tap");
     const piece = bench.items.find((q) => q.name === "piece" && q.good && !q.packed);
     if (piece) return cue("pack", "Drag the cut onto the paper", piece, { x: 0.94, y: TOP + 0.07, r: 0.25 }, "drag");
-    return cue("chop", blade.armed || bench.held?.it === blade ? "Line it up with the white mark, then pull straight down" : (sharp ? "Sharp blade! " : "") + "Lift the cleaver over the white mark, then chop down", blade, { x: main.b - o.size, y: Y + 0.07, r: 0.1 }, "chop");
+    return cue("chop", blade.armed || bench.held?.it === blade ? "Line it up with the white mark, then pull straight down" : (sharp ? "Sharp blade! " : "") + "Lift the cleaver over the white mark and chop", blade, { x: main.b - o.size, y: Y + 0.07, r: 0.1 }, "chop");
   };
   bench.steps = () => {
     const cuts = packed + bench.items.filter((q) => q.name === "piece" && q.good && !q.packed).length, folded = folds >= 0;

@@ -7,23 +7,23 @@ const chores=(()=>{
     ["camera","fuse","noise"]
   ];
   const tasks={
-    mop:["Mop the tiles","Scrub the red and blue spills with the mop head. Dip it in the bucket when the strands turn brown.",-3.9,2.35],
-    stock:["Fill the cabinet","Drag the oldest cut of each kind to the front shelf first. Newer cuts go behind it.",2.6,.32],
-    edge:["Sharpen knives","Slide the blade along the sloping stone at an even pace. A green edge means the angle and speed are right.",-.55,.3],
-    crates:["Check the delivery","Compare the manifest with each crate. Report short counts or spoiled meat. Reject spoilage even if the count is right.",4.25,2.4],
-    ice:["Defrost the freezer","Scrape each patch of frost, then drag the cuts back to the hooks before the temperature rises.",-4.55,.32],
-    glasses:["Wash glasses","Lower a glass into suds, move it up and down until clear, then rinse and place it on the rack.",-3.6,.35],
-    barrel:["Change the keg","Close the valve. Disconnect the hose, roll in a full keg and reconnect. Open the valve and bleed off foam.",3.9,1.95],
-    tables:["Clear the tables","Collect used coasters, then use the cloth in circles around the wet rings.",-.6,2.85],
-    seat:["Clean the back seat","Pull rubbish into the sack. Hand in valuables at lost property. Check beneath the cushions too.",-3.8,2.35],
-    fuel:["Fuel the cab","Fit the nozzle to the tank. Hold the trigger and release in the gold band. Top up in short bursts, then return the nozzle.",.2,.35],
-    tyre:["Change a flat","Loosen the nuts, pull the flat onto the mat, fit the spare, then tighten opposite nuts in the lit order.",3.9,2.05],
-    letters:["Sort the post","Read the address on the top letter. Slide it into the pigeonhole for that street.",-3.4,.35],
-    stamp:["Stamp parcels","Ink the stamp, then press it onto the marked corners. Re-ink between impressions.",2.7,.35],
-    dog:["Dog at the gate","Hold the gate latch and ease it across while the dog rests. Let go when it perks up. Secure the bolt at the end.",4.25,2.65],
-    camera:["Check the cameras","Watch the four feeds. Tap the screen where a silhouette moves, then confirm the recorded time.",-2.8,.35],
-    fuse:["Reset the fuse","Switch off the main supply. Pull the blown fuse down, fit a fresh one, then bring the circuits up in the order shown.",3.4,.35],
-    noise:["Trace the noise","Move the torch through the dark. Follow the rising sound meter and hold the light on each hidden source.",4.1,2.8]
+    mop:["Mop the tiles","Scrub the red and blue spills away. When the mop turns brown, dip it in the blue bucket.",-3.9,2.35],
+    stock:["Fill the cabinet","Older cuts go at the front of the shelf with their name. New ones go behind them.",2.6,.32],
+    edge:["Sharpen knives","Keep the blade on the stone and move at an even pace. It shines green while you have it right.",-.55,.3],
+    crates:["Check the delivery","The paper says how many should be there. Count them, and look for green spots.",4.25,2.4],
+    ice:["Defrost the freezer","Scrape up and down until the ice is gone, then hang that joint on the hook above.",-4.55,.32],
+    glasses:["Wash glasses","Work from left to right: suds, rinse, rack.",-3.6,.35],
+    barrel:["Change the keg","Shut the valve, swap the kegs over, then open it and let the foam out.",3.9,1.95],
+    tables:["Clear the tables","Pick up every coaster first. Then rub each wet ring in circles until it is gone.",-.6,2.85],
+    seat:["Clean the back seat","Keys and wallets go to Lost property. Paper and cans are rubbish. Look under the cushions too.",-3.8,2.35],
+    fuel:["Fuel the cab","Fill in one go or in short bursts. Let go while the green bar is inside the gold.",.2,.35],
+    tyre:["Change a flat","Only the gold nut is ready to turn. Keep holding until it comes loose, or goes tight.",3.9,2.05],
+    letters:["Sort the post","Read the street on the letter and drop it in the slot with the same name.",-3.4,.35],
+    stamp:["Stamp parcels","The stamp needs fresh ink for every parcel. Then press it on the white label and hold.",2.7,.35],
+    dog:["Dog at the gate","You can stop as often as you like. Let go when its ears go up, and carry on when it settles.",4.25,2.65],
+    camera:["Check the cameras","Someone walks across one of the screens. Remember the time written on it.",-2.8,.35],
+    fuse:["Reset the fuse","Power off, old fuse out, new fuse in. The paper at the bottom shows the order for the switches.",3.4,.35],
+    noise:["Trace the noise","The beeps get faster as the light gets closer. Keep the light still once you find it.",4.1,2.8]
   };
   // Seconds for a chore you know, from the first thing you do right.
   const LIMIT=75;
@@ -294,7 +294,7 @@ const chores=(()=>{
       let n=0;const total=5,kinds=["chops","hams","links"],issues=mix([0,1,2,roll(3),roll(3)]);
       function deal(){
         clear();
-        const kind=roll(3),need=3+roll(4),issue=issues[n],there=need-(issue===1?1:0);
+        const dealt=n?b.t:-1,kind=roll(3),need=3+roll(4),issue=issues[n],there=need-(issue===1?1:0);
         box(field,0,.13,2.78,.82,wood,-.12);
         tag(field,"List: "+need+" "+kinds[kind],0,.65,1.2,.24);
         const bad=roll(there);
@@ -304,7 +304,8 @@ const chores=(()=>{
           if(issue===2 && i===bad)for(let k=-1;k<=1;k++)oval(field,x+k*.1,y+.045*sin(k),.13,.12,0x5f7a2c,.105);
         }
         const buttons=["All good","Missing","Spoiled"].map((label,i)=>tap(["Accept","Missing","Spoiled"][i],(i-1)*.95,-.52,label,()=>{
-          if(i!==issue)return miss([
+          // A second tap meant for the last crate is not a mistake about this one.
+          if(i!==issue)return b.t-dealt<.3?undefined:miss([
             "Look again. All "+need+" are there, and they’re fresh",
             "Count again. The list says "+need+", but there are "+there,
             "Look closer. One has green spots, so it’s spoiled"][issue]);

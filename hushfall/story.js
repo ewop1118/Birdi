@@ -664,7 +664,7 @@ function markerUI() {
     // Leave the corner map its corner.
     const low = (100 * (barBottom + 46 + asideRoom)) / innerHeight,
       map = $("minimap").hidden ? null : $("minimap").getBoundingClientRect();
-    if (map && y * innerHeight < (map.bottom + 24) * 100)
+    if (map && y * innerHeight < (map.bottom + 48) * 100)
       x = Math.max(x, (100 * (map.right + el.offsetWidth / 2 + 8)) / innerWidth);
     // And the shift list its side.
     const side = coach.corner, half = el.offsetWidth / 2 + 8;
@@ -675,6 +675,8 @@ function markerUI() {
     const pad = o.duty ? Math.max(9, 50 * (el.offsetWidth + 28) / innerWidth) : 9;
     x = clamp(x, pad, 100 - pad);
     y = clamp(y, low, 65);
+    // Nor should a name sit on the purse.
+    if ((x * innerWidth) / 100 + half > innerWidth - 118 && !purse.hidden) y = Math.max(y, (100 * (barBottom + 104)) / innerHeight);
     // Two names in the same place stack instead of covering each other.
     const w = (100 * (el.offsetWidth || 70)) / innerWidth + 0.6, h = (100 * (el.offsetHeight || 40)) / innerHeight + 1;
     for (let k = 0; k < 4; k++) {

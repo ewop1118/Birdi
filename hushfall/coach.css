@@ -127,7 +127,7 @@ body:has(#shiftList:not([hidden])):not(.bench) #aside { width: calc(100vw - 2 * 
   #briefName { display: none; }
   #say { margin-top: 0; font-size: 19px; }
   #tally { margin-top: 4px; }
-  #askStep, #skipChore { top: calc(var(--bar) + 5px); height: 46px; }
+  #askStep, #skipChore { top: calc(var(--bar) + 13px); height: 46px; }
   #shiftList { width: 178px; }
   #shiftList.left small { min-height: 34px; }
   body:has(#shiftList:not([hidden])):not(.bench) #aside { width: calc(100vw - 2 * var(--edge) - 372px); }
