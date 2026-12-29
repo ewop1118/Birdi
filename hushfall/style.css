@@ -575,3 +575,15 @@ small {
   margin-top: 2px;
   color: #b9c2c4;
 }
+
+/* The black bands leave the middle of the screen clear for the paired rigs.
+   The regular HUD stays mounted but unclickable during a rare shot. */
+#feedCinema {position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:space-between;pointer-events:auto;}
+#feedCinema[hidden] {display:none}
+#feedTop {height:clamp(28px,10vh,74px);background:#050809;}
+#feedBottom {min-height:clamp(52px,17vh,100px);padding:4px max(16px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom));background:#050809;color:#ece2cc;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+#feedCaption {font:clamp(16px,3.7vh,26px) var(--story-font);padding-left:12px;}
+#feedBottom>div {display:flex;gap:8px;flex-shrink:0;}
+#feedBottom button,#cinemaSetting {min-height:44px;min-width:72px;}
+#feedBottom button {font:600 15px var(--ui-font);color:#ffe2b3;background:#101c26;border:1px solid #ad946e;padding:0 15px;}
+.feed-cinema #hud {visibility:hidden}

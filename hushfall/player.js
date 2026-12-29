@@ -48,9 +48,10 @@ function player(dt) {
     }
   } else if (victim) {
     p.reach = 1;
+    takedowns.step(dt);
     let d = dist(p, victim);
     let pull = Math.max(0, d - 0.53) * Math.min(1, dt * 13);
-    move(victim, -sin(p.dir) * pull, cos(p.dir) * pull);
+    if(!fight?.takedown?.prey)move(victim, -sin(p.dir) * pull, cos(p.dir) * pull);
     drink(dt);
   } else {
     let x = stick.x + +!!keys.KeyD - !!keys.KeyA,
@@ -93,7 +94,7 @@ function player(dt) {
   if (!predator.high && !victim && !leap) giveRoom(people);
   if (!predator.high && !victim && !leap && !dragging && !refuge.inside) giveRoom(strollers);
   p.lit = lightAt(p);
-  p.cover = refuge.inside ? refuge.cover() : findCover();
+  p.cover = victim && fight?.takedown?.kind==="cover" && dist(p,fight.takedown.hero)<.3 && dist(victim,fight.takedown.prey)<.3 ? fight.takedown.hiddenAt : refuge.inside ? refuge.cover() : findCover();
   const car = p.cover?.kind==="trunk";
   if (car) p.sill = p.cover.x;
   p.slide = victim || leap || dragging ? 0 : clamp(p.slide+(car?1:-1)*dt*5);
@@ -266,7 +267,7 @@ function prepareGrip(a, px = p.x, pz = p.z) {
 }
 function camera() {
   let view = rigView,
-    dt = view.time < 0 ? 1 / 60 : clamp(elapsed - view.time, 0, 0.1);
+    dt = view.time < 0 || feedScenes.active ? 1 / 60 : clamp(elapsed - view.time, 0, 0.1);
   view.time = elapsed;
   let grasp = victim
     ? 1
@@ -294,8 +295,8 @@ function camera() {
   view.turn = view.swing ? away - clamp(away, -most, most) : 0;
   const prowl = clamp((p.low-.36)/.64);
   let radius = hypot(2.65, offset)*(1-.22*prowl) * (1 - b) + 3.56 * b;
-  let x = p.x + sin(p.dir) * b * 0.265,
-    z = p.z - cos(p.dir) * b * 0.265;
+  let x = p.x + (victim?(victim.x-p.x)*.5:sin(p.dir)*.265)*b,
+    z = p.z + (victim?(victim.z-p.z)*.5:-cos(p.dir)*.265)*b;
   radius *= (1 - .07 * predator.tension);
   let desired = p.yaw - shoulder * (1 - b) - view.side * PI * 0.5 * b;
   let yaw = desired,
@@ -308,6 +309,7 @@ function camera() {
     radius = 3.95;
     height = 2.08;
   }
+  if(victim&&fight?.takedown?.kind==="roof")height+=.44*b;
   height += predator.height + .75 * view.perch * (1 - b);
   cam.position.set(x - sin(yaw) * radius, height, z + cos(yaw) * radius);
   cam.rotation.order = "YXZ";
@@ -346,13 +348,16 @@ function camera() {
       cam.rotation.z += 0.006 * jolt * sin(elapsed * 47);
     }
   }
+  if(victim&&fight?.takedown?.kind==="roof")cam.lookAt(x,.70,z);
   cam.fov = 59 + 7 * p.air + 4*hit;
   cam.updateProjectionMatrix();
+  feedScenes.cameraShot(dt);
   constrainCamera(dt,city.visible ? townGrid : cathedral.active ? hallGrid : null,city.visible || cathedral.active || refuge.inside);
   if(cathedral.active)nave.view();
   street.uniforms.focus.value.set(p.x,p.z,dist(cam.position,p),1);
 }
 function press() {
+  if(feedScenes.active){feedScenes.skip(false);return;}
   if (evolution.bats || mode !== "play" || leap || dragging || predator.moving) return;
   if(cathedral.active)return cathedral.act();
   if(refuge.lock)return;
@@ -376,6 +381,7 @@ function press() {
     p.yaw += delta(f, p.yaw);
     leap = {
       a,
+      cover:p.cover,
       clean: t.clean,
       seen: sense(a).seen,
       time: elapsed,

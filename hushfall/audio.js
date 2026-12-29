@@ -87,6 +87,8 @@ const sound = {
   update() {
     const c = this.ctx;
     if (!c || c.state !== "running") return;
+    this.master.gain.value=muted?0:1;
+    if(typeof feedScenes!=="undefined"&&feedScenes.active){this.city.gain.value=.009;this.bar.gain.value=0;return;}
     const place =
       mode === "play" ? "street" : !story ? "" : indoors() ? story.room : "street";
     const silent = place === "flat" && story?.ch === 3;

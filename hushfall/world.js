@@ -854,41 +854,59 @@ function person(color, hero = false, style = -1) {
 }
 // Solve in the attacker's local frame so different body sizes share a bite point.
 const bitePoint = new T.Vector3(), downArm = new T.Vector3(0,-1,0);
+function reachBiteArm(rig,goal,i) {
+  const [arm,fore]=rig.arms[i];
+  rig.reached=true;
+  const reach = rig.spine.worldToLocal(goal).sub(arm.position);
+  const length = reach.length(), axis = reach.clone().normalize();
+  const bend = new T.Vector3(i?1:-1,-.18,-.5);
+  bend.addScaledVector(axis,-bend.dot(axis)).normalize();
+  const mid = reach.clone().multiplyScalar(.5)
+    .addScaledVector(bend,Math.sqrt(Math.max(.012,.35**2-(length/2)**2)));
+  fore.position.y = -mid.length();
+  for(const mesh of arm.children) if(mesh.isMesh && mesh.userData.part==="upper") {
+    mesh.userData.initial ??= mesh.scale.y;
+    mesh.scale.y = mesh.userData.initial * mid.length()/.34;
+    mesh.position.y = -.45*mid.length();
+  }
+  const wrist = reach.sub(mid);
+  arm.quaternion.setFromUnitVectors(downArm,mid.normalize());
+  fore.scale.y = wrist.length()/.355;
+  fore.quaternion.setFromUnitVectors(downArm,wrist.normalize().applyQuaternion(arm.quaternion.clone().invert()));
+}
 function lockBite(prey) {
   const hero = p.model;
-  prey.spine.localToWorld(bitePoint.set(-.055,.69,.045));
+  bitePoint.copy(takedowns.biteGoal(prey));
   const mouth = new T.Vector3(0,.056,-.138).multiply(hero.head.scale)
     .applyQuaternion(hero.head.quaternion);
+  // Aim the entire upper torso at the neck. Moving the head alone makes
+  // short and ground-level victims stretch the attacker's neck unnaturally.
+  const rest = new T.Vector3(0,.725,0).add(mouth);
+  const aim = hero.body.worldToLocal(bitePoint.clone()).sub(hero.spine.position);
+  if(aim.lengthSq()>.001){
+    const current=rest.clone().applyQuaternion(hero.spine.quaternion).normalize();
+    const axis=aim.clone().normalize();
+    hero.spine.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(current,axis));
+    const shift=axis.multiplyScalar(clamp(aim.length()-rest.length(),-.38,.38))
+      .multiply(hero.body.scale).applyQuaternion(hero.body.quaternion);
+    const world=shift.clone().applyQuaternion(hero.root.quaternion);
+    if(blocked(p.x+world.x,p.z+world.z,.25,.4)){shift.x=shift.z=0;}
+    hero.body.position.add(shift);
+  }
   hero.head.position.copy(hero.spine.worldToLocal(bitePoint.clone())).sub(mouth);
-  hero.arms.forEach(([arm,fore],i)=>{
-    // Elbows wrap outside the ribs. The left wrist crosses the chest.
-    const goal = i ? prey.head.localToWorld(new T.Vector3(.09,.17,-.06))
-      : prey.spine.localToWorld(new T.Vector3(.11,.49,-.20));
-    const reach = hero.spine.worldToLocal(goal).sub(arm.position);
-    const length = reach.length(), axis = reach.clone().normalize();
-    const bend = new T.Vector3(i?1:-1,-.18,-.5);
-    bend.addScaledVector(axis,-bend.dot(axis)).normalize();
-    const mid = reach.clone().multiplyScalar(.5)
-      .addScaledVector(bend,Math.sqrt(Math.max(.012,.35**2-(length/2)**2)));
-    fore.position.y = -mid.length();
-    for(const mesh of arm.children) if(mesh.isMesh && mesh.userData.part==="upper") {
-      mesh.userData.initial ??= mesh.scale.y;
-      mesh.scale.y = mesh.userData.initial * mid.length()/.34;
-      mesh.position.y = -.45*mid.length();
-    }
-    const wrist = reach.sub(mid);
-    arm.quaternion.setFromUnitVectors(downArm,mid.normalize());
-    fore.scale.y = wrist.length()/.355;
-    fore.quaternion.setFromUnitVectors(downArm,wrist.normalize().applyQuaternion(arm.quaternion.clone().invert()));
-  });
+  for(let i=0;i<2;i++){
+    const goal=takedowns.wristGoals(prey,i) || (i ? prey.head.localToWorld(new T.Vector3(.09,.17,-.06))
+      : prey.spine.localToWorld(new T.Vector3(.11,.49,-.20)));
+    reachBiteArm(hero,goal,i);
+  }
+  // Front-on victims grab the coat instead of waving at empty air.
+  if(fight?.takedown?.kind==="front"){
+    for(let i=0;i<2;i++)reachBiteArm(prey,hero.spine.localToWorld(new T.Vector3(i?-.22:.22,.48,-.16)),i);
+  }
 }
 function pose(a, dt) {
-  if (a.dead && elapsed - a.fallTime >= 0.46) {
-    bodyPose(a);
-    return;
-  }
   if (a === p) a.model.root.scale.y = 1;
-  if (a === p)
+  if (a === p || a.model.reached)
     for (let [arm, h] of a.model.arms) {
       h.position.y = -0.34;
       for (let m of arm.children)
@@ -899,6 +917,11 @@ function pose(a, dt) {
       h.scale.setScalar(1);
     }
 
+  a.model.reached=false;
+  if (a.dead && (a===dragging || elapsed - a.fallTime >= 0.46)) {
+    bodyPose(a);
+    return;
+  }
   const rig = a.model,
     { root, body, spine, legs, arms, head } = rig;
   const hero = a === p,
@@ -1058,6 +1081,8 @@ function pose(a, dt) {
       elbow.rotation.x = 0.75;
     }
   });
+  if (paired) takedowns.pairedPose(a,rig);
+  else takedowns.exitPose(a,rig);
   if (held) lockBite(rig);
   if (a.sitting) {
     body.position.y = -0.4 * a.sitting;

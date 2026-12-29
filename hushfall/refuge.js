@@ -345,7 +345,7 @@ const refuge=(()=>{
   }
   function tick(dt){
     const v=visit;
-    player(dt);evolution.update();
+    player(dt);if(feedScenes.active)return;evolution.update();
     for(const a of people)resident(a,dt);
     if(!v.arrival)exposure=Math.max(0,exposure-dt);
     if(v.arrival && elapsed>=v.arrival){

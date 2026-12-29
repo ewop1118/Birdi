@@ -127,11 +127,15 @@
           <button id="character">Character</button>
           <button id="audio">Sound on</button
           ><button id="gore">Reduced blood off</button>
+          <button id="cinemaSetting">Feed scenes on</button>
         </footer>
-        <small id="build">Hushfall · Build 121</small>
-        <small id="whatsNew">New: pet shop, ambush attacks, easier chores</small>
+        <small id="build">Hushfall · Build 122</small>
+        <small id="whatsNew">New: six takedowns, mercy and rare feeding scenes</small>
       </article>
     </section>
+    <div id="feedCinema" hidden role="dialog" aria-label="Feeding scene">
+      <div id="feedTop"></div><div id="feedBottom"><span id="feedCaption"></span><div><button id="feedMercy" hidden>Let go</button><button id="feedSkip">Skip</button></div></div>
+    </div>
     <div id="overlay" hidden>
       <div id="panel">
         <small id="speaker"></small>
@@ -214,6 +218,7 @@
     <script src="map.js"></script>
     <script src="journeys.js"></script>
     <script src="refuge.js"></script>
+    <script src="takedowns.js"></script>
     <script src="game.js"></script>
     <script src="creator.js"></script>
     <script>

@@ -83,10 +83,12 @@ function strike(l) {
   };
   progress = 0;
   feeding = false;
+  const choreography=takedowns.start(l);
   pose(p,0);
   pose(a,0);
   impactBlood(bitePoint, l.clean);
   notify(l.clean ? "Unseen • hold Feed" : "Struggling • hold Feed");
+  feedScenes.attack(a,choreography);
 }
 function excessDrink(fraction) {
   return clamp((fraction - S.spareMark) / (1 - S.spareMark));
@@ -108,11 +110,13 @@ function finishFeed(full) {
   const extra = blood >= S.goal ? gain * S.bonusRate : 0;
   if (gain>0) echoes.taste(a);
   bonus += extra;
+  const before=blood;
   blood += gain;
   predator.replenish(.55*gain/S.spare);
   hunger = Math.max(0, hunger - gain * 0.62);
   a.fallTime = elapsed;
   a.messy = !cleanHit;
+  takedowns.exit(a,dead?"dead":"spared");
   if (dead) {
     a.dead = true;
     layOut(a);
@@ -146,6 +150,7 @@ function finishFeed(full) {
   victim = null;
   feeding = false;
   progress = 0;
+  feedScenes.ending(a,dead,before);
 }
 let fight;
 function breakGrip() {
@@ -153,6 +158,7 @@ function breakGrip() {
   victim = null;
   feeding = false;
   progress = 0;
+  takedowns.exit(a,"escape");
   a.safe = 2;
   const screamed = cry(a, fight.seen);
   panic(a, 0, "Escape", incidentFor(a), false);
@@ -195,11 +201,15 @@ function drink(dt) {
       f.wait = .18 + Math.random()*.22 + progress*.38;
     }
   } else f.lean *= Math.exp(-dt*10);
-  if (progress > .22) lastThought(victim);
+  if (progress > .22) {
+    lastThought(victim);
+    if(feedScenes.familiar(victim))return;
+  }
   progress += dt * (f.boost ? 1.42 : 1) / (S.drink * (1 - .53*hunger/100));
   if (progress >= 1) finishFeed(true);
 }
 function release() {
+  if(feedScenes.active?.choice){feeding=false;return;}
   if (feeding && victim && mode === "play") finishFeed(false);
   feeding = false;
 }

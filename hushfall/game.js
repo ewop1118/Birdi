@@ -54,6 +54,7 @@ function pause() {
     return;
   }
   if (mode === "play") {
+    feedScenes.skip(false);
     refuge.stop();
     huntStart.checkpoint(true);
     mode = "pause";
@@ -72,6 +73,7 @@ function pause() {
 }
 function end(reason) {
   if (mode !== "play") return;
+  feedScenes.reset();
   refuge.cancel();refuge.leave(true);
   if(saveData.huntStart?.position){
     delete saveData.huntStart.position;
@@ -115,6 +117,7 @@ function end(reason) {
   );
 }
 function restart({preparingStory=false, resume=false, quickHunt=false}={}) {
+  feedScenes.reset();takedowns.reset();
   refuge.leave(true);refuge.cancel();
   firstUse.reset();
   cathedral.clearRoom();
@@ -222,6 +225,11 @@ $("audio").onclick = () => {
   muted = !muted;
   $("audio").textContent = muted ? "Sound off" : "Sound on";
 };
+$("cinemaSetting").onclick=()=>feedScenes.setting(!feedScenes.enabled);
+$("feedSkip").onclick=()=>feedScenes.skip(false);
+$("feedCinema").onclick=e=>{if(!feedScenes.active?.choice&&!e.target.closest("button"))feedScenes.skip(false);};
+$("feedMercy").onclick=()=>feedScenes.skip(true);
+feedScenes.setting(feedScenes.enabled);
 $("gore").onclick = () => {
   reduced = !reduced;
   $("gore").textContent = "Reduced blood " + (reduced ? "on" : "off");
@@ -328,6 +336,12 @@ for (let type of ["touchstart", "touchend", "touchcancel"])
 }
 onkeydown = (e) => {
   if (e.repeat || e.target.tagName === "INPUT") return;
+  if(feedScenes.active){
+    e.preventDefault?.();
+    if(e.code==="Escape"||e.code==="Space"||e.code==="Enter")feedScenes.skip(false);
+    else if(e.code==="KeyE"&&feedScenes.active.choice)feedScenes.skip(true);
+    return;
+  }
   if(mode==="play" && refuge.lock && e.code!=="Escape"){
     e.preventDefault();keys[e.code]=true;refuge.key(e.code,true);return;
   }
@@ -549,6 +563,7 @@ function ui() {
   refuge.ui();
 }
 function tick(dt) {
+  if(feedScenes.update(dt))return;
   dt = predator.freeze(dt);
   if (!dt) return;
   elapsed += dt;
@@ -560,6 +575,7 @@ function tick(dt) {
   if(refuge.inside)return refuge.tick(dt);
   if(!refuge.lock)player(dt);
   else {p.speed=0;pose(p,dt)}
+  if(feedScenes.active)return;
   huntStart.checkpoint();
   evolution.update();
   for (let a of people) {
@@ -615,7 +631,7 @@ function frame(now) {
     veilUI();
     atlas.ui();
     if(refuge.inside)door.hidden=true;
-    else {homeMarker();afterHours.tick()}
+    else {homeMarker();if(!feedScenes.active)afterHours.tick()}
     renderNight();
   }
   sound.update();
