@@ -420,7 +420,7 @@ check("shift",function(){
 
 check("watch",function(){
   for(let i=0;i<4;i++){
-   saveData={watch:{status:"active",leads:[],heat:85},town:{night:8,missing:[],spared:[],known:[]}}; restart();
+   saveData={watch:{status:"active",leads:[],heat:85},memories:4,town:{night:8,missing:[],spared:[],known:[]}}; restart();
    for(let j=0;j<60;j++)tick(1/30);
    Object.assign(p,{x:0,z:-8.2});tick(.02);if(!cityWatch.snared)throw Error("trap");
    Object.assign(p,{x:48,z:11});cityWatch.clue(p,"blood"); tick(.02);camera();ui();renderNight();
@@ -503,12 +503,19 @@ check("Learning by watching",function(){
   assert.equal(echoes.count,1);assert(evolution.knows("Bound")&&!evolution.knows("Snake"));
 });
 
-check("Watchers by night",function(){
-  const at=(night,heat)=>{saveData={ch:4,watch:{heat,leads:[],status:"active"},town:{night,missing:[],spared:[],known:[]}};restart();return cityWatch.patrols};
-  assert.deepEqual([1,2,3,5,6,9,13,30].map(n=>at(n,0)),[1,1,2,2,3,4,5,5]);
-  assert.equal(at(5,100),3);assert.equal(at(30,100),5);
-  at(2,100);assert(!/Ultraviolet/.test(cityWatch.headline));
-  at(8,100);assert(/Ultraviolet/.test(cityWatch.headline));
+check("Watchers by memory",function(){
+  const at=(memories,heat,night=30)=>{saveData={ch:4,memories,watch:{heat,leads:[],status:"active"},town:{night,missing:[],spared:[],known:[]}};restart();return cityWatch.patrols};
+  assert.deepEqual([0,1,2,3,4,5,6].map(n=>at(n,0)),[1,1,2,3,4,5,5]);
+  assert.equal(at(1,100),1);assert.equal(at(3,100),4);assert.equal(at(6,100),5);
+  at(1,100);assert(/Rumours/.test(cityWatch.headline));
+  at(3,100);assert(!/Ultraviolet/.test(cityWatch.headline));
+  at(4,100);assert(/Ultraviolet/.test(cityWatch.headline));
+  // The hunter arrives from out of sight, and rests before coming back.
+  for(let i=0;i<20;i++){
+    at(1,0);report={x:p.x,z:p.z};deployHunter();
+    assert(dist(hunter,p)>13);
+    assert(dist(hunter,p)>22 && !clear(hunter,p,.04,1.2),"out of sight");
+  }
 });
 check("Memory streets",function(){
   const pick=(i=0)=>$("choices").children[i].onclick();

@@ -49,6 +49,7 @@ const S = {
   hideDelay: 3,
   decay: 0.58,
   hunter: 60,
+  hunterRest: 30, // seconds before another one can come after giving up
   searchTime: 9,
   beamRange: 11,
   halfAngle: 0.29,

@@ -9,23 +9,24 @@ const cityWatch = (() => {
     "Police double foot patrols",
     "Ultraviolet teams arrive with dogs"
   ];
-  // Heat decides how hard the city looks for you, but it needs nights to
-  // organise. Each response has a first night, whatever the heat: rumours,
-  // curfew, police, ultraviolet. Night 1 here is night 11 on screen.
-  const firstNight = [1,1,3,5,8];
-  // Someone is always on the beat. Another officer joins on each of these
-  // nights, and a city at police heat sends one more on top.
-  const officerNights = [1,3,6,9,13];
-  const tier = (night=town().night) => {
+  // Heat decides how hard the city looks for you, but it needs time to
+  // organise. Both lists go by how many of the six memories have been played,
+  // so the city grows at the same pace as the powers do.
+  // Memories needed for: rumours, curfew, police, ultraviolet.
+  const firstMemory = [0,0,2,3,4];
+  // Officers on the beat after 0, 1, 2... memories. Police heat adds one more.
+  const officerCount = [1,1,2,3,4,5,5];
+  const tier = () => {
     let n=Math.min(4,Math.floor(file().heat/20));
-    while(night<firstNight[n]) n--;
+    while(echoes.count<firstMemory[n]) n--;
     return n;
   };
-  const officers = () => Math.min(officerNights.length,
-    officerNights.filter(n=>town().night>=n).length+(tier()>=3?1:0));
+  const officers = () => Math.min(5,officerCount[Math.min(6,echoes.count)]+(tier()>=3?1:0));
   const squad=[], traps=[], stations=[{x:0,z:12},{x:22,z:-19},{x:48,z:11},{x:26,z:20},{x:0,z:-20},{x:52,z:-20}];
   // Rook starts from the third station, so the officers leave that one free.
-  const post = i => stations[i<3?i-1:i];
+  // The first officer starts at whichever post is farthest from the player.
+  let posts=[];
+  const assignPosts = () => {posts=stations.filter((_,i)=>i!==2).sort((a,b)=>dist(b,p)-dist(a,p))};
   let leads=[], detective=null, nextLead=0, level=0, patrols=0, caughtUntil=0, active=false, cooldown=0;
   let recognition=0, unseen=0, rookReady=0, rested=false, favor=false, planted=false;
   function cool(points) {
@@ -85,8 +86,7 @@ const cityWatch = (() => {
     f.rookDeath=false;
     f.leads=leads.filter(l=>!l.old).slice(-6);
     f.summary=deaths+" bodies · "+witnesses+" witnesses · "+mess+" struggles";
-    // The calendar has not moved on yet, and the paper is about tomorrow night.
-    return "<p>"+headlines[tier(town().night+1)]+" · "+f.heat+"/100<br>"+f.summary+"</p>";
+    return "<p>"+headlines[tier()]+" · "+f.heat+"/100<br>"+f.summary+"</p>";
   }
   function officer(i,start) {
     if (elapsed < .1 && saveData.huntStart?.position) start = huntStart.awayFromPlayer(start);
@@ -126,9 +126,10 @@ const cityWatch = (() => {
     recognition=unseen=rookReady=0;
     rested=favor=planted=false;
     suspicion=Math.min(30,f.heat*.4);
+    assignPosts();
     for(let i=1;i<=patrols;i++) {
-      const a=officer(i,post(i));
-      a.next=i%stations.length;
+      const a=officer(i,posts[i-1]);
+      a.next=(stations.indexOf(posts[i-1])+1)%stations.length;
       if(level===4){
         a.dog??=animal("dog");
         a.dog.root.visible=true;
@@ -263,7 +264,7 @@ const cityWatch = (() => {
     hide($("detective"),!approach());
   }
   document.getElementById("detective").onclick=meet;
-  return {exposedStart:o=>stations.slice(0,Math.max(3,officers()+1)).some(a=>dist(a,o)<S.beamRange+1 && clear(a,o,.02,1.2)) || hideSpots.sewer.some(([x,z])=>hypot(x-o.x,z-o.z)<2),failedNight,
+  return {exposedStart:o=>stations.some(a=>dist(a,o)<S.beamRange+1 && clear(a,o,.02,1.2)) || hideSpots.sewer.some(([x,z])=>hypot(x-o.x,z-o.z)<2),failedNight,
     get warning(){return active && recognition>0 ? "Rook watching · hide now · "+Math.ceil(3-recognition)+"s" : ""},
     startNight,clearAll,closeCase,clue,tick,meet,
     get snared(){return active && elapsed<caughtUntil},
