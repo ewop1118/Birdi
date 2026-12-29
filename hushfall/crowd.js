@@ -189,7 +189,7 @@ function crowdStep(dt) {
       else a.dir += clamp(delta(p.speed > 0.2 ? p.dir : angle(a, p), a.dir), -dt * 5, dt * 5);
     } else if (a.lead) keepUp(a, dt);
     else if (a.state === "go") {
-      const stuck = dist(a, p) < 0.95 && !cab;
+      const stuck = !cab && (lifeTime < (a.pause || 0) || (dist(a, p) < 0.95 && lifeTime >= (a.greeted || 0)));
       if (!stuck && walk(a, a.place, a.pace, dt, true)) arrive(a);
       if (stuck) a.dir += clamp(delta(angle(a, p), a.dir), -dt * 4, dt * 4);
     } else {
@@ -292,7 +292,8 @@ function crowdGoals() {
   if (story.room !== "town" && !(story.room === "walk" && story.ch < 3)) return [];
   let best = null, top = 2.3;
   for (const a of strollers) {
-    if (!a.on || a.state === "inside" || !a.model.root.visible) continue;
+    // One greeting each. Then they have somewhere to be.
+    if (!a.on || a.state === "inside" || !a.model.root.visible || lifeTime < (a.greeted || 0)) continue;
     const d = dist(a, p);
     if (d < top) {
       top = d;
@@ -307,6 +308,8 @@ const isMet = (a) => (a.i < 64 ? !!story.met?.[a.i - 60] : town().known.includes
 function hello(a) {
   a.dir = angle(a, p);
   p.dir = angle(p, a);
+  a.greeted = lifeTime + 25;
+  a.pause = lifeTime + 3.5;
   const note = typeof daily === "undefined" ? null : daily.neighbor(a.i - 60);
   if (note) return note(a);
   const t = tempers[(a.i * 5 + 1) % tempers.length], n = (a.said = (a.said || 0) + 1);

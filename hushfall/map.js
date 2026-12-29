@@ -260,7 +260,7 @@ const atlas = (() => {
   page.onclick = close;
   addEventListener("keydown", (e) => {
     if (e.repeat) return;
-    if (e.code === "KeyM") open ? close() : show_();
+    if (e.code === "KeyN") open ? close() : show_();
     else if (open && e.code === "Escape") {
       e.stopImmediatePropagation?.();
       close();

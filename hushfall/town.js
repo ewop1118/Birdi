@@ -161,6 +161,23 @@ function settleTown() {
       friend = people.find((a) => a.i === townsfolk[gone]?.friend);
     if (friend && !friend.seeking) friend.seeking = firstName(name);
   }
+  // Not everybody is alone. Two friends walk home together, and see for each
+  // other, and somebody is always waiting for the last bus.
+  const night = t.night || 1,
+    walk_ = [[52.8, 11], [52.8, -3], [43.6, -3], [43.6, 19]];
+  if (night % 3 === 2) walk_.push(...walk_.splice(0, 2));
+  const add = (k, pace, path) => {
+    const a = makePerson(0, pace, path, 90 + k, strangerLook(k * 7 + night * 5 + 3));
+    a.who = passerby(k * 3 + night + 2);
+    people.push(a);
+    return a;
+  };
+  const one = add(0, 1.04, walk_), two = add(1, 1.04, walk_);
+  two.mate = one;
+  Object.assign(two, { x: one.x, z: one.z + 0.7 });
+  const late = add(2, 1.1, [[52.7, 2.9], [52.8, -14], [52.8, 9]]);
+  late.points[0].sit = 0;
+  Object.assign(late, { next: 0, wait: 20, act: "phone" });
   const owner = people[5];
   if (owner?.who.dog) {
     if (!dogRig) makeDog();

@@ -207,7 +207,9 @@ const daily = (() => {
   }
 
   // -------------------------------------------------------------- In the street
+  let strayed = false;
   function townSetup() {
+    strayed = false;
     const at = story.from === "work" ? { x: 52.6, z: -20.4, yaw: PI } : { x: -5.1, z: 15, yaw: PI / 2 };
     Object.assign(p, at, { dir: at.yaw });
     glimpseState = null;
@@ -262,7 +264,9 @@ const daily = (() => {
       if (dist(p, o.door) > 7.5) continue;
       list.push({ label: o.short, action: shut(k) ? "Closed" : "Enter", x: o.door.x, z: o.door.z, y: 2.6, r: 1.25, extra: true, act: () => (shut(k) ? say(shutWords[k], 4) : enterShop(k)) });
     }
-    if (dist(p, home) < 7) list.push({ label: "Home", action: "Go in", x: home.x, z: home.z, y: 2.4, r: 1.3, extra: true, act: () => room("flat") });
+    // Your own door only offers itself once you have been somewhere.
+    if (dist(p, home) > 5) strayed = true;
+    if (story.pet && strayed && dist(p, home) < 7) list.push({ label: "Home", action: "Go in", x: home.x, z: home.z, y: 2.4, r: 1.3, extra: true, act: () => room("flat") });
     list.push(...crowdGoals().filter((o) => !list.some((e) => e.big && dist(e, o) < 0.6)));
     // Things worth stopping for only show their name when they are close, or on the map.
     return [list.filter((o) => !o.big || dist(p, o) < 13), going ? "Walk Nell to the cathedral" : !story.fed && !wallet.count("kibble") ? "Food for " + (story.name || "home") + " · Then work" : "Work’s on Third Street · No hurry"];
