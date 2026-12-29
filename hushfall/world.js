@@ -1146,6 +1146,7 @@ for (let [name, geometry] of Object.entries(shapes)) {
   batches[name] = { cloth, rim };
 }
 let drawingHero=false;
+const dulled=new T.Color();
 function addPart(o) {
   const kind = o.userData.part;
   if (!kind) return;
@@ -1154,7 +1155,7 @@ function addPart(o) {
   if (drawingHero && isRim) return;
   if (batch.count >= batch.instanceMatrix.count) return;
   batch.setMatrixAt(batch.count, o.matrixWorld);
-  if (!isRim) batch.setColorAt(batch.count, o.material.color);
+  if (!isRim) batch.setColorAt(batch.count, o.userData.tone < 1 ? dulled.copy(o.material.color).multiplyScalar(o.userData.tone) : o.material.color);
   if (drawingHero) batch.instanceColor.array[batch.count*3+1]=-1-o.material.color.g;
   batch.count++;
 }

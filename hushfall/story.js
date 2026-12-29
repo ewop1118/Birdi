@@ -666,6 +666,12 @@ function markerUI() {
       map = $("minimap").hidden ? null : $("minimap").getBoundingClientRect();
     if (map && y * innerHeight < (map.bottom + 24) * 100)
       x = Math.max(x, (100 * (map.right + el.offsetWidth / 2 + 8)) / innerWidth);
+    // And the shift list its side.
+    const side = coach.corner, half = el.offsetWidth / 2 + 8;
+    if (side && y * innerHeight < (side.bottom + 48) * 100) {
+      if (side.left < innerWidth / 3) x = Math.max(x, (100 * (side.right + half)) / innerWidth);
+      else x = Math.min(x, (100 * (side.left - half)) / innerWidth);
+    }
     const pad = o.duty ? Math.max(9, 50 * (el.offsetWidth + 28) / innerWidth) : 9;
     x = clamp(x, pad, 100 - pad);
     y = clamp(y, low, 65);
@@ -827,7 +833,7 @@ function storyFrame(dt) {
   show(
     $("time"),
     "text",
-    bench?.chore ? Math.ceil(40 - bench.t) + "s" : story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shop" ? storefronts[story.shop].short : story.room === "shift" ? jobs[jobIndex()].name : "",
+    bench?.chore ? (bench.first ? "No rush" : Math.ceil(chores.LIMIT - bench.clock) + "s") : story.ch === 3.5 ? "Hunger " + Math.round(story.ache) : bar ? jobs[jobIndex()].clock : story.room === "flat" ? "Home" : story.room === "shop" ? storefronts[story.shop].short : story.room === "shift" ? jobs[jobIndex()].name : "",
   );
   show($("goal"), "text", daily.on() ? { town: "Evening", bar: "On shift", shift: "On shift", walk: "Late", flat: story.phase === "wake" ? "Afternoon" : "Late", shop: "Evening" }[story.room] || "" : "");
   speech = speech.filter((s) => {
@@ -837,6 +843,7 @@ function storyFrame(dt) {
   });
   speechUI();
   markerUI();
+  coach.draw(animDt);
   purseUI();
   atlas.ui();
   showDecor();

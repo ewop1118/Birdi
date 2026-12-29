@@ -56,7 +56,7 @@ function check(label,scenario) {
       sound.city={gain:{}};
     `);
   }
-  vm.runInThisContext(shiftHands.toString()+";front();frame(0);("+scenario.toString()+")()",{filename:label});
+  vm.runInThisContext(dismissAll.toString()+";"+shiftHands.toString()+";"+obey.toString()+";front();frame(0);("+scenario.toString()+")()",{filename:label});
   console.log("PASS",label);
 }
 
@@ -71,6 +71,58 @@ check("Saved looks and evolved avatar",function(){
 });
 // Scenarios
 
+// Do exactly what the instruction says, through the real hit test, and no more.
+function obey(width=844,height=390,limit=4000){
+  renderer.domElement.getBoundingClientRect=()=>({left:0,top:0,width,height});
+  cam.aspect=width/height;
+  const b=bench;let frames=0,down=false,at=null;
+  const event=(x,y,z)=>{
+    const v=benchGroup.localToWorld(new T.Vector3(x,y,bench.z+(z||0))).project(cam);
+    assert(Math.abs(v.x)<1&&Math.abs(v.y)<1,"on screen: "+b.guide().say);
+    return {pointerId:1,clientX:(v.x+1)*width/2,clientY:(1-v.y)*height/2};
+  };
+  const step=(n=1)=>{while(n-->0&&bench===b&&b.over===undefined){benchStep(1/30);coach.draw(1/30);frames++;if(!b.chore)roomTime+=1/30}};
+  const live=()=>bench===b&&b.over===undefined;
+  const said=[];
+  while(live()&&frames<limit){
+    benchCamera();
+    const g=b.guide(),{from,to}=g,key=g.key||g.do;
+    assert(g.say&&g.say.length<72,"one short instruction: "+g.say);
+    assert(!g.total||g.done>=0&&g.done<=g.total,"progress "+g.say);
+    if(said.at(-1)!==g.say)said.push(g.say);
+    if(!from||g.do==="release"||!g.do){if(down){benchUp();down=false}step(3);continue}
+    b.pick?.();
+    benchDown(event(from.x,from.y+(from.mid||0)));down=true;
+    if(g.do==="tap"){assert(!b.held,"a tap, not a drag: "+g.say);down=false;step(2);continue}
+    const it=b.held?.it;
+    assert(it&&(it===from||!from.g||from.spawn),"grabs the thing named: "+g.say);
+    const mid=it.mid||0,go=(x,y,n=1)=>{if(live()&&b.held){benchMove(event(x,y));step(n)}};
+    const same=()=>{const n=live()&&b.guide();return n&&(g.do==="hold"||(n.key||n.do)===key)&&n.do===g.do&&b.held};
+    const X=to?to.x:from.x,Y=to?to.y:from.y+mid;
+    if(g.do==="chop"){go(X,Y+.3,14);for(let k=0;k<12;k++)go(X,Y+.3-k*.04)}
+    else{
+      const x0=from.x,y0=from.y+mid;
+      if(to)for(let k=1;k<=12&&b.held;k++)go(x0+(X-x0)*k/12,y0+(Y-y0)*k/12);
+      if(g.do==="drag")go(X,Y,9);
+      else for(let k=0;k<400&&same();k++){
+        if(g.do==="hold")go(X,Y);
+        else if(g.do==="circle")go(X+.27*Math.cos(k*.3),Y+.27*sin(k*.3));
+        else if(g.do==="sweep"){if(b.guide().from&&b.guide().to.x!==X)break;go(X,Y)}
+        else{const s=.19*sin(k*.5);go(X+(g.axis==="y"?0:s),Y+(g.axis==="y"?s:0))}
+        const n=live()&&b.guide();
+        if(n&&n.to&&to&&g.do!=="sweep"&&Math.hypot(n.to.x-X,n.to.y-Y)>.05)break;
+      }
+    }
+    if(live()&&b.held)benchUp();
+    down=false;step(5);
+  }
+  assert(!live(),"stuck after "+said.slice(-3).join(" / "));
+  return {seconds:frames/30,said};
+}
+
+function dismissAll(){
+  for(let i=0;i<9&&storyLocked();i++){const c=$("choices").children[0];c?.onclick?c.onclick():dismiss()}
+}
 function shiftHands(){
   const pick=(i=0)=>$("choices").children[i].onclick();
   function step(n){for(let j=0;j<n&&!storyLocked();j++)storyStep(.033)}
@@ -1241,13 +1293,16 @@ check("rotas",function(){
       for(let j=0;j<20&&!paid;j++){
         const goal=objectives()[0][0];
         if(story.room==="bar"&&goal.action==="Start"){
-          goal.act();if(storyLocked())pick();
-          assert(bench.chore);
-          step(1214);assert(!bench);
+          goal.act();assert(!storyLocked()&&bench.chore&&bench.first);
+          const cash=story.chorePay||0;
+          step(1500);assert(bench,"no clock on a first try");
+          coach.parts.skip.onclick();assert(bench.over===undefined,"asks before skipping");
+          coach.parts.skip.onclick();assert.equal(story.chorePay||0,cash);
+          step(60);assert(!bench);
         }else if(story.room==="bar"&&goal.label==="Home"){
           assert(shiftDone()&&stops.every(s=>s.done));
-          assert.equal(story.chorePay,-stops.length);
-          const wage=wages[k]+(story.tips||0)-stops.length;
+          assert.equal(story.chorePay,0);
+          const wage=wages[k]+(story.tips||0);
           goal.act();assert.equal(wallet.cash,before+wage);
           paid=true;pick();
         }else if(story.room==="bar"&&streetJob())goal.act();
@@ -1272,131 +1327,152 @@ check("rotas",function(){
 });
 
 check("hands-on chores",function(){
-  nextJob=3;launch(1);room("bar");
-  const {pick}=shiftHands();
-  const find=name=>bench?.items.find(it=>it.name===name);
-  const move=(it,x,y,n=7)=>{
-    assert(it&&it.grab&&!it.tap,"can grab "+it?.name);
-    bench.held={it,x,y};
-    while(bench&&n-->0)benchStep(1/30);
-  };
-  const drop=(it,x,y)=>{move(it,x,y);benchUp()};
-  const tap=name=>find(name).tap();
+  const jobOf={glasses:0,barrel:0,tables:0,seat:1,fuel:1,tyre:1,letters:2,stamp:2,dog:2,camera:4,fuse:4,noise:4};
+  const times=[];
   for(const id of "mop stock edge crates ice glasses barrel tables seat fuel tyre letters stamp dog camera fuse noise".split(" ")){
-    const stop={id,at:0,seed:42307};
-    story.rota.stops=[stop];
-    objectives()[0][0].act();assert(storyLocked());pick();
-    const b=bench,field=benchGroup.children[0];
-    benchCamera();
-    const groups=()=>field.children.filter(m=>m.isGroup);
-    const wait=n=>{while(bench&&n-->0)benchStep(1/30)};
-    for(let round=0;bench&&round<48;round++){
-      const it=b.items[0];
-      switch(id){
-        case "mop":{
-          const s=groups().find(m=>m.scale.x>0);
-          const {x,y}=s.position;
-          for(let j=0;j<10&&bench&&s.scale.x>0;j++)move(it,x+(j%2?.17:-.17),y,6);
-          if(bench)move(it,1.16,-.32);
-          break;
-        }
-        case "stock":{
-          const c=b.items.find(o=>o.age>1)||it;
-          drop(c,(c.bin-1)*.91,.25);break;
-        }
-        case "edge":{
-          const x=-1+round%2*2;
-          for(let j=0;j<38&&bench;j++){
-            const u=x*(1-2*j/38);move(it,u,-u*it.home[1],1);
-          }
-          break;
-        }
-        case "crates":{
-          const want=Number(b.hint().match(/List · (\d+)/)[1]);
-          const count=field.children.filter(m=>m.scale.x===.48).length;
-          tap(field.children.some(m=>m.scale.x===.12)?"Spoiled":count<want?"Missing":"Accept");break;
-        }
-        case "ice":{
-          const slot=field.children.filter(m=>m.position.z===.08&&m.scale.x>0)[0];
-          for(let j=0;j<12&&slot.scale.x>0;j++)move(it,slot.position.x,j%2?.55:.13,7);
-          benchUp();
-          const joint=b.items.find(o=>o.name==="joint"&&o.grab);
-          drop(joint,joint.slot.x,.26);break;
-        }
-        case "glasses":
-          for(let j=0;j<12;j++)move(it,-1.05,j%2?.32:-.32,8);
-          move(it,-.05,0);drop(it,1.09,0);break;
-        case "barrel":
-          tap("valve");drop(find("coupler"),-1,.4);drop(it,0,-.21);
-          drop(find("coupler"),0,.27);tap("valve");move(find("bleed"),1,-.42,106);break;
-        case "tables":
-          while(find("coaster"))tap("coaster");
-          for(const x of [-1,0,1]){
-            const y=field.children.find(m=>m.position.x===x&&m.scale.x===.53).position.y;
-            for(let j=0;j<58&&bench;j++)move(find("cloth"),x+.28*Math.cos(j*.25),y+.28*sin(j*.25),1);
-          }
-          break;
-        case "seat":
-          if(it.tap)it.tap();else drop(it,it.keep?1:-1,-.49);break;
-        case "fuel":{
-          drop(it,.64,-.22);
-          const target=field.children.find(m=>m.scale.x===.24).position.x;
-          move(find("trigger"),-.12,-.23,Math.round((target+.5)/1.8/.127*30));benchUp();
-          drop(it,-1,-.21);break;
-        }
-        case "tyre":{
-          const nut=b.items.find(o=>o.name==="nut"&&!o.tap);
-          if(nut)move(nut,nut.x,nut.y,42);
-          else{drop(it,-1,.07);drop(find("spare"),0,.06)}
-          break;
-        }
-        case "letters":drop(it,it.slot,.32);break;
-        case "stamp":move(it,-1.12,.32);move(it,...it.target,36);break;
-        case "dog":
-          if(it.tap){it.tap();break}
-          for(let j=0;j<950&&find("latch");j++){
-            if(/Ears|Alert/.test(b.hint())){benchUp();wait(1)}
-            else move(it,1.18,-.4,1);
-          }
-          break;
-        case "camera":
-          wait(77);
-          const screen=b.items.find(o=>o.g.children.some(m=>m.isGroup));
-          const time=screen.g.children.find(m=>m.name).name;
-          screen.tap();tap(time);break;
-        case "fuse":{
-          tap("main");const x=find("blown").x;drop(find("blown"),x,-.21);drop(find("fresh"),x,.4);
-          for(let j=0;j<4;j++)b.items[Number(b.hint().match(/\d/)[0])-1].tap();
-          break;
-        }
-        case "noise":{const {x,y}=groups()[0].position;move(it,x,y,68);break}
-      }
+    nextJob=jobOf[id]??3;launch(1);room("bar");dismissAll();
+    // Every arrangement, on a phone and a tablet, by following the words alone.
+    [[844,390],[1024,768],[667,375]].forEach(([w,h],n)=>{
+      const stop={id,at:0,seed:42307+n*977};
+      story.rota.stops=[stop];story.chorePay=0;
+      if(!n)delete story.choreBook.learned[id];
+      const [goals]=objectives();assert.equal(goals[0].action,"Start");
+      goals[0].act();assert(bench&&!storyLocked(),"straight to work");
+      assert.equal(bench.first,!n);assert.equal(bench.clock,0);
+      const b=bench,{seconds}=obey(w,h);
+      assert(stop.done&&story.choreBook.learned[id],id);
+      assert.equal(story.chorePay,3,id+" clean run pays in full");
+      assert(n?b.clock<75:b.clock===0,id+" clock "+b.clock);
+      times.push([id,seconds]);
+      assert(b.over>0,"shows Done!");
+      for(let i=0;i<70;i++)storyStep(1/30);
+      assert(!bench,"back on shift");
+      if(id==="edge")assert.equal(story.rota.sharp,2);
+    });
+  }
+  for(const [id,s] of times)assert(s<45,id+" takes "+s.toFixed(0)+" s");
+  if(process.env.TIMES)console.log(times.map(([a,b])=>a+" "+b.toFixed(0)).join(", "));
+});
+
+check("Orders by instruction",function(){
+  // The four hands-on orders, for all four regulars, step by step.
+  for(const [job,key,work] of [[0,"bar",workBar],[3,"butcher",workButcher],[2,"mail",workMail],[4,"lock",workLock]]){
+    nextJob=job;launch(1);room("bar");dismissAll();
+    if(streetJob()){room("shift");dismissAll()}
+    for(let i=0;i<4;i++){
+      let served=0;
+      work(i,()=>served++);
+      assert(bench.steps().length>1&&bench.steps().every(r=>r.text),"steps listed");
+      assert.equal(bench.steps().filter(r=>r.done).length,0);
+      const slips=story.slips||0,{seconds}=obey(i%2?1024:844,i%2?768:390);
+      assert.equal(served,1,key+" "+i);assert.equal(story.slips||0,slips,"no slips by following the words");
+      assert(seconds<45,key+" "+seconds);
+      assert(story.choreBook.learned[key]);
     }
-    assert(stop.done&&story.choreBook.learned[id]&&b.t<40,id+" "+b.hint());
-    if(id==="edge")assert.equal(story.rota.sharp,2);
-    story.rota.stops=[{id,at:0,seed:15}];
-    objectives()[0][0].act();assert.equal(bench.chore,id);closeBench();
+  }
+});
+
+check("Chore clock, skip and slips",function(){
+  nextJob=3;launch(1);room("bar");dismissAll();
+  const {step}=shiftHands();
+  const start=(id,known,seed=878)=>{
+    story.choreBook.learned=known?{[id]:true}:{};story.chorePay=0;
+    story.rota.stops=[{id,at:0,seed}];objectives()[0][0].act();return bench;
+  };
+  // The clock waits for the first right move, then allows 75 seconds.
+  let b=start("crates",true);
+  step(1200);assert.equal(b.clock,0);assert.equal(bench,b);
+  storyFrame(.01);assert.equal($("time").textContent,"75s");
+  b.guide().from.tap();step(30);assert(b.clock>.9&&b.clock<1.2);
+  storyFrame(.01);assert.equal($("time").textContent,"74s");
+  step(75*30+90);assert(!bench);assert.equal(story.chorePay,-1);
+  // Skipping costs the same pound, once, and nothing on a first try.
+  for(const [known,cost] of [[true,-1],[false,0]]){
+    b=start("mop",known);step(5);
+    coach.parts.skip.onclick();assert.equal(b.over,undefined);
+    step(4);coach.parts.skip.onclick();coach.parts.skip.onclick();
+    assert.equal(story.chorePay,cost);assert(story.rota.stops[0].done);
+    assert(!story.choreBook.learned.mop===!known);
+    step(60);assert(!bench);assert.equal(story.chorePay,cost);
+  }
+  // A mistake says what is wrong at once, then the instruction returns.
+  b=start("crates",false);step(3);storyFrame(.03);
+  const said=()=>coach.parts.words.textContent, right=b.guide().from;
+  assert.equal(said(),b.guide().say);
+  b.items.find(o=>o.tap&&o!==right).tap();storyFrame(.03);
+  assert(/^(Look again|Count again|Look closer)/.test(said()),said());
+  for(let i=0;i<90;i++)storyFrame(1/30);
+  assert.equal(said(),b.guide().say);
+  // The hand shows at first, stops once it is understood, and comes back when stuck.
+  assert(coach.teaching,"hand on a first try");
+  while(bench&&b.over===undefined&&b.guide().done<4){b.guide().from.tap();storyFrame(1/30)}
+  for(let i=0;i<20;i++)storyFrame(1/30);
+  const seen=coach.teaching;
+  for(let i=0;i<150;i++)storyFrame(1/30);
+  assert(coach.teaching,"hand returns after a pause");
+  closeBench();
+  b=start("crates",true);for(let i=0;i<60;i++)storyFrame(1/30);
+  assert(!coach.teaching,"no hand for a chore you know");
+  assert(!/Tap/.test(said()),"you judge for yourself: "+said());
+  coach.parts.ask.onclick();for(let i=0;i<12;i++)storyFrame(1/30);
+  assert(coach.teaching&&/Tap/.test(said()),"the question mark shows the answer");
+  // Pausing stops everything.
+  b.guide().from.tap();storyFrame(1/30);const t=b.clock;
+  pause();for(let i=0;i<60;i++)storyFrame(1/30);assert.equal(b.clock,t);
+});
+
+check("Shift list",function(){
+  for(let job=0;job<5;job++){
+    nextJob=job;launch(1);room("bar");dismissAll();
+    const {pick,step,task}=shiftHands();
+    story.rota.stops=[{id:["glasses","seat","letters","mop","camera"][job],at:0,seed:5}];
+    let last=-1,guard=0;
+    const read=()=>{
+      storyFrame(.25);const l=coach.list;assert(l,"list for job "+job);
+      const n=l.rows.filter(r=>r.done).length,next=l.rows.findIndex(r=>!r.done);
+      assert(n>=last,"ticks never vanish");last=n;
+      assert.equal(n,next,"done first, in order: "+l.rows.map(r=>(r.done?"x":"-")+r.text));
+      return l.rows[next].text;
+    };
+    assert.equal(coach.list.rows.length,6+(streetJob()?2:0));
+    assert(!/Clock out/.test(read()));
+    objectives()[0][0].act();step(3);coach.parts.skip.onclick();coach.parts.skip.onclick();step(60);
+    const second=read();
+    assert(streetJob()?/^Get/.test(second):/^(Serve|Cut)/.test(second),second);
+    while(coach.list&&read()!=="Clock out"&&guard++<16){
+      if(story.room==="bar"){objectives()[0][0].act();if(bench)task(job,[0,1,2,3].find(i=>!story.served[i]))}
+      else if(shiftDone()){if(cab){Object.assign(cab,cabTarget());step(19)}else objectives()[0][0].act()}
+      else{
+        const i=[0,1,2,3].find(i=>!story.served[i]);
+        if(cab)for(let r=0;r<2;r++){Object.assign(cab,cabTarget(),{v:0});step(18)}
+        else{objectives()[0][0].act();if(bench)task(job,i)}
+      }
+      for(let t=0;t<6&&storyLocked();t++)pick();
+    }
+    assert.equal(read(),"Clock out");
   }
 });
 
 check("Chore markers and touch",function(){
   nextJob=3;launch(1);room("bar");
-  const {pick,step}=shiftHands();
+  const {step}=shiftHands();
   story.rota.stops=[{id:"stock",at:0,seed:878}];
   const station=objectives()[0][0];
   p.x=-4;p.z=3;
   current=station;storyAct();step(230);
-  assert(storyLocked()&&dist(p,station)<station.r);
-  pick();
-  for(const [width,height] of [[667,375],[1024,768]]){
+  assert(bench&&dist(p,station)<station.r);
+  for(const [width,height] of [[667,375],[844,390],[1024,768]]){
     renderer.domElement.getBoundingClientRect=()=>({left:0,top:0,width,height});
-    cam.aspect=width/height;benchCamera();benchStep(.033);
+    closeBench();cam.aspect=width/height;story.rota.stops[0].done=false;station.act();
+    benchCamera();benchStep(.033);
     const event=(x,y,z)=>{
       const v=benchGroup.localToWorld(new T.Vector3(x,y,z)).project(cam);
       assert(Math.abs(v.x)<1&&Math.abs(v.y)<1);
       return {pointerId:1,clientX:(v.x+1)*width/2,clientY:(1-v.y)*height/2};
     };
     for(const it of bench.items){
+      const a=event(it.x-it.r,it.y,it.lift),b=event(it.x+it.r,it.y,it.lift);
+      assert(b.clientX-a.clientX>=44,"a thumb fits");
       benchDown(event(it.x,it.y,it.lift));
       assert.equal(bench.held?.it===it,true,"touch selects the right parcel");
       bench.held=null;
@@ -1406,16 +1482,11 @@ check("Chore markers and touch",function(){
     benchMove(event((c.bin-1)*.91,.14,0));step(10);benchUp();
     assert.equal(bench.items.length,count-1);
   }
-  closeBench();
+  closeBench();story.chorePay=0;
   story.rota.stops=[{id:"crates",at:0,seed:48}];
-  objectives()[0][0].act();pick();
-  while(bench){
-    const field=benchGroup.children[0],want=Number(bench.hint().match(/List · (\d+)/)[1]);
-    const actual=field.children.filter(m=>m.scale.x===.48).length;
-    const choice=field.children.some(m=>m.scale.x===.12)?"Spoiled":actual<want?"Missing":"Accept";
-    bench.items.find(it=>it.name===choice).tap();
-  }
+  objectives()[0][0].act();obey();
   assert.equal(story.chorePay,3);
+  // Pay is saved before the card has gone, so leaving then costs nothing.
   saveData=JSON.parse(JSON.stringify(story));launch(1,true);
   assert.equal(chores.goal(),undefined);
   assert.equal(story.chorePay,3);
