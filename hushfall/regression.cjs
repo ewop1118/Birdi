@@ -54,7 +54,7 @@ function check(label,scenario) {
   for(const [name,script] of scripts){
     script.runInThisContext();
     if(name==="three.min.js")ctx.THREE.WebGLRenderer=class {
-      domElement={}; setSize(){} render(){}
+      domElement={width:740,height:360}; setSize(){} render(){} getPixelRatio(){return 1} setViewport(){}
     };
     if(name==="audio.js") vm.runInThisContext(`
       const liveAudio = {...sound};
@@ -67,7 +67,7 @@ function check(label,scenario) {
 }
 
 check("Saved looks and evolved avatar",function(){
-  for(const hair of [32,33])for(const outfit of [8,9]){
+  for(const hair of [32,33,40,41,42,43])for(const outfit of [8,9]){
     look=cleanLook({...defaultLook,hair,outfit});
     saveLook();
     assert.equal(JSON.parse(localStorage.getItem(lookSlot)).hair,hair);
@@ -2623,4 +2623,52 @@ check("Voice audio, evidence and input safety",function(){
   evidence.push({x:0,z:5,incident:{charged:0}});
   pedestrian(oren,.03);evolution.update();
   assert(oren.fear>0 && !streetPowers.drawn(oren) && !c.voiceRumour);
+});
+
+check("Shelter portraits and saved markings",function(){
+  launch(1);
+  for(const kind of ["cat","dog"]){
+    namePet(kind);
+    const [,input,coat,pattern,collar]=$("extra").children[0].children;
+    input.value="Pepper";
+    for(let i=0;i<5;i++)coat.onclick();
+    for(let i=0;i<3;i++)pattern.onclick();
+    collar.onclick();
+    $("choices").children[0].onclick();
+    const saved=JSON.parse(localStorage.getItem(slot));
+    assert.deepEqual(saved.petLook,{coat:5,pattern:3,collar:1});
+    assert.equal(saved.pet,kind);
+    assert.equal(saved.name,"Pepper");
+    showPet();
+    assert.equal(pet.body.children[2].material.color.getHex(),0x704431);
+    delete story.petLook;
+    showPet();
+    assert.equal(pet.body.children[2].material.color.getHex(),kind==="cat"?0xc26c34:0xab6a43);
+  }
+});
+
+check("Wounded shortcut and stranded save",function(){
+  for(const reload of [false,true]){
+    launch(3);dismissAll();afterBite.begin();
+    assert.equal(objectives()[0][0].label,"Home");
+    Object.assign(p,{x:home.x+1.6,z:home.z});
+    if(reload){
+      story.change.step=4;
+      story.change.answer="quiet";
+      savePlace();
+      saveData=JSON.parse(localStorage.getItem(slot));
+      launch(3,true);
+    }
+    markerUI();
+    assert.equal(current.action,"Unlock");
+    storyAct();
+    assert.equal($("choices").children[0].textContent,"Turn the key");
+    $("choices").children[0].onclick();
+    saveData=JSON.parse(localStorage.getItem(slot));
+    launch(3,true);
+    assert.equal(story.room,"flat");
+    assert.equal(story.change.stage,1);
+    assert.equal(objectives()[0][0].label,"Mirror");
+    if(reload)assert.equal(story.change.answer,"quiet");
+  }
 });

@@ -93,8 +93,8 @@ function chapterSelect() {
     (o.n === 3.5 ? "Interlude" : ["", "I", "II", "III", "IV"][o.n]) + " · " + o.name,
     () => {
       chapterReplay = true;
-      const {job, pet, name, cash, owned, goods} = saveData;
-      saveData = JSON.parse(JSON.stringify({job, pet, name, cash, owned, goods}));
+      const {job, pet, petLook, name, cash, owned, goods} = saveData;
+      saveData = JSON.parse(JSON.stringify({job, pet, petLook, name, cash, owned, goods}));
       if (o.n === 1 && mode === "title") openCreator(chooseJob);
       else launch(o.n);
     },
@@ -194,6 +194,7 @@ function launch(n, resume = false) {
         room: chapters.find((c) => c.n === n).start,
         night: 1,
         met: n > 1 ? [true, true, true, true] : [],
+        petLook: n === 1 ? undefined : saveData.petLook,
         pet: n === 1 ? null : saveData.pet || "cat",
         name: n === 1 ? "" : saveData.name || "Pip",
         bond: n > 1 ? 2 : 0,
@@ -357,7 +358,7 @@ function destroyPet() {
 }
 function showPet() {
   if (pet) destroyPet();
-  pet = animal(story.pet);
+  pet = animal(story.pet, story.petLook);
   pet.root.position.set(-1.62, 0.052, -0.78);
   if (story.ch === 3) {
     silence();
@@ -386,14 +387,14 @@ function pickPet() {
 }
 function namePet(kind) {
   if (pet) destroyPet();
-  pet = animal(kind);
-  pet.root.position.set(0, 0.06, 0.5);
-  pet.root.rotation.y = PI;
+  pet = null;
+  const look = {coat:0, pattern:0, collar:0};
   panel("A new flatmate", "What should I call you?", [
     [
       "Bring home",
       () => {
         story.pet = kind;
+        story.petLook = look;
         story.name = input.value.trim().slice(0, 16) || "Pip";
         showPet();
         persist();
@@ -405,7 +406,51 @@ function namePet(kind) {
   input.maxLength = 16;
   input.placeholder = "Pip";
   input.setAttribute("aria-label", "Pet name");
-  $("extra").append(input);
+  const controls = document.createElement("div");
+  controls.className = "pet-options";
+  const portrait = document.createElement("canvas");
+  portrait.width = portrait.height = 192;
+  portrait.setAttribute("aria-label", kind + " preview");
+  controls.append(portrait, input);
+  $("extra").append(controls);
+
+  // Draw only on selection changes, using the same model and WebGL context as play.
+  function preview() {
+    const stage = new T.Scene();
+    stage.background = new T.Color(0x20333f);
+    const model = animal(kind, look);
+    stage.add(model.root);
+    const size = kind === "cat" ? .51 : .62;
+    const camera = new T.OrthographicCamera(-size,size,size,-size,.1,10);
+    const y = size * .72;
+    camera.position.set(-2, y + .86, -2.5);
+    camera.lookAt(0,y,0);
+    const source = renderer.domElement;
+    const side = Math.min(source.width,source.height);
+    try {
+      renderer.setViewport(0,0,side/renderer.getPixelRatio(),side/renderer.getPixelRatio());
+      renderer.render(stage,camera);
+      portrait.getContext("2d").drawImage(source,0,source.height-side,side,side,0,0,192,192);
+    } finally {
+      renderer.setViewport(0,0,source.width/renderer.getPixelRatio(),source.height/renderer.getPixelRatio());
+      model.root.traverse(o => o.material?.dispose());
+    }
+  }
+  for (const [key,label,options] of [
+    ["coat","Coat",petCoats], ["pattern","Markings",[["Classic"],["Blaze"],["Stripes"],["Patches"]]],
+    ["collar","Collar",petCollars],
+  ]) {
+    const button = document.createElement("button");
+    const update = () => button.textContent = label + " · " + options[look[key]][0] + " ›";
+    button.onclick = () => {
+      look[key] = (look[key]+1)%options.length;
+      update();
+      preview();
+    };
+    update();
+    controls.append(button);
+  }
+  preview();
 }
 // Beside the bowl, out of the way of whoever is pouring.
 const bowlSide = { x: 1.94, z: -0.56 };
