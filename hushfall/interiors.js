@@ -232,15 +232,24 @@ function bakeRoom(group, bulbs, first) {
   scene.add(group);
   return group;
 }
-function animal(kind) {
+const petCoats = [
+  ["Original"], ["Midnight", 0x393947, 0xfff2de, 0x1e202b],
+  ["Silver", 0x919daa, 0xf7f2e4, 0x474554],
+  ["Honey", 0xe6ac59, 0xffedcb, 0x975327],
+  ["Snow", 0xfff6e8, 0xe2d6c5, 0x715345],
+  ["Cocoa", 0x704431, 0xe7b47b, 0x392527],
+];
+const petCollars = [["Teal",0x408890], ["Berry",0xc84458], ["Gold",0xefad37], ["Lilac",0xaf92ec]];
+function animal(kind, look = {}) {
   const cat = kind === "cat",
     root = new T.Group(),
     body = new T.Group(),
     head = new T.Group(),
     tail = new T.Group();
-  const fur = cat ? 0xc26c34 : 0xab6a43,
-    pale = 0xffdfad,
-    black = 0x271f29;
+  const [,fur = cat ? 0xc26c34 : 0xab6a43,
+    pale = 0xffdfad, accent = 0x572f24] = petCoats[look?.coat] || petCoats[0];
+  const black = 0x271f29;
+  const collar = petCollars[look?.collar]?.[1] ?? 0x408890;
   function part(parent, x, y, z, w, h, d, c) {
     let m = new T.Mesh(cube, new T.MeshBasicMaterial({ color: c }));
     m.position.set(x, y, z);
@@ -267,7 +276,7 @@ function animal(kind) {
       0.105,
       cat ? 0.19 : 0.33,
       0.195,
-      cat ? fur : 0x572f24,
+      cat ? fur : accent,
     ).rotation.z = -0.26 * s;
     part(head, 0.11 * s, 0.043, -0.178, 0.054, 0.073, 0.028, black);
     for (let j of [-1, 1]) {
@@ -276,7 +285,24 @@ function animal(kind) {
       part(leg, 0, -0.38, 0, 1.02, 0.33, 1.1, pale);
     }
   }
-  part(body, 0, 0.5, -0.297, 0.403, 0.072, 0.17, 0x408890);
+  part(body, 0, 0.5, -0.297, 0.403, 0.072, 0.17, collar);
+  if (look?.pattern === 1) {
+    part(head, 0, .058, -.172, .065, .216, .012, pale);
+    part(body, 0, .48, .09, .362, .13, .32, accent);
+  } else if (look?.pattern === 2) {
+    for (const x of [-1,0,1]) {
+      part(head, x*.063, .133, -.172, .034, x ? .076 : .106, .012, accent);
+      part(body, 0, .46, .06+x*.173, .36, .17, .06, accent);
+    }
+  } else if (look?.pattern === 3) {
+    part(head, -.12, .065, -.172, .163, .175, .012, accent);
+    part(head, .157, .117, -.172, .094, .098, .012, pale);
+    part(body, -.111, .448, .12, .14, .2, .21, pale);
+    part(body, .09, .453, -.07, .184, .19, .23, accent);
+  }
+  // Keep the eyes legible on dark patches.
+  if (look?.coat === 1 || look?.pattern === 3)
+    for (const side of [-1,1]) part(head, side*.11, .055, -.194, .024, .026, .008, 0xffde89);
   tail.position.set(0, 0.44, 0.298);
   part(tail, 0, 0.193, 0.12, 0.079, 0.461, 0.095, fur).rotation.x = 0.56;
   part(tail, 0, 0.392, 0.254, 0.082, 0.109, 0.096, pale);

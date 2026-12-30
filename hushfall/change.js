@@ -83,8 +83,21 @@ const afterBite=(()=>{
      const [x,z,label,task]=events[state().stage];
      return goal(x,z,label,interact,task);
    }
-   const i=state().step,o=tracks[i];
-   return goal(o.x,o.z,i?"Home":"Unlock",()=>arrive(i),"Get home");
+   // Manual shortcuts and older saves can reach Friday Street out of order.
+   // Keep the guided route intact until the player actually reaches the flat.
+   const s=state(),o=tracks[s.step];
+   if(s.step===0 || dist(p,home)<4){
+     const door=goal(home.x,home.z,"Unlock",()=>{
+       if(state()!==s || s.stage || dist(p,home)>2)return;
+       s.step=0;
+       arrive(0);
+     },"Unlock the front door");
+     door[0][0].r=2;
+     door[0][0].stop=1.3;
+     return door;
+   }
+   const i=s.step;
+   return goal(o.x,o.z,"Home",()=>arrive(i),"Get home");
  }
  const events=[null,
    [-4.35,.08,"Mirror","Check the bite"],[-4.35,.08,"Wash","Clean the wound"],

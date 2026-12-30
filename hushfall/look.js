@@ -106,6 +106,7 @@ const hairTypes = [
   "Buzz cut", "Short sweep", "Side part", "Long straight", "Long waves",
   "Ponytail", "Top bun", "Bald", "Fulani crown", "Coil hawk with cuffs",
   "Butterfly locs", "Goddess braids", "Passion twists", "Finger waves", "Crown braid", "Tapered curls",
+  "Braided bob", "Puff hawk", "Twin loc buns", "Side-swept coils",
 ];
 const beardTypes = ["None", "Stubble", "Mustache", "Goatee", "Faded beard", "Full beard", "Long beard"];
 const headwear = ["None", "Durag", "Bonnet", "Headwrap", "Beanie", "Cap", "Wide-brim hat", "Newsboy cap", "Satin scarf"];
@@ -384,11 +385,39 @@ function buildHair(head, part, L, skin) {
   }
   let hinges = [];
   const hat = ["Beanie", "Cap", "Wide-brim hat", "Newsboy cap"].includes(wear);
-  const long = ["Neck locs", "Short locs", "Long locs", "Two-strand twists", "Box braids", "Knotless braids", "Long straight", "Long waves", "Silk press", "Braided ponytail", "Ponytail", "Butterfly locs", "Goddess braids", "Passion twists"];
+  const long = ["Neck locs", "Short locs", "Long locs", "Two-strand twists", "Box braids", "Knotless braids", "Long straight", "Long waves", "Silk press", "Braided ponytail", "Ponytail", "Braided bob", "Butterfly locs", "Goddess braids", "Passion twists"];
   const style = hat && !long.includes(name) ? (name === "Bald" ? "Bald" : "Taper fade") : name;
 
   if (style === "Neck locs") hinges = addLocs(head, part, tones);
-  else if (style === "Fulani crown") {
+  else if (style === "Braided bob") {
+    cap(root);
+    for (let i=0;i<15;i++) {
+      const a = .96 + i*(2*PI-1.92)/14;
+      const [x,y,z] = scalp(a,.36,1.15);
+      hinges.push(tail(x,y,z,.22+.055*cos(a),.038,"braid",.69));
+      put("ball",x*.84,y+.039,z*.84,.057,.087,.061,tones[1+i%2]);
+    }
+  } else if (style === "Twin loc buns") {
+    cap(root);
+    for (const side of [-1,1]) {
+      const x=side*.106;
+      put("ball",x,.343,.045,.15,.146,.154,dark,false);
+      for (let i=0;i<18;i++) {
+        const a=i*PI/9;
+        put("ball",x+.068*sin(a),.351+.017*sin(3*a),.045+.068*cos(a),
+          .035,.114,.036,tones[1+i%3]).rotation.z=side*.32;
+      }
+      hinges.push(tail(side*.133,.252,-.056,.179,.026,"sleek"));
+    }
+  } else if (style === "Side-swept coils") {
+    fade([.15,.42,.75]);
+    cap(root);
+    for (let j=0;j<6;j++) for (let i=0;i<8;i++) {
+      const x=(i-3)*.038;
+      put("ball",x,.366-3.6*(x-.025)**2-.006*j,-.089+j*.043+.009*sin(i),
+        .067,.086+.021*cos(i+j),.074,tones[1+(i+j)%3]).rotation.z=-.52;
+    }
+  } else if (style === "Fulani crown") {
     cap(mixColor(root,skin,.16));
     for (let j=-3;j<=3;j++) for(let k=0;k<10;k++) {
       const u=k/9, a=.52+u*2.19, spread=j*.031;
@@ -537,14 +566,18 @@ function buildHair(head, part, L, skin) {
     cap(root);
     put("ball", 0, 0.285, 0.08, 0.45, 0.38, 0.42, dark, false);
     cloud(96, 1.68, 0.108);
-  } else if (style === "Afro puffs" || style === "High puff") {
+  } else if (["Afro puffs", "High puff", "Puff hawk"].includes(style)) {
     cap(root);
-    for (const [px, py, pz, r] of style === "High puff" ? [[0, 0.39, 0.045, 0.088]] : [[-0.125, 0.34, 0.035, 0.066], [0.125, 0.34, 0.035, 0.066]]) {
+    for (const [px, py, pz, r] of style === "Puff hawk"
+      ? [[0,.345,-.074,.064],[0,.391,.045,.078],[0,.317,.162,.068],[0,.202,.191,.052]]
+      : style === "High puff" ? [[0, 0.39, 0.045, 0.088]] : [[-0.125, 0.34, 0.035, 0.066], [0.125, 0.34, 0.035, 0.066]]) {
       put("ball", px, py, pz, r * 2, r * 1.9, r * 2, dark, false);
       for (let i = 0; i < 30; i++) {
         const v = 1 - (2 * (i + 0.5)) / 30,
           q = Math.sqrt(1 - v * v);
-        put("ball", px + cos(i * 2.4) * q * r, py + v * r, pz + sin(i * 2.4) * q * r, r * 0.62, r * 0.62, r * 0.62, tones[1 + (i % 3)]);
+        const curl = r * (.62 + .12 * sin(i*7 + px*32));
+        put("ball", px + cos(i * 2.4) * q * r, py + v * r, pz + sin(i * 2.4) * q * r,
+          curl, curl*1.16, curl, tones[v > .52 ? 3 : 1 + (i % 2)]);
       }
       put("limb", px * 0.86, py - r * 0.86, pz, r * 1.15, 0.022, r * 1.15, tip);
     }

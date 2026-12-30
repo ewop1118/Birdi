@@ -249,3 +249,12 @@ body.human:has(#overlay:not([hidden])) #storyLayer {
   padding: 0 16px;
   font-size: 11px;
 }
+.pet-options {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 4px 10px;
+  align-items: center;
+}
+.pet-options canvas { grid-row: span 4; width: 100%; image-rendering: pixelated; }
+.pet-options button { min-height: 44px; color: var(--gold); font-size: 14px; }
+#panel:has(.pet-options) { max-height: 92vh; overflow-y: auto; touch-action: pan-y; }
