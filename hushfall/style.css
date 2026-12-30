@@ -608,3 +608,6 @@ small {
 #offlinePanel::backdrop { background:#050a12dc }
 #offlinePanel p { margin:10px 0; font-size:17px }
 #saveNotice { color:#9aced0 }
+
+body:not(.human) #hud #stick.walking #nub { background: #8edfc69e }
+#menu footer button[aria-pressed="true"] { color: #a0ead6 }

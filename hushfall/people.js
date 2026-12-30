@@ -5,7 +5,7 @@ function addNode(x, z) {
 }
 for (let x = -6; x <= 104; x += 2)
   for (let z = -24; z <= 40; z += 2)
-    if (z <= 24 || x === 0 || x === 2) addNode(x, z);
+    if (z <= 24 || x === 0 || x === 2 || (x >= 16 && x <= 48 && z <= 38)) addNode(x, z);
 // The alleys are narrower than the grid, so give them their own centre lines.
 for (let z = -23; z <= 23; z += 1.5) {
   addNode(35, z);
@@ -17,88 +17,107 @@ for (let n of nodes)
   n.links = nodes.filter(
     (o) => n !== o && Math.abs(n.x - o.x) < 5 && Math.abs(n.z-o.z)<5 && dist(n, o) < 5 && clear(n, o, 0.36),
   );
-function route(a, b) {
-  if (clear(a, b, 0.32)) return [b];
-  let open = new Set(),
-    cost = new Map(),
-    prev = new Map();
-  for (let n of nodes)
-    if (dist(a, n) < 6 && clear(a, n, 0.32)) {
-      open.add(n);
-      cost.set(n, dist(a, n));
-    }
-  while (open.size) {
-    let v,
-      low = Infinity;
-    for (let n of open) {
-      let f = cost.get(n) + dist(n, b);
-      if (f < low) {
-        v = n;
-        low = f;
-      }
-    }
-    open.delete(v);
-    if (clear(v, b, 0.32)) {
-      let path = [b];
-      while (v) {
-        path.unshift(v);
-        v = prev.get(v);
-      }
-      return path;
-    }
-    for (let n of v.links) {
-      let f = cost.get(v) + dist(v, n);
-      if (f < (cost.get(n) ?? Infinity)) {
-        cost.set(n, f);
-        prev.set(n, v);
-        open.add(n);
-      }
-    }
+// Shared A* frontier. Both the quay and the common build links with .36
+// clearance. Only the first and final hops leave that prechecked graph.
+// Reuse queue entries without writing transient state into saved NPC paths.
+const streetSearch = (() => {
+  const entries = new WeakMap(), heap = [];
+  let serial = 0, order = 0;
+  function earlier(a,b) {
+    return a.rank < b.rank || (a.rank === b.rank && a.order < b.order);
   }
-  return [];
+  function put(i,item) {
+    heap[i] = item;
+    item.index = i;
+  }
+  function offer(point,cost,via,goal) {
+    let item = entries.get(point);
+    if (!item) {
+      item = {point};
+      entries.set(point,item);
+    }
+    if (item.serial !== serial) {
+      item.serial = serial;
+      item.index = heap.length;
+      item.order = order++;
+      item.remaining = dist(point,goal);
+    } else if (item.index < 0 || cost >= item.cost) return;
+    item.cost = cost;
+    item.rank = cost + item.remaining;
+    item.via = via;
+    let i = item.index;
+    while (i) {
+      const parent = (i-1)>>1;
+      if (!earlier(item,heap[parent])) break;
+      put(i,heap[parent]);
+      i = parent;
+    }
+    put(i,item);
+  }
+  function take() {
+    const first = heap[0], tail = heap.pop();
+    first.index = -1;
+    if (heap.length) {
+      let i = 0;
+      while (i*2+1 < heap.length) {
+        let child = i*2+1;
+        if (child+1 < heap.length && earlier(heap[child+1],heap[child])) child++;
+        if (!earlier(heap[child],tail)) break;
+        put(i,heap[child]);
+        i = child;
+      }
+      put(i,tail);
+    }
+    return first;
+  }
+  return function find(a,b,paved) {
+    if ((!paved || dist(a,b)<5) && clear(a,b,.32)) return [b];
+    heap.length = order = 0;
+    serial++;
+    const range = paved ? 5 : 6;
+    for (const n of nodes) {
+      if (Math.abs(a.x-n.x)>=range || Math.abs(a.z-n.z)>=range) continue;
+      const d = dist(a,n);
+      if (d>=range || !clear(a,n,.32)) continue;
+      const price = paved ? walkingCost(a,n,d) * (clear(a,n,.36) ? 1 : 50) : d;
+      offer(n,price,null,b);
+    }
+    while (heap.length) {
+      const best = take(), v = best.point;
+      if ((!paved || best.remaining < 5) && clear(v,b,.32)) {
+        const path = [b];
+        for (let step = best; step; step = step.via) path.push(step.point);
+        path.reverse();
+        return path;
+      }
+      for (const n of v.links) {
+        const d = dist(v,n);
+        offer(n,best.cost + (paved ? walkingCost(v,n,d) : d),best,b);
+      }
+    }
+    return [];
+  };
+})();
+function route(a,b) {
+  return streetSearch(a,b,false);
 }
 // People with somewhere to be keep to the pavement and cross when they must.
-const roadway = (x, z) => Math.abs(x-77)<2 || (Math.abs(x) < 3.5 && z < 25) || Math.abs(x - 22) < 3.4 || Math.abs(x - 48) < 3.4 || (Math.abs(z) < 2.6 && x > -4 && x < 25);
-function pavement(a, b) {
-  const near = nodes.filter((n) => dist(a, n) < 5 && clear(a, n, 0.32));
-  if (dist(a, b) < 5 && clear(a, b, 0.32)) return [b];
-  const cost = new Map(), prev = new Map(), open = new Set(), done = new Set();
-  const price = (m, n) => dist(m, n) * (roadway((m.x + n.x) / 2, (m.z + n.z) / 2) ? 2.6 : 1) * (clear(m, n, 0.36) ? 1 : 50);
-  for (const n of near) {
-    cost.set(n, price(a, n));
-    open.add(n);
+const roadway = (x, z) => z < 25 && (Math.abs(x-77)<2 || Math.abs(x) < 3.5 || Math.abs(x - 22) < 3.4 || Math.abs(x - 48) < 3.4 || (Math.abs(z) < 2.6 && x > -4 && x < 25));
+function walkingCost(a,b,d) {
+  return roadway((a.x+b.x)/2,(a.z+b.z)/2) ? d*2.6 : d;
+}
+function pavement(a,b) {
+  const path = streetSearch(a,b,true);
+  if (!path.length) return route(a,b);
+  // Drop corners only if the short cut stays off the road.
+  for (let i = 0; i < path.length - 2; ) {
+    const a = path[i], b = path[i+2];
+    if (dist(a,b)<14 && clear(a,b,.42) &&
+        [.25,.5,.75].every(t=>roadway(a.x+(b.x-a.x)*t,a.z+(b.z-a.z)*t)===roadway(path[i+1].x,path[i+1].z)))
+      path.splice(i+1,1);
+    else i++;
   }
-  while (open.size) {
-    let v, low = Infinity;
-    for (const n of open) {
-      const f = cost.get(n) + dist(n, b);
-      if (f < low) {
-        low = f;
-        v = n;
-      }
-    }
-    open.delete(v);
-    done.add(v);
-    if (dist(v, b) < 5 && clear(v, b, 0.32)) {
-      const path = [b];
-      for (; v; v = prev.get(v)) path.unshift(v);
-      // Drop corners that add nothing, as long as the short cut stays off the road.
-      for (let i = 0; i < path.length - 2; )
-        if (clear(path[i], path[i + 2], 0.42) && dist(path[i], path[i + 2]) < 14 && [0.25, 0.5, 0.75].every((t) => roadway(path[i].x + (path[i + 2].x - path[i].x) * t, path[i].z + (path[i + 2].z - path[i].z) * t) === roadway(path[i + 1].x, path[i + 1].z))) path.splice(i + 1, 1);
-        else i++;
-      return path;
-    }
-    for (const n of v.links) {
-      if (done.has(n)) continue;
-      const f = cost.get(v) + price(v, n);
-      if (f < (cost.get(n) ?? Infinity)) {
-        cost.set(n, f);
-        prev.set(n, v);
-        open.add(n);
-      }
-    }
-  }
-  return route(a, b);
+  return path;
 }
 function walk(a, b, s, dt, paved = false) {
   if (a.dest !== b || !a.path?.length) {
@@ -394,7 +413,7 @@ function pedestrian(a, dt) {
       a.look = sin(elapsed * 4) * 0.24;
     } else {
       a.state = a.alert > 0.26 ? "Uneasy" : "Calm";
-      if (inspectStreet(a,d,noise,dt)) return;
+      if (streetPowers.follow(a,dt) || inspectStreet(a,d,noise,dt)) return;
       const busy = a.alert < 0.26 && lifeStep(a, dt);
       if (!busy) a.habit -= dt;
       if (a.habit < 0) {
@@ -411,7 +430,7 @@ function pedestrian(a, dt) {
         a.smoke = a.act === "smoke";
         a.stretch = a.act === "stretch";
         a.look = a.phone ? 0 : sin(a.wait * 1.7) * (a.smoke ? 0.5 : 1.7);
-      } else if (a.mate && !a.mate.dead && !a.mate.spared && a.mate.fear <= 0 && a.mate !== victim) {
+      } else if (a.mate && !streetPowers.drawn(a.mate) && !a.mate.dead && !a.mate.spared && a.mate.fear <= 0 && a.mate !== victim) {
         // Out with somebody: keep to their side, and stop when they stop.
         const o = a.mate, q = { x: o.x + cos(o.dir) * 0.66, z: o.z + sin(o.dir) * 0.66 }, gap = dist(a, q);
         if (gap > 2.5) walk(a, o, a.pace * 1.6, dt, true);
@@ -466,7 +485,7 @@ function makeSpace(){
 // Investigate the last sound, never the player's live position.
 function inspectStreet(a,d,noise,dt) {
   if (a.meet || a.sit>0 || a.chatting || victim || leap || a.mate) return false;
-  if (!a.check && d<7 && p.speed>.1 && !(elapsed<a.nextCheck) &&
+  if (!a.check && !streetPowers.silent() && d<7 && p.speed>.1 && !(elapsed<a.nextCheck) &&
       (noise>.04 || (p.low>.7 && !p.cover && Math.random()<dt*.16)) && clear(a,p,.32)) {
     a.check={time:elapsed, x:p.x,z:p.z, kind:noise>.04?"noise":Math.random()<.6?"look":"hurry"};
     a.nextCheck=elapsed+8+Math.random()*8;

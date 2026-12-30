@@ -8,7 +8,7 @@ const predator = (() => {
   let snake, coil, poise = 0, spot = null, ring = -1, roof, motion, stop, noiseUntil;
   const foot = {x:0,z:0}, landing = {x:0,z:0};
   function reset() {
-    for (const m of drizzle) m.position.y = -12;
+    quayWeather.reset();
     energy=1;warned=false;noiseStep=phase=0;wallHold.face=null;
     p.cover=null; p.slide=0;
     snake = false;
@@ -358,19 +358,6 @@ const predator = (() => {
     stop -= used;
     return dt-used;
   }
-  // Pool a small passing shower in the existing street batch.
-  const drizzle = Array.from({length:72}, (_,i) => {
-    const m = prop(flecks,"block",0,-12,0,.014,.19,.014,0x9ebac3);
-    m.rotation.z = .21;
-    return m;
-  });
-  function rain() {
-    const wet = sin(elapsed*.098) > .35;
-    for (let i=0; i<drizzle.length; i++) {
-      const m = drizzle[i], y = (i*3.37+10-elapsed*8%10)%10;
-      m.position.set(p.x+7*sin(i*16)-.2*y,wet ? y : -12,p.z+7*cos(i*7));
-    }
-  }
   const base = () => roof ? (roof===wallHold || cathedral.active || poise===1 ? 6 : S.pounce) : coil===1 ? 4 : 1.65;
   // One line at a time: what to do next, and why nothing is happening yet.
   function guide(ready) {
@@ -389,7 +376,6 @@ const predator = (() => {
     return near ? "Coiled"+near+" · Let them come" : "Coiled · Look at someone within 4 m";
   }
   function ui(ready) {
-    rain();
     hide($("stamina"),!clinging() && energy>=1);
     show($("reserve"),"width",Math.round(energy*100)+"%");
     show($("reserve"),"background",energy<.2?"#ff785b":"#9de3cb");

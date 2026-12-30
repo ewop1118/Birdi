@@ -47,7 +47,7 @@ function boot(source=code){
     assert(job,type+" "+path);return job;
   };
 }
-// Start two isolated game contexts. Only the worker supplies HTML and scripts.
+// Start isolated game contexts, sharing only device storage. Only the worker supplies HTML and scripts.
 const storyStore=new Map();
 let transfer;
 async function play(reload){
@@ -65,12 +65,59 @@ async function play(reload){
     if(n==="three.min.js")sandbox.THREE.WebGLRenderer=class{domElement={};setSize(){}render(){}};
     if(n==="audio.js")vm.runInContext('for(const k in sound)if(typeof sound[k]==="function")sound[k]=()=>{};sound.city={gain:{}}',ctx);
   }
-  vm.runInContext('front();frame(0);'+(reload?
-    '$("begin").onclick();assert.equal(story.room,"wounded");assert.equal(story.change.step,12);assert.equal(story.ch,3);storyFrame(.033);':
-    'launch(3);dismiss();afterBite.begin();markerUI();storyAct();for(let i=0;i<900&&walkTo;i++)storyStep(1/30);assert.equal(story.change.step,12);savePlace();'),ctx);
   let reloaded=0;
   Object.assign(sandbox,{Blob,URL:{createObjectURL:blob=>transfer=blob},setTimeout(){},confirm:()=>true,location:{reload:()=>reloaded++}});
   const button=id=>sandbox.document.getElementById(id);
+  vm.runInContext("front();frame(0)",ctx);
+  if(!reload){
+    vm.runInContext("assert(!muted && !reduced && !lightMode() && !walkStick())",ctx);
+    for(const id of ["audio","gore","lightMode","walkStick"])button(id).onclick();
+  }else{
+    vm.runInContext("assert(muted && reduced && lightMode() && walkStick())",ctx);
+    assert.equal(button("audio").textContent,"Sound off");
+    assert.equal(button("gore").textContent,"Reduced blood on");
+  }
+  if(reload===2){
+    // Continue the old hunt restored by the preceding session. Take a
+    // delivery, mark it and transfer the campaign with a new loadout.
+    vm.runInContext(`{
+      $("begin").onclick();assert.equal(mode,"play");
+      assert(!saveData.whistle && !evolution.knows("Hush"));
+      evolution.learn("Snake");evolution.learn("Pulse");
+      evolution.bank().quick=["Pulse","Hush","Lure"];
+      saveData.whistle={step:"done",branch:"press",when:"night0"};
+      const parcel=whistle.target();Object.assign(p,{x:parcel.x,z:parcel.z});
+      atlas.show(true);
+      const card=document.body.children.find(o=>o.id==="atlas").children[3];
+      const pick=label=>card.children.find(b=>b.textContent?.endsWith?.(label)).onclick();
+      pick("Take delivery");pick("Mark route");pause();
+      assert(saveData.whistle.follow && saveData.whistle.step==="deliver");
+    }`,ctx);
+    transfer=null;button("exportStory").onclick();assert(transfer instanceof Blob);
+    storyStore.delete("hushfall.quay.1");
+    const f=button("saveFile");f.files=[transfer];await f.onchange();assert.equal(reloaded,1);
+    return;
+  }
+  if(reload===3){
+    vm.runInContext(`{
+      $("begin").onclick();assert.equal(mode,"play");
+      assert.equal(saveData.whistle.branch,"press");
+      const destination=whistle.target();
+      atlas.show();
+      assert(document.body.children.find(o=>o.id==="atlas").children[1].children.some(
+        b=>b.textContent?.startsWith?.("Clear route · "+destination.name)));
+      atlas.close();
+      const cost=hunger;$("quick2").onclick();
+      assert(streetPowers.silent() && hunger===cost+4);
+      assert.equal(evolution.bank().quick[2],"Lure");
+      tick(.033);ui();renderNight();
+    }`,ctx);
+    console.log("PASS legacy hunt, transferred parcel route, quick powers and device preferences");
+    return;
+  }
+  vm.runInContext((reload?
+    '$("begin").onclick();assert.equal(story.room,"wounded");assert.equal(story.change.step,12);assert.equal(story.ch,3);storyFrame(.033);':
+    'launch(3);dismiss();afterBite.begin();markerUI();storyAct();for(let i=0;i<900&&walkTo;i++)storyStep(1/30);assert.equal(story.change.step,12);savePlace();'),ctx);
   if(!reload){
     vm.runInContext("saveLook()",ctx);
     button("exportStory").onclick();
@@ -97,7 +144,8 @@ async function play(reload){
   online=false;const before=requests;
   worker=boot();
   for(const n of names)assert.deepEqual(Buffer.from(await (await worker("fetch",n)).arrayBuffer()),fs.readFileSync(n));
-  await play(false);await play(true);assert.equal(requests,before);
+  for(let session=0;session<4;session++)await play(session);
+  assert.equal(requests,before);
   console.log("PASS offline restart, play, save and reload from",names.size,"verified files");
   const c=[...storage.values()][0];c.delete(base+"style.css");
   await assert.rejects(worker("message","verify"));assert.equal(events.at(-1).type,"error");

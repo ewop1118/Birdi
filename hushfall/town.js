@@ -288,7 +288,7 @@ function townTick(dt) {
   if (!chat && (chatPause -= dt) <= 0) {
     chatPause = 3;
     let best = 15;
-    const calm = people.filter((a) => atEase(a) && !a.trip?.last && !(a.sit > 0) && dist(a, p) > 7);
+    const calm = people.filter((a) => atEase(a) && !streetPowers.drawn(a) && !a.trip?.last && !(a.sit > 0) && dist(a, p) > 7);
     let pair = null;
     for (const a of calm)
       for (const b of calm) {

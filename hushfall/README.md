@@ -8,6 +8,56 @@ Open the hosted page in landscape Safari with WebGL enabled. For a full-screen l
 
 The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
 
+## Build 131 · The way home
+
+At **150 blood**, the map draws a walking route home if you have no other destination. You still steer. Clear it once to keep hunting without the line. A route you picked takes priority.
+
+Mark a **Third Whistle** clue or parcel and the campaign remembers it, including when you transfer the save. The line returns when you can pursue that lead on foot. Finishing the delivery, reaching a wait for the next shift, clearing the route or marking another place ends tracking. Ordinary shop and district pins stay temporary.
+
+The map waits until you finish a feed, pounce, lock or wall climb. Switching apps with the map open closes it and pauses the game. **Sound** and **Reduced blood** now stay on this device across launches, alongside the stick and detail settings. Importing a campaign leaves these four settings alone.
+
+## Build 130 · Walking routes and mobile controls
+
+Tap the minimap or press **N**. Choose a row marked **↗** and follow the mint line. The distance counts the turns along the walking route. Take another street and the map redraws the path. You still steer, and the route does not account for witnesses or patrols. **Clear route** removes it. Ordinary place markers clear at the start of a new hunt.
+
+- Choose the envelope to follow The Third Whistle. The pin moves to the next clue or delivery address when the story advances. In a hunt, you can also pick **Mark route** from a clue. Open the map when you arrive and select **Inspect**.
+- On PC, while the map is open, press **R** for the current clue, **H** for home or **X** to clear the route. Use **J** to read the case.
+- In the main or pause menu, switch **Hunt stick · Run** to **Hunt stick · Walk** to prevent accidental sprints at full thumb reach. A shorter push still creeps. The switch leaves keyboard sprint, wall climbing and feeding controls alone.
+- **Detail · Auto** lowers the render resolution during sustained slowdowns and restores it gradually after smooth play. **Detail · Light** holds the lower resolution and uses fewer rain effects. Both switches stay on this device, separate from the campaign.
+
+## Build 129 · Rain cover
+
+During outdoor hunts, watch for **Rain cover** above the controls. When a shower gets heavy, ordinary footsteps on dry paving travel 45% less far. Use the downpour to close in behind a walker. Light and sight still matter. Running, dragging, impacts and splashing through pools stay loud. A nearby walker who already heard you will still investigate.
+
+Look for broken streaks of light on puddles. A noisy step sends ripples across the water. Hush and Snake suppress those ripples along with your footfalls. The existing controls and save format stay the same.
+
+**Last Ferry** plays around the Ropewalk and Kiln Yard during hunts. Listen for the change in its second half after you burn the page or sell the ledger in The Third Whistle. The sound switch also controls the rain, drops and crackling coal. All sounds are generated locally.
+
+## Build 128 · In motion
+
+Open **Body** or **Clothes** in the character creator or wardrobe. Tap or click **Walk** in the upper left. The same button cycles through **Run**, **Stalk** and **Stop**. Drag the figure to see each movement from the side or behind. Try **After the bite** to see the lower stance and the split coat. Changing tabs stops the preview. It costs nothing and leaves the character in place.
+
+Walkers and the player now move their feet according to distance travelled. Shoulders turn against the stride, knees flex and shoes pivot at the ankle. Long hems lift with the knees. In a hunt, footsteps follow the moment each foot lands. Hush and Snake still silence them.
+
+## Build 127 · Hush and Lure
+
+After the 1861 lessons, choose **Pause → Quick powers** and put either technique on a button. Tap it or press the corresponding number (1–3). Your existing loadout stays in place. Both work on the streets. Practise them under **Evolution → Movement**.
+
+- **Hush** comes from Snake. For 7 seconds you can run through puddles without a footfall. Light, witnesses, hounds and close contact still give you away. Attacking, climbing, carrying a body, becoming bats or going inside ends it. Costs 4 hunger, or 3 after practice.
+- **Lure** combines Pulse and Snake. Face a calm walker 3–12 metres away across a clear stretch of pavement. Look for “Lure” beside their name or symbol. Cast, then slip aside. The walker investigates the glimmer where you stood. They can still see you, hear you and panic. You can call again after 16 seconds. Costs 5 hunger, or 4 after practice.
+
+The buttons count down active Hush, Pulse and Bats effects and Lure’s recovery time. A failed cast costs nothing.
+
+## Build 126 · The Third Whistle
+
+On an evening before work or outside during a Chapter IV hunt, open the corner map and tap **Third whistle**. Follow the turquoise envelope to the Ropewalk. On ordinary evenings **Walk there** takes you to each clue. During hunts, steer there yourself and choose **Inspect** on the map. On PC press N for the map, J for the story and 1–4 for the numbered choices. Close with N or Escape.
+
+The signal box shows the call in writing, so the bells can be solved with sound off. You can change your mind until the page burns or the book changes hands. Check the Ropewalk on a later day or hunt for Ada’s answer. Afterward, pick up a paid round from the signal box or the print works. There are five addresses, and you can finish one delivery per day or hunt. The story is optional and travels with the campaign save.
+
+## Build 125 · The south works
+
+Follow Market Street south and slip past either side of the road tunnel to find the Ropewalk. Cross behind the rope drums to Kiln Yard, then come out beside the Third Street tunnel. The works are open from the beginning. The map names both yards. The kiln blocks the view across the yard, but anyone crossing in front of its fire is easy to see. During a hunt, look for two new crates and watch the shift doors for people heading home.
+
 ## Build 123 · Offline play
 
 1. After deployment, open the game in Safari while online. To bring an existing campaign over, tap **Offline & saves → Export save** and save the JSON in Files.
@@ -173,6 +223,8 @@ Three.js r160 (0.160.1) is included as three.min.js with its MIT license in LICE
 - manifest.webmanifest defines the standalone launch. hushfall-180.png is the Apple touch icon. hushfall-192.png and hushfall-512.png supply launcher sizes.
 
 ## Night streets and wardrobe
+
+quay-weather.js uses the hunt clock for showers, two reusable instanced meshes for rain, embers and water, and fewer drops at lower rendering detail. The rain cover rule in senses.js and its stance indicator use the same condition. audio.js mixes Last Ferry, rain and the kiln through the existing master gain.
 
 A cart on Third Street and a guitarist and arguing neighbors near the flat are in after-hours.js. The guitarist plays a short original phrase on the existing synthesizer. The creator adds a Fulani crown, cuffed coil hawk, varsity jacket and double-breasted pea coat. New choices are appended to preserve existing appearance indices.
 

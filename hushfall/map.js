@@ -3,7 +3,12 @@
 const atlas = (() => {
   const X0 = -8.5, Z0 = -26, W = 116, H = 67, K = 9;
   const streets = [["Harbour",65,1,1],["Net Row",77,1,1],["Night Market",89,1,1],["Canal",100,1,1],["Friday Street", 0, 8.2, 1], ["Market Street", 22, -9, 1], ["Third Street", 48, -3, 1], ["Quay Road", 11.2, 0, 0]];
-  const spots = [["Yew Park", 12.2, -21.2], ["Cathedral lane", 0.5, 33]];
+  const spots = [["Ropewalk", 23, 36.8], ["Kiln Yard", 41, 36.8], ["Yew Park", 12.2, -21.2], ["Cathedral lane", 0.5, 33]];
+  // The traffic arches face north. From that approach, east is on the left.
+  for (const [text, x, ink] of [["ROPEWALK", 22, "#96e4c5"], ["KILN YARD  →", 47, "#ffc48a"]]) {
+    const board = sign(city, [text], x, 5.6, 24.8, 4.6, .86, "#14232b", ink, 28);
+    board.rotation.y = PI;
+  }
   let mapped=-1, sheet = null, last = 0, open = false, was = "";
   const small = document.createElement("canvas"), box_ = document.createElement("button"), big = document.createElement("div");
   box_.id = "minimap";
@@ -17,7 +22,17 @@ const atlas = (() => {
   const page = document.createElement("canvas"), side = document.createElement("div"), shut_ = document.createElement("button");
   shut_.textContent = "Close";
   side.className = "legend";
-  big.append(page, side, shut_);
+  const caseCard=document.createElement("section");
+  caseCard.id="whistleCard";
+  caseCard.hidden=true;
+  let caseInput=null;
+  function investigate(){
+    if(!open || !whistle.available() || caseInput)return;
+    page.hidden=side.hidden=true;
+    caseCard.hidden=false;
+    caseInput=whistle.openCase(caseCard,close);
+  }
+  big.append(page, side, shut_, caseCard);
   document.body.append(big);
 
   // Ground, roads, kerbs, buildings and what stands on the pavement.
@@ -34,6 +49,8 @@ const atlas = (() => {
     g.fillRect(0, 0, sheet.width, sheet.height);
     r(80,0,51,50,"#3b4650");r(77,0,5,50,"#252e37");r(104,0,3,50,"#15384c");r(65,-20,7,10,"#15384c");
     r(24, 0, 63, 50, "#3b4650");
+    r(23.25, 32, 17.5, 14, "#424742");
+    r(40.75, 32, 17.5, 14, "#50413c");
     r(0.5, 32, 5, 17, "#333d46");
     for (const [x, w] of [[0, 6.6], [22, 6.6], [48, 6.6]]) r(x, 0, w, 50, "#222c36");
     r(11, 0, 22, 4.8, "#222c36");
@@ -87,6 +104,8 @@ const atlas = (() => {
     const list = [{ x: home.x, z: home.z, kind: "home", name: "Home", c: "#ffdca6" }];
     if (mode === "story" ? story.ch < 3 || story.ch === 4.5 : true) list.push({ x: 54.4, z: -21, kind: "work", name: jobIndex() ? jobs[jobIndex()].clock : "The bar · work", c: "#f0a860" });
     for (const [k, o] of Object.entries(storefronts)) if (known(k)) list.push({ x: o.door.x, z: o.door.z, kind: k === "pets" ? "paw" : "shop", name: o.name, c: tone[k], letter: o.name.replace("The ", "")[0] });
+    const lead=whistle.target();
+    if(lead)list.push(lead);
     const seen = (a) => dist(a, p) < 15 && clear(p, a, 0.01, 1.7);
     if (mode === "story") {
       for (const a of strollers) if (a.on && a.model.root.visible && a.state !== "inside" && isMet(a) && seen(a)) list.push({ x: a.x, z: a.z, kind: "friend", name: firstName(a.who.name), c: "#8fd2c4" });
@@ -106,6 +125,92 @@ const atlas = (() => {
       return [];
     }
   }
+  // Only route to public, fixed places. Never track a moving person through
+  // a wall. The case follows the current clue, including a paid delivery.
+  let pin = null, course = [], origin = null, network = null, metres = 0;
+  let homeOffered = false;
+  function reset() {
+    homeOffered = false;
+    setPin(null);
+    close();
+  }
+  function track(place) {
+    setPin(place);
+    close();
+    whistle.follow(place?.kind === "case");
+  }
+  function setPin(place) {
+    pin = place;
+    course = [];
+    origin = null;
+    metres = 0;
+    last = -Infinity;
+  }
+  function updateCourse() {
+    if (cab) { if (pin) setPin(null); return; }
+    if (!pin && book().whistle?.follow) {
+      const next = whistle.target();
+      if (next) setPin(next);
+    }
+    // Offer the way out once. Never replace a chosen destination or put
+    // the line back after a player deliberately clears it.
+    if (!story && blood >= S.goal && !homeOffered) {
+      homeOffered = true;
+      if (!pin) setPin({...home,name:"Home",kind:"home"});
+    }
+    if (!pin) return;
+    if (pin.kind === "case") {
+      const next = whistle.target();
+      if (!next) { setPin(null); return; }
+      if (next.x !== pin.x || next.z !== pin.z) origin = null;
+      pin = next;
+    }
+    // Use the actual foot graph. Reuse a route while the next turn is clear.
+    if (network === nodes && origin && !course.length && dist(p,origin)<.3) return;
+    if (!course.length || network !== nodes || !origin || dist(p,origin)>4 ||
+        (course.length && !clear(p,course[0],.32))) {
+      course = route(p,pin);
+      origin = {x:p.x,z:p.z};
+      network = nodes;
+    }
+    while (course.length > 1 && clear(p,course[1],.32)) course.shift();
+    let from = p;
+    metres = 0;
+    for (const turn of course) {
+      metres += dist(from,turn);
+      from = turn;
+    }
+  }
+  function trail(g,x,z,k,width) {
+    if (!course.length) return;
+    g.save();
+    g.lineJoin = g.lineCap = "round";
+    g.beginPath();
+    g.moveTo(x,z);
+    for (const v of course) g.lineTo(x+(v.x-p.x)*k,z+(v.z-p.z)*k);
+    g.strokeStyle = "#06151d";
+    g.lineWidth = width*1.9;
+    g.stroke();
+    g.strokeStyle = "#78f4dd";
+    g.lineWidth = width;
+    g.stroke();
+    const dx=x+(pin.x-p.x)*k, dy=z+(pin.z-p.z)*k;
+    g.beginPath();
+    g.arc(dx,dy,width*3.3,0,2*PI);
+    g.stroke();
+    g.restore();
+  }
+  const distanceText = () => !course.length ? "No route" : metres<1.6 ?
+    (pin.kind==="case" ? "Inspect" : "Here") : Math.ceil(metres)+" m";
+  function routeButton(place,icon) {
+    const button = document.createElement("button");
+    button.className = "mapRoute";
+    if (icon) button.append(icon);
+    button.append("↗ " + place.name);
+    button.setAttribute("aria-label","Route to "+place.name);
+    button.onclick = () => track(place);
+    side.append(button);
+  }
   // The same symbols at either size.
   function symbol(g, m, x, y, s) {
     g.save();
@@ -124,7 +229,12 @@ const atlas = (() => {
     g.strokeStyle = "#0a1119";
     g.lineWidth = s * 0.22;
     g.beginPath();
-    if (m.kind === "home") {
+    if (m.kind === "case") {
+      g.rect(-s,-s*.7,2*s,1.4*s);
+      g.moveTo(-s,-s*.7);
+      g.lineTo(0,s*.1);
+      g.lineTo(s,-s*.7);
+    } else if (m.kind === "home") {
       g.moveTo(0, -s);
       g.lineTo(s, -s * 0.05);
       g.lineTo(s * 0.68, -s * 0.05);
@@ -202,23 +312,31 @@ const atlas = (() => {
     g.fillRect(0, 0, size, size);
     const half = size / 2 / z;
     g.drawImage(sheet, (cx - half - X0) * K, (cz - half - Z0) * K, half * 2 * K, half * 2 * K, 0, 0, size, size);
+    updateCourse();
+    trail(g,size/2,size/2,z,4);
     for (const m of marks_()) {
       let x = size / 2 + (m.x - cx) * z, y = size / 2 + (m.z - cz) * z;
       const off = x < 12 || y < 12 || x > size - 12 || y > size - 12;
-      if (off && !["goal", "home", "work"].includes(m.kind)) continue;
+      if (off && !["goal", "home", "work"].includes(m.kind) && (!pin || m.name !== pin.name)) continue;
       if (off) {
         const k = Math.min(...[[x, size], [y, size]].map(([v, s]) => (s / 2 - 13) / Math.max(1, Math.abs(v - s / 2))));
         x = size / 2 + (x - size / 2) * k;
         y = size / 2 + (y - size / 2) * k;
       }
       symbol(g, m, x, y, off ? 7 : m.kind === "friend" || m.kind === "someone" ? 8 : 9);
+      if (m.kind === "case" && mode==="play" && whistle.near(m))
+        tag(g,{...m,name:"Open map"},x,y-23,18,size);
       if (m.kind === "paw") tag(g, m, x, y + 24, 17, size);
     }
     you(g, size / 2, size / 2, 9);
+    if (pin) tag(g,{name:distanceText(),c:"#9dffee"},size/2,size-13,20,size);
   }
-  function show_() {
-    if (!typefaces.loaded) return typefaces.ready.then(show_);
+  function show_(inspect=false) {
+    if (!typefaces.loaded) return typefaces.ready.then(()=>show_(inspect));
     if (open || !outside() || feedScenes.active || (mode === "story" && storyLocked())) return;
+    // Opening the sheet clears held controls. Never steal a Feed release,
+    // a lock turn or a climb in progress from either keyboard or touch.
+    if (mode === "play" && (victim || leap || refuge.lock || predator.moving || predator.clinging)) return;
     open = true;
     was = mode;
     resetInput();
@@ -234,6 +352,8 @@ const atlas = (() => {
     page.style.height = H * k + "px";
     const g = page.getContext("2d"), s = k * dpr;
     g.drawImage(sheet, 0, 0, page.width, page.height);
+    updateCourse();
+    trail(g,(p.x-X0)*s,(p.z-Z0)*s,s,2.2*dpr);
     for (const m of list) {
       symbol(g, m, (m.x - X0) * s, (m.z - Z0) * s, (m.kind === "friend" || m.kind === "someone" ? 6 : 7.5) * dpr);
       if (m.kind === "paw") tag(g, m, (m.x - X0) * s, (m.z - Z0) * s - 14 * dpr, 12 * dpr, page.width);
@@ -243,10 +363,29 @@ const atlas = (() => {
     const title = document.createElement("b"), under = document.createElement("i");
     title.textContent = "Bracken Quay";
     const at = quarters.find((q) => q.near(p)), names = ["Friday Street", "Market Street", "Third Street"];
-    under.textContent = "I’m " + (p.x>=59 ? "near "+streets[Math.min(3,Math.floor((p.x-59)/12))][0] : p.z > 25 ? "in Cathedral lane" : at ? "near " + names[quarters.indexOf(at)] : "between streets");
+    under.textContent = "I’m " + (p.x>=59 ? "near "+streets[Math.min(3,Math.floor((p.x-59)/12))][0] : p.z > 25 ? (p.x < 14 ? "in Cathedral lane" : p.x < 32 ? "on the Ropewalk" : "in Kiln Yard") : at ? "near " + names[quarters.indexOf(at)] : "between streets");
     side.append(title, under);
+    side.scrollTop=0;
+    if(whistle.available()){
+      const btn=document.createElement("button"), lead=whistle.target();
+      btn.textContent=(lead && whistle.near(lead) ? "Inspect" : "Third whistle")+" · J";
+      btn.onclick=investigate;
+      side.append(btn);
+    }
+    if (pin) {
+      const stop = document.createElement("button");
+      stop.textContent = "Clear route · "+pin.name+" · "+distanceText();
+      stop.onclick = () => track(null);
+      side.append(stop);
+    }
+    if (!cab) {
+      const caption = document.createElement("i");
+      caption.textContent = "Choose a walking route";
+      side.append(caption);
+    }
     const shown = new Set();
-    const lines = [{ kind: "you", name: "Me" }, ...list.filter((m) => m.name)];
+    const lines = [...list.filter(m=>m.kind==="case"),
+      ...list.filter(m=>m.name && m.kind!=="case"), {kind:"you",name:"Me"}];
     for (const m of lines) {
       if (shown.has(m.name) || (m.kind === "goal" && list.some((o) => o !== m && o.kind !== "goal" && dist(o, m) < 1.5))) continue;
       shown.add(m.name);
@@ -265,15 +404,20 @@ const atlas = (() => {
         q.fill();
         q.restore();
       } else symbol(q, m, 20, 20, 12);
-      row.append(key, m.name);
-      side.append(row);
+      if (!cab && ["case","home","work","paw","shop"].includes(m.kind)) routeButton(m,key);
+      else {
+        row.append(key, m.name);
+        side.append(row);
+      }
     }
+    if (!cab) for (const [name,x,z] of spots) routeButton({name,x,z,kind:"district"});
     const missing = Object.keys(storefronts).filter((x) => !known(x)).length;
     if (missing && was === "story") {
       const hint = document.createElement("i");
       hint.textContent = missing === Object.keys(storefronts).length - 1 ? "I don’t know the shops yet." : "There are streets I haven’t looked down.";
       side.append(hint);
     }
+    if(inspect===true)investigate();
   }
   function withMode(m, f) {
     const old = mode;
@@ -286,6 +430,10 @@ const atlas = (() => {
     if (!open) return;
     open = false;
     big.hidden = true;
+    caseInput=null;
+    caseCard.hidden=true;
+    caseCard.replaceChildren();
+    page.hidden=side.hidden=false;
     if (mode === "map") mode = was;
     resetInput();
   }
@@ -293,12 +441,32 @@ const atlas = (() => {
   shut_.onclick = close;
   page.onclick = close;
   addEventListener("keydown", (e) => {
-    if (e.repeat) return;
-    if (e.code === "KeyN") open ? close() : show_();
+    if (e.repeat || e.target?.tagName === "INPUT") return;
+    if (open && !caseInput && !cab && ["KeyR","KeyH","KeyX"].includes(e.code)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (e.code==="KeyX") track(null);
+      else if (e.code==="KeyH") track({...home,name:"Home",kind:"home"});
+      else { const lead=whistle.target(); if (lead) track(lead); }
+      return;
+    }
+    if(open && (e.code==="KeyJ" || (caseInput && /^Digit[1-4]$/.test(e.code)))){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if(e.code==="KeyJ")investigate();
+      else caseInput(Number(e.code.slice(-1))-1);
+      return;
+    }
+    if (e.code === "KeyN") {
+      if (open || outside()) {
+        e.stopImmediatePropagation?.();
+        open ? close() : show_();
+      }
+    }
     else if (open && e.code === "Escape") {
       e.stopImmediatePropagation?.();
       close();
     } else if (e.code === "KeyB" && mode === "story" && !purse.hidden && !storyLocked()) openBag();
   }, true);
-  return { ui, show: show_, close, marks: marks_, get open() { return open; } };
+  return { ui, show: show_, close, track, reset, marks: marks_, get open() { return open; } };
 })();

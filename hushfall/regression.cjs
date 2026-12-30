@@ -34,7 +34,12 @@ function check(label,scenario) {
   const els = {}, data = new Map([["hushfall.feedScenes.1","off"]]);
   const ctx = Object.assign(global,{
     console, performance, assert, innerWidth:844, innerHeight:390,
-    addEventListener(){}, requestAnimationFrame(){},
+    touchListeners:{},
+    addEventListener(type,fn){
+      if(type==="keydown")ctx.keyListeners.push(fn);
+      if(type.startsWith("touch"))(ctx.touchListeners[type]??=[]).push(fn);
+    },
+    keyListeners:[], requestAnimationFrame(){},
     getComputedStyle:()=>({getPropertyValue:()=>"0px"}),
     document:{
       fonts:{load:()=>Promise.resolve([])}, body:element(), documentElement:element(), createElement:element,
@@ -52,6 +57,7 @@ function check(label,scenario) {
       domElement={}; setSize(){} render(){}
     };
     if(name==="audio.js") vm.runInThisContext(`
+      const liveAudio = {...sound};
       for(const k in sound) if(typeof sound[k]==="function") sound[k]=()=>{};
       sound.city={gain:{}};
     `);
@@ -382,7 +388,7 @@ check("hide",function(){
    }
    if(!ok)throw Error("unreachable "+c.kind+" "+c.x+" "+c.z);
   }
-  assert.equal(count,52);assert.equal(count,hides.length);
+  assert.equal(count,54);assert.equal(count,hides.length);
 });
 
 check("win",function(){
@@ -1764,4 +1770,675 @@ check("Change checkpoints",function(){
    assert.equal(story.ch,3.5);assert(firstHunger.beast);assert.equal(story.firstInstinct,resist?"resist":"follow");
    saveData=JSON.parse(localStorage.getItem(slot));launch(3.5,true);assert(firstHunger.beast);
  }
+});
+
+check("South works",function(){
+  for (const memories of [0,6]) {
+    saveData={ch:4,memories};restart();
+    const yard=nodes.filter(n=>n.z>25 && n.x>14 && n.x<50);
+    const linked=new Set([nodes.find(n=>n.x===22 && n.z===22)]);
+    for (const n of linked) for(const v of n.links) linked.add(v);
+    assert(yard.length>60 && yard.every(n=>linked.has(n)),"isolated south path");
+    for(const x of [16,27,42]) assert(clear({x,z:24},{x,z:28},.38),"entry "+x);
+    for(const x of [22,48]) assert(blocked(x,29),"traffic tunnel");
+    for(let x=14;x<=50;x+=.25)assert(blocked(x,39.1),"south edge");
+    for(let z=25;z<39;z+=.25)for(const x of [14.4,49.6])assert(blocked(x,z),"side edge");
+    assert(!clear({x:38,z:32},{x:42,z:32},.01,1.7),"kiln cover");
+    const doors=exits.filter(o=>o.z>25);
+    assert.equal(doors.length,2);
+    for(const target of [...doors,{x:17,z:37},{x:32,z:36},{x:42,z:36}]){
+      assert(!blocked(target.x,target.z));
+      for(const path of [route(home,target),pavement(home,target)]){
+        assert(path.length && path.at(-1)===target);
+        let prev=home;
+        for(const step of path){assert(clear(prev,step,.32));prev=step}
+      }
+    }
+    const walker={x:16,z:24};
+    for(const dest of [{x:18,z:37},{x:42,z:37},{x:42,z:24}]){
+      for(let i=0;i<800&&!walk(walker,dest,2,1/30,true);i++);
+      assert(dist(walker,dest)<.05,"walking through south works");
+    }
+    Object.assign(p,{x:38,z:36});camera();ui();renderNight();
+    pause(); saveData=JSON.parse(localStorage.getItem(slot)); launch(4,true);
+    assert.deepEqual([p.x,p.z],[38,36],"reload in Kiln Yard");
+  }
+  typefaces.ready.then(()=>{
+    const panel=document.body.children.find(o=>o.id==="atlas");
+    for(const [x,z,name] of [[18,37,"Ropewalk"],[38,36,"Kiln Yard"],[0,32,"Cathedral lane"]]){
+      Object.assign(p,{x,z}); atlas.show();
+      assert(atlas.open && panel.children[1].children[1].textContent.includes(name),name);
+      atlas.close();assert.equal(mode,"play");
+    }
+  });
+});
+
+check("Third whistle",function(){
+  typefaces.ready.then(()=>{
+    const map=document.body.children.find(el=>el.id==="atlas"),card=map.children[3];
+    const key=code=>keyListeners.forEach(fn=>fn({code,preventDefault(){},stopImmediatePropagation(){}}));
+    const click=label=>{
+      const b=card.children.find(el=>el.textContent?.endsWith?.(" · "+label));
+      assert(b,"missing "+label+" in "+card.children.map(el=>el.textContent).join("|"));
+      b.onclick();
+    };
+    function inspect(){
+      const o=whistle.target();
+      assert(o && !blocked(o.x,o.z,.32) && route(p,o).length,o?.name);
+      assert(atlas.marks().some(m=>m.kind==="case" && m.name===o.name));
+      Object.assign(p,{x:o.x,z:o.z});
+      atlas.show();map.children[1].children[2].onclick();
+      assert(atlas.open && !card.hidden);
+    }
+    function unlock(){
+      click("High");assert(card.children[1].textContent.includes("slipped"));
+      click("Hear call");
+      for(const key of ["Low","Middle","High","Low"])click(key);
+      assert.equal(saveData.whistle.step,"decide");
+    }
+    nextJob=0;launch(1);dismiss();room("town");dismiss();
+    const initial=wallet.cash;
+    Object.assign(p,{x:17,z:22});
+    atlas.show(true);click("Walk there");
+    function arrive(){
+      for(let i=0;i<2200 && walkTo;i++)storyStep(1/30);
+      assert(atlas.open && !card.hidden && !walkTo,"automatic arrival");
+    }
+    arrive();click("Take the key");click("Walk there");arrive();
+    unlock();atlas.close();assert.equal(mode,"story");
+    saveData=JSON.parse(localStorage.getItem(slot));launch(1,true);dismiss();
+    inspect();click("Take his page");click("Walk there");arrive();
+    click("Burn the page");atlas.close();
+    assert.equal(wallet.cash,initial);assert(!whistle.target());
+    daily.nextDay();dismiss();room("town");dismiss();
+    inspect();click("Accept £12");atlas.close();
+    assert.equal(wallet.cash,initial+12);assert(!whistle.target());
+    assert.equal(JSON.parse(localStorage.getItem(slot)).whistle.step,"done");
+    daily.nextDay();dismiss();room("town");dismiss();
+    inspect();click("Take delivery");atlas.close();
+    inspect();click("Knock twice");atlas.close();
+    assert.equal(wallet.cash,initial+20);assert(!whistle.target());
+    saveData={ch:4,cash:7,memories:1};restart();
+    const start=whistle.target();
+    Object.assign(p,{x:start.x,z:start.z});
+    key("KeyN");key("KeyJ");assert(!card.hidden && mode==="map");
+    key("Digit1");key("Escape");assert.equal(mode,"play");
+    assert.equal(saveData.whistle.step,"signal");
+    inspect();unlock();click("Take the book");atlas.close();
+    inspect();click("Reconsider");atlas.close();
+    assert.equal(wallet.cash,7);
+    inspect();click("Take the book");atlas.close();
+    inspect();click("Sell for £24");atlas.close();assert.equal(wallet.cash,31);
+    saveData=JSON.parse(localStorage.getItem(slot));launch(4,true);
+    assert(!whistle.target());town().night++;inspect();click("Keep the clipping");atlas.close();
+    assert.equal(wallet.cash,31);assert.equal(saveData.whistle.step,"done");
+    assert(!atlas.marks().some(m=>m.kind==="case"));
+    for(let n=0;n<5;n++){
+      town().night++;inspect();click("Take delivery");atlas.close();
+      assert.equal(saveData.whistle.stop,n);
+      if(n===0){saveData=JSON.parse(localStorage.getItem(slot));launch(4,true)}
+      inspect();click("Knock twice");atlas.close();
+      assert.equal(wallet.cash,31+8*(n+1));assert(!whistle.target());
+    }
+    assert.equal(mode,"play");
+  });
+});
+
+check("Hush and Lure",function(){
+  saveData={ch:4,evolution:{levels:[0,0,0],blood:120}};
+  restart();
+  const pick=prefix=>{
+    const b=$("choices").children.find(o=>o.textContent.startsWith(prefix));
+    assert(b,prefix);b.onclick();
+  };
+  const cast=i=>onkeydown({code:"Digit"+i,target:{}});
+  assert(!evolution.knows("Hush") && !evolution.knows("Lure"));
+  evolution.learn("Snake");
+  assert(evolution.knows("Hush") && !evolution.knows("Lure"));
+  evolution.learn("Pulse");assert(evolution.knows("Lure"));
+  pause();$("loadout").onclick();
+  pick("2 ·");pick("Hush");pick("3 ·");pick("Lure");pick("Back");
+  assert.deepEqual(JSON.parse(localStorage.getItem(slot)).evolution.quick,["Pulse","Hush","Lure"]);
+  start();
+  const [a,b]=people;
+  for(const o of people)Object.assign(o,{safe:99,alert:0,fear:0,turn:0,check:null});
+  Object.assign(p,{x:0,z:9,dir:0,yaw:0,lit:1,speed:S.run,wet:true});
+  Object.assign(a,{x:0,z:6,dir:PI,look:0,safe:-1});
+  assert(sense(a).seen && sense(a).noise>.4);
+  const initial=hunger;
+  $("quick2").onclick();ui();renderNight();
+  assert.equal(hunger,initial+4);
+  assert.equal(sense(a).noise,0);assert(sense(a).seen,"still visible");
+  assert($("quick2").textContent.includes("7s"));
+  cast(2);assert.equal(hunger,initial+4);
+  elapsed+=7.1;assert(sense(a).noise>.4);
+  Object.assign(p,{speed:0,lit:0,wet:false});
+  Object.assign(a,{z:1,dir:0,wait:2});
+  Object.assign(b,{x:1.4,z:1,safe:-1,dir:0,mate:a});
+  ui();assert(streetPowers.label(a).includes("Lure"));
+  cast(3);assert.equal(hunger,initial+9);
+  assert(streetPowers.drawn(a) && !streetPowers.drawn(b));
+  assert(evolution.bank().firstUse.Lure && evolution.bank().firstUse.Hush);
+  $("quick3").onclick();assert.equal(hunger,initial+9);
+  const trip=a.trip;
+  Object.assign(p,{x:-5,z:14,low:1});
+  for(let i=0;i<161;i++){
+    elapsed+=1/30;evolution.update();pedestrian(a,1/30);
+    if(i===10)renderNight();
+  }
+  assert(dist(a,{x:0,z:9})<.75,"investigates cast point, not player");
+  assert(streetPowers.drawn(a) && a.trip===trip);
+  elapsed+=5;evolution.update();assert(!streetPowers.drawn(a));
+  elapsed+=7;
+  a.spared=true;b.fear=4;cast(3);assert.equal(hunger,initial+9);
+  restart();assert.equal(streetPowers.remaining("Lure"),0);assert(!streetPowers.silent());
+  evolution.screen();pick("Movement");pick("Practise Hush");pick("Practise Lure");
+  assert.equal(evolution.bank().blood,15);pick("Back");pick("Back");
+  const h=hunger;cast(2);assert.equal(hunger,h+3);
+  hunger=99;cast(3);assert.equal(notice,"Too hungry");
+  hunger=30;cast(1);ui();
+  assert($("quick1").textContent.includes("12s"));
+  cast(1);assert.equal(hunger,33,"cannot pay twice for an active Pulse");
+  restart();
+  Object.assign(p,{x:0,z:8,dir:0,yaw:0});
+  for(const o of people)o.safe=99;
+  const listener=people[0];
+  Object.assign(listener,{x:0,z:1,safe:0,dir:0,wait:0});
+  const before=hunger;
+  cast(3);assert.equal(hunger,before+4);
+  tick(1/30);assert(streetPowers.drawn(listener));
+  listener.fear=4;tick(1/30);
+  assert(!streetPowers.drawn(listener) && listener.fear>0,"panic interrupts the call");
+  restart();
+  Object.assign(p,{x:38,z:32,dir:PI/2,yaw:PI/2});
+  for(const o of people)o.safe=99;
+  Object.assign(people[0],{x:42,z:32,safe:0});
+  const blockedCost=hunger;
+  cast(3);
+  assert.equal(hunger,blockedCost,"solid kiln blocks the call");
+  assert(!streetPowers.drawn(people[0]));
+});
+
+check("Shoe contact across body types and speeds",function(){
+  restart();
+  const v=new T.Vector3();
+  function soleHeight(ankle){
+    let y=Infinity;
+    ankle.updateWorldMatrix(true,true);
+    ankle.traverse(m=>{
+      if(!m.isMesh || m.material===outline)return;
+      const pos=m.geometry.attributes.position;
+      for(let i=0;i<pos.count;i++)
+        y=Math.min(y,v.fromBufferAttribute(pos,i).applyMatrix4(m.matrixWorld).y);
+    });
+    return y;
+  }
+  function exercise(a,speed,low){
+    const rig=a.model;
+    Object.assign(a,{x:0,z:0,dir:.65,low,speed,sitting:0});
+    for(let i=0;i<2;i++){
+      rig.phase=(1-i)*PI;
+      pose(a,0);
+      const [,knee,ankle]=rig.legs[i];
+      const start=ankle.getWorldPosition(new T.Vector3());
+      assert(Math.abs(soleHeight(ankle)-.055)<.004,"shoe meets street at contact");
+      assert(knee.rotation.x<0,"knee flexes");
+      // Advance through the planted portion at three different frame rates.
+      const dt=1/[30,60,120][i+(speed>3?1:0)];
+      let lift=0;
+      for(let frame=0;frame<300;frame++){
+        a.x+=sin(a.dir)*speed*dt;a.z-=cos(a.dir)*speed*dt;
+        pose(a,dt);
+        const t=rig.phase/PI-(1-i);
+        ankle.getWorldPosition(v);
+        assert(Number.isFinite(v.length()));
+        if(t<.44)assert(v.distanceTo(start)<.001,"planted ankle slides "+[speed,t,v.distanceTo(start),i,low,a.load,a.land,a.air,a.state,start.toArray(),v.toArray()]);
+        lift=Math.max(lift,v.y-start.y);
+        if(t>=2)break;
+      }
+      assert(lift>.045,"foot clears pavement in swing");
+    }
+  }
+  for(let shoes=0;shoes<shoeTypes.length;shoes++){
+    look=cleanLook({...defaultLook,shoes,body:shoes%bodyTypes.length});
+    applyLook();
+    exercise(p,.32,1);exercise(p,S.walk,.36);exercise(p,S.run,.36);
+  }
+  for(const a of people.slice(0,3)){
+    exercise(a,1.3,0);exercise(a,3.1,0);exercise(a,5,0);
+  }
+  const coat={model:person(0x123456,false,2),x:0,z:0,dir:0,speed:4};
+  const hem=coat.model.hem;
+  pose(coat,.1);
+  assert(hem.rotation.x>0 && hem.scale.z>hem.userData.rest.depth,"hem follows the knee");
+  coat.sitting=1;pose(coat,0);
+  assert.equal(hem.rotation.x,0);assert.equal(hem.scale.z,hem.userData.rest.depth);
+  removeActor(coat);
+  renderNight();
+  assert(batches.palm.cloth.count>=2,"hands drawn in shared batch");
+});
+
+check("Wardrobe movement preview",function(){
+  nextJob=0;launch(1);
+  const original=JSON.stringify(look), location=[p.x,p.z], phase=p.model.phase;
+  creator.tab=3;openCreator();
+  const b=$("tryMotion");
+  assert(!b.hidden);
+  for(const speed of [1.45,S.run,S.creep*.82,0]){
+    b.onclick();
+    const f=creator.figure, before=f.model.phase;
+    for(let j=0;j<5;j++)creatorFrame(1/30);
+    assert.equal(f.speed,speed);
+    assert.equal(f.model.phase>before,speed>0);
+    if(speed===S.run){
+      $("bitten").onclick();creatorFrame(.03);
+      assert.equal(creator.figure.model.tails.length,2);
+      assert(creator.figure.model.tails[0].rotation.x<-.3);
+    }
+    if(speed===S.creep*.82)assert(f.model.body.position.y<-.3);
+  }
+  b.onclick();$("lookTabs").children[0].onclick();creatorFrame(.03);
+  assert(b.hidden && !creator.figure.speed);
+  assert.deepEqual([p.x,p.z],location);assert.equal(p.model.phase,phase);
+  closeCreator();assert.equal(JSON.stringify(look),original);
+});
+
+check("Hunt footsteps follow the stride and respect Hush",function(){
+  saveData={ch:4};restart();start();
+  Object.assign(p,{x:0,z:9,dir:0,yaw:0,low:.36});
+  keys.KeyW=true;keys.ShiftLeft=true;
+  let sounds=0;
+  sound.step=()=>sounds++;
+  function walk(){
+    const start=Math.floor(p.model.phase/PI);
+    for(let j=0;j<20;j++){elapsed+=1/30;player(1/30)}
+    return Math.floor(p.model.phase/PI)-start;
+  }
+  const steps=walk();
+  assert(steps>1);assert.equal(sounds,steps);
+  streetPowers.cast("Hush");assert(streetPowers.silent());
+  assert(walk()>1);assert.equal(sounds,steps);
+  elapsed+=7;assert(!streetPowers.silent());
+  const after=walk();assert(after>1);assert.equal(sounds,steps+after);
+});
+
+check("Landscape motion framing",function(){
+  nextJob=0;launch(1);
+  look=cleanLook({...defaultLook,body:5,hair:2});
+  creator.tab=3;openCreator();
+  const point=new T.Vector3();
+  for(const [w,h,left] of [[667,375,0],[844,390,47],[1024,768,0],[1194,834,0]]){
+    cam.aspect=w/h;
+    for(const bitten of [false,true]){
+      creator.bitten=bitten;dressFigure();
+      for(let index=1;index<4;index++){
+        previewMotion(index);
+        for(let j=0;j<16;j++){
+          creator.turn=j*PI/8;creatorFrame(1/25);
+          const model=creator.figure.model;
+          model.root.updateMatrixWorld(true);
+          model.body.traverse(m=>{
+            if(!m.isMesh || !m.userData.part || m.material===outline)return;
+            const pos=m.geometry.attributes.position;
+            for(let i=0;i<pos.count;i++){
+              point.fromBufferAttribute(pos,i).applyMatrix4(m.matrixWorld).project(cam);
+              const x=(point.x+1)*w*.5,y=(1-point.y)*h*.5;
+              if(x<left || x>.44*w || y<0 || y>h || (y<54 && x<Math.max(22,left)+72))
+                assert.fail([w,h,index,m.userData.part,x,y].join(" "));
+            }
+          });
+        }
+      }
+    }
+  }
+});
+
+check("Rain cover and street effects",function(){
+  saveData={ch:4};restart();
+  const observer={x:0,z:28,dir:PI};
+  Object.assign(p,{x:0,z:32,speed:S.walk,low:0,wet:false,lit:1,cover:null});
+  const dry=sense(observer);
+  assert(dry.seen && dry.noise>.2);
+  elapsed=15;
+  assert(quayWeather.sheltered());
+  const rain=sense(observer);
+  assert(rain.seen && rain.strength===dry.strength,"rain does not hide the player");
+  assert.equal(rain.noise,0,"can walk behind a pedestrian 4m away");
+  const listener={...observer,dir:0,device:{visible:true}};
+  assert(!sense(listener).seen);
+  assert(!inspectStreet(listener,4,sense(listener).noise,1/30));
+  elapsed=35;
+  assert(inspectStreet(listener,4,sense(listener).noise,1/30));
+  assert.equal(listener.check.kind,"noise");
+  elapsed=15;
+  ui();assert.equal($("stance").textContent,"Rain cover");
+  p.wet=true;assert(sense(observer).noise>dry.noise,"splash still carries");
+  p.wet=false;p.speed=S.run;
+  const sprint=sense(observer).noise;
+  elapsed=35;assert.equal(sense(observer).noise,sprint);
+  elapsed=15;p.speed=S.walk;
+  predator.struggle();assert(sense(observer).noise>dry.noise);
+  elapsed+=1;streetPowers.cast("Hush");
+  assert(!quayWeather.sheltered());p.wet=true;assert.equal(sense(observer).noise,0);
+  ui();assert.equal($("stance").textContent,"Hushed");
+  restart();elapsed=15;
+  const drops=scene.getObjectByName("Quay rain and sparks");
+  const rings=scene.getObjectByName("Quay ripples");
+  Object.assign(p,{x:1.97,z:8,dir:0,yaw:0,wet:true});
+  renderNight();
+  const full=drops.count;
+  assert(full>90 && rings.count>0);
+  detail=.7;renderNight();assert(drops.count<full && drops.count>25);
+  const m=new T.Matrix4();
+  for(const batch of [drops,rings]) {
+    assert(batch.count<=batch.instanceMatrix.count);
+    for(let i=0;i<batch.count;i++){
+      batch.getMatrixAt(i,m);
+      assert(m.elements.every(Number.isFinite));
+      assert(m.determinant()>0);
+    }
+  }
+  elapsed=36;renderNight();assert(!rings.visible);
+  p.model.phase=PI-.01;keys.KeyW=true;player(1/30);renderNight();
+  assert(rings.visible && rings.count===1,"step ripples between showers");
+  elapsed+=.8;renderNight();assert(!rings.visible);
+  streetPowers.cast("Hush");
+  p.model.phase=PI-.01;player(1/30);renderNight();assert(!rings.visible);
+  Object.assign(p,{x:40,z:29.3});renderNight();assert(drops.visible,"kiln coals");
+  elapsed=16;mode="story";quayWeather.draw();
+  assert(!drops.visible && !rings.visible && !quayWeather.sheltered());
+  mode="play";city.visible=false;quayWeather.draw();assert(!drops.visible);
+  city.visible=true;restart();assert(!rings.visible && !drops.visible);
+});
+
+check("Last Ferry audio routing",function(){
+  saveData={ch:4};restart();
+  // Exercise the game's Web Audio graph, recording pitches and gain changes.
+  const notes=[],hits=[];
+  function param(){
+    const set=function(n,t){assert(Number.isFinite(n+t));this.value=n};
+    return {value:0,setValueAtTime:set,linearRampToValueAtTime:set,
+      exponentialRampToValueAtTime:set,setTargetAtTime:set};
+  }
+  function node(){
+    return {frequency:param(),gain:param(),threshold:param(),ratio:param(),
+      Q:param(),playbackRate:param(),pan:param(),
+      connect(dest){this.to=dest;return dest},start(){},stop(){}};
+  }
+  const ctx={currentTime:0,sampleRate:8000,destination:node(),state:"running",
+    createOscillator:node,createGain:node,createDynamicsCompressor:node,
+    createBiquadFilter:node,createBufferSource:node,createStereoPanner:node,
+    createBuffer:()=>({getChannelData:()=>new Float32Array(32000)}),resume(){}};
+  window.AudioContext=function(){return ctx};
+  const audio={...liveAudio,
+    key(...args){notes.push(args[0]);assert.equal(args[4],this.yard);liveAudio.key.apply(this,args)},
+    puff(...args){hits.push(args[0]);liveAudio.puff.apply(this,args)}};
+  audio.start();
+  assert(audio.shower.to===audio.master && audio.yard.to===audio.master);
+  Object.assign(p,{x:40,z:29.3});
+  const play=n=>{ctx.currentTime=elapsed=n*.36+.01;audio.update()};
+  play(24);
+  assert(audio.shower.gain.value>0 && audio.yard.gain.value>0);
+  assert(hits.includes(445) && hits.includes(3400));
+  const pending=notes.slice();play(24);assert.deepEqual(notes,pending,"one event per beat");
+  const reply=branch=>{
+    saveData.whistle={step:"wait",branch};
+    play(23);notes.length=0;play(24);return notes.slice();
+  };
+  const fire=reply("fire"),press=reply("press");
+  assert.notDeepEqual(fire,press);assert.notDeepEqual(press,pending);
+  muted=true;notes.length=hits.length=0;play(25);play(30);
+  assert.equal(audio.master.gain.value,0);
+  assert(!notes.length && !hits.length && !audio.yard.gain.value && !audio.shower.gain.value);
+  muted=false;play(36);assert(notes.length && audio.master.gain.value===1);
+  mode="map";play(37);assert(!audio.shower.gain.value && !audio.yard.gain.value);
+  mode="play";Object.assign(p,{x:0,z:0});play(38);
+  assert(audio.shower.gain.value && !audio.yard.gain.value);
+});
+
+check("Map routes and live clue changes",function(){
+  typefaces.ready.then(()=>{
+    saveData={ch:4};restart();
+    Object.assign(p,{x:0,z:0});
+    const map=document.body.children.find(o=>o.id==="atlas"),side=map.children[1];
+    const hot=code=>keyListeners.forEach(fn=>fn({code,stopImmediatePropagation(){},preventDefault(){}}));
+    const status=()=>side.children.find(b=>String(b.textContent).startsWith("Clear route"))?.textContent;
+    const chooseRoute=name=>{
+      const button=side.children.find(o=>o.className==="mapRoute" && o.children.includes("↗ "+name));
+      assert(button,name);button.onclick();
+      assert(!atlas.open && mode==="play");
+    };
+    const start=elapsed;
+    atlas.show();
+    assert(!status());
+    chooseRoute("Kiln Yard");
+    atlas.ui();atlas.show();
+    assert.match(status(),/Kiln Yard · [0-9]+ m/);
+    hot("KeyX");assert(!atlas.open);
+    atlas.show();assert(!status());
+    hot("KeyR");atlas.ui();atlas.show();
+    assert.match(status(),/Blue cord/);
+    atlas.close();
+    const o=whistle.target();
+    Object.assign(p,{x:o.x,z:o.z});
+    atlas.show();assert.match(status(),/Inspect/);hot("KeyJ");
+    const take=map.children[3].children.find(el=>el.textContent?.endsWith?.("Take the key"));
+    assert(take);take.onclick();
+    const mark=map.children[3].children.find(el=>el.textContent?.endsWith?.("Mark route"));
+    assert(mark);mark.onclick();atlas.ui();atlas.show();
+    assert.match(status(),/Signal box/);
+    atlas.close();
+    saveData.whistle={step:"fire",branch:"fire"};atlas.show();
+    assert.match(status(),/Furnace/);
+    hot("KeyH");atlas.show();assert.match(status(),/Home/);
+    assert.equal(elapsed,start);
+    atlas.close();restart();atlas.show();assert(!status(),"fresh hunt");
+    atlas.close();
+  });
+});
+
+check("Routes respect gates and clearances",function(){
+  saveData={ch:4};restart();
+  for(const memories of [0,6,0]){
+    saveData.memories=memories;eastQuay.sync();
+    const places=[home,storefronts.pets.door,{x:54.4,z:-21},{x:23,z:36.8},{x:41,z:36.8},
+      {x:12.2,z:-21.2},{x:.5,z:33},whistle.target()];
+    for(const [x,z] of NIGHT.starts){
+      if(x>=59 && !memories)continue;
+      for(const goal of places)for(const fn of [route,pavement]){
+        let from={x,z};
+        const path=fn(from,goal);
+        assert(path.length,fn.name+" from "+x+","+z+" to "+goal.x+","+goal.z);
+        for(const n of path){
+          assert(clear(from,n,.32),"blocked segment");
+          if(!memories)assert(n.x<59);
+          from=n;
+        }
+        assert.equal(from,goal);
+      }
+    }
+    assert.equal(!!route(home,{x:100,z:-10}).length,!!memories);
+  }
+});
+
+check("Walk stick, camera and adaptive detail",function(){
+  saveData={ch:4};restart();
+  Object.assign(p,{x:0,z:10,dir:0,yaw:0});
+  const pad=$("stick"),camPad=$("look");
+  let reads=0;
+  pad.getBoundingClientRect=()=>{reads++;return {left:30,top:200,width:100,height:100}};
+  const ptr=(id,x,y)=>({pointerType:"touch",pointerId:id,clientX:x,clientY:y,preventDefault(){}});
+  pad.onpointerdown(ptr(2,80,208));
+  for(let j=0;j<30;j++)pad.onpointermove(ptr(2,80,202));
+  assert.equal(reads,1);
+  player(1/30);assert(running());
+  camPad.onpointerdown(ptr(3,480,205));camPad.onpointermove(ptr(3,520,200));
+  assert(p.yaw>.1 && stick.z===1);
+  camPad.onpointercancel(ptr(3));assert(!held.look && stick.z===1);
+  pad.onlostpointercapture(ptr(2));assert(!held.stick && !stick.z);
+  pause();$("walkStick").onclick();start();
+  assert.equal(localStorage.getItem("hushfall.walkStick.1"),"on");
+  pad.onpointerdown(ptr(4,80,204));
+  player(1/30);assert(Math.abs(p.speed-S.walk)<.01);
+  pad.onpointermove(ptr(4,80,239));player(1/30);assert(p.speed>0 && p.speed<S.walk);
+  innerWidth=667;pad.onpointermove(ptr(4,80,204));assert.equal(reads,3);
+  pad.onpointerup(ptr(4));keys.KeyW=keys.ShiftLeft=true;
+  player(1/30);assert(running(),"keyboard sprint remains available");
+  resetInput();
+  let now=1000;
+  const frames=(n,ms)=>{for(let j=0;j<n;j++)watchSpeed(now+=ms)};
+  frames(122,33);assert.equal(detail,.7);
+  frames(300,16);assert.equal(detail,.7);
+  frames(570,16);assert.equal(detail,.85);
+  frames(900,16);assert.equal(detail,1);
+  $("lightMode").onclick();frames(1000,16);assert.equal(detail,.7);
+  $("lightMode").onclick();assert.equal(detail,1);
+});
+
+check("Combined Safari touch release",function(){
+  let count=0;
+  const button={onclick(){},click(){count++},isConnected:true,closest:s=>s.startsWith("button")?button:null,
+    getClientRects:()=>[{}],matches:()=>false};
+  const pad={closest:selector=>selector.includes("#stick")?pad:null};
+  const finger=(identifier,target,x=100)=>({identifier,target,clientX:x,clientY:40});
+  const tap=finger(2,button),stickTouch=finger(1,pad);
+  function send(type,changedTouches,touches=[]){
+    let prevented=false;
+    const e={type,touches,changedTouches,cancelable:true,target:button,preventDefault(){prevented=true}};
+    for(const fn of touchListeners[type])fn(e);
+    return prevented;
+  }
+  for(let i=0;i<12;i++){
+    send("touchstart",[stickTouch,tap],[stickTouch,tap]);
+    send("touchmove",[stickTouch],[stickTouch,tap]);
+    assert(send("touchend",i%2?[tap,stickTouch]:[stickTouch,tap]));
+  }
+  assert.equal(count,12);
+  send("touchstart",[tap]);send("touchmove",[finger(2,button,135)]);send("touchend",[tap]);
+  send("touchstart",[tap]);send("touchcancel",[tap]);send("touchend",[tap]);
+  const both=[tap,finger(3,button)];send("touchstart",both,both);send("touchend",both);
+  assert.equal(count,12,"scroll, cancellation and conflicting taps ignored");
+});
+
+// Follow the actual minimap line with pointer input. This exercises the
+// renderer coordinates, camera-relative controls and collision independently
+// of the route planner. Keep encounters out of this navigation test.
+check("Walk the minimap with the touch stick",function(){
+  typefaces.ready.then(()=>{
+    saveData={ch:4,memories:6};restart();
+    const pad=$("stick"), mini=$("hud").children.find(e=>e.id==="minimap").children[0];
+    const ptr=(x,z)=>({pointerId:10,pointerType:"touch",clientX:80+40*x,clientY:220-40*z,preventDefault(){}});
+    pad.getBoundingClientRect=()=>({left:30,top:170,width:100,height:100});
+    let time=performance.now(),points=[],drawing=false;
+    Object.defineProperty(performance,"now",{value:()=>time,configurable:true});
+    mini.moveTo=(x,z)=>{drawing=x===92 && z===92};
+    mini.lineTo=(x,z)=>{if(drawing)points.push({x:p.x+(x-92)/5.4,z:p.z+(z-92)/5.4})};
+    mini.stroke=()=>{drawing=false};
+    for(const a of people)Object.assign(a,{x:0,z:-21,safe:99,dead:true});
+    Object.assign(p,{x:0,z:9,dir:0,yaw:0});
+    $("walkStick").onclick();
+    for(const place of [{x:23,z:36.55},{x:32,z:32.2},{x:40,z:29.3},{x:28.1,z:-17.6},
+        storefronts.pets.door,{x:100,z:-10},home]){
+      atlas.track(place);
+      pad.onpointerdown(ptr(0,0));
+      for(let j=0;j<2000 && dist(p,place)>1.25;j++){
+        if(j%3===0){
+          time+=100;points=[];atlas.ui();
+          assert(points.length,"missing minimap line");
+          const next=points.find(q=>dist(p,q)>.12)||place;
+          const dir=angle(p,next)-viewYaw();
+          pad.onpointermove(ptr(sin(dir),cos(dir)));
+        }
+        elapsed+=1/30;player(1/30);
+      }
+      pad.onpointerup(ptr(0,0));
+      assert(dist(p,place)<=1.25,"could not walk to "+place.x+","+place.z);
+    }
+  });
+});
+
+check("Return trail and saved delivery across hunts",function(){
+  typefaces.ready.then(()=>{
+    const map=document.body.children.find(o=>o.id==="atlas");
+    function status(){
+      atlas.show();assert(atlas.open);
+      const row=map.children[1].children.find(b=>String(b.textContent).startsWith("Clear route"));
+      atlas.close();return row?.textContent || "";
+    }
+    const readSave=()=>JSON.parse(localStorage.getItem(slot));
+    saveData={ch:4,cash:3};restart();
+    Object.assign(p,{x:23,z:36.55});
+    blood=S.goal-1;assert.equal(status(),"");
+    blood++;assert.match(status(),/Home · [0-9]+ m/);
+    atlas.track(null);assert.equal(status(),"");
+    restart();
+    atlas.track(whistle.target());
+    assert(readSave().whistle.follow);
+    blood=S.goal;assert.match(status(),/Blue cord/);
+    saveData=readSave();launch(4,true);
+    assert.match(status(),/Blue cord/);
+    atlas.track(null);assert(!readSave().whistle.follow);
+    saveData=readSave();launch(4,true);assert.equal(status(),"");
+    saveData.whistle={step:"done",when:"night0",branch:"fire"};
+    const visit=()=>{
+      const o=whistle.target();Object.assign(p,{x:o.x,z:o.z});atlas.show(true);
+      map.children[3].children[2].onclick();atlas.close();
+    };
+    atlas.track(whistle.target());
+    visit();assert.equal(readSave().whistle.step,"deliver");
+    const address=whistle.target().name;
+    saveData=readSave();launch(4,true);
+    assert(status().includes(address));visit();
+    assert.equal(readSave().cash,11);assert(!readSave().whistle.follow);
+    assert.equal(status(),"");
+    town().night++;assert.equal(status(),"");
+    const main=localStorage.getItem(slot);
+    chapterReplay=true;atlas.track(whistle.target());
+    assert.equal(localStorage.getItem(slot),main);
+  });
+});
+
+check("Map interruptions and held inputs",function(){
+  typefaces.ready.then(()=>{
+    saveData={ch:4};restart();
+    const action=$("action"),event={pointerType:"touch",pointerId:2,preventDefault(){}};
+    const a=people[0];
+    Object.assign(p,{x:0,z:32,dir:0,yaw:0});Object.assign(a,{x:0,z:31.38,dir:0,alert:0,fear:0,safe:-1});
+    strike({a,clean:true,seen:false});
+    action.onpointerdown(event);progress=.55;
+    assert(feeding);atlas.show();assert(!atlas.open && feeding);
+    action.onpointerup(event);assert(!victim && a.spared);
+    restart();
+    const h=refuge.homes.get(exits[1]);h.open=false;
+    Object.assign(p,h.door);assert(refuge.enter() && refuge.lock);
+    refuge.lock.position=refuge.lock.center;refuge.key("Space",true);
+    atlas.show();assert(!atlas.open && refuge.lock);tick(.03);assert(refuge.lock.progress>0);
+    refuge.cancel();
+    Object.assign(p,{x:23,z:36.55});
+    atlas.show(true);assert(atlas.open);onblur();
+    assert(!atlas.open && mode==="pause");
+    const saved=JSON.parse(localStorage.getItem(slot));
+    assert.equal(saved.huntStart.position.z,36.55);
+    start();assert(mode==="play" && !held.action && !feeding);
+    nextJob=0;launch(1);dismiss();room("town");dismiss();
+    atlas.show();assert(atlas.open);document.hidden=true;document.onvisibilitychange();
+    assert(!atlas.open && storyLocked() && $("speaker").textContent==="Paused");
+    document.hidden=false;$("choices").children[0].onclick();
+    assert(!storyLocked());atlas.show();assert(atlas.open);
+  });
+});
+
+check("Device audio and blood options without storage",function(){
+  restart();
+  const e={mesh:new T.Group()};evidence.push(e);
+  sound.master={gain:{value:1}};
+  const before=localStorage.getItem(slot);
+  localStorage.setItem=()=>{throw Error("Storage denied")};
+  for(const on of [true,false]){
+    $("audio").onclick();$("gore").onclick();
+    assert.equal(muted,on);assert.equal(reduced,on);
+    assert.equal(sound.master.gain.value,on?0:1);
+    assert.equal(e.mesh.scale.x,on?.3:1);
+    assert.equal(localStorage.getItem(slot),before);
+  }
 });

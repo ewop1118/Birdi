@@ -1,7 +1,9 @@
-// First-use silhouettes in world space. One buffer, shared across all twelve
+// First-use silhouettes in world space. One buffer, shared across all fourteen
 // abilities. A memory uses a close camera. A hunt always keeps its controls.
 const firstUse=(()=>{
   const cues={
+    Hush:[0x8ee5ea,510,81,"Seven seconds of silent steps. Stay out of sight."],
+    Lure:[0xffcd85,270,610,"Move away. One walker will check this spot."],
     Pulse:[0xff4666,96,41,"Hearts show through walls for 12 seconds."],
     Snake:[0x98ffa3,620,140,"Hold still in shade to coil."],
     Jaguar:[0xffc45b,119,38,"Face the street and drop from above."],
@@ -28,7 +30,7 @@ const firstUse=(()=>{
       seen[name]=true;keepTown();
     }
     const [c,a,b,words]=cues[name];
-    effect={name,memory,at:memory?roomTime:elapsed,dir:p.yaw||0};
+    effect={name,memory,x:p.x,z:p.z,at:memory?roomTime:elapsed,dir:p.yaw||0};
     light.material.color.setHex(c);
     sound.tone(a,b,.61,.1,0,"triangle");
     sound.tone(a*.5,b*.6,.84,.08,.14);
@@ -46,13 +48,24 @@ const firstUse=(()=>{
     const t=((memory?roomTime:elapsed)-at)/1.6;
     if(t<0||t>=1||memory!==!!(story?.room==="echo")){light.visible=false;return}
     light.visible=true;
-    light.position.set(p.x,p.jump||0,p.z);light.rotation.y=-dir;
+    const origin=name==="Lure"?effect:p;
+    light.position.set(origin.x,origin.jump||0,origin.z);light.rotation.y=-dir;
     light.material.opacity=Math.min(1,(1-t)*2.1);
     const turn=t*PI*2;
     for(let j=0;j<144;j++){
       const side=j%2?1:-1,f=j/144,q=f*PI*2,r=.27+t*2.1;
       let x,y,z,u,v,w;
       switch(name){
+        case "Hush":{
+          const a=q*3+turn,b=(1-t)*(.35+.17*Math.floor(f*3));
+          x=b*cos(a);z=b*sin(a);y=.09+.5*(1-t)*f;
+          u=x-.052*sin(a);v=y;w=z+.052*cos(a);break;
+        }
+        case "Lure":{
+          const a=q*3,b=.25+t*(.4+.32*Math.floor(f*3));
+          x=b*cos(a);z=b*sin(a);y=.1+.17*Math.floor(f*3);
+          u=x-.09*sin(a);v=y;w=z+.09*cos(a);break;
+        }
         case "Pulse":{
           const a=f*6.283*3,b=r*(1+Math.floor(3*f)*.45);
           x=b*cos(a);y=.16+.38*Math.floor(f*3);z=b*sin(a);u=x-.12*sin(a);v=y;w=z+.12*cos(a);break;

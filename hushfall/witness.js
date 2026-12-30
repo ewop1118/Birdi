@@ -429,7 +429,7 @@ const witness = (() => {
           pose(k) { if (k < 0.4) { agnes.model.root.rotation.y = PI / 2 - 0.15; agnes.model.spine.rotation.z = 0.14 * sin(roomTime * 5); } else wound(agnes)((k - 0.4) / 0.6); },
           cues: [[0.4, "She isn’t walking. The wall’s just further along than it was."], [3.7, "Then she stops, and I lose her. She’s right there and I lose her."], [5.9, thud]],
           cam: (k) => (k < 0.4 ? [2.2, 1.5, -10.6 + k * 2, 5.8, 1.3, -11.2 + 4 * k] : [1.6, 1.7, -8.6, 5.2, 1.05, -7.9]) },
-        { learn: ["Snake"], text: "She didn’t hide. She stopped. Everything that moves in a person, she put down, one thing after another, and what was left over was a spring.", how: "In a hunt, tap Upright (Q) to go low and silent. Keep still in shadow until you’re Coiled, then strike from up to 4 metres.", leave() { thief.model.root.visible = false; } },
+        { learn: ["Snake"], text: "She didn’t hide. She stopped. Everything that moves in a person, she put down, one thing after another, and what was left over was a spring.", how: "In a hunt, tap Upright (Q) to go low and silent. Keep still in shadow until you’re Coiled, then strike from up to 4 metres. Equip Hush and Lure in Quick powers to silence your steps or draw a walker away.", leave() { thief.model.root.visible = false; } },
         { mine: "Strike", hint: "He had a friend. And these aren’t Tom’s hands", secs: 4.6, enter() { put(agnes, -5.7, -13, 0); put(second, -4.6, -9.4, 0); show_(tom, agnes, second); be(agnes); },
           run(k) { if (!running) { p.x = -5.7; p.z = -13; p.dir = angle(p, second); p.low = 0; second.look = 0.5 * sin(roomTime); } else strike(p, second, [-5.7, -13], [-4.8, -10.1])(k); },
           pose(k) { if (running) wound(p)(k); },

@@ -186,7 +186,7 @@ function launch(n, resume = false) {
   // Starting a later chapter over keeps the life that led up to it.
   const kept = {};
   if (n > 1 && !resume)
-    for (const k of ["notes", "close", "heard", "trust", "visits", "found", "told", "praised", "spent", "earned", "choreBook"]) if (saveData[k]) kept[k] = saveData[k];
+    for (const k of ["notes", "close", "heard", "trust", "visits", "found", "told", "praised", "spent", "earned", "choreBook", "whistle"]) if (saveData[k]) kept[k] = saveData[k];
   story = resume
     ? saveData
     : {

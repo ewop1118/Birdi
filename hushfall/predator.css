@@ -127,3 +127,4 @@
 @media (max-width:740px) {
   #predatorControls #climb {min-width:78px;height:50px;font-size:13px}
 }
+#powers button.inUse.unavailable {opacity:1;filter:none;color:#9fe9e3;border-color:#70cabb}

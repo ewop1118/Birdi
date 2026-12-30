@@ -28,6 +28,18 @@ function applyLook() {
     if (wearingHuman) p.model = human;
   }
 }
+// The preview is a separate rig. Trying a stride never moves the player
+// or alters the saved look. Keep shop fitting and face close-ups still.
+const motionLabels = ["Walk", "Run", "Stalk", "Stop"];
+const previewSpeeds = [0, 1.45, S.run, S.creep * .82];
+function previewMotion(index) {
+  creator.motion = index;
+  const button = $("tryMotion");
+  button.hidden = !!trying || lookTabs[creator.tab][2] !== "body";
+  button.textContent = motionLabels[index];
+  button.setAttribute("aria-label", index === 3 ? "Stop preview" : "Preview " + motionLabels[index]);
+}
+$("tryMotion").onclick = () => previewMotion((creator.motion + 1) % motionLabels.length);
 function dressFigure() {
   if (creator.figure) removeActor(creator.figure);
   creator.figure = {
@@ -60,6 +72,7 @@ function openCreator(next) {
   street.uniforms.focus.value.set(0, 0, 0, 0);
   creator.bitten = false;
   creator.turn = 0.35;
+  previewMotion(0);
   creator.zoom = lookTabs[creator.tab][2] === "face" ? 1 : 0;
   dressFigure();
   document.body.classList.add("hunting");
@@ -112,14 +125,22 @@ function creatorFrame(dt) {
   creator.drop = (creator.drop || 0) + (drop - (creator.drop || 0)) * Math.min(1, dt * 7);
   creator.zoom += (want - creator.zoom) * Math.min(1, dt * 7);
   f.dir = PI + creator.turn;
-  pose(f, 0);
+  const motion = creator.motion;
+  f.speed = previewSpeeds[motion];
+  f.previewLow = motion === 3 ? 1 : motion && creator.bitten ? .36 : 0;
+  pose(f, Math.min(dt, .06));
   // Keep the figure in the left part of the screen, beside the options.
   const z = creator.zoom,
     tall = f.model.body.scale.y,
     low = creator.drop,
-    aim = (1.0 * (1 - z) + 1.71 * z) * tall * (1 - low) + 0.42 * low,
-    far = (6.9 * (1 - z) + 2.75 * z) * (1 - low) + 3.4 * low,
-    side = Math.tan((9.25 * PI) / 180) * far * cam.aspect * 0.55;
+    // A side-on stride is wider than a standing figure on 4:3 tablets.
+    // A stalking figure also reaches forward and sits lower in the frame.
+    stalking = motion === 3,
+    wide = motion && cam.aspect > 2,
+    distance = motion ? Math.max(wide ? 8.5 : 7.65, (stalking ? 15.4 : 13.5) * Math.max(1, f.model.body.scale.x) / cam.aspect) : 6.9,
+    aim = ((stalking ? .68 : 1) * (1 - z) + 1.71 * z) * tall * (1 - low) + .42 * low,
+    far = (distance * (1 - z) + 2.75 * z) * (1 - low) + 3.4 * low,
+    side = Math.tan((9.25 * PI) / 180) * far * cam.aspect * (wide ? .53 : motion ? .56 : .55) + (stalking ? .16 * sin(f.dir) : 0);
   cam.fov = 18.5;
   cam.position.set(side, aim + 0.1 * (1 - z), f.z + far);
   cam.lookAt(side, aim, f.z);
@@ -138,6 +159,7 @@ function drawLooks() {
       b.setAttribute("aria-pressed", i === creator.tab);
       b.onclick = () => {
         creator.tab = i;
+        previewMotion(0);
         drawLooks();
         $("lookList").scrollTop = 0;
       };

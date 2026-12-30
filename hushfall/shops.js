@@ -688,7 +688,7 @@ function dummy(o, x, z, dir) {
     if (m.userData.part && ["skull"].includes(m.userData.part)) m.material.color.setHex(0xcdb99a);
     else if (m.userData.part) a.model.head.remove(m);
   }
-  for (const [, hand] of a.model.arms) for (const m of hand.children) if (m.userData.part === "ball" || m.userData.part === "limb") m.material.color.setHex(0xcdb99a);
+  for (const [, hand] of a.model.arms) for (const m of hand.children) if (m.userData.part === "palm" || m.userData.part === "limb") m.material.color.setHex(0xcdb99a);
   pose(a, 0);
   return a;
 }

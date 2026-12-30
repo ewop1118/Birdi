@@ -14,8 +14,7 @@ let p = {
   dragging = null,
   leap = null,
   victim = null,
-  target = null,
-  stepClock = 0;
+  target = null;
 function player(dt) {
   p.speed = 0;
   p.load = p.air = 0;
@@ -71,7 +70,7 @@ function player(dt) {
             : m > 0.88 &&
                 (keys.ShiftLeft ||
                   keys.ShiftRight ||
-                  hypot(stick.x, stick.z) > 0.88)
+                  (!walkStick() && hypot(stick.x, stick.z) > 0.88))
               ? S.run
               : S.walk;
       if (hasPerk(1) && !low) s *= 1.1;
@@ -84,11 +83,6 @@ function player(dt) {
       p.speed = hypot(p.x-ox,p.z-oz) / dt;
       p.dir += clamp(delta(dir, p.dir), -dt * 7.8, dt * 7.8);
       p.wet = !refuge.inside && !predator.high && puddles.some((v) => dist(p, v) < 1.42);
-      stepClock -= p.speed * dt;
-      if (stepClock < 0) {
-        stepClock = 1.45;
-        if (!predator.snake) sound.step(p.wet, p.low);
-      }
     } else p.dir += clamp(delta(p.yaw, p.dir), -dt * 5, dt * 5);
   }
   if (!predator.high && !victim && !leap) giveRoom(people);
@@ -98,7 +92,12 @@ function player(dt) {
   const car = p.cover?.kind==="trunk";
   if (car) p.sill = p.cover.x;
   p.slide = victim || leap || dragging ? 0 : clamp(p.slide+(car?1:-1)*dt*5);
+  const lastStep = Math.floor(p.model.phase / PI);
   pose(p, dt);
+  if (p.speed && Math.floor(p.model.phase / PI) !== lastStep && !predator.snake && !streetPowers.silent()) {
+    quayWeather.splash();
+    sound.step(p.wet, p.low, quayWeather.sheltered() ? .44 : .8);
+  }
   predator.animate(dt);
 }
 // People are solid. Step around them instead of standing inside them.

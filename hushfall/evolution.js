@@ -6,7 +6,7 @@ const evolution = (() => {
     ["Shadow",["Slip",45,"Dash ahead from shadow."],["Bats",80,"Break pursuit as a swarm for four seconds."],["Blackout",110,"Extinguish the nearest lamp for this night."]],
     ["Mind",["Pulse",40,"Trace hearts through walls for twelve seconds."],["Calm",65,"Soothe a frightened person nearby."],["Forget",100,"Erase a nearby witness’s memory."]]
   ];
-  const costs = {Wings:6,Slip:4,Bats:10,Blackout:5,Pulse:3,Calm:4,Forget:8};
+  const costs = {Wings:6,Slip:4,Bats:10,Blackout:5,Pulse:3,Calm:4,Forget:8,Hush:4,Lure:5};
   const bank = () => saveData.evolution ??= {blood:0,levels:[0,0,0]};
   const level = i => saveData.evolution?.levels[i] || 0;
   let until = 0, vision = 0, rig, signature, wings = [], out = [];
@@ -21,7 +21,7 @@ const evolution = (() => {
   }
   // The two ways of moving, and then the three paths in the order they're seen.
   const practice = {
-    Snake:[50,"Coils in half the time."], Jaguar:[50,"Lands without a sound."],
+    Hush:[45], Lure:[60], Snake:[50,"Coils in half the time."], Jaguar:[50,"Lands without a sound."],
     Claws:[40,"Start with another half grip."], Bound:[65,"Costs 2 hunger instead of 4."],
     "Wall climb":[90,"Move quietly on walls."], Endurance:[55,"60% longer climbs."], "Quiet hands":[65,"Silence climbing steps."], Wings:[135], Slip:[45], Bats:[80], Blackout:[110], Pulse:[40], Calm:[65], Forget:[100]
   };
@@ -30,6 +30,8 @@ const evolution = (() => {
     return null;
   };
   function knows(name) {
+    if(name==="Hush")return knows("Snake");
+    if(name==="Lure")return knows("Snake") && knows("Pulse");
     const at = place(name);
     if (at) return level(at[0])>=at[1];
     return cathedral.active || !!saveData.ending || !!saveData.evolution?.seen?.[name];
@@ -71,8 +73,8 @@ const evolution = (() => {
     panel("Climbing · "+b.blood+" blood",lines.join("\n"),[...opts,["Back",screen]],true);
   }
   function branch(i) {
-    const b = bank(), names = i<0 ? ["Snake","Jaguar"] : paths[i].slice(1).map(a=>a[0]);
-    const words = {Snake:"Silent along walls. Coils in shadow.",Jaguar:"Up crates and brass ladders. Drops on people."};
+    const b = bank(), names = i<0 ? ["Snake","Jaguar","Hush","Lure"] : paths[i].slice(1).map(a=>a[0]);
+    const words = {Hush:"Silent footsteps for 7 seconds. You can still be seen.",Lure:"Draw one walker to your casting spot, then move away.",Snake:"Silent along walls. Coils in shadow.",Jaguar:"Up crates and brass ladders. Drops on people."};
     const buttons = [], lines = names.map(name=>{
       if (!knows(name)) return "Unseen · nobody’s shown me this yet";
       const [price,gain] = practice[name], did = practised(name);
@@ -155,6 +157,7 @@ const evolution = (() => {
     }
   }
   function reset() {
+    streetPowers.reset();
     until=vision=0;
     swarm.visible=false;
     for (const o of out) {
@@ -167,6 +170,7 @@ const evolution = (() => {
     signature=-1;
   }
   function update() {
+    streetPowers.update();
     dress();
     spread(wings,predator.flying,elapsed*6);
     swarm.visible=elapsed<until;
@@ -243,6 +247,7 @@ const evolution = (() => {
     if(hunger+cost(name)>=100) return notify("Too hungry");
     let ok=true;
     switch(name) {
+      case "Hush":case "Lure": ok=streetPowers.cast(name);break;
       case "Wings": ok=predator.glide();break;
       case "Pulse": vision=elapsed+12;break;
       case "Blackout": ok=cathedral.active ? cathedral.counter(name) : blackout();break;
@@ -273,7 +278,8 @@ const evolution = (() => {
   const buttons = [1,2,3].map(i=>document.getElementById("quick"+i));
   function slots() {
     const b=bank();
-    if(!b.quick) b.quick=names.filter(knows).slice(0,3);
+    // Keep the original slot order on saves from before the two variations.
+    if(!b.quick) b.quick=names.filter(n=>n!=="Hush" && n!=="Lure" && knows(n)).slice(0,3);
     return b.quick;
   }
   function equipped() {
@@ -298,7 +304,9 @@ const evolution = (() => {
         ["Back",()=>configure(back)]
       ],true);
     }
-    panel("Quick powers","Choose a button. Each use raises hunger.",[
+    panel("Quick powers",knows("Hush")
+      ? "Hush silences steps for 7s. "+(knows("Lure")?"Lure calls one walker to this spot. Move away.":"")+" Each use raises hunger."
+      : "Choose a button. Each use raises hunger.",[
       ...buttons.map((_,i)=>[(i+1)+" · "+(q[i]||"Empty"),()=>chooseSlot(i)]),
       ["Back",back]
     ],true);
@@ -307,8 +315,9 @@ const evolution = (() => {
     if(!predator.free())return "Busy";
     if(hunger+cost(n)>=100)return "Too hungry";
     if(n==="Wings")return predator.glide(true)?"":"Face another roof from above";
-    if(n==="Pulse")return "";
+    if(n==="Pulse")return elapsed<vision?"Pulse already active":"";
     if(predator.high)return "Descend first";
+    if(n==="Hush" || n==="Lure")return streetPowers.reason(n);
     if(n==="Slip"){
       if(cathedral.active?!cathedral.shadow():p.lit>=lightField.exposed)return "Find shadow first";
       if(blocked(p.x+sin(p.yaw)*.18,p.z-cos(p.yaw)*.18))return "Path blocked";
@@ -331,13 +340,17 @@ const evolution = (() => {
     use(n);
   }
   function drawQuick() {
+    streetPowers.clearAim();
     const q=equipped();
     hide($("powers"),!q.some(Boolean));
     buttons.forEach((el,i)=>{
       const n=q[i];
       hide(el,!n);
       if(!n)return;
-      show(el,"text",n+"\n+"+cost(n));
+      const seconds=n==="Pulse"?Math.max(0,Math.ceil(vision-elapsed)):
+        n==="Bats"?Math.max(0,Math.ceil(until-elapsed)):streetPowers.remaining(n);
+      show(el,"text",n+"\n"+(seconds?seconds+"s":"+"+cost(n)));
+      el.classList.toggle("inUse",n!=="Lure" && !!seconds);
       el.classList.toggle("unavailable",!!reason(n));
     });
   }

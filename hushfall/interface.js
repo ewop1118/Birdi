@@ -14,7 +14,7 @@
     for (const t of e.changedTouches) {
       const target = t.target.closest("button, [role=button]") || t.target;
       if (!target.onclick || target.disabled) continue;
-      const panel = target.closest("#panel, #lookList, #lookTabs, article, #offlinePanel, .legend");
+      const panel = target.closest("#panel, #whistleCard, #lookList, #lookTabs, article, #offlinePanel, .legend");
       taps.set(t.identifier, {
         target, x: t.clientX, y: t.clientY, panel,
         top: panel?.scrollTop, left: panel?.scrollLeft
@@ -44,12 +44,20 @@
   window.addEventListener("touchend", e => {
     const now = performance.now(), rapid = now-lastEnd <= 350;
     lastEnd = now;
-    const end = e.changedTouches[0];
-    const tap = e.changedTouches.length === 1 && taps.get(end.identifier);
-    for (const t of e.changedTouches) taps.delete(t.identifier);
+    // Safari can report a stick release and a quick-power tap together.
+    // Accept exactly one click target, never two competing menu choices.
+    let end, tap, candidates = 0;
+    for (const t of e.changedTouches) {
+      const item = taps.get(t.identifier);
+      taps.delete(t.identifier);
+      if (!item) continue;
+      end = t;
+      tap = item;
+      candidates++;
+    }
     if (!e.cancelable || e.defaultPrevented) return;
     if (tap || rapid) e.preventDefault();
-    if (tap && !moved(end, tap) && tap.target.isConnected && tap.target.getClientRects().length)
+    if (candidates === 1 && !moved(end, tap) && tap.target.isConnected && tap.target.getClientRects().length)
       tap.target.click();
     else if (rapid && e.target.matches("input,textarea,select")) e.target.focus();
   }, active);
