@@ -250,6 +250,7 @@ function furnishCity() {
     tower(-22 - random() * 3, z, 8.5, 8.5, 26 + random() * 26, [[1, 0]], n++);
     tower(115 + random() * 3, z, 8.5, 8.5, 26 + random() * 26, [[-1, 0]], n++);
   }
+  southWorks();
   // Tunnels, crossings and traffic lights.
   for (const x of [0, 22, 48]) archway(x, -24.9, -1);
   for (const x of [22, 48]) archway(x, 24.9, 1);
@@ -411,4 +412,65 @@ function plantCover() {
           i%2 ? 0x253e35 : 0x31483c,.12*i);
     }
   }
+}
+
+// Three entrances off the southern pavement. Keep the two traffic portals solid
+// all the way past the end of the bus route. All scenery uses the street batch.
+function southWorks() {
+  const brick = 0x513839, iron = 0x17232b;
+  box(23.25, 0, 32, 17.5, .024, 14, 0x3b4140);
+  box(40.75, 0, 32, 17.5, .024, 14, 0x4a3a39);
+  for (const x of [14, 50]) {
+    wall(x, 37, 1, 4, 12);
+    box(x, 6, 37, 1, 12, 4, iron);
+  }
+  for (const [x, width, depth, h] of [[22, 6, 8, 8], [32, 6, 6, 10], [47, 5, 10, 9]]) {
+    const z = 25 + depth / 2;
+    wall(x, z, width, depth, h);
+    walls.at(-1).rooftop = true;
+    box(x, h / 2, z, width, h, depth, x === 47 ? brick : 0x27343c);
+    for (const y of [.25, 4.8, h])
+      box(x, y, z, width + .26, .23, depth + .26, iron);
+    for (const side of [-1, 1]) {
+      for (const dz of [-2, 0, 2]) {
+        const face = x + side * (width / 2 + .04);
+        pane(face, 6.1, z + dz, 1.3, 1.8, [side, 0], dz ? 0x101923 : 0xde955e);
+        box(face, 6.1, z + dz, .12, 1.8, .08, iron);
+      }
+    }
+  }
+  // Two shift doors join the existing pedestrian journeys.
+  for (const [x, z, s] of [[19, 30, -1], [44.5, 28, -1]]) {
+    cityDoor({x, z, s, paint: x === 19 ? 0x22504b : 0x66332e, glass: 0xf2af68});
+    exits.push({x:x + s * .64, z});
+  }
+  for (const [x, z] of [[25.3, 26], [34.7, 31.4], [44.2, 34]]) {
+    lamps.push(new T.Vector2(x, z));
+    box(x, 4.6, z, .42, .7, .42, 0xffdc93);
+    for (const y of [4.22, 5]) box(x, y, z, .56, .12, .56, iron);
+  }
+  // Tarred rope runs between timber frames. Leave the walkway underneath clear.
+  for (const x of [16, 28]) {
+    wall(x, 35, .38, .38, 4.2);
+    box(x, 2.1, 35, .38, 4.2, .38, 0x513729);
+    box(x, 4, 35, .4, .23, 2.9, 0x744c32);
+  }
+  for (const z of [34, 34.5, 35, 35.5, 36])
+    box(22, 3.91, z, 12, .065, .065, 0xb49469);
+  for (const x of [23, 25]) {
+    wall(x, 35, 1.44, 1.44, 1.45);
+    octagon(x, .72, 35, .58, 1.28, 0x87674a);
+    for (const y of [.09, 1.36]) octagon(x, y, 35, .72, .18, 0x53362b);
+    for (let i=1; i<=4; i++) octagon(x, .15+i*.23, 35, .6, .05, 0xb18a5f);
+  }
+  // A bottle kiln with a coal hatch. Its mouth casts light onto the north path.
+  wall(40, 32, 3.2, 3.2, 9);
+  octagon(40, 1.5, 32, 1.6, 3, brick);
+  for (let i=0; i<6; i++) octagon(40, 3.21+i*.42, 32, 1.55-i*.18, .42, i%2 ? 0x653f37 : brick);
+  octagon(40, 7.26, 32, .58, 3.5, brick);
+  for (const y of [6, 8.95]) octagon(40, y, 32, .69, .2, iron);
+  box(40, .74, 30.36, 1.28, 1.48, .12, iron);
+  box(40, .69, 30.28, 1.04, .81, .07, 0xff8739);
+  for (let i=-2; i<=2; i++) box(40+i*.19, .7, 30.22, .07, .93, .08, iron);
+  shopLights.push({x:40, z:30.16, normal:[0,-1], half:.52, reach:5, power:.82, color:0xff7838});
 }

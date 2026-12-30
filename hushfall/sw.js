@@ -1,7 +1,7 @@
 // Local, immutable release. The offline test checks the inventory against disk.
-const release="123-17bf8096cb81", prefix="hushfall-quay-", cacheName=prefix+release;
+const release="125-0d22cdc9b680", prefix="hushfall-quay-", cacheName=prefix+release;
 const assets={
-  "index.html": "HmNbN7tw8B3XzmyRmeDJ+51IaboZ4AsZoq+6P8yoH8g=",
+  "index.html": "dmFu0wt9YuEeWUca9xPsjOyc/9YVvZFHb3y0SIK8dPg=",
   "manifest.webmanifest": "tvpxwD14yVE0lqg1ig6MI034pOIk2X+wrMZaPPh+Pmg=",
   "hushfall-180.png": "VTHCdhDpw/NalZwpi4YV3xmzek43CrLEcP4GiSy7dow=",
   "hushfall-192.png": "0u59dd3C+7cujcdkPqKKFgRsO6ITDlnLwOI5nfhbllY=",
@@ -15,13 +15,13 @@ const assets={
   "three.min.js": "FwxnifQyF8lrMXD0tC+v4TXef3zUhJekIY+XV+4dSfo=",
   "settings.js": "FF4m1HJbRWo7XMzyD2kIyY7rCShNx1ZCc6TDp+k1qEM=",
   "look.js": "fJzJNnvM/lz9BFR/ics6kPY6wutINvIhx6RGaREY760=",
-  "city.js": "CGw0fl1BiwevDfu+aPG1IZwPWQlj3wUUWP+m7xXzP/w=",
+  "city.js": "WYP8GnNAGJszdNuR6Xt15dUSeyyK7lHaYhpblMhDQ8U=",
   "east-quay.js": "fCQznbQ5mrl/X1qCV2oPxGuck8DE7lnI88sPL+8XpIU=",
-  "world.js": "cDXP7C3OI217O7Kogwx4UkAnTIaR9hsFnqvoacrGlZY=",
+  "world.js": "soaLm/B4K5Gb22s0hjfJuO36RI7H2PjhWPaYVTtvfW4=",
   "audio.js": "4n1hsV+thczifFY4hA4bdhCH6E/uk6mSNjjPnUKDB4Y=",
   "light.js": "9BjYWM7PuCoW4eNokA3l+YAedQ6Dj5cD6RXTVdlgqAc=",
   "senses.js": "cH7LD6R517s1zyXK7YZSAaEtMhi1M58wbM2Ijyou71Q=",
-  "people.js": "5wCOo5fBngyOOWbjUcvm6AN4t2Myzy/WjWZ+QvGCZ4U=",
+  "people.js": "m6Vwv6QL1ybGLnkJqxVZJFnOou+DXT3JwCbO8NOg37Q=",
   "player.js": "ChvT77Lg6sSW9V2FUHeYAQbd9g+53CL+iHSBiQurTN0=",
   "suspicion.js": "MckXGzLOzKEWocmimX7JP5BqPtlBlHK95Be2CGJtWjE=",
   "hunger.js": "n+CMw8DWATSOgVNWL8h2mEen+evRhbSOjKToHmth4rg=",
@@ -65,7 +65,7 @@ const assets={
   "cathedral.js": "2p628CRL/54XnzemjRhqmIhxCu3W6LFurqhnyCwZSQM=",
   "empire.js": "sa83O4zVTDjvRN9msSqBwARx1OwtQNrHzG/QE4pWLKQ=",
   "after-hours.js": "LmnskUoAT1vB3/HQ1do1DIFA62i/09xFm5FktMqNF8w=",
-  "map.js": "iisUHORNAdP37CVldKv9fzXeZrOM7NzG+7xnF0KoNzs=",
+  "map.js": "sq97aA7igE4S80wMQsHHwO3yQ7Wsc1gTOsuGQAYnil4=",
   "journeys.js": "116Ajz+d54rByJFth2P8GHf7LiiYu8tT6HD9faIrc20=",
   "refuge.js": "btceQ1biwbcErvq9dvElkVRUNI1G3Zt+yhpJgjpidFA=",
   "takedowns.js": "qt+VtTJ8+Nxqjq1RLhFZs25Aaht7kcXvBcFYX8Umqjs=",

@@ -382,7 +382,7 @@ check("hide",function(){
    }
    if(!ok)throw Error("unreachable "+c.kind+" "+c.x+" "+c.z);
   }
-  assert.equal(count,52);assert.equal(count,hides.length);
+  assert.equal(count,54);assert.equal(count,hides.length);
 });
 
 check("win",function(){
@@ -1764,4 +1764,45 @@ check("Change checkpoints",function(){
    assert.equal(story.ch,3.5);assert(firstHunger.beast);assert.equal(story.firstInstinct,resist?"resist":"follow");
    saveData=JSON.parse(localStorage.getItem(slot));launch(3.5,true);assert(firstHunger.beast);
  }
+});
+
+check("South works",function(){
+  for (const memories of [0,6]) {
+    saveData={ch:4,memories};restart();
+    const yard=nodes.filter(n=>n.z>25 && n.x>14 && n.x<50);
+    const linked=new Set([nodes.find(n=>n.x===22 && n.z===22)]);
+    for (const n of linked) for(const v of n.links) linked.add(v);
+    assert(yard.length>60 && yard.every(n=>linked.has(n)),"isolated south path");
+    for(const x of [16,27,42]) assert(clear({x,z:24},{x,z:28},.38),"entry "+x);
+    for(const x of [22,48]) assert(blocked(x,29),"traffic tunnel");
+    for(let x=14;x<=50;x+=.25)assert(blocked(x,39.1),"south edge");
+    for(let z=25;z<39;z+=.25)for(const x of [14.4,49.6])assert(blocked(x,z),"side edge");
+    assert(!clear({x:38,z:32},{x:42,z:32},.01,1.7),"kiln cover");
+    const doors=exits.filter(o=>o.z>25);
+    assert.equal(doors.length,2);
+    for(const target of [...doors,{x:17,z:37},{x:32,z:36},{x:42,z:36}]){
+      assert(!blocked(target.x,target.z));
+      for(const path of [route(home,target),pavement(home,target)]){
+        assert(path.length && path.at(-1)===target);
+        let prev=home;
+        for(const step of path){assert(clear(prev,step,.32));prev=step}
+      }
+    }
+    const walker={x:16,z:24};
+    for(const dest of [{x:18,z:37},{x:42,z:37},{x:42,z:24}]){
+      for(let i=0;i<800&&!walk(walker,dest,2,1/30,true);i++);
+      assert(dist(walker,dest)<.05,"walking through south works");
+    }
+    Object.assign(p,{x:38,z:36});camera();ui();renderNight();
+    pause(); saveData=JSON.parse(localStorage.getItem(slot)); launch(4,true);
+    assert.deepEqual([p.x,p.z],[38,36],"reload in Kiln Yard");
+  }
+  typefaces.ready.then(()=>{
+    const panel=document.body.children.find(o=>o.id==="atlas");
+    for(const [x,z,name] of [[18,37,"Ropewalk"],[38,36,"Kiln Yard"],[0,32,"Cathedral lane"]]){
+      Object.assign(p,{x,z}); atlas.show();
+      assert(atlas.open && panel.children[1].children[1].textContent.includes(name),name);
+      atlas.close();assert.equal(mode,"play");
+    }
+  });
 });

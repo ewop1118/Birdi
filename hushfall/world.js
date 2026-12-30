@@ -174,7 +174,9 @@ for (let x of [-11, 59])
 for (let z of [-30, 30])
   for (let x = -10; x <= 60; x += 7) {
     if (z > 0 && (x === -3 || x === 4)) continue;
-    building(x, z, 7, 10, 7 + random() * 4);
+    // Move the south facades back without changing the seeded windows elsewhere.
+    const yard = z > 0 && x >= 18 && x <= 46;
+    building(x, yard ? 44 : z, 7, 10, 7 + random() * 4);
   }
 // The Shambles: a knot of narrow alleys between the second and third streets.
 // Side passages are staggered, so nobody can see straight through.
@@ -374,6 +376,7 @@ for (let [x, z] of [
   [43, 12],
   [35, 23.4],
   [64, 2],[75, -7],[90, 8],[100, 6],
+  [19.5, 34.7], [36.8, 32.5],
 ]) {
   wall(x, z, 1.8, 1.8, 1.7);
   addHide("crate", x, z);

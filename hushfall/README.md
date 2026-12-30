@@ -8,6 +8,10 @@ Open the hosted page in landscape Safari with WebGL enabled. For a full-screen l
 
 The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
 
+## Build 125 · The south works
+
+Follow Market Street south and slip past either side of the road tunnel to find the Ropewalk. Cross behind the rope drums to Kiln Yard, then come out beside the Third Street tunnel. The works are open from the beginning. The map names both yards. The kiln blocks the view across the yard, but anyone crossing in front of its fire is easy to see. During a hunt, look for two new crates and watch the shift doors for people heading home.
+
 ## Build 123 · Offline play
 
 1. After deployment, open the game in Safari while online. To bring an existing campaign over, tap **Offline & saves → Export save** and save the JSON in Files.

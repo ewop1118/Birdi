@@ -5,7 +5,7 @@ function addNode(x, z) {
 }
 for (let x = -6; x <= 104; x += 2)
   for (let z = -24; z <= 40; z += 2)
-    if (z <= 24 || x === 0 || x === 2) addNode(x, z);
+    if (z <= 24 || x === 0 || x === 2 || (x >= 16 && x <= 48 && z <= 38)) addNode(x, z);
 // The alleys are narrower than the grid, so give them their own centre lines.
 for (let z = -23; z <= 23; z += 1.5) {
   addNode(35, z);
@@ -58,7 +58,7 @@ function route(a, b) {
   return [];
 }
 // People with somewhere to be keep to the pavement and cross when they must.
-const roadway = (x, z) => Math.abs(x-77)<2 || (Math.abs(x) < 3.5 && z < 25) || Math.abs(x - 22) < 3.4 || Math.abs(x - 48) < 3.4 || (Math.abs(z) < 2.6 && x > -4 && x < 25);
+const roadway = (x, z) => z < 25 && (Math.abs(x-77)<2 || Math.abs(x) < 3.5 || Math.abs(x - 22) < 3.4 || Math.abs(x - 48) < 3.4 || (Math.abs(z) < 2.6 && x > -4 && x < 25));
 function pavement(a, b) {
   const near = nodes.filter((n) => dist(a, n) < 5 && clear(a, n, 0.32));
   if (dist(a, b) < 5 && clear(a, b, 0.32)) return [b];

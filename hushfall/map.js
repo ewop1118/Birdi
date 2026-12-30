@@ -3,7 +3,12 @@
 const atlas = (() => {
   const X0 = -8.5, Z0 = -26, W = 116, H = 67, K = 9;
   const streets = [["Harbour",65,1,1],["Net Row",77,1,1],["Night Market",89,1,1],["Canal",100,1,1],["Friday Street", 0, 8.2, 1], ["Market Street", 22, -9, 1], ["Third Street", 48, -3, 1], ["Quay Road", 11.2, 0, 0]];
-  const spots = [["Yew Park", 12.2, -21.2], ["Cathedral lane", 0.5, 33]];
+  const spots = [["Ropewalk", 23, 36.8], ["Kiln Yard", 41, 36.8], ["Yew Park", 12.2, -21.2], ["Cathedral lane", 0.5, 33]];
+  // The traffic arches face north. From that approach, east is on the left.
+  for (const [text, x, ink] of [["ROPEWALK", 22, "#96e4c5"], ["KILN YARD  →", 47, "#ffc48a"]]) {
+    const board = sign(city, [text], x, 5.6, 24.8, 4.6, .86, "#14232b", ink, 28);
+    board.rotation.y = PI;
+  }
   let mapped=-1, sheet = null, last = 0, open = false, was = "";
   const small = document.createElement("canvas"), box_ = document.createElement("button"), big = document.createElement("div");
   box_.id = "minimap";
@@ -34,6 +39,8 @@ const atlas = (() => {
     g.fillRect(0, 0, sheet.width, sheet.height);
     r(80,0,51,50,"#3b4650");r(77,0,5,50,"#252e37");r(104,0,3,50,"#15384c");r(65,-20,7,10,"#15384c");
     r(24, 0, 63, 50, "#3b4650");
+    r(23.25, 32, 17.5, 14, "#424742");
+    r(40.75, 32, 17.5, 14, "#50413c");
     r(0.5, 32, 5, 17, "#333d46");
     for (const [x, w] of [[0, 6.6], [22, 6.6], [48, 6.6]]) r(x, 0, w, 50, "#222c36");
     r(11, 0, 22, 4.8, "#222c36");
@@ -243,7 +250,7 @@ const atlas = (() => {
     const title = document.createElement("b"), under = document.createElement("i");
     title.textContent = "Bracken Quay";
     const at = quarters.find((q) => q.near(p)), names = ["Friday Street", "Market Street", "Third Street"];
-    under.textContent = "I’m " + (p.x>=59 ? "near "+streets[Math.min(3,Math.floor((p.x-59)/12))][0] : p.z > 25 ? "in Cathedral lane" : at ? "near " + names[quarters.indexOf(at)] : "between streets");
+    under.textContent = "I’m " + (p.x>=59 ? "near "+streets[Math.min(3,Math.floor((p.x-59)/12))][0] : p.z > 25 ? (p.x < 14 ? "in Cathedral lane" : p.x < 32 ? "on the Ropewalk" : "in Kiln Yard") : at ? "near " + names[quarters.indexOf(at)] : "between streets");
     side.append(title, under);
     const shown = new Set();
     const lines = [{ kind: "you", name: "Me" }, ...list.filter((m) => m.name)];
