@@ -1263,6 +1263,7 @@ const viewVolume=new T.Frustum(), viewMatrix=new T.Matrix4(), actorBounds=new T.
 function renderNight() {
   const insideHouse=refuge.inside;
   const night = nightStreet();
+  quayWeather.draw();
   moonlight.value.set(night ? NIGHT.darkness : 0, night ? 1 / NIGHT.fogDistance - S.fog : 0);
   firstUse.draw();
   sights.draw();

@@ -53,6 +53,7 @@ function check(label,scenario) {
       domElement={}; setSize(){} render(){}
     };
     if(name==="audio.js") vm.runInThisContext(`
+      const liveAudio = {...sound};
       for(const k in sound) if(typeof sound[k]==="function") sound[k]=()=>{};
       sound.city={gain:{}};
     `);
@@ -2086,4 +2087,107 @@ check("Landscape motion framing",function(){
       }
     }
   }
+});
+
+check("Rain cover and street effects",function(){
+  saveData={ch:4};restart();
+  const observer={x:0,z:28,dir:PI};
+  Object.assign(p,{x:0,z:32,speed:S.walk,low:0,wet:false,lit:1,cover:null});
+  const dry=sense(observer);
+  assert(dry.seen && dry.noise>.2);
+  elapsed=15;
+  assert(quayWeather.sheltered());
+  const rain=sense(observer);
+  assert(rain.seen && rain.strength===dry.strength,"rain does not hide the player");
+  assert.equal(rain.noise,0,"can walk behind a pedestrian 4m away");
+  const listener={...observer,dir:0,device:{visible:true}};
+  assert(!sense(listener).seen);
+  assert(!inspectStreet(listener,4,sense(listener).noise,1/30));
+  elapsed=35;
+  assert(inspectStreet(listener,4,sense(listener).noise,1/30));
+  assert.equal(listener.check.kind,"noise");
+  elapsed=15;
+  ui();assert.equal($("stance").textContent,"Rain cover");
+  p.wet=true;assert(sense(observer).noise>dry.noise,"splash still carries");
+  p.wet=false;p.speed=S.run;
+  const sprint=sense(observer).noise;
+  elapsed=35;assert.equal(sense(observer).noise,sprint);
+  elapsed=15;p.speed=S.walk;
+  predator.struggle();assert(sense(observer).noise>dry.noise);
+  elapsed+=1;streetPowers.cast("Hush");
+  assert(!quayWeather.sheltered());p.wet=true;assert.equal(sense(observer).noise,0);
+  ui();assert.equal($("stance").textContent,"Hushed");
+  restart();elapsed=15;
+  const drops=scene.getObjectByName("Quay rain and sparks");
+  const rings=scene.getObjectByName("Quay ripples");
+  Object.assign(p,{x:1.97,z:8,dir:0,yaw:0,wet:true});
+  renderNight();
+  const full=drops.count;
+  assert(full>90 && rings.count>0);
+  detail=.7;renderNight();assert(drops.count<full && drops.count>25);
+  const m=new T.Matrix4();
+  for(const batch of [drops,rings]) {
+    assert(batch.count<=batch.instanceMatrix.count);
+    for(let i=0;i<batch.count;i++){
+      batch.getMatrixAt(i,m);
+      assert(m.elements.every(Number.isFinite));
+      assert(m.determinant()>0);
+    }
+  }
+  elapsed=36;renderNight();assert(!rings.visible);
+  p.model.phase=PI-.01;keys.KeyW=true;player(1/30);renderNight();
+  assert(rings.visible && rings.count===1,"step ripples between showers");
+  elapsed+=.8;renderNight();assert(!rings.visible);
+  streetPowers.cast("Hush");
+  p.model.phase=PI-.01;player(1/30);renderNight();assert(!rings.visible);
+  Object.assign(p,{x:40,z:29.3});renderNight();assert(drops.visible,"kiln coals");
+  elapsed=16;mode="story";quayWeather.draw();
+  assert(!drops.visible && !rings.visible && !quayWeather.sheltered());
+  mode="play";city.visible=false;quayWeather.draw();assert(!drops.visible);
+  city.visible=true;restart();assert(!rings.visible && !drops.visible);
+});
+
+check("Last Ferry audio routing",function(){
+  saveData={ch:4};restart();
+  // Exercise the game's Web Audio graph, recording pitches and gain changes.
+  const notes=[],hits=[];
+  function param(){
+    const set=function(n,t){assert(Number.isFinite(n+t));this.value=n};
+    return {value:0,setValueAtTime:set,linearRampToValueAtTime:set,
+      exponentialRampToValueAtTime:set,setTargetAtTime:set};
+  }
+  function node(){
+    return {frequency:param(),gain:param(),threshold:param(),ratio:param(),
+      Q:param(),playbackRate:param(),pan:param(),
+      connect(dest){this.to=dest;return dest},start(){},stop(){}};
+  }
+  const ctx={currentTime:0,sampleRate:8000,destination:node(),state:"running",
+    createOscillator:node,createGain:node,createDynamicsCompressor:node,
+    createBiquadFilter:node,createBufferSource:node,createStereoPanner:node,
+    createBuffer:()=>({getChannelData:()=>new Float32Array(32000)}),resume(){}};
+  window.AudioContext=function(){return ctx};
+  const audio={...liveAudio,
+    key(...args){notes.push(args[0]);assert.equal(args[4],this.yard);liveAudio.key.apply(this,args)},
+    puff(...args){hits.push(args[0]);liveAudio.puff.apply(this,args)}};
+  audio.start();
+  assert(audio.shower.to===audio.master && audio.yard.to===audio.master);
+  Object.assign(p,{x:40,z:29.3});
+  const play=n=>{ctx.currentTime=elapsed=n*.36+.01;audio.update()};
+  play(24);
+  assert(audio.shower.gain.value>0 && audio.yard.gain.value>0);
+  assert(hits.includes(445) && hits.includes(3400));
+  const pending=notes.slice();play(24);assert.deepEqual(notes,pending,"one event per beat");
+  const reply=branch=>{
+    saveData.whistle={step:"wait",branch};
+    play(23);notes.length=0;play(24);return notes.slice();
+  };
+  const fire=reply("fire"),press=reply("press");
+  assert.notDeepEqual(fire,press);assert.notDeepEqual(press,pending);
+  muted=true;notes.length=hits.length=0;play(25);play(30);
+  assert.equal(audio.master.gain.value,0);
+  assert(!notes.length && !hits.length && !audio.yard.gain.value && !audio.shower.gain.value);
+  muted=false;play(36);assert(notes.length && audio.master.gain.value===1);
+  mode="map";play(37);assert(!audio.shower.gain.value && !audio.yard.gain.value);
+  mode="play";Object.assign(p,{x:0,z:0});play(38);
+  assert(audio.shower.gain.value && !audio.yard.gain.value);
 });

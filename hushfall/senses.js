@@ -38,6 +38,7 @@ function sense(a) {
     else if (predator.snake) sound = 0;
     else if (predator.loud) sound = Math.max(sound, 9);
     else if (streetPowers.silent()) sound=0;
+    else if (quayWeather.sheltered()) sound *= .55;
   }
   if (mode==="play" && inCoverFrom(a,d)) {seen=false;sound*=.1;}
   if (refuge.inside && a.task==="sleep")seen=false;

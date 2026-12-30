@@ -94,8 +94,10 @@ function player(dt) {
   p.slide = victim || leap || dragging ? 0 : clamp(p.slide+(car?1:-1)*dt*5);
   const lastStep = Math.floor(p.model.phase / PI);
   pose(p, dt);
-  if (p.speed && Math.floor(p.model.phase / PI) !== lastStep && !predator.snake && !streetPowers.silent())
-    sound.step(p.wet, p.low, .8);
+  if (p.speed && Math.floor(p.model.phase / PI) !== lastStep && !predator.snake && !streetPowers.silent()) {
+    quayWeather.splash();
+    sound.step(p.wet, p.low, quayWeather.sheltered() ? .44 : .8);
+  }
   predator.animate(dt);
 }
 // People are solid. Step around them instead of standing inside them.

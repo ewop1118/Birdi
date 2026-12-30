@@ -8,6 +8,14 @@ Open the hosted page in landscape Safari with WebGL enabled. For a full-screen l
 
 The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
 
+## Build 129 · Rain cover
+
+During outdoor hunts, watch for **Rain cover** above the controls. When a shower gets heavy, ordinary footsteps on dry paving travel 45% less far. Use the downpour to close in behind a walker. Light and sight still matter. Running, dragging, impacts and splashing through pools stay loud. A nearby walker who already heard you will still investigate.
+
+Look for broken streaks of light on puddles. A noisy step sends ripples across the water. Hush and Snake suppress those ripples along with your footfalls. The existing controls and save format stay the same.
+
+**Last Ferry** plays around the Ropewalk and Kiln Yard during hunts. Listen for the change in its second half after you burn the page or sell the ledger in The Third Whistle. The sound switch also controls the rain, drops and crackling coal. All sounds are generated locally.
+
 ## Build 128 · In motion
 
 Open **Body** or **Clothes** in the character creator or wardrobe. Tap or click **Walk** in the upper left. The same button cycles through **Run**, **Stalk** and **Stop**. Drag the figure to see each movement from the side or behind. Try **After the bite** to see the lower stance and the split coat. Changing tabs stops the preview. It costs nothing and leaves the character in place.
@@ -198,6 +206,8 @@ Three.js r160 (0.160.1) is included as three.min.js with its MIT license in LICE
 - manifest.webmanifest defines the standalone launch. hushfall-180.png is the Apple touch icon. hushfall-192.png and hushfall-512.png supply launcher sizes.
 
 ## Night streets and wardrobe
+
+quay-weather.js uses the hunt clock for showers, two reusable instanced meshes for rain, embers and water, and fewer drops at lower rendering detail. The rain cover rule in senses.js and its stance indicator use the same condition. audio.js mixes Last Ferry, rain and the kiln through the existing master gain.
 
 A cart on Third Street and a guitarist and arguing neighbors near the flat are in after-hours.js. The guitarist plays a short original phrase on the existing synthesizer. The creator adds a Fulani crown, cuffed coil hawk, varsity jacket and double-breasted pea coat. New choices are appended to preserve existing appearance indices.
 

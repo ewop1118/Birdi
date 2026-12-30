@@ -6,6 +6,27 @@ const chords = [
   [98, [246.9, 349.2, 392, 587.3]],
   [130.8, [246.9, 329.6, 392, 493.9]],
 ];
+// Last Ferry, an original six-eight miniature for the south works.
+// Each measure holds one low string and six spaces for struck glass.
+// The first four measures pose a question. Kit's fate changes the reply.
+const lastFerry = {
+  opening: [
+    [41, 0, 65, 68, 72, 0, 63], [36, 67, 0, 0, 60, 62, 0],
+    [37, 0, 68, 0, 75, 72, 0], [34, 65, 0, 61, 0, 0, 0]
+  ],
+  pending: [
+    [41, 0, 60, 0, 68, 67, 0], [39, 63, 0, 0, 0, 58, 0],
+    [37, 65, 0, 63, 60, 0, 56], [36, 59, 0, 0, 0, 0, 0]
+  ],
+  fire: [
+    [44, 72, 0, 75, 79, 0, 77], [39, 70, 0, 67, 0, 0, 63],
+    [37, 68, 0, 72, 65, 0, 63], [41, 60, 0, 0, 65, 0, 0]
+  ],
+  press: [
+    [35, 0, 71, 70, 0, 65, 0], [36, 60, 0, 66, 0, 59, 0],
+    [32, 63, 0, 0, 61, 0, 55], [36, 0, 56, 55, 0, 0, 0]
+  ]
+};
 const sound = {
   place: "",
   walkers: new WeakMap(),
@@ -56,6 +77,9 @@ const sound = {
     };
     // Street: wind that swells, a thin whistle and a low town hum.
     this.city = bed(0);
+    this.shower = bed(0);
+    loop("bandpass", 2650, .68, this.shower, .88);
+    this.yard = bed(0);
     const gusts = bed(0.9, this.city);
     drift(loop("lowpass", 420, 0.5, gusts).frequency, 170, 0.07);
     drift(gusts.gain, 0.32, 0.11);
@@ -88,6 +112,7 @@ const sound = {
     const c = this.ctx;
     if (!c || c.state !== "running") return;
     this.master.gain.value=muted?0:1;
+    this.waterfront();
     if(typeof feedScenes!=="undefined"&&feedScenes.active){this.city.gain.value=.009;this.bar.gain.value=0;return;}
     const place =
       mode === "play" ? "street" : !story ? "" : indoors() ? story.room : "street";
@@ -125,6 +150,51 @@ const sound = {
         this.nightSound(this.lastNight);
       }
     }
+  },
+  // Keep the score under the heartbeat. Only schedule the current beat,
+  // so coming back from a pause cannot play a backlog of notes.
+  waterfront() {
+    const t = this.ctx.currentTime;
+    const outdoors = !muted && quayWeather.outside();
+    const rain = outdoors ? quayWeather.strength() : 0;
+    const south = outdoors ? clamp((p.z-23)/6)*clamp((p.x-12)/6)*clamp((54-p.x)/6) : 0;
+    const space = victim || leap || exposure ? .15 : 1-.75*(this.focus || 0);
+    const drizzle = Math.round(16*rain*space);
+    const music = Math.round(16*south*space);
+    if (this.rainLevel !== drizzle) {
+      this.rainLevel = drizzle;
+      this.shower.gain.setTargetAtTime(drizzle*.003,t,.16);
+    }
+    if (this.yardLevel !== music) {
+      this.yardLevel = music;
+      this.yard.gain.setTargetAtTime(music/16,t,music ? .36 : .09);
+    }
+    if (!outdoors) { this.yardBeat = -1; return; }
+    const beat = Math.floor(elapsed/.36);
+    if (beat === this.yardBeat) return;
+    this.yardBeat = beat;
+    if (rain && beat%3===1 && space>.4) {
+      const side = sin(beat*13);
+      this.puff(2100+side*640,.053,.038*rain*space,t,3,side*.83);
+      this.tone(930+side*210,515,.086,.011*rain*space,0,"sine",side*.83);
+    }
+    if (!music) return;
+    const kiln = clamp(1-hypot(p.x-40,p.z-30)/9);
+    if (kiln && beat%2===0) {
+      const pan = sin(atan2(40-p.x,p.z-30)-p.yaw);
+      this.puff(445,.32,.09*kiln*space,t,.7,pan);
+      this.puff(3400,.064,.047*kiln*space,t+.09,2,pan);
+    }
+    const page = saveData.whistle;
+    const reply = page && ["wait","done","deliver"].includes(page.step) &&
+      (page.branch==="press" || page.branch==="fire") ? page.branch : "pending";
+    const bar = Math.floor(beat/6)%8, slot = beat%6;
+    const notes = (bar<4 ? lastFerry.opening : lastFerry[reply])[bar%4];
+    const hz = note => 440 * 2 ** ((note-69)/12);
+    if (!slot) this.key(hz(notes[0]),t,.052,2.35,this.yard);
+    if (notes[slot+1]) this.key(hz(notes[slot+1]),t,.034,1.53,this.yard);
+    if (slot===3 && (hunter?.tracking || exposure))
+      this.key(hz(notes[0]+7),t,.058,.32,this.yard);
   },
   // Distant, off to one side. All four go through the normal master gain.
   nightSound(kind) {
