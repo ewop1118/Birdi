@@ -1,5 +1,5 @@
 // Local, immutable release. The offline test checks the inventory against disk.
-const release="123-d56ca7ecf8ca", prefix="hushfall-quay-", cacheName=prefix+release;
+const release="123-17bf8096cb81", prefix="hushfall-quay-", cacheName=prefix+release;
 const assets={
   "index.html": "HmNbN7tw8B3XzmyRmeDJ+51IaboZ4AsZoq+6P8yoH8g=",
   "manifest.webmanifest": "tvpxwD14yVE0lqg1ig6MI034pOIk2X+wrMZaPPh+Pmg=",
@@ -64,7 +64,7 @@ const assets={
   "nave.js": "ce61H6jHerl/RgLKli0ORcQv0yR6KdARaQz/hXbHICw=",
   "cathedral.js": "2p628CRL/54XnzemjRhqmIhxCu3W6LFurqhnyCwZSQM=",
   "empire.js": "sa83O4zVTDjvRN9msSqBwARx1OwtQNrHzG/QE4pWLKQ=",
-  "after-hours.js": "nh/uKYtBP0XR2aZJ5sKiv69IQIhVRXhPQ/TzJg9eZ0o=",
+  "after-hours.js": "LmnskUoAT1vB3/HQ1do1DIFA62i/09xFm5FktMqNF8w=",
   "map.js": "iisUHORNAdP37CVldKv9fzXeZrOM7NzG+7xnF0KoNzs=",
   "journeys.js": "116Ajz+d54rByJFth2P8GHf7LiiYu8tT6HD9faIrc20=",
   "refuge.js": "btceQ1biwbcErvq9dvElkVRUNI1G3Zt+yhpJgjpidFA=",
