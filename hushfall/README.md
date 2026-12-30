@@ -8,6 +8,12 @@ Open the hosted page in landscape Safari with WebGL enabled. For a full-screen l
 
 The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
 
+## Build 128 · In motion
+
+Open **Body** or **Clothes** in the character creator or wardrobe. Tap or click **Walk** in the upper left. The same button cycles through **Run**, **Stalk** and **Stop**. Drag the figure to see each movement from the side or behind. Try **After the bite** to see the lower stance and the split coat. Changing tabs stops the preview. It costs nothing and leaves the character in place.
+
+Walkers and the player now move their feet according to distance travelled. Shoulders turn against the stride, knees flex and shoes pivot at the ankle. Long hems lift with the knees. In a hunt, footsteps follow the moment each foot lands. Hush and Snake still silence them.
+
 ## Build 127 · Hush and Lure
 
 After the 1861 lessons, choose **Pause → Quick powers** and put either technique on a button. Tap it or press the corresponding number (1–3). Your existing loadout stays in place. Both work on the streets. Practise them under **Evolution → Movement**.

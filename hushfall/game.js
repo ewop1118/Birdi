@@ -143,7 +143,6 @@ function restart({preparingStory=false, resume=false, quickHunt=false}={}) {
     exposure =
     progress =
     beat =
-    stepClock =
     msgUntil =
     repath =
       0;

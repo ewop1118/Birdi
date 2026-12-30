@@ -590,10 +590,25 @@ turned("ribs", [[0.37, -0.5], [0.42, -0.24], [0.48, 0.06], [0.49, 0.22], [0.36, 
 turned("yoke", [[0.44, -0.5], [0.5, -0.22], [0.43, 0.02], [0.25, 0.26], [0.14, 0.5]], 12);
 turned("hips", [[0.36, -0.5], [0.48, -0.22], [0.48, 0.08], [0.38, 0.5]]);
 turned("skirt", [[0.5, -0.5], [0.47, -0.3], [0.41, 0.1], [0.35, 0.5]], 12);
-turned("upper", [[0.35, -0.5], [0.4, -0.1], [0.45, 0.2], [0.41, 0.36], [0.2, 0.5]], 8);
-turned("fore", [[0.29, -0.5], [0.39, -0.05], [0.47, 0.24], [0.42, 0.5]], 8);
-turned("thigh", [[0.35, -0.5], [0.43, -0.12], [0.5, 0.24], [0.47, 0.5]], 8);
-turned("calf", [[0.29, -0.5], [0.37, -0.24], [0.5, 0.16], [0.37, 0.5]], 8);
+// Side profiles include the back of the elbow, the kneecap and the bulge
+// of the calf. All costumes use these same low-sided, instanced parts.
+function contour(name, rings, sides = 8) {
+  turned(name, rings, sides);
+  const g = shapes[name], v = g.attributes.position;
+  for (let i = 0; i < v.count; i++) {
+    const [, , offset, width] = rings[clamp(i % (rings.length + 2) - 1, 0, rings.length - 1)];
+    v.setZ(i, v.getZ(i) + offset);
+    v.setX(i, v.getX(i) * width);
+  }
+  g.computeVertexNormals();
+}
+// Cut the longer coats wider below the belt, especially in front.
+contour("drape", [[.63,-.5,-.075,.9],[.6,-.29,-.07,.91],[.52,-.04,-.05,.93],[.39,.23,0,1],[.24,.5,0,1.24]],12);
+contour("upper", [[.31,-.5,.06,1],[.37,-.34,.03,1],[.46,.04,-.03,.98],[.5,.26,0,.98],[.38,.42,0,1],[.21,.5,0,1]]);
+contour("fore", [[.29,-.5,0,.94],[.32,-.35,0,1],[.47,.16,-.03,1],[.47,.37,.02,1],[.38,.5,.08,1]]);
+contour("thigh", [[.33,-.5,-.03,.98],[.36,-.41,-.07,.96],[.4,-.19,-.04,.97],[.5,.18,0,1],[.47,.5,.06,1]]);
+contour("calf", [[.31,-.5,0,1],[.29,-.34,.02,1],[.43,.01,.09,1],[.49,.2,.08,1],[.38,.4,0,1],[.4,.5,-.07,1]]);
+contour("palm", [[.22,-.5,.01,.85],[.43,-.31,.02,.83],[.49,-.09,0,1],[.47,.2,0,.96],[.34,.5,.04,.98]]);
 shape("ball", new T.SphereGeometry(0.5, 10, 7));
 {
   // A cranium that narrows to a jaw, with a flatter face.
@@ -684,12 +699,14 @@ function person(color, hero = false, style = -1) {
 
   let root = new T.Group(),
     body = new T.Group(),
+    tails = [],
     legs = [],
     arms = [];
   root.add(body);
   body.scale.set(width, height, width);
   scene.add(root);
   function part(parent, kind, x, y, z, w, h, d, c, bare = false) {
+    if (kind === "skirt" && parent === spine && h > .4 && y < 0) kind = "drape";
     let m = new T.Mesh(shapes[kind], new T.MeshBasicMaterial({ color: c }));
     m.userData.part = kind;
     // renderNight() draws parts in batches, never one by one.
@@ -795,7 +812,9 @@ function person(color, hero = false, style = -1) {
     part(spine, "limb", 0, 0.185, 0, 0.36, 0.045, 0.268, 0x35485e);
     part(spine, "skirt", 0, 0, 0, 0.46, 0.38, 0.37, color);
     for (let s of [-1, 1]) {
-      let tail = part(spine, "skirt", 0.115 * s, -0.33, 0.125, 0.29, 0.8, 0.125, 0x121b29);
+      const tail = joint(spine, .106 * s, 0, .124);
+      part(tail, "skirt", 0, -.33, 0, .29, .8, .125, 0x121b29);
+      tails.push(tail);
       tail.rotation.z = s * 0.12;
       tail.rotation.x = -0.2;
       let wing = part(spine, "block", 0.105 * s, 0.7, 0.055, 0.115, 0.17, 0.035, 0x1e2b3b);
@@ -812,10 +831,13 @@ function person(color, hero = false, style = -1) {
       hand = joint(arm, 0, -0.34, 0);
     part(leg, "thigh", 0, -0.2, 0, 0.18 * hip, 0.5, 0.2, pants);
     part(shin, "calf", 0, -0.185, 0.008, 0.13, 0.43, 0.15, hero === true ? 0x101923 : pants);
-    const foot = buildShoe(shin, part, own?.shoes || 0, 0x0c151f);
+    // Pivot at the ankle. The shop display still uses buildShoe directly.
+    const foot = joint(shin, 0, -0.4, 0);
+    const shoe = buildShoe(foot, part, own?.shoes || 0, 0x0c151f);
+    shoe.position.y = 0;
     part(arm, "upper", 0, -0.15, 0, 0.14 * broad, 0.42, 0.155, shirt);
     part(hand, "fore", 0, -0.14, 0, 0.108, 0.35, 0.12, sleeve);
-    part(hand, "ball", 0, -0.355, -0.008, 0.074, 0.145, 0.1, skin);
+    part(hand, "palm", 0, -0.355, -0.008, 0.071, 0.15, 0.1, skin).rotation.z = -s * .1;
     part(hand, "limb", -0.034 * s, -0.33, -0.045, 0.03, 0.085, 0.034, skin, true).rotation.x = 0.4;
     legs.push([leg, shin, foot]);
     arms.push([arm, hand]);
@@ -853,7 +875,11 @@ function person(color, hero = false, style = -1) {
           .map((m) => [m, 0.42, 0.55]),
       ]
     : null;
-  return { root, body, spine, legs, arms, head, locs, stainable, phase: 0 };
+  const sole = own?.shoes === 4 ? .087 : own?.shoes === 6 ? .09 : .07;
+  const hem = spine.children.find(m => m.userData.part === "drape");
+  if (hem) hem.userData.rest = {y: hem.position.y, z: hem.position.z, depth: hem.scale.z};
+  const breath = (root.id % 31) * .21;
+  return { root, body, spine, legs, arms, head, locs, tails, hem, sole, stainable, breath, phase: 0 };
 }
 // Solve in the attacker's local frame so different body sizes share a bite point.
 const bitePoint = new T.Vector3(), downArm = new T.Vector3(0,-1,0);
@@ -938,7 +964,7 @@ function pose(a, dt) {
   const load = a.load || 0,
     air = a.air || 0,
     land = a.land || 0;
-  let c = hero ? clamp((a.low || 0) * (1 - air) + load + land * 0.64) : 0;
+  let c = hero ? clamp((a.low || 0) * (1 - air) + load + land * 0.64) : a.previewLow || 0;
   if (clutch) c = 0;
   const paired = held || clutch, weak = paired ? clamp((progress-.38)/.58) : 0;
   const strain = paired ? fight.lean*(1-weak) : 0;
@@ -946,16 +972,27 @@ function pose(a, dt) {
   const facing = a.dir;
   root.position.set(a.x, 0.055 + (a.jump || 0), a.z);
   root.rotation.set(0, -facing, 0);
-  // Keep yaw on the root. Pitch is local to the hips, spine and individual limbs.
-  rig.phase += dt * g * (2.65 + 0.34 * c);
-  let gait = sin(rig.phase)*(1-.16*c),
-    weight = Math.min(1, g * 0.85),
-    stride = weight * gait;
+  // One half-turn per footfall. A complete stance travels exactly as far
+  // backwards in model space as the walker advances down a straight street.
+  const run = clamp((g - 1.9) / 3.6),
+    weight = clamp(g / .13),
+    step = (.16 + .54 * clamp(g / 1.5) + .68 * run) * (1 - .36 * c),
+    contact = Math.min(1 - .45 * run, .64 / step);
+  rig.phase += dt * g * PI / (step * body.scale.x);
+  const beat = rig.phase / PI,
+    stride = cos(rig.phase) * weight * (1 - .16 * c),
+    ordinary = !paired && !down && !a.sitting && !leaving && !(hero && (leap || dragging)),
+    turn = ordinary ? -(.105 + .08 * run) * stride * (1 - .65 * c) : 0;
   const flinch = paired ? (1-weak)*sin(elapsed*12) : 0;
   const sinking = down ? clamp((elapsed - (a.fallTime ?? elapsed)) / 0.46) : 0;
   const rise = leaving ? clamp(1 - (elapsed - a.risingAt) / 0.88) : 0;
   let fall = Math.max(sinking, rise);
-  const bob = Math.abs(stride) * (0.045 - 0.026 * c);
+  // Settle onto the leading leg when walking, compress at mid-stance
+  // when running. Account for the extra sole depth on platforms and heels.
+  const support = cos(rig.phase - contact * PI / 2);
+  const dip = weight * ((1 - run) * .076 * (1 - support ** 2) + run * (.05 + .05 * support ** 2));
+  const height = body.scale.y;
+  const bob = height * (rig.sole - .07 - .018 - dip * (1 - .72 * c));
   body.position.set(0, -0.36 * c - 0.07 * load - 0.03 * land + bob, 0);
   body.rotation.set(0, 0, 0);
   if (fall) {
@@ -971,14 +1008,20 @@ function pose(a, dt) {
       (clutch ? 0.19 + 0.036 * flinch : 0) -
       (a.phone ? 0.18 : 0) -
       (leaving ? 0.28 : 0),
-    0,
-    sway + (held ? 0.09 * flinch : 0),
+    turn,
+    sway + (held ? 0.09 * flinch : ordinary ? -.045 * support * weight : 0),
   );
   head.rotation.set(
     0.79 * c + 0.38 * air - (a.phone ? 0.44 : 0) - (clutch ? 0.39 : 0),
-    a.look || 0,
-    clutch ? -0.25 : held ? 0.17 : 0,
+    (a.look || 0) - turn * .84,
+    clutch ? -0.25 : held ? 0.17 : ordinary ? .032 * support * weight : 0,
   );
+  if (ordinary && !g && !a.phone && !a.stretch) {
+    rig.breath += dt * (hero ? 1.32 : 1.65);
+    const lift = .015 * sin(rig.breath);
+    spine.rotation.x += lift;
+    head.rotation.x -= .68 * lift;
+  }
   head.position.set(0,.725,0);
   if (paired) {
     body.position.y = -.31*weak - .04 + (clutch ? .014*swallow : 0);
@@ -998,36 +1041,51 @@ function pose(a, dt) {
     head.rotation.x = 0;
   }
   swingLocs(rig, g, air);
+  for (let i = 0; i < rig.tails.length; i++) {
+    const sweep = ordinary ? weight * (.18 + .43 * run) : air * .7;
+    const hang = ordinary ? -.3 - .65 * c - spine.rotation.x : -.2;
+    rig.tails[i].rotation.x = hang - sweep * (.8 + (i ? 1 : -1) * .23 * sin(rig.phase - .45));
+  }
   legs.forEach(([leg, knee, foot], i) => {
-    let s = i ? 1 : -1;
-    // Solve the two leg segments to put the planted boot on the road.
-    let swing = Math.max(0, s * cos(rig.phase)) * weight;
-    let dz = s * stride * (0.302 - 0.107 * c);
-    let dy = 0.813 + body.position.y - swing * (0.112 - 0.042 * c);
+    const s = i ? 1 : -1, t = (beat + 1 - i) % 2;
+    const u = clamp((t - contact) / (2 - contact));
+    const swing = sin(PI * u) * weight;
+    const roll = ordinary ? -swing * (.11 + .44 * run + .24 * cos(PI * u)) : 0;
+    // Recover through the air, keeping the knee bent while the toe clears.
+    const travel = t < contact ? t / contact : 1 - u * u * (3 - 2 * u);
+    let dz = (.5 - travel) * step * contact * weight;
+    let dy = .9 - rig.sole + body.position.y / height - swing * (.126 + .19 * run - .05 * c);
     if (held) {
       dz = .25*s*flinch;
       dy -= .2*Math.max(0,s*flinch);
     } else if (clutch) dz = s*(.21+.08*strain);
-    let bend = Math.acos(clamp(hypot(dz, dy) / 0.83, -1, 1));
-    let pitch = atan2(dz, dy) + bend;
+    // The thigh and shin measure .43 and .40. The thigh's outward
+    // rotation shortens its projection in the plane of the knee.
+    const spread = .105 * c, thigh = .43 * cos(spread), shin = .4;
+    const reach = Math.max(.04, hypot(dz, dy));
+    const hip = Math.acos(clamp((thigh ** 2 + reach ** 2 - shin ** 2) / (2 * thigh * reach), -1, 1));
+    let bend = Math.acos(clamp((reach ** 2 - thigh ** 2 - shin ** 2) / (2 * thigh * shin), -1, 1));
+    let pitch = atan2(dz, dy) + hip;
     if (fall) {
       pitch = 0.14 * s * fall;
-      bend = 0.08 * fall;
+      bend = 0.16 * fall;
     }
     if (air) {
       pitch += air * (i ? 1.02 : -0.48);
-      bend += air * (i ? 0.64 : 0.22);
+      bend += air * (i ? 1.28 : 0.44);
     }
-    leg.rotation.set(pitch, 0, s * 0.12 * c);
-    knee.rotation.x = -2 * bend;
-    foot.rotation.x = -pitch + 2 * bend;
+    leg.rotation.set(pitch, 0, s * spread);
+    // Undo the thigh splay before bending the knee. That keeps the shin
+    // directly above the foot instead of pushing it sideways as it bends.
+    knee.rotation.set(-bend, 0, -s * spread, "ZXY");
+    foot.rotation.x = -pitch + bend + roll;
     let [arm, elbow] = arms[i];
-    let upper = -0.52 * s * stride + 0.12,
-      lower = 0.21,
+    let upper = -(.39 + .39 * run) * s * stride + .12 - .22 * run,
+      lower = .21 + .86 * run + .12 * weight * (1 - s * sin(rig.phase)),
       out = 0.12;
     if (c > 0) {
       upper += (0.98 - 0.36 * s * stride - upper) * c;
-      lower += (0.41 + 0.14 * s * stride - lower) * c;
+      lower += (.82 + .17 * s * stride - lower) * c;
       out += 0.24 * c;
     }
     if (air) {
@@ -1084,6 +1142,17 @@ function pose(a, dt) {
       elbow.rotation.x = 0.75;
     }
   });
+  if (rig.hem) {
+    // Swing longer skirts and coats around the waist as a knee comes up.
+    const hem = rig.hem, rest = hem.userData.rest;
+    const lead = Math.max(legs[0][0].rotation.x, legs[1][0].rotation.x);
+    const lift = ordinary ? clamp(lead - .28, 0, .94) : 0;
+    const tilt = ordinary ? lift * .33 - spine.rotation.x * .89 : 0;
+    hem.rotation.x = tilt;
+    hem.position.y = rest.y * cos(tilt) + lift * .044;
+    hem.position.z = rest.z + (rest.y - .04) * sin(tilt);
+    hem.scale.z = rest.depth * (1 + lift * .47);
+  }
   if (paired) takedowns.pairedPose(a,rig);
   else takedowns.exitPose(a,rig);
   if (held) lockBite(rig);
@@ -1161,7 +1230,10 @@ gl_FragColor=vec4(floor(c*27.+t)/27.,1.);}`,
 const extraGroups = [];
 const batches = {};
 for (let [name, geometry] of Object.entries(shapes)) {
-  const cloth = new T.InstancedMesh(geometry, clothMaterial, 1400),
+  // A person has at most one drape and two hands. Keep these small
+  // batches cheap to upload even when one person is on screen.
+  const capacity = name === "drape" ? 96 : name === "palm" ? 192 : 1400;
+  const cloth = new T.InstancedMesh(geometry, clothMaterial, capacity),
     rim = new T.InstancedMesh(geometry, outline, 24);
   cloth.setColorAt(0, new T.Color());
   cloth.instanceColor.setUsage(T.DynamicDrawUsage);

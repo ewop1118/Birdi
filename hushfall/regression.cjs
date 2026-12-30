@@ -1953,3 +1953,137 @@ check("Hush and Lure",function(){
   assert.equal(hunger,blockedCost,"solid kiln blocks the call");
   assert(!streetPowers.drawn(people[0]));
 });
+
+check("Shoe contact across body types and speeds",function(){
+  restart();
+  const v=new T.Vector3();
+  function soleHeight(ankle){
+    let y=Infinity;
+    ankle.updateWorldMatrix(true,true);
+    ankle.traverse(m=>{
+      if(!m.isMesh || m.material===outline)return;
+      const pos=m.geometry.attributes.position;
+      for(let i=0;i<pos.count;i++)
+        y=Math.min(y,v.fromBufferAttribute(pos,i).applyMatrix4(m.matrixWorld).y);
+    });
+    return y;
+  }
+  function exercise(a,speed,low){
+    const rig=a.model;
+    Object.assign(a,{x:0,z:0,dir:.65,low,speed,sitting:0});
+    for(let i=0;i<2;i++){
+      rig.phase=(1-i)*PI;
+      pose(a,0);
+      const [,knee,ankle]=rig.legs[i];
+      const start=ankle.getWorldPosition(new T.Vector3());
+      assert(Math.abs(soleHeight(ankle)-.055)<.004,"shoe meets street at contact");
+      assert(knee.rotation.x<0,"knee flexes");
+      // Advance through the planted portion at three different frame rates.
+      const dt=1/[30,60,120][i+(speed>3?1:0)];
+      let lift=0;
+      for(let frame=0;frame<300;frame++){
+        a.x+=sin(a.dir)*speed*dt;a.z-=cos(a.dir)*speed*dt;
+        pose(a,dt);
+        const t=rig.phase/PI-(1-i);
+        ankle.getWorldPosition(v);
+        assert(Number.isFinite(v.length()));
+        if(t<.44)assert(v.distanceTo(start)<.001,"planted ankle slides "+[speed,t,v.distanceTo(start),i,low,a.load,a.land,a.air,a.state,start.toArray(),v.toArray()]);
+        lift=Math.max(lift,v.y-start.y);
+        if(t>=2)break;
+      }
+      assert(lift>.045,"foot clears pavement in swing");
+    }
+  }
+  for(let shoes=0;shoes<shoeTypes.length;shoes++){
+    look=cleanLook({...defaultLook,shoes,body:shoes%bodyTypes.length});
+    applyLook();
+    exercise(p,.32,1);exercise(p,S.walk,.36);exercise(p,S.run,.36);
+  }
+  for(const a of people.slice(0,3)){
+    exercise(a,1.3,0);exercise(a,3.1,0);exercise(a,5,0);
+  }
+  const coat={model:person(0x123456,false,2),x:0,z:0,dir:0,speed:4};
+  const hem=coat.model.hem;
+  pose(coat,.1);
+  assert(hem.rotation.x>0 && hem.scale.z>hem.userData.rest.depth,"hem follows the knee");
+  coat.sitting=1;pose(coat,0);
+  assert.equal(hem.rotation.x,0);assert.equal(hem.scale.z,hem.userData.rest.depth);
+  removeActor(coat);
+  renderNight();
+  assert(batches.palm.cloth.count>=2,"hands drawn in shared batch");
+});
+
+check("Wardrobe movement preview",function(){
+  nextJob=0;launch(1);
+  const original=JSON.stringify(look), location=[p.x,p.z], phase=p.model.phase;
+  creator.tab=3;openCreator();
+  const b=$("tryMotion");
+  assert(!b.hidden);
+  for(const speed of [1.45,S.run,S.creep*.82,0]){
+    b.onclick();
+    const f=creator.figure, before=f.model.phase;
+    for(let j=0;j<5;j++)creatorFrame(1/30);
+    assert.equal(f.speed,speed);
+    assert.equal(f.model.phase>before,speed>0);
+    if(speed===S.run){
+      $("bitten").onclick();creatorFrame(.03);
+      assert.equal(creator.figure.model.tails.length,2);
+      assert(creator.figure.model.tails[0].rotation.x<-.3);
+    }
+    if(speed===S.creep*.82)assert(f.model.body.position.y<-.3);
+  }
+  b.onclick();$("lookTabs").children[0].onclick();creatorFrame(.03);
+  assert(b.hidden && !creator.figure.speed);
+  assert.deepEqual([p.x,p.z],location);assert.equal(p.model.phase,phase);
+  closeCreator();assert.equal(JSON.stringify(look),original);
+});
+
+check("Hunt footsteps follow the stride and respect Hush",function(){
+  saveData={ch:4};restart();start();
+  Object.assign(p,{x:0,z:9,dir:0,yaw:0,low:.36});
+  keys.KeyW=true;keys.ShiftLeft=true;
+  let sounds=0;
+  sound.step=()=>sounds++;
+  function walk(){
+    const start=Math.floor(p.model.phase/PI);
+    for(let j=0;j<20;j++){elapsed+=1/30;player(1/30)}
+    return Math.floor(p.model.phase/PI)-start;
+  }
+  const steps=walk();
+  assert(steps>1);assert.equal(sounds,steps);
+  streetPowers.cast("Hush");assert(streetPowers.silent());
+  assert(walk()>1);assert.equal(sounds,steps);
+  elapsed+=7;assert(!streetPowers.silent());
+  const after=walk();assert(after>1);assert.equal(sounds,steps+after);
+});
+
+check("Landscape motion framing",function(){
+  nextJob=0;launch(1);
+  look=cleanLook({...defaultLook,body:5,hair:2});
+  creator.tab=3;openCreator();
+  const point=new T.Vector3();
+  for(const [w,h,left] of [[667,375,0],[844,390,47],[1024,768,0],[1194,834,0]]){
+    cam.aspect=w/h;
+    for(const bitten of [false,true]){
+      creator.bitten=bitten;dressFigure();
+      for(let index=1;index<4;index++){
+        previewMotion(index);
+        for(let j=0;j<16;j++){
+          creator.turn=j*PI/8;creatorFrame(1/25);
+          const model=creator.figure.model;
+          model.root.updateMatrixWorld(true);
+          model.body.traverse(m=>{
+            if(!m.isMesh || !m.userData.part || m.material===outline)return;
+            const pos=m.geometry.attributes.position;
+            for(let i=0;i<pos.count;i++){
+              point.fromBufferAttribute(pos,i).applyMatrix4(m.matrixWorld).project(cam);
+              const x=(point.x+1)*w*.5,y=(1-point.y)*h*.5;
+              if(x<left || x>.44*w || y<0 || y>h || (y<54 && x<Math.max(22,left)+72))
+                assert.fail([w,h,index,m.userData.part,x,y].join(" "));
+            }
+          });
+        }
+      }
+    }
+  }
+});
