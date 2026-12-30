@@ -1,8 +1,9 @@
-// First-use silhouettes in world space. One buffer, shared across all fourteen
+// First-use silhouettes in world space. One buffer, shared across all
 // abilities. A memory uses a close camera. A hunt always keeps its controls.
 const firstUse=(()=>{
   const cues={
     Hush:[0x8ee5ea,510,81,"Seven seconds of silent steps. Stay out of sight."],
+    Voice:[0x8ee5ea,null,null,"A familiar voice travels further. Watch who answers."],
     Lure:[0xffcd85,270,610,"Move away. One walker will check this spot."],
     Pulse:[0xff4666,96,41,"Hearts show through walls for 12 seconds."],
     Snake:[0x98ffa3,620,140,"Hold still in shade to coil."],
@@ -32,8 +33,10 @@ const firstUse=(()=>{
     const [c,a,b,words]=cues[name];
     effect={name,memory,x:p.x,z:p.z,at:memory?roomTime:elapsed,dir:p.yaw||0};
     light.material.color.setHex(c);
-    sound.tone(a,b,.61,.1,0,"triangle");
-    sound.tone(a*.5,b*.6,.84,.08,.14);
+    if(a!=null){
+      sound.tone(a,b,.61,.1,0,"triangle");
+      sound.tone(a*.5,b*.6,.84,.08,.14);
+    }
     if(name==="Pulse"||name==="Calm")sound.heart(.9,.2);
     if(["Claws","Wall climb","Blackout"].includes(name))sound.scrape();
     if(memory)say(name+" · "+words,2);
@@ -61,7 +64,7 @@ const firstUse=(()=>{
           x=b*cos(a);z=b*sin(a);y=.09+.5*(1-t)*f;
           u=x-.052*sin(a);v=y;w=z+.052*cos(a);break;
         }
-        case "Lure":{
+        case "Voice":case "Lure":{
           const a=q*3,b=.25+t*(.4+.32*Math.floor(f*3));
           x=b*cos(a);z=b*sin(a);y=.1+.17*Math.floor(f*3);
           u=x-.09*sin(a);v=y;w=z+.09*cos(a);break;

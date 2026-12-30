@@ -110,6 +110,16 @@ async function play(reload){
       const cost=hunger;$("quick2").onclick();
       assert(streetPowers.silent() && hunger===cost+4);
       assert.equal(evolution.bank().quick[2],"Lure");
+      evolution.learn("Calm");evolution.bank().quick[2]="Voice";
+      for(const a of people)a.safe=99;
+      const [speaker,listener]=people;
+      borrowedVoice.remember(speaker,false);speaker.gone=true;
+      Object.assign(p,{x:0,z:9});Object.assign(listener,{x:0,z:-6,safe:0});
+      const score=humanity.record().score;
+      $("quick3").onclick();ui();assert($("message").textContent.includes("−2 humanity"));
+      elapsed+=.5;$("quick3").onclick();
+      assert(streetPowers.drawn(listener) && reduced && muted);
+      assert.equal(JSON.parse(localStorage.getItem(slot)).conscience.score,score-2);
       tick(.033);ui();renderNight();
     }`,ctx);
     console.log("PASS legacy hunt, transferred parcel route, quick powers and device preferences");

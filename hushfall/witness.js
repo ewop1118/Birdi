@@ -748,7 +748,7 @@ const witness = (() => {
           leave() { fright = 0; gold(fell, 0); },
           cues: [[0.2, () => sound.scream()], [1.4, hum], [2, "“There,” says the doctor. “That’s not yours. You can put it down.”"], [4.4, "And he does. You can see him do it, one finger at a time."], [5.4, hum]],
           cam: (k) => [-2.3 - 0.35 * k, 2.05 - 0.25 * k, 11.3 - 0.6 * k, -3.7, 0.95 + 0.1 * k, 8.5] },
-        { learn: ["Calm"], text: "He doesn’t take the fear away. He takes the weight of it, just for a minute, and there’s so little in him that there’s plenty of room.", how: "In a hunt, choose Calm from Powers to settle the nearest frightened person who’s in view." },
+        { learn: ["Calm"], text: "He doesn’t take the fear away. He takes the weight of it, just for a minute, and there’s so little in him that there’s plenty of room.", how: "In a hunt, choose Calm from Powers to settle the nearest frightened person who’s in view. With Lure, you can now borrow a voice like Sabine. Equip it in Quick powers." },
         { enter() { put(p, -0.6, 8, 0); p.yaw = 0; put(fell, 2.1, -1.6, 0); show_(sister, fell, ...sick); }, go: [-2.1, -5.2], label: "Bed five", hint: "Bed five’s very quiet. Bed five’s always very quiet", say: () => [
           ["Sister Okoye", "She’s cold, and there’s nothing the matter with her. She only came in with a broken wrist. The bandage on it is fresh, and it’s on the wrong arm.", "Look in the book"],
           ["The ward book", page("Dr. Fell") + "”\n\nIt’s her own writing. She’s underlined his name each time, a bit harder.", "Close it"],

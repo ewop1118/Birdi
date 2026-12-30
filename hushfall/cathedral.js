@@ -13,6 +13,20 @@ const cathedral=(()=>{
     roofs[0],loft
   ];
   const voices=["Nell · “I forgot my keys. Come back.”","Oren · “I saw who did it. Over here.”","Bea · “Don’t leave me in the dark.”","Ivo · “Can you hear that note?”"];
+  function voiceSound(i){
+    sound.tone(235+i*37,112,.48,.13,0,"triangle");
+    sound.tone(154+i*25,76,.62,.1,.33,"triangle");
+  }
+  function imitate(who){
+    const index=townsfolk.findIndex(o=>o.name===who.name);
+    const i=index>=0?index%4:who.name.charCodeAt(0)%4;
+    voiceSound(i);
+    // A second throat enters a fraction late and falls just out of tune.
+    sound.tone(241+i*37,108,.56,.045,.067,"triangle");
+    if(index>=0 && index<4)return voices[index];
+    const words=["I can’t feel my hands.","Help me find Biscuit!","Mind the steps. Give me a hand.","Wait! I missed the last bus."];
+    return firstName(who.name)+" · “"+(words[index-4] || "Please. I can’t get up.")+"”";
+  }
   let ally,ghost,friendName,deadName,blind,calm,nextCall,swarmTime,hold,ending,sceneTime;
   function nearRoof(){
     for(const r of roofs) if(dist(p,r)<(evolution.level(0)>=3?4:2.65)) return r;
@@ -158,8 +172,7 @@ const cathedral=(()=>{
     }
     if(elapsed>=nextCall){
       const voice=Math.floor(elapsed/14)%4;
-      sound.tone(235+voice*37,112,.48,.13,0,"triangle");
-      sound.tone(154+voice*25,76,.62,.1,.33,"triangle");
+      voiceSound(voice);
       nextCall=elapsed+14;
       blind=Math.max(blind,elapsed+5);
       swarmTime=elapsed+4;
@@ -325,5 +338,5 @@ const cathedral=(()=>{
     hide($("drag"),true);
     for(const a of people)hide(a.tag,true);
   }
-  return {nearRoof,roofs,shadow,counter,get cinematic(){return active && ending>=0},get phase(){return phase},begin,clearRoom,offer,tick,act,ui,get active(){return active},get loft(){return loft}};
+  return {imitate,nearRoof,roofs,shadow,counter,get cinematic(){return active && ending>=0},get phase(){return phase},begin,clearRoom,offer,tick,act,ui,get active(){return active},get loft(){return loft}};
 })();

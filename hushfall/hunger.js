@@ -108,7 +108,10 @@ function finishFeed(full) {
   const dead =
     full || (progress > S.spareMark && Math.random() < fatalRisk(progress));
   const extra = blood >= S.goal ? gain * S.bonusRate : 0;
-  if (gain>0) echoes.taste(a);
+  if (gain>0) {
+    echoes.taste(a);
+    borrowedVoice.remember(a,dead);
+  }
   bonus += extra;
   const before=blood;
   blood += gain;

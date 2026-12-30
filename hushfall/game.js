@@ -19,6 +19,7 @@ function notify(m) {
   msgUntil = elapsed + 2;
 }
 function resetInput() {
+  borrowedVoice.cancel();
   for (let el of document.querySelectorAll("#hud *")) el.shown = null;
   for (let k in keys) delete keys[k];
   held = {};
@@ -549,7 +550,7 @@ function ui() {
       ? "Break sight · " +
         Math.ceil((exposure * 100) / S.catchTime) +
         "% caught"
-      : (elapsed < msgUntil && notice===evolution.denial ? notice : firstUse.tip()) || (elapsed < msgUntil
+      : (elapsed < msgUntil && notice===evolution.denial ? notice : borrowedVoice.caption() || firstUse.tip()) || (elapsed < msgUntil
         ? notice
         : hunter
           ? hunter.scanning

@@ -2442,3 +2442,185 @@ check("Device audio and blood options without storage",function(){
     assert.equal(localStorage.getItem(slot),before);
   }
 });
+
+check("Voice controls, price and pursuit",function(){
+  saveData={ch:4,evolution:{levels:[0,0,1],blood:20,seen:{Snake:1}}};
+  restart();assert(!evolution.knows("Voice"));
+  evolution.learn("Calm");assert(evolution.knows("Voice"));
+  assert.deepEqual(evolution.bank().quick,["Pulse","Calm"]);
+  pause();$("loadout").onclick();
+  for(const label of ["3 ·","Borrow a voice","Back"])
+    $("choices").children.find(b=>b.textContent.startsWith(label)).onclick();
+  start();
+  const key=()=>onkeydown({code:"Digit3",target:{}});
+  key();assert.equal(notice,"Feed on someone first");
+  const [nell,oren,,ivo]=people;
+  for(const a of people)a.safe=99;
+  Object.assign(p,{x:0,z:20,lit:1,speed:0});
+  Object.assign(nell,{x:0,z:19});
+  $("gore").onclick();
+  strike({a:nell,clean:true});progress=.22;finishFeed(false);
+  assert(reduced && evidence[0].mesh.scale.x===.3);
+  nell.gone=true;p.z=8;
+  Object.assign(oren,{x:0,z:-10,dir:PI,safe:0});
+  Object.assign(ivo,{x:1,z:6,safe:0});
+  const c=humanity.record(),initial=c.score,h=hunger,trip=oren.trip;
+  const tones=[];sound.tone=(...args)=>tones.push(args);
+  const button=$("quick3");
+  Object.assign(button,{disabled:false,closest:s=>s.startsWith("button")?button:null,isConnected:true,
+    click:()=>button.onclick(),getClientRects:()=>[{}],matches:()=>false});
+  const tap=()=>{
+    const finger={identifier:9,target:button,clientX:40,clientY:90};
+    for(const type of ["touchstart","touchend"])for(const fn of touchListeners[type])
+      fn({changedTouches:[finger],target:button,cancelable:true,preventDefault(){}});
+  };
+  tap();ui();assert.match($("message").textContent,/Nell → Oren · −2 humanity/);
+  tap();assert.equal(c.score,initial);
+  elapsed+=.5;tap();ui();
+  assert.equal(c.score,initial-2);assert.equal(hunger,h);
+  assert(streetPowers.trusting(oren) && !streetPowers.drawn(ivo));
+  assert.match($("message").textContent,/Nell .*forgot my keys/);
+  assert.equal(tones.length,3);assert(tones.every(t=>t[5]==="triangle"));
+  assert.equal(JSON.parse(localStorage.getItem(slot)).conscience.score,c.score);
+  const lip=p.model.head.lowerLip;
+  elapsed+=.12;evolution.update();assert(lip.position.y<lip.restY);
+  key();assert.equal(c.score,initial-2);
+  Object.assign(p,{x:2,z:10});
+  for(let i=0;i<165;i++){
+    elapsed+=1/30;evolution.update();pedestrian(oren,1/30);
+    if(i===20)assert(oren.speed>3);
+  }
+  assert(dist(p,oren)<1.5 && oren.alert<.26 && oren.trip===trip);
+  assert.equal(lip.position.y,lip.restY);
+  elapsed+=3;evolution.update();assert(!streetPowers.drawn(oren));
+  key();assert.equal(notice,"Voice recovering");
+  restart();key();assert.equal(notice,"Feed on someone first");
+  assert.equal(streetPowers.remaining("Voice"),0);
+});
+
+check("Voice impostor, street witness and next shift",function(){
+  saveData={ch:4,evolution:{levels:[0,0,2],seen:{Snake:1},quick:["Voice","Lure"]}};
+  restart();
+  const [nell,oren,bea,ivo]=people;
+  for(const a of people)a.safe=99;
+  Object.assign(p,{x:0,z:9});Object.assign(nell,{x:0,z:8});
+  strike({a:nell,clean:true});progress=.24;finishFeed(false);
+  const cast=()=>{evolution.quick(0);ui();elapsed+=.6;evolution.quick(0)};
+  Object.assign(oren,{x:0,z:1,safe:0});
+  cast();
+  assert(oren.fear>0 && oren.memory && suspicion===14 && !streetPowers.drawn(oren));
+  assert.match(speech.find(s=>s.a===oren).el.textContent,/Nell is right there/);
+  const c=humanity.record();assert.equal(c.score,73);
+  assert.equal(c.voiceRumour.listener,"Oren Pike");
+  Object.assign(bea,{x:0,z:-2,chatting:true});
+  Object.assign(ivo,{x:1,z:-2,chatting:true});
+  chat={a:bea,b:ivo,t:3.45,step:1,lines:topics[0],heard:0};
+  townTick(.03);assert.match(chat.lines[0],/Both sounded like Nell/);
+  assert.notEqual(chat.lines,topics[0]);endChat();
+  end("Home");$("play").onclick();humanity.talk(1,()=>{});
+  assert.match($("line").textContent,/heard Nell call/);
+  $("choices").children[0].onclick();assert(!humanity.record().voiceRumour);
+});
+
+check("Voice replacement, payment guards and found body",function(){
+  saveData={ch:4,evolution:{levels:[0,0,2],seen:{Snake:1},quick:["Voice"]}};
+  restart();
+  for(const a of people)a.safe=99;
+  const [nell,oren,bea,ivo,medic]=people;
+  Object.assign(p,{x:0,z:10});Object.assign(nell,{x:0,z:9});
+  strike({a:nell,clean:true});progress=.2;finishFeed(false);
+  strike({a:medic,clean:true});finishFeed(false);
+  assert.equal(borrowedVoice.price(),2);
+  Object.assign(oren,{x:0,z:8});
+  strike({a:oren,clean:true});finishFeed(true);
+  assert.equal(borrowedVoice.price(),5);
+  const key=()=>onkeydown({code:"Digit1",target:{}});
+  const c=humanity.record();
+  key();assert.equal(notice,"Nobody in earshot");
+  Object.assign(ivo,{x:0,z:-6,safe:0});
+  c.score=4;key();assert.equal(notice,"Need 5 humanity");assert.equal(c.score,4);
+  c.score=5;key();ui();assert.match($("message").textContent,/Oren → Ivo · −5 humanity/);
+  elapsed+=5;key();assert.equal(c.score,5);
+  ui();pause();start();elapsed+=1;key();assert.equal(c.score,5);
+  ui();elapsed+=1;key();assert.equal(c.score,0);assert(streetPowers.trusting(ivo));
+  assert(!c.voiceRumour,"death alone does not expose a call");
+  evidence=[oren];Object.assign(bea,{x:0,z:6,dir:PI});
+  pedestrian(bea,.03);assert(bea.found.has(oren));
+  evolution.update();assert(ivo.fear>0 && !streetPowers.drawn(ivo));
+  assert(c.voiceRumour.dead && /body/.test(humanity.rumour(ivo.who)));
+});
+
+check("Voice short range, invalid targets and replay isolation",function(){
+  saveData={ch:4,town:{night:3,missing:["Oren Pike"],known:[],spared:[]},
+    evolution:{levels:[0,0,2],seen:{Snake:1},quick:["Voice"]}};
+  restart();const old=localStorage.getItem(slot);chapterReplay=true;
+  const [nell,replacement,bea,ivo,other]=people;
+  Object.assign(p,{x:0,z:10});
+  for(const a of people)a.safe=99;
+  nell.gone=true;borrowedVoice.remember(nell,false);
+  Object.assign(replacement,{x:0,z:-4,safe:0});
+  const key=()=>{evolution.quick(0);ui()};
+  key();assert.equal(notice,"Nobody in earshot","a route is not an identity");
+  Object.assign(bea,{x:0,z:-4,safe:0});key();
+  assert.match($("message").textContent,/Nell → Bea/,"reverse friendship");
+  bea.fear=2;
+  const guest=regulars.get(11);
+  borrowedVoice.remember({who:guest,gone:true},false);
+  Object.assign(ivo,{x:0,z:5,safe:0});Object.assign(other,{x:0,z:3,safe:0});
+  elapsed+=1;key();assert.match($("message").textContent,/Etta → Ivo/);
+  ivo.trip.warning=2;elapsed+=1;key();
+  assert.match($("message").textContent,/Etta → Tamsin/);
+  assert.equal(humanity.record().score,75,"new listener requires a fresh quote");
+  elapsed+=1;key();assert(streetPowers.drawn(other));
+  assert.equal(humanity.record().score,73);assert.equal(localStorage.getItem(slot),old);
+  other.fear=3;evolution.update();assert(!streetPowers.drawn(other));
+});
+
+check("Voice indoor discovery and cathedral restrictions",function(){
+  saveData={ch:4,evolution:{levels:[0,0,2],seen:{Snake:1},quick:["Pulse","Voice"]}};
+  restart();
+  const h=[...refuge.homes.values()][0];
+  Object.assign(p,h.door);Object.assign(h,{roll:0,occupancy:.95});
+  assert(refuge.enter() && refuge.inside);
+  strike({a:people[0],clean:true});finishFeed(true);
+  evolution.quick(1);assert.equal(notice,"Street only");refuge.leave();
+  elapsed=h.discovery+.1;refuge.outside();assert(h.discovered);
+  for(const a of people)a.safe=99;
+  Object.assign(p,{x:0,z:7});Object.assign(people[0],{x:0,z:1,safe:0,alert:0,fear:0});
+  evolution.quick(1);ui();elapsed+=.5;evolution.quick(1);
+  assert(people[0].fear>0 && humanity.record().voiceRumour.dead);
+  saveData.ch=5;restart();assert(cathedral.active);
+  evolution.quick(1);assert.equal(notice,"Street only");
+  assert.equal(evolution.bank().quick[0],"Pulse");
+});
+
+check("Voice audio, evidence and input safety",function(){
+  saveData={ch:4,evolution:{levels:[0,0,2],seen:{Snake:1},quick:["Voice","Lure"]}};
+  restart();
+  const [nell,oren]=people;
+  for(const a of people)a.safe=99;
+  Object.assign(p,{x:0,z:10,yaw:0,dir:0,speed:0});
+  Object.assign(oren,{x:0,z:3,safe:0,dir:PI});
+  nell.gone=true;borrowedVoice.remember(nell,false);
+  const c=humanity.record();
+  evolution.quick(0);elapsed+=1;evolution.quick(0);
+  assert.equal(c.score,75,"cannot spend before a visible quote");
+  ui();elapsed+=.5;evolution.quick(1);
+  assert(streetPowers.drawn(oren) && !borrowedVoice.confirming);
+  evolution.quick(0);assert.equal(c.score,75,"never replace an active Lure");
+  elapsed+=10;evolution.update();
+  const hit=[];
+  const param={setValueAtTime(){},exponentialRampToValueAtTime(){}};
+  const node=()=>({frequency:param,gain:param,connect(out){this.to=out;return out},
+    start(t){hit.push(this)},stop(t){this.end=t}});
+  Object.assign(sound,{ctx:{currentTime:0,createOscillator:node,createGain:node},
+    tone:liveAudio.tone,out:liveAudio.out,master:{}});
+  cathedral.imitate(nell.who);
+  assert.equal(hit.length,3);assert(hit.every(n=>n.to.to===sound.master && n.end<=1));
+  muted=true;evolution.quick(0);ui();elapsed+=.5;evolution.quick(0);ui();
+  assert.equal(hit.length,3);assert.match($("message").textContent,/forgot my keys/);
+  assert(streetPowers.trusting(oren));
+  evidence.push({x:0,z:5,incident:{charged:0}});
+  pedestrian(oren,.03);evolution.update();
+  assert(oren.fear>0 && !streetPowers.drawn(oren) && !c.voiceRumour);
+});

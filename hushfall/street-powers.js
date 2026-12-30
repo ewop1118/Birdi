@@ -1,5 +1,5 @@
-// Variations on the 1861 lessons. The player places a sound, not a moving
-// waypoint. Detection, witness reactions and ordinary pathfinding still apply.
+// Lure holds a fixed spot. Voice follows the caller. Both suspend the same
+// journey and leave evidence, witness reactions and street navigation intact.
 const streetPowers=(()=>{
   const motes=new T.Group();
   motes.visible=false;
@@ -7,6 +7,7 @@ const streetPowers=(()=>{
   let silentUntil=0, nextCall=0, call=null, aim=null;
 
   function reset(){
+    borrowedVoice.reset();
     silentUntil=nextCall=0;
     call=aim=null;
     motes.visible=false;
@@ -30,6 +31,7 @@ const streetPowers=(()=>{
     return best;
   }
   function remaining(name){
+    if(name==="Voice")return borrowedVoice.remaining();
     const t=name==="Hush"?silentUntil:name==="Lure"?nextCall:0;
     return Math.max(0,Math.ceil(t-elapsed));
   }
@@ -39,6 +41,8 @@ const streetPowers=(()=>{
       if(predator.snake)return "Snake already moves silently";
       return remaining(name)?"Already silent":"";
     }
+    if(call?.voice || (name==="Voice" && call))return "Someone is already listening";
+    if(name==="Voice")return borrowedVoice.reason();
     if(remaining(name))return "Lure recovering";
     aim=target();
     return aim?"":"Face a calm walker · 3–12 m · clear path";
@@ -49,12 +53,19 @@ const streetPowers=(()=>{
       sound.tone(370,54,.6,.055,0,"triangle");
       return true;
     }
-    const a=aim;
+    const response=name==="Voice"?borrowedVoice.cast():null;
+    const a=name==="Voice"?response?.a:aim;
     if(!a)return false;
     stopLife(a);
     a.check=a.detour=null;
     a.wait=0;
     a.nextCheck=elapsed+10;
+    if(response){
+      aim=null;
+      call={...response,until:elapsed+12};
+      if(borrowedVoice.exposed(call))call=null;
+      return true;
+    }
     call={a,x:p.x,z:p.z,start:elapsed,until:elapsed+9};
     nextCall=elapsed+16;
     aim=null;
@@ -71,6 +82,11 @@ const streetPowers=(()=>{
       call=null;return false;
     }
     a.device.visible=false;
+    if(call.voice){
+      if(borrowedVoice.approach(call,dt))return true;
+      call=null;
+      return false;
+    }
     if(elapsed-call.start<.45){
       a.dir+=clamp(delta(angle(a,call),a.dir),-dt*5,dt*5);
     }else if(dist(a,call)>.64){
@@ -82,15 +98,19 @@ const streetPowers=(()=>{
     return true;
   }
   function update(){
+    borrowedVoice.update();
     if(victim || leap || dragging || refuge.inside || predator.high || evolution.bats)
       silentUntil=0;
     if(call){
       const a=call.a;
       if(elapsed>=call.until || refuge.inside || a.dead || a.spared || a.gone ||
-         a===victim || a===leap?.a || a.fear>0 || a.alert>=.62)call=null;
+         a===victim || a===leap?.a)call=null;
+      else if(call.voice && (predator.high || evolution.bats ||
+          borrowedVoice.exposed(call)))call=null;
+      else if(a.fear>0 || a.alert>=.62)call=null;
     }
-    motes.visible=!!call;
-    if(!call)return;
+    motes.visible=!!call && !call.voice;
+    if(!motes.visible)return;
     const t=elapsed-call.start;
     for(let i=0;i<motes.children.length;i++){
       const phase=(t*.85+i/12)%1, angle=t*2+i*2.4, r=.48*(1-phase);
@@ -98,6 +118,7 @@ const streetPowers=(()=>{
     }
   }
   return {reset,cast,reason,remaining,silent,follow,drawn,update,
+    trusting:a=>drawn(a) && !!call.voice,
     clearAim(){aim=null},
     label:a=>drawn(a)?" · Listening":aim===a?" · Lure":""};
 })();

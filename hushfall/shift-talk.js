@@ -42,11 +42,13 @@ const shiftTalk=(()=>{
       [true,jobsHere[jobIndex()][variant]]
     ];
     const candidates=options.filter(([ok,t])=>ok&&t!==b.last&&t!==b.before).map(x=>x[1]);
-    const speech=wary?(b.last==="I remember your teeth."?"Why did you let me live?":"I remember your teeth."):
-      candidates[j%2===0?0:(n+k)%candidates.length];
+    const rumour=humanity.rumour(a);
+    const speech=rumour || (wary?(b.last==="I remember your teeth."?"Why did you let me live?":"I remember your teeth."):
+      candidates[j%2===0?0:(n+k)%candidates.length]);
     const choices=[];
     function reply(label,type,warm,text,tip=0){
       choices.push([label,()=>{
+        if(rumour)delete c.voiceRumour;
         b.before=b.last;b.last=speech;b.visits++;b.answer=type;b.clothes=clothes;
         if(gone&&speech.includes(gone))b.gone=gone;
         b.trust=clamp(b.trust+warm,-4,6);

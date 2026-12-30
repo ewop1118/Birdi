@@ -338,6 +338,7 @@ function pedestrian(a, dt) {
         clear(a, e)
       ) {
         a.found.add(e);
+        if(e.dead)borrowedVoice.discovered(e.who);
         panic(
           a,
           hasPerk(3) ? 9 : 14,
@@ -386,6 +387,9 @@ function pedestrian(a, dt) {
         ? (0.29 + strength * 0.89) * (a.memory ? 1.8 : 1) * bloodLook()
         : 0) +
       noise * 1.08;
+    // An answering walker trusts the voice. Running, evidence and visible
+    // violence still trigger their usual reactions above.
+    if(streetPowers.trusting(a))gain*=.12;
     // Familiar faces take longer to worry about.
     if (hasPerk(0) && a.i < 4) gain *= 0.62;
     // Company, a phone or a comfortable bench is a distraction.

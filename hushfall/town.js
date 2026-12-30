@@ -333,6 +333,17 @@ function townTick(dt) {
         [7, a, chat.lines[1]],
       ][chat.step];
       if (say && chat.t > say[0]) {
+        const rumour=saveData.conscience?.voiceRumour;
+        if(chat.step===1 && rumour && !rumour.told && dist(b,p)<=15 &&
+           a.who.name!==rumour.name && (b.who.name===rumour.listener ||
+           townsfolk[b.who.friend]?.name===rumour.name || townsfolk[a.who.friend]?.name===rumour.name)){
+          const line=humanity.rumour(b.who);
+          if(line){
+            chat.lines=[line,"Next time, don’t answer."];
+            say[2]=line;
+            rumour.told=true;
+          }
+        }
         speakUp(say[1], say[2]);
         chat.step++;
       }
