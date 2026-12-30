@@ -12,7 +12,7 @@ let mode = "title",
   held = {},
   previous = performance.now();
 const tutorial =
-  "Left stick to walk, push fully to run. Tap Crouch to stay low. Crouch in bushes, doors, dark corners or beside cars. Pounce from cover. In Snake form, keep still in the dark to coil, then tap Lunge when the ring closes. Hold Feed as you land and push the stick or A/D against each lunge. Release by the mark to spare. Set quick powers in Pause or Evolution. Rain cover shortens how far people hear you walk. Running and puddles still carry sound.<p>Climb (F) at a wall. Steer with the stick or WASD. Climb down with F, or keep still on a ledge and Jump down on them. Rest or feed to refill stamina. Enter (E) at a door or marked window. Slide into gold with a finger or A/D, then hold Turn or Space for each pin. Cancel with E. Inside, use E near the lamp, front door or window.</p><p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters and heave them in, or to car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Choose Hunt stick · Walk to avoid sprinting at full reach. Detail · Light reduces pixels and rain effects. Open the map to choose a walking route.<p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or drop, 1–3 quick powers, T detective, M empire, Esc pause. Map · N open, R clue, H home, X clear route.</p>";
+  "Left stick to walk, push fully to run. Tap Crouch to stay low. Crouch in bushes, doors, dark corners or beside cars. Pounce from cover. In Snake form, keep still in the dark to coil, then tap Lunge when the ring closes. Hold Feed as you land and push the stick or A/D against each lunge. Release by the mark to spare. Set quick powers in Pause or Evolution. Rain cover shortens how far people hear you walk. Running and puddles still carry sound.<p>Climb (F) at a wall. Steer with the stick or WASD. Climb down with F, or keep still on a ledge and Jump down on them. Rest or feed to refill stamina. Enter (E) at a door or marked window. Slide into gold with a finger or A/D, then hold Turn or Space for each pin. Cancel with E. Inside, use E near the lamp, front door or window.</p><p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters and heave them in, or to car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Choose Hunt stick · Walk to avoid sprinting at full reach. Detail · Light reduces pixels and rain effects. Open the map to choose a walking route.<p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or drop, 1–3 quick powers, T detective, M empire, Esc pause. Map · N open, R clue, H home, X clear route. At 150 blood the map guides you home if you have no route.</p>";
 let notice = "";
 function notify(m) {
   notice = m;
@@ -49,6 +49,8 @@ function menu(title, content, button) {
   sound.ctx?.suspend();
 }
 function pause() {
+  // A backgrounded map must checkpoint the street, just like normal play.
+  if (atlas.open) atlas.close();
   if (mode === "story") {
     storyPause();
     return;
@@ -117,7 +119,7 @@ function end(reason) {
   );
 }
 function restart({preparingStory=false, resume=false, quickHunt=false}={}) {
-  atlas.track(null);
+  atlas.reset();
   feedScenes.reset();takedowns.reset();
   refuge.leave(true);refuge.cancel();
   firstUse.reset();
@@ -225,20 +227,11 @@ $("help").onclick = () => {
   $("copy").innerHTML = controls ? tutorial : original;
   $("help").textContent = controls ? "Back" : "Controls";
 };
-$("audio").onclick = () => {
-  muted = !muted;
-  $("audio").textContent = muted ? "Sound off" : "Sound on";
-};
 $("cinemaSetting").onclick=()=>feedScenes.setting(!feedScenes.enabled);
 $("feedSkip").onclick=()=>feedScenes.skip(false);
 $("feedCinema").onclick=e=>{if(!feedScenes.active?.choice&&!e.target.closest("button"))feedScenes.skip(false);};
 $("feedMercy").onclick=()=>feedScenes.skip(true);
 feedScenes.setting(feedScenes.enabled);
-$("gore").onclick = () => {
-  reduced = !reduced;
-  $("gore").textContent = "Reduced blood " + (reduced ? "on" : "off");
-  for (let e of evidence) if (e.mesh) e.mesh.scale.setScalar(reduced ? 0.3 : 1);
-};
 function joystick(e) {
   // The stick stays fixed during a drag. Only measure on acquisition or resize.
   const h = held.stick;
@@ -672,6 +665,14 @@ function deviceToggle(id,on,off,apply) {
   sync();
   return () => enabled;
 }
+deviceToggle("audio","Sound off","Sound on",on=>{
+  muted=on;
+  if (sound.master) sound.master.gain.value=muted?0:1;
+});
+deviceToggle("gore","Reduced blood on","Reduced blood off",on=>{
+  reduced=on;
+  for (const e of evidence) if (e.mesh) e.mesh.scale.setScalar(reduced ? 0.3 : 1);
+});
 const walkStick = deviceToggle("walkStick","Hunt stick · Walk","Hunt stick · Run",
   on=>$("stick").classList.toggle("walking",on));
 const lightMode = deviceToggle("lightMode","Detail · Light","Detail · Auto",on=>{
@@ -703,7 +704,7 @@ function watchSpeed(now) {
 }
 // iOS can suspend audio after a call, a lock or a tab switch.
 function wakeSound() {
-  if (["story", "play"].includes(mode) && sound.ctx?.state !== "running")
+  if ((mode === "play" || (mode === "story" && !storyLocked())) && sound.ctx?.state !== "running")
     sound.ctx?.resume();
 }
 addEventListener("pointerdown", wakeSound, true);

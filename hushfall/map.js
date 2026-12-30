@@ -128,20 +128,40 @@ const atlas = (() => {
   // Only route to public, fixed places. Never track a moving person through
   // a wall. The case follows the current clue, including a paid delivery.
   let pin = null, course = [], origin = null, network = null, metres = 0;
+  let homeOffered = false;
+  function reset() {
+    homeOffered = false;
+    setPin(null);
+    close();
+  }
   function track(place) {
+    setPin(place);
+    close();
+    whistle.follow(place?.kind === "case");
+  }
+  function setPin(place) {
     pin = place;
     course = [];
     origin = null;
     metres = 0;
     last = -Infinity;
-    close();
   }
   function updateCourse() {
+    if (cab) { if (pin) setPin(null); return; }
+    if (!pin && book().whistle?.follow) {
+      const next = whistle.target();
+      if (next) setPin(next);
+    }
+    // Offer the way out once. Never replace a chosen destination or put
+    // the line back after a player deliberately clears it.
+    if (!story && blood >= S.goal && !homeOffered) {
+      homeOffered = true;
+      if (!pin) setPin({...home,name:"Home",kind:"home"});
+    }
     if (!pin) return;
-    if (cab) { pin=null; course=[]; return; }
     if (pin.kind === "case") {
       const next = whistle.target();
-      if (!next) { pin=null; course=[]; return; }
+      if (!next) { setPin(null); return; }
       if (next.x !== pin.x || next.z !== pin.z) origin = null;
       pin = next;
     }
@@ -314,6 +334,9 @@ const atlas = (() => {
   function show_(inspect=false) {
     if (!typefaces.loaded) return typefaces.ready.then(()=>show_(inspect));
     if (open || !outside() || feedScenes.active || (mode === "story" && storyLocked())) return;
+    // Opening the sheet clears held controls. Never steal a Feed release,
+    // a lock turn or a climb in progress from either keyboard or touch.
+    if (mode === "play" && (victim || leap || refuge.lock || predator.moving || predator.clinging)) return;
     open = true;
     was = mode;
     resetInput();
@@ -418,7 +441,7 @@ const atlas = (() => {
   shut_.onclick = close;
   page.onclick = close;
   addEventListener("keydown", (e) => {
-    if (e.repeat) return;
+    if (e.repeat || e.target?.tagName === "INPUT") return;
     if (open && !caseInput && !cab && ["KeyR","KeyH","KeyX"].includes(e.code)) {
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -434,11 +457,16 @@ const atlas = (() => {
       else caseInput(Number(e.code.slice(-1))-1);
       return;
     }
-    if (e.code === "KeyN") open ? close() : show_();
+    if (e.code === "KeyN") {
+      if (open || outside()) {
+        e.stopImmediatePropagation?.();
+        open ? close() : show_();
+      }
+    }
     else if (open && e.code === "Escape") {
       e.stopImmediatePropagation?.();
       close();
     } else if (e.code === "KeyB" && mode === "story" && !purse.hidden && !storyLocked()) openBag();
   }, true);
-  return { ui, show: show_, close, track, marks: marks_, get open() { return open; } };
+  return { ui, show: show_, close, track, reset, marks: marks_, get open() { return open; } };
 })();

@@ -1,7 +1,7 @@
 // Local, immutable release. The offline test checks the inventory against disk.
-const release="130-5c31059bf51f", prefix="hushfall-quay-", cacheName=prefix+release;
+const release="131-aec6412b4343", prefix="hushfall-quay-", cacheName=prefix+release;
 const assets={
-  "index.html": "md6Tlbh3SLWPRfZe5vAdNU4Uw1ZCSSmm567xmtAYEPY=",
+  "index.html": "x1IoW8ZX6h2bLKfEKLO6uZ2aY530/q/Fl4bdZEn/jvw=",
   "manifest.webmanifest": "tvpxwD14yVE0lqg1ig6MI034pOIk2X+wrMZaPPh+Pmg=",
   "hushfall-180.png": "VTHCdhDpw/NalZwpi4YV3xmzek43CrLEcP4GiSy7dow=",
   "hushfall-192.png": "0u59dd3C+7cujcdkPqKKFgRsO6ITDlnLwOI5nfhbllY=",
@@ -67,14 +67,14 @@ const assets={
   "cathedral.js": "2p628CRL/54XnzemjRhqmIhxCu3W6LFurqhnyCwZSQM=",
   "empire.js": "sa83O4zVTDjvRN9msSqBwARx1OwtQNrHzG/QE4pWLKQ=",
   "after-hours.js": "LmnskUoAT1vB3/HQ1do1DIFA62i/09xFm5FktMqNF8w=",
-  "third-whistle.js": "UJRsO0higdFmbTjz3EPRLGjP8qIy2I5/0334RTNNen8=",
-  "map.js": "o8DWoW+Y71inOsE4vbiGU7+D/hYpN1z57Ps9A6BwdCY=",
+  "third-whistle.js": "gjl84iBPfeoPfd3w2DI7229mIbZPcskoyLL14SE38p4=",
+  "map.js": "DP3nYL58mAbPCwErG8ofW049yyIvde4XBUkKsAZPXuo=",
   "journeys.js": "xO9kO9WTmqyJZOCQ1gPtU6dXGvee/PQwBo6sgzt5wuU=",
   "refuge.js": "btceQ1biwbcErvq9dvElkVRUNI1G3Zt+yhpJgjpidFA=",
   "takedowns.js": "qt+VtTJ8+Nxqjq1RLhFZs25Aaht7kcXvBcFYX8Umqjs=",
   "apartment.js": "lYm9KGCYitDh+7FkfBHgPvMLg9Px2ZkMqUZgD9dOCcY=",
   "change.js": "zdDmZfyZu99kRZzMekJY5+oQ0OUdu7iYg1L3BYuCUQA=",
-  "game.js": "rWPuXenPwsiOdIxeeRt5ezs2U/qJ4f2dqsMzFuQXhAc=",
+  "game.js": "NVfwilqJmSSxps02/3LXFJiRlmhe8qP2oSYVUrOg/gM=",
   "creator.js": "lZ7YGUmacS3XW8AzGk8QEe6O9md0oBKpA08Ke844DUc=",
   "offline.js": "E0ZcqFyEbrzeckQ+xfKsOwmAXGW86EEceWRY75A0A1c=",
   "hushfall-512.png": "zVgnJsGDlp+r/gNILYeYjXHDauFY86/KIVLieqUQn/8=",

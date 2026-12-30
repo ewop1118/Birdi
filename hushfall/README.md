@@ -8,9 +8,17 @@ Open the hosted page in landscape Safari with WebGL enabled. For a full-screen l
 
 The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
 
+## Build 131 · The way home
+
+At **150 blood**, the map draws a walking route home if you have no other destination. You still steer. Clear it once to keep hunting without the line. A route you picked takes priority.
+
+Mark a **Third Whistle** clue or parcel and the campaign remembers it, including when you transfer the save. The line returns when you can pursue that lead on foot. Finishing the delivery, reaching a wait for the next shift, clearing the route or marking another place ends tracking. Ordinary shop and district pins stay temporary.
+
+The map waits until you finish a feed, pounce, lock or wall climb. Switching apps with the map open closes it and pauses the game. **Sound** and **Reduced blood** now stay on this device across launches, alongside the stick and detail settings. Importing a campaign leaves these four settings alone.
+
 ## Build 130 · Walking routes and mobile controls
 
-Tap the minimap or press **N**. Choose a row marked **↗** and follow the mint line. The distance counts the turns along the walking route. Take another street and the map redraws the path. You still steer, and the route does not account for witnesses or patrols. **Clear route** removes it. A new hunt starts without a pin.
+Tap the minimap or press **N**. Choose a row marked **↗** and follow the mint line. The distance counts the turns along the walking route. Take another street and the map redraws the path. You still steer, and the route does not account for witnesses or patrols. **Clear route** removes it. Ordinary place markers clear at the start of a new hunt.
 
 - Choose the envelope to follow The Third Whistle. The pin moves to the next clue or delivery address when the story advances. In a hunt, you can also pick **Mark route** from a clue. Open the map when you arrive and select **Inspect**.
 - On PC, while the map is open, press **R** for the current clue, **H** for home or **X** to clear the route. Use **J** to read the case.

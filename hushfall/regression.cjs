@@ -2356,3 +2356,89 @@ check("Walk the minimap with the touch stick",function(){
     }
   });
 });
+
+check("Return trail and saved delivery across hunts",function(){
+  typefaces.ready.then(()=>{
+    const map=document.body.children.find(o=>o.id==="atlas");
+    function status(){
+      atlas.show();assert(atlas.open);
+      const row=map.children[1].children.find(b=>String(b.textContent).startsWith("Clear route"));
+      atlas.close();return row?.textContent || "";
+    }
+    const readSave=()=>JSON.parse(localStorage.getItem(slot));
+    saveData={ch:4,cash:3};restart();
+    Object.assign(p,{x:23,z:36.55});
+    blood=S.goal-1;assert.equal(status(),"");
+    blood++;assert.match(status(),/Home · [0-9]+ m/);
+    atlas.track(null);assert.equal(status(),"");
+    restart();
+    atlas.track(whistle.target());
+    assert(readSave().whistle.follow);
+    blood=S.goal;assert.match(status(),/Blue cord/);
+    saveData=readSave();launch(4,true);
+    assert.match(status(),/Blue cord/);
+    atlas.track(null);assert(!readSave().whistle.follow);
+    saveData=readSave();launch(4,true);assert.equal(status(),"");
+    saveData.whistle={step:"done",when:"night0",branch:"fire"};
+    const visit=()=>{
+      const o=whistle.target();Object.assign(p,{x:o.x,z:o.z});atlas.show(true);
+      map.children[3].children[2].onclick();atlas.close();
+    };
+    atlas.track(whistle.target());
+    visit();assert.equal(readSave().whistle.step,"deliver");
+    const address=whistle.target().name;
+    saveData=readSave();launch(4,true);
+    assert(status().includes(address));visit();
+    assert.equal(readSave().cash,11);assert(!readSave().whistle.follow);
+    assert.equal(status(),"");
+    town().night++;assert.equal(status(),"");
+    const main=localStorage.getItem(slot);
+    chapterReplay=true;atlas.track(whistle.target());
+    assert.equal(localStorage.getItem(slot),main);
+  });
+});
+
+check("Map interruptions and held inputs",function(){
+  typefaces.ready.then(()=>{
+    saveData={ch:4};restart();
+    const action=$("action"),event={pointerType:"touch",pointerId:2,preventDefault(){}};
+    const a=people[0];
+    Object.assign(p,{x:0,z:32,dir:0,yaw:0});Object.assign(a,{x:0,z:31.38,dir:0,alert:0,fear:0,safe:-1});
+    strike({a,clean:true,seen:false});
+    action.onpointerdown(event);progress=.55;
+    assert(feeding);atlas.show();assert(!atlas.open && feeding);
+    action.onpointerup(event);assert(!victim && a.spared);
+    restart();
+    const h=refuge.homes.get(exits[1]);h.open=false;
+    Object.assign(p,h.door);assert(refuge.enter() && refuge.lock);
+    refuge.lock.position=refuge.lock.center;refuge.key("Space",true);
+    atlas.show();assert(!atlas.open && refuge.lock);tick(.03);assert(refuge.lock.progress>0);
+    refuge.cancel();
+    Object.assign(p,{x:23,z:36.55});
+    atlas.show(true);assert(atlas.open);onblur();
+    assert(!atlas.open && mode==="pause");
+    const saved=JSON.parse(localStorage.getItem(slot));
+    assert.equal(saved.huntStart.position.z,36.55);
+    start();assert(mode==="play" && !held.action && !feeding);
+    nextJob=0;launch(1);dismiss();room("town");dismiss();
+    atlas.show();assert(atlas.open);document.hidden=true;document.onvisibilitychange();
+    assert(!atlas.open && storyLocked() && $("speaker").textContent==="Paused");
+    document.hidden=false;$("choices").children[0].onclick();
+    assert(!storyLocked());atlas.show();assert(atlas.open);
+  });
+});
+
+check("Device audio and blood options without storage",function(){
+  restart();
+  const e={mesh:new T.Group()};evidence.push(e);
+  sound.master={gain:{value:1}};
+  const before=localStorage.getItem(slot);
+  localStorage.setItem=()=>{throw Error("Storage denied")};
+  for(const on of [true,false]){
+    $("audio").onclick();$("gore").onclick();
+    assert.equal(muted,on);assert.equal(reduced,on);
+    assert.equal(sound.master.gain.value,on?0:1);
+    assert.equal(e.mesh.scale.x,on?.3:1);
+    assert.equal(localStorage.getItem(slot),before);
+  }
+});

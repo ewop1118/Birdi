@@ -54,8 +54,20 @@ const whistle = (() => {
       atlas.show(true);
     }};
   }
+  // Keep the intention, never coordinates. A resumed round may point to
+  // a different door. Replays use the same in-memory book without writing it.
+  function follow(on){
+    const b=book();
+    if(!!b.whistle?.follow===on)return;
+    if(on)(b.whistle??={}).follow=true;
+    else delete b.whistle.follow;
+    if(story)savePlace();
+    else keepTown();
+  }
   function record(next,branch,pay=0,stop=book().whistle?.stop){
+    const follow=book().whistle?.follow && next!=="done" && next!=="wait";
     book().whistle={step:next,branch,when:stamp(),stop};
+    if(follow)book().whistle.follow=true;
     // wallet.earn writes the new stage and the payment in the same save.
     if(pay)wallet.earn(pay);
     else if(story)savePlace();
@@ -176,5 +188,5 @@ const whistle = (() => {
     }
     return i=>actions[i]?.onclick();
   }
-  return {target,goal,near,available,openCase};
+  return {target,goal,near,available,openCase,follow};
 })();
