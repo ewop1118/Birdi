@@ -8,6 +8,15 @@ Open the hosted page in landscape Safari with WebGL enabled. For a full-screen l
 
 The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
 
+## Build 127 · Hush and Lure
+
+After the 1861 lessons, choose **Pause → Quick powers** and put either technique on a button. Tap it or press the corresponding number (1–3). Your existing loadout stays in place. Both work on the streets. Practise them under **Evolution → Movement**.
+
+- **Hush** comes from Snake. For 7 seconds you can run through puddles without a footfall. Light, witnesses, hounds and close contact still give you away. Attacking, climbing, carrying a body, becoming bats or going inside ends it. Costs 4 hunger, or 3 after practice.
+- **Lure** combines Pulse and Snake. Face a calm walker 3–12 metres away across a clear stretch of pavement. Look for “Lure” beside their name or symbol. Cast, then slip aside. The walker investigates the glimmer where you stood. They can still see you, hear you and panic. You can call again after 16 seconds. Costs 5 hunger, or 4 after practice.
+
+The buttons count down active Hush, Pulse and Bats effects and Lure’s recovery time. A failed cast costs nothing.
+
 ## Build 126 · The Third Whistle
 
 On an evening before work or outside during a Chapter IV hunt, open the corner map and tap **Third whistle**. Follow the turquoise envelope to the Ropewalk. On ordinary evenings **Walk there** takes you to each clue. During hunts, steer there yourself and choose **Inspect** on the map. On PC press N for the map, J for the story and 1–4 for the numbered choices. Close with N or Escape.

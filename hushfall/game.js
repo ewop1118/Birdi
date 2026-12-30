@@ -415,7 +415,7 @@ function label(a) {
   show(a.tag, "top", (1 - v.y) * 50 + "%");
   show(a.tag, "text", (evolution.pulse ? "♥ " : "") + (isKnown(a) && dist(a, p) < 14 ? firstName(a.who.name) + " " : "") +
     { Calm: "◇", Uneasy: "?", Searching: "⌕", Fleeing: "!" }[a.state] +
-    (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : "")+journeys.label(a));
+    (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : "")+streetPowers.label(a)+journeys.label(a));
   show(a.tag, "color", a.fear > 0 ? "#ff544e" : a.alert > 0.26 ? "#ffbe68" : "#f1f2dc");
 }
 // Write to the page only when a value changes. Phones pay for every write.
@@ -552,10 +552,10 @@ function ui() {
             ? "Hunter searching"
             : "Hunter approaching"
           : "")));
+  evolution.drawQuick();
   people.forEach(label);
   speechUI();
   predator.ui(ready);
-  evolution.drawQuick();
   if (!cathedral.active && !victim && !leap) {
     const seen = (refuge.inside ? refuge.guard?.tracking : hunter?.tracking || cityWatch.warning || cityWatch.spotted) || people.some(a=>!a.dead && !a.gone && !a.spared && a.visiblePlayer);
     const wary = people.some(a=>!a.dead && !a.gone && !a.spared && (a.check || a.alert>.26) && dist(a,p)<9);

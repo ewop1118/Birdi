@@ -87,7 +87,7 @@ function player(dt) {
       stepClock -= p.speed * dt;
       if (stepClock < 0) {
         stepClock = 1.45;
-        if (!predator.snake) sound.step(p.wet, p.low);
+        if (!predator.snake && !streetPowers.silent()) sound.step(p.wet, p.low);
       }
     } else p.dir += clamp(delta(p.yaw, p.dir), -dt * 5, dt * 5);
   }

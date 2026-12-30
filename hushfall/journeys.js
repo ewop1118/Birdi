@@ -77,6 +77,7 @@ const journeys=(()=>{
     refuge.outside();
     for(const a of people.slice()){
       if(a.dead||a.spared||a.gone||a===victim||a===leap?.a)continue;
+      if(streetPowers.drawn(a))continue;
       if(!a.trip)plan(a);
       const t=a.trip,d=dist(a,t.door);
       if(dist(a,p)<9 && a.alert<.62 && clear(a,p,.08)){

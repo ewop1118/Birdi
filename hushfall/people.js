@@ -394,7 +394,7 @@ function pedestrian(a, dt) {
       a.look = sin(elapsed * 4) * 0.24;
     } else {
       a.state = a.alert > 0.26 ? "Uneasy" : "Calm";
-      if (inspectStreet(a,d,noise,dt)) return;
+      if (streetPowers.follow(a,dt) || inspectStreet(a,d,noise,dt)) return;
       const busy = a.alert < 0.26 && lifeStep(a, dt);
       if (!busy) a.habit -= dt;
       if (a.habit < 0) {
@@ -411,7 +411,7 @@ function pedestrian(a, dt) {
         a.smoke = a.act === "smoke";
         a.stretch = a.act === "stretch";
         a.look = a.phone ? 0 : sin(a.wait * 1.7) * (a.smoke ? 0.5 : 1.7);
-      } else if (a.mate && !a.mate.dead && !a.mate.spared && a.mate.fear <= 0 && a.mate !== victim) {
+      } else if (a.mate && !streetPowers.drawn(a.mate) && !a.mate.dead && !a.mate.spared && a.mate.fear <= 0 && a.mate !== victim) {
         // Out with somebody: keep to their side, and stop when they stop.
         const o = a.mate, q = { x: o.x + cos(o.dir) * 0.66, z: o.z + sin(o.dir) * 0.66 }, gap = dist(a, q);
         if (gap > 2.5) walk(a, o, a.pace * 1.6, dt, true);
@@ -466,7 +466,7 @@ function makeSpace(){
 // Investigate the last sound, never the player's live position.
 function inspectStreet(a,d,noise,dt) {
   if (a.meet || a.sit>0 || a.chatting || victim || leap || a.mate) return false;
-  if (!a.check && d<7 && p.speed>.1 && !(elapsed<a.nextCheck) &&
+  if (!a.check && !streetPowers.silent() && d<7 && p.speed>.1 && !(elapsed<a.nextCheck) &&
       (noise>.04 || (p.low>.7 && !p.cover && Math.random()<dt*.16)) && clear(a,p,.32)) {
     a.check={time:elapsed, x:p.x,z:p.z, kind:noise>.04?"noise":Math.random()<.6?"look":"hurry"};
     a.nextCheck=elapsed+8+Math.random()*8;
