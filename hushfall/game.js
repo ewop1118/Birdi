@@ -12,7 +12,7 @@ let mode = "title",
   held = {},
   previous = performance.now();
 const tutorial =
-  "Left stick to walk, push fully to run. Tap Crouch to stay low. Crouch in bushes, doors, dark corners or beside cars. Pounce from cover. In Snake form, keep still in the dark to coil, then tap Lunge when the ring closes. Hold Feed as you land and push the stick or A/D against each lunge. Release by the mark to spare. Set quick powers in Pause or Evolution. Rain cover shortens how far people hear you walk. Running and puddles still carry sound.<p>Climb (F) at a wall. Steer with the stick or WASD. Climb down with F, or keep still on a ledge and Jump down on them. Rest or feed to refill stamina. Enter (E) at a door or marked window. Slide into gold with a finger or A/D, then hold Turn or Space for each pin. Cancel with E. Inside, use E near the lamp, front door or window.</p><p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters and heave them in, or to car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or drop, 1–3 quick powers, T detective, M empire, Esc pause.";
+  "Left stick to walk, push fully to run. Tap Crouch to stay low. Crouch in bushes, doors, dark corners or beside cars. Pounce from cover. In Snake form, keep still in the dark to coil, then tap Lunge when the ring closes. Hold Feed as you land and push the stick or A/D against each lunge. Release by the mark to spare. Set quick powers in Pause or Evolution. Rain cover shortens how far people hear you walk. Running and puddles still carry sound.<p>Climb (F) at a wall. Steer with the stick or WASD. Climb down with F, or keep still on a ledge and Jump down on them. Rest or feed to refill stamina. Enter (E) at a door or marked window. Slide into gold with a finger or A/D, then hold Turn or Space for each pin. Cancel with E. Inside, use E near the lamp, front door or window.</p><p>◇ calm &nbsp; ? uneasy &nbsp; ⌕ searching &nbsp; ! fleeing<br>Freeze to settle nerves. Drag bodies to dumpsters and heave them in, or to car trunks, sewers and cellars. A hunter arrives at 60 suspicion.</p>Choose Hunt stick · Walk to avoid sprinting at full reach. Detail · Light reduces pixels and rain effects. Open the map to choose a walking route.<p>Keyboard · WASD, Shift run, C creep, drag mouse to look, Space action, E drag, Q switch style, F climb or drop, 1–3 quick powers, T detective, M empire, Esc pause. Map · N open, R clue, H home, X clear route.</p>";
 let notice = "";
 function notify(m) {
   notice = m;
@@ -117,6 +117,7 @@ function end(reason) {
   );
 }
 function restart({preparingStory=false, resume=false, quickHunt=false}={}) {
+  atlas.track(null);
   feedScenes.reset();takedowns.reset();
   refuge.leave(true);refuge.cancel();
   firstUse.reset();
@@ -239,8 +240,16 @@ $("gore").onclick = () => {
   for (let e of evidence) if (e.mesh) e.mesh.scale.setScalar(reduced ? 0.3 : 1);
 };
 function joystick(e) {
-  let r = $("stick").getBoundingClientRect(),
-    x = (e.clientX - r.left - r.width / 2) / (r.width * 0.4),
+  // The stick stays fixed during a drag. Only measure on acquisition or resize.
+  const h = held.stick;
+  if (!h.rect || h.width !== innerWidth || h.height !== innerHeight) {
+    h.rect = $("stick").getBoundingClientRect();
+    h.width = innerWidth;
+    h.height = innerHeight;
+  }
+  const r = h.rect;
+  if (!r.width || !r.height) return letGo("stick");
+  let x = (e.clientX - r.left - r.width / 2) / (r.width * 0.4),
     z = (r.top + r.height / 2 - e.clientY) / (r.width * 0.4),
     f = Math.max(1, hypot(x, z));
   stick.x = x / f;
@@ -396,25 +405,25 @@ function pausePortrait() {
   if (innerWidth < innerHeight) pause();
 }
 addEventListener("resize",pausePortrait);
+const labelPoint = new T.Vector3();
 function label(a) {
-  let v = new T.Vector3(a.x, 2.19 * a.model.body.scale.y, a.z).project(cam),
+  const d = dist(p,a);
+  if (a.dead || a.spared || a===victim || d >= (hasPerk(2) ? 32 : 20))
+    return hide(a.tag,true);
+  const v = labelPoint.set(a.x, 2.19 * a.model.body.scale.y, a.z).project(cam),
     visible =
       (1 - v.y) * innerHeight * 0.5 > barBottom + 26 &&
-      !a.dead &&
-      !a.spared &&
-      a !== victim &&
       v.z < 1 &&
       v.z > 0 &&
       Math.abs(v.x) < 1 &&
-      dist(p, a) < (hasPerk(2) ? 32 : 20) &&
       (evolution.pulse || clear(p, a, 0.01, 1.55));
   hide(a.tag, !visible);
   if (!visible) return;
   show(a.tag, "left", (v.x + 1) * 50 + "%");
   show(a.tag, "top", (1 - v.y) * 50 + "%");
-  show(a.tag, "text", (evolution.pulse ? "♥ " : "") + (isKnown(a) && dist(a, p) < 14 ? firstName(a.who.name) + " " : "") +
+  show(a.tag, "text", (evolution.pulse ? "♥ " : "") + (isKnown(a) && d < 14 ? firstName(a.who.name) + " " : "") +
     { Calm: "◇", Uneasy: "?", Searching: "⌕", Fleeing: "!" }[a.state] +
-    (target?.a === a ? " " + dist(p, a).toFixed(1) + " m" : "")+streetPowers.label(a)+journeys.label(a));
+    (target?.a === a ? " " + d.toFixed(1) + " m" : "")+streetPowers.label(a)+journeys.label(a));
   show(a.tag, "color", a.fear > 0 ? "#ff544e" : a.alert > 0.26 ? "#ffbe68" : "#f1f2dc");
 }
 // Write to the page only when a value changes. Phones pay for every write.
@@ -497,11 +506,12 @@ function ui() {
     homeWaypoint = route(p, home)[0] || home;
     repath = elapsed + 0.34;
   }
-  let dest = full
-    ? homeWaypoint
-    : people
-        .filter((a) => !a.dead && !a.spared && a.safe <= 0)
-        .sort((a, b) => dist(p, a) - dist(p, b))[0];
+  let dest = full ? homeWaypoint : null, closest = Infinity;
+  if (!full) for (const a of people) {
+    if (a.dead || a.spared || a.gone || a.hidden || a.safe > 0) continue;
+    const d = (p.x-a.x)**2 + (p.z-a.z)**2;
+    if (d < closest) { dest = a; closest = d; }
+  }
   const showDirection =
     !refuge.inside && !exposure && dest && !victim && !leap && !dragging && (full || (!target && !ready));
   show($("bearing"), "display", showDirection ? "block" : "none");
@@ -643,22 +653,53 @@ function frame(now) {
   watchSpeed(now);
   requestAnimationFrame(frame);
 }
-// If a device cannot hold about 40 frames a second, draw fewer pixels.
-let speedFrames = 0,
-  speedStart = 0;
+// These options belong to the device. Importing a campaign leaves them alone.
+let speedFrames = 0, speedStart = 0, steadySince = 0;
+function deviceToggle(id,on,off,apply) {
+  const button=$(id), key="hushfall."+id+".1";
+  let enabled=false;
+  try { enabled=localStorage.getItem(key)==="on"; } catch {}
+  function sync() {
+    button.textContent=enabled?on:off;
+    button.setAttribute("aria-pressed",String(enabled));
+    apply(enabled);
+  }
+  button.onclick=()=>{
+    enabled=!enabled;
+    try { localStorage.setItem(key,enabled?"on":"off"); } catch {}
+    sync();
+  };
+  sync();
+  return () => enabled;
+}
+const walkStick = deviceToggle("walkStick","Hunt stick · Walk","Hunt stick · Run",
+  on=>$("stick").classList.toggle("walking",on));
+const lightMode = deviceToggle("lightMode","Detail · Light","Detail · Auto",on=>{
+  speedFrames=steadySince=0;
+  detail = on ? .7 : 1;
+  resize();
+});
+// Lower pixel count quickly in a sustained slowdown. Recover one step only
+// after several good windows. A tab switch or pause never counts as a sample.
 function watchSpeed(now) {
-  if (!["story", "play"].includes(mode) || document.hidden) {
-    speedFrames = 0;
+  if (lightMode() || !["story", "play"].includes(mode) || document.hidden) {
+    speedFrames=steadySince=0;
     return;
   }
-  if (!speedFrames++) speedStart = now;
-  if (speedFrames < 121) return;
-  const each = (now - speedStart) / 120;
-  speedFrames = 0;
-  if (each > 25 && each < 200 && detail > 0.7) {
-    detail -= 0.15;
+  if (!speedFrames++) speedStart=now;
+  if (speedFrames<61) return;
+  const each=(now-speedStart)/60;
+  speedFrames=0;
+  if (each>26 && each<200 && detail>.7) {
+    detail=detail===1 ? .85 : .7;
+    resize();
+  } else if (each<19 && detail<1) {
+    if (!steadySince) steadySince=now;
+    if (now-steadySince<12000) return;
+    detail=detail===.7 ? .85 : 1;
     resize();
   }
+  steadySince=0;
 }
 // iOS can suspend audio after a call, a lock or a tab switch.
 function wakeSound() {

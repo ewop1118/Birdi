@@ -125,6 +125,72 @@ const atlas = (() => {
       return [];
     }
   }
+  // Only route to public, fixed places. Never track a moving person through
+  // a wall. The case follows the current clue, including a paid delivery.
+  let pin = null, course = [], origin = null, network = null, metres = 0;
+  function track(place) {
+    pin = place;
+    course = [];
+    origin = null;
+    metres = 0;
+    last = -Infinity;
+    close();
+  }
+  function updateCourse() {
+    if (!pin) return;
+    if (cab) { pin=null; course=[]; return; }
+    if (pin.kind === "case") {
+      const next = whistle.target();
+      if (!next) { pin=null; course=[]; return; }
+      if (next.x !== pin.x || next.z !== pin.z) origin = null;
+      pin = next;
+    }
+    // Use the actual foot graph. Reuse a route while the next turn is clear.
+    if (network === nodes && origin && !course.length && dist(p,origin)<.3) return;
+    if (!course.length || network !== nodes || !origin || dist(p,origin)>4 ||
+        (course.length && !clear(p,course[0],.32))) {
+      course = route(p,pin);
+      origin = {x:p.x,z:p.z};
+      network = nodes;
+    }
+    while (course.length > 1 && clear(p,course[1],.32)) course.shift();
+    let from = p;
+    metres = 0;
+    for (const turn of course) {
+      metres += dist(from,turn);
+      from = turn;
+    }
+  }
+  function trail(g,x,z,k,width) {
+    if (!course.length) return;
+    g.save();
+    g.lineJoin = g.lineCap = "round";
+    g.beginPath();
+    g.moveTo(x,z);
+    for (const v of course) g.lineTo(x+(v.x-p.x)*k,z+(v.z-p.z)*k);
+    g.strokeStyle = "#06151d";
+    g.lineWidth = width*1.9;
+    g.stroke();
+    g.strokeStyle = "#78f4dd";
+    g.lineWidth = width;
+    g.stroke();
+    const dx=x+(pin.x-p.x)*k, dy=z+(pin.z-p.z)*k;
+    g.beginPath();
+    g.arc(dx,dy,width*3.3,0,2*PI);
+    g.stroke();
+    g.restore();
+  }
+  const distanceText = () => !course.length ? "No route" : metres<1.6 ?
+    (pin.kind==="case" ? "Inspect" : "Here") : Math.ceil(metres)+" m";
+  function routeButton(place,icon) {
+    const button = document.createElement("button");
+    button.className = "mapRoute";
+    if (icon) button.append(icon);
+    button.append("↗ " + place.name);
+    button.setAttribute("aria-label","Route to "+place.name);
+    button.onclick = () => track(place);
+    side.append(button);
+  }
   // The same symbols at either size.
   function symbol(g, m, x, y, s) {
     g.save();
@@ -226,10 +292,12 @@ const atlas = (() => {
     g.fillRect(0, 0, size, size);
     const half = size / 2 / z;
     g.drawImage(sheet, (cx - half - X0) * K, (cz - half - Z0) * K, half * 2 * K, half * 2 * K, 0, 0, size, size);
+    updateCourse();
+    trail(g,size/2,size/2,z,4);
     for (const m of marks_()) {
       let x = size / 2 + (m.x - cx) * z, y = size / 2 + (m.z - cz) * z;
       const off = x < 12 || y < 12 || x > size - 12 || y > size - 12;
-      if (off && !["goal", "home", "work"].includes(m.kind)) continue;
+      if (off && !["goal", "home", "work"].includes(m.kind) && (!pin || m.name !== pin.name)) continue;
       if (off) {
         const k = Math.min(...[[x, size], [y, size]].map(([v, s]) => (s / 2 - 13) / Math.max(1, Math.abs(v - s / 2))));
         x = size / 2 + (x - size / 2) * k;
@@ -241,6 +309,7 @@ const atlas = (() => {
       if (m.kind === "paw") tag(g, m, x, y + 24, 17, size);
     }
     you(g, size / 2, size / 2, 9);
+    if (pin) tag(g,{name:distanceText(),c:"#9dffee"},size/2,size-13,20,size);
   }
   function show_(inspect=false) {
     if (!typefaces.loaded) return typefaces.ready.then(()=>show_(inspect));
@@ -260,6 +329,8 @@ const atlas = (() => {
     page.style.height = H * k + "px";
     const g = page.getContext("2d"), s = k * dpr;
     g.drawImage(sheet, 0, 0, page.width, page.height);
+    updateCourse();
+    trail(g,(p.x-X0)*s,(p.z-Z0)*s,s,2.2*dpr);
     for (const m of list) {
       symbol(g, m, (m.x - X0) * s, (m.z - Z0) * s, (m.kind === "friend" || m.kind === "someone" ? 6 : 7.5) * dpr);
       if (m.kind === "paw") tag(g, m, (m.x - X0) * s, (m.z - Z0) * s - 14 * dpr, 12 * dpr, page.width);
@@ -278,8 +349,20 @@ const atlas = (() => {
       btn.onclick=investigate;
       side.append(btn);
     }
+    if (pin) {
+      const stop = document.createElement("button");
+      stop.textContent = "Clear route · "+pin.name+" · "+distanceText();
+      stop.onclick = () => track(null);
+      side.append(stop);
+    }
+    if (!cab) {
+      const caption = document.createElement("i");
+      caption.textContent = "Choose a walking route";
+      side.append(caption);
+    }
     const shown = new Set();
-    const lines = [{ kind: "you", name: "Me" }, ...list.filter((m) => m.name)];
+    const lines = [...list.filter(m=>m.kind==="case"),
+      ...list.filter(m=>m.name && m.kind!=="case"), {kind:"you",name:"Me"}];
     for (const m of lines) {
       if (shown.has(m.name) || (m.kind === "goal" && list.some((o) => o !== m && o.kind !== "goal" && dist(o, m) < 1.5))) continue;
       shown.add(m.name);
@@ -298,9 +381,13 @@ const atlas = (() => {
         q.fill();
         q.restore();
       } else symbol(q, m, 20, 20, 12);
-      row.append(key, m.name);
-      side.append(row);
+      if (!cab && ["case","home","work","paw","shop"].includes(m.kind)) routeButton(m,key);
+      else {
+        row.append(key, m.name);
+        side.append(row);
+      }
     }
+    if (!cab) for (const [name,x,z] of spots) routeButton({name,x,z,kind:"district"});
     const missing = Object.keys(storefronts).filter((x) => !known(x)).length;
     if (missing && was === "story") {
       const hint = document.createElement("i");
@@ -332,6 +419,14 @@ const atlas = (() => {
   page.onclick = close;
   addEventListener("keydown", (e) => {
     if (e.repeat) return;
+    if (open && !caseInput && !cab && ["KeyR","KeyH","KeyX"].includes(e.code)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (e.code==="KeyX") track(null);
+      else if (e.code==="KeyH") track({...home,name:"Home",kind:"home"});
+      else { const lead=whistle.target(); if (lead) track(lead); }
+      return;
+    }
     if(open && (e.code==="KeyJ" || (caseInput && /^Digit[1-4]$/.test(e.code)))){
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -345,5 +440,5 @@ const atlas = (() => {
       close();
     } else if (e.code === "KeyB" && mode === "story" && !purse.hidden && !storyLocked()) openBag();
   }, true);
-  return { ui, show: show_, close, marks: marks_, get open() { return open; } };
+  return { ui, show: show_, close, track, marks: marks_, get open() { return open; } };
 })();

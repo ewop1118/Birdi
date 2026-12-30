@@ -8,6 +8,15 @@ Open the hosted page in landscape Safari with WebGL enabled. For a full-screen l
 
 The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
 
+## Build 130 · Walking routes and mobile controls
+
+Tap the minimap or press **N**. Choose a row marked **↗** and follow the mint line. The distance counts the turns along the walking route. Take another street and the map redraws the path. You still steer, and the route does not account for witnesses or patrols. **Clear route** removes it. A new hunt starts without a pin.
+
+- Choose the envelope to follow The Third Whistle. The pin moves to the next clue or delivery address when the story advances. In a hunt, you can also pick **Mark route** from a clue. Open the map when you arrive and select **Inspect**.
+- On PC, while the map is open, press **R** for the current clue, **H** for home or **X** to clear the route. Use **J** to read the case.
+- In the main or pause menu, switch **Hunt stick · Run** to **Hunt stick · Walk** to prevent accidental sprints at full thumb reach. A shorter push still creeps. The switch leaves keyboard sprint, wall climbing and feeding controls alone.
+- **Detail · Auto** lowers the render resolution during sustained slowdowns and restores it gradually after smooth play. **Detail · Light** holds the lower resolution and uses fewer rain effects. Both switches stay on this device, separate from the campaign.
+
 ## Build 129 · Rain cover
 
 During outdoor hunts, watch for **Rain cover** above the controls. When a shower gets heavy, ordinary footsteps on dry paving travel 45% less far. Use the downpour to close in behind a walker. Light and sight still matter. Running, dragging, impacts and splashing through pools stay loud. A nearby walker who already heard you will still investigate.

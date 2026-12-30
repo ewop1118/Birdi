@@ -34,7 +34,11 @@ function check(label,scenario) {
   const els = {}, data = new Map([["hushfall.feedScenes.1","off"]]);
   const ctx = Object.assign(global,{
     console, performance, assert, innerWidth:844, innerHeight:390,
-    addEventListener(type,fn){if(type==="keydown")ctx.keyListeners.push(fn)},
+    touchListeners:{},
+    addEventListener(type,fn){
+      if(type==="keydown")ctx.keyListeners.push(fn);
+      if(type.startsWith("touch"))(ctx.touchListeners[type]??=[]).push(fn);
+    },
     keyListeners:[], requestAnimationFrame(){},
     getComputedStyle:()=>({getPropertyValue:()=>"0px"}),
     document:{
@@ -2190,4 +2194,165 @@ check("Last Ferry audio routing",function(){
   mode="map";play(37);assert(!audio.shower.gain.value && !audio.yard.gain.value);
   mode="play";Object.assign(p,{x:0,z:0});play(38);
   assert(audio.shower.gain.value && !audio.yard.gain.value);
+});
+
+check("Map routes and live clue changes",function(){
+  typefaces.ready.then(()=>{
+    saveData={ch:4};restart();
+    Object.assign(p,{x:0,z:0});
+    const map=document.body.children.find(o=>o.id==="atlas"),side=map.children[1];
+    const hot=code=>keyListeners.forEach(fn=>fn({code,stopImmediatePropagation(){},preventDefault(){}}));
+    const status=()=>side.children.find(b=>String(b.textContent).startsWith("Clear route"))?.textContent;
+    const chooseRoute=name=>{
+      const button=side.children.find(o=>o.className==="mapRoute" && o.children.includes("↗ "+name));
+      assert(button,name);button.onclick();
+      assert(!atlas.open && mode==="play");
+    };
+    const start=elapsed;
+    atlas.show();
+    assert(!status());
+    chooseRoute("Kiln Yard");
+    atlas.ui();atlas.show();
+    assert.match(status(),/Kiln Yard · [0-9]+ m/);
+    hot("KeyX");assert(!atlas.open);
+    atlas.show();assert(!status());
+    hot("KeyR");atlas.ui();atlas.show();
+    assert.match(status(),/Blue cord/);
+    atlas.close();
+    const o=whistle.target();
+    Object.assign(p,{x:o.x,z:o.z});
+    atlas.show();assert.match(status(),/Inspect/);hot("KeyJ");
+    const take=map.children[3].children.find(el=>el.textContent?.endsWith?.("Take the key"));
+    assert(take);take.onclick();
+    const mark=map.children[3].children.find(el=>el.textContent?.endsWith?.("Mark route"));
+    assert(mark);mark.onclick();atlas.ui();atlas.show();
+    assert.match(status(),/Signal box/);
+    atlas.close();
+    saveData.whistle={step:"fire",branch:"fire"};atlas.show();
+    assert.match(status(),/Furnace/);
+    hot("KeyH");atlas.show();assert.match(status(),/Home/);
+    assert.equal(elapsed,start);
+    atlas.close();restart();atlas.show();assert(!status(),"fresh hunt");
+    atlas.close();
+  });
+});
+
+check("Routes respect gates and clearances",function(){
+  saveData={ch:4};restart();
+  for(const memories of [0,6,0]){
+    saveData.memories=memories;eastQuay.sync();
+    const places=[home,storefronts.pets.door,{x:54.4,z:-21},{x:23,z:36.8},{x:41,z:36.8},
+      {x:12.2,z:-21.2},{x:.5,z:33},whistle.target()];
+    for(const [x,z] of NIGHT.starts){
+      if(x>=59 && !memories)continue;
+      for(const goal of places)for(const fn of [route,pavement]){
+        let from={x,z};
+        const path=fn(from,goal);
+        assert(path.length,fn.name+" from "+x+","+z+" to "+goal.x+","+goal.z);
+        for(const n of path){
+          assert(clear(from,n,.32),"blocked segment");
+          if(!memories)assert(n.x<59);
+          from=n;
+        }
+        assert.equal(from,goal);
+      }
+    }
+    assert.equal(!!route(home,{x:100,z:-10}).length,!!memories);
+  }
+});
+
+check("Walk stick, camera and adaptive detail",function(){
+  saveData={ch:4};restart();
+  Object.assign(p,{x:0,z:10,dir:0,yaw:0});
+  const pad=$("stick"),camPad=$("look");
+  let reads=0;
+  pad.getBoundingClientRect=()=>{reads++;return {left:30,top:200,width:100,height:100}};
+  const ptr=(id,x,y)=>({pointerType:"touch",pointerId:id,clientX:x,clientY:y,preventDefault(){}});
+  pad.onpointerdown(ptr(2,80,208));
+  for(let j=0;j<30;j++)pad.onpointermove(ptr(2,80,202));
+  assert.equal(reads,1);
+  player(1/30);assert(running());
+  camPad.onpointerdown(ptr(3,480,205));camPad.onpointermove(ptr(3,520,200));
+  assert(p.yaw>.1 && stick.z===1);
+  camPad.onpointercancel(ptr(3));assert(!held.look && stick.z===1);
+  pad.onlostpointercapture(ptr(2));assert(!held.stick && !stick.z);
+  pause();$("walkStick").onclick();start();
+  assert.equal(localStorage.getItem("hushfall.walkStick.1"),"on");
+  pad.onpointerdown(ptr(4,80,204));
+  player(1/30);assert(Math.abs(p.speed-S.walk)<.01);
+  pad.onpointermove(ptr(4,80,239));player(1/30);assert(p.speed>0 && p.speed<S.walk);
+  innerWidth=667;pad.onpointermove(ptr(4,80,204));assert.equal(reads,3);
+  pad.onpointerup(ptr(4));keys.KeyW=keys.ShiftLeft=true;
+  player(1/30);assert(running(),"keyboard sprint remains available");
+  resetInput();
+  let now=1000;
+  const frames=(n,ms)=>{for(let j=0;j<n;j++)watchSpeed(now+=ms)};
+  frames(122,33);assert.equal(detail,.7);
+  frames(300,16);assert.equal(detail,.7);
+  frames(570,16);assert.equal(detail,.85);
+  frames(900,16);assert.equal(detail,1);
+  $("lightMode").onclick();frames(1000,16);assert.equal(detail,.7);
+  $("lightMode").onclick();assert.equal(detail,1);
+});
+
+check("Combined Safari touch release",function(){
+  let count=0;
+  const button={onclick(){},click(){count++},isConnected:true,closest:s=>s.startsWith("button")?button:null,
+    getClientRects:()=>[{}],matches:()=>false};
+  const pad={closest:selector=>selector.includes("#stick")?pad:null};
+  const finger=(identifier,target,x=100)=>({identifier,target,clientX:x,clientY:40});
+  const tap=finger(2,button),stickTouch=finger(1,pad);
+  function send(type,changedTouches,touches=[]){
+    let prevented=false;
+    const e={type,touches,changedTouches,cancelable:true,target:button,preventDefault(){prevented=true}};
+    for(const fn of touchListeners[type])fn(e);
+    return prevented;
+  }
+  for(let i=0;i<12;i++){
+    send("touchstart",[stickTouch,tap],[stickTouch,tap]);
+    send("touchmove",[stickTouch],[stickTouch,tap]);
+    assert(send("touchend",i%2?[tap,stickTouch]:[stickTouch,tap]));
+  }
+  assert.equal(count,12);
+  send("touchstart",[tap]);send("touchmove",[finger(2,button,135)]);send("touchend",[tap]);
+  send("touchstart",[tap]);send("touchcancel",[tap]);send("touchend",[tap]);
+  const both=[tap,finger(3,button)];send("touchstart",both,both);send("touchend",both);
+  assert.equal(count,12,"scroll, cancellation and conflicting taps ignored");
+});
+
+// Follow the actual minimap line with pointer input. This exercises the
+// renderer coordinates, camera-relative controls and collision independently
+// of the route planner. Keep encounters out of this navigation test.
+check("Walk the minimap with the touch stick",function(){
+  typefaces.ready.then(()=>{
+    saveData={ch:4,memories:6};restart();
+    const pad=$("stick"), mini=$("hud").children.find(e=>e.id==="minimap").children[0];
+    const ptr=(x,z)=>({pointerId:10,pointerType:"touch",clientX:80+40*x,clientY:220-40*z,preventDefault(){}});
+    pad.getBoundingClientRect=()=>({left:30,top:170,width:100,height:100});
+    let time=performance.now(),points=[],drawing=false;
+    Object.defineProperty(performance,"now",{value:()=>time,configurable:true});
+    mini.moveTo=(x,z)=>{drawing=x===92 && z===92};
+    mini.lineTo=(x,z)=>{if(drawing)points.push({x:p.x+(x-92)/5.4,z:p.z+(z-92)/5.4})};
+    mini.stroke=()=>{drawing=false};
+    for(const a of people)Object.assign(a,{x:0,z:-21,safe:99,dead:true});
+    Object.assign(p,{x:0,z:9,dir:0,yaw:0});
+    $("walkStick").onclick();
+    for(const place of [{x:23,z:36.55},{x:32,z:32.2},{x:40,z:29.3},{x:28.1,z:-17.6},
+        storefronts.pets.door,{x:100,z:-10},home]){
+      atlas.track(place);
+      pad.onpointerdown(ptr(0,0));
+      for(let j=0;j<2000 && dist(p,place)>1.25;j++){
+        if(j%3===0){
+          time+=100;points=[];atlas.ui();
+          assert(points.length,"missing minimap line");
+          const next=points.find(q=>dist(p,q)>.12)||place;
+          const dir=angle(p,next)-viewYaw();
+          pad.onpointermove(ptr(sin(dir),cos(dir)));
+        }
+        elapsed+=1/30;player(1/30);
+      }
+      pad.onpointerup(ptr(0,0));
+      assert(dist(p,place)<=1.25,"could not walk to "+place.x+","+place.z);
+    }
+  });
 });

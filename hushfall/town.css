@@ -189,6 +189,9 @@
 #atlas .legend {
   width: min(260px, 27vw);
   max-height: calc(100vh - 90px);
+  max-height: calc(100dvh - 96px - env(safe-area-inset-bottom));
+  margin-bottom: calc(56px + env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
   overflow-y: auto;
   touch-action: pan-y;
   display: flex;
@@ -217,6 +220,7 @@
   color: #e6dfcf;
 }
 .legend canvas {
+  flex: none;
   position: static;
   width: 20px;
   height: 20px;
@@ -315,3 +319,16 @@ body.memory > canvas {
 }
 #whistleCard button { min-width: 20%; margin: 3px }
 #whistleCard button:active { background: #33615f }
+
+
+#atlas .legend .mapRoute {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #d7f3e8;
+  background: #10232a;
+  text-transform: none;
+  text-align: left;
+}
+#atlas .legend .mapRoute:active { background: #28545a }
+#atlas .legend button:focus-visible { outline: 2px solid #ffd287; outline-offset: -3px }

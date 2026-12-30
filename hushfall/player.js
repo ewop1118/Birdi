@@ -70,7 +70,7 @@ function player(dt) {
             : m > 0.88 &&
                 (keys.ShiftLeft ||
                   keys.ShiftRight ||
-                  hypot(stick.x, stick.z) > 0.88)
+                  (!walkStick() && hypot(stick.x, stick.z) > 0.88))
               ? S.run
               : S.walk;
       if (hasPerk(1) && !low) s *= 1.1;

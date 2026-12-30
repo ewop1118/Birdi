@@ -99,6 +99,7 @@ const whistle = (() => {
       const next=target();
       const options=street.slice();
       if(next && story)options.unshift(["Walk there",()=>{const g=goal();close();walkTo=g}]);
+      if (next && !story) options.push(["Mark route",()=>atlas.track(next)]);
       draw(title,words+(next?"\n\n"+next.where:""),options);
     }
     function choose(){
