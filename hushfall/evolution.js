@@ -6,7 +6,7 @@ const evolution = (() => {
     ["Shadow",["Slip",45,"Dash ahead from shadow."],["Bats",80,"Break pursuit as a swarm for four seconds."],["Blackout",110,"Extinguish the nearest lamp for this night."]],
     ["Mind",["Pulse",40,"Trace hearts through walls for twelve seconds."],["Calm",65,"Soothe a frightened person nearby."],["Forget",100,"Erase a nearby witness’s memory."]]
   ];
-  const costs = {Wings:6,Slip:4,Bats:10,Blackout:5,Pulse:3,Calm:4,Forget:8,Hush:4,Lure:5};
+  const costs = {Wings:6,Slip:4,Bats:10,Blackout:5,Pulse:3,Calm:4,Forget:8,Hush:4,Lure:5,Voice:0};
   const bank = () => saveData.evolution ??= {blood:0,levels:[0,0,0]};
   const level = i => saveData.evolution?.levels[i] || 0;
   let until = 0, vision = 0, rig, signature, wings = [], out = [];
@@ -30,6 +30,7 @@ const evolution = (() => {
     return null;
   };
   function knows(name) {
+    if(name==="Voice")return knows("Lure") && knows("Calm");
     if(name==="Hush")return knows("Snake");
     if(name==="Lure")return knows("Snake") && knows("Pulse");
     const at = place(name);
@@ -244,6 +245,11 @@ const evolution = (() => {
     return true;
   }
   function use(name) {
+    if(name==="Voice"){
+      if(streetPowers.cast(name))longNight.used(name);
+      else if(!borrowedVoice.confirming)denial=notice;
+      return;
+    }
     if(hunger+cost(name)>=100) return notify("Too hungry");
     let ok=true;
     switch(name) {
@@ -278,8 +284,8 @@ const evolution = (() => {
   const buttons = [1,2,3].map(i=>document.getElementById("quick"+i));
   function slots() {
     const b=bank();
-    // Keep the original slot order on saves from before the two variations.
-    if(!b.quick) b.quick=names.filter(n=>n!=="Hush" && n!=="Lure" && knows(n)).slice(0,3);
+    // Derived powers must never displace the original slots on older saves.
+    if(!b.quick) b.quick=names.filter(n=>n!=="Hush" && n!=="Lure" && n!=="Voice" && knows(n)).slice(0,3);
     return b.quick;
   }
   function equipped() {
@@ -293,7 +299,7 @@ const evolution = (() => {
     const q=slots();
     function chooseSlot(i) {
       panel("Button "+(i+1),"Choose a power. Choosing one already equipped swaps buttons.",[
-        ...names.filter(knows).map(n=>[n+" +"+cost(n),()=>{
+        ...names.filter(knows).map(n=>[n==="Voice"?"Borrow a voice · humanity":n+" +"+cost(n),()=>{
           const old=q.indexOf(n);
           if(old>=0)q[old]=q[i];
           q[i]=n;
@@ -304,20 +310,23 @@ const evolution = (() => {
         ["Back",()=>configure(back)]
       ],true);
     }
-    panel("Quick powers",knows("Hush")
-      ? "Hush silences steps for 7s. "+(knows("Lure")?"Lure calls one walker to this spot. Move away.":"")+" Each use raises hunger."
-      : "Choose a button. Each use raises hunger.",[
+    const help=knows("Hush")?"Hush silences steps for 7s. ":"Choose a button. ";
+    const lure=knows("Lure")?"Lure calls one walker to this spot. Move away. ":"";
+    const voice=knows("Voice")
+      ? "Voice copies your last feed. Press once to see the humanity price, again to call. A nearby double or a found body gives you away."
+      : "Each use raises hunger.";
+    panel("Quick powers",help+lure+voice,[
       ...buttons.map((_,i)=>[(i+1)+" · "+(q[i]||"Empty"),()=>chooseSlot(i)]),
       ["Back",back]
     ],true);
   }
   function reason(n) {
     if(!predator.free())return "Busy";
-    if(hunger+cost(n)>=100)return "Too hungry";
+    if(n!=="Voice" && hunger+cost(n)>=100)return "Too hungry";
     if(n==="Wings")return predator.glide(true)?"":"Face another roof from above";
     if(n==="Pulse")return elapsed<vision?"Pulse already active":"";
     if(predator.high)return "Descend first";
-    if(n==="Hush" || n==="Lure")return streetPowers.reason(n);
+    if(n==="Hush" || n==="Lure" || n==="Voice")return streetPowers.reason(n);
     if(n==="Slip"){
       if(cathedral.active?!cathedral.shadow():p.lit>=lightField.exposed)return "Find shadow first";
       if(blocked(p.x+sin(p.yaw)*.18,p.z-cos(p.yaw)*.18))return "Path blocked";
@@ -335,6 +344,7 @@ const evolution = (() => {
     const n=equipped()[i];
     if(!n || !(knows(n) || (cathedral.active && n==="Pulse")))return;
     const why=reason(n);
+    if(n!=="Voice" || why)borrowedVoice.cancel();
     denial=why;
     if(why)return notify(why);
     use(n);
@@ -349,8 +359,11 @@ const evolution = (() => {
       if(!n)return;
       const seconds=n==="Pulse"?Math.max(0,Math.ceil(vision-elapsed)):
         n==="Bats"?Math.max(0,Math.ceil(until-elapsed)):streetPowers.remaining(n);
-      show(el,"text",n+"\n"+(seconds?seconds+"s":"+"+cost(n)));
-      el.classList.toggle("inUse",n!=="Lure" && !!seconds);
+      const voice=n==="Voice";
+      const fee=voice && borrowedVoice.price();
+      const price=voice?(fee?"−"+fee+" H":"Feed"):"+"+cost(n);
+      show(el,"text",(voice && borrowedVoice.confirming?"Call?":n)+"\n"+(seconds?seconds+"s":price));
+      el.classList.toggle("inUse",!voice && n!=="Lure" && !!seconds);
       el.classList.toggle("unavailable",!!reason(n));
     });
   }

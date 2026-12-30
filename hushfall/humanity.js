@@ -4,6 +4,30 @@ const humanity = (() => {
   function record() {
     return saveData.conscience ??= {score:75,relations:{},history:[],services:[],strain:0};
   }
+  const voicePrice=dead=>dead?5:2;
+  function borrow(name,dead){
+    const c=record(), cost=voicePrice(dead);
+    if(c.score<cost)return false;
+    c.score-=cost;
+    c.history.push({night:town().night,name,fate:"voice borrowed · −"+cost});
+    keepTown();
+    return true;
+  }
+  function heardVoice(name,listener,dead){
+    record().voiceRumour={name,listener,dead,night:town().night};
+    keepTown();
+  }
+  function rumour(who){
+    const r=saveData.conscience?.voiceRumour;
+    if(!r || town().night-r.night>1 || who.name===r.name)return "";
+    const name=firstName(r.name), ear=firstName(r.listener);
+    if(who.name===r.listener)return r.dead
+      ? "They’d found "+name+"’s body. Then I heard that voice."
+      : "I heard "+name+" call out. I could see their lips. They never moved.";
+    return r.dead
+      ? ear+" heard "+name+" calling after they found the body."
+      : ear+" heard two of them. Both sounded like "+name+".";
+  }
   function deed(name,death) {
     const c=record();
     c.history.push({night:town().night,name,fate:death?"killed":"spared"});
@@ -139,7 +163,7 @@ const humanity = (() => {
   function vigilTick(){
     for (let j=0;j<flames.length;j++) flames[j].scale.y=.14+.038*sin(roomTime*14+j*3);
   }
-  return {locks,support,ledger,record,absent,deed,begin,talk,service,goals,vigilTick,finish,morningReport,shiftEffect,
+  return {voicePrice,borrow,heardVoice,rumour,locks,support,ledger,record,absent,deed,begin,talk,service,goals,vigilTick,finish,morningReport,shiftEffect,
     clear(){vigil.visible=false;for(const g of doors)g.visible=false},
     get due(){return !!saveData.conscience?.due}
   };

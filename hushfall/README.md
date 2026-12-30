@@ -2,6 +2,14 @@
 
 Playable chapters I–III lead through First Hunger to repeatable six-minute hunts in Chapter IV. Start New story or use Chapters to test a section. Tap a name or objective to walk there, or move manually and press the action button. Tap Pour and stop inside the marked zone. Choose and name a pet, then fill its bowl and pet it. Over three nights decide who to trust. Follow the drops to the lair. Walk back injured, deal with the wound and make it through the following day before the change. Story progress saves locally in this browser. Chapters starts a temporary replay. Exit replay or reload to return to the main campaign. New game asks for confirmation before character creation and replaces the campaign on job selection. Continue restores your last stable position and facing during a hunt. The clock, blood and street activity still restart as before.
 
+## Borrow a voice · isolated prototype on Build 131
+
+The current build still needs a physical iPhone or iPad playthrough. Keep this patch on a separate local origin with disposable saves while reviewing it. No release or repository change is approved.
+
+Once you know Lure and Calm, equip **Borrow a voice** under **Pause → Quick powers**. Finish a feed that gives blood. Back on the street, tap **Voice** or press its number (1–3). Read the speaker, listener and humanity cost. Press again within four seconds to call. A changed listener needs a fresh confirmation. The offer expires for free. Calls cost 2 humanity for a survivor or 5 for the dead, even if exposed. Recovery takes 20 seconds.
+
+A friend within 24 m runs to you with their guard down. Without a friend, the nearest calm passer-by within 10 m responds. The listener follows your movements for up to 12 seconds. Running, visible violence and evidence can break the spell. A living double within 8 m of either of you, or discovery of the body, can cause panic and gossip. Using the voice leaves a ledger entry. Only the latest rumour carries into the next shift. Feeding on someone else replaces the voice once you gain blood. Restarting a hunt, including on reload, clears it along with the other street effects.
+
 ## Play
 
 Open the hosted page in landscape Safari with WebGL enabled. For a full-screen launch on iPhone or iPad, use Safari’s Share menu, choose Add to Home Screen, enable Open as Web App if shown, then launch Hushfall from its icon. Tap The Hunt to start the clock and unlock sound. On a computer, open index.html directly or run `python3 -m http.server 8000` in this directory and open http://localhost:8000 in a browser. There is no build step or CDN.
@@ -161,7 +169,7 @@ The hunts begin with Pounce and basic wall climbing. Every other ability is lear
 
 Snake (Q) slips silently along walls and through smaller gaps. Stand still in shadow and it coils: a ring closes around you, and a mark settles on whoever you would hit. When the ring is full, tap Lunge to strike up to four metres. Turning the camera does not break the coil. Moving does. An uncoiled strike is risky and needs 1.65 metres. Jaguar climbs crates and brass ladders (Climb, F). Walk along the roof, face the street and drop on a target within six metres. Down (F) returns to the spot you climbed from.
 
-Claws give one extra grip, or one and a half after practice (+2 hunger on a grip). Bound adds two metres of reach (+4 when needed). Wall climbing never costs hunger. Choose Quick powers from Evolution at home or while paused. Learned powers fill unused slots. Tap a button or press 1, 2 or 3 to use it immediately. The number is hunger cost. Tap a dim button for the reason it is unavailable. The cathedral supplies Pulse for the tomb and prioritizes learned Wings on roofs.
+Claws give one extra grip, or one and a half after practice (+2 hunger on a grip). Bound adds two metres of reach (+4 when needed). Wall climbing never costs hunger. Choose Quick powers from Evolution at home or while paused. Learned powers fill unused slots. Tap a button or press 1, 2 or 3. A plus sign shows hunger cost. Voice shows its humanity cost and asks for a second press. Tap a dim button for the reason it is unavailable. The cathedral supplies Pulse for the tomb and prioritizes learned Wings on roofs.
 
 Before practice, Pulse costs 3, Slip and Calm cost 4, Blackout costs 5, Wings costs 6, Forget costs 8 and Bats costs 10. Slip dashes out of darkness, Bats is four seconds nobody can see, Blackout puts a lamp out until dawn, Pulse shows hearts through walls for twelve seconds, Calm settles a frightened person, Forget removes a witness’s memory, and Wings glide to another roof while perched.
 

@@ -370,6 +370,7 @@ const refuge=(()=>{
       h.discovery=0;
       if(h.discovered)continue;
       h.discovered=true;
+      borrowedVoice.discovered(h.outcome?.who);
       raise(14,"Body found",h.door,{charged:0});alertStreet(h,"A body was found inside");
     }
   }

@@ -204,7 +204,11 @@ function buildFace(head, part, L, skin, brow, hero) {
   const lip = mixColor(skin, 0x93404a, hero ? 0.22 : 0.3);
   for (const s of [-1, 1])
     put("ball", s * mw * 0.2, 0.0645 + up * 0.38 + s * smirk * 0.012, -0.118, mw * 0.6, up * 1.25, 0.034, dim(lip, 0.82), smirk - s * 0.12);
-  put("ball", 0, 0.0645 - low * 0.42, -0.118, mw * 0.8, low * 1.45, 0.037, lip, smirk);
+  const lowerLip=put("ball", 0, 0.0645 - low * 0.42, -0.118, mw * 0.8, low * 1.45, 0.037, lip, smirk);
+  if(hero){
+    head.lowerLip=lowerLip;
+    lowerLip.restY=lowerLip.position.y;
+  }
   put("block", 0, 0.065, -0.1265, mw * 0.92, 0.0045, 0.02, dim(skin, 0.36), smirk);
   if (hero)
     for (const s of [-1, 1]) put("block", s * 0.021, 0.056, -0.138, 0.008, 0.018, 0.008, 0xf3eee6);
