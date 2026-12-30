@@ -8,6 +8,12 @@ Open the hosted page in landscape Safari with WebGL enabled. For a full-screen l
 
 The game lives in `Birdi/hushfall/`. From the repository root run `python3 -m http.server 8000` and open http://localhost:8000/hushfall/. When the repository root containing this folder is published by Pages, the game lives at https://ewop1118.github.io/Birdi/hushfall/. Keep the trailing slash. Creating the branch does not publish it. Leave the existing Pages source intact and include this folder in the deployed site when ready.
 
+## Build 126 · The Third Whistle
+
+On an evening before work or outside during a Chapter IV hunt, open the corner map and tap **Third whistle**. Follow the turquoise envelope to the Ropewalk. On ordinary evenings **Walk there** takes you to each clue. During hunts, steer there yourself and choose **Inspect** on the map. On PC press N for the map, J for the story and 1–4 for the numbered choices. Close with N or Escape.
+
+The signal box shows the call in writing, so the bells can be solved with sound off. You can change your mind until the page burns or the book changes hands. Check the Ropewalk on a later day or hunt for Ada’s answer. Afterward, pick up a paid round from the signal box or the print works. There are five addresses, and you can finish one delivery per day or hunt. The story is optional and travels with the campaign save.
+
 ## Build 125 · The south works
 
 Follow Market Street south and slip past either side of the road tunnel to find the Ropewalk. Cross behind the rope drums to Kiln Yard, then come out beside the Third Street tunnel. The works are open from the beginning. The map names both yards. The kiln blocks the view across the yard, but anyone crossing in front of its fire is easy to see. During a hunt, look for two new crates and watch the shift doors for people heading home.

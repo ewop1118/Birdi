@@ -291,6 +291,8 @@ const daily = (() => {
       room("bar");
     } });
     list.push(...eventGoals());
+    const clue=whistle.goal();
+    if(clue && dist(p,clue)<10)list.push(clue);
     for (const [k, o] of Object.entries(storefronts)) {
       // An empty bowl at home points you to the paw sign from anywhere.
       if (dist(p, o.door) > 7.5 && !(k === "pets" && needsFood())) continue;

@@ -282,3 +282,36 @@ body.memory > canvas {
   border-color: #d8604a;
   color: #ffcdb8;
 }
+
+#atlas .legend button, #whistleCard button {
+  flex: none;
+  height: auto;
+  min-height: 46px;
+  padding: 8px 10px;
+  font-size: 14px;
+  letter-spacing: .5px;
+  background: #153038;
+  border-color: #619b99;
+  color: #b7f5ec;
+}
+#whistleCard * { touch-action: pan-y }
+#whistleCard {
+  width: min(600px, 92vw);
+  max-height: calc(100vh - 105px);
+  max-height: calc(100dvh - 105px);
+  margin-bottom: 58px;
+  padding: 14px 18px;
+  background: #101e27;
+  border: 1px solid #927958;
+  overflow-y: auto;
+  touch-action: pan-y;
+  text-align: center;
+}
+#whistleCard b { color: #eac18b; font: 22px var(--story-font) }
+#whistleCard p {
+  margin: 10px 0;
+  font: clamp(16px, 4vh, 20px)/1.25 var(--story-font);
+  white-space: pre-line;
+}
+#whistleCard button { min-width: 20%; margin: 3px }
+#whistleCard button:active { background: #33615f }

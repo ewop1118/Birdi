@@ -34,7 +34,8 @@ function check(label,scenario) {
   const els = {}, data = new Map([["hushfall.feedScenes.1","off"]]);
   const ctx = Object.assign(global,{
     console, performance, assert, innerWidth:844, innerHeight:390,
-    addEventListener(){}, requestAnimationFrame(){},
+    addEventListener(type,fn){if(type==="keydown")ctx.keyListeners.push(fn)},
+    keyListeners:[], requestAnimationFrame(){},
     getComputedStyle:()=>({getPropertyValue:()=>"0px"}),
     document:{
       fonts:{load:()=>Promise.resolve([])}, body:element(), documentElement:element(), createElement:element,
@@ -1804,5 +1805,76 @@ check("South works",function(){
       assert(atlas.open && panel.children[1].children[1].textContent.includes(name),name);
       atlas.close();assert.equal(mode,"play");
     }
+  });
+});
+
+check("Third whistle",function(){
+  typefaces.ready.then(()=>{
+    const map=document.body.children.find(el=>el.id==="atlas"),card=map.children[3];
+    const key=code=>keyListeners.forEach(fn=>fn({code,preventDefault(){},stopImmediatePropagation(){}}));
+    const click=label=>{
+      const b=card.children.find(el=>el.textContent?.endsWith?.(" · "+label));
+      assert(b,"missing "+label+" in "+card.children.map(el=>el.textContent).join("|"));
+      b.onclick();
+    };
+    function inspect(){
+      const o=whistle.target();
+      assert(o && !blocked(o.x,o.z,.32) && route(p,o).length,o?.name);
+      assert(atlas.marks().some(m=>m.kind==="case" && m.name===o.name));
+      Object.assign(p,{x:o.x,z:o.z});
+      atlas.show();map.children[1].children[2].onclick();
+      assert(atlas.open && !card.hidden);
+    }
+    function unlock(){
+      click("High");assert(card.children[1].textContent.includes("slipped"));
+      click("Hear call");
+      for(const key of ["Low","Middle","High","Low"])click(key);
+      assert.equal(saveData.whistle.step,"decide");
+    }
+    nextJob=0;launch(1);dismiss();room("town");dismiss();
+    const initial=wallet.cash;
+    Object.assign(p,{x:17,z:22});
+    atlas.show(true);click("Walk there");
+    function arrive(){
+      for(let i=0;i<2200 && walkTo;i++)storyStep(1/30);
+      assert(atlas.open && !card.hidden && !walkTo,"automatic arrival");
+    }
+    arrive();click("Take the key");click("Walk there");arrive();
+    unlock();atlas.close();assert.equal(mode,"story");
+    saveData=JSON.parse(localStorage.getItem(slot));launch(1,true);dismiss();
+    inspect();click("Take his page");click("Walk there");arrive();
+    click("Burn the page");atlas.close();
+    assert.equal(wallet.cash,initial);assert(!whistle.target());
+    daily.nextDay();dismiss();room("town");dismiss();
+    inspect();click("Accept £12");atlas.close();
+    assert.equal(wallet.cash,initial+12);assert(!whistle.target());
+    assert.equal(JSON.parse(localStorage.getItem(slot)).whistle.step,"done");
+    daily.nextDay();dismiss();room("town");dismiss();
+    inspect();click("Take delivery");atlas.close();
+    inspect();click("Knock twice");atlas.close();
+    assert.equal(wallet.cash,initial+20);assert(!whistle.target());
+    saveData={ch:4,cash:7,memories:1};restart();
+    const start=whistle.target();
+    Object.assign(p,{x:start.x,z:start.z});
+    key("KeyN");key("KeyJ");assert(!card.hidden && mode==="map");
+    key("Digit1");key("Escape");assert.equal(mode,"play");
+    assert.equal(saveData.whistle.step,"signal");
+    inspect();unlock();click("Take the book");atlas.close();
+    inspect();click("Reconsider");atlas.close();
+    assert.equal(wallet.cash,7);
+    inspect();click("Take the book");atlas.close();
+    inspect();click("Sell for £24");atlas.close();assert.equal(wallet.cash,31);
+    saveData=JSON.parse(localStorage.getItem(slot));launch(4,true);
+    assert(!whistle.target());town().night++;inspect();click("Keep the clipping");atlas.close();
+    assert.equal(wallet.cash,31);assert.equal(saveData.whistle.step,"done");
+    assert(!atlas.marks().some(m=>m.kind==="case"));
+    for(let n=0;n<5;n++){
+      town().night++;inspect();click("Take delivery");atlas.close();
+      assert.equal(saveData.whistle.stop,n);
+      if(n===0){saveData=JSON.parse(localStorage.getItem(slot));launch(4,true)}
+      inspect();click("Knock twice");atlas.close();
+      assert.equal(wallet.cash,31+8*(n+1));assert(!whistle.target());
+    }
+    assert.equal(mode,"play");
   });
 });

@@ -22,7 +22,17 @@ const atlas = (() => {
   const page = document.createElement("canvas"), side = document.createElement("div"), shut_ = document.createElement("button");
   shut_.textContent = "Close";
   side.className = "legend";
-  big.append(page, side, shut_);
+  const caseCard=document.createElement("section");
+  caseCard.id="whistleCard";
+  caseCard.hidden=true;
+  let caseInput=null;
+  function investigate(){
+    if(!open || !whistle.available() || caseInput)return;
+    page.hidden=side.hidden=true;
+    caseCard.hidden=false;
+    caseInput=whistle.openCase(caseCard,close);
+  }
+  big.append(page, side, shut_, caseCard);
   document.body.append(big);
 
   // Ground, roads, kerbs, buildings and what stands on the pavement.
@@ -94,6 +104,8 @@ const atlas = (() => {
     const list = [{ x: home.x, z: home.z, kind: "home", name: "Home", c: "#ffdca6" }];
     if (mode === "story" ? story.ch < 3 || story.ch === 4.5 : true) list.push({ x: 54.4, z: -21, kind: "work", name: jobIndex() ? jobs[jobIndex()].clock : "The bar · work", c: "#f0a860" });
     for (const [k, o] of Object.entries(storefronts)) if (known(k)) list.push({ x: o.door.x, z: o.door.z, kind: k === "pets" ? "paw" : "shop", name: o.name, c: tone[k], letter: o.name.replace("The ", "")[0] });
+    const lead=whistle.target();
+    if(lead)list.push(lead);
     const seen = (a) => dist(a, p) < 15 && clear(p, a, 0.01, 1.7);
     if (mode === "story") {
       for (const a of strollers) if (a.on && a.model.root.visible && a.state !== "inside" && isMet(a) && seen(a)) list.push({ x: a.x, z: a.z, kind: "friend", name: firstName(a.who.name), c: "#8fd2c4" });
@@ -131,7 +143,12 @@ const atlas = (() => {
     g.strokeStyle = "#0a1119";
     g.lineWidth = s * 0.22;
     g.beginPath();
-    if (m.kind === "home") {
+    if (m.kind === "case") {
+      g.rect(-s,-s*.7,2*s,1.4*s);
+      g.moveTo(-s,-s*.7);
+      g.lineTo(0,s*.1);
+      g.lineTo(s,-s*.7);
+    } else if (m.kind === "home") {
       g.moveTo(0, -s);
       g.lineTo(s, -s * 0.05);
       g.lineTo(s * 0.68, -s * 0.05);
@@ -219,12 +236,14 @@ const atlas = (() => {
         y = size / 2 + (y - size / 2) * k;
       }
       symbol(g, m, x, y, off ? 7 : m.kind === "friend" || m.kind === "someone" ? 8 : 9);
+      if (m.kind === "case" && mode==="play" && whistle.near(m))
+        tag(g,{...m,name:"Open map"},x,y-23,18,size);
       if (m.kind === "paw") tag(g, m, x, y + 24, 17, size);
     }
     you(g, size / 2, size / 2, 9);
   }
-  function show_() {
-    if (!typefaces.loaded) return typefaces.ready.then(show_);
+  function show_(inspect=false) {
+    if (!typefaces.loaded) return typefaces.ready.then(()=>show_(inspect));
     if (open || !outside() || feedScenes.active || (mode === "story" && storyLocked())) return;
     open = true;
     was = mode;
@@ -252,6 +271,13 @@ const atlas = (() => {
     const at = quarters.find((q) => q.near(p)), names = ["Friday Street", "Market Street", "Third Street"];
     under.textContent = "I’m " + (p.x>=59 ? "near "+streets[Math.min(3,Math.floor((p.x-59)/12))][0] : p.z > 25 ? (p.x < 14 ? "in Cathedral lane" : p.x < 32 ? "on the Ropewalk" : "in Kiln Yard") : at ? "near " + names[quarters.indexOf(at)] : "between streets");
     side.append(title, under);
+    side.scrollTop=0;
+    if(whistle.available()){
+      const btn=document.createElement("button"), lead=whistle.target();
+      btn.textContent=(lead && whistle.near(lead) ? "Inspect" : "Third whistle")+" · J";
+      btn.onclick=investigate;
+      side.append(btn);
+    }
     const shown = new Set();
     const lines = [{ kind: "you", name: "Me" }, ...list.filter((m) => m.name)];
     for (const m of lines) {
@@ -281,6 +307,7 @@ const atlas = (() => {
       hint.textContent = missing === Object.keys(storefronts).length - 1 ? "I don’t know the shops yet." : "There are streets I haven’t looked down.";
       side.append(hint);
     }
+    if(inspect===true)investigate();
   }
   function withMode(m, f) {
     const old = mode;
@@ -293,6 +320,10 @@ const atlas = (() => {
     if (!open) return;
     open = false;
     big.hidden = true;
+    caseInput=null;
+    caseCard.hidden=true;
+    caseCard.replaceChildren();
+    page.hidden=side.hidden=false;
     if (mode === "map") mode = was;
     resetInput();
   }
@@ -301,6 +332,13 @@ const atlas = (() => {
   page.onclick = close;
   addEventListener("keydown", (e) => {
     if (e.repeat) return;
+    if(open && (e.code==="KeyJ" || (caseInput && /^Digit[1-4]$/.test(e.code)))){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if(e.code==="KeyJ")investigate();
+      else caseInput(Number(e.code.slice(-1))-1);
+      return;
+    }
     if (e.code === "KeyN") open ? close() : show_();
     else if (open && e.code === "Escape") {
       e.stopImmediatePropagation?.();

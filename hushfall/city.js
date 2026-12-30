@@ -463,6 +463,18 @@ function southWorks() {
     for (const y of [.09, 1.36]) octagon(x, y, 35, .72, .18, 0x53362b);
     for (let i=1; i<=4; i++) octagon(x, .15+i*.23, 35, .6, .05, 0xb18a5f);
   }
+  // Brass signal box on the back wall, and a blue letter under the cord.
+  box(32, 1.47, 31.15, 1.58, 1.4, .26, 0x17232b);
+  for (let i=-1; i<=1; i++) {
+    const x=32+.47*i;
+    box(x, 1.69, 31.34, .32, .42-i*.07, .2, 0xc79553);
+    box(x, 1.48+i*.035, 31.34, .4, .06, .26, 0xffce79);
+    box(x, 1.18, 31.31, .22, .13, .21, 0x69b9b3);
+  }
+  box(23, 1.47, 35.36, .62, .035, .35, 0x63c7cb);
+  box(23, 1.5, 35.36, .07, .035, .38, 0x285e82);
+  box(28.74, 1.22, -17.6, .13, .23, .77, 0xc79553);
+  box(28.65, 1.22, -17.6, .06, .09, .64, iron);
   // A bottle kiln with a coal hatch. Its mouth casts light onto the north path.
   wall(40, 32, 3.2, 3.2, 9);
   octagon(40, 1.5, 32, 1.6, 3, brick);
